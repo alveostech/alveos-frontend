@@ -260,6 +260,10 @@ export class Api<
           name: string;
           /** @maxLength 255 */
           email: string;
+          passwordHash: string | null;
+          /** @maxLength 32 */
+          role: string;
+          blocked: boolean;
           creationTimestamp: any;
         }[],
         any
@@ -297,6 +301,10 @@ export class Api<
           name: string;
           /** @maxLength 255 */
           email: string;
+          passwordHash: string | null;
+          /** @maxLength 32 */
+          role: string;
+          blocked: boolean;
           creationTimestamp: any;
         },
         {
@@ -304,6 +312,153 @@ export class Api<
         }
       >({
         path: `/users/get`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  auth = {
+    /**
+     * No description
+     *
+     * @tags auth
+     * @name Signup
+     * @summary Create a customer account
+     * @request POST:/auth/signup
+     */
+    signup: (
+      data: {
+        name: string;
+        email: string;
+        /** @minLength 8 */
+        password: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /** @maxLength 255 */
+          name: string;
+          /** @maxLength 255 */
+          email: string;
+          /** @maxLength 32 */
+          role: string;
+          blocked: boolean;
+          creationTimestamp: any;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/auth/signup`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags auth
+     * @name Login
+     * @summary Log in with email and password
+     * @request POST:/auth/login
+     */
+    login: (
+      data: {
+        email: string;
+        password: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /** @maxLength 255 */
+          name: string;
+          /** @maxLength 255 */
+          email: string;
+          /** @maxLength 32 */
+          role: string;
+          blocked: boolean;
+          creationTimestamp: any;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/auth/login`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags auth
+     * @name Logout
+     * @summary Log out the current session
+     * @request POST:/auth/logout
+     */
+    logout: (data: object, params: RequestParams = {}) =>
+      this.request<
+        {
+          message: string;
+        },
+        any
+      >({
+        path: `/auth/logout`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags auth
+     * @name Me
+     * @summary Get the current logged-in user
+     * @request POST:/auth/me
+     */
+    me: (data: object, params: RequestParams = {}) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /** @maxLength 255 */
+          name: string;
+          /** @maxLength 255 */
+          email: string;
+          /** @maxLength 32 */
+          role: string;
+          blocked: boolean;
+          creationTimestamp: any;
+        },
+        any
+      >({
+        path: `/auth/me`,
         method: "POST",
         body: data,
         type: ContentType.Json,
