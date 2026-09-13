@@ -261,8 +261,7 @@ export class Api<
           /** @maxLength 255 */
           email: string;
           passwordHash: string | null;
-          /** @maxLength 32 */
-          role: string;
+          role: "CUSTOMER" | "STAFF";
           blocked: boolean;
           creationTimestamp: any;
         }[],
@@ -302,8 +301,7 @@ export class Api<
           /** @maxLength 255 */
           email: string;
           passwordHash: string | null;
-          /** @maxLength 32 */
-          role: string;
+          role: "CUSTOMER" | "STAFF";
           blocked: boolean;
           creationTimestamp: any;
         },
@@ -348,8 +346,7 @@ export class Api<
           name: string;
           /** @maxLength 255 */
           email: string;
-          /** @maxLength 32 */
-          role: string;
+          role: "CUSTOMER" | "STAFF";
           blocked: boolean;
           creationTimestamp: any;
         },
@@ -391,8 +388,7 @@ export class Api<
           name: string;
           /** @maxLength 255 */
           email: string;
-          /** @maxLength 32 */
-          role: string;
+          role: "CUSTOMER" | "STAFF";
           blocked: boolean;
           creationTimestamp: any;
         },
@@ -436,7 +432,7 @@ export class Api<
      *
      * @tags auth
      * @name Me
-     * @summary Get the current logged-in user
+     * @summary Get the current logged-in user, with their organization memberships
      * @request POST:/auth/me
      */
     me: (data: object, params: RequestParams = {}) =>
@@ -451,14 +447,183 @@ export class Api<
           name: string;
           /** @maxLength 255 */
           email: string;
-          /** @maxLength 32 */
-          role: string;
+          role: "CUSTOMER" | "STAFF";
           blocked: boolean;
           creationTimestamp: any;
+          organizationUsers: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            organizationId: number;
+            role: "ADMIN" | "MEMBER";
+            creationTimestamp: any;
+            organization: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              creationTimestamp: any;
+            };
+          }[];
         },
         any
       >({
         path: `/auth/me`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  internal = {
+    /**
+     * No description
+     *
+     * @tags internal
+     * @name InternalListUsers
+     * @summary [dev] Search/filter users, with their organization memberships
+     * @request POST:/internal/users/list
+     */
+    internalListUsers: (
+      data: {
+        page?: number;
+        search?: string;
+        organizationId?: number;
+        organizationRole?: "ADMIN" | "MEMBER";
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            /** @maxLength 255 */
+            email: string;
+            role: "CUSTOMER" | "STAFF";
+            blocked: boolean;
+            creationTimestamp: any;
+            organizationUsers: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              organizationId: number;
+              role: "ADMIN" | "MEMBER";
+              creationTimestamp: any;
+              organization: {
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                id: number;
+                /** @maxLength 255 */
+                name: string;
+                creationTimestamp: any;
+              };
+            }[];
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
+        any
+      >({
+        path: `/internal/users/list`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags internal
+     * @name InternalListOrganizations
+     * @summary [dev] Get all organizations
+     * @request POST:/internal/organizations/list
+     */
+    internalListOrganizations: (data: object, params: RequestParams = {}) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /** @maxLength 255 */
+          name: string;
+          creationTimestamp: any;
+        }[],
+        any
+      >({
+        path: `/internal/organizations/list`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags internal
+     * @name InternalLoginAsUser
+     * @summary [dev] Log in as any user, no password check
+     * @request POST:/internal/users/login-as
+     */
+    internalLoginAsUser: (
+      data: {
+        userId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /** @maxLength 255 */
+          name: string;
+          /** @maxLength 255 */
+          email: string;
+          role: "CUSTOMER" | "STAFF";
+          blocked: boolean;
+          creationTimestamp: any;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/internal/users/login-as`,
         method: "POST",
         body: data,
         type: ContentType.Json,
