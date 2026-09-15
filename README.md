@@ -20,6 +20,26 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Routing: adding a new page
+
+This project uses the Next.js App Router. Each route is a folder under `app/`, with a `page.tsx` inside exporting the page's default React component.
+
+```
+app/settings/page.tsx        -> /settings
+app/dashboard/settings/page.tsx -> /dashboard/settings
+```
+
+Current routes: `app/page.tsx` (`/`), `app/login/page.tsx` (`/login`), `app/utility-login/page.tsx` (`/utility-login`), `app/dashboard/page.tsx` (`/dashboard`).
+
+Other conventional files you'll run into:
+
+- `layout.tsx` - wraps all pages in that folder (and subfolders) with shared UI, e.g. `app/dashboard/layout.tsx`. It persists across navigations within that section.
+- `loading.tsx` - automatic loading UI (Suspense boundary) for the route.
+- `not-found.tsx` - custom 404 UI.
+- `route.ts` - for an API endpoint instead of a page (rare here, since the API lives in `alveos-api`).
+
+Folders prefixed with `_` (e.g. `app/_providers/`) are private folders: Next.js excludes them from routing, so they're safe for shared components/utilities that shouldn't become a route.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

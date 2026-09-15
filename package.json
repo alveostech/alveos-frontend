@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "format": "prettier --write .",
     "generate:sdk": "swagger-typescript-api generate -p http://localhost:8000/schema -o ./sdk -n api.ts --axios --module-name-first-tag"
   },
   "dependencies": {
@@ -22,6 +23,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.6",
     "swagger-typescript-api": "^13.12.6",
     "tailwindcss": "^4",
     "typescript": "^5"

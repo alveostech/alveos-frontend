@@ -1,123 +1,138 @@
-"use client";
+"use client"
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import client from "@/sdk/client";
+import { useEffect, useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
+import client from "@/sdk/client"
 
 type Organization = {
-  id: number;
-  name: string;
-};
+  id: number
+  name: string
+}
 
 type OrganizationUser = {
-  id: number;
-  organizationId: number;
-  role: "ADMIN" | "MEMBER";
-  organization: Organization;
-};
+  id: number
+  organizationId: number
+  role: "ADMIN" | "MEMBER"
+  organization: Organization
+}
 
 type User = {
-  id: number;
-  name: string;
-  email: string;
-  role: "CUSTOMER" | "STAFF";
-  blocked: boolean;
-  organizationUsers: OrganizationUser[];
-};
+  id: number
+  name: string
+  email: string
+  role: "CUSTOMER" | "STAFF"
+  blocked: boolean
+  organizationUsers: OrganizationUser[]
+}
 
-const DEBOUNCE_MS = 300;
+const DEBOUNCE_MS = 300
 
 export default function UtilityLoginPage() {
-  const router = useRouter();
+  const router = useRouter()
 
-  const [organizations, setOrganizations] = useState<Organization[]>([]);
-  const [users, setUsers] = useState<User[]>([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(false);
-  const [loginAsId, setLoginAsId] = useState<number | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [organizations, setOrganizations] = useState<Organization[]>([])
+  const [users, setUsers] = useState<User[]>([])
+  const [page, setPage] = useState(1)
+  const [totalPages, setTotalPages] = useState(1)
+  const [loading, setLoading] = useState(true)
+  const [loginAsId, setLoginAsId] = useState<number | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
-  const [searchInput, setSearchInput] = useState("");
-  const [search, setSearch] = useState("");
-  const [organizationId, setOrganizationId] = useState<number | "">("");
-  const [organizationRole, setOrganizationRole] = useState<"" | "ADMIN" | "MEMBER">("");
+  const [searchInput, setSearchInput] = useState("")
+  const [search, setSearch] = useState("")
+  const [organizationId, setOrganizationId] = useState<number | "">("")
+  const [organizationRole, setOrganizationRole] = useState<
+    "" | "ADMIN" | "MEMBER"
+  >("")
 
   useEffect(() => {
+    if (loginAsId !== null) {
+      return
+    }
     const timeout = setTimeout(() => {
-      setSearch(searchInput);
-      setPage(1);
-    }, DEBOUNCE_MS);
-    return () => clearTimeout(timeout);
-  }, [searchInput]);
+      setSearch(searchInput)
+      setPage(1)
+    }, DEBOUNCE_MS)
+    return () => clearTimeout(timeout)
+  }, [searchInput, loginAsId])
 
   useEffect(() => {
     void client.internal.internalListOrganizations({}).then(({ data }) => {
-      setOrganizations(data as Organization[]);
-    });
-  }, []);
+      setOrganizations(data as Organization[])
+    })
+  }, [])
 
   useEffect(() => {
-    let cancelled = false;
+    let cancelled = false
 
     // setLoading/setError are deferred past a microtask so they don't run
     // synchronously in the effect body (react-hooks/set-state-in-effect).
     void Promise.resolve()
       .then(() => {
-        if (cancelled) return undefined;
-        setLoading(true);
-        setError(null);
+        if (cancelled) {
+          return undefined
+        }
+        setLoading(true)
+        setError(null)
 
         return client.internal.internalListUsers({
           page,
           ...(search ? { search } : {}),
           ...(organizationId ? { organizationId } : {}),
           ...(organizationRole ? { organizationRole } : {}),
-        });
+        })
       })
-      .then(response => {
-        if (cancelled || !response) return;
-        const { status, data } = response;
-        if (status !== 200) {
-          setError("Failed to load users");
-          return;
+      .then((response) => {
+        if (cancelled || !response) {
+          return
         }
-        const result = data as { items: User[]; pagination: { page: number; totalPages: number } };
-        setUsers(result.items);
-        setTotalPages(result.pagination.totalPages);
+        const { status, data } = response
+        if (status !== 200) {
+          setError("Failed to load users")
+          return
+        }
+        const result = data as {
+          items: User[]
+          pagination: { page: number; totalPages: number }
+        }
+        setUsers(result.items)
+        setTotalPages(result.pagination.totalPages)
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+        if (!cancelled) {
+          setLoading(false)
+        }
+      })
 
     return () => {
-      cancelled = true;
-    };
-  }, [page, search, organizationId, organizationRole]);
+      cancelled = true
+    }
+  }, [page, search, organizationId, organizationRole])
 
   const handleLoginAs = async (userId: number) => {
-    setLoginAsId(userId);
-    setError(null);
+    setLoginAsId(userId)
+    setError(null)
 
-    const { status, data } = await client.internal.internalLoginAsUser({ userId });
-
-    setLoginAsId(null);
+    const { status, data } = await client.internal.internalLoginAsUser({
+      userId,
+    })
 
     if (status !== 200) {
-      const message = (data as { message?: string }).message;
-      setError(message ?? "Failed to log in as user");
-      return;
+      setLoginAsId(null)
+      const message = (data as { message?: string }).message
+      setError(message ?? "Failed to log in as user")
+      return
     }
 
-    const next = new URLSearchParams(window.location.search).get("next");
-    router.push(next && next.startsWith("/") ? next : "/dashboard");
-    router.refresh();
-  };
+    const next = new URLSearchParams(window.location.search).get("next")
+    router.push(next && next.startsWith("/") ? next : "/dashboard")
+    router.refresh()
+  }
 
   const organizationOptions = useMemo(
     () => [...organizations].sort((a, b) => a.name.localeCompare(b.name)),
     [organizations],
-  );
+  )
 
   return (
     <div className="flex flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-black">
@@ -143,8 +158,8 @@ export default function UtilityLoginPage() {
           <select
             value={organizationId}
             onChange={(e) => {
-              setOrganizationId(e.target.value ? Number(e.target.value) : "");
-              setPage(1);
+              setOrganizationId(e.target.value ? Number(e.target.value) : "")
+              setPage(1)
             }}
             className="rounded border border-black/8 bg-white px-3 py-2 text-sm text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
           >
@@ -159,8 +174,8 @@ export default function UtilityLoginPage() {
           <select
             value={organizationRole}
             onChange={(e) => {
-              setOrganizationRole(e.target.value as "" | "ADMIN" | "MEMBER");
-              setPage(1);
+              setOrganizationRole(e.target.value as "" | "ADMIN" | "MEMBER")
+              setPage(1)
             }}
             className="rounded border border-black/8 bg-white px-3 py-2 text-sm text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
           >
@@ -170,7 +185,9 @@ export default function UtilityLoginPage() {
           </select>
         </div>
 
-        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+        {error && (
+          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        )}
 
         <div className="overflow-x-auto rounded border border-black/8 dark:border-white/[.145]">
           <table className="w-full text-left text-sm">
@@ -191,12 +208,18 @@ export default function UtilityLoginPage() {
                     user.blocked ? "opacity-50" : ""
                   }`}
                 >
-                  <td className="px-3 py-2 text-black dark:text-zinc-50">{user.name}</td>
-                  <td className="px-3 py-2 text-zinc-600 dark:text-zinc-400">{user.email}</td>
-                  <td className="px-3 py-2 text-zinc-600 dark:text-zinc-400">{user.role}</td>
+                  <td className="px-3 py-2 text-black dark:text-zinc-50">
+                    {user.name}
+                  </td>
+                  <td className="px-3 py-2 text-zinc-600 dark:text-zinc-400">
+                    {user.email}
+                  </td>
+                  <td className="px-3 py-2 text-zinc-600 dark:text-zinc-400">
+                    {user.role}
+                  </td>
                   <td className="px-3 py-2">
                     <div className="flex flex-wrap gap-1">
-                      {user.organizationUsers.map((orgUser) => (
+                      {(user.organizationUsers ?? []).map((orgUser) => (
                         <span
                           key={orgUser.id}
                           className="rounded bg-black/5 px-2 py-0.5 text-xs text-zinc-700 dark:bg-white/10 dark:text-zinc-300"
@@ -211,7 +234,7 @@ export default function UtilityLoginPage() {
                       type="button"
                       disabled={user.blocked || loginAsId === user.id}
                       onClick={() => void handleLoginAs(user.id)}
-                      className="rounded bg-black px-3 py-1 text-xs font-medium text-white disabled:opacity-50 dark:bg-white dark:text-black"
+                      className="w-24 rounded bg-black px-3 py-1 text-xs font-medium text-white disabled:opacity-50 dark:bg-white dark:text-black"
                     >
                       {loginAsId === user.id ? "Logging in..." : "Login as"}
                     </button>
@@ -220,7 +243,10 @@ export default function UtilityLoginPage() {
               ))}
               {!loading && users.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-3 py-6 text-center text-zinc-500">
+                  <td
+                    colSpan={5}
+                    className="px-3 py-6 text-center text-zinc-500"
+                  >
                     No users found.
                   </td>
                 </tr>
@@ -254,5 +280,5 @@ export default function UtilityLoginPage() {
         </div>
       </main>
     </div>
-  );
+  )
 }
