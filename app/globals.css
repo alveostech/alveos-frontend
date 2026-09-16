@@ -24,3 +24,29 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+:root {
+  --sidebar-width-expanded: 14rem;
+  --sidebar-width-collapsed: 4rem;
+}
+
+.sidebar {
+  width: var(--sidebar-width-expanded);
+  transition: width 0.15s ease;
+}
+
+.sidebar[data-collapsed="true"] {
+  width: var(--sidebar-width-collapsed);
+}
+
+/*
+ * Pre-hydration only: an inline script in app/layout.tsx sets this attribute
+ * on <html> before React runs, so a previously collapsed sidebar renders
+ * collapsed on first paint instead of flashing open. Once React hydrates,
+ * useSidebarCollapsed's own state takes over (via data-collapsed above) and
+ * this rule becomes inert.
+ */
+[data-sidebar-collapsed="true"] .sidebar {
+  width: var(--sidebar-width-collapsed) !important;
+}
+

@@ -4,7 +4,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import client from "@/sdk/client"
 
-export function LogoutButton() {
+export const LogoutButton = () => {
   const router = useRouter()
   const [loggingOut, setLoggingOut] = useState(false)
 

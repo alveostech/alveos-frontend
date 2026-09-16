@@ -1,17 +1,19 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { useOrganization } from "@/app/_providers/organization-provider"
+import { useSession } from "@/app/_providers/session-provider"
+import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 
-export function OrganizationSwitcher() {
+export const OrganizationSwitcher = () => {
   const {
     loading,
     memberships,
     activeOrganizationId,
     setActiveOrganizationId,
-  } = useOrganization()
+  } = useSession()
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   useEffect(() => {
     if (!open) {
@@ -40,7 +42,11 @@ export function OrganizationSwitcher() {
 
   if (loading) {
     return (
-      <div className="h-9 w-40 animate-pulse rounded bg-black/5 dark:bg-white/10" />
+      <div
+        className={`h-9 w-40 rounded ${
+          showLoadingSkeleton ? "animate-pulse bg-black/5 dark:bg-white/10" : ""
+        }`}
+      />
     )
   }
 

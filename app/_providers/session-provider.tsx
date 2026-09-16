@@ -9,20 +9,11 @@ import {
 } from "react"
 import { useRouter } from "next/navigation"
 import client from "@/sdk/client"
+import type { User, OrganizationMembership } from "@/app/_types/session"
 
-type Organization = {
-  id: number
-  name: string
-}
-
-type OrganizationMembership = {
-  organizationId: number
-  role: "ADMIN" | "MEMBER"
-  organization: Organization
-}
-
-type OrganizationContextValue = {
+type SessionContextValue = {
   loading: boolean
+  user: User | null
   memberships: OrganizationMembership[]
   activeOrganizationId: number | null
   setActiveOrganizationId: (organizationId: number) => void
@@ -30,7 +21,7 @@ type OrganizationContextValue = {
 
 const STORAGE_KEY = "activeOrganizationId"
 
-const OrganizationContext = createContext<OrganizationContextValue | null>(null)
+const SessionContext = createContext<SessionContextValue | null>(null)
 
 const readStoredOrganizationId = (): number | null => {
   try {
@@ -49,9 +40,10 @@ const writeStoredOrganizationId = (organizationId: number): void => {
   }
 }
 
-export function OrganizationProvider({ children }: { children: ReactNode }) {
+export const SessionProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter()
   const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState<User | null>(null)
   const [memberships, setMemberships] = useState<OrganizationMembership[]>([])
   const [activeOrganizationId, setActiveOrganizationIdState] = useState<
     number | null
@@ -75,7 +67,8 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
           return
         }
 
-        const userMemberships = data.organizationUsers
+        const { organizationUsers: userMemberships, ...userData } = data
+        setUser(userData)
         setMemberships(userMemberships)
 
         const stored = readStoredOrganizationId()
@@ -108,25 +101,24 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <OrganizationContext.Provider
+    <SessionContext.Provider
       value={{
         loading,
+        user,
         memberships,
         activeOrganizationId,
         setActiveOrganizationId,
       }}
     >
       {children}
-    </OrganizationContext.Provider>
+    </SessionContext.Provider>
   )
 }
 
-export function useOrganization(): OrganizationContextValue {
-  const context = useContext(OrganizationContext)
+export const useSession = (): SessionContextValue => {
+  const context = useContext(SessionContext)
   if (!context) {
-    throw new Error(
-      "useOrganization must be used within an OrganizationProvider",
-    )
+    throw new Error("useSession must be used within a SessionProvider")
   }
   return context
 }
