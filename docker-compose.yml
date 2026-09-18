@@ -1,0 +1,30 @@
+name: "alveos-frontend"
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    container_name: alveos_web
+    environment:
+      # Consumed by sdk/client.ts, which today runs only in the browser — and
+      # the browser runs on the host, so localhost is right here, not the
+      # `api` alias. Server-side fetches would need http://api:8000 instead.
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      # inotify events don't cross a bind mount from a Windows host.
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - .:/app
+      # Anonymous volumes: keep the container's own node_modules and build
+      # cache, which the bind mount above would otherwise shadow.
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - ${WEB_PORT:-3000}:3000
+    networks:
+      - alveos-net
+
+networks:
+  alveos-net:
+    external: true
