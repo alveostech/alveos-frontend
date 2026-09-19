@@ -1,6 +1,6 @@
 import {
   LayoutDashboard,
-  Users,
+  Building2,
   Settings,
   CreditCard,
   Wrench,
@@ -20,9 +20,9 @@ export type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   {
-    label: "Members",
-    href: "/dashboard/members",
-    icon: Users,
+    label: "Organization",
+    href: "/dashboard/organization",
+    icon: Building2,
     allowedOrgRoles: ["ADMIN"],
   },
   {
