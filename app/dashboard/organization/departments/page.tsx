@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
@@ -85,8 +86,13 @@ const OrganizationDepartmentsPage = () => {
             key={department.id}
             className="border-b border-black/8 last:border-0 dark:border-white/[.145]"
           >
-            <td className="py-2 pr-4 text-black dark:text-zinc-50">
-              {department.name}
+            <td className="py-2 pr-4">
+              <Link
+                href={`/dashboard/departments/${department.id}`}
+                className="text-black hover:underline dark:text-zinc-50"
+              >
+                {department.name}
+              </Link>
             </td>
             <td className="py-2 pr-4 text-zinc-600 dark:text-zinc-400">
               {new Date(department.creationTimestamp).toLocaleDateString()}
