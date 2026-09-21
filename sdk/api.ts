@@ -104,6 +104,35 @@ export interface UserWithOrganizationsSchema {
       name: string;
       creationTimestamp: any;
     };
+    departmentUsers: {
+      /**
+       * @min -2147483648
+       * @max 2147483647
+       */
+      id: number;
+      /**
+       * @min -2147483648
+       * @max 2147483647
+       */
+      departmentId: number;
+      role: "ADMIN" | "MEMBER";
+      creationTimestamp: any;
+      department: {
+        /**
+         * @min -2147483648
+         * @max 2147483647
+         */
+        id: number;
+        /**
+         * @min -2147483648
+         * @max 2147483647
+         */
+        organizationId: number;
+        /** @maxLength 255 */
+        name: string;
+        creationTimestamp: any;
+      };
+    }[];
   }[];
 }
 
@@ -627,6 +656,35 @@ export class Api<
               name: string;
               creationTimestamp: any;
             };
+            departmentUsers: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              departmentId: number;
+              role: "ADMIN" | "MEMBER";
+              creationTimestamp: any;
+              department: {
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                id: number;
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                organizationId: number;
+                /** @maxLength 255 */
+                name: string;
+                creationTimestamp: any;
+              };
+            }[];
           }[];
         },
         any
@@ -722,24 +780,41 @@ export class Api<
         handler: {
           targetOrganizationId: number;
         };
+        page?: number;
+        nItems?: number;
+        sorter?:
+          | "name"
+          | "-name"
+          | "email"
+          | "-email"
+          | "creationTimestamp"
+          | "-creationTimestamp";
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          /**
-           * @min -2147483648
-           * @max 2147483647
-           */
-          id: number;
-          /** @maxLength 255 */
-          name: string;
-          /** @maxLength 255 */
-          email: string;
-          role: "ADMIN" | "MEMBER";
-          blocked: boolean;
-          creationTimestamp: any;
-        }[],
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            /** @maxLength 255 */
+            email: string;
+            role: "ADMIN" | "MEMBER";
+            blocked: boolean;
+            creationTimestamp: any;
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
         any
       >({
         path: `/organizations/list-users`,
@@ -764,25 +839,36 @@ export class Api<
         handler: {
           targetOrganizationId: number;
         };
+        page?: number;
+        nItems?: number;
+        sorter?: "name" | "-name" | "creationTimestamp" | "-creationTimestamp";
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          /**
-           * @min -2147483648
-           * @max 2147483647
-           */
-          id: number;
-          /**
-           * @min -2147483648
-           * @max 2147483647
-           */
-          organizationId: number;
-          /** @maxLength 255 */
-          name: string;
-          creationTimestamp: any;
-        }[],
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            organizationId: number;
+            /** @maxLength 255 */
+            name: string;
+            creationTimestamp: any;
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
         any
       >({
         path: `/departments/list-by-organization`,
@@ -850,24 +936,41 @@ export class Api<
         handler: {
           targetDepartmentId: number;
         };
+        page?: number;
+        nItems?: number;
+        sorter?:
+          | "name"
+          | "-name"
+          | "email"
+          | "-email"
+          | "creationTimestamp"
+          | "-creationTimestamp";
       },
       params: RequestParams = {},
     ) =>
       this.request<
         {
-          /**
-           * @min -2147483648
-           * @max 2147483647
-           */
-          id: number;
-          /** @maxLength 255 */
-          name: string;
-          /** @maxLength 255 */
-          email: string;
-          role: "ADMIN" | "MEMBER";
-          blocked: boolean;
-          creationTimestamp: any;
-        }[],
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            /** @maxLength 255 */
+            email: string;
+            role: "ADMIN" | "MEMBER";
+            blocked: boolean;
+            creationTimestamp: any;
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
         any
       >({
         path: `/departments/list-users`,
@@ -934,6 +1037,35 @@ export class Api<
                 name: string;
                 creationTimestamp: any;
               };
+              departmentUsers: {
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                id: number;
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                departmentId: number;
+                role: "ADMIN" | "MEMBER";
+                creationTimestamp: any;
+                department: {
+                  /**
+                   * @min -2147483648
+                   * @max 2147483647
+                   */
+                  id: number;
+                  /**
+                   * @min -2147483648
+                   * @max 2147483647
+                   */
+                  organizationId: number;
+                  /** @maxLength 255 */
+                  name: string;
+                  creationTimestamp: any;
+                };
+              }[];
             }[];
           }[];
           pagination: {

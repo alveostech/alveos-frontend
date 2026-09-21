@@ -3,6 +3,8 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import client from "@/sdk/client"
+import { Input } from "@/app/_components/input/Input"
+import { Button } from "@/app/_components/button/Button"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -38,39 +40,31 @@ export default function LoginPage() {
         </h1>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Email
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="rounded border border-black/8 bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
-            />
-          </label>
+          <Input
+            id="email"
+            label="Email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-          <label className="flex flex-col gap-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Password
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="rounded border border-black/8 bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
-            />
-          </label>
+          <Input
+            id="password"
+            label="Password"
+            type="password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
           {error && (
             <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
           )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="rounded bg-black px-4 py-2 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-black"
-          >
+          <Button type="submit" loading={submitting}>
             {submitting ? "Logging in..." : "Log in"}
-          </button>
+          </Button>
         </form>
       </main>
     </div>
