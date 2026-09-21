@@ -1,0 +1,194 @@
+"use client"
+
+import { useState } from "react"
+import { Check, Trash2, ArrowRight } from "lucide-react"
+import { Button } from "@/app/_components/button/Button"
+import { Input } from "@/app/_components/input/Input"
+import { Textarea } from "@/app/_components/input/Textarea"
+import { Checkbox } from "@/app/_components/input/Checkbox"
+import { Radio } from "@/app/_components/input/Radio"
+import { RadioGroup } from "@/app/_components/input/RadioGroup"
+import { Select } from "@/app/_components/input/Select"
+
+const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
+  <section className="mb-14">
+    <div className="rounded-lg border border-black/8 dark:border-white/[.145]">
+      <div className="border-b border-black/8 px-4 py-3 text-lg font-semibold text-black dark:border-white/[.145] dark:text-zinc-50">
+        {title}
+      </div>
+      <div className="flex flex-col gap-6 px-4 py-6">{children}</div>
+    </div>
+  </section>
+)
+
+const SubHeading = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">{children}</h3>
+)
+
+export const UIKitGallery = () => {
+  const [selectValue, setSelectValue] = useState<string | undefined>(undefined)
+  const [radioValue, setRadioValue] = useState("a")
+
+  return (
+    <div className="min-h-full px-10 py-11 pr-9">
+      <h1 className="mb-8 text-2xl font-semibold text-black dark:text-zinc-50">UI Kit</h1>
+
+      <Section title="Buttons">
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="primary" size="sm">Primary SM</Button>
+          <Button variant="primary" size="md">Primary MD</Button>
+          <Button variant="primary" size="lg">Primary LG</Button>
+        </div>
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="danger">Danger</Button>
+          <Button variant="ghost">Ghost</Button>
+        </div>
+
+        <SubHeading>Disabled</SubHeading>
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="primary" disabled>Primary</Button>
+          <Button variant="secondary" disabled>Secondary</Button>
+          <Button variant="danger" disabled>Danger</Button>
+          <Button variant="ghost" disabled>Ghost</Button>
+        </div>
+
+        <SubHeading>Loading</SubHeading>
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="primary" loading>Primary</Button>
+          <Button variant="secondary" loading>Secondary</Button>
+          <Button variant="danger" loading>Danger</Button>
+        </div>
+
+        <SubHeading>With icon</SubHeading>
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="primary" icon={Check}>Confirm</Button>
+          <Button variant="secondary" icon={ArrowRight} iconPosition="right">Next</Button>
+          <Button variant="danger" icon={Trash2}>Delete</Button>
+        </div>
+
+        <SubHeading>Square (icon-only)</SubHeading>
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="primary" square icon={Check} size="sm" />
+          <Button variant="secondary" square icon={Check} size="md" />
+          <Button variant="ghost" square icon={Trash2} size="lg" />
+        </div>
+      </Section>
+
+      <Section title="Input">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <Input id="input-sm" size="sm" label="Small" placeholder="Small input" />
+          <Input id="input-md" size="md" label="Medium" placeholder="Medium input" />
+          <Input id="input-lg" size="lg" label="Large" placeholder="Large input" />
+          <Input id="input-required" label="Required" required placeholder="Required input" />
+          <Input
+            id="input-description"
+            label="With description"
+            description="Extra context shown below the label."
+            placeholder="Type something"
+          />
+          <Input
+            id="input-caption"
+            label="With caption"
+            caption="Helper text shown below the input."
+            placeholder="Type something"
+          />
+          <Input id="input-error" label="With error" error="This field is required." placeholder="Type something" />
+          <Input id="input-disabled" label="Disabled" disabled placeholder="Can't type here" defaultValue="Some value" />
+          <Input id="input-prepend" label="With prepend" prepend={<Check size={16} />} placeholder="Prepend icon" />
+          <Input id="input-append" label="With append" append={<Check size={16} />} placeholder="Append icon" />
+        </div>
+      </Section>
+
+      <Section title="Textarea">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <Textarea id="textarea-default" label="Default" placeholder="Type a longer message…" />
+          <Textarea id="textarea-counter" label="With character counter" maxLength={140} placeholder="Max 140 characters" />
+          <Textarea id="textarea-error" label="With error" error="This field is required." placeholder="Type something" />
+          <Textarea id="textarea-disabled" label="Disabled" disabled defaultValue="Can't edit this" />
+          <Textarea id="textarea-not-resizable" label="Not resizable" resizable={false} placeholder="Fixed size" />
+        </div>
+      </Section>
+
+      <Section title="Checkbox">
+        <div className="flex flex-col gap-4">
+          <Checkbox id="checkbox-default" label="Default checkbox" />
+          <Checkbox id="checkbox-checked" label="Checked by default" defaultChecked />
+          <Checkbox id="checkbox-caption" label="With caption" caption="Helper text below the checkbox." />
+          <Checkbox id="checkbox-error" label="With error" error="You must accept this." />
+          <Checkbox id="checkbox-disabled" label="Disabled" disabled />
+          <Checkbox id="checkbox-disabled-checked" label="Disabled, checked" disabled defaultChecked />
+        </div>
+      </Section>
+
+      <Section title="Radio">
+        <SubHeading>Standalone</SubHeading>
+        <div className="flex flex-col gap-4">
+          <Radio id="radio-default" name="radio-standalone" label="Default radio" />
+          <Radio id="radio-error" name="radio-standalone-error" label="With error" error="Please select an option." />
+          <Radio id="radio-disabled" name="radio-standalone-disabled" label="Disabled" disabled />
+        </div>
+
+        <SubHeading>Radio group</SubHeading>
+        <RadioGroup
+          name="radio-group"
+          label="Pick one"
+          value={radioValue}
+          onChange={setRadioValue}
+          items={[
+            { value: "a", label: "Option A" },
+            { value: "b", label: "Option B", caption: "With a caption" },
+            { value: "c", label: "Option C (disabled)", disabled: true },
+          ]}
+        />
+      </Section>
+
+      <Section title="Select">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <Select
+            id="select-default"
+            label="Default"
+            placeholder="Select a role…"
+            value={selectValue}
+            onChange={setSelectValue}
+            options={[
+              { value: "admin", label: "Admin" },
+              { value: "member", label: "Member" },
+            ]}
+          />
+          <Select
+            id="select-subtitle"
+            label="With subtitles"
+            showSelectedSubtitle
+            options={[
+              { value: "admin", label: "Admin", subtitle: "Full access" },
+              { value: "member", label: "Member", subtitle: "Limited access" },
+            ]}
+          />
+          <Select
+            id="select-error"
+            label="With error"
+            error="Please select an option."
+            options={[{ value: "a", label: "Option A" }]}
+          />
+          <Select
+            id="select-disabled"
+            label="Disabled"
+            disabled
+            value="admin"
+            options={[{ value: "admin", label: "Admin" }]}
+          />
+          <Select
+            id="select-disabled-option"
+            label="With a disabled option"
+            options={[
+              { value: "a", label: "Available" },
+              { value: "b", label: "Unavailable", disabled: true },
+            ]}
+          />
+        </div>
+      </Section>
+    </div>
+  )
+}
+
