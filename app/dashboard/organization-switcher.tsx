@@ -43,7 +43,7 @@ export const OrganizationSwitcher = () => {
   if (loading) {
     return (
       <div
-        className={`h-9 w-40 rounded ${
+        className={`h-7 w-36 rounded ${
           showLoadingSkeleton ? "animate-pulse bg-black/5 dark:bg-white/10" : ""
         }`}
       />
@@ -63,10 +63,10 @@ export const OrganizationSwitcher = () => {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded border border-black/8 bg-white px-3 py-2 text-sm text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+        className="flex items-center gap-1.5 rounded border border-black/8 bg-white px-2.5 py-1.5 text-xs text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
       >
         <span className="font-medium">{active.organization.name}</span>
-        <span className="text-xs text-zinc-500">{active.role}</span>
+        <span className="text-[11px] text-zinc-500">{active.role}</span>
       </button>
 
       {open && (

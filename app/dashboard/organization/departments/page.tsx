@@ -5,13 +5,45 @@ import Link from "next/link"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
+import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_components/table/Table"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import type { DepartmentSchema } from "@/sdk/api"
+
+type ListOrganizationDepartmentsSorter = Parameters<
+  typeof client.departments.listOrganizationDepartments
+>[0]["sorter"]
+
+const columns: TableColumn<DepartmentSchema>[] = [
+  {
+    key: "name",
+    header: "Name",
+    sortable: true,
+    accessor: (department) => (
+      <Link
+        href={`/dashboard/departments/${department.id}`}
+        className="text-black hover:underline dark:text-zinc-50"
+      >
+        {department.name}
+      </Link>
+    ),
+  },
+  {
+    key: "creationTimestamp",
+    header: "Created",
+    sortable: true,
+    accessor: (department) =>
+      new Date(department.creationTimestamp).toLocaleDateString(),
+  },
+]
 
 const OrganizationDepartmentsPage = () => {
   const { activeOrganizationId } = useSession()
+  const [{ page, sorter }, setQueryState] = useTableQueryState()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [departments, setDepartments] = useState<DepartmentSchema[]>([])
+  const [pagination, setPagination] = useState<TablePagination | null>(null)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   useEffect(() => {
@@ -27,6 +59,8 @@ const OrganizationDepartmentsPage = () => {
         setError(null)
         return client.departments.listOrganizationDepartments({
           handler: { targetOrganizationId: activeOrganizationId },
+          page,
+          sorter: (sorter ?? undefined) as ListOrganizationDepartmentsSorter,
         })
       })
       .then(({ status, data }) => {
@@ -37,7 +71,8 @@ const OrganizationDepartmentsPage = () => {
           setError("Failed to load departments.")
           return
         }
-        setDepartments(data)
+        setDepartments(data.items)
+        setPagination(data.pagination)
       })
       .finally(() => {
         if (!cancelled) {
@@ -48,59 +83,28 @@ const OrganizationDepartmentsPage = () => {
     return () => {
       cancelled = true
     }
-  }, [activeOrganizationId])
+  }, [activeOrganizationId, page, sorter])
 
-  if (loading) {
-    return (
-      <div className="flex flex-col gap-2">
-        {showLoadingSkeleton &&
-          Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-10 animate-pulse rounded bg-black/5 dark:bg-white/10"
-            />
-          ))}
-      </div>
-    )
+  if (loading && pagination === null) {
+    return showLoadingSkeleton ? <Skeleton count={4} /> : null
   }
 
   if (error) {
     return <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
   }
 
-  if (departments.length === 0) {
-    return <p className="text-sm text-zinc-500">No departments yet.</p>
-  }
-
   return (
-    <table className="w-full text-left text-sm">
-      <thead>
-        <tr className="border-b border-black/8 text-zinc-500 dark:border-white/[.145]">
-          <th className="py-2 pr-4 font-medium">Name</th>
-          <th className="py-2 pr-4 font-medium">Created</th>
-        </tr>
-      </thead>
-      <tbody>
-        {departments.map((department) => (
-          <tr
-            key={department.id}
-            className="border-b border-black/8 last:border-0 dark:border-white/[.145]"
-          >
-            <td className="py-2 pr-4">
-              <Link
-                href={`/dashboard/departments/${department.id}`}
-                className="text-black hover:underline dark:text-zinc-50"
-              >
-                {department.name}
-              </Link>
-            </td>
-            <td className="py-2 pr-4 text-zinc-600 dark:text-zinc-400">
-              {new Date(department.creationTimestamp).toLocaleDateString()}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <Table
+      columns={columns}
+      data={departments}
+      rowKey={(department) => department.id}
+      sorter={sorter as TableSorter | undefined}
+      onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
+      pagination={pagination ?? undefined}
+      onPageChange={(nextPage) => setQueryState({ page: nextPage })}
+      emptyMessage="No departments yet."
+      loading={showLoadingSkeleton}
+    />
   )
 }
 

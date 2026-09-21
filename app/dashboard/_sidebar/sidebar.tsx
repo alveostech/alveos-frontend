@@ -7,6 +7,7 @@ import { useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 
 export const Sidebar = () => {
   const { loading, user, memberships, activeOrganizationId } = useSession()
@@ -20,13 +21,7 @@ export const Sidebar = () => {
         data-collapsed={collapsed}
         className="sidebar flex shrink-0 flex-col gap-2 border-r border-black/8 p-4 dark:border-white/[.145]"
       >
-        {showLoadingSkeleton &&
-          Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-8 animate-pulse rounded bg-black/5 dark:bg-white/10"
-            />
-          ))}
+        {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
       </aside>
     )
   }

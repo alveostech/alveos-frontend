@@ -1,22 +1,21 @@
+import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { OrganizationSwitcher } from "./organization-switcher"
 import { LogoutButton } from "./logout-button"
 
-export default function DashboardPage() {
+export default function Page() {
   return (
-    <div className="flex flex-col flex-1 bg-zinc-50 font-sans dark:bg-black">
-      <header className="flex items-center justify-between border-b border-black/8 px-8 py-4 dark:border-white/[.145]">
-        <h1 className="text-lg font-semibold tracking-tight text-black dark:text-zinc-50">
-          Dashboard
-        </h1>
-        <div className="flex items-center gap-3">
+    <DashboardPage
+      title="Dashboard"
+      headerActions={
+        <>
           <OrganizationSwitcher />
           <LogoutButton />
-        </div>
-      </header>
-
-      <main className="flex flex-1 items-center justify-center">
+        </>
+      }
+    >
+      <div className="flex flex-1 items-center justify-center">
         <p className="text-sm text-zinc-500">Nothing here yet.</p>
-      </main>
-    </div>
+      </div>
+    </DashboardPage>
   )
 }

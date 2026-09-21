@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useSession } from "@/app/_providers/session-provider"
+import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { ORGANIZATION_TABS } from "./_tabs/tab-items"
 
 const OrganizationLayout = ({
@@ -32,11 +33,9 @@ const OrganizationLayout = ({
   }
 
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
-      <header className="border-b border-black/8 px-8 pt-4 dark:border-white/[.145]">
-        <h1 className="text-lg font-semibold tracking-tight text-black dark:text-zinc-50">
-          Organization
-        </h1>
+    <DashboardPage
+      title="Organization"
+      headerBottom={
         <nav className="mt-4 -mb-px flex gap-1">
           {ORGANIZATION_TABS.map((tab) => {
             const active =
@@ -57,10 +56,10 @@ const OrganizationLayout = ({
             )
           })}
         </nav>
-      </header>
-
-      <main className="flex-1 p-8">{children}</main>
-    </div>
+      }
+    >
+      {children}
+    </DashboardPage>
   )
 }
 
