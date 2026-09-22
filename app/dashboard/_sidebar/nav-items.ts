@@ -4,6 +4,10 @@ import {
   Settings,
   CreditCard,
   Wrench,
+  CircleAlert,
+  BookOpen,
+  ChartLine,
+  Puzzle,
   type LucideIcon,
 } from "lucide-react"
 import type { GlobalRole, OrgRole } from "@/app/_types/session"
@@ -18,15 +22,39 @@ export type NavItem = {
 
 // Mock items — replace with real destinations once the corresponding pages exist.
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Home", href: "/dashboard", icon: LayoutDashboard },
   {
-    label: "Organization",
+    label: "Issues",
+    href: "/dashboard/issues",
+    icon: CircleAlert,
+    allowedOrgRoles: ["ADMIN", "MEMBER"],
+  },
+  {
+    label: "Knowledge base",
+    href: "/dashboard/knowledge-base",
+    icon: BookOpen,
+    allowedOrgRoles: ["ADMIN", "MEMBER"],
+  },
+  {
+    label: "Insights",
+    href: "/dashboard/insights",
+    icon: ChartLine,
+    allowedOrgRoles: ["ADMIN", "MEMBER"],
+  },
+  {
+    label: "Plugins",
+    href: "/dashboard/plugins",
+    icon: Puzzle,
+    allowedOrgRoles: ["ADMIN", "MEMBER"],
+  },
+  {
+    label: "Organisation",
     href: "/dashboard/organization",
     icon: Building2,
     allowedOrgRoles: ["ADMIN"],
   },
   {
-    label: "Organization settings",
+    label: "Organisation settings",
     href: "/dashboard/settings",
     icon: Settings,
     allowedOrgRoles: ["ADMIN"],
