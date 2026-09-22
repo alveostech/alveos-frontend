@@ -1,6 +1,10 @@
 import {
-  LayoutDashboard,
+  House,
+  CircleDot,
   Building2,
+  BookOpen,
+  ChartLine,
+  Puzzle,
   Settings,
   CreditCard,
   Wrench,
@@ -16,14 +20,42 @@ export type NavItem = {
   allowedOrgRoles?: OrgRole[]
 }
 
-// Mock items — replace with real destinations once the corresponding pages exist.
+// Entries with no `allowed*Roles` are visible to everyone. The member-facing
+// product surface (Issues, Knowledge base, Insights, Plugins) is scoped to
+// ["MEMBER"] on purpose: an admin reaches it through the Admin/Member toggle in
+// the sidebar, not by having every member entry duplicated in their own nav.
+// The last three are still mock destinations — the pages don't exist yet.
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Home", href: "/dashboard", icon: House },
+  {
+    label: "Issues",
+    href: "/dashboard/issues",
+    icon: CircleDot,
+    allowedOrgRoles: ["MEMBER"],
+  },
   {
     label: "Organization",
     href: "/dashboard/organization",
     icon: Building2,
     allowedOrgRoles: ["ADMIN"],
+  },
+  {
+    label: "Knowledge base",
+    href: "/dashboard/knowledge-base",
+    icon: BookOpen,
+    allowedOrgRoles: ["MEMBER"],
+  },
+  {
+    label: "Insights",
+    href: "/dashboard/insights",
+    icon: ChartLine,
+    allowedOrgRoles: ["MEMBER"],
+  },
+  {
+    label: "Plugins",
+    href: "/dashboard/plugins",
+    icon: Puzzle,
+    allowedOrgRoles: ["MEMBER"],
   },
   {
     label: "Organization settings",

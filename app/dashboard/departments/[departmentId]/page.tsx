@@ -10,7 +10,7 @@ import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_compone
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import type { DepartmentSchema, DepartmentUserPublicSchema } from "@/sdk/api"
-import type { OrganizationMembership } from "@/app/_types/session"
+import type { OrganizationMembership, OrgRole } from "@/app/_types/session"
 
 type ListDepartmentUsersSorter = Parameters<
   typeof client.departments.listDepartmentUsers
@@ -48,15 +48,18 @@ const columns: TableColumn<DepartmentUserPublicSchema>[] = [
 // this data (for a future team-directory view), so admin access is
 // enforced here rather than by narrowing that shared endpoint. Resolved
 // directly from the current user's own session membership data — no need
-// to fetch the department's member list just to answer this.
+// to fetch the department's member list just to answer this. `orgRole` is
+// passed in rather than read off `membership` so the caller can hand over the
+// effective role (see the member-preview mode) instead of the stored one.
 const isAuthorized = (
   department: DepartmentSchema,
   membership: OrganizationMembership | undefined,
+  orgRole: OrgRole | undefined,
 ): boolean => {
   if (!membership) {
     return false
   }
-  if (membership.role === "ADMIN") {
+  if (orgRole === "ADMIN") {
     return true
   }
   return membership.departmentUsers.some(
@@ -71,7 +74,7 @@ const DepartmentPage = ({
   const { departmentId } = use(params)
   const targetDepartmentId = Number(departmentId)
   const router = useRouter()
-  const { loading: sessionLoading, memberships } = useSession()
+  const { loading: sessionLoading, memberships, activeOrganizationId, viewAsMember } = useSession()
   const [{ page, sorter }, setQueryState] = useTableQueryState()
 
   const [loadingDepartment, setLoadingDepartment] = useState(true)
@@ -122,11 +125,19 @@ const DepartmentPage = ({
     ? memberships.find((m) => m.organizationId === department.organizationId)
     : undefined
 
+  // The member preview is scoped to the organization it was started in, and it
+  // only suppresses the organization-admin shortcut: being admin of this
+  // department is a role a plain member can legitimately hold, so it keeps
+  // granting access even while previewing.
+  const previewingThisOrganization =
+    viewAsMember && department?.organizationId === activeOrganizationId
+  const orgRole = previewingThisOrganization ? "MEMBER" : membership?.role
+
   const authorized =
     !loading &&
     !denied &&
     department !== null &&
-    isAuthorized(department, membership)
+    isAuthorized(department, membership, orgRole)
 
   useEffect(() => {
     if (!loading && (denied || !authorized)) {

@@ -6,6 +6,7 @@ import { Button } from "@/app/_components/button/Button"
 import { Input } from "@/app/_components/input/Input"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { Checkbox } from "@/app/_components/input/Checkbox"
+import { Toggle } from "@/app/_components/input/Toggle"
 import { Radio } from "@/app/_components/input/Radio"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
@@ -118,6 +119,31 @@ export const UIKitGallery = () => {
           <Checkbox id="checkbox-error" label="With error" error="You must accept this." />
           <Checkbox id="checkbox-disabled" label="Disabled" disabled />
           <Checkbox id="checkbox-disabled-checked" label="Disabled, checked" disabled defaultChecked />
+        </div>
+      </Section>
+
+      <Section title="Toggle">
+        <div className="flex flex-col gap-4">
+          <Toggle id="toggle-default" label="Default toggle" />
+          <Toggle id="toggle-checked" label="On by default" defaultChecked />
+          <Toggle id="toggle-caption" label="With caption" caption="Helper text below the toggle." />
+          <Toggle id="toggle-error" label="With error" error="This setting could not be saved." />
+          <Toggle id="toggle-disabled" label="Disabled" disabled />
+          <Toggle id="toggle-disabled-checked" label="Disabled, on" disabled defaultChecked />
+        </div>
+
+        <SubHeading>With labels inside</SubHeading>
+        <div className="flex flex-col items-start gap-4">
+          <Toggle id="toggle-labels" offLabel="Admin" onLabel="Member" />
+          <Toggle id="toggle-labels-checked" offLabel="Admin" onLabel="Member" defaultChecked />
+          <Toggle
+            id="toggle-labels-label"
+            label="Role view"
+            offLabel="Admin"
+            onLabel="Member"
+            caption="Both wordings stay visible; the thumb marks the active one."
+          />
+          <Toggle id="toggle-labels-disabled" offLabel="Admin" onLabel="Member" disabled />
         </div>
       </Section>
 

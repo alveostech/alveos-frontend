@@ -10,14 +10,14 @@ import { ORGANIZATION_TABS } from "./_tabs/tab-items"
 const OrganizationLayout = ({
   children,
 }: LayoutProps<"/dashboard/organization">) => {
-  const { loading, memberships, activeOrganizationId } = useSession()
+  const { loading, effectiveOrgRole } = useSession()
   const router = useRouter()
   const pathname = usePathname()
 
-  const activeMembership = memberships.find(
-    (m) => m.organizationId === activeOrganizationId,
-  )
-  const isOrgAdmin = activeMembership?.role === "ADMIN"
+  // Deliberately the effective role, not the real one: an admin who turns on
+  // "view as member" gets bounced out of this section exactly like a member
+  // would be, which is the point of the preview.
+  const isOrgAdmin = effectiveOrgRole === "ADMIN"
   const denied = !loading && !isOrgAdmin
 
   useEffect(() => {

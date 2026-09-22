@@ -2,15 +2,24 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react"
 import { useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { Toggle } from "@/app/_components/input/Toggle"
+import { Button } from "@/app/_components/button/Button"
 
 export const Sidebar = () => {
-  const { loading, user, memberships, activeOrganizationId } = useSession()
+  const {
+    loading,
+    user,
+    activeMembership,
+    viewAsMember,
+    setViewAsMember,
+    effectiveOrgRole,
+  } = useSession()
   const { collapsed, toggleCollapsed } = useSidebarCollapsed()
   const pathname = usePathname()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
@@ -26,11 +35,13 @@ export const Sidebar = () => {
     )
   }
 
-  const activeMembership = memberships.find(
-    (m) => m.organizationId === activeOrganizationId,
-  )
+  // Nav visibility follows the *effective* role, so an admin previewing the
+  // member view actually loses the admin entries instead of just being told so.
+  const items = getVisibleNavItems(user?.role, effectiveOrgRole)
 
-  const items = getVisibleNavItems(user?.role, activeMembership?.role)
+  // Only an admin has something to preview — a member switching "to admin"
+  // would only reach screens the API refuses, so the control isn't rendered.
+  const canViewAsMember = activeMembership?.role === "ADMIN"
 
   return (
     <aside
@@ -39,6 +50,32 @@ export const Sidebar = () => {
         collapsed ? "items-center" : ""
       }`}
     >
+      {canViewAsMember && (
+        <div className="mb-2 border-b border-black/8 pb-3 dark:border-white/[.145]">
+          {collapsed ? (
+            <Button
+              variant="ghost"
+              square
+              icon={viewAsMember ? EyeOff : Eye}
+              aria-pressed={!viewAsMember}
+              title="Admin"
+              onClick={() => setViewAsMember(!viewAsMember)}
+              className="size-10"
+            />
+          ) : (
+            // "Admin" sits on the off side so the real role is the resting
+            // state and the binding stays direct: on == previewing as member.
+            <Toggle
+              id="role-view"
+              offLabel="Admin"
+              onLabel="Member"
+              checked={viewAsMember}
+              onChange={(event) => setViewAsMember(event.target.checked)}
+            />
+          )}
+        </div>
+      )}
+
       <button
         type="button"
         onClick={toggleCollapsed}

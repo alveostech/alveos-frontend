@@ -9,7 +9,7 @@ import {
 } from "react"
 import { useRouter } from "next/navigation"
 import client from "@/sdk/client"
-import type { User, OrganizationMembership } from "@/app/_types/session"
+import type { User, OrganizationMembership, OrgRole } from "@/app/_types/session"
 
 type SessionContextValue = {
   loading: boolean
@@ -17,6 +17,10 @@ type SessionContextValue = {
   memberships: OrganizationMembership[]
   activeOrganizationId: number | null
   setActiveOrganizationId: (organizationId: number) => void
+  activeMembership: OrganizationMembership | undefined
+  viewAsMember: boolean
+  setViewAsMember: (viewAsMember: boolean) => void
+  effectiveOrgRole: OrgRole | undefined
 }
 
 const STORAGE_KEY = "activeOrganizationId"
@@ -48,6 +52,7 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
   const [activeOrganizationId, setActiveOrganizationIdState] = useState<
     number | null
   >(null)
+  const [viewAsMember, setViewAsMember] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -98,7 +103,23 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
   const setActiveOrganizationId = (organizationId: number) => {
     setActiveOrganizationIdState(organizationId)
     writeStoredOrganizationId(organizationId)
+    // The role is a property of the membership, not of the user, so moving to
+    // another organization invalidates any preview started in the previous one.
+    setViewAsMember(false)
   }
+
+  const activeMembership = memberships.find(
+    (m) => m.organizationId === activeOrganizationId,
+  )
+
+  // "View as member" is a client-side preview an admin turns on to see the
+  // reduced UI a plain member gets. It can only ever downgrade an ADMIN, never
+  // upgrade a MEMBER — the API keeps enforcing the real role regardless, so a
+  // MEMBER "switching to admin" would just get 403s from every admin screen.
+  const effectiveOrgRole =
+    viewAsMember && activeMembership?.role === "ADMIN"
+      ? "MEMBER"
+      : activeMembership?.role
 
   return (
     <SessionContext.Provider
@@ -108,6 +129,10 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
         memberships,
         activeOrganizationId,
         setActiveOrganizationId,
+        activeMembership,
+        viewAsMember,
+        setViewAsMember,
+        effectiveOrgRole,
       }}
     >
       {children}
