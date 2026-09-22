@@ -9,6 +9,13 @@ import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Radio } from "@/app/_components/input/Radio"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
+import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
+
+const GALLERY_ORGANIZATIONS = [
+  { id: 1, name: "Acme Corp", role: "ADMIN" },
+  { id: 2, name: "Globex", role: "MEMBER" },
+  { id: 3, name: "Initech", role: "MEMBER" },
+]
 
 const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
   <section className="mb-14">
@@ -28,6 +35,7 @@ const SubHeading = ({ children }: { children: React.ReactNode }) => (
 export const UIKitGallery = () => {
   const [selectValue, setSelectValue] = useState<string | undefined>(undefined)
   const [radioValue, setRadioValue] = useState("a")
+  const [organizationId, setOrganizationId] = useState(1)
 
   return (
     <div className="min-h-full px-10 py-11 pr-9">
@@ -187,6 +195,47 @@ export const UIKitGallery = () => {
             ]}
           />
         </div>
+      </Section>
+
+      <Section title="Organization switcher">
+        <SubHeading>Multiple organizations</SubHeading>
+        <div className="w-60">
+          <OrganizationSwitcher
+            id="organization-switcher-multiple"
+            organizations={GALLERY_ORGANIZATIONS}
+            value={organizationId}
+            onChange={setOrganizationId}
+          />
+        </div>
+
+        <SubHeading>Single organization</SubHeading>
+        <div className="w-60">
+          <OrganizationSwitcher
+            id="organization-switcher-single"
+            organizations={GALLERY_ORGANIZATIONS.slice(0, 1)}
+            value={1}
+            onChange={() => {}}
+          />
+        </div>
+
+        <SubHeading>No organization</SubHeading>
+        <div className="w-60">
+          <OrganizationSwitcher
+            id="organization-switcher-empty"
+            organizations={[]}
+            value={null}
+            onChange={() => {}}
+          />
+        </div>
+
+        <SubHeading>Collapsed</SubHeading>
+        <OrganizationSwitcher
+          id="organization-switcher-collapsed"
+          organizations={GALLERY_ORGANIZATIONS}
+          value={organizationId}
+          onChange={setOrganizationId}
+          collapsed
+        />
       </Section>
     </div>
   )

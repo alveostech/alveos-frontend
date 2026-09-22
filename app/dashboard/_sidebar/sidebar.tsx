@@ -1,18 +1,26 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 
 export const Sidebar = () => {
-  const { loading, user, memberships, activeOrganizationId } = useSession()
+  const {
+    loading,
+    user,
+    memberships,
+    activeOrganizationId,
+    setActiveOrganizationId,
+  } = useSession()
   const { collapsed, toggleCollapsed } = useSidebarCollapsed()
   const pathname = usePathname()
+  const router = useRouter()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   if (loading) {
@@ -31,6 +39,16 @@ export const Sidebar = () => {
   )
 
   const items = getVisibleNavItems(user?.role, activeMembership?.role)
+
+  const handleOrganizationChange = (organizationId: number) => {
+    if (organizationId === activeOrganizationId) {
+      return
+    }
+    setActiveOrganizationId(organizationId)
+    // The current page may belong to the previous organization (e.g. one of
+    // its departments) or need a role the user lacks in the new one.
+    router.push("/dashboard")
+  }
 
   return (
     <aside
@@ -53,6 +71,21 @@ export const Sidebar = () => {
           <ChevronLeft className="size-5 shrink-0" />
         )}
       </button>
+
+      <div className={collapsed ? "" : "mb-2"}>
+        <OrganizationSwitcher
+          id="sidebar-organization-switcher"
+          organizations={memberships.map((m) => ({
+            id: m.organizationId,
+            name: m.organization.name,
+            role: m.role,
+          }))}
+          value={activeOrganizationId}
+          onChange={handleOrganizationChange}
+          collapsed={collapsed}
+          onCollapsedClick={toggleCollapsed}
+        />
+      </div>
 
       {items.map((item) => {
         const Icon = item.icon
