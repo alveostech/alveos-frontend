@@ -1,10 +1,13 @@
+import { useTranslations } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 
 const PluginsPage = () => {
+  const t = useTranslations()
+
   return (
-    <DashboardPage title="Plugins">
+    <DashboardPage title={t("plugins.title")}>
       <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-zinc-500">Nothing here yet.</p>
+        <p className="text-sm text-zinc-500">{t("common.nothingHereYet")}</p>
       </div>
     </DashboardPage>
   )

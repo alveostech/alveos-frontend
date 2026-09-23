@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 
@@ -16,6 +17,7 @@ export const WelcomeBanner = ({
   loading = false,
   className,
 }: WelcomeBannerProps) => {
+  const t = useTranslations("welcomeBanner")
   // Same 1s grace period the sidebar uses: a fast session fetch shouldn't flash
   // a skeleton, but a slow one shouldn't leave the banner blank either.
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
@@ -36,12 +38,12 @@ export const WelcomeBanner = ({
   return (
     <div className={`flex flex-col gap-1 ${className ?? ""}`}>
       <h2 className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50">
-        {userName ? `Welcome back, ${userName}` : "Welcome back"}
+        {userName ? t("titleWithName", { name: userName }) : t("title")}
       </h2>
       <p className="text-sm text-zinc-500 dark:text-zinc-400">
         {organizationName
-          ? `Here's what's happening at ${organizationName} today.`
-          : "Here's what's happening today."}
+          ? t("subtitleWithOrganization", { organization: organizationName })
+          : t("subtitle")}
       </p>
     </div>
   )

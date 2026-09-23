@@ -2,11 +2,13 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { Input } from "@/app/_components/input/Input"
 import { Button } from "@/app/_components/button/Button"
 
 export default function LoginPage() {
+  const t = useTranslations("login")
   const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -23,7 +25,7 @@ export default function LoginPage() {
     if (status !== 200) {
       setSubmitting(false)
       const message = (data as { message?: string }).message
-      setError(message ?? "Login failed")
+      setError(message ?? t("failed"))
       return
     }
 
@@ -36,13 +38,13 @@ export default function LoginPage() {
     <div className="flex flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex w-full max-w-sm flex-col gap-8 py-32 px-8">
         <h1 className="text-3xl font-semibold tracking-tight text-black dark:text-zinc-50">
-          Log in
+          {t("title")}
         </h1>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Input
             id="email"
-            label="Email"
+            label={t("email")}
             type="email"
             required
             value={email}
@@ -51,7 +53,7 @@ export default function LoginPage() {
 
           <Input
             id="password"
-            label="Password"
+            label={t("password")}
             type="password"
             required
             value={password}
@@ -63,7 +65,7 @@ export default function LoginPage() {
           )}
 
           <Button type="submit" loading={submitting}>
-            {submitting ? "Logging in..." : "Log in"}
+            {submitting ? t("submitting") : t("submit")}
           </Button>
         </form>
       </main>

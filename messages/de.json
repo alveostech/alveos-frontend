@@ -1,0 +1,220 @@
+{
+  "common": {
+    "nothingHereYet": "Hier gibt es noch nichts.",
+    "roles": {
+      "ADMIN": "Administrator",
+      "MEMBER": "Mitglied"
+    }
+  },
+  "sidebar": {
+    "expand": "Seitenleiste ausklappen",
+    "collapse": "Seitenleiste einklappen",
+    "nav": {
+      "home": "Startseite",
+      "issues": "Probleme",
+      "knowledgeBase": "Wissensdatenbank",
+      "insights": "Analysen",
+      "plugins": "Plugins",
+      "organization": "Organisation",
+      "organizationSettings": "Organisationseinstellungen",
+      "billing": "Abrechnung",
+      "staffTools": "Staff-Tools",
+      "alveosSettings": "Alveos-Einstellungen"
+    }
+  },
+  "userMenu": {
+    "profile": "Profil",
+    "accountSettings": "Kontoeinstellungen",
+    "logOut": "Abmelden",
+    "loggingOut": "Abmeldung läuft…"
+  },
+  "organizationSwitcher": {
+    "noOrganization": "Keine Organisation"
+  },
+  "home": {
+    "searchPlaceholder": "Tickets, Kunden, Verträge, Artikel suchen…",
+    "titleFallback": "Dashboard",
+    "stats": {
+      "assignedToMe": "Mir zugewiesen",
+      "vsYesterday": "ggü. gestern",
+      "awaitingReply": "Warten auf Antwort",
+      "oldestWaiting": "längste Wartezeit <mono>{duration}</mono>",
+      "slaAtRisk": "SLA gefährdet",
+      "firstBreachIn": "erster Verstoß in <mono>{duration}</mono>",
+      "resolvedToday": "Heute gelöst",
+      "vsShiftAverage": "ggü. Schichtdurchschnitt"
+    },
+    "urgent": {
+      "title": "Braucht deine Aufmerksamkeit",
+      "empty": "Gerade nichts Dringendes."
+    },
+    "recent": {
+      "title": "Zuletzt angesehen",
+      "empty": "Du hast noch kein Ticket geöffnet.",
+      "allTickets": "Alle Tickets"
+    },
+    "assistant": {
+      "suggestions": {
+        "urgent": "Dringende Tickets von heute zusammenfassen",
+        "sla": "Wem droht ein SLA-Verstoß",
+        "knowledgeBase": "Einen Wissensdatenbank-Artikel entwerfen",
+        "errors502": "Warum 502-Fehler zugenommen haben"
+      },
+      "typedAnswer": "Der Assistent ist noch nicht verbunden – dieses Panel ist ein Platzhalter. Die vier vorgeschlagenen Fragen werden anhand der Tickets auf diesem Bildschirm beantwortet.",
+      "introKnowledgeBase": "Ich antworte in Sekunden auf Basis der Wissensdatenbank deiner Abteilung.",
+      "introHandover": "Wenn ein Fall eine Person braucht, übergebe ich das Gespräch an dein Team.",
+      "footnote": "{count, plural, one {# Tool verbunden} other {# Tools verbunden}} · Bei sensiblen Aktionen frage ich vorher nach"
+    },
+    "queue": {
+      "label": "Meine Warteschlange",
+      "filterLabel": "Warteschlange filtern",
+      "filters": {
+        "routed": "Dir zugewiesen",
+        "open": "Offen",
+        "waiting": "Wartend",
+        "resolved": "Gelöst",
+        "all": "Alle"
+      },
+      "sortHint": "Zugewiesene zuerst, dann nach SLA-Frist",
+      "panelLabel": "Warteschlange",
+      "empty": "Keine Tickets in dieser Ansicht.",
+      "columns": {
+        "ticket": "Ticket",
+        "subject": "Betreff",
+        "category": "KI-Kategorie",
+        "priority": "Priorität",
+        "sla": "SLA",
+        "status": "Status",
+        "updated": "Aktualisiert"
+      },
+      "newChip": "Neu",
+      "uncategorised": "Nicht kategorisiert",
+      "routedByTriage": "Dir von der Triage zugewiesen",
+      "takeIt": "Übernehmen",
+      "reassign": "Neu zuweisen",
+      "summary": "{visible} von {total} in dieser Ansicht · {assigned, plural, one {# zugewiesenes Ticket} other {# zugewiesene Tickets}}",
+      "seeLess": "Weniger anzeigen",
+      "seeMore": "Mehr anzeigen ({count})"
+    },
+    "tickets": {
+      "ticket": "Ticket",
+      "newMessages": "{count, plural, one {# neue Nachricht} other {# neue Nachrichten}}",
+      "routedToYou": "Dir zugewiesen",
+      "slaBreached": "SLA verletzt",
+      "slaAtRisk": "SLA gefährdet",
+      "priority": {
+        "urgent": "Dringend",
+        "high": "Hoch",
+        "medium": "Mittel",
+        "low": "Niedrig"
+      },
+      "status": {
+        "new": "Zu übernehmen",
+        "open": "Offen",
+        "waiting": "Wartet auf Kunden",
+        "resolved": "Gelöst"
+      }
+    }
+  },
+  "login": {
+    "title": "Anmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "submitting": "Anmeldung läuft...",
+    "failed": "Anmeldung fehlgeschlagen"
+  },
+  "issues": {
+    "title": "Probleme"
+  },
+  "insights": {
+    "title": "Analysen"
+  },
+  "knowledgeBase": {
+    "title": "Wissensdatenbank"
+  },
+  "plugins": {
+    "title": "Plugins"
+  },
+  "members": {
+    "columns": {
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "status": "Status",
+      "joined": "Beigetreten"
+    },
+    "status": {
+      "active": "Aktiv",
+      "blocked": "Gesperrt"
+    }
+  },
+  "organization": {
+    "title": "Organisation",
+    "tabs": {
+      "users": "Benutzer",
+      "departments": "Abteilungen"
+    },
+    "users": {
+      "empty": "Noch keine Benutzer.",
+      "loadError": "Benutzer konnten nicht geladen werden."
+    },
+    "departments": {
+      "columns": {
+        "name": "Name",
+        "created": "Erstellt"
+      },
+      "empty": "Noch keine Abteilungen.",
+      "loadError": "Abteilungen konnten nicht geladen werden."
+    }
+  },
+  "department": {
+    "members": "Mitglieder",
+    "empty": "Noch keine Mitglieder."
+  },
+  "assistantPanel": {
+    "title": "Assistent",
+    "suggestionsLabel": "Frag zum Beispiel",
+    "youAsked": "Deine Frage: <highlight>{question}</highlight>",
+    "answering": "Antwort wird erstellt",
+    "askSomethingElse": "Etwas anderes fragen",
+    "placeholder": "Nachricht schreiben…",
+    "inputLabel": "Nachricht an den Assistenten schreiben",
+    "send": "Senden"
+  },
+  "breadcrumb": {
+    "label": "Brotkrümelnavigation"
+  },
+  "localeSwitcher": {
+    "label": "Sprache"
+  },
+  "recordPanel": {
+    "empty": "Hier gibt es nichts anzuzeigen.",
+    "showLess": "Weniger anzeigen",
+    "showMore": "Mehr anzeigen ({count})"
+  },
+  "searchBar": {
+    "placeholder": "Suchen…"
+  },
+  "select": {
+    "placeholder": "Auswählen…"
+  },
+  "slaIndicator": {
+    "overdue": "{duration} überfällig",
+    "dueIn": "in {duration}",
+    "minutes": "{minutes}m",
+    "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "table": {
+    "empty": "Noch keine Daten.",
+    "range": "{from}-{to} von {total}",
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "welcomeBanner": {
+    "title": "Willkommen zurück",
+    "titleWithName": "Willkommen zurück, {name}",
+    "subtitle": "Das passiert heute.",
+    "subtitleWithOrganization": "Das passiert heute bei {organization}."
+  }
+}

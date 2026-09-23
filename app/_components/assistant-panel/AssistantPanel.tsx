@@ -2,6 +2,7 @@
 
 import { FormEvent, ReactNode, useState } from "react"
 import { Sparkles, ArrowRight } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 export type AssistantSuggestion = {
   id: string
@@ -35,9 +36,9 @@ type AssistantPanelProps = {
 }
 
 export const AssistantPanel = ({
-  title = "Assistant",
+  title,
   intro,
-  suggestionsLabel = "Try asking",
+  suggestionsLabel,
   suggestions,
   exchange,
   thinking = false,
@@ -48,7 +49,9 @@ export const AssistantPanel = ({
   members,
   className,
 }: AssistantPanelProps) => {
+  const t = useTranslations("assistantPanel")
   const [draft, setDraft] = useState("")
+  const panelTitle = title ?? t("title")
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -65,14 +68,14 @@ export const AssistantPanel = ({
 
   return (
     <section
-      aria-label={title}
+      aria-label={panelTitle}
       className={`flex flex-col overflow-hidden rounded-lg border border-white/[.08] bg-zinc-900 text-zinc-300 ${className ?? ""}`}
     >
       <header className="flex items-center gap-2 border-b border-white/[.08] px-3 py-2.5">
         <span className="grid size-6 shrink-0 place-items-center rounded-md border border-blue-400/30 bg-blue-400/15 text-blue-300">
           <Sparkles className="size-3.5" />
         </span>
-        <h2 className="flex-1 text-sm font-semibold text-white">{title}</h2>
+        <h2 className="flex-1 text-sm font-semibold text-white">{panelTitle}</h2>
         {members && (
           <div className="flex gap-1">
             {members.map((initials) => (
@@ -94,11 +97,14 @@ export const AssistantPanel = ({
       {showConversation ? (
         <div className="flex flex-col gap-2 border-t border-white/[.08] p-3" aria-live="polite">
           <p className="border-b border-white/[.08] pb-2 text-xs text-zinc-400">
-            You asked: <span className="font-medium text-white">{askedQuestion}</span>
+            {t.rich("youAsked", {
+              question: askedQuestion ?? "",
+              highlight: (chunks) => <span className="font-medium text-white">{chunks}</span>,
+            })}
           </p>
 
           {thinking ? (
-            <span className="flex h-5 items-center gap-1" aria-label="Answering">
+            <span className="flex h-5 items-center gap-1" aria-label={t("answering")}>
               {[0, 1, 2].map((dot) => (
                 <span
                   key={dot}
@@ -116,7 +122,7 @@ export const AssistantPanel = ({
                   onClick={onReset}
                   className="cursor-pointer self-start rounded border border-white/[.08] px-2 py-1 text-xs font-semibold text-blue-300 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                 >
-                  Ask something else
+                  {t("askSomethingElse")}
                 </button>
               )}
             </>
@@ -125,7 +131,7 @@ export const AssistantPanel = ({
       ) : (
         <div className="border-t border-white/[.08]">
           <p className="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
-            {suggestionsLabel}
+            {suggestionsLabel ?? t("suggestionsLabel")}
           </p>
           {suggestions.map((suggestion) => (
             <button
@@ -151,15 +157,15 @@ export const AssistantPanel = ({
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="Write a message…"
+          placeholder={t("placeholder")}
           name="assistant-message"
           autoComplete="off"
-          aria-label="Write a message to the assistant"
+          aria-label={t("inputLabel")}
           className="min-w-0 flex-1 bg-transparent py-1 text-sm text-white outline-none placeholder:text-zinc-500"
         />
         <button
           type="submit"
-          aria-label="Send"
+          aria-label={t("send")}
           className="grid size-6 shrink-0 cursor-pointer place-items-center rounded bg-blue-400 text-black transition-colors hover:bg-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
         >
           <ArrowRight className="size-3.5" />

@@ -2,6 +2,7 @@
 
 import { FormEvent, KeyboardEvent, useEffect, useSyncExternalStore } from "react"
 import { Search } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { Input, InputSize } from "@/app/_components/input/Input"
 
 // The platform never changes while the page is open, so there is nothing to
@@ -30,12 +31,14 @@ export const SearchBar = ({
   value,
   onChange,
   onSubmit,
-  placeholder = "Search…",
+  placeholder,
   size = "md",
   label,
   shortcut = true,
   className,
 }: SearchBarProps) => {
+  const t = useTranslations("searchBar")
+  const fieldPlaceholder = placeholder ?? t("placeholder")
   const isMac = useSyncExternalStore(subscribeToPlatform, readIsMac, readIsMacOnServer)
 
   useEffect(() => {
@@ -78,8 +81,8 @@ export const SearchBar = ({
         autoComplete="off"
         size={size}
         label={label}
-        aria-label={label ? undefined : placeholder}
-        placeholder={placeholder}
+        aria-label={label ? undefined : fieldPlaceholder}
+        placeholder={fieldPlaceholder}
         value={value}
         onChange={onChange ? (event) => onChange(event.target.value) : undefined}
         onKeyDown={handleKeyDown}

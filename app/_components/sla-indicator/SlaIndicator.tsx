@@ -1,4 +1,5 @@
 import { Clock } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 export type SlaState = "ok" | "risk" | "breached"
 
@@ -22,21 +23,23 @@ export const slaState = (minutes: number, riskThresholdMinutes = 120): SlaState 
   return minutes <= riskThresholdMinutes ? "risk" : "ok"
 }
 
-const formatDuration = (minutes: number): string => {
-  const hours = Math.floor(minutes / 60)
-  const rest = minutes % 60
-  if (hours === 0) {
-    return `${rest}m`
-  }
-  return `${hours}h ${String(rest).padStart(2, "0")}m`
-}
-
 export const SlaIndicator = ({ minutes, riskThresholdMinutes = 120 }: SlaIndicatorProps) => {
+  const t = useTranslations("slaIndicator")
   const state = slaState(minutes, riskThresholdMinutes)
+
+  const formatDuration = (totalMinutes: number): string => {
+    const hours = Math.floor(totalMinutes / 60)
+    const rest = totalMinutes % 60
+    if (hours === 0) {
+      return t("minutes", { minutes: rest })
+    }
+    return t("hoursMinutes", { hours, minutes: String(rest).padStart(2, "0") })
+  }
+
   const label =
     state === "breached"
-      ? `overdue ${formatDuration(Math.abs(minutes))}`
-      : `in ${formatDuration(minutes)}`
+      ? t("overdue", { duration: formatDuration(Math.abs(minutes)) })
+      : t("dueIn", { duration: formatDuration(minutes) })
 
   return (
     <span

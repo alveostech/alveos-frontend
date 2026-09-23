@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ChevronsUpDown, LogOut, Settings, User } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
 
 type UserMenuProps = {
   id: string
@@ -37,6 +39,7 @@ export const UserMenu = ({
   collapsed = false,
   loggingOut = false,
 }: UserMenuProps) => {
+  const t = useTranslations("userMenu")
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -125,7 +128,7 @@ export const UserMenu = ({
             className={ITEM_CLASSES}
           >
             <User className="size-4 shrink-0" />
-            Profile
+            {t("profile")}
           </Link>
 
           <Link
@@ -135,8 +138,12 @@ export const UserMenu = ({
             className={ITEM_CLASSES}
           >
             <Settings className="size-4 shrink-0" />
-            Account settings
+            {t("accountSettings")}
           </Link>
+
+          <div className="my-1 border-t border-black/8 dark:border-white/[.145]" />
+
+          <LocaleSwitcher itemClassName={ITEM_CLASSES} onChange={() => setOpen(false)} />
 
           <div className="my-1 border-t border-black/8 dark:border-white/[.145]" />
 
@@ -151,7 +158,7 @@ export const UserMenu = ({
             className={`${ITEM_CLASSES} disabled:cursor-not-allowed disabled:text-zinc-400 dark:disabled:text-zinc-600`}
           >
             <LogOut className="size-4 shrink-0" />
-            {loggingOut ? "Logging out…" : "Log out"}
+            {loggingOut ? t("loggingOut") : t("logOut")}
           </button>
         </div>
       )}

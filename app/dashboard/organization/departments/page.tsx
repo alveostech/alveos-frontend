@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
+import { NUMERIC_DATE } from "@/i18n/config"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
@@ -14,34 +16,13 @@ type ListOrganizationDepartmentsSorter = Parameters<
   typeof client.departments.listOrganizationDepartments
 >[0]["sorter"]
 
-const columns: TableColumn<DepartmentSchema>[] = [
-  {
-    key: "name",
-    header: "Name",
-    sortable: true,
-    accessor: (department) => (
-      <Link
-        href={`/dashboard/departments/${department.id}`}
-        className="text-black hover:underline dark:text-zinc-50"
-      >
-        {department.name}
-      </Link>
-    ),
-  },
-  {
-    key: "creationTimestamp",
-    header: "Created",
-    sortable: true,
-    accessor: (department) =>
-      new Date(department.creationTimestamp).toLocaleDateString(),
-  },
-]
-
 const OrganizationDepartmentsPage = () => {
+  const t = useTranslations("organization.departments")
+  const format = useFormatter()
   const { activeOrganizationId } = useSession()
   const [{ page, sorter }, setQueryState] = useTableQueryState()
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(false)
   const [departments, setDepartments] = useState<DepartmentSchema[]>([])
   const [pagination, setPagination] = useState<TablePagination | null>(null)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
@@ -56,7 +37,7 @@ const OrganizationDepartmentsPage = () => {
     void Promise.resolve()
       .then(() => {
         setLoading(true)
-        setError(null)
+        setError(false)
         return client.departments.listOrganizationDepartments({
           handler: { targetOrganizationId: activeOrganizationId },
           page,
@@ -68,7 +49,7 @@ const OrganizationDepartmentsPage = () => {
           return
         }
         if (status !== 200) {
-          setError("Failed to load departments.")
+          setError(true)
           return
         }
         setDepartments(data.items)
@@ -85,12 +66,35 @@ const OrganizationDepartmentsPage = () => {
     }
   }, [activeOrganizationId, page, sorter])
 
+  const columns: TableColumn<DepartmentSchema>[] = [
+    {
+      key: "name",
+      header: t("columns.name"),
+      sortable: true,
+      accessor: (department) => (
+        <Link
+          href={`/dashboard/departments/${department.id}`}
+          className="text-black hover:underline dark:text-zinc-50"
+        >
+          {department.name}
+        </Link>
+      ),
+    },
+    {
+      key: "creationTimestamp",
+      header: t("columns.created"),
+      sortable: true,
+      accessor: (department) =>
+        format.dateTime(new Date(department.creationTimestamp), NUMERIC_DATE),
+    },
+  ]
+
   if (loading && pagination === null) {
     return showLoadingSkeleton ? <Skeleton count={4} /> : null
   }
 
   if (error) {
-    return <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+    return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
   }
 
   return (
@@ -102,7 +106,7 @@ const OrganizationDepartmentsPage = () => {
       onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
       pagination={pagination ?? undefined}
       onPageChange={(nextPage) => setQueryState({ page: nextPage })}
-      emptyMessage="No departments yet."
+      emptyMessage={t("empty")}
       loading={showLoadingSkeleton}
     />
   )

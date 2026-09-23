@@ -10,10 +10,11 @@ import {
   Puzzle,
   type LucideIcon,
 } from "lucide-react"
+import type { Messages } from "next-intl"
 import type { GlobalRole, OrgRole } from "@/app/_types/session"
 
 export type NavItem = {
-  label: string
+  labelKey: keyof Messages["sidebar"]["nav"]
   href: string
   icon: LucideIcon
   allowedGlobalRoles?: GlobalRole[]
@@ -22,51 +23,51 @@ export type NavItem = {
 
 // Mock items — replace with real destinations once the corresponding pages exist.
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/dashboard", icon: House },
+  { labelKey: "home", href: "/dashboard", icon: House },
   {
-    label: "Issues",
+    labelKey: "issues",
     href: "/dashboard/issues",
     icon: CircleAlert,
     allowedOrgRoles: ["ADMIN", "MEMBER"],
   },
   {
-    label: "Knowledge base",
+    labelKey: "knowledgeBase",
     href: "/dashboard/knowledge-base",
     icon: BookOpen,
     allowedOrgRoles: ["ADMIN", "MEMBER"],
   },
   {
-    label: "Insights",
+    labelKey: "insights",
     href: "/dashboard/insights",
     icon: ChartLine,
     allowedOrgRoles: ["ADMIN", "MEMBER"],
   },
   {
-    label: "Plugins",
+    labelKey: "plugins",
     href: "/dashboard/plugins",
     icon: Puzzle,
     allowedOrgRoles: ["ADMIN", "MEMBER"],
   },
   {
-    label: "Organisation",
+    labelKey: "organization",
     href: "/dashboard/organization",
     icon: Building2,
     allowedOrgRoles: ["ADMIN"],
   },
   {
-    label: "Organisation settings",
+    labelKey: "organizationSettings",
     href: "/dashboard/organization/settings",
     icon: Settings,
     allowedOrgRoles: ["ADMIN"],
   },
   {
-    label: "Billing",
+    labelKey: "billing",
     href: "/dashboard/billing",
     icon: CreditCard,
     allowedOrgRoles: ["ADMIN"],
   },
   {
-    label: "Staff tools",
+    labelKey: "staffTools",
     href: "/dashboard/staff",
     icon: Wrench,
     allowedGlobalRoles: ["STAFF"],
@@ -75,7 +76,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 // Pinned to the bottom of the sidebar, just above the user menu.
 export const BOTTOM_NAV_ITEMS: NavItem[] = [
-  { label: "Alveos settings", href: "/dashboard/settings", icon: Settings },
+  { labelKey: "alveosSettings", href: "/dashboard/settings", icon: Settings },
 ]
 
 export const getVisibleNavItems = (

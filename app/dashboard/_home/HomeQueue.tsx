@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { useTranslations } from "next-intl"
 import { Table, TableColumn, TableSorter } from "@/app/_components/table/Table"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { Chip } from "@/app/_components/chip/Chip"
@@ -11,25 +12,11 @@ import { MOCK_TICKETS, Ticket, TicketPriority, TicketStatus } from "./tickets"
 
 type QueueFilter = "routed" | "open" | "waiting" | "resolved" | "all"
 
-const PRIORITY_LABELS: Record<TicketPriority, string> = {
-  urgent: "Urgent",
-  high: "High",
-  medium: "Medium",
-  low: "Low",
-}
-
 const PRIORITY_TONES: Record<TicketPriority, StatusDotTone> = {
   urgent: "danger",
   high: "warning",
   medium: "muted",
   low: "muted",
-}
-
-const STATUS_LABELS: Record<TicketStatus, string> = {
-  new: "To take",
-  open: "Open",
-  waiting: "Waiting on customer",
-  resolved: "Resolved",
 }
 
 const STATUS_TONES: Record<TicketStatus, StatusDotTone> = {
@@ -62,6 +49,8 @@ const matchesFilter = (ticket: Ticket, filter: QueueFilter): boolean => {
 }
 
 export const HomeQueue = () => {
+  const t = useTranslations("home.queue")
+  const tTickets = useTranslations("home.tickets")
   const [tickets, setTickets] = useState<Ticket[]>(MOCK_TICKETS)
   const [filter, setFilter] = useState<QueueFilter>("open")
   const [sorter, setSorter] = useState<TableSorter>("sla")
@@ -121,24 +110,24 @@ export const HomeQueue = () => {
   const columns: TableColumn<Ticket>[] = [
     {
       key: "id",
-      header: "Ticket",
+      header: t("columns.ticket"),
       accessor: (ticket) => (
         <span className="font-mono text-xs whitespace-nowrap">#{ticket.id}</span>
       ),
     },
     {
       key: "subject",
-      header: "Subject",
+      header: t("columns.subject"),
       accessor: (ticket) => (
         <div className="flex min-w-[260px] flex-col gap-0.5">
           <span className="flex items-center gap-2 font-medium text-black dark:text-zinc-50">
-            {isRouted(ticket) && <Chip tone="solid">New</Chip>}
+            {isRouted(ticket) && <Chip tone="solid">{t("newChip")}</Chip>}
             {ticket.subject}
           </span>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
             {ticket.unreadMessages && (
               <span className="font-semibold text-blue-700 dark:text-blue-400">
-                {ticket.unreadMessages} new messages ·{" "}
+                {tTickets("newMessages", { count: ticket.unreadMessages })} ·{" "}
               </span>
             )}
             {[ticket.requester, ticket.account, ticket.accountTier]
@@ -150,7 +139,7 @@ export const HomeQueue = () => {
     },
     {
       key: "category",
-      header: "AI category",
+      header: t("columns.category"),
       accessor: (ticket) =>
         ticket.category ? (
           <Chip
@@ -160,34 +149,38 @@ export const HomeQueue = () => {
             {ticket.category.label}
           </Chip>
         ) : (
-          <span className="text-xs text-zinc-400 italic dark:text-zinc-600">Uncategorised</span>
+          <span className="text-xs text-zinc-400 italic dark:text-zinc-600">
+            {t("uncategorised")}
+          </span>
         ),
     },
     {
       key: "priority",
-      header: "Priority",
+      header: t("columns.priority"),
       accessor: (ticket) => (
         <StatusDot shape="square" tone={PRIORITY_TONES[ticket.priority]}>
-          {PRIORITY_LABELS[ticket.priority]}
+          {tTickets(`priority.${ticket.priority}`)}
         </StatusDot>
       ),
     },
     {
       key: "sla",
-      header: "SLA",
+      header: t("columns.sla"),
       sortable: true,
       accessor: (ticket) => <SlaIndicator minutes={ticket.slaMinutes} />,
     },
     {
       key: "status",
-      header: "Status",
+      header: t("columns.status"),
       accessor: (ticket) => (
-        <StatusDot tone={STATUS_TONES[ticket.status]}>{STATUS_LABELS[ticket.status]}</StatusDot>
+        <StatusDot tone={STATUS_TONES[ticket.status]}>
+          {tTickets(`status.${ticket.status}`)}
+        </StatusDot>
       ),
     },
     {
       key: "updated",
-      header: "Updated",
+      header: t("columns.updated"),
       accessor: (ticket) => (
         <span className="text-xs whitespace-nowrap text-zinc-500 dark:text-zinc-400">
           {ticket.updatedLabel}
@@ -198,32 +191,30 @@ export const HomeQueue = () => {
 
   return (
     <section
-      aria-label="My queue"
+      aria-label={t("label")}
       className="overflow-hidden rounded-lg border border-black/8 bg-white dark:border-white/[.145] dark:bg-white/[.03]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/8 px-3 dark:border-white/[.145]">
         <FilterTabs
-          label="Filter the queue"
+          label={t("filterLabel")}
           value={filter}
           onChange={changeFilter}
           controls="queue-panel"
           items={[
-            { value: "routed", label: "Routed to you", count: counts.routed },
-            { value: "open", label: "Open", count: counts.open },
-            { value: "waiting", label: "Waiting", count: counts.waiting },
-            { value: "resolved", label: "Resolved", count: counts.resolved },
-            { value: "all", label: "All", count: counts.all },
+            { value: "routed", label: t("filters.routed"), count: counts.routed },
+            { value: "open", label: t("filters.open"), count: counts.open },
+            { value: "waiting", label: t("filters.waiting"), count: counts.waiting },
+            { value: "resolved", label: t("filters.resolved"), count: counts.resolved },
+            { value: "all", label: t("filters.all"), count: counts.all },
           ]}
         />
-        <span className="text-xs text-zinc-500 dark:text-zinc-400">
-          Routed first, then by SLA deadline
-        </span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("sortHint")}</span>
       </div>
 
       <div
         id="queue-panel"
         role="tabpanel"
-        aria-label="Queue"
+        aria-label={t("panelLabel")}
         tabIndex={0}
         className="overflow-x-auto px-3"
       >
@@ -233,7 +224,7 @@ export const HomeQueue = () => {
           rowKey={(ticket) => ticket.id}
           sorter={sorter}
           onSortChange={setSorter}
-          emptyMessage="No tickets in this view."
+          emptyMessage={t("empty")}
           selectedRowKey={selectedId}
           onRowClick={(ticket) => setSelectedId(ticket.id)}
           rowAppearance={(ticket) => ({
@@ -250,7 +241,7 @@ export const HomeQueue = () => {
               <div className="flex flex-wrap items-start gap-3 rounded border border-black/8 border-l-2 border-l-blue-600 bg-white p-2.5 dark:border-white/[.145] dark:border-l-blue-500 dark:bg-black">
                 <div className="min-w-[240px] flex-1">
                   <span className="block text-[10px] font-semibold tracking-wider text-blue-700 uppercase dark:text-blue-400">
-                    Routed to you by triage
+                    {t("routedByTriage")}
                   </span>
                   <span className="text-xs text-zinc-600 dark:text-zinc-400">
                     {ticket.routingReason}
@@ -258,10 +249,10 @@ export const HomeQueue = () => {
                 </div>
                 <div className="flex shrink-0 gap-2">
                   <Button size="sm" onClick={() => acceptTicket(ticket.id)}>
-                    Take it
+                    {t("takeIt")}
                   </Button>
                   <Button size="sm" variant="secondary" onClick={() => reassignTicket(ticket.id)}>
-                    Reassign
+                    {t("reassign")}
                   </Button>
                 </div>
               </div>
@@ -272,8 +263,11 @@ export const HomeQueue = () => {
 
       <div className="flex items-center justify-between gap-3 border-t border-black/8 px-3 py-2 text-xs text-zinc-500 dark:border-white/[.145] dark:text-zinc-400">
         <span>
-          Showing {visibleRows.length} of {rows.length} in this view · {tickets.length} assigned
-          tickets
+          {t("summary", {
+            visible: visibleRows.length,
+            total: rows.length,
+            assigned: tickets.length,
+          })}
         </span>
         {rows.length > COLLAPSED_ROWS && (
           <button
@@ -281,7 +275,7 @@ export const HomeQueue = () => {
             onClick={() => setExpanded((current) => !current)}
             className="cursor-pointer rounded px-2 py-1 font-medium text-black transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-50 dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50"
           >
-            {expanded ? "See less" : `See more (${rows.length - COLLAPSED_ROWS})`}
+            {expanded ? t("seeLess") : t("seeMore", { count: rows.length - COLLAPSED_ROWS })}
           </button>
         )}
       </div>

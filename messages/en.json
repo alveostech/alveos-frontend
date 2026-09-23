@@ -1,0 +1,220 @@
+{
+  "common": {
+    "nothingHereYet": "Nothing here yet.",
+    "roles": {
+      "ADMIN": "Admin",
+      "MEMBER": "Member"
+    }
+  },
+  "sidebar": {
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar",
+    "nav": {
+      "home": "Home",
+      "issues": "Issues",
+      "knowledgeBase": "Knowledge base",
+      "insights": "Insights",
+      "plugins": "Plugins",
+      "organization": "Organisation",
+      "organizationSettings": "Organisation settings",
+      "billing": "Billing",
+      "staffTools": "Staff tools",
+      "alveosSettings": "Alveos settings"
+    }
+  },
+  "userMenu": {
+    "profile": "Profile",
+    "accountSettings": "Account settings",
+    "logOut": "Log out",
+    "loggingOut": "Logging out…"
+  },
+  "organizationSwitcher": {
+    "noOrganization": "No organization"
+  },
+  "home": {
+    "searchPlaceholder": "Search tickets, customers, contracts, articles…",
+    "titleFallback": "Dashboard",
+    "stats": {
+      "assignedToMe": "Assigned to me",
+      "vsYesterday": "vs yesterday",
+      "awaitingReply": "Awaiting reply",
+      "oldestWaiting": "oldest waiting <mono>{duration}</mono>",
+      "slaAtRisk": "SLA at risk",
+      "firstBreachIn": "first breach in <mono>{duration}</mono>",
+      "resolvedToday": "Resolved today",
+      "vsShiftAverage": "vs shift average"
+    },
+    "urgent": {
+      "title": "Needs your attention",
+      "empty": "Nothing urgent right now."
+    },
+    "recent": {
+      "title": "Recently visited",
+      "empty": "You have not opened any ticket yet.",
+      "allTickets": "All tickets"
+    },
+    "assistant": {
+      "suggestions": {
+        "urgent": "Summarise today's urgent tickets",
+        "sla": "Who is at risk of breaching SLA",
+        "knowledgeBase": "Draft a knowledge base article",
+        "errors502": "Why have 502 errors gone up"
+      },
+      "typedAnswer": "The assistant is not connected yet — this panel is a placeholder. The four suggested questions answer from the tickets on this screen.",
+      "introKnowledgeBase": "I answer in seconds from your department's knowledge base.",
+      "introHandover": "If a case needs a person, I hand the conversation over to your team.",
+      "footnote": "{count, plural, one {# tool connected} other {# tools connected}} · I ask before anything sensitive"
+    },
+    "queue": {
+      "label": "My queue",
+      "filterLabel": "Filter the queue",
+      "filters": {
+        "routed": "Routed to you",
+        "open": "Open",
+        "waiting": "Waiting",
+        "resolved": "Resolved",
+        "all": "All"
+      },
+      "sortHint": "Routed first, then by SLA deadline",
+      "panelLabel": "Queue",
+      "empty": "No tickets in this view.",
+      "columns": {
+        "ticket": "Ticket",
+        "subject": "Subject",
+        "category": "AI category",
+        "priority": "Priority",
+        "sla": "SLA",
+        "status": "Status",
+        "updated": "Updated"
+      },
+      "newChip": "New",
+      "uncategorised": "Uncategorised",
+      "routedByTriage": "Routed to you by triage",
+      "takeIt": "Take it",
+      "reassign": "Reassign",
+      "summary": "Showing {visible} of {total} in this view · {assigned, plural, one {# assigned ticket} other {# assigned tickets}}",
+      "seeLess": "See less",
+      "seeMore": "See more ({count})"
+    },
+    "tickets": {
+      "ticket": "Ticket",
+      "newMessages": "{count, plural, one {# new message} other {# new messages}}",
+      "routedToYou": "Routed to you",
+      "slaBreached": "SLA breached",
+      "slaAtRisk": "SLA at risk",
+      "priority": {
+        "urgent": "Urgent",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "status": {
+        "new": "To take",
+        "open": "Open",
+        "waiting": "Waiting on customer",
+        "resolved": "Resolved"
+      }
+    }
+  },
+  "login": {
+    "title": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Log in",
+    "submitting": "Logging in...",
+    "failed": "Login failed"
+  },
+  "issues": {
+    "title": "Issues"
+  },
+  "insights": {
+    "title": "Insights"
+  },
+  "knowledgeBase": {
+    "title": "Knowledge base"
+  },
+  "plugins": {
+    "title": "Plugins"
+  },
+  "members": {
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined"
+    },
+    "status": {
+      "active": "Active",
+      "blocked": "Blocked"
+    }
+  },
+  "organization": {
+    "title": "Organization",
+    "tabs": {
+      "users": "Users",
+      "departments": "Departments"
+    },
+    "users": {
+      "empty": "No users yet.",
+      "loadError": "Failed to load users."
+    },
+    "departments": {
+      "columns": {
+        "name": "Name",
+        "created": "Created"
+      },
+      "empty": "No departments yet.",
+      "loadError": "Failed to load departments."
+    }
+  },
+  "department": {
+    "members": "Members",
+    "empty": "No members yet."
+  },
+  "assistantPanel": {
+    "title": "Assistant",
+    "suggestionsLabel": "Try asking",
+    "youAsked": "You asked: <highlight>{question}</highlight>",
+    "answering": "Answering",
+    "askSomethingElse": "Ask something else",
+    "placeholder": "Write a message…",
+    "inputLabel": "Write a message to the assistant",
+    "send": "Send"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "localeSwitcher": {
+    "label": "Language"
+  },
+  "recordPanel": {
+    "empty": "Nothing to show here.",
+    "showLess": "Show less",
+    "showMore": "Show more ({count})"
+  },
+  "searchBar": {
+    "placeholder": "Search…"
+  },
+  "select": {
+    "placeholder": "Select…"
+  },
+  "slaIndicator": {
+    "overdue": "overdue {duration}",
+    "dueIn": "in {duration}",
+    "minutes": "{minutes}m",
+    "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "table": {
+    "empty": "No data yet.",
+    "range": "{from}-{to} of {total}",
+    "previous": "Prev",
+    "next": "Next"
+  },
+  "welcomeBanner": {
+    "title": "Welcome back",
+    "titleWithName": "Welcome back, {name}",
+    "subtitle": "Here's what's happening today.",
+    "subtitleWithOrganization": "Here's what's happening at {organization} today."
+  }
+}

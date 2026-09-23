@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useSession } from "@/app/_providers/session-provider"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { ORGANIZATION_TABS } from "./_tabs/tab-items"
@@ -10,6 +11,7 @@ import { ORGANIZATION_TABS } from "./_tabs/tab-items"
 const OrganizationLayout = ({
   children,
 }: LayoutProps<"/dashboard/organization">) => {
+  const t = useTranslations("organization")
   const { loading, memberships, activeOrganizationId } = useSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -34,7 +36,7 @@ const OrganizationLayout = ({
 
   return (
     <DashboardPage
-      title="Organization"
+      title={t("title")}
       headerBottom={
         <nav className="mt-4 -mb-px flex gap-1">
           {ORGANIZATION_TABS.map((tab) => {
@@ -51,7 +53,7 @@ const OrganizationLayout = ({
                     : "border-transparent text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
                 }`}
               >
-                {tab.label}
+                {t(`tabs.${tab.labelKey}`)}
               </Link>
             )
           })}

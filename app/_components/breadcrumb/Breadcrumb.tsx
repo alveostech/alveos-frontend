@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 export type BreadcrumbItem = {
   href: string
@@ -11,8 +12,10 @@ type BreadcrumbProps = {
 }
 
 export const Breadcrumb = ({ items }: BreadcrumbProps) => {
+  const t = useTranslations("breadcrumb")
+
   return (
-    <nav aria-label="Breadcrumb" className="max-w-full truncate">
+    <nav aria-label={t("label")}className="max-w-full truncate">
       <ol className="flex items-center gap-1 truncate text-xs text-zinc-500 dark:text-zinc-400">
         {items.map((item, index) => {
           const isLast = index === items.length - 1

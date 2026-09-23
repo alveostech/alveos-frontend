@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react"
 import Link from "next/link"
 import { ExternalLink, type LucideIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 
@@ -88,10 +89,11 @@ export const RecordPanel = ({
   tabs,
   panelId,
   columns = 1,
-  emptyMessage = "Nothing to show here.",
+  emptyMessage,
   loading = false,
   className,
 }: RecordPanelProps) => {
+  const t = useTranslations("recordPanel")
   const [expanded, setExpanded] = useState(false)
   // Same 1s grace period as the stat cards and the sidebar.
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
@@ -121,7 +123,7 @@ export const RecordPanel = ({
           role={tabs ? "tabpanel" : undefined}
           className="px-3 py-6 text-center text-sm text-zinc-500 dark:text-zinc-400"
         >
-          {emptyMessage}
+          {emptyMessage ?? t("empty")}
         </p>
       ) : (
         <ul
@@ -173,7 +175,7 @@ export const RecordPanel = ({
             aria-controls={panelId}
             className="cursor-pointer rounded px-2 py-1 text-xs font-medium text-black transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-50 dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50"
           >
-            {expanded ? "Show less" : `Show more (${hiddenCount})`}
+            {expanded ? t("showLess") : t("showMore", { count: hiddenCount })}
           </button>
         </div>
       )}

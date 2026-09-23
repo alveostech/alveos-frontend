@@ -1,4 +1,5 @@
 import { Fragment } from "react"
+import { useTranslations } from "next-intl"
 
 export type TableColumn<Row> = {
   key: string
@@ -93,15 +94,17 @@ export const Table = <Row,>({
   onSortChange,
   pagination,
   onPageChange,
-  emptyMessage = "No data yet.",
+  emptyMessage,
   loading = false,
   rowDetail,
   rowAppearance,
   onRowClick,
   selectedRowKey,
 }: TableProps<Row>) => {
+  const t = useTranslations("table")
+
   if (data.length === 0) {
-    return <p className="text-sm text-zinc-500">{emptyMessage}</p>
+    return <p className="text-sm text-zinc-500">{emptyMessage ?? t("empty")}</p>
   }
 
   return (
@@ -209,9 +212,11 @@ export const Table = <Row,>({
       {pagination && pagination.totalPages > 1 && (
         <div className="flex items-center justify-between text-xs text-zinc-500">
           <span>
-            {(pagination.page - 1) * pagination.nItems + 1}-
-            {Math.min(pagination.page * pagination.nItems, pagination.totalItems)}{" "}
-            of {pagination.totalItems}
+            {t("range", {
+              from: (pagination.page - 1) * pagination.nItems + 1,
+              to: Math.min(pagination.page * pagination.nItems, pagination.totalItems),
+              total: pagination.totalItems,
+            })}
           </span>
           <div className="flex gap-2">
             <button
@@ -220,7 +225,7 @@ export const Table = <Row,>({
               onClick={() => onPageChange?.(pagination.page - 1)}
               className="rounded px-2 py-1 hover:bg-black/5 disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-white/10"
             >
-              Prev
+              {t("previous")}
             </button>
             <button
               type="button"
@@ -228,7 +233,7 @@ export const Table = <Row,>({
               onClick={() => onPageChange?.(pagination.page + 1)}
               className="rounded px-2 py-1 hover:bg-black/5 disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-white/10"
             >
-              Next
+              {t("next")}
             </button>
           </div>
         </div>

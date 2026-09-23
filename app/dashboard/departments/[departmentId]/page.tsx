@@ -2,7 +2,9 @@
 
 import { use, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
+import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
+import { NUMERIC_DATE } from "@/i18n/config"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
@@ -15,33 +17,6 @@ import type { OrganizationMembership } from "@/app/_types/session"
 type ListDepartmentUsersSorter = Parameters<
   typeof client.departments.listDepartmentUsers
 >[0]["sorter"]
-
-const columns: TableColumn<DepartmentUserPublicSchema>[] = [
-  { key: "name", header: "Name", accessor: (member) => member.name, sortable: true },
-  { key: "email", header: "Email", accessor: (member) => member.email, sortable: true },
-  { key: "role", header: "Role", accessor: (member) => member.role },
-  {
-    key: "blocked",
-    header: "Status",
-    accessor: (member) => (
-      <span
-        className={
-          member.blocked
-            ? "text-red-600 dark:text-red-400"
-            : "text-zinc-600 dark:text-zinc-400"
-        }
-      >
-        {member.blocked ? "Blocked" : "Active"}
-      </span>
-    ),
-  },
-  {
-    key: "creationTimestamp",
-    header: "Joined",
-    accessor: (member) => new Date(member.creationTimestamp).toLocaleDateString(),
-    sortable: true,
-  },
-]
 
 // Accessible to department admins and organization admins only. The
 // underlying API also allows any department/organization member to read
@@ -68,6 +43,11 @@ const isAuthorized = (
 const DepartmentPage = ({
   params,
 }: PageProps<"/dashboard/departments/[departmentId]">) => {
+  const t = useTranslations("department")
+  const tMembers = useTranslations("members")
+  const tRoles = useTranslations("common.roles")
+  const tTabs = useTranslations("organization.tabs")
+  const format = useFormatter()
   const { departmentId } = use(params)
   const targetDepartmentId = Number(departmentId)
   const router = useRouter()
@@ -168,6 +148,43 @@ const DepartmentPage = ({
     }
   }, [authorized, targetDepartmentId, page, sorter])
 
+  const columns: TableColumn<DepartmentUserPublicSchema>[] = [
+    {
+      key: "name",
+      header: tMembers("columns.name"),
+      accessor: (member) => member.name,
+      sortable: true,
+    },
+    {
+      key: "email",
+      header: tMembers("columns.email"),
+      accessor: (member) => member.email,
+      sortable: true,
+    },
+    { key: "role", header: tMembers("columns.role"), accessor: (member) => tRoles(member.role) },
+    {
+      key: "blocked",
+      header: tMembers("columns.status"),
+      accessor: (member) => (
+        <span
+          className={
+            member.blocked
+              ? "text-red-600 dark:text-red-400"
+              : "text-zinc-600 dark:text-zinc-400"
+          }
+        >
+          {member.blocked ? tMembers("status.blocked") : tMembers("status.active")}
+        </span>
+      ),
+    },
+    {
+      key: "creationTimestamp",
+      header: tMembers("columns.joined"),
+      accessor: (member) => format.dateTime(new Date(member.creationTimestamp), NUMERIC_DATE),
+      sortable: true,
+    },
+  ]
+
   if (loading) {
     return (
       <div className="flex flex-1 flex-col gap-2 bg-zinc-50 p-8 font-sans dark:bg-black">
@@ -184,11 +201,11 @@ const DepartmentPage = ({
     <DashboardPage
       title={department.name}
       breadcrumbItems={[
-        { href: "/dashboard/organization/departments", label: "Departments" },
+        { href: "/dashboard/organization/departments", label: tTabs("departments") },
         { href: `/dashboard/departments/${department.id}`, label: department.name },
       ]}
     >
-      <h2 className="mb-4 text-sm font-medium text-zinc-500">Members</h2>
+      <h2 className="mb-4 text-sm font-medium text-zinc-500">{t("members")}</h2>
 
       {loadingMembers && pagination === null ? (
         showTableLoading && <Skeleton count={4} />
@@ -201,7 +218,7 @@ const DepartmentPage = ({
           onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
           pagination={pagination ?? undefined}
           onPageChange={(nextPage) => setQueryState({ page: nextPage })}
-          emptyMessage="No members yet."
+          emptyMessage={t("empty")}
           loading={showTableLoading}
         />
       )}

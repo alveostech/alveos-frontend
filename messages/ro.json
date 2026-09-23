@@ -1,0 +1,220 @@
+{
+  "common": {
+    "nothingHereYet": "Nimic aici deocamdată.",
+    "roles": {
+      "ADMIN": "Administrator",
+      "MEMBER": "Membru"
+    }
+  },
+  "sidebar": {
+    "expand": "Extinde bara laterală",
+    "collapse": "Restrânge bara laterală",
+    "nav": {
+      "home": "Acasă",
+      "issues": "Probleme",
+      "knowledgeBase": "Bază de cunoștințe",
+      "insights": "Analize",
+      "plugins": "Pluginuri",
+      "organization": "Organizație",
+      "organizationSettings": "Setări organizație",
+      "billing": "Facturare",
+      "staffTools": "Instrumente staff",
+      "alveosSettings": "Setări Alveos"
+    }
+  },
+  "userMenu": {
+    "profile": "Profil",
+    "accountSettings": "Setări cont",
+    "logOut": "Deconectare",
+    "loggingOut": "Se deconectează…"
+  },
+  "organizationSwitcher": {
+    "noOrganization": "Nicio organizație"
+  },
+  "home": {
+    "searchPlaceholder": "Caută tichete, clienți, contracte, articole…",
+    "titleFallback": "Panou de control",
+    "stats": {
+      "assignedToMe": "Atribuite mie",
+      "vsYesterday": "față de ieri",
+      "awaitingReply": "Așteaptă răspuns",
+      "oldestWaiting": "cea mai lungă așteptare <mono>{duration}</mono>",
+      "slaAtRisk": "SLA în pericol",
+      "firstBreachIn": "prima încălcare în <mono>{duration}</mono>",
+      "resolvedToday": "Rezolvate azi",
+      "vsShiftAverage": "față de media turei"
+    },
+    "urgent": {
+      "title": "Necesită atenția ta",
+      "empty": "Nimic urgent momentan."
+    },
+    "recent": {
+      "title": "Vizitate recent",
+      "empty": "Nu ai deschis încă niciun tichet.",
+      "allTickets": "Toate tichetele"
+    },
+    "assistant": {
+      "suggestions": {
+        "urgent": "Rezumă tichetele urgente de azi",
+        "sla": "Cine riscă să încalce SLA-ul",
+        "knowledgeBase": "Scrie o ciornă de articol pentru baza de cunoștințe",
+        "errors502": "De ce au crescut erorile 502"
+      },
+      "typedAnswer": "Asistentul nu este încă conectat — acest panou este doar un exemplu. Cele patru întrebări sugerate primesc răspuns pe baza tichetelor de pe acest ecran.",
+      "introKnowledgeBase": "Răspund în câteva secunde din baza de cunoștințe a departamentului tău.",
+      "introHandover": "Dacă un caz necesită o persoană, predau conversația echipei tale.",
+      "footnote": "{count, plural, one {# instrument conectat} few {# instrumente conectate} other {# de instrumente conectate}} · Cer confirmare înainte de orice acțiune sensibilă"
+    },
+    "queue": {
+      "label": "Coada mea",
+      "filterLabel": "Filtrează coada",
+      "filters": {
+        "routed": "Atribuite ție",
+        "open": "Deschise",
+        "waiting": "În așteptare",
+        "resolved": "Rezolvate",
+        "all": "Toate"
+      },
+      "sortHint": "Mai întâi cele atribuite, apoi după termenul SLA",
+      "panelLabel": "Coadă",
+      "empty": "Niciun tichet în această vizualizare.",
+      "columns": {
+        "ticket": "Tichet",
+        "subject": "Subiect",
+        "category": "Categorie AI",
+        "priority": "Prioritate",
+        "sla": "SLA",
+        "status": "Stare",
+        "updated": "Actualizat"
+      },
+      "newChip": "Nou",
+      "uncategorised": "Necategorizat",
+      "routedByTriage": "Atribuit ție de triaj",
+      "takeIt": "Preia",
+      "reassign": "Reatribuie",
+      "summary": "Se afișează {visible} din {total} în această vizualizare · {assigned, plural, one {# tichet atribuit} few {# tichete atribuite} other {# de tichete atribuite}}",
+      "seeLess": "Arată mai puțin",
+      "seeMore": "Arată mai mult ({count})"
+    },
+    "tickets": {
+      "ticket": "Tichet",
+      "newMessages": "{count, plural, one {# mesaj nou} few {# mesaje noi} other {# de mesaje noi}}",
+      "routedToYou": "Atribuit ție",
+      "slaBreached": "SLA încălcat",
+      "slaAtRisk": "SLA în pericol",
+      "priority": {
+        "urgent": "Urgentă",
+        "high": "Ridicată",
+        "medium": "Medie",
+        "low": "Scăzută"
+      },
+      "status": {
+        "new": "De preluat",
+        "open": "Deschis",
+        "waiting": "Așteaptă clientul",
+        "resolved": "Rezolvat"
+      }
+    }
+  },
+  "login": {
+    "title": "Autentificare",
+    "email": "Email",
+    "password": "Parolă",
+    "submit": "Autentifică-te",
+    "submitting": "Se autentifică...",
+    "failed": "Autentificarea a eșuat"
+  },
+  "issues": {
+    "title": "Probleme"
+  },
+  "insights": {
+    "title": "Analize"
+  },
+  "knowledgeBase": {
+    "title": "Bază de cunoștințe"
+  },
+  "plugins": {
+    "title": "Pluginuri"
+  },
+  "members": {
+    "columns": {
+      "name": "Nume",
+      "email": "Email",
+      "role": "Rol",
+      "status": "Stare",
+      "joined": "Înscris la"
+    },
+    "status": {
+      "active": "Activ",
+      "blocked": "Blocat"
+    }
+  },
+  "organization": {
+    "title": "Organizație",
+    "tabs": {
+      "users": "Utilizatori",
+      "departments": "Departamente"
+    },
+    "users": {
+      "empty": "Niciun utilizator deocamdată.",
+      "loadError": "Utilizatorii nu au putut fi încărcați."
+    },
+    "departments": {
+      "columns": {
+        "name": "Nume",
+        "created": "Creat la"
+      },
+      "empty": "Niciun departament deocamdată.",
+      "loadError": "Departamentele nu au putut fi încărcate."
+    }
+  },
+  "department": {
+    "members": "Membri",
+    "empty": "Niciun membru deocamdată."
+  },
+  "assistantPanel": {
+    "title": "Asistent",
+    "suggestionsLabel": "Încearcă să întrebi",
+    "youAsked": "Ai întrebat: <highlight>{question}</highlight>",
+    "answering": "Se răspunde",
+    "askSomethingElse": "Întreabă altceva",
+    "placeholder": "Scrie un mesaj…",
+    "inputLabel": "Scrie un mesaj asistentului",
+    "send": "Trimite"
+  },
+  "breadcrumb": {
+    "label": "Cale de navigare"
+  },
+  "localeSwitcher": {
+    "label": "Limbă"
+  },
+  "recordPanel": {
+    "empty": "Nimic de afișat aici.",
+    "showLess": "Arată mai puțin",
+    "showMore": "Arată mai mult ({count})"
+  },
+  "searchBar": {
+    "placeholder": "Caută…"
+  },
+  "select": {
+    "placeholder": "Selectează…"
+  },
+  "slaIndicator": {
+    "overdue": "depășit cu {duration}",
+    "dueIn": "în {duration}",
+    "minutes": "{minutes}m",
+    "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "table": {
+    "empty": "Nicio dată deocamdată.",
+    "range": "{from}-{to} din {total}",
+    "previous": "Înapoi",
+    "next": "Înainte"
+  },
+  "welcomeBanner": {
+    "title": "Bine ai revenit",
+    "titleWithName": "Bine ai revenit, {name}",
+    "subtitle": "Iată ce se întâmplă azi.",
+    "subtitleWithOrganization": "Iată ce se întâmplă azi la {organization}."
+  }
+}

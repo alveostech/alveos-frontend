@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { HomeTitle } from "./_home/HomeTitle"
@@ -8,6 +9,8 @@ import { HomeUrgentTickets } from "./_home/HomeUrgentTickets"
 import { HomeAssistant } from "./_home/HomeAssistant"
 
 const Page = () => {
+  const t = useTranslations("home")
+
   return (
     <DashboardPage
       title={<HomeTitle />}
@@ -16,7 +19,7 @@ const Page = () => {
           id="dashboard-search"
           size="sm"
           className="mx-auto w-full max-w-md"
-          placeholder="Search tickets, customers, contracts, articles…"
+          placeholder={t("searchPlaceholder")}
         />
       }
     >

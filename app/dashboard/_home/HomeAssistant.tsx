@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { AlignLeft, Clock, PenLine, TriangleAlert } from "lucide-react"
+import { useTranslations, type Messages } from "next-intl"
 import {
   AssistantExchange,
   AssistantPanel,
@@ -11,10 +12,13 @@ import {
 // Canned answers. The assistant is not wired to anything yet: these four
 // answer from the tickets shown on this screen, so the panel can be demoed
 // without a backend. Replace `ask` with the real call once one exists.
-const SUGGESTIONS: (AssistantSuggestion & { answer: React.ReactNode })[] = [
+const SUGGESTIONS: (Omit<AssistantSuggestion, "label"> & {
+  labelKey: keyof Messages["home"]["assistant"]["suggestions"]
+  answer: React.ReactNode
+})[] = [
   {
     id: "urgent",
-    label: "Summarise today's urgent tickets",
+    labelKey: "urgent",
     icon: <AlignLeft className="size-3.5" />,
     answer: (
       <>
@@ -28,7 +32,7 @@ const SUGGESTIONS: (AssistantSuggestion & { answer: React.ReactNode })[] = [
   },
   {
     id: "sla",
-    label: "Who is at risk of breaching SLA",
+    labelKey: "sla",
     icon: <Clock className="size-3.5" />,
     answer: (
       <>
@@ -41,7 +45,7 @@ const SUGGESTIONS: (AssistantSuggestion & { answer: React.ReactNode })[] = [
   },
   {
     id: "knowledge-base",
-    label: "Draft a knowledge base article",
+    labelKey: "knowledgeBase",
     icon: <PenLine className="size-3.5" />,
     answer: (
       <>
@@ -53,7 +57,7 @@ const SUGGESTIONS: (AssistantSuggestion & { answer: React.ReactNode })[] = [
   },
   {
     id: "502",
-    label: "Why have 502 errors gone up",
+    labelKey: "errors502",
     icon: <TriangleAlert className="size-3.5" />,
     answer: (
       <>
@@ -65,17 +69,11 @@ const SUGGESTIONS: (AssistantSuggestion & { answer: React.ReactNode })[] = [
   },
 ]
 
-const TYPED_ANSWER = (
-  <>
-    The assistant is not connected yet — this panel is a placeholder. The four suggested
-    questions answer from the tickets on this screen.
-  </>
-)
-
 /** Mock latency, so the typing indicator is visible before the answer lands. */
 const THINKING_MS = 700
 
 export const HomeAssistant = () => {
+  const t = useTranslations("home.assistant")
   const [pendingQuestion, setPendingQuestion] = useState<string | undefined>(undefined)
   const [exchange, setExchange] = useState<AssistantExchange | null>(null)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -88,7 +86,8 @@ export const HomeAssistant = () => {
     setPendingQuestion(question)
 
     const answer =
-      SUGGESTIONS.find((suggestion) => suggestion.id === suggestionId)?.answer ?? TYPED_ANSWER
+      SUGGESTIONS.find((suggestion) => suggestion.id === suggestionId)?.answer ??
+      t("typedAnswer")
 
     timeoutRef.current = setTimeout(() => {
       setExchange({ question, answer })
@@ -104,7 +103,11 @@ export const HomeAssistant = () => {
 
   return (
     <AssistantPanel
-      suggestions={SUGGESTIONS.map(({ id, label, icon }) => ({ id, label, icon }))}
+      suggestions={SUGGESTIONS.map(({ id, labelKey, icon }) => ({
+        id,
+        label: t(`suggestions.${labelKey}`),
+        icon,
+      }))}
       exchange={exchange}
       thinking={!!pendingQuestion}
       pendingQuestion={pendingQuestion}
@@ -113,11 +116,11 @@ export const HomeAssistant = () => {
       members={["MF", "GF", "LP"]}
       intro={
         <>
-          <p>I answer in seconds from your department&apos;s knowledge base.</p>
-          <p>If a case needs a person, I hand the conversation over to your team.</p>
+          <p>{t("introKnowledgeBase")}</p>
+          <p>{t("introHandover")}</p>
         </>
       }
-      footnote="6 tools connected · I ask before anything sensitive"
+      footnote={t("footnote", { count: 6 })}
     />
   )
 }

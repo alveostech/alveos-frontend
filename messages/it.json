@@ -1,0 +1,220 @@
+{
+  "common": {
+    "nothingHereYet": "Ancora niente qui.",
+    "roles": {
+      "ADMIN": "Amministratore",
+      "MEMBER": "Membro"
+    }
+  },
+  "sidebar": {
+    "expand": "Espandi barra laterale",
+    "collapse": "Comprimi barra laterale",
+    "nav": {
+      "home": "Home",
+      "issues": "Segnalazioni",
+      "knowledgeBase": "Knowledge base",
+      "insights": "Analisi",
+      "plugins": "Plugin",
+      "organization": "Organizzazione",
+      "organizationSettings": "Impostazioni organizzazione",
+      "billing": "Fatturazione",
+      "staffTools": "Strumenti staff",
+      "alveosSettings": "Impostazioni Alveos"
+    }
+  },
+  "userMenu": {
+    "profile": "Profilo",
+    "accountSettings": "Impostazioni account",
+    "logOut": "Esci",
+    "loggingOut": "Uscita in corso…"
+  },
+  "organizationSwitcher": {
+    "noOrganization": "Nessuna organizzazione"
+  },
+  "home": {
+    "searchPlaceholder": "Cerca ticket, clienti, contratti, articoli…",
+    "titleFallback": "Dashboard",
+    "stats": {
+      "assignedToMe": "Assegnati a me",
+      "vsYesterday": "rispetto a ieri",
+      "awaitingReply": "In attesa di risposta",
+      "oldestWaiting": "attesa più lunga <mono>{duration}</mono>",
+      "slaAtRisk": "SLA a rischio",
+      "firstBreachIn": "prima violazione tra <mono>{duration}</mono>",
+      "resolvedToday": "Risolti oggi",
+      "vsShiftAverage": "rispetto alla media del turno"
+    },
+    "urgent": {
+      "title": "Richiede la tua attenzione",
+      "empty": "Niente di urgente al momento."
+    },
+    "recent": {
+      "title": "Visitati di recente",
+      "empty": "Non hai ancora aperto nessun ticket.",
+      "allTickets": "Tutti i ticket"
+    },
+    "assistant": {
+      "suggestions": {
+        "urgent": "Riassumi i ticket urgenti di oggi",
+        "sla": "Chi rischia di violare lo SLA",
+        "knowledgeBase": "Scrivi una bozza di articolo per la knowledge base",
+        "errors502": "Perché sono aumentati gli errori 502"
+      },
+      "typedAnswer": "L'assistente non è ancora collegato: questo pannello è un segnaposto. Le quattro domande suggerite rispondono in base ai ticket di questa schermata.",
+      "introKnowledgeBase": "Rispondo in pochi secondi usando la knowledge base del tuo reparto.",
+      "introHandover": "Se un caso richiede una persona, passo la conversazione al tuo team.",
+      "footnote": "{count, plural, one {# strumento collegato} other {# strumenti collegati}} · Chiedo conferma prima di qualsiasi azione sensibile"
+    },
+    "queue": {
+      "label": "La mia coda",
+      "filterLabel": "Filtra la coda",
+      "filters": {
+        "routed": "Assegnati a te",
+        "open": "Aperti",
+        "waiting": "In attesa",
+        "resolved": "Risolti",
+        "all": "Tutti"
+      },
+      "sortHint": "Prima gli assegnati, poi per scadenza SLA",
+      "panelLabel": "Coda",
+      "empty": "Nessun ticket in questa vista.",
+      "columns": {
+        "ticket": "Ticket",
+        "subject": "Oggetto",
+        "category": "Categoria IA",
+        "priority": "Priorità",
+        "sla": "SLA",
+        "status": "Stato",
+        "updated": "Aggiornato"
+      },
+      "newChip": "Nuovo",
+      "uncategorised": "Non categorizzato",
+      "routedByTriage": "Assegnato a te dal triage",
+      "takeIt": "Prendi in carico",
+      "reassign": "Riassegna",
+      "summary": "Visualizzati {visible} di {total} in questa vista · {assigned, plural, one {# ticket assegnato} other {# ticket assegnati}}",
+      "seeLess": "Mostra meno",
+      "seeMore": "Mostra altri ({count})"
+    },
+    "tickets": {
+      "ticket": "Ticket",
+      "newMessages": "{count, plural, one {# nuovo messaggio} other {# nuovi messaggi}}",
+      "routedToYou": "Assegnato a te",
+      "slaBreached": "SLA violato",
+      "slaAtRisk": "SLA a rischio",
+      "priority": {
+        "urgent": "Urgente",
+        "high": "Alta",
+        "medium": "Media",
+        "low": "Bassa"
+      },
+      "status": {
+        "new": "Da prendere",
+        "open": "Aperto",
+        "waiting": "In attesa del cliente",
+        "resolved": "Risolto"
+      }
+    }
+  },
+  "login": {
+    "title": "Accedi",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Accedi",
+    "submitting": "Accesso in corso...",
+    "failed": "Accesso non riuscito"
+  },
+  "issues": {
+    "title": "Segnalazioni"
+  },
+  "insights": {
+    "title": "Analisi"
+  },
+  "knowledgeBase": {
+    "title": "Knowledge base"
+  },
+  "plugins": {
+    "title": "Plugin"
+  },
+  "members": {
+    "columns": {
+      "name": "Nome",
+      "email": "Email",
+      "role": "Ruolo",
+      "status": "Stato",
+      "joined": "Iscritto il"
+    },
+    "status": {
+      "active": "Attivo",
+      "blocked": "Bloccato"
+    }
+  },
+  "organization": {
+    "title": "Organizzazione",
+    "tabs": {
+      "users": "Utenti",
+      "departments": "Reparti"
+    },
+    "users": {
+      "empty": "Ancora nessun utente.",
+      "loadError": "Impossibile caricare gli utenti."
+    },
+    "departments": {
+      "columns": {
+        "name": "Nome",
+        "created": "Creato il"
+      },
+      "empty": "Ancora nessun reparto.",
+      "loadError": "Impossibile caricare i reparti."
+    }
+  },
+  "department": {
+    "members": "Membri",
+    "empty": "Ancora nessun membro."
+  },
+  "assistantPanel": {
+    "title": "Assistente",
+    "suggestionsLabel": "Prova a chiedere",
+    "youAsked": "Hai chiesto: <highlight>{question}</highlight>",
+    "answering": "Sto rispondendo",
+    "askSomethingElse": "Chiedi altro",
+    "placeholder": "Scrivi un messaggio…",
+    "inputLabel": "Scrivi un messaggio all'assistente",
+    "send": "Invia"
+  },
+  "breadcrumb": {
+    "label": "Percorso di navigazione"
+  },
+  "localeSwitcher": {
+    "label": "Lingua"
+  },
+  "recordPanel": {
+    "empty": "Niente da mostrare.",
+    "showLess": "Mostra meno",
+    "showMore": "Mostra altri ({count})"
+  },
+  "searchBar": {
+    "placeholder": "Cerca…"
+  },
+  "select": {
+    "placeholder": "Seleziona…"
+  },
+  "slaIndicator": {
+    "overdue": "in ritardo di {duration}",
+    "dueIn": "tra {duration}",
+    "minutes": "{minutes}m",
+    "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "table": {
+    "empty": "Ancora nessun dato.",
+    "range": "{from}-{to} di {total}",
+    "previous": "Prec",
+    "next": "Succ"
+  },
+  "welcomeBanner": {
+    "title": "Ti diamo il bentornato",
+    "titleWithName": "Ti diamo il bentornato, {name}",
+    "subtitle": "Ecco cosa succede oggi.",
+    "subtitleWithOrganization": "Ecco cosa succede oggi in {organization}."
+  }
+}

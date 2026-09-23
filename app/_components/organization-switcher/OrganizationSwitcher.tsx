@@ -1,4 +1,5 @@
 import { Building2 } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { Select } from "@/app/_components/input/Select"
 
 export type OrganizationSwitcherItem = {
@@ -24,6 +25,7 @@ export const OrganizationSwitcher = ({
   collapsed = false,
   onCollapsedClick,
 }: OrganizationSwitcherProps) => {
+  const t = useTranslations("organizationSwitcher")
   const active = organizations.find((organization) => organization.id === value)
 
   if (collapsed) {
@@ -31,7 +33,7 @@ export const OrganizationSwitcher = ({
       <button
         type="button"
         onClick={onCollapsedClick}
-        title={active?.name ?? "No organization"}
+        title={active?.name ?? t("noOrganization")}
         className="flex size-10 items-center justify-center rounded text-zinc-600 hover:bg-black/5 dark:text-zinc-400 dark:hover:bg-white/10"
       >
         <Building2 className="size-5 shrink-0" />
@@ -40,7 +42,7 @@ export const OrganizationSwitcher = ({
   }
 
   if (!active) {
-    return <p className="px-3 py-2 text-sm text-zinc-500">No organization</p>
+    return <p className="px-3 py-2 text-sm text-zinc-500">{t("noOrganization")}</p>
   }
 
   // Nothing to switch to: show the organization as plain text, no dropdown.

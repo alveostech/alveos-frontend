@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { BOTTOM_NAV_ITEMS, getVisibleNavItems, type NavItem } from "./nav-items"
@@ -29,7 +30,9 @@ const NavLink = ({
   pathname: string
   collapsed: boolean
 }) => {
+  const t = useTranslations("sidebar.nav")
   const Icon = item.icon
+  const label = t(item.labelKey)
   const active =
     pathname === item.href ||
     (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`))
@@ -37,7 +40,7 @@ const NavLink = ({
   return (
     <Link
       href={item.href}
-      title={collapsed ? item.label : undefined}
+      title={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
       className={`flex items-center rounded text-sm hover:bg-black/5 dark:hover:bg-white/10 ${
         collapsed ? "size-10 justify-center" : "h-10 gap-3 px-3"
@@ -48,7 +51,7 @@ const NavLink = ({
       }`}
     >
       <Icon className="size-5 shrink-0" />
-      {!collapsed && item.label}
+      {!collapsed && label}
     </Link>
   )
 }
@@ -61,6 +64,8 @@ export const Sidebar = () => {
     activeOrganizationId,
     setActiveOrganizationId,
   } = useSession()
+  const t = useTranslations("sidebar")
+  const tRoles = useTranslations("common.roles")
   const { collapsed, toggleCollapsed } = useSidebarCollapsed()
   const pathname = usePathname()
   const router = useRouter()
@@ -120,7 +125,7 @@ export const Sidebar = () => {
         <button
           type="button"
           onClick={toggleCollapsed}
-          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? t("expand") : t("collapse")}
           className="flex size-10 shrink-0 items-center justify-center rounded text-sm text-zinc-600 hover:bg-black/5 dark:text-zinc-400 dark:hover:bg-white/10"
         >
           {collapsed ? (
@@ -137,7 +142,7 @@ export const Sidebar = () => {
           organizations={memberships.map((m) => ({
             id: m.organizationId,
             name: m.organization.name,
-            role: m.role,
+            role: tRoles(m.role),
           }))}
           value={activeOrganizationId}
           onChange={handleOrganizationChange}

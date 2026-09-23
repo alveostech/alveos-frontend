@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { FieldChrome } from "./FieldChrome"
 
 export type SelectSize = "sm" | "md" | "lg"
@@ -44,12 +45,13 @@ export const Select = ({
   description,
   caption,
   error,
-  placeholder = "Select…",
+  placeholder,
   disabled,
   required,
   omitRequiredStar,
   showSelectedSubtitle = false,
 }: SelectProps) => {
+  const t = useTranslations("select")
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const hasError = !!error
@@ -105,7 +107,7 @@ export const Select = ({
           }`}
         >
           <span className={`truncate ${selected ? "text-black dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-600"}`}>
-            {selected?.label ?? placeholder}
+            {selected?.label ?? placeholder ?? t("placeholder")}
             {selected?.subtitle && showSelectedSubtitle && (
               <span className="ml-1.5 text-zinc-400 italic dark:text-zinc-600">{selected.subtitle}</span>
             )}
