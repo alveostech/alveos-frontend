@@ -1,5 +1,5 @@
 import {
-  LayoutDashboard,
+  House,
   Building2,
   Settings,
   CreditCard,
@@ -22,7 +22,7 @@ export type NavItem = {
 
 // Mock items — replace with real destinations once the corresponding pages exist.
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Home", href: "/dashboard", icon: House },
   {
     label: "Issues",
     href: "/dashboard/issues",
