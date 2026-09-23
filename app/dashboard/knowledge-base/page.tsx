@@ -1,13 +1,9 @@
-import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+"use client"
 
-const KnowledgeBasePage = () => {
-  return (
-    <DashboardPage title="Knowledge base">
-      <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-zinc-500">Nothing here yet.</p>
-      </div>
-    </DashboardPage>
-  )
+import { useSession } from "@/app/_providers/session-provider"
+import { KnowledgeBase } from "./KnowledgeBase"
+
+export default function KnowledgeBasePage() {
+  const { activeOrganizationId } = useSession()
+  return <KnowledgeBase key={activeOrganizationId} />
 }
-
-export default KnowledgeBasePage
