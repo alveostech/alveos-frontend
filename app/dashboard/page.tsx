@@ -3,7 +3,8 @@ import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { HomeTitle } from "./_home/HomeTitle"
 import { HomeWelcome } from "./_home/HomeWelcome"
 import { HomeStats } from "./_home/HomeStats"
-import { HomeQueue } from "./_home/HomeQueue"
+import { HomeRecentTickets } from "./_home/HomeRecentTickets"
+import { HomeUrgentTickets } from "./_home/HomeUrgentTickets"
 import { HomeAssistant } from "./_home/HomeAssistant"
 
 const Page = () => {
@@ -19,13 +20,18 @@ const Page = () => {
         />
       }
     >
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_330px]">
-        <div className="flex min-w-0 flex-col gap-4">
-          <HomeWelcome />
-          <HomeStats />
-          <HomeQueue />
-        </div>
-        <div className="xl:sticky xl:top-6">
+      {/* h-full so the assistant column can run to the bottom of the page. */}
+      <div className="flex h-full flex-col gap-4">
+        <HomeWelcome />
+
+        <div className="grid flex-1 gap-4 xl:grid-cols-[minmax(0,1fr)_330px]">
+          <div className="flex min-w-0 flex-col gap-4">
+            <HomeStats />
+            <div className="grid items-start gap-4 lg:grid-cols-2">
+              <HomeUrgentTickets />
+              <HomeRecentTickets />
+            </div>
+          </div>
           <HomeAssistant />
         </div>
       </div>

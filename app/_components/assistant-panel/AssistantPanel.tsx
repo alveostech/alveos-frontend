@@ -141,6 +141,9 @@ export const AssistantPanel = ({
         </div>
       )}
 
+      {/* Keeps the composer at the bottom when the panel is taller than its content. */}
+      <div className="min-h-0 flex-1" />
+
       <form
         onSubmit={handleSubmit}
         className="mx-3 mt-2 flex items-center gap-2 rounded-lg border border-white/[.08] bg-black py-1 pr-1 pl-2.5 focus-within:border-blue-400/60"
