@@ -1,7 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Trash2, ArrowRight } from "lucide-react"
+import {
+  Check,
+  Trash2,
+  ArrowRight,
+  CircleAlert,
+  BookOpen,
+  Building2,
+  Ticket as TicketIcon,
+} from "lucide-react"
 import { Button } from "@/app/_components/button/Button"
 import { Input } from "@/app/_components/input/Input"
 import { Textarea } from "@/app/_components/input/Textarea"
@@ -10,17 +18,63 @@ import { Radio } from "@/app/_components/input/Radio"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
-import { UserMenu } from "@/app/_components/user-menu/UserMenu"
-
-const GALLERY_USER = {
-  name: "Jane Cooper",
-  email: "jane.cooper@alveos.io",
-}
+import { SearchBar } from "@/app/_components/search-bar/SearchBar"
+import { WelcomeBanner } from "@/app/_components/welcome-banner/WelcomeBanner"
+import { StatCard } from "@/app/_components/stat-card/StatCard"
+import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
+import { Chip } from "@/app/_components/chip/Chip"
+import { StatusDot } from "@/app/_components/status-dot/StatusDot"
+import { SlaIndicator } from "@/app/_components/sla-indicator/SlaIndicator"
+import { AssistantPanel } from "@/app/_components/assistant-panel/AssistantPanel"
+import { RecordPanel, RecordIcon } from "@/app/_components/record-panel/RecordPanel"
 
 const GALLERY_ORGANIZATIONS = [
   { id: 1, name: "Acme Corp", role: "ADMIN" },
   { id: 2, name: "Globex", role: "MEMBER" },
   { id: 3, name: "Initech", role: "MEMBER" },
+]
+
+const GALLERY_RECORD_ITEMS = [
+  {
+    id: "ticket-48213",
+    label: "Billing webhooks stopped after the plan renewal",
+    href: "/dashboard",
+    icon: <RecordIcon icon={TicketIcon} tone="accent" label="Ticket" />,
+    context: "#48213 · Velca Group",
+    meta: "4 min ago",
+  },
+  {
+    id: "ticket-48207",
+    label: "401 error on every API call in production",
+    href: "/dashboard",
+    icon: <RecordIcon icon={CircleAlert} tone="danger" label="SLA breached" />,
+    context: "Routed to you · Kubico SRL",
+    meta: <SlaIndicator minutes={-18} />,
+  },
+  {
+    id: "customer-kubico",
+    label: "Kubico SRL",
+    href: "/dashboard",
+    icon: <RecordIcon icon={Building2} tone="warning" label="Customer" />,
+    context: "Enterprise · 4 open tickets",
+    meta: "18 min ago",
+  },
+  {
+    id: "article-401",
+    label: "Debugging 401 errors on production API keys",
+    href: "/dashboard",
+    icon: <RecordIcon icon={BookOpen} tone="success" label="Article" />,
+    context: "API integrations",
+    meta: "31 min ago",
+  },
+  {
+    id: "external-status",
+    label: "Status page",
+    href: "https://example.com",
+    icon: <RecordIcon icon={BookOpen} label="Article" />,
+    meta: "Yesterday",
+    external: true,
+  },
 ]
 
 const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
@@ -42,6 +96,9 @@ export const UIKitGallery = () => {
   const [selectValue, setSelectValue] = useState<string | undefined>(undefined)
   const [radioValue, setRadioValue] = useState("a")
   const [organizationId, setOrganizationId] = useState(1)
+  const [searchValue, setSearchValue] = useState("")
+  const [queueTab, setQueueTab] = useState("open")
+  const [recentTab, setRecentTab] = useState("all")
 
   return (
     <div className="min-h-full px-10 py-11 pr-9">
@@ -203,6 +260,159 @@ export const UIKitGallery = () => {
         </div>
       </Section>
 
+      <Section title="Search bar">
+        <SubHeading>With keyboard shortcut</SubHeading>
+        <div className="max-w-[480px]">
+          <SearchBar
+            id="search-bar-shortcut"
+            placeholder="Cerca ticket, clienti, contratti, articoli..."
+          />
+        </div>
+
+        <SubHeading>Without keyboard shortcut</SubHeading>
+        <div className="max-w-[480px]">
+          <SearchBar id="search-bar-plain" placeholder="Search..." shortcut={false} />
+        </div>
+
+        <SubHeading>Controlled, with label</SubHeading>
+        <div className="max-w-[480px]">
+          <SearchBar
+            id="search-bar-controlled"
+            label="Search"
+            placeholder="Search..."
+            value={searchValue}
+            onChange={setSearchValue}
+          />
+        </div>
+      </Section>
+
+      <Section title="Assistant panel">
+        <div className="max-w-[330px]">
+          <AssistantPanel
+            suggestions={[
+              { id: "urgent", label: "Summarise today's urgent tickets" },
+              { id: "sla", label: "Who is at risk of breaching SLA" },
+            ]}
+            onAsk={() => {}}
+            members={["MF", "GF"]}
+            intro={<p>I answer in seconds from your department&apos;s knowledge base.</p>}
+            footnote="6 tools connected · I ask before anything sensitive"
+          />
+        </div>
+      </Section>
+
+      <Section title="Filter tabs">
+        <FilterTabs
+          label="Gallery filter tabs"
+          value={queueTab}
+          onChange={setQueueTab}
+          items={[
+            { value: "routed", label: "Routed to you", count: 3 },
+            { value: "open", label: "Open", count: 10 },
+            { value: "waiting", label: "Waiting", count: 3 },
+            { value: "all", label: "All", count: 15 },
+          ]}
+        />
+      </Section>
+
+      <Section title="Chip">
+        <div className="flex flex-wrap items-center gap-3">
+          <Chip>Billing</Chip>
+          <Chip meta="92%">API integrations</Chip>
+          <Chip tone="warning" meta="58%">Product bug</Chip>
+          <Chip tone="accent">Enterprise</Chip>
+          <Chip tone="solid">New</Chip>
+        </div>
+      </Section>
+
+      <Section title="Status dot">
+        <div className="flex flex-wrap items-center gap-4">
+          <StatusDot tone="accent">Open</StatusDot>
+          <StatusDot tone="muted">Waiting on customer</StatusDot>
+          <StatusDot tone="success">Resolved</StatusDot>
+          <StatusDot shape="square" tone="danger">Urgent</StatusDot>
+          <StatusDot shape="square" tone="warning">High</StatusDot>
+          <StatusDot shape="square" tone="muted">Medium</StatusDot>
+        </div>
+      </Section>
+
+      <Section title="SLA indicator">
+        <div className="flex flex-wrap items-center gap-4">
+          <SlaIndicator minutes={188} />
+          <SlaIndicator minutes={23} />
+          <SlaIndicator minutes={-18} />
+        </div>
+      </Section>
+
+      <Section title="Stat card">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard label="Assigned to me" value={15} delta="+3" footnote="vs yesterday" />
+          <StatCard label="Resolved today" value={9} delta="-2" deltaTone="negative" footnote="vs shift average" />
+          <StatCard
+            label="SLA at risk"
+            value={3}
+            tone="danger"
+            icon={<CircleAlert className="size-3.5 shrink-0" />}
+            footnoteTone="danger"
+            footnote="first breach in 23m"
+          />
+          <StatCard label="Awaiting reply" value={0} loading />
+        </div>
+      </Section>
+
+      <Section title="Record panel">
+        <SubHeading>One column, four rows then &quot;Show more&quot;</SubHeading>
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <RecordPanel
+            title="Recently visited"
+            panelId="gallery-record-panel"
+            items={GALLERY_RECORD_ITEMS}
+            action={<Button variant="secondary" size="sm">All tickets</Button>}
+          />
+          <RecordPanel title="Needs your attention" items={GALLERY_RECORD_ITEMS.slice(0, 3)} />
+        </div>
+
+        <SubHeading>Two columns</SubHeading>
+        <RecordPanel title="Recently visited" columns={2} maxVisible={4} items={GALLERY_RECORD_ITEMS} />
+
+        <SubHeading>With tabs</SubHeading>
+        <RecordPanel
+          title="Recently visited"
+          panelId="gallery-record-tabs-panel"
+          items={GALLERY_RECORD_ITEMS.slice(0, 2)}
+          tabs={
+            <FilterTabs
+              label="Gallery record filter"
+              value={recentTab}
+              onChange={setRecentTab}
+              controls="gallery-record-tabs-panel"
+              items={[
+                { value: "all", label: "All", count: 5 },
+                { value: "ticket", label: "Tickets", count: 2 },
+                { value: "customer", label: "Customers", count: 1 },
+              ]}
+            />
+          }
+        />
+
+        <SubHeading>Empty</SubHeading>
+        <RecordPanel title="Recently visited" items={[]} />
+
+        <SubHeading>Loading</SubHeading>
+        <RecordPanel title="Recently visited" items={[]} loading />
+      </Section>
+
+      <Section title="Welcome banner">
+        <SubHeading>Loaded</SubHeading>
+        <WelcomeBanner userName="Markis" organizationName="Renella" />
+
+        <SubHeading>Loading</SubHeading>
+        <WelcomeBanner loading />
+
+        <SubHeading>Without names</SubHeading>
+        <WelcomeBanner />
+      </Section>
+
       <Section title="Organization switcher">
         <SubHeading>Multiple organizations</SubHeading>
         <div className="w-60">
@@ -240,44 +450,6 @@ export const UIKitGallery = () => {
           organizations={GALLERY_ORGANIZATIONS}
           value={organizationId}
           onChange={setOrganizationId}
-          collapsed
-        />
-      </Section>
-
-      <Section title="User menu">
-        <SubHeading>Expanded</SubHeading>
-        <div className="w-56">
-          <UserMenu
-            id="user-menu-expanded"
-            name={GALLERY_USER.name}
-            email={GALLERY_USER.email}
-            profileHref="/dashboard/profile"
-            accountSettingsHref="/dashboard/account-settings"
-            onLogout={() => {}}
-          />
-        </div>
-
-        <SubHeading>Logging out</SubHeading>
-        <div className="w-56">
-          <UserMenu
-            id="user-menu-logging-out"
-            name={GALLERY_USER.name}
-            email={GALLERY_USER.email}
-            profileHref="/dashboard/profile"
-            accountSettingsHref="/dashboard/account-settings"
-            onLogout={() => {}}
-            loggingOut
-          />
-        </div>
-
-        <SubHeading>Collapsed</SubHeading>
-        <UserMenu
-          id="user-menu-collapsed"
-          name={GALLERY_USER.name}
-          email={GALLERY_USER.email}
-          profileHref="/dashboard/profile"
-          accountSettingsHref="/dashboard/account-settings"
-          onLogout={() => {}}
           collapsed
         />
       </Section>
