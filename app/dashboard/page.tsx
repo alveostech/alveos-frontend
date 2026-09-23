@@ -20,11 +20,11 @@ const Page = () => {
         />
       }
     >
-      {/* h-full so the assistant column can run to the bottom of the page. */}
-      <div className="flex h-full flex-col gap-4">
+      {/* flex-1 so the assistant column can run to the bottom of the page. */}
+      <div className="flex flex-1 flex-col gap-4">
         <HomeWelcome />
 
-        <div className="grid flex-1 gap-4 xl:grid-cols-[minmax(0,1fr)_330px]">
+        <div className="grid gap-4 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_330px]">
           <div className="flex min-w-0 flex-col gap-4">
             <HomeStats />
             <div className="grid items-start gap-4 lg:grid-cols-2">

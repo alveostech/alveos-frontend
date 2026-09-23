@@ -44,7 +44,8 @@ export const DashboardPage = ({
         {headerBottom}
       </header>
 
-      <main className="flex-1 p-8">{children}</main>
+      {/* A flex column, so content that asks for `flex-1` fills the page height. */}
+      <main className="flex flex-1 flex-col p-8">{children}</main>
     </div>
   )
 }
