@@ -131,7 +131,70 @@
     "title": "Analisi"
   },
   "knowledgeBase": {
-    "title": "Knowledge base"
+    "title": "Knowledge base",
+    "newKnowledge": "Nuovo contenuto",
+    "intro": "Uno spazio condiviso per le conoscenze del tuo team.",
+    "previewNotice": "Anteprima: i contenuti aggiunti sono bozze temporanee e verranno eliminati quando lasci questa pagina. L'archiviazione non è ancora collegata.",
+    "draft": "Bozza",
+    "noMatchHint": "Prova con un altro nome o una parola chiave.",
+    "announcement": "{title} aggiunto come bozza temporanea.",
+    "categories": {
+      "document": {
+        "title": "Documenti",
+        "singular": "Documento",
+        "description": "File e risorse per il tuo team.",
+        "all": "Tutti i documenti",
+        "searchLabel": "Cerca documenti",
+        "searchPlaceholder": "Cerca documenti…",
+        "empty": "Ancora nessun documento.",
+        "emptyHint": "Aggiungi il tuo primo documento per iniziare.",
+        "noMatch": "Nessun documento corrisponde alla ricerca."
+      },
+      "article": {
+        "title": "Articoli",
+        "singular": "Articolo",
+        "description": "Guide, risposte e competenze condivise.",
+        "all": "Tutti gli articoli",
+        "searchLabel": "Cerca articoli",
+        "searchPlaceholder": "Cerca articoli…",
+        "empty": "Ancora nessun articolo.",
+        "emptyHint": "Aggiungi il tuo primo articolo per iniziare.",
+        "noMatch": "Nessun articolo corrisponde alla ricerca."
+      },
+      "website": {
+        "title": "Siti web",
+        "singular": "Sito web",
+        "description": "Link utili e documentazione online.",
+        "all": "Tutti i siti web",
+        "searchLabel": "Cerca siti web",
+        "searchPlaceholder": "Cerca siti web…",
+        "empty": "Ancora nessun sito web.",
+        "emptyHint": "Aggiungi il tuo primo sito web per iniziare.",
+        "noMatch": "Nessun sito web corrisponde alla ricerca."
+      }
+    },
+    "dialog": {
+      "close": "Chiudi finestra",
+      "temporaryDraft": "{type, select, document {Bozza temporanea di documento} article {Bozza temporanea di articolo} other {Bozza temporanea di sito web}}",
+      "typeLegend": "Tipo di contenuto",
+      "documentLabel": "Documento",
+      "titleLabel": "Titolo",
+      "articleTitlePlaceholder": "es. Primi passi con Alveos",
+      "websiteTitlePlaceholder": "es. Documentazione di Alveos",
+      "articleContentLabel": "Contenuto dell'articolo",
+      "articleContentPlaceholder": "Condividi una guida, una procedura o una risposta…",
+      "websiteUrlLabel": "URL del sito web",
+      "websiteUrlPlaceholder": "https://alveos.io/docs",
+      "draftNotice": "Le bozze restano solo su questa pagina. I file non vengono caricati e i siti web non vengono ancora indicizzati.",
+      "cancel": "Annulla",
+      "addDraft": "Aggiungi bozza",
+      "documentSummary": "{size} KB · Solo file selezionato; non caricato."
+    },
+    "errors": {
+      "emptyDocument": "Scegli un documento non vuoto per continuare.",
+      "missingFields": "Compila tutti i campi per continuare.",
+      "invalidUrl": "Inserisci un URL valido che inizi con https:// o http://."
+    }
   },
   "plugins": {
     "title": "Plugin"

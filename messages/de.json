@@ -131,7 +131,70 @@
     "title": "Analysen"
   },
   "knowledgeBase": {
-    "title": "Wissensdatenbank"
+    "title": "Wissensdatenbank",
+    "newKnowledge": "Neues Wissen",
+    "intro": "Ein gemeinsamer Ort für das Wissen deines Teams.",
+    "previewNotice": "Vorschau: Hinzugefügte Inhalte sind temporäre Entwürfe und werden beim Verlassen dieser Seite gelöscht. Es ist noch kein Speicher angebunden.",
+    "draft": "Entwurf",
+    "noMatchHint": "Versuche es mit einem anderen Namen oder Stichwort.",
+    "announcement": "{title} wurde als temporärer Entwurf hinzugefügt.",
+    "categories": {
+      "document": {
+        "title": "Dokumente",
+        "singular": "Dokument",
+        "description": "Dateien und Ressourcen für dein Team.",
+        "all": "Alle Dokumente",
+        "searchLabel": "Dokumente durchsuchen",
+        "searchPlaceholder": "Dokumente durchsuchen…",
+        "empty": "Noch keine Dokumente.",
+        "emptyHint": "Füge dein erstes Dokument hinzu, um loszulegen.",
+        "noMatch": "Keine Dokumente entsprechen deiner Suche."
+      },
+      "article": {
+        "title": "Artikel",
+        "singular": "Artikel",
+        "description": "Anleitungen, Antworten und geteiltes Fachwissen.",
+        "all": "Alle Artikel",
+        "searchLabel": "Artikel durchsuchen",
+        "searchPlaceholder": "Artikel durchsuchen…",
+        "empty": "Noch keine Artikel.",
+        "emptyHint": "Füge deinen ersten Artikel hinzu, um loszulegen.",
+        "noMatch": "Keine Artikel entsprechen deiner Suche."
+      },
+      "website": {
+        "title": "Websites",
+        "singular": "Website",
+        "description": "Nützliche Links und Online-Dokumentation.",
+        "all": "Alle Websites",
+        "searchLabel": "Websites durchsuchen",
+        "searchPlaceholder": "Websites durchsuchen…",
+        "empty": "Noch keine Websites.",
+        "emptyHint": "Füge deine erste Website hinzu, um loszulegen.",
+        "noMatch": "Keine Websites entsprechen deiner Suche."
+      }
+    },
+    "dialog": {
+      "close": "Dialog schließen",
+      "temporaryDraft": "{type, select, document {Temporärer Dokumententwurf} article {Temporärer Artikelentwurf} other {Temporärer Website-Entwurf}}",
+      "typeLegend": "Art des Wissens",
+      "documentLabel": "Dokument",
+      "titleLabel": "Titel",
+      "articleTitlePlaceholder": "z. B. Erste Schritte mit Alveos",
+      "websiteTitlePlaceholder": "z. B. Alveos-Dokumentation",
+      "articleContentLabel": "Artikelinhalt",
+      "articleContentPlaceholder": "Teile eine Anleitung, einen Ablauf oder eine Antwort…",
+      "websiteUrlLabel": "Website-URL",
+      "websiteUrlPlaceholder": "https://alveos.io/docs",
+      "draftNotice": "Entwürfe bleiben nur auf dieser Seite. Dateien werden nicht hochgeladen und Websites noch nicht indexiert.",
+      "cancel": "Abbrechen",
+      "addDraft": "Entwurf hinzufügen",
+      "documentSummary": "{size} KB · Nur ausgewählt, nicht hochgeladen."
+    },
+    "errors": {
+      "emptyDocument": "Wähle ein nicht leeres Dokument aus, um fortzufahren.",
+      "missingFields": "Fülle alle Felder aus, um fortzufahren.",
+      "invalidUrl": "Gib eine gültige Website-URL ein, die mit https:// oder http:// beginnt."
+    }
   },
   "plugins": {
     "title": "Plugins"

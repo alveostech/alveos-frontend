@@ -10,36 +10,22 @@ import {
   Search,
   X,
 } from "lucide-react"
+import { useFormatter, useTranslations, type Messages } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { Button } from "@/app/_components/button/Button"
 import { Input } from "@/app/_components/input/Input"
 import { Textarea } from "@/app/_components/input/Textarea"
 
+// Labels live in `knowledgeBase.categories.<type>` — one full string per
+// category, since articles and noun genders differ across locales.
 const categories = [
-  {
-    type: "document",
-    title: "Documents",
-    singular: "Document",
-    description: "Files and resources for your team.",
-    icon: FileText,
-  },
-  {
-    type: "article",
-    title: "Articles",
-    singular: "Article",
-    description: "Guides, answers, and shared expertise.",
-    icon: NotebookPen,
-  },
-  {
-    type: "website",
-    title: "Websites",
-    singular: "Website",
-    description: "Useful links and online documentation.",
-    icon: Globe,
-  },
+  { type: "document", icon: FileText },
+  { type: "article", icon: NotebookPen },
+  { type: "website", icon: Globe },
 ] as const
 
 type KnowledgeType = (typeof categories)[number]["type"]
+type KnowledgeError = keyof Messages["knowledgeBase"]["errors"]
 type KnowledgeItem = {
   id: string
   type: KnowledgeType
@@ -48,6 +34,8 @@ type KnowledgeItem = {
 }
 
 export function KnowledgeBase() {
+  const t = useTranslations("knowledgeBase")
+  const format = useFormatter()
   const [items, setItems] = useState<KnowledgeItem[]>([])
   const [queries, setQueries] = useState<Record<KnowledgeType, string>>({
     document: "",
@@ -56,7 +44,7 @@ export function KnowledgeBase() {
   })
   const [type, setType] = useState<KnowledgeType>("document")
   const [selected, setSelected] = useState<KnowledgeItem | null>(null)
-  const [error, setError] = useState("")
+  const [error, setError] = useState<KnowledgeError | null>(null)
   const [announcement, setAnnouncement] = useState("")
   const dialog = useRef<HTMLDialogElement>(null)
   const form = useRef<HTMLFormElement>(null)
@@ -64,7 +52,7 @@ export function KnowledgeBase() {
   function openEditor(nextType: KnowledgeType = "document") {
     setType(nextType)
     setSelected(null)
-    setError("")
+    setError(null)
     form.current?.reset()
     dialog.current?.showModal()
   }
@@ -77,13 +65,15 @@ export function KnowledgeBase() {
     let content = String(data.get("content") ?? "").trim()
     if (type === "document") {
       if (!file?.size) {
-        setError("Choose a non-empty document to continue.")
+        setError("emptyDocument")
         return
       }
       title = file.name
-      content = `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(file.size / 1024)} KB · Selected file only; not uploaded.`
+      content = t("dialog.documentSummary", {
+        size: format.number(file.size / 1024, { maximumFractionDigits: 1 }),
+      })
     } else if (!title || !content) {
-      setError("Complete all fields to continue.")
+      setError("missingFields")
       return
     }
     if (type === "website") {
@@ -94,7 +84,7 @@ export function KnowledgeBase() {
         }
         content = url.href
       } catch {
-        setError("Enter a valid website URL starting with https:// or http://.")
+        setError("invalidUrl")
         return
       }
     }
@@ -103,147 +93,140 @@ export function KnowledgeBase() {
       { id: crypto.randomUUID(), type, title, content },
     ])
     setQueries((current) => ({ ...current, [type]: "" }))
-    setAnnouncement(`${title} added as a temporary draft.`)
+    setAnnouncement(t("announcement", { title }))
     dialog.current?.close()
   }
 
   return (
     <DashboardPage
-      title="Knowledge base"
+      title={t("title")}
       headerActions={
         <Button size="sm" icon={Plus} onClick={() => openEditor()}>
-          New knowledge
+          {t("newKnowledge")}
         </Button>
       }
     >
       <div className="mx-auto max-w-6xl space-y-6 text-black dark:text-zinc-50">
         <div>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            A shared home for your team’s knowledge.
+            {t("intro")}
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
-            Preview: additions are temporary drafts and will be cleared when you
-            leave this page. Storage is not connected yet.
-          </p>
+          <p className="mt-1 text-xs text-zinc-500">{t("previewNotice")}</p>
         </div>
-        {categories.map(
-          ({ type: category, title, singular, description, icon: Icon }) => {
-            const categoryItems = items.filter((item) => item.type === category)
-            const query = queries[category].trim().toLocaleLowerCase()
-            const filtered = categoryItems.filter((item) =>
-              `${item.title} ${item.content}`
-                .toLocaleLowerCase()
-                .includes(query),
-            )
-            return (
-              <section
-                key={category}
-                aria-labelledby={`${category}-heading`}
-                className="overflow-hidden rounded-xl border border-black/8 bg-white dark:border-white/[.145] dark:bg-black"
-              >
-                <div className="p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
-                        <Icon size={18} aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h2
-                          id={`${category}-heading`}
-                          className="text-sm font-semibold"
-                        >
-                          {title}
-                        </h2>
-                        <p className="mt-0.5 text-xs text-zinc-500">
-                          {description}
-                        </p>
-                      </div>
+        {categories.map(({ type: category, icon: Icon }) => {
+          const categoryItems = items.filter((item) => item.type === category)
+          const query = queries[category].trim().toLocaleLowerCase()
+          const filtered = categoryItems.filter((item) =>
+            `${item.title} ${item.content}`.toLocaleLowerCase().includes(query),
+          )
+          return (
+            <section
+              key={category}
+              aria-labelledby={`${category}-heading`}
+              className="overflow-hidden rounded-xl border border-black/8 bg-white dark:border-white/[.145] dark:bg-black"
+            >
+              <div className="p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+                      <Icon size={18} aria-hidden="true" />
                     </div>
-                    <div className="flex items-center gap-4">
-                      <span className="text-xs text-zinc-500">
-                        All {title.toLowerCase()}{" "}
-                        <span className="ml-1 tabular-nums text-black dark:text-zinc-50">
-                          ({categoryItems.length})
-                        </span>
-                      </span>
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        icon={Plus}
-                        onClick={() => openEditor(category)}
+                    <div>
+                      <h2
+                        id={`${category}-heading`}
+                        className="text-sm font-semibold"
                       >
-                        {singular}
-                      </Button>
-                    </div>
-                  </div>
-                  <div className="mt-5 max-w-2xl">
-                    <Input
-                      aria-label={`Search ${title.toLowerCase()}`}
-                      type="search"
-                      placeholder={`Search ${title.toLowerCase()}…`}
-                      prepend={<Search size={16} aria-hidden="true" />}
-                      value={queries[category]}
-                      onChange={(event) =>
-                        setQueries((current) => ({
-                          ...current,
-                          [category]: event.target.value,
-                        }))
-                      }
-                    />
-                  </div>
-                </div>
-                <div className="min-h-28 border-t border-black/8 dark:border-white/[.08]">
-                  {filtered.length ? (
-                    <ul className="divide-y divide-black/5 dark:divide-white/[.08]">
-                      {filtered.map((item) => (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelected(item)
-                              dialog.current?.showModal()
-                            }}
-                            className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-zinc-50 focus-visible:outline-2 focus-visible:-outline-offset-2 dark:hover:bg-zinc-900 sm:px-6"
-                          >
-                            <Icon
-                              size={16}
-                              className="shrink-0 text-zinc-400"
-                              aria-hidden="true"
-                            />
-                            <span className="min-w-0 flex-1 truncate text-sm">
-                              {item.title}
-                            </span>
-                            <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-500 dark:bg-zinc-900">
-                              Draft
-                            </span>
-                            <ArrowUpRight
-                              size={15}
-                              className="text-zinc-400"
-                              aria-hidden="true"
-                            />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <div className="px-6 py-7 text-center">
-                      <p className="text-sm text-zinc-500">
-                        {query
-                          ? `No ${title.toLowerCase()} match your search.`
-                          : `No ${title.toLowerCase()} yet.`}
-                      </p>
-                      <p className="mt-1 text-xs text-zinc-400">
-                        {query
-                          ? "Try another name or keyword."
-                          : `Add your first ${category} to get started.`}
+                        {t(`categories.${category}.title`)}
+                      </h2>
+                      <p className="mt-0.5 text-xs text-zinc-500">
+                        {t(`categories.${category}.description`)}
                       </p>
                     </div>
-                  )}
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="text-xs text-zinc-500">
+                      {t(`categories.${category}.all`)}{" "}
+                      <span className="ml-1 tabular-nums text-black dark:text-zinc-50">
+                        ({categoryItems.length})
+                      </span>
+                    </span>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      icon={Plus}
+                      onClick={() => openEditor(category)}
+                    >
+                      {t(`categories.${category}.singular`)}
+                    </Button>
+                  </div>
                 </div>
-              </section>
-            )
-          },
-        )}
+                <div className="mt-5 max-w-2xl">
+                  <Input
+                    aria-label={t(`categories.${category}.searchLabel`)}
+                    type="search"
+                    placeholder={t(`categories.${category}.searchPlaceholder`)}
+                    prepend={<Search size={16} aria-hidden="true" />}
+                    value={queries[category]}
+                    onChange={(event) =>
+                      setQueries((current) => ({
+                        ...current,
+                        [category]: event.target.value,
+                      }))
+                    }
+                  />
+                </div>
+              </div>
+              <div className="min-h-28 border-t border-black/8 dark:border-white/[.08]">
+                {filtered.length ? (
+                  <ul className="divide-y divide-black/5 dark:divide-white/[.08]">
+                    {filtered.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelected(item)
+                            dialog.current?.showModal()
+                          }}
+                          className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-zinc-50 focus-visible:outline-2 focus-visible:-outline-offset-2 dark:hover:bg-zinc-900 sm:px-6"
+                        >
+                          <Icon
+                            size={16}
+                            className="shrink-0 text-zinc-400"
+                            aria-hidden="true"
+                          />
+                          <span className="min-w-0 flex-1 truncate text-sm">
+                            {item.title}
+                          </span>
+                          <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-500 dark:bg-zinc-900">
+                            {t("draft")}
+                          </span>
+                          <ArrowUpRight
+                            size={15}
+                            className="text-zinc-400"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="px-6 py-7 text-center">
+                    <p className="text-sm text-zinc-500">
+                      {query
+                        ? t(`categories.${category}.noMatch`)
+                        : t(`categories.${category}.empty`)}
+                    </p>
+                    <p className="mt-1 text-xs text-zinc-400">
+                      {query
+                        ? t("noMatchHint")
+                        : t(`categories.${category}.emptyHint`)}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </section>
+          )
+        })}
         <p role="status" className="sr-only">
           {announcement}
         </p>
@@ -258,21 +241,21 @@ export function KnowledgeBase() {
             id="knowledge-dialog-title"
             className="min-w-0 break-words text-base font-semibold"
           >
-            {selected ? selected.title : "New knowledge"}
+            {selected ? selected.title : t("newKnowledge")}
           </h2>
           <Button
             variant="ghost"
             size="sm"
             square
             icon={X}
-            aria-label="Close dialog"
+            aria-label={t("dialog.close")}
             onClick={() => dialog.current?.close()}
           />
         </div>
         {selected ? (
           <div className="space-y-4">
             <p className="text-xs text-zinc-500">
-              Temporary {selected.type} draft
+              {t("dialog.temporaryDraft", { type: selected.type })}
             </p>
             {selected.type === "website" ? (
               <a
@@ -293,7 +276,7 @@ export function KnowledgeBase() {
           <form ref={form} onSubmit={addItem} className="space-y-5">
             <fieldset>
               <legend className="mb-2 text-sm font-medium">
-                Knowledge type
+                {t("dialog.typeLegend")}
               </legend>
               <div className="flex flex-wrap gap-3">
                 {categories.map((category) => (
@@ -308,11 +291,11 @@ export function KnowledgeBase() {
                       checked={type === category.type}
                       onChange={() => {
                         setType(category.type)
-                        setError("")
+                        setError(null)
                       }}
                       className="accent-black dark:accent-white"
                     />
-                    {category.singular}
+                    {t(`categories.${category.type}.singular`)}
                   </label>
                 ))}
               </div>
@@ -322,7 +305,7 @@ export function KnowledgeBase() {
                 <Input
                   id="knowledge-file"
                   name="file"
-                  label="Document"
+                  label={t("dialog.documentLabel")}
                   type="file"
                   required
                   className="h-auto py-2 file:mr-3 file:rounded file:bg-zinc-100 file:px-2 file:py-1 file:text-black"
@@ -332,11 +315,11 @@ export function KnowledgeBase() {
                   <Input
                     id="knowledge-title"
                     name="title"
-                    label="Title"
+                    label={t("dialog.titleLabel")}
                     placeholder={
                       type === "article"
-                        ? "e.g. Getting started with Alveos"
-                        : "e.g. Alveos documentation"
+                        ? t("dialog.articleTitlePlaceholder")
+                        : t("dialog.websiteTitlePlaceholder")
                     }
                     required
                     maxLength={200}
@@ -345,8 +328,8 @@ export function KnowledgeBase() {
                     <Textarea
                       id="knowledge-content"
                       name="content"
-                      label="Article content"
-                      placeholder="Share a guide, process, or answer…"
+                      label={t("dialog.articleContentLabel")}
+                      placeholder={t("dialog.articleContentPlaceholder")}
                       required
                       rows={6}
                     />
@@ -354,9 +337,9 @@ export function KnowledgeBase() {
                     <Input
                       id="knowledge-url"
                       name="content"
-                      label="Website URL"
+                      label={t("dialog.websiteUrlLabel")}
                       type="url"
-                      placeholder="https://alveos.io/docs"
+                      placeholder={t("dialog.websiteUrlPlaceholder")}
                       required
                     />
                   )}
@@ -364,15 +347,14 @@ export function KnowledgeBase() {
               )}
             </div>
             <p className="text-xs leading-5 text-zinc-500">
-              Drafts stay on this page only. Files are not uploaded and websites
-              are not indexed yet.
+              {t("dialog.draftNotice")}
             </p>
             {error && (
               <p
                 role="alert"
                 className="text-sm text-red-600 dark:text-red-400"
               >
-                {error}
+                {t(`errors.${error}`)}
               </p>
             )}
             <div className="flex justify-end gap-2 border-t border-black/8 pt-4 dark:border-white/[.145]">
@@ -380,10 +362,10 @@ export function KnowledgeBase() {
                 variant="secondary"
                 onClick={() => dialog.current?.close()}
               >
-                Cancel
+                {t("dialog.cancel")}
               </Button>
               <Button type="submit" icon={Plus}>
-                Add draft
+                {t("dialog.addDraft")}
               </Button>
             </div>
           </form>

@@ -131,7 +131,70 @@
     "title": "Insights"
   },
   "knowledgeBase": {
-    "title": "Knowledge base"
+    "title": "Knowledge base",
+    "newKnowledge": "New knowledge",
+    "intro": "A shared home for your team’s knowledge.",
+    "previewNotice": "Preview: additions are temporary drafts and will be cleared when you leave this page. Storage is not connected yet.",
+    "draft": "Draft",
+    "noMatchHint": "Try another name or keyword.",
+    "announcement": "{title} added as a temporary draft.",
+    "categories": {
+      "document": {
+        "title": "Documents",
+        "singular": "Document",
+        "description": "Files and resources for your team.",
+        "all": "All documents",
+        "searchLabel": "Search documents",
+        "searchPlaceholder": "Search documents…",
+        "empty": "No documents yet.",
+        "emptyHint": "Add your first document to get started.",
+        "noMatch": "No documents match your search."
+      },
+      "article": {
+        "title": "Articles",
+        "singular": "Article",
+        "description": "Guides, answers, and shared expertise.",
+        "all": "All articles",
+        "searchLabel": "Search articles",
+        "searchPlaceholder": "Search articles…",
+        "empty": "No articles yet.",
+        "emptyHint": "Add your first article to get started.",
+        "noMatch": "No articles match your search."
+      },
+      "website": {
+        "title": "Websites",
+        "singular": "Website",
+        "description": "Useful links and online documentation.",
+        "all": "All websites",
+        "searchLabel": "Search websites",
+        "searchPlaceholder": "Search websites…",
+        "empty": "No websites yet.",
+        "emptyHint": "Add your first website to get started.",
+        "noMatch": "No websites match your search."
+      }
+    },
+    "dialog": {
+      "close": "Close dialog",
+      "temporaryDraft": "{type, select, document {Temporary document draft} article {Temporary article draft} other {Temporary website draft}}",
+      "typeLegend": "Knowledge type",
+      "documentLabel": "Document",
+      "titleLabel": "Title",
+      "articleTitlePlaceholder": "e.g. Getting started with Alveos",
+      "websiteTitlePlaceholder": "e.g. Alveos documentation",
+      "articleContentLabel": "Article content",
+      "articleContentPlaceholder": "Share a guide, process, or answer…",
+      "websiteUrlLabel": "Website URL",
+      "websiteUrlPlaceholder": "https://alveos.io/docs",
+      "draftNotice": "Drafts stay on this page only. Files are not uploaded and websites are not indexed yet.",
+      "cancel": "Cancel",
+      "addDraft": "Add draft",
+      "documentSummary": "{size} KB · Selected file only; not uploaded."
+    },
+    "errors": {
+      "emptyDocument": "Choose a non-empty document to continue.",
+      "missingFields": "Complete all fields to continue.",
+      "invalidUrl": "Enter a valid website URL starting with https:// or http://."
+    }
   },
   "plugins": {
     "title": "Plugins"
