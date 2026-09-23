@@ -10,6 +10,7 @@ import { BOTTOM_NAV_ITEMS, getVisibleNavItems, type NavItem } from "./nav-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { Logo } from "@/app/_components/logo/Logo"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 import { UserMenu } from "@/app/_components/user-menu/UserMenu"
 
@@ -107,20 +108,28 @@ export const Sidebar = () => {
         collapsed ? "items-center" : ""
       }`}
     >
-      <button
-        type="button"
-        onClick={toggleCollapsed}
-        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        className={`flex items-center rounded text-sm text-zinc-600 hover:bg-black/5 dark:text-zinc-400 dark:hover:bg-white/10 ${
-          collapsed ? "size-10 justify-center" : "h-10 gap-3 px-3"
+      <div
+        className={`flex ${
+          collapsed
+            ? "flex-col items-center gap-1"
+            : "h-10 items-center justify-between gap-2 pl-1"
         }`}
       >
-        {collapsed ? (
-          <ChevronRight className="size-5 shrink-0" />
-        ) : (
-          <ChevronLeft className="size-5 shrink-0" />
-        )}
-      </button>
+        <Logo collapsed={collapsed} href="/dashboard" />
+
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="flex size-10 shrink-0 items-center justify-center rounded text-sm text-zinc-600 hover:bg-black/5 dark:text-zinc-400 dark:hover:bg-white/10"
+        >
+          {collapsed ? (
+            <ChevronRight className="size-5 shrink-0" />
+          ) : (
+            <ChevronLeft className="size-5 shrink-0" />
+          )}
+        </button>
+      </div>
 
       <div className={collapsed ? "" : "mb-2"}>
         <OrganizationSwitcher
