@@ -4,6 +4,8 @@ import { Breadcrumb, BreadcrumbItem } from "@/app/_components/breadcrumb/Breadcr
 type DashboardPageProps = {
   title: ReactNode
   breadcrumbItems?: BreadcrumbItem[]
+  /** Renders between the title and the actions, centred in the leftover header space — e.g. a global SearchBar. */
+  headerCenter?: ReactNode
   headerActions?: ReactNode
   /** Renders below the title row, still inside the header — e.g. a tabs nav. Supplies its own top/bottom spacing. */
   headerBottom?: ReactNode
@@ -13,6 +15,7 @@ type DashboardPageProps = {
 export const DashboardPage = ({
   title,
   breadcrumbItems,
+  headerCenter,
   headerActions,
   headerBottom,
   children,
@@ -27,10 +30,15 @@ export const DashboardPage = ({
         <div className="mb-0.5 h-4">
           {breadcrumbItems && <Breadcrumb items={breadcrumbItems} />}
         </div>
-        <div className="flex min-h-7 items-center justify-between">
+        <div className="flex min-h-7 items-center justify-between gap-4">
           <h1 className="text-base font-semibold tracking-tight text-black dark:text-zinc-50">
             {title}
           </h1>
+          {headerCenter && (
+            <div className="flex flex-1 justify-center">
+              <div className="w-full max-w-2xl">{headerCenter}</div>
+            </div>
+          )}
           {headerActions && <div className="flex items-center gap-2">{headerActions}</div>}
         </div>
         {headerBottom}

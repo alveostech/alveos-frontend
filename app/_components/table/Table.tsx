@@ -1,3 +1,5 @@
+import { Fragment } from "react"
+
 export type TableColumn<Row> = {
   key: string
   header: string
@@ -14,6 +16,12 @@ export type TablePagination = {
 
 export type TableSorter = `${"" | "-"}${string}`
 
+/** `accent` tints the whole row — e.g. a row that is waiting for a decision. */
+export type TableRowTone = "default" | "accent"
+/** Paints a coloured bar down the row's left edge, for severity. */
+export type TableRowMarker = "none" | "urgent" | "high"
+export type TableRowAppearance = { tone?: TableRowTone, marker?: TableRowMarker }
+
 type TableProps<Row> = {
   columns: TableColumn<Row>[]
   data: Row[]
@@ -24,6 +32,23 @@ type TableProps<Row> = {
   onPageChange?: (page: number) => void
   emptyMessage?: string
   loading?: boolean
+  /** Extra full-width row rendered under the row — e.g. an explanation with its own actions. */
+  rowDetail?: (row: Row) => React.ReactNode
+  rowAppearance?: (row: Row) => TableRowAppearance
+  onRowClick?: (row: Row) => void
+  /** Matched against `rowKey(row)`; the matching row is highlighted. */
+  selectedRowKey?: string | number
+}
+
+const ROW_TONE_CLASSES: Record<TableRowTone, string> = {
+  default: "",
+  accent: "bg-blue-50/70 dark:bg-blue-950/20",
+}
+
+const ROW_MARKER_CLASSES: Record<TableRowMarker, string> = {
+  none: "",
+  urgent: "shadow-[inset_3px_0_0_var(--color-red-500)]",
+  high: "shadow-[inset_3px_0_0_var(--color-amber-500)]",
 }
 
 const nextSorter = (columnKey: string, currentSorter?: TableSorter): TableSorter => {
@@ -70,6 +95,10 @@ export const Table = <Row,>({
   onPageChange,
   emptyMessage = "No data yet.",
   loading = false,
+  rowDetail,
+  rowAppearance,
+  onRowClick,
+  selectedRowKey,
 }: TableProps<Row>) => {
   if (data.length === 0) {
     return <p className="text-sm text-zinc-500">{emptyMessage}</p>
@@ -112,21 +141,68 @@ export const Table = <Row,>({
           </tr>
         </thead>
         <tbody>
-          {data.map((row) => (
-            <tr
-              key={rowKey(row)}
-              className="border-b border-black/8 last:border-0 dark:border-white/[.145]"
-            >
-              {columns.map((column) => (
-                <td
-                  key={column.key}
-                  className="py-2 pr-4 text-zinc-600 dark:text-zinc-400"
+          {data.map((row) => {
+            const key = rowKey(row)
+            const { tone = "default", marker = "none" } = rowAppearance?.(row) ?? {}
+            const selected = selectedRowKey !== undefined && selectedRowKey === key
+            const detail = rowDetail?.(row)
+
+            return (
+              <Fragment key={key}>
+                <tr
+                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  onKeyDown={
+                    onRowClick
+                      ? (event) => {
+                          // Only the row itself: Enter on a button inside a cell
+                          // must stay that button's business.
+                          if (event.target !== event.currentTarget) {
+                            return
+                          }
+                          if (event.key !== "Enter" && event.key !== " ") {
+                            return
+                          }
+                          event.preventDefault()
+                          onRowClick(row)
+                        }
+                      : undefined
+                  }
+                  tabIndex={onRowClick ? 0 : undefined}
+                  aria-current={selected ? "true" : undefined}
+                  className={`transition-colors ${detail ? "" : "border-b border-black/8 last:border-0 dark:border-white/[.145]"} ${
+                    ROW_TONE_CLASSES[tone]
+                  } ${
+                    onRowClick
+                      ? "cursor-pointer hover:bg-black/[.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:hover:bg-white/[.04] dark:focus-visible:outline-zinc-50"
+                      : ""
+                  } ${selected ? "bg-black/5 dark:bg-white/10" : ""}`}
                 >
-                  {column.accessor(row)}
-                </td>
-              ))}
-            </tr>
-          ))}
+                  {columns.map((column, columnIndex) => (
+                    <td
+                      key={column.key}
+                      className={`py-2 pr-4 text-zinc-600 dark:text-zinc-400 ${
+                        columnIndex === 0 ? ROW_MARKER_CLASSES[marker] : ""
+                      }`}
+                    >
+                      {column.accessor(row)}
+                    </td>
+                  ))}
+                </tr>
+                {detail && (
+                  <tr
+                    className={`border-b border-black/8 last:border-0 dark:border-white/[.145] ${ROW_TONE_CLASSES[tone]}`}
+                  >
+                    <td
+                      colSpan={columns.length}
+                      className={`pt-0 pb-3 pr-4 ${ROW_MARKER_CLASSES[marker]}`}
+                    >
+                      {detail}
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
+            )
+          })}
         </tbody>
       </table>
 
