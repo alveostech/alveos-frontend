@@ -10,6 +10,12 @@ import { Radio } from "@/app/_components/input/Radio"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
+import { UserMenu } from "@/app/_components/user-menu/UserMenu"
+
+const GALLERY_USER = {
+  name: "Jane Cooper",
+  email: "jane.cooper@alveos.io",
+}
 
 const GALLERY_ORGANIZATIONS = [
   { id: 1, name: "Acme Corp", role: "ADMIN" },
@@ -234,6 +240,44 @@ export const UIKitGallery = () => {
           organizations={GALLERY_ORGANIZATIONS}
           value={organizationId}
           onChange={setOrganizationId}
+          collapsed
+        />
+      </Section>
+
+      <Section title="User menu">
+        <SubHeading>Expanded</SubHeading>
+        <div className="w-56">
+          <UserMenu
+            id="user-menu-expanded"
+            name={GALLERY_USER.name}
+            email={GALLERY_USER.email}
+            profileHref="/dashboard/profile"
+            accountSettingsHref="/dashboard/account-settings"
+            onLogout={() => {}}
+          />
+        </div>
+
+        <SubHeading>Logging out</SubHeading>
+        <div className="w-56">
+          <UserMenu
+            id="user-menu-logging-out"
+            name={GALLERY_USER.name}
+            email={GALLERY_USER.email}
+            profileHref="/dashboard/profile"
+            accountSettingsHref="/dashboard/account-settings"
+            onLogout={() => {}}
+            loggingOut
+          />
+        </div>
+
+        <SubHeading>Collapsed</SubHeading>
+        <UserMenu
+          id="user-menu-collapsed"
+          name={GALLERY_USER.name}
+          email={GALLERY_USER.email}
+          profileHref="/dashboard/profile"
+          accountSettingsHref="/dashboard/account-settings"
+          onLogout={() => {}}
           collapsed
         />
       </Section>
