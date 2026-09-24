@@ -132,68 +132,102 @@
   },
   "knowledgeBase": {
     "title": "Knowledge base",
-    "newKnowledge": "New knowledge",
-    "intro": "A shared home for your team’s knowledge.",
-    "previewNotice": "Preview: additions are temporary drafts and will be cleared when you leave this page. Storage is not connected yet.",
-    "draft": "Draft",
-    "noMatchHint": "Try another name or keyword.",
-    "announcement": "{title} added as a temporary draft.",
-    "categories": {
-      "document": {
-        "title": "Documents",
-        "singular": "Document",
-        "description": "Files and resources for your team.",
-        "all": "All documents",
-        "searchLabel": "Search documents",
-        "searchPlaceholder": "Search documents…",
-        "empty": "No documents yet.",
-        "emptyHint": "Add your first document to get started.",
-        "noMatch": "No documents match your search."
-      },
-      "article": {
-        "title": "Articles",
-        "singular": "Article",
-        "description": "Guides, answers, and shared expertise.",
-        "all": "All articles",
-        "searchLabel": "Search articles",
-        "searchPlaceholder": "Search articles…",
-        "empty": "No articles yet.",
-        "emptyHint": "Add your first article to get started.",
-        "noMatch": "No articles match your search."
-      },
-      "website": {
-        "title": "Websites",
-        "singular": "Website",
-        "description": "Useful links and online documentation.",
-        "all": "All websites",
-        "searchLabel": "Search websites",
-        "searchPlaceholder": "Search websites…",
-        "empty": "No websites yet.",
-        "emptyHint": "Add your first website to get started.",
-        "noMatch": "No websites match your search."
-      }
+    "intro": "A shared home for your team’s knowledge. Organization content is visible to everyone; each department’s content only to its members.",
+    "previewNotice": "Preview: the content is sample data, and your changes are lost when you reload the page."
+  },
+  "knowledgeExplorer": {
+    "treeLabel": "Organization knowledge",
+    "departmentsHeading": "Departments",
+    "visibility": {
+      "organization": "Visible to everyone in {name}",
+      "department": "Visible only to members of {name}"
     },
-    "dialog": {
-      "close": "Close dialog",
-      "temporaryDraft": "{type, select, document {Temporary document draft} article {Temporary article draft} other {Temporary website draft}}",
-      "typeLegend": "Knowledge type",
-      "documentLabel": "Document",
-      "titleLabel": "Title",
-      "articleTitlePlaceholder": "e.g. Getting started with Alveos",
-      "websiteTitlePlaceholder": "e.g. Alveos documentation",
-      "articleContentLabel": "Article content",
-      "articleContentPlaceholder": "Share a guide, process, or answer…",
-      "websiteUrlLabel": "Website URL",
-      "websiteUrlPlaceholder": "https://alveos.io/docs",
-      "draftNotice": "Drafts stay on this page only. Files are not uploaded and websites are not indexed yet.",
+    "readOnly": "Read only",
+    "searchLabel": "Search all knowledge",
+    "searchPlaceholder": "Search all knowledge…",
+    "searchResults": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "noResults": "Nothing matches “{query}”.",
+    "new": "New",
+    "newItems": {
+      "folder": "Folder",
+      "article": "Article",
+      "document": "Document",
+      "website": "Website"
+    },
+    "types": {
+      "folder": "Folder",
+      "article": "Article",
+      "document": "Document",
+      "website": "Website"
+    },
+    "columns": {
+      "name": "Name",
+      "location": "Location",
+      "type": "Type",
+      "updated": "Updated",
+      "author": "Author"
+    },
+    "actions": {
+      "label": "Actions for {name}",
+      "edit": "Edit",
+      "rename": "Rename",
+      "delete": "Delete"
+    },
+    "emptyFolder": "This folder is empty",
+    "emptyFolderHint": "Use New to add a folder, an article, a document, or a website.",
+    "emptyFolderReadOnly": "Nothing has been added here yet.",
+    "close": "Close",
+    "cancel": "Cancel",
+    "announcement": {
+      "created": "{name} created.",
+      "updated": "{name} updated.",
+      "deleted": "{name} deleted."
+    },
+    "folderModal": {
+      "newTitle": "New folder",
+      "renameTitle": "Rename folder",
+      "nameLabel": "Name",
+      "namePlaceholder": "e.g. Onboarding",
+      "create": "Create folder",
+      "rename": "Rename",
+      "nameRequired": "Enter a name.",
+      "nameTaken": "A folder with this name already exists here."
+    },
+    "deleteModal": {
+      "title": "Delete “{name}”?",
+      "withContents": "Everything inside it is deleted too: {folders, plural, one {# folder} other {# folders}} and {items, plural, one {# item} other {# items}}. This can’t be undone.",
+      "permanent": "This can’t be undone.",
       "cancel": "Cancel",
-      "addDraft": "Add draft",
-      "documentSummary": "{size} KB · Selected file only; not uploaded."
+      "confirm": "Delete"
+    },
+    "articleDrawer": {
+      "newTitle": "New article",
+      "editTitle": "Edit article",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. Getting started with Alveos",
+      "contentLabel": "Content",
+      "contentPlaceholder": "Share a guide, process, or answer…",
+      "create": "Create article",
+      "save": "Save changes"
+    },
+    "documentModal": {
+      "title": "Upload document",
+      "fileLabel": "File",
+      "submit": "Add document"
+    },
+    "websiteModal": {
+      "title": "Add website",
+      "titleLabel": "Name",
+      "titlePlaceholder": "e.g. Alveos documentation",
+      "urlLabel": "URL",
+      "urlPlaceholder": "https://alveos.io/docs",
+      "submit": "Add website"
     },
     "errors": {
-      "emptyDocument": "Choose a non-empty document to continue.",
-      "missingFields": "Complete all fields to continue.",
-      "invalidUrl": "Enter a valid website URL starting with https:// or http://."
+      "titleRequired": "Enter a title.",
+      "contentRequired": "Write some content.",
+      "emptyDocument": "Choose a non-empty file.",
+      "invalidUrl": "Enter a valid URL starting with https:// or http://."
     }
   },
   "plugins": {
@@ -233,7 +267,13 @@
   },
   "department": {
     "members": "Members",
-    "empty": "No members yet."
+    "empty": "No members yet.",
+    "tabs": {
+      "members": "Members",
+      "knowledge": "Knowledge"
+    },
+    "organizationKnowledge": "Organization knowledge",
+    "organizationKnowledgeHint": "Shared with every department"
   },
   "assistantPanel": {
     "title": "Assistant",
@@ -267,6 +307,16 @@
     "dueIn": "in {duration}",
     "minutes": "{minutes}m",
     "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "dialog": {
+    "close": "Close"
+  },
+  "markdownEditor": {
+    "modeLabel": "Editor mode",
+    "write": "Write",
+    "preview": "Preview",
+    "hint": "Markdown supported: **bold**, _italic_, # headings, lists, links and tables.",
+    "empty": "Nothing to preview yet."
   },
   "table": {
     "empty": "No data yet.",

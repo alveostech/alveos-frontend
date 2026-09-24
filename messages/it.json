@@ -132,67 +132,101 @@
   },
   "knowledgeBase": {
     "title": "Knowledge base",
-    "newKnowledge": "Nuovo contenuto",
-    "intro": "Uno spazio condiviso per le conoscenze del tuo team.",
-    "previewNotice": "Anteprima: i contenuti aggiunti sono bozze temporanee e verranno eliminati quando lasci questa pagina. L'archiviazione non è ancora collegata.",
-    "draft": "Bozza",
-    "noMatchHint": "Prova con un altro nome o una parola chiave.",
-    "announcement": "{title} aggiunto come bozza temporanea.",
-    "categories": {
-      "document": {
-        "title": "Documenti",
-        "singular": "Documento",
-        "description": "File e risorse per il tuo team.",
-        "all": "Tutti i documenti",
-        "searchLabel": "Cerca documenti",
-        "searchPlaceholder": "Cerca documenti…",
-        "empty": "Ancora nessun documento.",
-        "emptyHint": "Aggiungi il tuo primo documento per iniziare.",
-        "noMatch": "Nessun documento corrisponde alla ricerca."
-      },
-      "article": {
-        "title": "Articoli",
-        "singular": "Articolo",
-        "description": "Guide, risposte e competenze condivise.",
-        "all": "Tutti gli articoli",
-        "searchLabel": "Cerca articoli",
-        "searchPlaceholder": "Cerca articoli…",
-        "empty": "Ancora nessun articolo.",
-        "emptyHint": "Aggiungi il tuo primo articolo per iniziare.",
-        "noMatch": "Nessun articolo corrisponde alla ricerca."
-      },
-      "website": {
-        "title": "Siti web",
-        "singular": "Sito web",
-        "description": "Link utili e documentazione online.",
-        "all": "Tutti i siti web",
-        "searchLabel": "Cerca siti web",
-        "searchPlaceholder": "Cerca siti web…",
-        "empty": "Ancora nessun sito web.",
-        "emptyHint": "Aggiungi il tuo primo sito web per iniziare.",
-        "noMatch": "Nessun sito web corrisponde alla ricerca."
-      }
+    "intro": "Uno spazio condiviso per la conoscenza del tuo team. I contenuti dell’organizzazione sono visibili a tutti; quelli di ogni reparto solo ai suoi membri.",
+    "previewNotice": "Anteprima: i contenuti sono dati di esempio e le modifiche si perdono quando ricarichi la pagina."
+  },
+  "knowledgeExplorer": {
+    "treeLabel": "Conoscenza dell’organizzazione",
+    "departmentsHeading": "Reparti",
+    "visibility": {
+      "organization": "Visibile a tutte le persone di {name}",
+      "department": "Visibile solo ai membri di {name}"
     },
-    "dialog": {
-      "close": "Chiudi finestra",
-      "temporaryDraft": "{type, select, document {Bozza temporanea di documento} article {Bozza temporanea di articolo} other {Bozza temporanea di sito web}}",
-      "typeLegend": "Tipo di contenuto",
-      "documentLabel": "Documento",
-      "titleLabel": "Titolo",
-      "articleTitlePlaceholder": "es. Primi passi con Alveos",
-      "websiteTitlePlaceholder": "es. Documentazione di Alveos",
-      "articleContentLabel": "Contenuto dell'articolo",
-      "articleContentPlaceholder": "Condividi una guida, una procedura o una risposta…",
-      "websiteUrlLabel": "URL del sito web",
-      "websiteUrlPlaceholder": "https://alveos.io/docs",
-      "draftNotice": "Le bozze restano solo su questa pagina. I file non vengono caricati e i siti web non vengono ancora indicizzati.",
+    "readOnly": "Sola lettura",
+    "searchLabel": "Cerca in tutta la knowledge base",
+    "searchPlaceholder": "Cerca in tutta la knowledge base…",
+    "searchResults": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
+    "noResults": "Nessun risultato per “{query}”.",
+    "new": "Nuovo",
+    "newItems": {
+      "folder": "Cartella",
+      "article": "Articolo",
+      "document": "Documento",
+      "website": "Sito web"
+    },
+    "types": {
+      "folder": "Cartella",
+      "article": "Articolo",
+      "document": "Documento",
+      "website": "Sito web"
+    },
+    "columns": {
+      "name": "Nome",
+      "location": "Posizione",
+      "type": "Tipo",
+      "updated": "Aggiornato",
+      "author": "Autore"
+    },
+    "actions": {
+      "label": "Azioni per {name}",
+      "edit": "Modifica",
+      "rename": "Rinomina",
+      "delete": "Elimina"
+    },
+    "emptyFolder": "Questa cartella è vuota",
+    "emptyFolderHint": "Usa Nuovo per aggiungere una cartella, un articolo, un documento o un sito web.",
+    "emptyFolderReadOnly": "Qui non è stato ancora aggiunto niente.",
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "announcement": {
+      "created": "{name} creato.",
+      "updated": "{name} aggiornato.",
+      "deleted": "{name} eliminato."
+    },
+    "folderModal": {
+      "newTitle": "Nuova cartella",
+      "renameTitle": "Rinomina cartella",
+      "nameLabel": "Nome",
+      "namePlaceholder": "es. Onboarding",
+      "create": "Crea cartella",
+      "rename": "Rinomina",
+      "nameRequired": "Inserisci un nome.",
+      "nameTaken": "Qui esiste già una cartella con questo nome."
+    },
+    "deleteModal": {
+      "title": "Eliminare “{name}”?",
+      "withContents": "Verrà eliminato anche tutto il suo contenuto: {folders, plural, one {# cartella} other {# cartelle}} e {items, plural, one {# elemento} other {# elementi}}. L’operazione non si può annullare.",
+      "permanent": "L’operazione non si può annullare.",
       "cancel": "Annulla",
-      "addDraft": "Aggiungi bozza",
-      "documentSummary": "{size} KB · Solo file selezionato; non caricato."
+      "confirm": "Elimina"
+    },
+    "articleDrawer": {
+      "newTitle": "Nuovo articolo",
+      "editTitle": "Modifica articolo",
+      "titleLabel": "Titolo",
+      "titlePlaceholder": "es. Primi passi con Alveos",
+      "contentLabel": "Contenuto",
+      "contentPlaceholder": "Condividi una guida, un processo o una risposta…",
+      "create": "Crea articolo",
+      "save": "Salva modifiche"
+    },
+    "documentModal": {
+      "title": "Carica documento",
+      "fileLabel": "File",
+      "submit": "Aggiungi documento"
+    },
+    "websiteModal": {
+      "title": "Aggiungi sito web",
+      "titleLabel": "Nome",
+      "titlePlaceholder": "es. Documentazione Alveos",
+      "urlLabel": "URL",
+      "urlPlaceholder": "https://alveos.io/docs",
+      "submit": "Aggiungi sito"
     },
     "errors": {
-      "emptyDocument": "Scegli un documento non vuoto per continuare.",
-      "missingFields": "Compila tutti i campi per continuare.",
+      "titleRequired": "Inserisci un titolo.",
+      "contentRequired": "Scrivi del contenuto.",
+      "emptyDocument": "Scegli un file non vuoto.",
       "invalidUrl": "Inserisci un URL valido che inizi con https:// o http://."
     }
   },
@@ -233,7 +267,13 @@
   },
   "department": {
     "members": "Membri",
-    "empty": "Ancora nessun membro."
+    "empty": "Ancora nessun membro.",
+    "tabs": {
+      "members": "Membri",
+      "knowledge": "Conoscenza"
+    },
+    "organizationKnowledge": "Conoscenza dell’organizzazione",
+    "organizationKnowledgeHint": "Condivisa con tutti i reparti"
   },
   "assistantPanel": {
     "title": "Assistente",
@@ -267,6 +307,16 @@
     "dueIn": "tra {duration}",
     "minutes": "{minutes}m",
     "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "dialog": {
+    "close": "Chiudi"
+  },
+  "markdownEditor": {
+    "modeLabel": "Modalità editor",
+    "write": "Scrivi",
+    "preview": "Anteprima",
+    "hint": "Markdown supportato: **grassetto**, _corsivo_, # titoli, elenchi, link e tabelle.",
+    "empty": "Ancora niente da mostrare in anteprima."
   },
   "table": {
     "empty": "Ancora nessun dato.",

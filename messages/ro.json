@@ -132,67 +132,101 @@
   },
   "knowledgeBase": {
     "title": "Bază de cunoștințe",
-    "newKnowledge": "Cunoștințe noi",
-    "intro": "Un spațiu comun pentru cunoștințele echipei tale.",
-    "previewNotice": "Previzualizare: adăugările sunt ciorne temporare și vor fi șterse când părăsești această pagină. Stocarea nu este încă conectată.",
-    "draft": "Ciornă",
-    "noMatchHint": "Încearcă alt nume sau alt cuvânt cheie.",
-    "announcement": "{title} a fost adăugat ca ciornă temporară.",
-    "categories": {
-      "document": {
-        "title": "Documente",
-        "singular": "Document",
-        "description": "Fișiere și resurse pentru echipa ta.",
-        "all": "Toate documentele",
-        "searchLabel": "Caută documente",
-        "searchPlaceholder": "Caută documente…",
-        "empty": "Niciun document deocamdată.",
-        "emptyHint": "Adaugă primul tău document pentru a începe.",
-        "noMatch": "Niciun document nu corespunde căutării."
-      },
-      "article": {
-        "title": "Articole",
-        "singular": "Articol",
-        "description": "Ghiduri, răspunsuri și expertiză comună.",
-        "all": "Toate articolele",
-        "searchLabel": "Caută articole",
-        "searchPlaceholder": "Caută articole…",
-        "empty": "Niciun articol deocamdată.",
-        "emptyHint": "Adaugă primul tău articol pentru a începe.",
-        "noMatch": "Niciun articol nu corespunde căutării."
-      },
-      "website": {
-        "title": "Site-uri web",
-        "singular": "Site web",
-        "description": "Linkuri utile și documentație online.",
-        "all": "Toate site-urile web",
-        "searchLabel": "Caută site-uri web",
-        "searchPlaceholder": "Caută site-uri web…",
-        "empty": "Niciun site web deocamdată.",
-        "emptyHint": "Adaugă primul tău site web pentru a începe.",
-        "noMatch": "Niciun site web nu corespunde căutării."
-      }
+    "intro": "Un loc comun pentru cunoștințele echipei tale. Conținutul organizației este vizibil pentru toți; cel al fiecărui departament, doar pentru membrii săi.",
+    "previewNotice": "Previzualizare: conținutul este un exemplu, iar modificările tale se pierd când reîncarci pagina."
+  },
+  "knowledgeExplorer": {
+    "treeLabel": "Cunoștințele organizației",
+    "departmentsHeading": "Departamente",
+    "visibility": {
+      "organization": "Vizibil pentru toți cei din {name}",
+      "department": "Vizibil doar pentru membrii {name}"
     },
-    "dialog": {
-      "close": "Închide fereastra",
-      "temporaryDraft": "{type, select, document {Ciornă temporară de document} article {Ciornă temporară de articol} other {Ciornă temporară de site web}}",
-      "typeLegend": "Tipul de cunoștințe",
-      "documentLabel": "Document",
-      "titleLabel": "Titlu",
-      "articleTitlePlaceholder": "de ex. Primii pași cu Alveos",
-      "websiteTitlePlaceholder": "de ex. Documentația Alveos",
-      "articleContentLabel": "Conținutul articolului",
-      "articleContentPlaceholder": "Împărtășește un ghid, un proces sau un răspuns…",
-      "websiteUrlLabel": "URL-ul site-ului web",
-      "websiteUrlPlaceholder": "https://alveos.io/docs",
-      "draftNotice": "Ciornele rămân doar pe această pagină. Fișierele nu sunt încărcate, iar site-urile web nu sunt încă indexate.",
+    "readOnly": "Doar citire",
+    "searchLabel": "Caută în toate cunoștințele",
+    "searchPlaceholder": "Caută în toate cunoștințele…",
+    "searchResults": "{count, plural, =0 {Niciun rezultat} one {# rezultat} few {# rezultate} other {# de rezultate}}",
+    "noResults": "Niciun rezultat pentru „{query}”.",
+    "new": "Nou",
+    "newItems": {
+      "folder": "Dosar",
+      "article": "Articol",
+      "document": "Document",
+      "website": "Site web"
+    },
+    "types": {
+      "folder": "Dosar",
+      "article": "Articol",
+      "document": "Document",
+      "website": "Site web"
+    },
+    "columns": {
+      "name": "Nume",
+      "location": "Locație",
+      "type": "Tip",
+      "updated": "Actualizat",
+      "author": "Autor"
+    },
+    "actions": {
+      "label": "Acțiuni pentru {name}",
+      "edit": "Editează",
+      "rename": "Redenumește",
+      "delete": "Șterge"
+    },
+    "emptyFolder": "Acest dosar este gol",
+    "emptyFolderHint": "Folosește Nou ca să adaugi un dosar, un articol, un document sau un site web.",
+    "emptyFolderReadOnly": "Încă nu s-a adăugat nimic aici.",
+    "close": "Închide",
+    "cancel": "Anulează",
+    "announcement": {
+      "created": "{name} a fost creat.",
+      "updated": "{name} a fost actualizat.",
+      "deleted": "{name} a fost șters."
+    },
+    "folderModal": {
+      "newTitle": "Dosar nou",
+      "renameTitle": "Redenumește dosarul",
+      "nameLabel": "Nume",
+      "namePlaceholder": "ex. Onboarding",
+      "create": "Creează dosarul",
+      "rename": "Redenumește",
+      "nameRequired": "Introdu un nume.",
+      "nameTaken": "Aici există deja un dosar cu acest nume."
+    },
+    "deleteModal": {
+      "title": "Ștergi „{name}”?",
+      "withContents": "Se șterge și tot ce conține: {folders, plural, one {# dosar} few {# dosare} other {# de dosare}} și {items, plural, one {# element} few {# elemente} other {# de elemente}}. Acțiunea nu poate fi anulată.",
+      "permanent": "Acțiunea nu poate fi anulată.",
       "cancel": "Anulează",
-      "addDraft": "Adaugă ciornă",
-      "documentSummary": "{size} KB · Doar fișier selectat; neîncărcat."
+      "confirm": "Șterge"
+    },
+    "articleDrawer": {
+      "newTitle": "Articol nou",
+      "editTitle": "Editează articolul",
+      "titleLabel": "Titlu",
+      "titlePlaceholder": "ex. Primii pași cu Alveos",
+      "contentLabel": "Conținut",
+      "contentPlaceholder": "Împărtășește un ghid, un proces sau un răspuns…",
+      "create": "Creează articolul",
+      "save": "Salvează modificările"
+    },
+    "documentModal": {
+      "title": "Încarcă document",
+      "fileLabel": "Fișier",
+      "submit": "Adaugă documentul"
+    },
+    "websiteModal": {
+      "title": "Adaugă site web",
+      "titleLabel": "Nume",
+      "titlePlaceholder": "ex. Documentația Alveos",
+      "urlLabel": "URL",
+      "urlPlaceholder": "https://alveos.io/docs",
+      "submit": "Adaugă site-ul"
     },
     "errors": {
-      "emptyDocument": "Alege un document care nu este gol pentru a continua.",
-      "missingFields": "Completează toate câmpurile pentru a continua.",
+      "titleRequired": "Introdu un titlu.",
+      "contentRequired": "Scrie un conținut.",
+      "emptyDocument": "Alege un fișier care nu este gol.",
       "invalidUrl": "Introdu un URL valid care începe cu https:// sau http://."
     }
   },
@@ -233,7 +267,13 @@
   },
   "department": {
     "members": "Membri",
-    "empty": "Niciun membru deocamdată."
+    "empty": "Niciun membru deocamdată.",
+    "tabs": {
+      "members": "Membri",
+      "knowledge": "Cunoștințe"
+    },
+    "organizationKnowledge": "Cunoștințele organizației",
+    "organizationKnowledgeHint": "Partajate cu toate departamentele"
   },
   "assistantPanel": {
     "title": "Asistent",
@@ -267,6 +307,16 @@
     "dueIn": "în {duration}",
     "minutes": "{minutes}m",
     "hoursMinutes": "{hours}h {minutes}m"
+  },
+  "dialog": {
+    "close": "Închide"
+  },
+  "markdownEditor": {
+    "modeLabel": "Mod editor",
+    "write": "Scrie",
+    "preview": "Previzualizare",
+    "hint": "Markdown acceptat: **aldin**, _cursiv_, # titluri, liste, linkuri și tabele.",
+    "empty": "Încă nu ai nimic de previzualizat."
   },
   "table": {
     "empty": "Nicio dată deocamdată.",

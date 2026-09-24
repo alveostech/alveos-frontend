@@ -76,7 +76,7 @@ export const Sidebar = () => {
     return (
       <aside
         data-collapsed={collapsed}
-        className="sidebar flex shrink-0 flex-col gap-2 border-r border-black/8 p-4 dark:border-white/[.145]"
+        className="sidebar sticky top-0 flex h-screen shrink-0 flex-col gap-2 border-r border-black/8 p-4 dark:border-white/[.145]"
       >
         {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
       </aside>
@@ -109,7 +109,7 @@ export const Sidebar = () => {
   return (
     <aside
       data-collapsed={collapsed}
-      className={`sidebar flex shrink-0 flex-col gap-1 border-r border-black/8 p-4 dark:border-white/[.145] ${
+      className={`sidebar sticky top-0 flex h-screen shrink-0 flex-col gap-1 border-r border-black/8 p-4 dark:border-white/[.145] ${
         collapsed ? "items-center" : ""
       }`}
     >
