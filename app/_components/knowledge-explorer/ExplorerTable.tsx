@@ -1,0 +1,165 @@
+"use client"
+
+import type { ReactNode } from "react"
+import {
+  ArrowUpRight,
+  FileText,
+  Folder,
+  Globe,
+  MoreHorizontal,
+  NotebookPen,
+  Pencil,
+  Trash2,
+  type LucideIcon,
+} from "lucide-react"
+import { useFormatter, useTranslations } from "next-intl"
+import { NUMERIC_DATE } from "@/i18n/config"
+import { Menu, type MenuItem } from "@/app/_components/menu/Menu"
+import { Table, type TableColumn } from "@/app/_components/table/Table"
+import type {
+  KnowledgeFolder,
+  KnowledgeItem,
+  KnowledgeItemType,
+} from "@/app/_lib/knowledge/types"
+
+export type ExplorerRow =
+  | { kind: "folder", folder: KnowledgeFolder }
+  | { kind: "item", item: KnowledgeItem }
+
+const ITEM_ICONS: Record<KnowledgeItemType, LucideIcon> = {
+  article: NotebookPen,
+  document: FileText,
+  website: Globe,
+}
+
+export const rowKey = (row: ExplorerRow) =>
+  row.kind === "folder" ? `folder:${row.folder.id}` : `item:${row.item.id}`
+
+const rowName = (row: ExplorerRow) =>
+  row.kind === "folder" ? row.folder.name : row.item.title
+
+type ExplorerTableProps = {
+  rows: ExplorerRow[]
+  canWrite: (row: ExplorerRow) => boolean
+  /** Where each row lives — shown as an extra column, for search results. */
+  location?: (row: ExplorerRow) => ReactNode
+  onOpen: (row: ExplorerRow) => void
+  onRename: (folder: KnowledgeFolder) => void
+  onDelete: (row: ExplorerRow) => void
+}
+
+export const ExplorerTable = ({
+  rows,
+  canWrite,
+  location,
+  onOpen,
+  onRename,
+  onDelete,
+}: ExplorerTableProps) => {
+  const t = useTranslations("knowledgeExplorer")
+  const format = useFormatter()
+
+  const actions = (row: ExplorerRow): MenuItem[] => [
+    ...(row.kind === "folder"
+      ? [
+          {
+            id: "rename",
+            label: t("actions.rename"),
+            icon: Pencil,
+            onSelect: () => onRename(row.folder),
+          },
+        ]
+      : row.item.type === "article"
+        ? [
+            {
+              id: "edit",
+              label: t("actions.edit"),
+              icon: Pencil,
+              onSelect: () => onOpen(row),
+            },
+          ]
+        : []),
+    {
+      id: "delete",
+      label: t("actions.delete"),
+      icon: Trash2,
+      danger: true,
+      onSelect: () => onDelete(row),
+    },
+  ]
+
+  const columns: TableColumn<ExplorerRow>[] = [
+    {
+      key: "name",
+      header: t("columns.name"),
+      accessor: (row) => {
+        const Icon = row.kind === "folder" ? Folder : ITEM_ICONS[row.item.type]
+        return (
+          <span className="flex min-w-0 items-center gap-2.5 font-medium text-black dark:text-zinc-50">
+            <Icon
+              className={`size-4 shrink-0 ${row.kind === "folder" ? "text-blue-600 dark:text-blue-400" : "text-zinc-400"}`}
+              aria-hidden="true"
+            />
+            <span className="truncate">{rowName(row)}</span>
+            {row.kind === "item" && row.item.type === "website" && (
+              <ArrowUpRight className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+            )}
+          </span>
+        )
+      },
+    },
+    ...(location
+      ? [{ key: "location", header: t("columns.location"), accessor: location }]
+      : []),
+    {
+      key: "type",
+      header: t("columns.type"),
+      accessor: (row) =>
+        row.kind === "folder" ? t("types.folder") : t(`types.${row.item.type}`),
+    },
+    {
+      key: "updated",
+      header: t("columns.updated"),
+      accessor: (row) =>
+        format.dateTime(
+          new Date(row.kind === "folder" ? row.folder.updatedAt : row.item.updatedAt),
+          NUMERIC_DATE,
+        ),
+    },
+    {
+      key: "author",
+      header: t("columns.author"),
+      accessor: (row) => (row.kind === "item" ? row.item.author : "—"),
+    },
+    {
+      key: "actions",
+      header: "",
+      accessor: (row) =>
+        canWrite(row) && (
+          // Keep clicks and keys inside the menu from opening the row.
+          <div
+            className="flex justify-end"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => event.stopPropagation()}
+          >
+            <Menu
+              id={`knowledge-actions-${rowKey(row)}`}
+              align="end"
+              items={actions(row)}
+              trigger={{
+                variant: "ghost",
+                size: "sm",
+                square: true,
+                icon: MoreHorizontal,
+                "aria-label": t("actions.label", { name: rowName(row) }),
+              }}
+            />
+          </div>
+        ),
+    },
+  ]
+
+  return (
+    <Table columns={columns} data={rows} rowKey={rowKey} onRowClick={onOpen} />
+  )
+}

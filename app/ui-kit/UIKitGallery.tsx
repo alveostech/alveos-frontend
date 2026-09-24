@@ -9,6 +9,11 @@ import {
   BookOpen,
   Building2,
   Ticket as TicketIcon,
+  Folder,
+  Globe,
+  MoreHorizontal,
+  Pencil,
+  Plus,
 } from "lucide-react"
 import { Button } from "@/app/_components/button/Button"
 import { Input } from "@/app/_components/input/Input"
@@ -27,6 +32,11 @@ import { StatusDot } from "@/app/_components/status-dot/StatusDot"
 import { SlaIndicator } from "@/app/_components/sla-indicator/SlaIndicator"
 import { AssistantPanel } from "@/app/_components/assistant-panel/AssistantPanel"
 import { RecordPanel, RecordIcon } from "@/app/_components/record-panel/RecordPanel"
+import { Modal, type ModalSize } from "@/app/_components/dialog/Modal"
+import { Drawer, type DrawerSize } from "@/app/_components/dialog/Drawer"
+import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor"
+import { TreeView } from "@/app/_components/tree-view/TreeView"
+import { Menu } from "@/app/_components/menu/Menu"
 
 const GALLERY_ORGANIZATIONS = [
   { id: 1, name: "Acme Corp", role: "ADMIN" },
@@ -77,6 +87,31 @@ const GALLERY_RECORD_ITEMS = [
   },
 ]
 
+const GALLERY_TREE = [
+  {
+    id: "organization",
+    label: "Acme Corp",
+    icon: Globe,
+    children: [
+      {
+        id: "policies",
+        label: "Policies",
+        icon: Folder,
+        children: [
+          { id: "hr", label: "HR", icon: Folder },
+          {
+            id: "security",
+            label: "Security",
+            icon: Folder,
+            children: [{ id: "incidents", label: "Incidents", icon: Folder }],
+          },
+        ],
+      },
+      { id: "company", label: "Company", icon: Folder },
+    ],
+  },
+]
+
 const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
   <section className="mb-14">
     <div className="rounded-lg border border-black/8 dark:border-white/[.145]">
@@ -99,6 +134,15 @@ export const UIKitGallery = () => {
   const [searchValue, setSearchValue] = useState("")
   const [queueTab, setQueueTab] = useState("open")
   const [recentTab, setRecentTab] = useState("all")
+  const [markdownValue, setMarkdownValue] = useState(
+    "## Getting started\n\nWrite **Markdown** here, then switch to _Preview_.\n\n- Lists\n- [Links](https://example.com)",
+  )
+  // Size is kept on close, so the panel doesn't resize during its exit animation.
+  const [treeSelection, setTreeSelection] = useState("security")
+  const [modal, setModal] = useState<{ open: boolean, size: ModalSize }>({ open: false, size: "md" })
+  const [drawer, setDrawer] = useState<{ open: boolean, size: DrawerSize }>({ open: false, size: "md" })
+  const closeModal = () => setModal((current) => ({ ...current, open: false }))
+  const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
 
   return (
     <div className="min-h-full px-10 py-11 pr-9">
@@ -179,6 +223,113 @@ export const UIKitGallery = () => {
           <Textarea id="textarea-disabled" label="Disabled" disabled defaultValue="Can't edit this" />
           <Textarea id="textarea-not-resizable" label="Not resizable" resizable={false} placeholder="Fixed size" />
         </div>
+      </Section>
+
+      <Section title="Markdown editor">
+        <MarkdownEditor
+          id="markdown-editor-default"
+          label="Content"
+          value={markdownValue}
+          onChange={setMarkdownValue}
+          className="min-h-48"
+        />
+        <SubHeading>With error</SubHeading>
+        <MarkdownEditor
+          id="markdown-editor-error"
+          label="Content"
+          required
+          value=""
+          onChange={() => {}}
+          error="This field is required."
+        />
+      </Section>
+
+      <Section title="Tree view">
+        <div className="w-64 rounded-lg border border-black/8 p-2 dark:border-white/[.145]">
+          <TreeView
+            label="Folders"
+            nodes={GALLERY_TREE}
+            selectedId={treeSelection}
+            onSelect={setTreeSelection}
+          />
+        </div>
+      </Section>
+
+      <Section title="Menu">
+        <div className="flex flex-wrap items-center gap-4">
+          <Menu
+            id="menu-new"
+            trigger={{ size: "sm", icon: Plus, children: "New" }}
+            items={[
+              { id: "folder", label: "Folder", icon: Folder, onSelect: () => {} },
+              { id: "disabled", label: "Disabled", disabled: true, onSelect: () => {} },
+            ]}
+          />
+          <Menu
+            id="menu-actions"
+            align="end"
+            trigger={{ variant: "ghost", size: "sm", square: true, icon: MoreHorizontal, "aria-label": "Actions" }}
+            items={[
+              { id: "rename", label: "Rename", icon: Pencil, onSelect: () => {} },
+              { id: "delete", label: "Delete", icon: Trash2, danger: true, onSelect: () => {} },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section title="Modal">
+        <div className="flex flex-wrap items-end gap-4">
+          {(["sm", "md", "lg"] as const).map((size) => (
+            <Button key={size} variant="secondary" onClick={() => setModal({ open: true, size })}>
+              Open {size.toUpperCase()}
+            </Button>
+          ))}
+        </div>
+        <Modal
+          open={modal.open}
+          onClose={closeModal}
+          size={modal.size}
+          title="Invite a teammate"
+          description="They'll get an email with a link to join."
+          footer={
+            <>
+              <Button variant="secondary" onClick={closeModal}>Cancel</Button>
+              <Button icon={Check} onClick={closeModal}>Send invite</Button>
+            </>
+          }
+        >
+          <Input id="modal-email" label="Email" type="email" placeholder="name@company.com" />
+        </Modal>
+      </Section>
+
+      <Section title="Drawer">
+        <div className="flex flex-wrap items-end gap-4">
+          {(["md", "lg"] as const).map((size) => (
+            <Button key={size} variant="secondary" onClick={() => setDrawer({ open: true, size })}>
+              Open {size.toUpperCase()}
+            </Button>
+          ))}
+        </div>
+        <Drawer
+          open={drawer.open}
+          onClose={closeDrawer}
+          size={drawer.size}
+          title="Edit article"
+          footer={
+            <>
+              <Button variant="secondary" onClick={closeDrawer}>Cancel</Button>
+              <Button icon={Check} onClick={closeDrawer}>Save</Button>
+            </>
+          }
+        >
+          <MarkdownEditor
+            id="drawer-markdown"
+            label="Content"
+            value={markdownValue}
+            onChange={setMarkdownValue}
+            className="min-h-[60dvh]"
+          />
+        </Drawer>
       </Section>
 
       <Section title="Checkbox">

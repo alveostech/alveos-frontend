@@ -1,0 +1,45 @@
+"use client"
+
+import { useId } from "react"
+import {
+  DIALOG_BACKDROP_CLASSES,
+  DIALOG_PANEL_CLASSES,
+  DialogChrome,
+  type DialogChromeProps,
+} from "./DialogChrome"
+import { useDialog } from "./use-dialog"
+
+export type ModalSize = "sm" | "md" | "lg"
+
+const SIZE_CLASSES: Record<ModalSize, string> = {
+  sm: "max-w-md",
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+}
+
+type ModalProps = DialogChromeProps & {
+  open: boolean
+  onClose: () => void
+  size?: ModalSize
+}
+
+export const Modal = ({
+  open,
+  onClose,
+  size = "md",
+  ...chrome
+}: ModalProps) => {
+  const titleId = useId()
+  const { ref, ...handlers } = useDialog(open, onClose)
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={titleId}
+      {...handlers}
+      className={`fixed inset-0 m-auto h-fit max-h-[85dvh] w-[calc(100%-2rem)] rounded-xl border ${SIZE_CLASSES[size]} ${DIALOG_PANEL_CLASSES} ${DIALOG_BACKDROP_CLASSES} scale-95 opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-200 ease-out open:scale-100 open:opacity-100 starting:open:scale-95 starting:open:opacity-0`}
+    >
+      <DialogChrome titleId={titleId} onClose={onClose} {...chrome} />
+    </dialog>
+  )
+}
