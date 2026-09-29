@@ -9,6 +9,7 @@
   "sidebar": {
     "expand": "Seitenleiste ausklappen",
     "collapse": "Seitenleiste einklappen",
+    "yourDepartments": "Deine Abteilungen",
     "nav": {
       "home": "Startseite",
       "issues": "Probleme",
@@ -16,7 +17,6 @@
       "insights": "Analysen",
       "plugins": "Plugins",
       "organization": "Organisation",
-      "organizationSettings": "Organisationseinstellungen",
       "billing": "Abrechnung",
       "staffTools": "Staff-Tools",
       "alveosSettings": "Alveos-Einstellungen"
@@ -250,30 +250,198 @@
     "title": "Organisation",
     "tabs": {
       "users": "Benutzer",
-      "departments": "Abteilungen"
+      "departments": "Abteilungen",
+      "settings": "Einstellungen"
+    },
+    "contextLink": {
+      "label": "Organisationskontext",
+      "hint": "Dokumente, auf die der KI-Assistent jeder Abteilung zugreift – verwaltet in der Wissensdatenbank."
+    },
+    "settings": {
+      "general": {
+        "title": "Allgemein",
+        "description": "Wie deine Organisation in Alveos erscheint.",
+        "name": "Name der Organisation",
+        "language": "Standardsprache",
+        "languageCaption": "Die Sprache, die deine Organisation standardmäßig verwendet."
+      },
+      "logo": {
+        "title": "Logo",
+        "description": "Wird auf den öffentlichen Seiten deiner Abteilungen angezeigt.",
+        "upload": "Logo hochladen",
+        "replace": "Ersetzen",
+        "remove": "Entfernen",
+        "previewAlt": "Logo-Vorschau"
+      },
+      "comingSoon": "Das Speichern der Organisationseinstellungen kommt bald.",
+      "save": "Änderungen speichern"
     },
     "users": {
       "empty": "Noch keine Benutzer.",
-      "loadError": "Benutzer konnten nicht geladen werden."
+      "loadError": "Benutzer konnten nicht geladen werden.",
+      "you": "Du",
+      "addUser": "Benutzer hinzufügen",
+      "toolbar": {
+        "searchPlaceholder": "Nach Name oder E-Mail suchen…",
+        "roleFilterLabel": "Nach Rolle filtern",
+        "roleFilters": {
+          "all": "Alle",
+          "admins": "Admins",
+          "members": "Mitglieder",
+          "blocked": "Gesperrt"
+        },
+        "allDepartments": "Alle Abteilungen"
+      },
+      "columns": {
+        "departments": "Abteilungen"
+      },
+      "allDepartments": "Alle (Organisations-Admin)",
+      "noDepartments": "Keine Abteilung",
+      "departmentAdmin": "Admin",
+      "actions": {
+        "label": "Aktionen für {name}",
+        "manage": "Verwalten",
+        "block": "Sperren",
+        "unblock": "Entsperren",
+        "remove": "Aus der Organisation entfernen"
+      },
+      "blockModal": {
+        "title": "{name} sperren?",
+        "body": "Die Person verliert den Zugriff auf diese Organisation, bis du sie entsperrst. Tickets und Verlauf bleiben erhalten.",
+        "confirm": "Sperren"
+      },
+      "removeModal": {
+        "title": "{name} aus der Organisation entfernen?",
+        "body": "Die Person verliert alle Abteilungsmitgliedschaften in dieser Organisation. Ihr Konto bleibt bestehen.",
+        "confirm": "Entfernen"
+      },
+      "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal."
     },
     "departments": {
       "columns": {
         "name": "Name",
+        "members": "Mitglieder",
+        "admins": "Abteilungs-Admins",
+        "publicPage": "Öffentliche Seite",
         "created": "Erstellt"
       },
+      "publicPageNotSetUp": "Nicht eingerichtet",
       "empty": "Noch keine Abteilungen.",
-      "loadError": "Abteilungen konnten nicht geladen werden."
+      "loadError": "Abteilungen konnten nicht geladen werden.",
+      "noAdmins": "Keine",
+      "newDepartment": "Neue Abteilung",
+      "toolbar": {
+        "searchPlaceholder": "Abteilungen suchen…"
+      },
+      "actions": {
+        "label": "Aktionen für {name}",
+        "open": "Abteilung öffnen",
+        "rename": "Umbenennen",
+        "publicPage": "Einstellungen der öffentlichen Seite",
+        "delete": "Abteilung löschen"
+      },
+      "deleteModal": {
+        "title": "{name} löschen?",
+        "body": "{count, plural, =0 {Sie hat keine Mitglieder. Das kann nicht rückgängig gemacht werden.} one {Ihr # Mitglied verliert den Zugriff darauf. Das kann nicht rückgängig gemacht werden.} other {Ihre # Mitglieder verlieren den Zugriff darauf. Das kann nicht rückgängig gemacht werden.}}",
+        "confirm": "Löschen",
+        "error": "Die Abteilung konnte nicht gelöscht werden. Versuch es noch einmal."
+      }
     }
   },
   "department": {
-    "members": "Mitglieder",
     "empty": "Noch keine Mitglieder.",
+    "you": "Du",
+    "columns": {
+      "role": "Rolle in der Abteilung"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Mitglieder suchen…"
+    },
+    "addMembers": "Mitglieder hinzufügen",
+    "actions": {
+      "label": "Aktionen für {name}",
+      "makeAdmin": "Zum Abteilungs-Admin machen",
+      "makeMember": "Zum Mitglied machen",
+      "remove": "Aus der Abteilung entfernen"
+    },
+    "removeModal": {
+      "title": "{name} aus {department} entfernen?",
+      "body": "Die Person bleibt in der Organisation und kann jederzeit wieder hinzugefügt werden.",
+      "confirm": "Entfernen"
+    },
+    "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
     "tabs": {
       "members": "Mitglieder",
-      "knowledge": "Wissen"
+      "knowledge": "Wissen",
+      "publicPage": "Öffentliche Seite",
+      "settings": "Einstellungen"
+    },
+    "settings": {
+      "general": {
+        "title": "Allgemein",
+        "description": "Wie diese Abteilung in deiner Organisation erscheint.",
+        "name": "Name der Abteilung",
+        "nameRequired": "Gib einen Namen ein.",
+        "nameTaken": "Es gibt bereits eine Abteilung mit diesem Namen.",
+        "saveError": "Speichern fehlgeschlagen. Versuch es noch einmal.",
+        "save": "Änderungen speichern",
+        "saved": "Gespeichert"
+      },
+      "danger": {
+        "title": "Gefahrenbereich",
+        "delete": "Abteilung löschen",
+        "deleteDescription": "Entfernt die Abteilung und alle Mitgliedschaften darin. Das kann nicht rückgängig gemacht werden.",
+        "deleteAction": "Löschen"
+      }
     },
     "organizationKnowledge": "Wissen der Organisation",
-    "organizationKnowledgeHint": "Mit allen Abteilungen geteilt"
+    "organizationKnowledgeHint": "Mit allen Abteilungen geteilt",
+    "publicPage": {
+      "status": {
+        "notPublished": "Nicht veröffentlicht"
+      },
+      "availability": {
+        "title": "Verfügbarkeit",
+        "accepting": "Tickets von Kunden annehmen",
+        "acceptingDescription": "Wenn aus, zeigt die Seite statt des Formulars einen Hinweis.",
+        "address": "Adresse der Seite",
+        "copy": "Link kopieren",
+        "copied": "Kopiert"
+      },
+      "content": {
+        "title": "Inhalt der Seite",
+        "languageLabel": "Sprache des Inhalts",
+        "heading": "Überschrift",
+        "headingPlaceholder": "Wie können wir helfen?",
+        "intro": "Einleitung",
+        "introPlaceholder": "Sag Kunden, was sie schreiben sollen und wann sie mit einer Antwort rechnen können.",
+        "thanks": "Nachricht nach dem Absenden",
+        "thanksPlaceholder": "Danke! Wir haben dein Ticket erhalten und antworten per E-Mail.",
+        "languageHint": "Fülle jede Sprache aus, die deine Kunden nutzen. Ein Punkt markiert eine noch leere Sprache."
+      },
+      "form": {
+        "title": "Ticketformular",
+        "description": "Was Kunden ausfüllen. Betreff und Beschreibung sind immer Pflicht.",
+        "customerPriority": "Kunden die Priorität wählen lassen",
+        "customerPriorityDescription": "Wenn aus, kommt jedes Ticket mit der Standardpriorität an.",
+        "defaultPriority": "Standardpriorität",
+        "attachments": "Anhänge erlauben",
+        "attachmentsDescription": "Kunden können Dateien an ihr Ticket anhängen."
+      },
+      "priorities": {
+        "LOW": "Niedrig",
+        "MEDIUM": "Mittel",
+        "HIGH": "Hoch",
+        "URGENT": "Dringend"
+      },
+      "preview": {
+        "label": "Vorschau der öffentlichen Seite",
+        "title": "Vorschau",
+        "hint": "Als angemeldeter Kunde · {language}"
+      },
+      "comingSoon": "Das Veröffentlichen öffentlicher Seiten kommt bald.",
+      "save": "Änderungen speichern"
+    }
   },
   "assistantPanel": {
     "title": "Assistent",
@@ -309,7 +477,108 @@
     "hoursMinutes": "{hours}h {minutes}m"
   },
   "dialog": {
-    "close": "Schließen"
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen"
+  },
+  "manageUserDrawer": {
+    "organizationRole": "Rolle in der Organisation",
+    "selfRoleHint": "Du kannst deine eigene Rolle in der Organisation nicht ändern.",
+    "departments": "Abteilungen",
+    "adminSeesAll": "Organisations-Admins sehen ohnehin alle Abteilungen.",
+    "noDepartments": "Noch in keiner Abteilung.",
+    "departmentRoles": {
+      "MEMBER": "Mitglied",
+      "ADMIN": "Abteilungs-Admin"
+    },
+    "removeDepartment": "Aus {name} entfernen",
+    "addDepartment": "Zu Abteilung hinzufügen…",
+    "access": "Zugriff",
+    "block": {
+      "title": "Benutzer sperren",
+      "description": "Kein Zugriff mehr auf diese Organisation. Tickets und Verlauf bleiben erhalten.",
+      "action": "Sperren"
+    },
+    "unblock": {
+      "title": "Benutzer entsperren",
+      "description": "Der Zugriff auf diese Organisation wird wiederhergestellt.",
+      "action": "Entsperren"
+    },
+    "remove": {
+      "title": "Aus der Organisation entfernen",
+      "description": "Beendet alle Abteilungsmitgliedschaften in dieser Organisation.",
+      "action": "Entfernen"
+    },
+    "cancel": "Abbrechen",
+    "save": "Änderungen speichern",
+    "saveError": "Speichern fehlgeschlagen. Versuch es noch einmal."
+  },
+  "addUserModal": {
+    "title": "Benutzer hinzufügen",
+    "description": "Die Person bekommt eine E-Mail, um ihr Passwort festzulegen und der Organisation beizutreten.",
+    "name": "Vollständiger Name",
+    "email": "E-Mail",
+    "emailPlaceholder": "name@firma.de",
+    "organizationRole": "Rolle in der Organisation",
+    "roles": {
+      "MEMBER": {
+        "label": "Mitglied",
+        "caption": "Bearbeitet Tickets und die Wissensdatenbank der eigenen Abteilungen."
+      },
+      "ADMIN": {
+        "label": "Admin",
+        "caption": "Verwaltet Benutzer und Abteilungen und sieht alle Abteilungen."
+      }
+    },
+    "departments": "Abteilungen",
+    "departmentsHint": "Wähle die Abteilungen, in denen die Person arbeitet, und ihre Rolle darin.",
+    "noDepartments": "Diese Organisation hat noch keine Abteilungen.",
+    "roleIn": "Rolle in {name}",
+    "comingSoon": "Einladungen per E-Mail kommen bald.",
+    "cancel": "Abbrechen",
+    "send": "Einladung senden"
+  },
+  "departmentModal": {
+    "createTitle": "Neue Abteilung",
+    "createDescription": "Die öffentliche Kundenseite kannst du danach einrichten.",
+    "renameTitle": "Abteilung umbenennen",
+    "name": "Name",
+    "nameRequired": "Gib einen Namen ein.",
+    "nameTaken": "Es gibt bereits eine Abteilung mit diesem Namen.",
+    "admins": "Abteilungs-Admins",
+    "adminsPlaceholder": "Personen suchen…",
+    "adminsPreview": "Vorschau: Die hier gewählten Admins werden noch nicht gespeichert. Weise sie über „Verwalten“ beim Benutzer zu.",
+    "saveError": "Die Abteilung konnte nicht gespeichert werden. Versuch es noch einmal.",
+    "cancel": "Abbrechen",
+    "create": "Abteilung erstellen",
+    "rename": "Umbenennen"
+  },
+  "addDepartmentMembersModal": {
+    "title": "Mitglieder hinzufügen",
+    "description": "Wähle Personen aus deiner Organisation. Sie sehen die Tickets und das Wissen dieser Abteilung.",
+    "people": "Personen",
+    "peoplePlaceholder": "Nach Name oder E-Mail suchen…",
+    "peopleRequired": "Wähle mindestens eine Person.",
+    "noCandidates": "Alle Personen der Organisation sind bereits in dieser Abteilung.",
+    "role": "Rolle in der Abteilung",
+    "cancel": "Abbrechen",
+    "add": "Mitglieder hinzufügen",
+    "addCount": "{count, plural, one {# Mitglied hinzufügen} other {# Mitglieder hinzufügen}}",
+    "saveError": "Die Mitglieder konnten nicht hinzugefügt werden. Versuch es noch einmal."
+  },
+  "publicPagePreview": {
+    "headingPlaceholder": "Deine Überschrift",
+    "subject": "Betreff",
+    "description": "Beschreibung",
+    "priority": "Priorität",
+    "dropFiles": "Dateien hierher ziehen",
+    "submit": "Ticket senden",
+    "closed": "Diese Abteilung nimmt hier gerade keine Tickets an."
+  },
+  "multiSelectSearchable": {
+    "placeholder": "Suchen…",
+    "noResults": "Keine Treffer.",
+    "remove": "{label} entfernen"
   },
   "markdownEditor": {
     "modeLabel": "Editor-Modus",

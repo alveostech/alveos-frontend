@@ -9,6 +9,7 @@
   "sidebar": {
     "expand": "Expand sidebar",
     "collapse": "Collapse sidebar",
+    "yourDepartments": "Your departments",
     "nav": {
       "home": "Home",
       "issues": "Issues",
@@ -16,7 +17,6 @@
       "insights": "Insights",
       "plugins": "Plugins",
       "organization": "Organisation",
-      "organizationSettings": "Organisation settings",
       "billing": "Billing",
       "staffTools": "Staff tools",
       "alveosSettings": "Alveos settings"
@@ -250,30 +250,198 @@
     "title": "Organization",
     "tabs": {
       "users": "Users",
-      "departments": "Departments"
+      "departments": "Departments",
+      "settings": "Settings"
+    },
+    "contextLink": {
+      "label": "Organization context",
+      "hint": "Documents every department's AI assistant draws on — managed in the Knowledge base."
+    },
+    "settings": {
+      "general": {
+        "title": "General",
+        "description": "How your organization appears across Alveos.",
+        "name": "Organization name",
+        "language": "Default language",
+        "languageCaption": "The language your organization uses by default."
+      },
+      "logo": {
+        "title": "Logo",
+        "description": "Shown on your departments' public pages.",
+        "upload": "Upload logo",
+        "replace": "Replace",
+        "remove": "Remove",
+        "previewAlt": "Logo preview"
+      },
+      "comingSoon": "Saving organization settings is coming soon.",
+      "save": "Save changes"
     },
     "users": {
       "empty": "No users yet.",
-      "loadError": "Failed to load users."
+      "loadError": "Failed to load users.",
+      "you": "You",
+      "addUser": "Add user",
+      "toolbar": {
+        "searchPlaceholder": "Search by name or email…",
+        "roleFilterLabel": "Filter by role",
+        "roleFilters": {
+          "all": "All",
+          "admins": "Admins",
+          "members": "Members",
+          "blocked": "Blocked"
+        },
+        "allDepartments": "All departments"
+      },
+      "columns": {
+        "departments": "Departments"
+      },
+      "allDepartments": "All (organization admin)",
+      "noDepartments": "No department",
+      "departmentAdmin": "admin",
+      "actions": {
+        "label": "Actions for {name}",
+        "manage": "Manage",
+        "block": "Block",
+        "unblock": "Unblock",
+        "remove": "Remove from organization"
+      },
+      "blockModal": {
+        "title": "Block {name}?",
+        "body": "They lose access to this organization until you unblock them. Their tickets and history stay.",
+        "confirm": "Block"
+      },
+      "removeModal": {
+        "title": "Remove {name} from the organization?",
+        "body": "They lose every department membership in this organization. Their account stays.",
+        "confirm": "Remove"
+      },
+      "actionError": "Something went wrong. Try again."
     },
     "departments": {
       "columns": {
         "name": "Name",
+        "members": "Members",
+        "admins": "Department admins",
+        "publicPage": "Public page",
         "created": "Created"
       },
+      "publicPageNotSetUp": "Not set up",
       "empty": "No departments yet.",
-      "loadError": "Failed to load departments."
+      "loadError": "Failed to load departments.",
+      "noAdmins": "None",
+      "newDepartment": "New department",
+      "toolbar": {
+        "searchPlaceholder": "Search departments…"
+      },
+      "actions": {
+        "label": "Actions for {name}",
+        "open": "Open department",
+        "rename": "Rename",
+        "publicPage": "Public page settings",
+        "delete": "Delete department"
+      },
+      "deleteModal": {
+        "title": "Delete {name}?",
+        "body": "{count, plural, =0 {It has no members. This can't be undone.} one {Its # member loses access to it. This can't be undone.} other {Its # members lose access to it. This can't be undone.}}",
+        "confirm": "Delete",
+        "error": "Couldn't delete the department. Try again."
+      }
     }
   },
   "department": {
-    "members": "Members",
     "empty": "No members yet.",
+    "you": "You",
+    "columns": {
+      "role": "Department role"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Search members…"
+    },
+    "addMembers": "Add members",
+    "actions": {
+      "label": "Actions for {name}",
+      "makeAdmin": "Make department admin",
+      "makeMember": "Make member",
+      "remove": "Remove from department"
+    },
+    "removeModal": {
+      "title": "Remove {name} from {department}?",
+      "body": "They stay in the organization, and can be added back at any time.",
+      "confirm": "Remove"
+    },
+    "actionError": "Something went wrong. Try again.",
     "tabs": {
       "members": "Members",
-      "knowledge": "Knowledge"
+      "knowledge": "Knowledge",
+      "publicPage": "Public page",
+      "settings": "Settings"
+    },
+    "settings": {
+      "general": {
+        "title": "General",
+        "description": "How this department appears across your organization.",
+        "name": "Department name",
+        "nameRequired": "Enter a name.",
+        "nameTaken": "A department with this name already exists.",
+        "saveError": "Couldn't save. Try again.",
+        "save": "Save changes",
+        "saved": "Saved"
+      },
+      "danger": {
+        "title": "Danger zone",
+        "delete": "Delete department",
+        "deleteDescription": "Removes the department and every membership in it. This can't be undone.",
+        "deleteAction": "Delete"
+      }
     },
     "organizationKnowledge": "Organization knowledge",
-    "organizationKnowledgeHint": "Shared with every department"
+    "organizationKnowledgeHint": "Shared with every department",
+    "publicPage": {
+      "status": {
+        "notPublished": "Not published"
+      },
+      "availability": {
+        "title": "Availability",
+        "accepting": "Accept tickets from customers",
+        "acceptingDescription": "When off, the page shows a message instead of the form.",
+        "address": "Page address",
+        "copy": "Copy link",
+        "copied": "Copied"
+      },
+      "content": {
+        "title": "Page content",
+        "languageLabel": "Content language",
+        "heading": "Heading",
+        "headingPlaceholder": "How can we help?",
+        "intro": "Introduction",
+        "introPlaceholder": "Tell customers what to write and when to expect an answer.",
+        "thanks": "Message after submitting",
+        "thanksPlaceholder": "Thanks! We've received your ticket and will reply by email.",
+        "languageHint": "Fill in each language your customers use. A dot marks a language that's still empty."
+      },
+      "form": {
+        "title": "Ticket form",
+        "description": "What customers fill in. Subject and description are always required.",
+        "customerPriority": "Let customers choose a priority",
+        "customerPriorityDescription": "When off, every ticket arrives with the default priority.",
+        "defaultPriority": "Default priority",
+        "attachments": "Allow attachments",
+        "attachmentsDescription": "Customers can attach files to their ticket."
+      },
+      "priorities": {
+        "LOW": "Low",
+        "MEDIUM": "Medium",
+        "HIGH": "High",
+        "URGENT": "Urgent"
+      },
+      "preview": {
+        "label": "Preview of the public page",
+        "title": "Preview",
+        "hint": "As a signed-in customer · {language}"
+      },
+      "comingSoon": "Publishing public pages is coming soon.",
+      "save": "Save changes"
+    }
   },
   "assistantPanel": {
     "title": "Assistant",
@@ -309,7 +477,108 @@
     "hoursMinutes": "{hours}h {minutes}m"
   },
   "dialog": {
-    "close": "Close"
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "manageUserDrawer": {
+    "organizationRole": "Organization role",
+    "selfRoleHint": "You can't change your own organization role.",
+    "departments": "Departments",
+    "adminSeesAll": "Organization admins see every department anyway.",
+    "noDepartments": "Not in any department yet.",
+    "departmentRoles": {
+      "MEMBER": "Member",
+      "ADMIN": "Department admin"
+    },
+    "removeDepartment": "Remove from {name}",
+    "addDepartment": "Add to department…",
+    "access": "Access",
+    "block": {
+      "title": "Block user",
+      "description": "They can't access this organization. Their tickets and history stay.",
+      "action": "Block"
+    },
+    "unblock": {
+      "title": "Unblock user",
+      "description": "They get their access to this organization back.",
+      "action": "Unblock"
+    },
+    "remove": {
+      "title": "Remove from organization",
+      "description": "Ends every department membership in this organization.",
+      "action": "Remove"
+    },
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "saveError": "Couldn't save. Try again."
+  },
+  "addUserModal": {
+    "title": "Add user",
+    "description": "They'll get an email to set their password and join the organization.",
+    "name": "Full name",
+    "email": "Email",
+    "emailPlaceholder": "name@company.com",
+    "organizationRole": "Organization role",
+    "roles": {
+      "MEMBER": {
+        "label": "Member",
+        "caption": "Handles tickets and the knowledge base of their departments."
+      },
+      "ADMIN": {
+        "label": "Admin",
+        "caption": "Manages users and departments and sees every department."
+      }
+    },
+    "departments": "Departments",
+    "departmentsHint": "Pick the departments they'll work in, and their role in each.",
+    "noDepartments": "This organization has no departments yet.",
+    "roleIn": "Role in {name}",
+    "comingSoon": "Email invites are coming soon.",
+    "cancel": "Cancel",
+    "send": "Send invite"
+  },
+  "departmentModal": {
+    "createTitle": "New department",
+    "createDescription": "You can set up its public customer page afterwards.",
+    "renameTitle": "Rename department",
+    "name": "Name",
+    "nameRequired": "Enter a name.",
+    "nameTaken": "A department with this name already exists.",
+    "admins": "Department admins",
+    "adminsPlaceholder": "Search people…",
+    "adminsPreview": "Preview: admins picked here aren't saved yet. Assign them from the user's Manage panel.",
+    "saveError": "Couldn't save the department. Try again.",
+    "cancel": "Cancel",
+    "create": "Create department",
+    "rename": "Rename"
+  },
+  "addDepartmentMembersModal": {
+    "title": "Add members",
+    "description": "Pick people from your organization. They'll see this department's tickets and knowledge.",
+    "people": "People",
+    "peoplePlaceholder": "Search by name or email…",
+    "peopleRequired": "Pick at least one person.",
+    "noCandidates": "Everyone in the organization is already in this department.",
+    "role": "Role in the department",
+    "cancel": "Cancel",
+    "add": "Add members",
+    "addCount": "{count, plural, one {Add # member} other {Add # members}}",
+    "saveError": "Couldn't add the members. Try again."
+  },
+  "publicPagePreview": {
+    "headingPlaceholder": "Your heading",
+    "subject": "Subject",
+    "description": "Description",
+    "priority": "Priority",
+    "dropFiles": "Drop files here",
+    "submit": "Submit ticket",
+    "closed": "This department isn't accepting tickets here right now."
+  },
+  "multiSelectSearchable": {
+    "placeholder": "Search…",
+    "noResults": "No matches.",
+    "remove": "Remove {label}"
   },
   "markdownEditor": {
     "modeLabel": "Editor mode",

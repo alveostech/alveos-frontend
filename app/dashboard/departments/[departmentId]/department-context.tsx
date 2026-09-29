@@ -8,6 +8,12 @@ type DepartmentContextValue = {
   department: DepartmentSchema
   /** The current user's membership in the department's organization. */
   membership: OrganizationMembership
+  /** The department's member count (`null` while loading or if loading failed). */
+  memberCount: number | null
+  /** Reloads the member count shown on the Members tab — call it after adding or removing members. */
+  refreshMemberCount: () => void
+  /** Updates the name shown by the layout (title, breadcrumb) after a successful rename. */
+  renameDepartment: (name: string) => void
 }
 
 const DepartmentContext = createContext<DepartmentContextValue | null>(null)

@@ -3,7 +3,7 @@
 import { use, useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
@@ -42,6 +42,7 @@ const DepartmentLayout = ({
 }: LayoutProps<"/dashboard/departments/[departmentId]">) => {
   const t = useTranslations("department")
   const tTabs = useTranslations("organization.tabs")
+  const format = useFormatter()
   const { departmentId } = use(params)
   const targetDepartmentId = Number(departmentId)
   const router = useRouter()
@@ -51,6 +52,8 @@ const DepartmentLayout = ({
   const [loadingDepartment, setLoadingDepartment] = useState(true)
   const [denied, setDenied] = useState(false)
   const [department, setDepartment] = useState<DepartmentSchema | null>(null)
+  const [memberCount, setMemberCount] = useState<number | null>(null)
+  const [memberCountKey, setMemberCountKey] = useState(0)
 
   const loading = loadingDepartment || sessionLoading
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
@@ -87,6 +90,29 @@ const DepartmentLayout = ({
     }
   }, [targetDepartmentId])
 
+  // The Members tab's count: the list endpoint's total, from a one-row page.
+  // A hint only — on failure the tab just shows no count.
+  useEffect(() => {
+    let cancelled = false
+
+    void client.departments
+      .listDepartmentUsers({ handler: { targetDepartmentId }, nItems: 1 })
+      .then(({ status, data }) => {
+        if (!cancelled) {
+          setMemberCount(status === 200 ? data.pagination.totalItems : null)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setMemberCount(null)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [targetDepartmentId, memberCountKey])
+
   const membership = department
     ? memberships.find((m) => m.organizationId === department.organizationId)
     : undefined
@@ -115,36 +141,56 @@ const DepartmentLayout = ({
     return null
   }
 
+  // Department admins who aren't org admins can't open the Organization page, so the trail
+  // back to it only makes sense for org admins (a single crumb would link nowhere useful).
+  const breadcrumbItems = membership.role === "ADMIN"
+    ? [
+        { href: "/dashboard/organization/departments", label: tTabs("departments") },
+        { href: `/dashboard/departments/${department.id}`, label: department.name },
+      ]
+    : undefined
+
   return (
     <DashboardPage
       title={department.name}
-      breadcrumbItems={[
-        { href: "/dashboard/organization/departments", label: tTabs("departments") },
-        { href: `/dashboard/departments/${department.id}`, label: department.name },
-      ]}
+      breadcrumbItems={breadcrumbItems}
       headerBottom={
         <nav className="mt-4 -mb-px flex gap-1">
           {getDepartmentTabs(department.id).map((tab) => {
             const active = pathname === tab.href
+            const count = tab.labelKey === "members" ? memberCount : null
             return (
               <Link
                 key={tab.href}
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`border-b-2 px-3 py-2 text-sm ${
+                className={`flex items-center gap-2 border-b-2 px-3 py-2 text-sm ${
                   active
                     ? "border-black font-medium text-black dark:border-white dark:text-zinc-50"
                     : "border-transparent text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
                 }`}
               >
                 {t(`tabs.${tab.labelKey}`)}
+                {count !== null && (
+                  <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                    {format.number(count)}
+                  </span>
+                )}
               </Link>
             )
           })}
         </nav>
       }
     >
-      <DepartmentProvider value={{ department, membership }}>
+      <DepartmentProvider
+        value={{
+          department,
+          membership,
+          memberCount,
+          refreshMemberCount: () => setMemberCountKey((key) => key + 1),
+          renameDepartment: (name) => setDepartment((current) => (current ? { ...current, name } : current)),
+        }}
+      >
         {children}
       </DepartmentProvider>
     </DashboardPage>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { Ban, CircleCheck, MoreHorizontal, Plus, UserCog, UserMinus } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { NUMERIC_DATE } from "@/i18n/config"
@@ -9,24 +10,69 @@ import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
 import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_components/table/Table"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { Chip } from "@/app/_components/chip/Chip"
+import { Menu } from "@/app/_components/menu/Menu"
+import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
+import { ManageUserDrawer } from "@/app/_components/manage-user-drawer/ManageUserDrawer"
+import { AddUserModal } from "@/app/_components/add-user-modal/AddUserModal"
+import { Button } from "@/app/_components/button/Button"
+import { SearchBar } from "@/app/_components/search-bar/SearchBar"
+import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
+import { Select } from "@/app/_components/input/Select"
+import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
+import { useOrganizationSummary } from "../_summary/summary-context"
 import type { OrganizationUserPublicSchema } from "@/sdk/api"
 
 type ListOrganizationUsersSorter = Parameters<
   typeof client.organizations.listOrganizationUsers
 >[0]["sorter"]
 
+type UserDialog = { kind: "block" | "remove", user: OrganizationUserPublicSchema }
+
+const ROLE_FILTERS = ["all", "admins", "members", "blocked"] as const
+type RoleFilter = (typeof ROLE_FILTERS)[number]
+const ALL_DEPARTMENTS = "all"
+
 const OrganizationUsersPage = () => {
   const t = useTranslations("organization.users")
   const tMembers = useTranslations("members")
   const tRoles = useTranslations("common.roles")
   const format = useFormatter()
-  const { activeOrganizationId } = useSession()
+  const { user: currentUser, activeOrganizationId } = useSession()
+  const { summary, refreshSummary } = useOrganizationSummary()
+  // active members = users − active admins − blocked (see OrganizationSummary)
+  const roleFilterCounts: Record<RoleFilter, number> | null = summary && {
+    all: summary.users,
+    admins: summary.admins,
+    members: summary.users - summary.admins - summary.blocked,
+    blocked: summary.blocked,
+  }
   const [{ page, sorter }, setQueryState] = useTableQueryState()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [users, setUsers] = useState<OrganizationUserPublicSchema[]>([])
   const [pagination, setPagination] = useState<TablePagination | null>(null)
+  const [reloadKey, setReloadKey] = useState(0)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+
+  // Kept apart from the open flag, so the modal keeps its content through the exit animation.
+  const [dialog, setDialog] = useState<UserDialog | null>(null)
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [actionLoading, setActionLoading] = useState(false)
+  const [actionError, setActionError] = useState(false)
+  const [managedUser, setManagedUser] = useState<OrganizationUserPublicSchema | null>(null)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [addOpen, setAddOpen] = useState(false)
+
+  // Toolbar state — UI only for now, not applied to the listing (see the toolbar below).
+  const [search, setSearch] = useState("")
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>("all")
+  const [departmentFilter, setDepartmentFilter] = useState(ALL_DEPARTMENTS)
+  // Also feeds the Add user modal, so it opens with its department list already there.
+  const { departments: departmentOptions, error: departmentOptionsError } = useOrganizationDepartments(
+    activeOrganizationId !== null,
+    activeOrganizationId ?? 0,
+  )
 
   useEffect(() => {
     if (activeOrganizationId === null) {
@@ -65,17 +111,117 @@ const OrganizationUsersPage = () => {
     return () => {
       cancelled = true
     }
-  }, [activeOrganizationId, page, sorter])
+  }, [activeOrganizationId, page, sorter, reloadKey])
+
+  const openDialog = (kind: UserDialog["kind"], user: OrganizationUserPublicSchema) => {
+    setDialog({ kind, user })
+    setActionError(false)
+    setDialogOpen(true)
+  }
+
+  const closeDialog = () => setDialogOpen(false)
+
+  // After a change: reload the list and the layout's summary counts.
+  const reload = () => {
+    setReloadKey((key) => key + 1)
+    refreshSummary()
+  }
+
+  const openDrawer = (user: OrganizationUserPublicSchema) => {
+    setManagedUser(user)
+    setDrawerOpen(true)
+  }
+
+  const closeDrawer = () => setDrawerOpen(false)
+
+  // Block and remove go through a confirmation; unblock doesn't, so it runs without the modal.
+  const runAction = (request: () => Promise<{ status: number }>, onDone?: () => void) => {
+    setActionLoading(true)
+    setActionError(false)
+    void request()
+      .then(({ status }) => {
+        if (status !== 200) {
+          setActionError(true)
+          return
+        }
+        onDone?.()
+        reload()
+      })
+      .catch(() => setActionError(true))
+      .finally(() => setActionLoading(false))
+  }
+
+  const confirmDialog = () => {
+    if (!dialog || activeOrganizationId === null) {
+      return
+    }
+    const handler = { targetOrganizationId: activeOrganizationId }
+    const userId = dialog.user.id
+    runAction(
+      () => dialog.kind === "block"
+        ? client.organizations.updateOrganizationUser({ handler, userId, blocked: true })
+        : client.organizations.removeOrganizationUser({ handler, userId }),
+      closeDialog,
+    )
+  }
+
+  const unblock = (user: OrganizationUserPublicSchema) => {
+    if (activeOrganizationId === null) {
+      return
+    }
+    runAction(() => client.organizations.updateOrganizationUser({
+      handler: { targetOrganizationId: activeOrganizationId },
+      userId: user.id,
+      blocked: false,
+    }))
+  }
 
   const columns: TableColumn<OrganizationUserPublicSchema>[] = [
-    { key: "name", header: tMembers("columns.name"), accessor: (user) => user.name, sortable: true },
     {
-      key: "email",
-      header: tMembers("columns.email"),
-      accessor: (user) => user.email,
+      key: "name",
+      header: tMembers("columns.name"),
       sortable: true,
+      accessor: (user) => (
+        <div className="flex flex-col">
+          <span className="flex items-center gap-2 font-medium text-black dark:text-zinc-50">
+            {user.name}
+            {user.id === currentUser?.id && <Chip>{t("you")}</Chip>}
+          </span>
+          <span className="text-xs text-zinc-500">{user.email}</span>
+        </div>
+      ),
     },
-    { key: "role", header: tMembers("columns.role"), accessor: (user) => tRoles(user.role) },
+    {
+      key: "role",
+      header: tMembers("columns.role"),
+      accessor: (user) => (
+        <Chip tone={user.role === "ADMIN" ? "accent" : "default"}>{tRoles(user.role)}</Chip>
+      ),
+    },
+    {
+      key: "departments",
+      header: t("columns.departments"),
+      accessor: (user) => {
+        if (user.departments.length === 0) {
+          // org admins see every department anyway; a member with none can't see any
+          return user.role === "ADMIN"
+            ? <span className="text-zinc-500">{t("allDepartments")}</span>
+            : <span className="text-amber-700 dark:text-amber-400">{t("noDepartments")}</span>
+        }
+        return (
+          <div className="flex flex-wrap gap-1">
+            {user.departments.map((department) => (
+              <Chip
+                key={department.id}
+                meta={department.role === "ADMIN" ? t("departmentAdmin") : undefined}
+              >
+                {department.name}
+              </Chip>
+            ))}
+          </div>
+        )
+      },
+    },
     {
       key: "blocked",
       header: tMembers("columns.status"),
@@ -97,6 +243,37 @@ const OrganizationUsersPage = () => {
       accessor: (user) => format.dateTime(new Date(user.creationTimestamp), NUMERIC_DATE),
       sortable: true,
     },
+    {
+      key: "actions",
+      header: "",
+      accessor: (user) => {
+        // you can't block or remove yourself (the API refuses it too)
+        const isSelf = user.id === currentUser?.id
+        return (
+          // the row opens the drawer: keep the menu's clicks and keys from reaching it
+          <div onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+            <Menu
+              id={`user-actions-${user.id}`}
+              align="end"
+              trigger={{
+                variant: "ghost",
+                size: "sm",
+                square: true,
+                icon: MoreHorizontal,
+                "aria-label": t("actions.label", { name: user.name }),
+              }}
+              items={[
+                { id: "manage", label: t("actions.manage"), icon: UserCog, onSelect: () => openDrawer(user) },
+                user.blocked
+                  ? { id: "unblock", label: t("actions.unblock"), icon: CircleCheck, disabled: isSelf, onSelect: () => unblock(user) }
+                  : { id: "block", label: t("actions.block"), icon: Ban, disabled: isSelf, onSelect: () => openDialog("block", user) },
+                { id: "remove", label: t("actions.remove"), icon: UserMinus, danger: true, disabled: isSelf, onSelect: () => openDialog("remove", user) },
+              ]}
+            />
+          </div>
+        )
+      },
+    },
   ]
 
   if (loading && pagination === null) {
@@ -108,17 +285,116 @@ const OrganizationUsersPage = () => {
   }
 
   return (
-    <Table
-      columns={columns}
-      data={users}
-      rowKey={(user) => user.id}
-      sorter={sorter as TableSorter | undefined}
-      onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
-      pagination={pagination ?? undefined}
-      onPageChange={(nextPage) => setQueryState({ page: nextPage })}
-      emptyMessage={t("empty")}
-      loading={showLoadingSkeleton}
-    />
+    <>
+      {/* an unblock failure has no modal to show it in */}
+      {/* the page header is shared by both tabs, so tab actions sit in a toolbar above the table */}
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        {/* UI only: search and filters aren't applied yet — they need a shared filter pattern
+            in Table + CrudMixin first (see the KB's table guide) */}
+        <SearchBar
+          id="organization-users-search"
+          size="sm"
+          shortcut={false}
+          placeholder={t("toolbar.searchPlaceholder")}
+          value={search}
+          onChange={setSearch}
+          className="w-72"
+        />
+        <FilterTabs
+          label={t("toolbar.roleFilterLabel")}
+          value={roleFilter}
+          onChange={setRoleFilter}
+          items={ROLE_FILTERS.map((value) => ({
+            value,
+            label: t(`toolbar.roleFilters.${value}`),
+            count: roleFilterCounts?.[value],
+          }))}
+        />
+        <div className="w-52">
+          <Select
+            id="organization-users-department-filter"
+            size="sm"
+            value={departmentFilter}
+            onChange={setDepartmentFilter}
+            options={[
+              { value: ALL_DEPARTMENTS, label: t("toolbar.allDepartments") },
+              ...(departmentOptions ?? []).map(({ id, name }) => ({ value: String(id), label: name })),
+            ]}
+          />
+        </div>
+        <Button
+          size="sm"
+          icon={Plus}
+          onClick={() => setAddOpen(true)}
+          loading={departmentOptions === null && !departmentOptionsError}
+          className="ml-auto"
+        >
+          {t("addUser")}
+        </Button>
+      </div>
+      {actionError && !dialogOpen && (
+        <p className="mb-3 text-sm text-red-600 dark:text-red-400">{t("actionError")}</p>
+      )}
+      <Table
+        columns={columns}
+        data={users}
+        rowKey={(user) => user.id}
+        sorter={sorter as TableSorter | undefined}
+        onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
+        pagination={pagination ?? undefined}
+        onPageChange={(nextPage) => setQueryState({ page: nextPage })}
+        emptyMessage={t("empty")}
+        loading={showLoadingSkeleton}
+        onRowClick={openDrawer}
+      />
+      <ConfirmModal
+        open={dialogOpen}
+        onClose={closeDialog}
+        onConfirm={confirmDialog}
+        title={dialog ? t(`${dialog.kind}Modal.title`, { name: dialog.user.name }) : ""}
+        confirmLabel={dialog ? t(`${dialog.kind}Modal.confirm`) : undefined}
+        confirmIcon={dialog?.kind === "block" ? Ban : UserMinus}
+        variant="danger"
+        loading={actionLoading}
+        error={actionError ? t("actionError") : undefined}
+      >
+        {dialog && <p>{t(`${dialog.kind}Modal.body`)}</p>}
+      </ConfirmModal>
+      {activeOrganizationId !== null && (
+        <AddUserModal
+          open={addOpen}
+          onClose={() => setAddOpen(false)}
+          departments={departmentOptions ?? []}
+        />
+      )}
+      {activeOrganizationId !== null && (
+        <ManageUserDrawer
+          open={drawerOpen}
+          onClose={closeDrawer}
+          user={managedUser}
+          organizationId={activeOrganizationId}
+          departments={departmentOptions ?? []}
+          isSelf={managedUser?.id === currentUser?.id}
+          onSaved={() => {
+            closeDrawer()
+            reload()
+          }}
+          // the drawer hands access changes back to the page's own confirm/unblock flow
+          onBlock={(user) => {
+            closeDrawer()
+            openDialog("block", user)
+          }}
+          onUnblock={(user) => {
+            closeDrawer()
+            unblock(user)
+          }}
+          onRemove={(user) => {
+            closeDrawer()
+            openDialog("remove", user)
+          }}
+        />
+      )}
+    </>
   )
 }
 

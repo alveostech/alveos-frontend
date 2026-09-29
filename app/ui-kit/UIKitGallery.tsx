@@ -22,6 +22,8 @@ import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Radio } from "@/app/_components/input/Radio"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
+import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
+import { Switch } from "@/app/_components/input/Switch"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { WelcomeBanner } from "@/app/_components/welcome-banner/WelcomeBanner"
@@ -33,6 +35,7 @@ import { SlaIndicator } from "@/app/_components/sla-indicator/SlaIndicator"
 import { AssistantPanel } from "@/app/_components/assistant-panel/AssistantPanel"
 import { RecordPanel, RecordIcon } from "@/app/_components/record-panel/RecordPanel"
 import { Modal, type ModalSize } from "@/app/_components/dialog/Modal"
+import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { Drawer, type DrawerSize } from "@/app/_components/dialog/Drawer"
 import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor"
 import { TreeView } from "@/app/_components/tree-view/TreeView"
@@ -85,6 +88,12 @@ const GALLERY_RECORD_ITEMS = [
     meta: "Yesterday",
     external: true,
   },
+]
+
+const GALLERY_PEOPLE = [
+  { value: "ada", label: "Ada Lovelace", subtitle: "ada@example.com" },
+  { value: "grace", label: "Grace Hopper", subtitle: "grace@example.com" },
+  { value: "alan", label: "Alan Turing", subtitle: "alan@example.com" },
 ]
 
 const GALLERY_TREE = [
@@ -141,6 +150,9 @@ export const UIKitGallery = () => {
   const [treeSelection, setTreeSelection] = useState("security")
   const [modal, setModal] = useState<{ open: boolean, size: ModalSize }>({ open: false, size: "md" })
   const [drawer, setDrawer] = useState<{ open: boolean, size: DrawerSize }>({ open: false, size: "md" })
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [multiValues, setMultiValues] = useState<string[]>(["ada"])
+  const [switchOn, setSwitchOn] = useState(true)
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
 
@@ -300,6 +312,23 @@ export const UIKitGallery = () => {
         >
           <Input id="modal-email" label="Email" type="email" placeholder="name@company.com" />
         </Modal>
+
+        <SubHeading>Confirm (danger)</SubHeading>
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="secondary" onClick={() => setConfirmOpen(true)}>Open confirm</Button>
+        </div>
+        <ConfirmModal
+          open={confirmOpen}
+          onClose={() => setConfirmOpen(false)}
+          onConfirm={() => setConfirmOpen(false)}
+          title="Remove Marco Rossi from the organization?"
+          confirmLabel="Remove"
+          confirmIcon={Trash2}
+          variant="danger"
+          error="Something went wrong. Try again."
+        >
+          <p>They lose every department membership in this organization. Their account stays.</p>
+        </ConfirmModal>
       </Section>
 
       <Section title="Drawer">
@@ -407,6 +436,47 @@ export const UIKitGallery = () => {
               { value: "a", label: "Available" },
               { value: "b", label: "Unavailable", disabled: true },
             ]}
+          />
+        </div>
+      </Section>
+
+      <Section title="Switch">
+        <div className="flex max-w-md flex-col gap-5">
+          <Switch checked={switchOn} onChange={setSwitchOn} label="Accept tickets from customers" />
+          <Switch
+            checked={switchOn}
+            onChange={setSwitchOn}
+            label="With description"
+            description="When off, the page shows a message instead of the form."
+          />
+          <Switch checked={false} onChange={() => {}} label="Disabled" disabled />
+        </div>
+      </Section>
+
+      <Section title="Multi-select (searchable)">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <MultiSelectSearchable
+            id="multi-select-default"
+            label="Default"
+            values={multiValues}
+            onChange={setMultiValues}
+            options={GALLERY_PEOPLE}
+          />
+          <MultiSelectSearchable
+            id="multi-select-error"
+            label="With error"
+            error="Pick at least one person."
+            values={[]}
+            onChange={() => {}}
+            options={GALLERY_PEOPLE}
+          />
+          <MultiSelectSearchable
+            id="multi-select-disabled"
+            label="Disabled"
+            disabled
+            values={["grace"]}
+            onChange={() => {}}
+            options={GALLERY_PEOPLE}
           />
         </div>
       </Section>

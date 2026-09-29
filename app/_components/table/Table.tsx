@@ -107,9 +107,16 @@ export const Table = <Row,>({
     return <p className="text-sm text-zinc-500">{emptyMessage ?? t("empty")}</p>
   }
 
+  const showPagination = !!pagination && pagination.totalPages > 1
+  // No overflow-hidden on the card (it would clip row menus), so a hovered last row
+  // rounds its own bottom corners to stay inside the border.
+  const lastRowRounding = showPagination
+    ? ""
+    : "last:[&>td:first-child]:rounded-bl-[11px] last:[&>td:last-child]:rounded-br-[11px]"
+
   return (
     <div
-      className={`flex flex-col gap-3 transition-opacity duration-150 ${
+      className={`flex flex-col rounded-xl border border-black/8 transition-opacity duration-150 dark:border-white/[.145] ${
         loading ? "pointer-events-none opacity-50" : ""
       }`}
     >
@@ -121,7 +128,7 @@ export const Table = <Row,>({
                 sorter === column.key || sorter === `-${column.key}`
               const descending = sorter === `-${column.key}`
               return (
-                <th key={column.key} className="py-2 pr-4 font-medium">
+                <th key={column.key} className="px-4 py-2.5 font-medium">
                   {column.sortable ? (
                     <button
                       type="button"
@@ -176,14 +183,14 @@ export const Table = <Row,>({
                     ROW_TONE_CLASSES[tone]
                   } ${
                     onRowClick
-                      ? "cursor-pointer hover:bg-black/[.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:hover:bg-white/[.04] dark:focus-visible:outline-zinc-50"
+                      ? "cursor-pointer hover:bg-black/2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:hover:bg-white/3 dark:focus-visible:outline-zinc-50"
                       : ""
-                  } ${selected ? "bg-black/5 dark:bg-white/10" : ""}`}
+                  } ${selected ? "bg-black/5 dark:bg-white/10" : ""} ${lastRowRounding}`}
                 >
                   {columns.map((column, columnIndex) => (
                     <td
                       key={column.key}
-                      className={`py-2 pr-4 text-zinc-600 dark:text-zinc-400 ${
+                      className={`px-4 py-3 text-zinc-600 dark:text-zinc-400 ${
                         columnIndex === 0 ? ROW_MARKER_CLASSES[marker] : ""
                       }`}
                     >
@@ -197,7 +204,7 @@ export const Table = <Row,>({
                   >
                     <td
                       colSpan={columns.length}
-                      className={`pt-0 pb-3 pr-4 ${ROW_MARKER_CLASSES[marker]}`}
+                      className={`px-4 pt-0 pb-3 ${ROW_MARKER_CLASSES[marker]}`}
                     >
                       {detail}
                     </td>
@@ -209,8 +216,8 @@ export const Table = <Row,>({
         </tbody>
       </table>
 
-      {pagination && pagination.totalPages > 1 && (
-        <div className="flex items-center justify-between text-xs text-zinc-500">
+      {pagination && showPagination && (
+        <div className="flex items-center justify-between border-t border-black/8 px-4 py-2.5 text-xs text-zinc-500 dark:border-white/[.145]">
           <span>
             {t("range", {
               from: (pagination.page - 1) * pagination.nItems + 1,

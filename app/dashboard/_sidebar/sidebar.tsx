@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
@@ -56,6 +56,39 @@ const NavLink = ({
   )
 }
 
+// A department's page, from the "Your departments" section. Its name is data, so no translation key.
+const DepartmentLink = ({
+  department,
+  pathname,
+  collapsed,
+}: {
+  department: { id: number, name: string }
+  pathname: string
+  collapsed: boolean
+}) => {
+  const href = `/dashboard/departments/${department.id}`
+  const active = pathname === href || pathname.startsWith(`${href}/`)
+
+  return (
+    <Link
+      href={href}
+      title={collapsed ? department.name : undefined}
+      aria-label={collapsed ? department.name : undefined}
+      aria-current={active ? "page" : undefined}
+      className={`flex items-center rounded text-sm hover:bg-black/5 dark:hover:bg-white/10 ${
+        collapsed ? "size-10 justify-center" : "h-10 gap-3 px-3"
+      } ${
+        active
+          ? "bg-black/5 font-medium text-black dark:bg-white/10 dark:text-zinc-50"
+          : "text-zinc-600 dark:text-zinc-400"
+      }`}
+    >
+      <Users className="size-5 shrink-0" aria-hidden="true" />
+      {!collapsed && <span className="truncate">{department.name}</span>}
+    </Link>
+  )
+}
+
 export const Sidebar = () => {
   const {
     loading,
@@ -88,6 +121,12 @@ export const Sidebar = () => {
   )
 
   const items = getVisibleNavItems(user?.role, activeMembership?.role)
+
+  // Departments of the active organization the user administers, by name.
+  const administeredDepartments = (activeMembership?.departmentUsers ?? [])
+    .filter((departmentUser) => departmentUser.role === "ADMIN")
+    .map(({ department }) => ({ id: department.id, name: department.name }))
+    .sort((a, b) => a.name.localeCompare(b.name))
 
   const handleOrganizationChange = (organizationId: number) => {
     if (organizationId === activeOrganizationId) {
@@ -159,6 +198,30 @@ export const Sidebar = () => {
           collapsed={collapsed}
         />
       ))}
+
+      {/* The way in for department admins, who can't reach the (org-admin only) Organization page */}
+      {administeredDepartments.length > 0 && (
+        <nav
+          aria-label={t("yourDepartments")}
+          className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-white/[.145] ${
+            collapsed ? "items-center" : ""
+          }`}
+        >
+          {!collapsed && (
+            <span className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+              {t("yourDepartments")}
+            </span>
+          )}
+          {administeredDepartments.map((department) => (
+            <DepartmentLink
+              key={department.id}
+              department={department}
+              pathname={pathname}
+              collapsed={collapsed}
+            />
+          ))}
+        </nav>
+      )}
 
       <div
         className={`mt-auto flex flex-col gap-1 border-t border-black/8 pt-2 dark:border-white/[.145] ${

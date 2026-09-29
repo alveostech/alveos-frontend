@@ -55,12 +55,6 @@ export const NAV_ITEMS: NavItem[] = [
     allowedOrgRoles: ["ADMIN"],
   },
   {
-    labelKey: "organizationSettings",
-    href: "/dashboard/organization/settings",
-    icon: Settings,
-    allowedOrgRoles: ["ADMIN"],
-  },
-  {
     labelKey: "billing",
     href: "/dashboard/billing",
     icon: CreditCard,

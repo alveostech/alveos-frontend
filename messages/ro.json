@@ -9,6 +9,7 @@
   "sidebar": {
     "expand": "Extinde bara laterală",
     "collapse": "Restrânge bara laterală",
+    "yourDepartments": "Departamentele tale",
     "nav": {
       "home": "Acasă",
       "issues": "Probleme",
@@ -16,7 +17,6 @@
       "insights": "Analize",
       "plugins": "Pluginuri",
       "organization": "Organizație",
-      "organizationSettings": "Setări organizație",
       "billing": "Facturare",
       "staffTools": "Instrumente staff",
       "alveosSettings": "Setări Alveos"
@@ -250,30 +250,198 @@
     "title": "Organizație",
     "tabs": {
       "users": "Utilizatori",
-      "departments": "Departamente"
+      "departments": "Departamente",
+      "settings": "Setări"
+    },
+    "contextLink": {
+      "label": "Contextul organizației",
+      "hint": "Documente pe care le folosește asistentul AI al fiecărui departament, gestionate în baza de cunoștințe."
+    },
+    "settings": {
+      "general": {
+        "title": "General",
+        "description": "Cum apare organizația ta în Alveos.",
+        "name": "Numele organizației",
+        "language": "Limba implicită",
+        "languageCaption": "Limba pe care organizația ta o folosește implicit."
+      },
+      "logo": {
+        "title": "Logo",
+        "description": "Apare pe paginile publice ale departamentelor tale.",
+        "upload": "Încarcă logo",
+        "replace": "Înlocuiește",
+        "remove": "Elimină",
+        "previewAlt": "Previzualizarea logoului"
+      },
+      "comingSoon": "Salvarea setărilor organizației vine în curând.",
+      "save": "Salvează modificările"
     },
     "users": {
       "empty": "Niciun utilizator deocamdată.",
-      "loadError": "Utilizatorii nu au putut fi încărcați."
+      "loadError": "Utilizatorii nu au putut fi încărcați.",
+      "you": "Tu",
+      "addUser": "Adaugă utilizator",
+      "toolbar": {
+        "searchPlaceholder": "Caută după nume sau email…",
+        "roleFilterLabel": "Filtrează după rol",
+        "roleFilters": {
+          "all": "Toți",
+          "admins": "Admini",
+          "members": "Membri",
+          "blocked": "Blocați"
+        },
+        "allDepartments": "Toate departamentele"
+      },
+      "columns": {
+        "departments": "Departamente"
+      },
+      "allDepartments": "Toate (admin al organizației)",
+      "noDepartments": "Niciun departament",
+      "departmentAdmin": "admin",
+      "actions": {
+        "label": "Acțiuni pentru {name}",
+        "manage": "Gestionează",
+        "block": "Blochează",
+        "unblock": "Deblochează",
+        "remove": "Elimină din organizație"
+      },
+      "blockModal": {
+        "title": "Blochezi pe {name}?",
+        "body": "Pierde accesul la această organizație până când îl deblochezi. Tichetele și istoricul rămân.",
+        "confirm": "Blochează"
+      },
+      "removeModal": {
+        "title": "Elimini pe {name} din organizație?",
+        "body": "Pierde toate apartenențele la departamentele din această organizație. Contul rămâne.",
+        "confirm": "Elimină"
+      },
+      "actionError": "Ceva n-a mers. Încearcă din nou."
     },
     "departments": {
       "columns": {
         "name": "Nume",
+        "members": "Membri",
+        "admins": "Admini de departament",
+        "publicPage": "Pagina publică",
         "created": "Creat la"
       },
+      "publicPageNotSetUp": "Neconfigurată",
       "empty": "Niciun departament deocamdată.",
-      "loadError": "Departamentele nu au putut fi încărcate."
+      "loadError": "Departamentele nu au putut fi încărcate.",
+      "noAdmins": "Niciunul",
+      "newDepartment": "Departament nou",
+      "toolbar": {
+        "searchPlaceholder": "Caută departamente…"
+      },
+      "actions": {
+        "label": "Acțiuni pentru {name}",
+        "open": "Deschide departamentul",
+        "rename": "Redenumește",
+        "publicPage": "Setările paginii publice",
+        "delete": "Șterge departamentul"
+      },
+      "deleteModal": {
+        "title": "Ștergi {name}?",
+        "body": "{count, plural, =0 {Nu are membri. Acțiunea nu poate fi anulată.} one {Membrul său pierde accesul. Acțiunea nu poate fi anulată.} few {Cei # membri ai săi pierd accesul. Acțiunea nu poate fi anulată.} other {Cei # de membri ai săi pierd accesul. Acțiunea nu poate fi anulată.}}",
+        "confirm": "Șterge",
+        "error": "Departamentul nu a putut fi șters. Încearcă din nou."
+      }
     }
   },
   "department": {
-    "members": "Membri",
     "empty": "Niciun membru deocamdată.",
+    "you": "Tu",
+    "columns": {
+      "role": "Rol în departament"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Caută membri…"
+    },
+    "addMembers": "Adaugă membri",
+    "actions": {
+      "label": "Acțiuni pentru {name}",
+      "makeAdmin": "Fă admin de departament",
+      "makeMember": "Fă membru",
+      "remove": "Elimină din departament"
+    },
+    "removeModal": {
+      "title": "Elimini pe {name} din {department}?",
+      "body": "Rămâne în organizație și poate fi adăugat din nou oricând.",
+      "confirm": "Elimină"
+    },
+    "actionError": "Ceva n-a mers. Încearcă din nou.",
     "tabs": {
       "members": "Membri",
-      "knowledge": "Cunoștințe"
+      "knowledge": "Cunoștințe",
+      "publicPage": "Pagina publică",
+      "settings": "Setări"
+    },
+    "settings": {
+      "general": {
+        "title": "General",
+        "description": "Cum apare acest departament în organizația ta.",
+        "name": "Numele departamentului",
+        "nameRequired": "Introdu un nume.",
+        "nameTaken": "Există deja un departament cu acest nume.",
+        "saveError": "Salvarea a eșuat. Încearcă din nou.",
+        "save": "Salvează modificările",
+        "saved": "Salvat"
+      },
+      "danger": {
+        "title": "Zonă periculoasă",
+        "delete": "Șterge departamentul",
+        "deleteDescription": "Elimină departamentul și toate apartenențele din el. Acțiunea nu poate fi anulată.",
+        "deleteAction": "Șterge"
+      }
     },
     "organizationKnowledge": "Cunoștințele organizației",
-    "organizationKnowledgeHint": "Partajate cu toate departamentele"
+    "organizationKnowledgeHint": "Partajate cu toate departamentele",
+    "publicPage": {
+      "status": {
+        "notPublished": "Nepublicată"
+      },
+      "availability": {
+        "title": "Disponibilitate",
+        "accepting": "Acceptă tichete de la clienți",
+        "acceptingDescription": "Când e oprit, pagina afișează un mesaj în locul formularului.",
+        "address": "Adresa paginii",
+        "copy": "Copiază linkul",
+        "copied": "Copiat"
+      },
+      "content": {
+        "title": "Conținutul paginii",
+        "languageLabel": "Limba conținutului",
+        "heading": "Titlu",
+        "headingPlaceholder": "Cu ce te putem ajuta?",
+        "intro": "Introducere",
+        "introPlaceholder": "Spune-le clienților ce să scrie și când să se aștepte la un răspuns.",
+        "thanks": "Mesaj după trimitere",
+        "thanksPlaceholder": "Mulțumim! Am primit tichetul tău și îți răspundem prin email.",
+        "languageHint": "Completează fiecare limbă folosită de clienții tăi. Un punct marchează o limbă încă goală."
+      },
+      "form": {
+        "title": "Formularul tichetului",
+        "description": "Ce completează clienții. Subiectul și descrierea sunt mereu obligatorii.",
+        "customerPriority": "Lasă clienții să aleagă prioritatea",
+        "customerPriorityDescription": "Când e oprit, fiecare tichet sosește cu prioritatea implicită.",
+        "defaultPriority": "Prioritate implicită",
+        "attachments": "Permite atașamente",
+        "attachmentsDescription": "Clienții pot atașa fișiere la tichet."
+      },
+      "priorities": {
+        "LOW": "Scăzută",
+        "MEDIUM": "Medie",
+        "HIGH": "Ridicată",
+        "URGENT": "Urgentă"
+      },
+      "preview": {
+        "label": "Previzualizarea paginii publice",
+        "title": "Previzualizare",
+        "hint": "Ca client autentificat · {language}"
+      },
+      "comingSoon": "Publicarea paginilor publice vine în curând.",
+      "save": "Salvează modificările"
+    }
   },
   "assistantPanel": {
     "title": "Asistent",
@@ -309,7 +477,108 @@
     "hoursMinutes": "{hours}h {minutes}m"
   },
   "dialog": {
-    "close": "Închide"
+    "close": "Închide",
+    "cancel": "Anulează",
+    "confirm": "Confirmă"
+  },
+  "manageUserDrawer": {
+    "organizationRole": "Rol în organizație",
+    "selfRoleHint": "Nu îți poți schimba propriul rol în organizație.",
+    "departments": "Departamente",
+    "adminSeesAll": "Adminii organizației văd oricum toate departamentele.",
+    "noDepartments": "Încă în niciun departament.",
+    "departmentRoles": {
+      "MEMBER": "Membru",
+      "ADMIN": "Admin de departament"
+    },
+    "removeDepartment": "Elimină din {name}",
+    "addDepartment": "Adaugă la un departament…",
+    "access": "Acces",
+    "block": {
+      "title": "Blochează utilizatorul",
+      "description": "Nu mai poate accesa această organizație. Tichetele și istoricul rămân.",
+      "action": "Blochează"
+    },
+    "unblock": {
+      "title": "Deblochează utilizatorul",
+      "description": "Își recapătă accesul la această organizație.",
+      "action": "Deblochează"
+    },
+    "remove": {
+      "title": "Elimină din organizație",
+      "description": "Încheie toate apartenențele la departamentele din această organizație.",
+      "action": "Elimină"
+    },
+    "cancel": "Anulează",
+    "save": "Salvează modificările",
+    "saveError": "Salvarea a eșuat. Încearcă din nou."
+  },
+  "addUserModal": {
+    "title": "Adaugă utilizator",
+    "description": "Va primi un email ca să-și seteze parola și să intre în organizație.",
+    "name": "Nume complet",
+    "email": "Email",
+    "emailPlaceholder": "nume@companie.ro",
+    "organizationRole": "Rol în organizație",
+    "roles": {
+      "MEMBER": {
+        "label": "Membru",
+        "caption": "Gestionează tichetele și baza de cunoștințe a departamentelor sale."
+      },
+      "ADMIN": {
+        "label": "Admin",
+        "caption": "Gestionează utilizatorii și departamentele și vede toate departamentele."
+      }
+    },
+    "departments": "Departamente",
+    "departmentsHint": "Alege departamentele în care va lucra și rolul în fiecare.",
+    "noDepartments": "Această organizație nu are încă departamente.",
+    "roleIn": "Rol în {name}",
+    "comingSoon": "Invitațiile prin email vin în curând.",
+    "cancel": "Anulează",
+    "send": "Trimite invitația"
+  },
+  "departmentModal": {
+    "createTitle": "Departament nou",
+    "createDescription": "Poți configura pagina publică pentru clienți după aceea.",
+    "renameTitle": "Redenumește departamentul",
+    "name": "Nume",
+    "nameRequired": "Introdu un nume.",
+    "nameTaken": "Există deja un departament cu acest nume.",
+    "admins": "Admini de departament",
+    "adminsPlaceholder": "Caută persoane…",
+    "adminsPreview": "Previzualizare: adminii aleși aici nu sunt încă salvați. Atribuie-i din „Gestionează” la utilizator.",
+    "saveError": "Departamentul nu a putut fi salvat. Încearcă din nou.",
+    "cancel": "Anulează",
+    "create": "Creează departamentul",
+    "rename": "Redenumește"
+  },
+  "addDepartmentMembersModal": {
+    "title": "Adaugă membri",
+    "description": "Alege persoane din organizația ta. Vor vedea tichetele și cunoștințele acestui departament.",
+    "people": "Persoane",
+    "peoplePlaceholder": "Caută după nume sau email…",
+    "peopleRequired": "Alege cel puțin o persoană.",
+    "noCandidates": "Toate persoanele din organizație sunt deja în acest departament.",
+    "role": "Rol în departament",
+    "cancel": "Anulează",
+    "add": "Adaugă membri",
+    "addCount": "{count, plural, one {Adaugă # membru} few {Adaugă # membri} other {Adaugă # de membri}}",
+    "saveError": "Membrii nu au putut fi adăugați. Încearcă din nou."
+  },
+  "publicPagePreview": {
+    "headingPlaceholder": "Titlul tău",
+    "subject": "Subiect",
+    "description": "Descriere",
+    "priority": "Prioritate",
+    "dropFiles": "Trage fișierele aici",
+    "submit": "Trimite tichetul",
+    "closed": "Momentan acest departament nu acceptă tichete aici."
+  },
+  "multiSelectSearchable": {
+    "placeholder": "Caută…",
+    "noResults": "Niciun rezultat.",
+    "remove": "Elimină {label}"
   },
   "markdownEditor": {
     "modeLabel": "Mod editor",

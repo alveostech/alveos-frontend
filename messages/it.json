@@ -9,6 +9,7 @@
   "sidebar": {
     "expand": "Espandi barra laterale",
     "collapse": "Comprimi barra laterale",
+    "yourDepartments": "I tuoi reparti",
     "nav": {
       "home": "Home",
       "issues": "Segnalazioni",
@@ -16,7 +17,6 @@
       "insights": "Analisi",
       "plugins": "Plugin",
       "organization": "Organizzazione",
-      "organizationSettings": "Impostazioni organizzazione",
       "billing": "Fatturazione",
       "staffTools": "Strumenti staff",
       "alveosSettings": "Impostazioni Alveos"
@@ -250,30 +250,198 @@
     "title": "Organizzazione",
     "tabs": {
       "users": "Utenti",
-      "departments": "Reparti"
+      "departments": "Reparti",
+      "settings": "Impostazioni"
+    },
+    "contextLink": {
+      "label": "Contesto dell'organizzazione",
+      "hint": "Documenti a cui attinge l'assistente AI di ogni reparto, gestiti nella knowledge base."
+    },
+    "settings": {
+      "general": {
+        "title": "Generali",
+        "description": "Come appare la tua organizzazione in Alveos.",
+        "name": "Nome dell'organizzazione",
+        "language": "Lingua predefinita",
+        "languageCaption": "La lingua che la tua organizzazione usa per impostazione predefinita."
+      },
+      "logo": {
+        "title": "Logo",
+        "description": "Compare sulle pagine pubbliche dei tuoi reparti.",
+        "upload": "Carica logo",
+        "replace": "Sostituisci",
+        "remove": "Rimuovi",
+        "previewAlt": "Anteprima del logo"
+      },
+      "comingSoon": "Il salvataggio delle impostazioni dell'organizzazione arriverà presto.",
+      "save": "Salva modifiche"
     },
     "users": {
       "empty": "Ancora nessun utente.",
-      "loadError": "Impossibile caricare gli utenti."
+      "loadError": "Impossibile caricare gli utenti.",
+      "you": "Tu",
+      "addUser": "Aggiungi utente",
+      "toolbar": {
+        "searchPlaceholder": "Cerca per nome o email…",
+        "roleFilterLabel": "Filtra per ruolo",
+        "roleFilters": {
+          "all": "Tutti",
+          "admins": "Admin",
+          "members": "Membri",
+          "blocked": "Bloccati"
+        },
+        "allDepartments": "Tutti i reparti"
+      },
+      "columns": {
+        "departments": "Reparti"
+      },
+      "allDepartments": "Tutti (admin dell'organizzazione)",
+      "noDepartments": "Nessun reparto",
+      "departmentAdmin": "admin",
+      "actions": {
+        "label": "Azioni per {name}",
+        "manage": "Gestisci",
+        "block": "Blocca",
+        "unblock": "Sblocca",
+        "remove": "Rimuovi dall'organizzazione"
+      },
+      "blockModal": {
+        "title": "Bloccare {name}?",
+        "body": "Perde l'accesso a questa organizzazione finché non lo sblocchi. Ticket e cronologia restano.",
+        "confirm": "Blocca"
+      },
+      "removeModal": {
+        "title": "Rimuovere {name} dall'organizzazione?",
+        "body": "Perde tutte le appartenenze ai reparti di questa organizzazione. L'account resta.",
+        "confirm": "Rimuovi"
+      },
+      "actionError": "Qualcosa è andato storto. Riprova."
     },
     "departments": {
       "columns": {
         "name": "Nome",
+        "members": "Membri",
+        "admins": "Admin del reparto",
+        "publicPage": "Pagina pubblica",
         "created": "Creato il"
       },
+      "publicPageNotSetUp": "Non configurata",
       "empty": "Ancora nessun reparto.",
-      "loadError": "Impossibile caricare i reparti."
+      "loadError": "Impossibile caricare i reparti.",
+      "noAdmins": "Nessuno",
+      "newDepartment": "Nuovo reparto",
+      "toolbar": {
+        "searchPlaceholder": "Cerca reparti…"
+      },
+      "actions": {
+        "label": "Azioni per {name}",
+        "open": "Apri reparto",
+        "rename": "Rinomina",
+        "publicPage": "Impostazioni della pagina pubblica",
+        "delete": "Elimina reparto"
+      },
+      "deleteModal": {
+        "title": "Eliminare {name}?",
+        "body": "{count, plural, =0 {Non ha membri. L'operazione non si può annullare.} one {Il suo # membro perde l'accesso. L'operazione non si può annullare.} other {I suoi # membri perdono l'accesso. L'operazione non si può annullare.}}",
+        "confirm": "Elimina",
+        "error": "Impossibile eliminare il reparto. Riprova."
+      }
     }
   },
   "department": {
-    "members": "Membri",
     "empty": "Ancora nessun membro.",
+    "you": "Tu",
+    "columns": {
+      "role": "Ruolo nel reparto"
+    },
+    "toolbar": {
+      "searchPlaceholder": "Cerca membri…"
+    },
+    "addMembers": "Aggiungi membri",
+    "actions": {
+      "label": "Azioni per {name}",
+      "makeAdmin": "Rendi admin del reparto",
+      "makeMember": "Rendi membro",
+      "remove": "Rimuovi dal reparto"
+    },
+    "removeModal": {
+      "title": "Rimuovere {name} da {department}?",
+      "body": "Resta nell'organizzazione e può essere aggiunto di nuovo in qualsiasi momento.",
+      "confirm": "Rimuovi"
+    },
+    "actionError": "Qualcosa è andato storto. Riprova.",
     "tabs": {
       "members": "Membri",
-      "knowledge": "Conoscenza"
+      "knowledge": "Conoscenza",
+      "publicPage": "Pagina pubblica",
+      "settings": "Impostazioni"
+    },
+    "settings": {
+      "general": {
+        "title": "Generali",
+        "description": "Come appare questo reparto nella tua organizzazione.",
+        "name": "Nome del reparto",
+        "nameRequired": "Inserisci un nome.",
+        "nameTaken": "Esiste già un reparto con questo nome.",
+        "saveError": "Salvataggio non riuscito. Riprova.",
+        "save": "Salva modifiche",
+        "saved": "Salvato"
+      },
+      "danger": {
+        "title": "Zona pericolosa",
+        "delete": "Elimina reparto",
+        "deleteDescription": "Rimuove il reparto e tutte le appartenenze. L'operazione non si può annullare.",
+        "deleteAction": "Elimina"
+      }
     },
     "organizationKnowledge": "Conoscenza dell’organizzazione",
-    "organizationKnowledgeHint": "Condivisa con tutti i reparti"
+    "organizationKnowledgeHint": "Condivisa con tutti i reparti",
+    "publicPage": {
+      "status": {
+        "notPublished": "Non pubblicata"
+      },
+      "availability": {
+        "title": "Disponibilità",
+        "accepting": "Accetta ticket dai clienti",
+        "acceptingDescription": "Se disattivato, la pagina mostra un messaggio al posto del modulo.",
+        "address": "Indirizzo della pagina",
+        "copy": "Copia link",
+        "copied": "Copiato"
+      },
+      "content": {
+        "title": "Contenuto della pagina",
+        "languageLabel": "Lingua del contenuto",
+        "heading": "Titolo",
+        "headingPlaceholder": "Come possiamo aiutarti?",
+        "intro": "Introduzione",
+        "introPlaceholder": "Spiega ai clienti cosa scrivere e quando aspettarsi una risposta.",
+        "thanks": "Messaggio dopo l'invio",
+        "thanksPlaceholder": "Grazie! Abbiamo ricevuto il tuo ticket e ti risponderemo via email.",
+        "languageHint": "Compila ogni lingua usata dai tuoi clienti. Un punto indica una lingua ancora vuota."
+      },
+      "form": {
+        "title": "Modulo del ticket",
+        "description": "Cosa compilano i clienti. Oggetto e descrizione sono sempre obbligatori.",
+        "customerPriority": "Lascia scegliere la priorità ai clienti",
+        "customerPriorityDescription": "Se disattivato, ogni ticket arriva con la priorità predefinita.",
+        "defaultPriority": "Priorità predefinita",
+        "attachments": "Consenti allegati",
+        "attachmentsDescription": "I clienti possono allegare file al ticket."
+      },
+      "priorities": {
+        "LOW": "Bassa",
+        "MEDIUM": "Media",
+        "HIGH": "Alta",
+        "URGENT": "Urgente"
+      },
+      "preview": {
+        "label": "Anteprima della pagina pubblica",
+        "title": "Anteprima",
+        "hint": "Come cliente con accesso · {language}"
+      },
+      "comingSoon": "La pubblicazione delle pagine pubbliche arriverà presto.",
+      "save": "Salva modifiche"
+    }
   },
   "assistantPanel": {
     "title": "Assistente",
@@ -309,7 +477,108 @@
     "hoursMinutes": "{hours}h {minutes}m"
   },
   "dialog": {
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "confirm": "Conferma"
+  },
+  "manageUserDrawer": {
+    "organizationRole": "Ruolo nell'organizzazione",
+    "selfRoleHint": "Non puoi cambiare il tuo ruolo nell'organizzazione.",
+    "departments": "Reparti",
+    "adminSeesAll": "Gli admin dell'organizzazione vedono comunque tutti i reparti.",
+    "noDepartments": "Non ancora in nessun reparto.",
+    "departmentRoles": {
+      "MEMBER": "Membro",
+      "ADMIN": "Admin del reparto"
+    },
+    "removeDepartment": "Rimuovi da {name}",
+    "addDepartment": "Aggiungi a un reparto…",
+    "access": "Accesso",
+    "block": {
+      "title": "Blocca utente",
+      "description": "Non può più accedere a questa organizzazione. Ticket e cronologia restano.",
+      "action": "Blocca"
+    },
+    "unblock": {
+      "title": "Sblocca utente",
+      "description": "Riottiene l'accesso a questa organizzazione.",
+      "action": "Sblocca"
+    },
+    "remove": {
+      "title": "Rimuovi dall'organizzazione",
+      "description": "Chiude tutte le appartenenze ai reparti di questa organizzazione.",
+      "action": "Rimuovi"
+    },
+    "cancel": "Annulla",
+    "save": "Salva modifiche",
+    "saveError": "Salvataggio non riuscito. Riprova."
+  },
+  "addUserModal": {
+    "title": "Aggiungi utente",
+    "description": "Riceverà un'email per impostare la password ed entrare nell'organizzazione.",
+    "name": "Nome e cognome",
+    "email": "Email",
+    "emailPlaceholder": "nome@azienda.it",
+    "organizationRole": "Ruolo nell'organizzazione",
+    "roles": {
+      "MEMBER": {
+        "label": "Membro",
+        "caption": "Gestisce i ticket e la knowledge base dei propri reparti."
+      },
+      "ADMIN": {
+        "label": "Admin",
+        "caption": "Gestisce utenti e reparti e vede tutti i reparti."
+      }
+    },
+    "departments": "Reparti",
+    "departmentsHint": "Scegli i reparti in cui lavorerà e il suo ruolo in ciascuno.",
+    "noDepartments": "Questa organizzazione non ha ancora reparti.",
+    "roleIn": "Ruolo in {name}",
+    "comingSoon": "Gli inviti via email arriveranno presto.",
+    "cancel": "Annulla",
+    "send": "Invia invito"
+  },
+  "departmentModal": {
+    "createTitle": "Nuovo reparto",
+    "createDescription": "Potrai configurare la sua pagina pubblica per i clienti in seguito.",
+    "renameTitle": "Rinomina reparto",
+    "name": "Nome",
+    "nameRequired": "Inserisci un nome.",
+    "nameTaken": "Esiste già un reparto con questo nome.",
+    "admins": "Admin del reparto",
+    "adminsPlaceholder": "Cerca persone…",
+    "adminsPreview": "Anteprima: gli admin scelti qui non vengono ancora salvati. Assegnali da \"Gestisci\" sull'utente.",
+    "saveError": "Impossibile salvare il reparto. Riprova.",
+    "cancel": "Annulla",
+    "create": "Crea reparto",
+    "rename": "Rinomina"
+  },
+  "addDepartmentMembersModal": {
+    "title": "Aggiungi membri",
+    "description": "Scegli persone della tua organizzazione. Vedranno i ticket e la conoscenza di questo reparto.",
+    "people": "Persone",
+    "peoplePlaceholder": "Cerca per nome o email…",
+    "peopleRequired": "Scegli almeno una persona.",
+    "noCandidates": "Tutte le persone dell'organizzazione sono già in questo reparto.",
+    "role": "Ruolo nel reparto",
+    "cancel": "Annulla",
+    "add": "Aggiungi membri",
+    "addCount": "{count, plural, one {Aggiungi # membro} other {Aggiungi # membri}}",
+    "saveError": "Impossibile aggiungere i membri. Riprova."
+  },
+  "publicPagePreview": {
+    "headingPlaceholder": "Il tuo titolo",
+    "subject": "Oggetto",
+    "description": "Descrizione",
+    "priority": "Priorità",
+    "dropFiles": "Trascina qui i file",
+    "submit": "Invia ticket",
+    "closed": "Al momento questo reparto non accetta ticket qui."
+  },
+  "multiSelectSearchable": {
+    "placeholder": "Cerca…",
+    "noResults": "Nessun risultato.",
+    "remove": "Rimuovi {label}"
   },
   "markdownEditor": {
     "modeLabel": "Modalità editor",

@@ -93,6 +93,7 @@ export interface UserWithOrganizationsSchema {
      */
     organizationId: number;
     role: "ADMIN" | "MEMBER";
+    blocked: boolean;
     creationTimestamp: any;
     organization: {
       /**
@@ -158,8 +159,18 @@ export interface OrganizationUserPublicSchema {
   /** @maxLength 255 */
   email: string;
   role: "ADMIN" | "MEMBER";
-  blocked: boolean;
   creationTimestamp: any;
+  blocked: boolean;
+  departments: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+    role: "ADMIN" | "MEMBER";
+  }[];
 }
 
 export interface DepartmentSchema {
@@ -178,6 +189,32 @@ export interface DepartmentSchema {
   creationTimestamp: any;
 }
 
+export interface DepartmentSummarySchema {
+  /**
+   * @min -2147483648
+   * @max 2147483647
+   */
+  id: number;
+  /**
+   * @min -2147483648
+   * @max 2147483647
+   */
+  organizationId: number;
+  /** @maxLength 255 */
+  name: string;
+  creationTimestamp: any;
+  memberCount: number;
+  admins: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  }[];
+}
+
 export interface DepartmentUserPublicSchema {
   /**
    * @min -2147483648
@@ -189,8 +226,8 @@ export interface DepartmentUserPublicSchema {
   /** @maxLength 255 */
   email: string;
   role: "ADMIN" | "MEMBER";
-  blocked: boolean;
   creationTimestamp: any;
+  blocked: boolean;
 }
 
 import type {
@@ -645,6 +682,7 @@ export class Api<
              */
             organizationId: number;
             role: "ADMIN" | "MEMBER";
+            blocked: boolean;
             creationTimestamp: any;
             organization: {
               /**
@@ -772,7 +810,7 @@ export class Api<
      *
      * @tags organizations
      * @name ListOrganizationUsers
-     * @summary Get the users belonging to an organization, with their membership role
+     * @summary Get the users belonging to an organization, with their membership role, block state and departments
      * @request POST:/organizations/list-users
      */
     listOrganizationUsers: (
@@ -805,8 +843,18 @@ export class Api<
             /** @maxLength 255 */
             email: string;
             role: "ADMIN" | "MEMBER";
-            blocked: boolean;
             creationTimestamp: any;
+            blocked: boolean;
+            departments: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              role: "ADMIN" | "MEMBER";
+            }[];
           }[];
           pagination: {
             page: number;
@@ -824,6 +872,150 @@ export class Api<
         format: "json",
         ...params,
       }),
+
+    /**
+     * No description
+     *
+     * @tags organizations
+     * @name UpdateOrganizationUser
+     * @summary Change a member's organization role and/or block them in the organization
+     * @request POST:/organizations/update-user
+     */
+    updateOrganizationUser: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        userId: number;
+        role?: "ADMIN" | "MEMBER";
+        blocked?: boolean;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          userId: number;
+          role: "ADMIN" | "MEMBER";
+          blocked: boolean;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/organizations/update-user`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags organizations
+     * @name SetOrganizationUserDepartments
+     * @summary Replace a member's department memberships (and their role in each) with the given list
+     * @request POST:/organizations/set-user-departments
+     */
+    setOrganizationUserDepartments: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        userId: number;
+        departments: {
+          departmentId: number;
+          role: "ADMIN" | "MEMBER";
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          departments: {
+            id: number;
+            name: string;
+            role: "ADMIN" | "MEMBER";
+          }[];
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/organizations/set-user-departments`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags organizations
+     * @name RemoveOrganizationUser
+     * @summary Remove a member from the organization, with all their department memberships
+     * @request POST:/organizations/remove-user
+     */
+    removeOrganizationUser: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        userId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          userId: number;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/organizations/remove-user`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags organizations
+     * @name GetOrganizationSummary
+     * @summary Get the organization's headline counts: members, active admins, blocked members, departments
+     * @request POST:/organizations/summary
+     */
+    getOrganizationSummary: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          users: number;
+          admins: number;
+          blocked: number;
+          departments: number;
+        },
+        any
+      >({
+        path: `/organizations/summary`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
   };
   departments = {
     /**
@@ -831,7 +1023,7 @@ export class Api<
      *
      * @tags departments
      * @name ListOrganizationDepartments
-     * @summary Get all departments for an organization
+     * @summary Get all departments for an organization, with their member count and admins
      * @request POST:/departments/list-by-organization
      */
     listOrganizationDepartments: (
@@ -861,6 +1053,16 @@ export class Api<
             /** @maxLength 255 */
             name: string;
             creationTimestamp: any;
+            memberCount: number;
+            admins: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            }[];
           }[];
           pagination: {
             page: number;
@@ -961,8 +1163,8 @@ export class Api<
             /** @maxLength 255 */
             email: string;
             role: "ADMIN" | "MEMBER";
-            blocked: boolean;
             creationTimestamp: any;
+            blocked: boolean;
           }[];
           pagination: {
             page: number;
@@ -974,6 +1176,240 @@ export class Api<
         any
       >({
         path: `/departments/list-users`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags departments
+     * @name CreateDepartment
+     * @summary Create a department in an organization
+     * @request POST:/departments/create
+     */
+    createDepartment: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        /**
+         * @maxLength 255
+         * @pattern \S
+         */
+        name: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          creationTimestamp: any;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/departments/create`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags departments
+     * @name UpdateDepartment
+     * @summary Rename a department
+     * @request POST:/departments/update
+     */
+    updateDepartment: (
+      data: {
+        handler: {
+          targetDepartmentId: number;
+        };
+        /**
+         * @maxLength 255
+         * @pattern \S
+         */
+        name: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          creationTimestamp: any;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/departments/update`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags departments
+     * @name DeleteDepartment
+     * @summary Delete a department of an organization, with all its memberships
+     * @request POST:/departments/delete
+     */
+    deleteDepartment: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        departmentId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          id: number;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/departments/delete`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags departments
+     * @name AddDepartmentUsers
+     * @summary Add members of the department's organization to the department, all with the same role
+     * @request POST:/departments/add-users
+     */
+    addDepartmentUsers: (
+      data: {
+        handler: {
+          targetDepartmentId: number;
+        };
+        /** @minItems 1 */
+        userIds: number[];
+        role: "ADMIN" | "MEMBER";
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          addedUserIds: number[];
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/departments/add-users`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags departments
+     * @name UpdateDepartmentUser
+     * @summary Change a member's role in the department
+     * @request POST:/departments/update-user
+     */
+    updateDepartmentUser: (
+      data: {
+        handler: {
+          targetDepartmentId: number;
+        };
+        userId: number;
+        role: "ADMIN" | "MEMBER";
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          userId: number;
+          role: "ADMIN" | "MEMBER";
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/departments/update-user`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags departments
+     * @name RemoveDepartmentUser
+     * @summary Remove a member from the department (they stay in the organization)
+     * @request POST:/departments/remove-user
+     */
+    removeDepartmentUser: (
+      data: {
+        handler: {
+          targetDepartmentId: number;
+        };
+        userId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          userId: number;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/departments/remove-user`,
         method: "POST",
         body: data,
         type: ContentType.Json,
@@ -1026,6 +1462,7 @@ export class Api<
                */
               organizationId: number;
               role: "ADMIN" | "MEMBER";
+              blocked: boolean;
               creationTimestamp: any;
               organization: {
                 /**

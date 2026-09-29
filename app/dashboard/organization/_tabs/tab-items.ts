@@ -8,4 +8,5 @@ export type OrganizationTab = {
 export const ORGANIZATION_TABS: OrganizationTab[] = [
   { labelKey: "users", href: "/dashboard/organization/users" },
   { labelKey: "departments", href: "/dashboard/organization/departments" },
+  { labelKey: "settings", href: "/dashboard/organization/settings" },
 ]
