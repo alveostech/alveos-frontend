@@ -21,7 +21,7 @@ export const DashboardPage = ({
   children,
 }: DashboardPageProps) => {
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
+    <div className="flex min-w-0 flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
       <header
         className={`border-b border-black/8 px-6 pt-3 dark:border-white/[.145] ${
           headerBottom ? "" : "pb-3"
