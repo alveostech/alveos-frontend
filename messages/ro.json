@@ -233,6 +233,9 @@
   "plugins": {
     "title": "Pluginuri"
   },
+  "billing": {
+    "title": "Facturare"
+  },
   "members": {
     "columns": {
       "name": "Nume",

@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef, useState } from "react"
+import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { FieldChrome } from "./FieldChrome"
@@ -35,6 +35,9 @@ const SIZE_CLASSES: Record<SelectSize, string> = {
   lg: "h-11 text-base",
 }
 
+// Space between the trigger and the open list, in px (Tailwind's `1`).
+const LIST_GAP = 4
+
 export const Select = ({
   id,
   options,
@@ -54,6 +57,8 @@ export const Select = ({
   const t = useTranslations("select")
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
   const hasError = !!error
   const selected = options.find((option) => option.value === value)
 
@@ -82,6 +87,40 @@ export const Select = ({
     }
   }, [open])
 
+  // The list opens in the top layer (a popover), so a scrolling or `overflow-hidden`
+  // ancestor — e.g. a Modal's body — can't clip it. It's no longer positioned relative
+  // to the trigger, so it's placed against the trigger's viewport rect instead: below it,
+  // or above when there's more room there. Runs before paint, so it never shows misplaced.
+  useLayoutEffect(() => {
+    const trigger = triggerRef.current
+    const list = listRef.current
+    if (!open || !trigger || !list) {
+      return
+    }
+
+    list.showPopover()
+
+    const place = () => {
+      const rect = trigger.getBoundingClientRect()
+      const spaceBelow = window.innerHeight - rect.bottom
+      const openAbove = spaceBelow < list.offsetHeight + LIST_GAP && rect.top > spaceBelow
+      list.style.left = `${rect.left}px`
+      list.style.width = `${rect.width}px`
+      list.style.top = openAbove
+        ? `${rect.top - list.offsetHeight - LIST_GAP}px`
+        : `${rect.bottom + LIST_GAP}px`
+    }
+
+    place()
+    // capture: also catches scrolling inside any ancestor, not just the page
+    window.addEventListener("scroll", place, true)
+    window.addEventListener("resize", place)
+    return () => {
+      window.removeEventListener("scroll", place, true)
+      window.removeEventListener("resize", place)
+    }
+  }, [open])
+
   return (
     <FieldChrome
       id={id}
@@ -94,6 +133,7 @@ export const Select = ({
     >
       <div ref={containerRef} className="relative">
         <button
+          ref={triggerRef}
           type="button"
           id={id}
           disabled={disabled}
@@ -116,7 +156,11 @@ export const Select = ({
         </button>
 
         {open && (
-          <ul className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black">
+          // `inset-auto` drops the popover's default `inset: 0`; `place()` sets top/left/width
+          <ul
+            ref={listRef}
+            popover="manual"
+            className="fixed inset-auto max-h-60 overflow-auto rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black">
             {options.map((option) => (
               <li key={option.value}>
                 <button

@@ -18,7 +18,7 @@ const Page = () => {
         <SearchBar
           id="dashboard-search"
           size="sm"
-          className="mx-auto w-full max-w-md -mt-1"
+          className="mx-auto w-full max-w-md"
           placeholder={t("searchPlaceholder")}
         />
       }

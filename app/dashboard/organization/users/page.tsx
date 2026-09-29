@@ -302,6 +302,7 @@ const OrganizationUsersPage = () => {
         />
         <FilterTabs
           label={t("toolbar.roleFilterLabel")}
+          size="sm"
           value={roleFilter}
           onChange={setRoleFilter}
           items={ROLE_FILTERS.map((value) => ({

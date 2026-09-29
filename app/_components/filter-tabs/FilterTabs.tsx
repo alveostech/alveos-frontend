@@ -8,6 +8,14 @@ export type FilterTabItem<Value extends string> = {
   count?: number
 }
 
+type FilterTabsSize = "sm" | "md"
+
+// `sm` matches the other `sm` controls (h-8), so the tabs line up in a toolbar next to them.
+const SIZE_CLASSES: Record<FilterTabsSize, string> = {
+  sm: "h-8",
+  md: "py-2",
+}
+
 type FilterTabsProps<Value extends string> = {
   items: FilterTabItem<Value>[]
   value: Value
@@ -16,6 +24,7 @@ type FilterTabsProps<Value extends string> = {
   label: string
   /** id of the element the tabs filter, which must carry `role="tabpanel"`. */
   controls?: string
+  size?: FilterTabsSize
   className?: string
 }
 
@@ -25,6 +34,7 @@ export const FilterTabs = <Value extends string>({
   onChange,
   label,
   controls,
+  size = "md",
   className,
 }: FilterTabsProps<Value>) => {
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([])
@@ -79,7 +89,7 @@ export const FilterTabs = <Value extends string>({
             aria-controls={controls}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(item.value)}
-            className={`flex cursor-pointer items-center gap-2 border-b-2 px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+            className={`flex cursor-pointer items-center gap-2 border-b-2 px-3 ${SIZE_CLASSES[size]} text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
               selected
                 ? "border-black font-medium text-black dark:border-zinc-50 dark:text-zinc-50"
                 : "border-transparent text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"

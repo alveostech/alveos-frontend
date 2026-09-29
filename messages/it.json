@@ -233,6 +233,9 @@
   "plugins": {
     "title": "Plugin"
   },
+  "billing": {
+    "title": "Fatturazione"
+  },
   "members": {
     "columns": {
       "name": "Nome",

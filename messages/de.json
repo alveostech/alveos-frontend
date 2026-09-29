@@ -233,6 +233,9 @@
   "plugins": {
     "title": "Plugins"
   },
+  "billing": {
+    "title": "Abrechnung"
+  },
   "members": {
     "columns": {
       "name": "Name",

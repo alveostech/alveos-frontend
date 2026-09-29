@@ -30,7 +30,8 @@ export const DashboardPage = ({
         <div className="mb-0.5 h-4">
           {breadcrumbItems && <Breadcrumb items={breadcrumbItems} />}
         </div>
-        <div className="flex min-h-7 items-center justify-between gap-4">
+        {/* Always reserves the header controls' height (h-8), so the title sits in the same spot on every page. */}
+        <div className="flex min-h-8 items-center justify-between gap-4">
           <h1 className="text-base font-semibold tracking-tight text-black dark:text-zinc-50">
             {title}
           </h1>
