@@ -40,6 +40,57 @@ import { Drawer, type DrawerSize } from "@/app/_components/dialog/Drawer"
 import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor"
 import { TreeView } from "@/app/_components/tree-view/TreeView"
 import { Menu } from "@/app/_components/menu/Menu"
+import { Avatar, AvatarStack } from "@/app/_components/avatar/Avatar"
+import { IssueCard } from "@/app/_components/issue-card/IssueCard"
+import { DueChip, HoursChip, LabelChip, PriorityBadge, StatusBadge } from "@/app/_components/issue-card/IssueFields"
+import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
+import type { Issue, IssueLabel } from "@/app/_lib/issues/types"
+
+// Fixed at load, so the gallery's cards render the same on every render.
+const GALLERY_NOW = Date.now()
+const GALLERY_DAY = 24 * 60 * 60 * 1000
+const galleryDay = (offset: number) => new Date(GALLERY_NOW + offset * GALLERY_DAY).toISOString().slice(0, 10)
+
+const GALLERY_LABELS: IssueLabel[] = [
+  { name: "bug", color: "red" },
+  { name: "frontend", color: "green" },
+  { name: "ux", color: "purple" },
+]
+
+const galleryIssue = (overrides: Partial<Issue>): Issue => ({
+  id: 24,
+  title: "Ticket list freezes when a queue has more than 2,000 items",
+  body: "",
+  status: "progress",
+  priority: "urgent",
+  labels: ["bug", "frontend"],
+  assignees: ["Ada Lovelace", "Grace Hopper"],
+  accepted: [],
+  effort: 12,
+  spent: 7,
+  state: "open",
+  start: null,
+  due: galleryDay(-2),
+  drop: null,
+  tasks: [
+    { id: "a", text: "Reproduce", done: true },
+    { id: "b", text: "Fix", done: false },
+  ],
+  createdAt: GALLERY_NOW - 6 * GALLERY_DAY,
+  updatedAt: GALLERY_NOW - 60 * 60 * 1000,
+  closedAt: null,
+  createdBy: "Ada Lovelace",
+  activity: [],
+  ...overrides,
+})
+
+const GALLERY_ISSUES: Issue[] = [
+  galleryIssue({}),
+  galleryIssue({ id: 21, title: "Dark mode: charts use hard-coded light colours", status: "todo", priority: "medium", labels: ["ux"], assignees: ["Alan Turing"], effort: 3, spent: null, due: galleryDay(14), tasks: [] }),
+  galleryIssue({ id: 18, title: "Keyboard shortcuts for the ticket view", status: "todo", priority: null, labels: [], assignees: [], effort: null, spent: null, due: null, tasks: [] }),
+  galleryIssue({ id: 9, title: "Empty state for queues with no tickets", status: "done", priority: "low", labels: ["ux"], state: "closed", effort: 1, spent: 1, due: null, tasks: [] }),
+]
 
 const GALLERY_ORGANIZATIONS = [
   { id: 1, name: "Acme Corp", role: "ADMIN" },
@@ -153,6 +204,8 @@ export const UIKitGallery = () => {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
   const [switchOn, setSwitchOn] = useState(true)
+  const [starred, setStarred] = useState<number[]>([24])
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
 
@@ -621,6 +674,129 @@ export const UIKitGallery = () => {
 
         <SubHeading>Loading</SubHeading>
         <RecordPanel title="Recently visited" items={[]} loading />
+      </Section>
+
+      <Section title="Avatar">
+        <div className="flex flex-wrap items-center gap-4">
+          <Avatar name="Ada Lovelace" />
+          <Avatar name="Grace Hopper" size="md" />
+          <AvatarStack names={["Ada Lovelace", "Grace Hopper", "Alan Turing"]} />
+        </div>
+      </Section>
+
+      <Section title="Issue fields">
+        <div className="flex flex-wrap items-center gap-3">
+          <StatusBadge status="todo" />
+          <StatusBadge status="progress" />
+          <StatusBadge status="review" />
+          <StatusBadge status="done" />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <PriorityBadge priority="urgent" />
+          <PriorityBadge priority="high" />
+          <PriorityBadge priority="medium" />
+          <PriorityBadge priority="low" />
+          <LabelChip name="bug" labels={GALLERY_LABELS} />
+          <LabelChip name="ux" labels={GALLERY_LABELS} />
+          <LabelChip name="unknown" labels={GALLERY_LABELS} />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <DueChip issue={{ due: galleryDay(5), state: "open" }} now={GALLERY_NOW} />
+          <DueChip issue={{ due: galleryDay(-2), state: "open" }} now={GALLERY_NOW} />
+          <DueChip issue={{ due: null, state: "open" }} now={GALLERY_NOW} />
+          <HoursChip issue={{ effort: 8, spent: null }} />
+          <HoursChip issue={{ effort: 8, spent: 5 }} />
+          <HoursChip issue={{ effort: 8, spent: 11 }} />
+          <HoursChip issue={{ effort: null, spent: null }} />
+        </div>
+      </Section>
+
+      <Section title="Issue card">
+        <SubHeading>Urgent and overdue · medium · empty facts · closed and selected</SubHeading>
+        <div className="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {GALLERY_ISSUES.map((issue, index) => (
+            <IssueCard
+              key={issue.id}
+              issue={issue}
+              labels={GALLERY_LABELS}
+              now={GALLERY_NOW}
+              starred={starred.includes(issue.id)}
+              onToggleStar={() =>
+                setStarred((current) =>
+                  current.includes(issue.id) ? current.filter((id) => id !== issue.id) : [...current, issue.id],
+                )
+              }
+              onOpen={() => showToast(`Open #${issue.id}`)}
+              viewers={index === 0 ? ["Alan Turing"] : []}
+              footer={<StatusBadge status={issue.status} />}
+              selected={index === 3}
+            />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Issue board">
+        <IssueBoard
+          label="Gallery board"
+          columns={[
+            {
+              id: "todo",
+              title: "To do",
+              description: "Agreed and allocated to a drop",
+              dotClassName: "bg-zinc-500",
+              count: 2,
+              hours: 3,
+              acceptsDrop: true,
+              canQuickAdd: true,
+              canHide: true,
+              emptyMessage: "Drag an issue here",
+              children: GALLERY_ISSUES.slice(1, 3).map((issue) => (
+                <IssueCard key={issue.id} issue={issue} labels={GALLERY_LABELS} now={GALLERY_NOW} starred={false} onToggleStar={() => {}} onOpen={() => {}} draggable />
+              )),
+            },
+            {
+              id: "progress",
+              title: "In progress",
+              description: "Someone is working on it",
+              dotClassName: "bg-amber-500",
+              count: 1,
+              hours: 12,
+              acceptsDrop: true,
+              canQuickAdd: true,
+              canHide: true,
+              emptyMessage: "Drag an issue here",
+              children: GALLERY_ISSUES.slice(0, 1).map((issue) => (
+                <IssueCard key={issue.id} issue={issue} labels={GALLERY_LABELS} now={GALLERY_NOW} starred={false} onToggleStar={() => {}} onOpen={() => {}} draggable />
+              )),
+            },
+            {
+              id: "review",
+              title: "In review",
+              description: "Pull request open or in testing",
+              dotClassName: "bg-blue-600",
+              count: 0,
+              acceptsDrop: true,
+              emptyMessage: "Drag an issue here",
+              children: null,
+            },
+          ]}
+          onDropIssue={(column, id) => showToast(`#${id} dropped on ${column}`)}
+          onQuickAdd={(column, title) => showToast(`New “${title}” in ${column}`)}
+          onHideColumn={(column) => showToast(`Hide ${column}`)}
+          onReorderColumns={(ids) => showToast(`Order: ${ids.join(", ")}`)}
+        />
+      </Section>
+
+      <Section title="Toast">
+        <div className="flex flex-wrap gap-3">
+          <Button variant="secondary" onClick={() => showToast("#24 added to favourites")}>
+            Show a toast
+          </Button>
+          <Button variant="secondary" onClick={() => showToast("3 issues updated", { label: "Undo", onAction: () => {} })}>
+            Show a toast with an action
+          </Button>
+        </div>
+        <Toast toast={toast} onDismiss={dismissToast} />
       </Section>
 
       <Section title="Welcome banner">

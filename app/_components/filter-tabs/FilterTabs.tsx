@@ -1,11 +1,14 @@
 "use client"
 
 import { KeyboardEvent, useRef } from "react"
+import type { LucideIcon } from "lucide-react"
 
 export type FilterTabItem<Value extends string> = {
   value: Value
   label: string
   count?: number
+  /** Shown before the label. */
+  icon?: LucideIcon
 }
 
 type FilterTabsSize = "sm" | "md"
@@ -77,6 +80,7 @@ export const FilterTabs = <Value extends string>({
     >
       {items.map((item, index) => {
         const selected = item.value === value
+        const Icon = item.icon
         return (
           <button
             key={item.value}
@@ -95,6 +99,7 @@ export const FilterTabs = <Value extends string>({
                 : "border-transparent text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
             }`}
           >
+            {Icon && <Icon size={15} className="shrink-0" aria-hidden="true" />}
             {item.label}
             {item.count !== undefined && (
               <span

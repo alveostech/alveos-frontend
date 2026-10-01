@@ -125,7 +125,170 @@
     "failed": "Login failed"
   },
   "issues": {
-    "title": "Issues"
+    "title": "Issues",
+    "views": {
+      "label": "Views",
+      "overview": "Overview",
+      "mine": "My work",
+      "team": "Team",
+      "mentions": "Mentions",
+      "new": "New view",
+      "edit": "Edit the view {name}"
+    },
+    "actions": {
+      "layout": "Layout",
+      "goTo": "Go to…",
+      "newIssue": "New issue"
+    },
+    "segments": {
+      "label": "Filter the view",
+      "unread": "Unread",
+      "all": "All",
+      "open": "Open",
+      "urgent": "Urgent",
+      "progress": "In progress",
+      "review": "In review",
+      "closed": "Closed"
+    },
+    "toolbar": {
+      "placeholder": "Filter by words, #number or field:value",
+      "count": "{count, plural, one {# issue} other {# issues}}",
+      "reset": "Reset filter",
+      "quick": {
+        "all": "All",
+        "starred": "Favourites",
+        "createdByMe": "Created by me",
+        "assignedToMe": "Assigned to me",
+        "urgent": "Urgent",
+        "noEstimate": "No estimate",
+        "overdue": "Overdue"
+      },
+      "quickLabel": "Quick filters"
+    },
+    "card": {
+      "updated": "updated {time}",
+      "updatedCreatedBy": "Updated {time} · created by {name}",
+      "opened": "opened {time}",
+      "openedBy": "opened {time} by {name}",
+      "overdueSince": "overdue since {date}"
+    },
+    "lanes": {
+      "new": {
+        "title": "New",
+        "description": "To do, created in the last 7 days"
+      },
+      "urgent": {
+        "title": "Urgent",
+        "description": "Urgent priority, not released yet"
+      },
+      "late": {
+        "title": "Overdue",
+        "description": "Past their due date, not released yet"
+      },
+      "fav": {
+        "title": "Favourites",
+        "description": "The issues you marked with a heart"
+      }
+    },
+    "priorityColumns": {
+      "urgent": "To solve right away",
+      "high": "Next up",
+      "medium": "Planned",
+      "low": "When there's time",
+      "noneTitle": "No priority",
+      "none": "Priority to decide"
+    },
+    "board": {
+      "emptyDrop": "Drag an issue here or press +",
+      "empty": {
+        "new": "No new issues for you.",
+        "urgent": "No urgent issues for you.",
+        "late": "Nothing overdue. Well done.",
+        "fav": "Press the heart on an issue to keep it here."
+      },
+      "laneHidden": "“{lane}” is back in Layout"
+    },
+    "overview": {
+      "label": "Overview",
+      "viewAll": "View all",
+      "pending": {
+        "title": "Assigned to me",
+        "description": "New issues assigned to you, to take on or reassign",
+        "empty": "No new issues to take on."
+      },
+      "urgent": {
+        "title": "Urgent",
+        "description": "Every open issue with Urgent priority",
+        "empty": "No open urgent issues."
+      },
+      "latest": {
+        "title": "Just opened",
+        "description": "Issues opened in the last 24 hours",
+        "empty": "No issues opened in the last 24 hours."
+      },
+      "assignedBy": "assigned by {name} {time}",
+      "assigned": "assigned {time}",
+      "accept": "Take it on",
+      "reassign": "Reassign",
+      "reassignTo": "Reassign to",
+      "cancel": "Cancel",
+      "accepted": "#{id} taken on: you'll find it in My work",
+      "reassigned": "#{id} reassigned to {name}"
+    },
+    "split": {
+      "detailLabel": "Issue detail",
+      "pickOne": "Pick an issue on the left to see it here.",
+      "mention": "<b>{name}</b> · {time} —",
+      "mentionsDescription": "Latest mention first",
+      "byDue": "Closest due date first",
+      "byUpdate": "Last updated first",
+      "emptyLane": "No issues here. Press + to create one.",
+      "empty": {
+        "unread": "No unread mentions. Nice work.",
+        "all": "No issues.",
+        "open": "No open issues.",
+        "urgent": "No open urgent issues.",
+        "progress": "No issues in progress.",
+        "review": "No issues in review.",
+        "closed": "No closed issues."
+      }
+    },
+    "palette": {
+      "view": "View",
+      "command": "Command",
+      "issue": "Issue",
+      "newIssue": "New issue",
+      "newView": "New view",
+      "shortcuts": "Keyboard shortcuts"
+    },
+    "drawer": {
+      "title": "Issue #{id}"
+    },
+    "toast": {
+      "starred": "#{id} added to favourites",
+      "unstarred": "#{id} removed from favourites",
+      "created": "#{id} created",
+      "moved": "#{id} moved to {status}",
+      "priority": "#{id}: priority {priority}",
+      "priorityRemoved": "#{id}: priority removed",
+      "deleted": "#{id} deleted",
+      "undo": "Undo",
+      "viewCreated": "View “{name}” created",
+      "viewUpdated": "View updated",
+      "viewDeleted": "View “{name}” deleted",
+      "layoutReset": "Layout reset"
+    },
+    "shortcuts": {
+      "palette": "Search and jump to an issue, a view or a command",
+      "newIssue": "New issue",
+      "search": "Go to the search bar",
+      "move": "Next / previous issue",
+      "open": "Open the focused issue",
+      "comment": "Write a comment on the open issue",
+      "tabs": "Go to the matching tab",
+      "close": "Close the issue or the dialog",
+      "help": "Show this list"
+    }
   },
   "insights": {
     "title": "Insights",
@@ -676,5 +839,249 @@
     "titleWithName": "Welcome back, {name}",
     "subtitle": "Here's what's happening today.",
     "subtitleWithOrganization": "Here's what's happening at {organization} today."
+  },
+  "issueFields": {
+    "status": {
+      "todo": "To do",
+      "progress": "In progress",
+      "review": "In review",
+      "done": "Released"
+    },
+    "statusDescription": {
+      "todo": "Agreed and allocated to a drop",
+      "progress": "Someone is working on it",
+      "review": "Pull request open or in testing",
+      "done": "In production"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "noPriority": "No priority",
+    "state": {
+      "open": "Open",
+      "closed": "Completed",
+      "not_planned": "Closed as not planned"
+    },
+    "due": {
+      "none": "No due date",
+      "title": "Due date",
+      "dueOn": "due {date}",
+      "overdue": "overdue {date}"
+    },
+    "hours": {
+      "none": "— h",
+      "spentTitle": "Hours spent / estimated",
+      "estimateTitle": "Estimated hours",
+      "spentOf": "{spent}/{estimate} h",
+      "estimate": "{estimate} h"
+    }
+  },
+  "issueCard": {
+    "star": "Add to favourites",
+    "unstar": "Remove from favourites",
+    "viewing": "{names} looking at it now",
+    "checklist": "Checklist",
+    "checklistProgress": "{done}/{total}"
+  },
+  "issueBoard": {
+    "dragColumn": "Drag to move the column",
+    "openHours": "Open estimated hours",
+    "hours": "{hours} h",
+    "addTo": "Add to {column}",
+    "hideColumn": "Remove {column} from the board (it stays in Layout)",
+    "quickAddPlaceholder": "Title, then Enter · Esc to cancel"
+  },
+  "issueTemplates": {
+    "bug": {
+      "name": "Bug",
+      "body": "**Steps to reproduce**\n1. \n2. \n\n**Expected result**\n\n**Actual result**\n\n**Device / browser**\n"
+    },
+    "feature": {
+      "name": "Feature",
+      "body": "**Goal**\n\n**For whom**\n\n**Design notes**\n",
+      "tasks": {
+        "criteria": "Define the acceptance criteria",
+        "design": "Design approved",
+        "development": "Development",
+        "test": "Test"
+      }
+    },
+    "task": {
+      "name": "Task",
+      "body": "**What to do**\n\n**Why**\n"
+    }
+  },
+  "issueDetail": {
+    "titleLabel": "Issue title",
+    "viewing": "{names} looking at it now",
+    "close": "Close",
+    "closeCompleted": "Close as completed",
+    "closeNotPlanned": "Close as not planned",
+    "reopen": "Reopen",
+    "openedUpdated": "opened {opened} · updated {updated}",
+    "description": "Description",
+    "edit": "Edit",
+    "descriptionPlaceholder": "Context, acceptance criteria, links…",
+    "cancel": "Cancel",
+    "saveDescription": "Save description",
+    "noDescription": "No description yet. Press Edit to add one.",
+    "startFromTemplate": "Start from a template:",
+    "checklist": "Checklist",
+    "checklistProgress": "{done}/{total}",
+    "removeTask": "Remove “{text}”",
+    "addTask": "Add a task",
+    "addTaskPlaceholder": "+ add a task and press Enter",
+    "citedIn": "Cited in",
+    "comment": "Comment",
+    "commentPlaceholder": "Write a comment. Use @name to mention someone and #123 to link an issue. Ctrl+Enter to send",
+    "mention": "Mention",
+    "send": "Comment",
+    "properties": "Properties",
+    "deleteTitle": "Delete #{id}?",
+    "deleteConfirm": "Delete issue",
+    "deleteBody": "Its comments and history go with it. To keep it, close it as not planned instead.",
+    "fields": {
+      "status": "Status",
+      "drop": "Drop",
+      "noDrop": "No drop",
+      "newDrop": "+ New drop",
+      "priority": "Priority",
+      "noPriority": "No priority",
+      "effort": "Estimate (h)",
+      "spent": "Hours spent",
+      "start": "Start",
+      "due": "Due date",
+      "dueToday": "Today",
+      "dueInWeek": "In 7 days",
+      "dueEndOfMonth": "End of month",
+      "dueRemove": "Remove",
+      "assignees": "Assignees",
+      "assigneesPlaceholder": "Add someone…",
+      "labels": "Labels",
+      "labelsPlaceholder": "Add a label…",
+      "newLabel": "New label",
+      "newLabelPlaceholder": "+ new label, then Enter",
+      "createdOn": "Created {date} by {name}",
+      "delete": "Delete issue"
+    },
+    "activity": {
+      "label": "Activity",
+      "created": "<b>{actor}</b> opened the issue in {status}",
+      "status": "<b>{actor}</b> moved it to {status}",
+      "priority": "<b>{actor}</b> set the priority to {priority}",
+      "priorityRemoved": "<b>{actor}</b> removed the priority",
+      "assigned": "<b>{actor}</b> assigned {name}",
+      "unassigned": "<b>{actor}</b> unassigned {name}",
+      "reassigned": "<b>{actor}</b> reassigned it to {name}",
+      "accepted": "<b>{actor}</b> took it on",
+      "renamed": "<b>{actor}</b> renamed it to “{title}”",
+      "description": "<b>{actor}</b> edited the description",
+      "state": {
+        "open": "<b>{actor}</b> reopened it",
+        "closed": "<b>{actor}</b> closed it as completed",
+        "not_planned": "<b>{actor}</b> closed it as not planned"
+      },
+      "effort": "<b>{actor}</b> estimated {hours} h",
+      "effortRemoved": "<b>{actor}</b> removed the estimate",
+      "spent": "<b>{actor}</b> logged {hours} h",
+      "spentRemoved": "<b>{actor}</b> removed the hours spent",
+      "start": "<b>{actor}</b> set the start date to {date}",
+      "startRemoved": "<b>{actor}</b> removed the start date",
+      "due": "<b>{actor}</b> set the due date to {date}",
+      "dueRemoved": "<b>{actor}</b> removed the due date",
+      "labelAdded": "<b>{actor}</b> added the label {name}",
+      "labelRemoved": "<b>{actor}</b> removed the label {name}",
+      "drop": "<b>{actor}</b> moved it to {name}",
+      "dropRemoved": "<b>{actor}</b> removed it from the drop",
+      "taskDone": "<b>{actor}</b> completed “{text}”",
+      "tasksAdded": "<b>{actor}</b> added {count, plural, one {# task} other {# tasks}}",
+      "template": "<b>{actor}</b> applied the {template} template"
+    }
+  },
+  "newIssueModal": {
+    "title": "New issue",
+    "description": "Everything else — priority, people, dates — you can set in the detail.",
+    "cancel": "Cancel",
+    "create": "Create",
+    "issueTitle": "Title",
+    "issueTitlePlaceholder": "What needs to happen?",
+    "titleRequired": "Give the issue a title.",
+    "template": "Template",
+    "noTemplate": "No template",
+    "status": "Column"
+  },
+  "issueViewModal": {
+    "createTitle": "New view",
+    "editTitle": "Edit view",
+    "description": "A saved filter with its own tab. Only you see your views.",
+    "startFrom": "Start from a template",
+    "templates": {
+      "thisMonth": "This month",
+      "thisWeek": "This week",
+      "overdue": "Overdue",
+      "openBugs": "Open bugs",
+      "blank": "Blank"
+    },
+    "name": "Name",
+    "namePlaceholder": "e.g. This month",
+    "nameRequired": "Give the view a name.",
+    "icon": "Icon",
+    "icons": {
+      "calendar": "Calendar",
+      "target": "Target",
+      "flag": "Flag",
+      "bolt": "Bolt",
+      "folder": "Folder",
+      "tag": "Tag",
+      "star": "Heart",
+      "people": "People"
+    },
+    "filter": "Filter",
+    "filterPlaceholder": "e.g. due:month label:bug assignee:@me",
+    "filterHelp": "Due dates: due:month, due:week, due:overdue, due:today. Combine them with label:, priority:, assignee:@me… {count, plural, one {# open issue matches.} other {# open issues match.}}",
+    "layout": "Layout",
+    "layouts": {
+      "status": {
+        "name": "Columns by status",
+        "description": "To do → Released"
+      },
+      "priority": {
+        "name": "Columns by priority",
+        "description": "Urgent → Low"
+      },
+      "split": {
+        "name": "List + detail",
+        "description": "Like Mentions"
+      }
+    },
+    "delete": "Delete view",
+    "deleteQuestion": "Delete “{name}”? The issues are not touched.",
+    "keep": "Keep it",
+    "deleteConfirm": "Yes, delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create view"
+  },
+  "boardLayoutModal": {
+    "title": "Layout of {board}",
+    "description": "Pick the columns to show and their order. You can also drag column headers on the board.",
+    "reset": "Reset to default",
+    "done": "Done",
+    "moveUp": "Move {lane} up",
+    "moveDown": "Move {lane} down",
+    "laneLabel": "{lane} ({count})"
+  },
+  "shortcutsModal": {
+    "title": "Keyboard shortcuts"
+  },
+  "commandPalette": {
+    "title": "Go to",
+    "hint": "↑ ↓ to pick · Enter to open · Esc to close",
+    "placeholder": "Search an issue, a view or a command…",
+    "results": "Results",
+    "empty": "Nothing found for “{query}”."
   }
 }

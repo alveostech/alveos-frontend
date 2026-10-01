@@ -125,7 +125,170 @@
     "failed": "Autentificarea a eșuat"
   },
   "issues": {
-    "title": "Probleme"
+    "title": "Probleme",
+    "views": {
+      "label": "Vizualizări",
+      "overview": "Privire de ansamblu",
+      "mine": "Munca mea",
+      "team": "Echipă",
+      "mentions": "Mențiuni",
+      "new": "Vizualizare nouă",
+      "edit": "Editează vizualizarea {name}"
+    },
+    "actions": {
+      "layout": "Aranjament",
+      "goTo": "Mergi la…",
+      "newIssue": "Problemă nouă"
+    },
+    "segments": {
+      "label": "Filtrează vizualizarea",
+      "unread": "Necitite",
+      "all": "Toate",
+      "open": "Deschise",
+      "urgent": "Urgente",
+      "progress": "În lucru",
+      "review": "În review",
+      "closed": "Închise"
+    },
+    "toolbar": {
+      "placeholder": "Filtrează după cuvinte, #număr sau câmp:valoare",
+      "count": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+      "reset": "Resetează filtrul",
+      "quick": {
+        "all": "Toate",
+        "starred": "Favorite",
+        "createdByMe": "Create de mine",
+        "assignedToMe": "Atribuite mie",
+        "urgent": "Urgente",
+        "noEstimate": "Fără estimare",
+        "overdue": "Întârziate"
+      },
+      "quickLabel": "Filtre rapide"
+    },
+    "card": {
+      "updated": "actualizată {time}",
+      "updatedCreatedBy": "Actualizată {time} · creată de {name}",
+      "opened": "deschisă {time}",
+      "openedBy": "deschisă {time} de {name}",
+      "overdueSince": "întârziată din {date}"
+    },
+    "lanes": {
+      "new": {
+        "title": "Noi",
+        "description": "De făcut, create în ultimele 7 zile"
+      },
+      "urgent": {
+        "title": "Urgente",
+        "description": "Prioritate Urgentă, încă nelansate"
+      },
+      "late": {
+        "title": "Întârziate",
+        "description": "Termen depășit, încă nelansate"
+      },
+      "fav": {
+        "title": "Favorite",
+        "description": "Problemele marcate de tine cu o inimă"
+      }
+    },
+    "priorityColumns": {
+      "urgent": "De rezolvat imediat",
+      "high": "Urmează",
+      "medium": "Planificate",
+      "low": "Când e timp",
+      "noneTitle": "Fără prioritate",
+      "none": "Prioritate de stabilit"
+    },
+    "board": {
+      "emptyDrop": "Trage aici o problemă sau apasă +",
+      "empty": {
+        "new": "Nicio problemă nouă pentru tine.",
+        "urgent": "Nicio problemă urgentă pentru tine.",
+        "late": "Nimic întârziat. Bravo.",
+        "fav": "Apasă inima pe o problemă ca s-o păstrezi aici."
+      },
+      "laneHidden": "„{lane}” e din nou în Aranjament"
+    },
+    "overview": {
+      "label": "Privire de ansamblu",
+      "viewAll": "Vezi toate",
+      "pending": {
+        "title": "Atribuite mie",
+        "description": "Probleme noi atribuite ție, de preluat sau de reatribuit",
+        "empty": "Nicio problemă nouă de preluat."
+      },
+      "urgent": {
+        "title": "Urgente",
+        "description": "Toate problemele deschise cu prioritate Urgentă",
+        "empty": "Nicio problemă urgentă deschisă."
+      },
+      "latest": {
+        "title": "Deschise recent",
+        "description": "Probleme deschise în ultimele 24 de ore",
+        "empty": "Nicio problemă deschisă în ultimele 24 de ore."
+      },
+      "assignedBy": "atribuită de {name} {time}",
+      "assigned": "atribuită {time}",
+      "accept": "Preia",
+      "reassign": "Reatribuie",
+      "reassignTo": "Reatribuie lui",
+      "cancel": "Anulează",
+      "accepted": "#{id} preluată: o găsești în Munca mea",
+      "reassigned": "#{id} reatribuită lui {name}"
+    },
+    "split": {
+      "detailLabel": "Detaliile problemei",
+      "pickOne": "Alege o problemă din stânga ca s-o vezi aici.",
+      "mention": "<b>{name}</b> · {time} —",
+      "mentionsDescription": "Cea mai recentă mențiune prima",
+      "byDue": "Cel mai apropiat termen primul",
+      "byUpdate": "Ultimele actualizate primele",
+      "emptyLane": "Nicio problemă aici. Apasă + ca să creezi una.",
+      "empty": {
+        "unread": "Nicio mențiune necitită. Bravo.",
+        "all": "Nicio problemă.",
+        "open": "Nicio problemă deschisă.",
+        "urgent": "Nicio problemă urgentă deschisă.",
+        "progress": "Nicio problemă în lucru.",
+        "review": "Nicio problemă în review.",
+        "closed": "Nicio problemă închisă."
+      }
+    },
+    "palette": {
+      "view": "Vizualizare",
+      "command": "Comandă",
+      "issue": "Problemă",
+      "newIssue": "Problemă nouă",
+      "newView": "Vizualizare nouă",
+      "shortcuts": "Comenzi rapide de la tastatură"
+    },
+    "drawer": {
+      "title": "Problema #{id}"
+    },
+    "toast": {
+      "starred": "#{id} adăugată la favorite",
+      "unstarred": "#{id} scoasă de la favorite",
+      "created": "#{id} creată",
+      "moved": "#{id} mutată în {status}",
+      "priority": "#{id}: prioritate {priority}",
+      "priorityRemoved": "#{id}: prioritate eliminată",
+      "deleted": "#{id} ștearsă",
+      "undo": "Anulează",
+      "viewCreated": "Vizualizarea „{name}” a fost creată",
+      "viewUpdated": "Vizualizare actualizată",
+      "viewDeleted": "Vizualizarea „{name}” a fost ștearsă",
+      "layoutReset": "Aranjament resetat"
+    },
+    "shortcuts": {
+      "palette": "Caută și sari la o problemă, o vizualizare sau o comandă",
+      "newIssue": "Problemă nouă",
+      "search": "Mergi la bara de căutare",
+      "move": "Problema următoare / anterioară",
+      "open": "Deschide problema selectată",
+      "comment": "Scrie un comentariu la problema deschisă",
+      "tabs": "Mergi la tabul corespunzător",
+      "close": "Închide problema sau fereastra",
+      "help": "Arată această listă"
+    }
   },
   "insights": {
     "title": "Analize",
@@ -676,5 +839,249 @@
     "titleWithName": "Bine ai revenit, {name}",
     "subtitle": "Iată ce se întâmplă azi.",
     "subtitleWithOrganization": "Iată ce se întâmplă azi la {organization}."
+  },
+  "issueFields": {
+    "status": {
+      "todo": "De făcut",
+      "progress": "În lucru",
+      "review": "În review",
+      "done": "Lansată"
+    },
+    "statusDescription": {
+      "todo": "Convenite și alocate unui drop",
+      "progress": "Cineva lucrează la ea",
+      "review": "Pull request deschis sau în testare",
+      "done": "În producție"
+    },
+    "priority": {
+      "urgent": "Urgentă",
+      "high": "Ridicată",
+      "medium": "Medie",
+      "low": "Scăzută"
+    },
+    "noPriority": "Fără prioritate",
+    "state": {
+      "open": "Deschisă",
+      "closed": "Finalizată",
+      "not_planned": "Închisă ca neplanificată"
+    },
+    "due": {
+      "none": "Fără termen",
+      "title": "Termen",
+      "dueOn": "termen {date}",
+      "overdue": "întârziată {date}"
+    },
+    "hours": {
+      "none": "— h",
+      "spentTitle": "Ore lucrate / estimate",
+      "estimateTitle": "Ore estimate",
+      "spentOf": "{spent}/{estimate} h",
+      "estimate": "{estimate} h"
+    }
+  },
+  "issueCard": {
+    "star": "Adaugă la favorite",
+    "unstar": "Scoate de la favorite",
+    "viewing": "{names} se uită la ea acum",
+    "checklist": "Listă de verificare",
+    "checklistProgress": "{done}/{total}"
+  },
+  "issueBoard": {
+    "dragColumn": "Trage ca să muți coloana",
+    "openHours": "Ore estimate deschise",
+    "hours": "{hours} h",
+    "addTo": "Adaugă în {column}",
+    "hideColumn": "Scoate {column} de pe board (rămâne în Aranjament)",
+    "quickAddPlaceholder": "Titlu, apoi Enter · Esc ca să anulezi"
+  },
+  "issueTemplates": {
+    "bug": {
+      "name": "Bug",
+      "body": "**Pași de reproducere**\n1. \n2. \n\n**Rezultat așteptat**\n\n**Rezultat obținut**\n\n**Dispozitiv / browser**\n"
+    },
+    "feature": {
+      "name": "Funcționalitate",
+      "body": "**Obiectiv**\n\n**Pentru cine**\n\n**Note de design**\n",
+      "tasks": {
+        "criteria": "Definește criteriile de acceptare",
+        "design": "Design aprobat",
+        "development": "Dezvoltare",
+        "test": "Testare"
+      }
+    },
+    "task": {
+      "name": "Sarcină",
+      "body": "**Ce trebuie făcut**\n\n**De ce**\n"
+    }
+  },
+  "issueDetail": {
+    "titleLabel": "Titlul problemei",
+    "viewing": "{names} se uită la ea acum",
+    "close": "Închide",
+    "closeCompleted": "Închide ca finalizată",
+    "closeNotPlanned": "Închide ca neplanificată",
+    "reopen": "Redeschide",
+    "openedUpdated": "deschisă {opened} · actualizată {updated}",
+    "description": "Descriere",
+    "edit": "Editează",
+    "descriptionPlaceholder": "Context, criterii de acceptare, linkuri…",
+    "cancel": "Anulează",
+    "saveDescription": "Salvează descrierea",
+    "noDescription": "Încă nu există o descriere. Apasă Editează ca s-o adaugi.",
+    "startFromTemplate": "Pornește de la un șablon:",
+    "checklist": "Listă de verificare",
+    "checklistProgress": "{done}/{total}",
+    "removeTask": "Elimină „{text}”",
+    "addTask": "Adaugă o sarcină",
+    "addTaskPlaceholder": "+ adaugă o sarcină și apasă Enter",
+    "citedIn": "Citată în",
+    "comment": "Comentariu",
+    "commentPlaceholder": "Scrie un comentariu. Folosește @nume ca să menționezi pe cineva și #123 ca să legi o problemă. Ctrl+Enter ca să trimiți",
+    "mention": "Menționează",
+    "send": "Comentează",
+    "properties": "Proprietăți",
+    "deleteTitle": "Ștergi #{id}?",
+    "deleteConfirm": "Șterge problema",
+    "deleteBody": "Comentariile și istoricul se șterg odată cu ea. Ca s-o păstrezi, închide-o în schimb ca neplanificată.",
+    "fields": {
+      "status": "Stare",
+      "drop": "Drop",
+      "noDrop": "Fără drop",
+      "newDrop": "+ Drop nou",
+      "priority": "Prioritate",
+      "noPriority": "Fără prioritate",
+      "effort": "Estimare (h)",
+      "spent": "Ore lucrate",
+      "start": "Început",
+      "due": "Termen",
+      "dueToday": "Azi",
+      "dueInWeek": "Peste 7 zile",
+      "dueEndOfMonth": "Sfârșitul lunii",
+      "dueRemove": "Elimină",
+      "assignees": "Responsabili",
+      "assigneesPlaceholder": "Adaugă pe cineva…",
+      "labels": "Etichete",
+      "labelsPlaceholder": "Adaugă o etichetă…",
+      "newLabel": "Etichetă nouă",
+      "newLabelPlaceholder": "+ etichetă nouă, apoi Enter",
+      "createdOn": "Creată pe {date} de {name}",
+      "delete": "Șterge problema"
+    },
+    "activity": {
+      "label": "Activitate",
+      "created": "<b>{actor}</b> a deschis problema în {status}",
+      "status": "<b>{actor}</b> a mutat-o în {status}",
+      "priority": "<b>{actor}</b> a setat prioritatea la {priority}",
+      "priorityRemoved": "<b>{actor}</b> a eliminat prioritatea",
+      "assigned": "<b>{actor}</b> l-a atribuit pe {name}",
+      "unassigned": "<b>{actor}</b> l-a scos pe {name}",
+      "reassigned": "<b>{actor}</b> a reatribuit-o lui {name}",
+      "accepted": "<b>{actor}</b> a preluat-o",
+      "renamed": "<b>{actor}</b> a redenumit-o „{title}”",
+      "description": "<b>{actor}</b> a editat descrierea",
+      "state": {
+        "open": "<b>{actor}</b> a redeschis-o",
+        "closed": "<b>{actor}</b> a închis-o ca finalizată",
+        "not_planned": "<b>{actor}</b> a închis-o ca neplanificată"
+      },
+      "effort": "<b>{actor}</b> a estimat {hours} h",
+      "effortRemoved": "<b>{actor}</b> a eliminat estimarea",
+      "spent": "<b>{actor}</b> a înregistrat {hours} h",
+      "spentRemoved": "<b>{actor}</b> a eliminat orele lucrate",
+      "start": "<b>{actor}</b> a setat începutul la {date}",
+      "startRemoved": "<b>{actor}</b> a eliminat data de început",
+      "due": "<b>{actor}</b> a setat termenul la {date}",
+      "dueRemoved": "<b>{actor}</b> a eliminat termenul",
+      "labelAdded": "<b>{actor}</b> a adăugat eticheta {name}",
+      "labelRemoved": "<b>{actor}</b> a eliminat eticheta {name}",
+      "drop": "<b>{actor}</b> a mutat-o în {name}",
+      "dropRemoved": "<b>{actor}</b> a scos-o din drop",
+      "taskDone": "<b>{actor}</b> a finalizat „{text}”",
+      "tasksAdded": "<b>{actor}</b> a adăugat {count, plural, one {# sarcină} few {# sarcini} other {# de sarcini}}",
+      "template": "<b>{actor}</b> a aplicat șablonul {template}"
+    }
+  },
+  "newIssueModal": {
+    "title": "Problemă nouă",
+    "description": "Restul — prioritate, persoane, date — le setezi în detalii.",
+    "cancel": "Anulează",
+    "create": "Creează",
+    "issueTitle": "Titlu",
+    "issueTitlePlaceholder": "Ce trebuie să se întâmple?",
+    "titleRequired": "Dă un titlu problemei.",
+    "template": "Șablon",
+    "noTemplate": "Fără șablon",
+    "status": "Coloană"
+  },
+  "issueViewModal": {
+    "createTitle": "Vizualizare nouă",
+    "editTitle": "Editează vizualizarea",
+    "description": "Un filtru salvat, cu tabul lui. Vizualizările tale le vezi doar tu.",
+    "startFrom": "Pornește de la un șablon",
+    "templates": {
+      "thisMonth": "Luna aceasta",
+      "thisWeek": "Săptămâna aceasta",
+      "overdue": "Întârziate",
+      "openBugs": "Buguri deschise",
+      "blank": "Goală"
+    },
+    "name": "Nume",
+    "namePlaceholder": "de ex. Luna aceasta",
+    "nameRequired": "Dă un nume vizualizării.",
+    "icon": "Pictogramă",
+    "icons": {
+      "calendar": "Calendar",
+      "target": "Țintă",
+      "flag": "Steag",
+      "bolt": "Fulger",
+      "folder": "Dosar",
+      "tag": "Etichetă",
+      "star": "Inimă",
+      "people": "Persoane"
+    },
+    "filter": "Filtru",
+    "filterPlaceholder": "de ex. due:month label:bug assignee:@me",
+    "filterHelp": "Termene: due:month, due:week, due:overdue, due:today. Se combină cu label:, priority:, assignee:@me… {count, plural, one {Se potrivește # problemă deschisă.} few {Se potrivesc # probleme deschise.} other {Se potrivesc # de probleme deschise.}}",
+    "layout": "Aranjament",
+    "layouts": {
+      "status": {
+        "name": "Coloane după stare",
+        "description": "De făcut → Lansată"
+      },
+      "priority": {
+        "name": "Coloane după prioritate",
+        "description": "Urgentă → Scăzută"
+      },
+      "split": {
+        "name": "Listă + detalii",
+        "description": "Ca Mențiuni"
+      }
+    },
+    "delete": "Șterge vizualizarea",
+    "deleteQuestion": "Ștergi „{name}”? Problemele nu sunt atinse.",
+    "keep": "Păstreaz-o",
+    "deleteConfirm": "Da, șterge",
+    "cancel": "Anulează",
+    "save": "Salvează",
+    "create": "Creează vizualizarea"
+  },
+  "boardLayoutModal": {
+    "title": "Aranjamentul {board}",
+    "description": "Alege coloanele afișate și ordinea lor. Poți trage și capetele coloanelor pe board.",
+    "reset": "Revino la implicit",
+    "done": "Gata",
+    "moveUp": "Mută {lane} în sus",
+    "moveDown": "Mută {lane} în jos",
+    "laneLabel": "{lane} ({count})"
+  },
+  "shortcutsModal": {
+    "title": "Comenzi rapide de la tastatură"
+  },
+  "commandPalette": {
+    "title": "Mergi la",
+    "hint": "↑ ↓ ca să alegi · Enter ca să deschizi · Esc ca să închizi",
+    "placeholder": "Caută o problemă, o vizualizare sau o comandă…",
+    "results": "Rezultate",
+    "empty": "Nimic găsit pentru „{query}”."
   }
 }
