@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
-import { AtSign, Columns3, Keyboard, Pencil, Plus, Search } from "lucide-react"
+import { AtSign, Columns3, Keyboard, LayoutGrid, Pencil, Plus, Search, UserRound, Users, type LucideIcon } from "lucide-react"
 import { useNow, useTranslations } from "next-intl"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import { useSession } from "@/app/_providers/session-provider"
@@ -43,6 +43,7 @@ import {
   segmentsFor,
   visibleLanes,
   type BoardId,
+  type BuiltInViewId,
   type CustomView,
   type LaneId,
   type SegmentId,
@@ -62,6 +63,13 @@ type DialogKind = "none" | "new" | "view" | "layout" | "palette" | "shortcuts"
 
 const VIEW_PANEL_ID = "issues-view-panel"
 const WIDE_QUERY = "(min-width: 1024px)"
+
+const BUILT_IN_VIEW_ICONS: Record<BuiltInViewId, LucideIcon> = {
+  overview: LayoutGrid,
+  mine: UserRound,
+  team: Users,
+  mentions: AtSign,
+}
 
 const effectiveQuery = (view: ViewDefinition, query: string) => [view.fixed, query].join(" ").trim()
 
@@ -447,6 +455,7 @@ export const Issues = () => {
         items={views.map((item) => ({
           value: item.id,
           label: viewName(item),
+          icon: item.builtIn ? BUILT_IN_VIEW_ICONS[item.builtIn] : item.icon ? VIEW_ICON_COMPONENTS[item.icon] : undefined,
           count: !state.ready || item.layout === "overview" ? undefined : item.id === "mentions" ? unreadCount : listFor(item, item.id === view.id ? query : item.defaultQuery).list.length,
         }))}
       />
