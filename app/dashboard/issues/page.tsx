@@ -1,16 +1,11 @@
-import { useTranslations } from "next-intl"
-import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+"use client"
+
+import { useSession } from "@/app/_providers/session-provider"
+import { Issues } from "./Issues"
 
 const IssuesPage = () => {
-  const t = useTranslations()
-
-  return (
-    <DashboardPage title={t("issues.title")}>
-      <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-zinc-500">{t("common.nothingHereYet")}</p>
-      </div>
-    </DashboardPage>
-  )
+  const { activeOrganizationId } = useSession()
+  return <Issues key={activeOrganizationId} />
 }
 
 export default IssuesPage

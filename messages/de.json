@@ -125,7 +125,170 @@
     "failed": "Anmeldung fehlgeschlagen"
   },
   "issues": {
-    "title": "Probleme"
+    "title": "Probleme",
+    "views": {
+      "label": "Ansichten",
+      "overview": "Übersicht",
+      "mine": "Meine Arbeit",
+      "team": "Team",
+      "mentions": "Erwähnungen",
+      "new": "Neue Ansicht",
+      "edit": "Ansicht {name} bearbeiten"
+    },
+    "actions": {
+      "layout": "Layout",
+      "goTo": "Gehe zu…",
+      "newIssue": "Neues Problem"
+    },
+    "segments": {
+      "label": "Ansicht filtern",
+      "unread": "Ungelesen",
+      "all": "Alle",
+      "open": "Offen",
+      "urgent": "Dringend",
+      "progress": "In Arbeit",
+      "review": "Im Review",
+      "closed": "Geschlossen"
+    },
+    "toolbar": {
+      "placeholder": "Nach Wörtern, #Nummer oder feld:wert filtern",
+      "count": "{count, plural, one {# Problem} other {# Probleme}}",
+      "reset": "Filter zurücksetzen",
+      "quick": {
+        "all": "Alle",
+        "starred": "Favoriten",
+        "createdByMe": "Von mir erstellt",
+        "assignedToMe": "Mir zugewiesen",
+        "urgent": "Dringend",
+        "noEstimate": "Ohne Schätzung",
+        "overdue": "Überfällig"
+      },
+      "quickLabel": "Schnellfilter"
+    },
+    "card": {
+      "updated": "aktualisiert {time}",
+      "updatedCreatedBy": "Aktualisiert {time} · erstellt von {name}",
+      "opened": "eröffnet {time}",
+      "openedBy": "eröffnet {time} von {name}",
+      "overdueSince": "überfällig seit {date}"
+    },
+    "lanes": {
+      "new": {
+        "title": "Neu",
+        "description": "Zu erledigen, in den letzten 7 Tagen erstellt"
+      },
+      "urgent": {
+        "title": "Dringend",
+        "description": "Priorität Dringend, noch nicht veröffentlicht"
+      },
+      "late": {
+        "title": "Überfällig",
+        "description": "Fälligkeitsdatum überschritten, noch nicht veröffentlicht"
+      },
+      "fav": {
+        "title": "Favoriten",
+        "description": "Die Probleme, die du mit einem Herz markiert hast"
+      }
+    },
+    "priorityColumns": {
+      "urgent": "Sofort lösen",
+      "high": "Als Nächstes",
+      "medium": "Geplant",
+      "low": "Wenn Zeit ist",
+      "noneTitle": "Ohne Priorität",
+      "none": "Priorität noch offen"
+    },
+    "board": {
+      "emptyDrop": "Zieh ein Problem hierher oder drück +",
+      "empty": {
+        "new": "Keine neuen Probleme für dich.",
+        "urgent": "Keine dringenden Probleme für dich.",
+        "late": "Nichts überfällig. Gut so.",
+        "fav": "Drück das Herz auf einem Problem, um es hier zu behalten."
+      },
+      "laneHidden": "„{lane}“ ist wieder im Layout"
+    },
+    "overview": {
+      "label": "Übersicht",
+      "viewAll": "Alle ansehen",
+      "pending": {
+        "title": "Mir zugewiesen",
+        "description": "Neue Probleme für dich, zum Übernehmen oder Weitergeben",
+        "empty": "Keine neuen Probleme zu übernehmen."
+      },
+      "urgent": {
+        "title": "Dringend",
+        "description": "Alle offenen Probleme mit Priorität Dringend",
+        "empty": "Keine offenen dringenden Probleme."
+      },
+      "latest": {
+        "title": "Gerade eröffnet",
+        "description": "In den letzten 24 Stunden eröffnete Probleme",
+        "empty": "In den letzten 24 Stunden wurde kein Problem eröffnet."
+      },
+      "assignedBy": "zugewiesen von {name} {time}",
+      "assigned": "zugewiesen {time}",
+      "accept": "Übernehmen",
+      "reassign": "Weitergeben",
+      "reassignTo": "Weitergeben an",
+      "cancel": "Abbrechen",
+      "accepted": "#{id} übernommen: du findest es unter Meine Arbeit",
+      "reassigned": "#{id} an {name} weitergegeben"
+    },
+    "split": {
+      "detailLabel": "Problemdetails",
+      "pickOne": "Wähl links ein Problem aus, um es hier zu sehen.",
+      "mention": "<b>{name}</b> · {time} —",
+      "mentionsDescription": "Neueste Erwähnung zuerst",
+      "byDue": "Nächstes Fälligkeitsdatum zuerst",
+      "byUpdate": "Zuletzt aktualisiert zuerst",
+      "emptyLane": "Hier gibt es keine Probleme. Drück +, um eins zu erstellen.",
+      "empty": {
+        "unread": "Keine ungelesenen Erwähnungen. Gute Arbeit.",
+        "all": "Keine Probleme.",
+        "open": "Keine offenen Probleme.",
+        "urgent": "Keine offenen dringenden Probleme.",
+        "progress": "Keine Probleme in Arbeit.",
+        "review": "Keine Probleme im Review.",
+        "closed": "Keine geschlossenen Probleme."
+      }
+    },
+    "palette": {
+      "view": "Ansicht",
+      "command": "Befehl",
+      "issue": "Problem",
+      "newIssue": "Neues Problem",
+      "newView": "Neue Ansicht",
+      "shortcuts": "Tastenkürzel"
+    },
+    "drawer": {
+      "title": "Problem #{id}"
+    },
+    "toast": {
+      "starred": "#{id} zu den Favoriten hinzugefügt",
+      "unstarred": "#{id} aus den Favoriten entfernt",
+      "created": "#{id} erstellt",
+      "moved": "#{id} nach {status} verschoben",
+      "priority": "#{id}: Priorität {priority}",
+      "priorityRemoved": "#{id}: Priorität entfernt",
+      "deleted": "#{id} gelöscht",
+      "undo": "Rückgängig",
+      "viewCreated": "Ansicht „{name}“ erstellt",
+      "viewUpdated": "Ansicht aktualisiert",
+      "viewDeleted": "Ansicht „{name}“ gelöscht",
+      "layoutReset": "Layout zurückgesetzt"
+    },
+    "shortcuts": {
+      "palette": "Nach einem Problem, einer Ansicht oder einem Befehl suchen und hinspringen",
+      "newIssue": "Neues Problem",
+      "search": "Zur Suchleiste",
+      "move": "Nächstes / vorheriges Problem",
+      "open": "Ausgewähltes Problem öffnen",
+      "comment": "Kommentar zum offenen Problem schreiben",
+      "tabs": "Zum passenden Tab",
+      "close": "Problem oder Dialog schließen",
+      "help": "Diese Liste anzeigen"
+    }
   },
   "insights": {
     "title": "Analysen",
@@ -676,5 +839,249 @@
     "titleWithName": "Willkommen zurück, {name}",
     "subtitle": "Das passiert heute.",
     "subtitleWithOrganization": "Das passiert heute bei {organization}."
+  },
+  "issueFields": {
+    "status": {
+      "todo": "Zu erledigen",
+      "progress": "In Arbeit",
+      "review": "Im Review",
+      "done": "Veröffentlicht"
+    },
+    "statusDescription": {
+      "todo": "Abgestimmt und einem Drop zugeordnet",
+      "progress": "Jemand arbeitet daran",
+      "review": "Pull Request offen oder im Test",
+      "done": "In Produktion"
+    },
+    "priority": {
+      "urgent": "Dringend",
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig"
+    },
+    "noPriority": "Keine Priorität",
+    "state": {
+      "open": "Offen",
+      "closed": "Erledigt",
+      "not_planned": "Als nicht geplant geschlossen"
+    },
+    "due": {
+      "none": "Kein Fälligkeitsdatum",
+      "title": "Fälligkeitsdatum",
+      "dueOn": "fällig {date}",
+      "overdue": "überfällig {date}"
+    },
+    "hours": {
+      "none": "— h",
+      "spentTitle": "Geleistete / geschätzte Stunden",
+      "estimateTitle": "Geschätzte Stunden",
+      "spentOf": "{spent}/{estimate} h",
+      "estimate": "{estimate} h"
+    }
+  },
+  "issueCard": {
+    "star": "Zu Favoriten hinzufügen",
+    "unstar": "Aus Favoriten entfernen",
+    "viewing": "{names} sieht es sich gerade an",
+    "checklist": "Checkliste",
+    "checklistProgress": "{done}/{total}"
+  },
+  "issueBoard": {
+    "dragColumn": "Ziehen, um die Spalte zu verschieben",
+    "openHours": "Offene geschätzte Stunden",
+    "hours": "{hours} h",
+    "addTo": "Zu {column} hinzufügen",
+    "hideColumn": "{column} vom Board entfernen (bleibt im Layout)",
+    "quickAddPlaceholder": "Titel, dann Enter · Esc zum Abbrechen"
+  },
+  "issueTemplates": {
+    "bug": {
+      "name": "Bug",
+      "body": "**Schritte zum Reproduzieren**\n1. \n2. \n\n**Erwartetes Ergebnis**\n\n**Tatsächliches Ergebnis**\n\n**Gerät / Browser**\n"
+    },
+    "feature": {
+      "name": "Feature",
+      "body": "**Ziel**\n\n**Für wen**\n\n**Design-Notizen**\n",
+      "tasks": {
+        "criteria": "Akzeptanzkriterien festlegen",
+        "design": "Design freigegeben",
+        "development": "Entwicklung",
+        "test": "Test"
+      }
+    },
+    "task": {
+      "name": "Aufgabe",
+      "body": "**Was zu tun ist**\n\n**Warum**\n"
+    }
+  },
+  "issueDetail": {
+    "titleLabel": "Titel des Problems",
+    "viewing": "{names} sieht es sich gerade an",
+    "close": "Schließen",
+    "closeCompleted": "Als erledigt schließen",
+    "closeNotPlanned": "Als nicht geplant schließen",
+    "reopen": "Wieder öffnen",
+    "openedUpdated": "eröffnet {opened} · aktualisiert {updated}",
+    "description": "Beschreibung",
+    "edit": "Bearbeiten",
+    "descriptionPlaceholder": "Kontext, Akzeptanzkriterien, Links…",
+    "cancel": "Abbrechen",
+    "saveDescription": "Beschreibung speichern",
+    "noDescription": "Noch keine Beschreibung. Drück Bearbeiten, um eine hinzuzufügen.",
+    "startFromTemplate": "Mit einer Vorlage starten:",
+    "checklist": "Checkliste",
+    "checklistProgress": "{done}/{total}",
+    "removeTask": "„{text}“ entfernen",
+    "addTask": "Aufgabe hinzufügen",
+    "addTaskPlaceholder": "+ Aufgabe hinzufügen und Enter drücken",
+    "citedIn": "Erwähnt in",
+    "comment": "Kommentar",
+    "commentPlaceholder": "Schreib einen Kommentar. Mit @name erwähnst du jemanden, mit #123 verlinkst du ein Problem. Strg+Enter zum Senden",
+    "mention": "Erwähnen",
+    "send": "Kommentieren",
+    "properties": "Eigenschaften",
+    "deleteTitle": "#{id} löschen?",
+    "deleteConfirm": "Problem löschen",
+    "deleteBody": "Kommentare und Verlauf werden mitgelöscht. Wenn du es behalten willst, schließ es stattdessen als nicht geplant.",
+    "fields": {
+      "status": "Status",
+      "drop": "Drop",
+      "noDrop": "Kein Drop",
+      "newDrop": "+ Neuer Drop",
+      "priority": "Priorität",
+      "noPriority": "Keine Priorität",
+      "effort": "Schätzung (h)",
+      "spent": "Geleistete Stunden",
+      "start": "Beginn",
+      "due": "Fällig am",
+      "dueToday": "Heute",
+      "dueInWeek": "In 7 Tagen",
+      "dueEndOfMonth": "Monatsende",
+      "dueRemove": "Entfernen",
+      "assignees": "Zuständige",
+      "assigneesPlaceholder": "Jemanden hinzufügen…",
+      "labels": "Labels",
+      "labelsPlaceholder": "Label hinzufügen…",
+      "newLabel": "Neues Label",
+      "newLabelPlaceholder": "+ neues Label, dann Enter",
+      "createdOn": "Erstellt am {date} von {name}",
+      "delete": "Problem löschen"
+    },
+    "activity": {
+      "label": "Aktivität",
+      "created": "<b>{actor}</b> hat das Problem in {status} eröffnet",
+      "status": "<b>{actor}</b> hat es nach {status} verschoben",
+      "priority": "<b>{actor}</b> hat die Priorität auf {priority} gesetzt",
+      "priorityRemoved": "<b>{actor}</b> hat die Priorität entfernt",
+      "assigned": "<b>{actor}</b> hat {name} zugewiesen",
+      "unassigned": "<b>{actor}</b> hat {name} entfernt",
+      "reassigned": "<b>{actor}</b> hat es an {name} weitergegeben",
+      "accepted": "<b>{actor}</b> hat es übernommen",
+      "renamed": "<b>{actor}</b> hat es in „{title}“ umbenannt",
+      "description": "<b>{actor}</b> hat die Beschreibung bearbeitet",
+      "state": {
+        "open": "<b>{actor}</b> hat es wieder geöffnet",
+        "closed": "<b>{actor}</b> hat es als erledigt geschlossen",
+        "not_planned": "<b>{actor}</b> hat es als nicht geplant geschlossen"
+      },
+      "effort": "<b>{actor}</b> hat {hours} h geschätzt",
+      "effortRemoved": "<b>{actor}</b> hat die Schätzung entfernt",
+      "spent": "<b>{actor}</b> hat {hours} h erfasst",
+      "spentRemoved": "<b>{actor}</b> hat die geleisteten Stunden entfernt",
+      "start": "<b>{actor}</b> hat den Beginn auf {date} gesetzt",
+      "startRemoved": "<b>{actor}</b> hat den Beginn entfernt",
+      "due": "<b>{actor}</b> hat das Fälligkeitsdatum auf {date} gesetzt",
+      "dueRemoved": "<b>{actor}</b> hat das Fälligkeitsdatum entfernt",
+      "labelAdded": "<b>{actor}</b> hat das Label {name} hinzugefügt",
+      "labelRemoved": "<b>{actor}</b> hat das Label {name} entfernt",
+      "drop": "<b>{actor}</b> hat es nach {name} verschoben",
+      "dropRemoved": "<b>{actor}</b> hat es aus dem Drop genommen",
+      "taskDone": "<b>{actor}</b> hat „{text}“ erledigt",
+      "tasksAdded": "<b>{actor}</b> hat {count, plural, one {# Aufgabe} other {# Aufgaben}} hinzugefügt",
+      "template": "<b>{actor}</b> hat die Vorlage {template} angewendet"
+    }
+  },
+  "newIssueModal": {
+    "title": "Neues Problem",
+    "description": "Alles andere — Priorität, Personen, Termine — stellst du in den Details ein.",
+    "cancel": "Abbrechen",
+    "create": "Erstellen",
+    "issueTitle": "Titel",
+    "issueTitlePlaceholder": "Was muss passieren?",
+    "titleRequired": "Gib dem Problem einen Titel.",
+    "template": "Vorlage",
+    "noTemplate": "Keine Vorlage",
+    "status": "Spalte"
+  },
+  "issueViewModal": {
+    "createTitle": "Neue Ansicht",
+    "editTitle": "Ansicht bearbeiten",
+    "description": "Ein gespeicherter Filter mit eigenem Tab. Deine Ansichten siehst nur du.",
+    "startFrom": "Mit einer Vorlage starten",
+    "templates": {
+      "thisMonth": "Dieser Monat",
+      "thisWeek": "Diese Woche",
+      "overdue": "Überfällig",
+      "openBugs": "Offene Bugs",
+      "blank": "Leer"
+    },
+    "name": "Name",
+    "namePlaceholder": "z. B. Dieser Monat",
+    "nameRequired": "Gib der Ansicht einen Namen.",
+    "icon": "Symbol",
+    "icons": {
+      "calendar": "Kalender",
+      "target": "Ziel",
+      "flag": "Flagge",
+      "bolt": "Blitz",
+      "folder": "Ordner",
+      "tag": "Label",
+      "star": "Herz",
+      "people": "Personen"
+    },
+    "filter": "Filter",
+    "filterPlaceholder": "z. B. due:month label:bug assignee:@me",
+    "filterHelp": "Fälligkeiten: due:month, due:week, due:overdue, due:today. Kombinierbar mit label:, priority:, assignee:@me… {count, plural, one {# offenes Problem passt.} other {# offene Probleme passen.}}",
+    "layout": "Layout",
+    "layouts": {
+      "status": {
+        "name": "Spalten nach Status",
+        "description": "Zu erledigen → Veröffentlicht"
+      },
+      "priority": {
+        "name": "Spalten nach Priorität",
+        "description": "Dringend → Niedrig"
+      },
+      "split": {
+        "name": "Liste + Details",
+        "description": "Wie Erwähnungen"
+      }
+    },
+    "delete": "Ansicht löschen",
+    "deleteQuestion": "„{name}“ löschen? Die Probleme bleiben unverändert.",
+    "keep": "Behalten",
+    "deleteConfirm": "Ja, löschen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "create": "Ansicht erstellen"
+  },
+  "boardLayoutModal": {
+    "title": "Layout von {board}",
+    "description": "Wähl die angezeigten Spalten und ihre Reihenfolge. Du kannst Spaltenköpfe auch auf dem Board ziehen.",
+    "reset": "Auf Standard zurücksetzen",
+    "done": "Fertig",
+    "moveUp": "{lane} nach oben",
+    "moveDown": "{lane} nach unten",
+    "laneLabel": "{lane} ({count})"
+  },
+  "shortcutsModal": {
+    "title": "Tastenkürzel"
+  },
+  "commandPalette": {
+    "title": "Gehe zu",
+    "hint": "↑ ↓ zum Auswählen · Enter zum Öffnen · Esc zum Schließen",
+    "placeholder": "Nach einem Problem, einer Ansicht oder einem Befehl suchen…",
+    "results": "Ergebnisse",
+    "empty": "Nichts gefunden für „{query}“."
   }
 }

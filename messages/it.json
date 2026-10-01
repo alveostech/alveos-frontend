@@ -125,7 +125,170 @@
     "failed": "Accesso non riuscito"
   },
   "issues": {
-    "title": "Segnalazioni"
+    "title": "Segnalazioni",
+    "views": {
+      "label": "Viste",
+      "overview": "Panoramica",
+      "mine": "My work",
+      "team": "Team",
+      "mentions": "Menzioni",
+      "new": "Nuova vista",
+      "edit": "Modifica la vista {name}"
+    },
+    "actions": {
+      "layout": "Layout",
+      "goTo": "Vai a…",
+      "newIssue": "Nuova segnalazione"
+    },
+    "segments": {
+      "label": "Filtra la vista",
+      "unread": "Non lette",
+      "all": "Tutte",
+      "open": "Aperte",
+      "urgent": "Urgenti",
+      "progress": "In corso",
+      "review": "In review",
+      "closed": "Chiuse"
+    },
+    "toolbar": {
+      "placeholder": "Filtra per parole, #numero o campo:valore",
+      "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
+      "reset": "Ripristina filtro",
+      "quick": {
+        "all": "Tutte",
+        "starred": "Preferiti",
+        "createdByMe": "Create da me",
+        "assignedToMe": "Assegnate a me",
+        "urgent": "Urgenti",
+        "noEstimate": "Senza stima",
+        "overdue": "In ritardo"
+      },
+      "quickLabel": "Filtri rapidi"
+    },
+    "card": {
+      "updated": "aggiornata {time}",
+      "updatedCreatedBy": "Aggiornata {time} · creata da {name}",
+      "opened": "aperta {time}",
+      "openedBy": "aperta {time} da {name}",
+      "overdueSince": "scaduta il {date}"
+    },
+    "lanes": {
+      "new": {
+        "title": "Nuove",
+        "description": "Da fare, create negli ultimi 7 giorni"
+      },
+      "urgent": {
+        "title": "Urgenti",
+        "description": "Priorità Urgente, non ancora rilasciate"
+      },
+      "late": {
+        "title": "In ritardo",
+        "description": "Scadenza superata, non ancora rilasciate"
+      },
+      "fav": {
+        "title": "Preferiti",
+        "description": "Le segnalazioni che hai segnato con il cuore"
+      }
+    },
+    "priorityColumns": {
+      "urgent": "Da risolvere subito",
+      "high": "Prossime da affrontare",
+      "medium": "Pianificate",
+      "low": "Quando c'è tempo",
+      "noneTitle": "Senza priorità",
+      "none": "Priorità da decidere"
+    },
+    "board": {
+      "emptyDrop": "Trascina qui una segnalazione o premi +",
+      "empty": {
+        "new": "Nessuna segnalazione nuova per te.",
+        "urgent": "Nessuna segnalazione urgente per te.",
+        "late": "Niente in ritardo. Bene così.",
+        "fav": "Premi il cuore su una segnalazione per tenerla qui."
+      },
+      "laneHidden": "“{lane}” è tornata in Layout"
+    },
+    "overview": {
+      "label": "Panoramica",
+      "viewAll": "Vedi tutte",
+      "pending": {
+        "title": "Assegnate a me",
+        "description": "Nuove segnalazioni assegnate a te, da prendere in carico o riassegnare",
+        "empty": "Nessuna nuova segnalazione da prendere in carico."
+      },
+      "urgent": {
+        "title": "Urgenti",
+        "description": "Tutte le segnalazioni aperte con priorità Urgente",
+        "empty": "Nessuna segnalazione urgente aperta."
+      },
+      "latest": {
+        "title": "Ultime aperte",
+        "description": "Segnalazioni aperte nelle ultime 24 ore",
+        "empty": "Nessuna segnalazione aperta nelle ultime 24 ore."
+      },
+      "assignedBy": "assegnata da {name} {time}",
+      "assigned": "assegnata {time}",
+      "accept": "Prendi in carico",
+      "reassign": "Riassegna",
+      "reassignTo": "Riassegna a",
+      "cancel": "Annulla",
+      "accepted": "#{id} presa in carico: la trovi in My work",
+      "reassigned": "#{id} riassegnata a {name}"
+    },
+    "split": {
+      "detailLabel": "Dettaglio della segnalazione",
+      "pickOne": "Scegli una segnalazione a sinistra per vederla qui.",
+      "mention": "<b>{name}</b> · {time} —",
+      "mentionsDescription": "Menzione più recente in alto",
+      "byDue": "Scadenza più vicina in alto",
+      "byUpdate": "Ultime aggiornate in alto",
+      "emptyLane": "Nessuna segnalazione qui. Premi + per crearne una.",
+      "empty": {
+        "unread": "Nessuna menzione non letta. Ottimo lavoro.",
+        "all": "Nessuna segnalazione.",
+        "open": "Nessuna segnalazione aperta.",
+        "urgent": "Nessuna segnalazione urgente aperta.",
+        "progress": "Nessuna segnalazione in corso.",
+        "review": "Nessuna segnalazione in review.",
+        "closed": "Nessuna segnalazione chiusa."
+      }
+    },
+    "palette": {
+      "view": "Vista",
+      "command": "Comando",
+      "issue": "Segnalazione",
+      "newIssue": "Nuova segnalazione",
+      "newView": "Nuova vista",
+      "shortcuts": "Scorciatoie da tastiera"
+    },
+    "drawer": {
+      "title": "Segnalazione #{id}"
+    },
+    "toast": {
+      "starred": "#{id} aggiunta ai preferiti",
+      "unstarred": "#{id} tolta dai preferiti",
+      "created": "#{id} creata",
+      "moved": "#{id} spostata in {status}",
+      "priority": "#{id}: priorità {priority}",
+      "priorityRemoved": "#{id}: priorità rimossa",
+      "deleted": "#{id} eliminata",
+      "undo": "Annulla",
+      "viewCreated": "Vista “{name}” creata",
+      "viewUpdated": "Vista aggiornata",
+      "viewDeleted": "Vista “{name}” eliminata",
+      "layoutReset": "Layout ripristinato"
+    },
+    "shortcuts": {
+      "palette": "Cerca e salta a una segnalazione, una vista o un comando",
+      "newIssue": "Nuova segnalazione",
+      "search": "Vai alla barra di ricerca",
+      "move": "Segnalazione successiva / precedente",
+      "open": "Apri la segnalazione selezionata",
+      "comment": "Scrivi un commento nella segnalazione aperta",
+      "tabs": "Vai al tab corrispondente",
+      "close": "Chiudi la segnalazione o la finestra",
+      "help": "Mostra questo elenco"
+    }
   },
   "insights": {
     "title": "Analisi",
@@ -676,5 +839,249 @@
     "titleWithName": "Ti diamo il bentornato, {name}",
     "subtitle": "Ecco cosa succede oggi.",
     "subtitleWithOrganization": "Ecco cosa succede oggi in {organization}."
+  },
+  "issueFields": {
+    "status": {
+      "todo": "Da fare",
+      "progress": "In corso",
+      "review": "In review",
+      "done": "Rilasciato"
+    },
+    "statusDescription": {
+      "todo": "Concordate e allocate a un drop",
+      "progress": "Qualcuno ci sta lavorando",
+      "review": "PR aperta o in test",
+      "done": "In produzione"
+    },
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Bassa"
+    },
+    "noPriority": "Nessuna priorità",
+    "state": {
+      "open": "Aperta",
+      "closed": "Completata",
+      "not_planned": "Chiusa come non pianificata"
+    },
+    "due": {
+      "none": "Nessuna scadenza",
+      "title": "Scadenza",
+      "dueOn": "scade {date}",
+      "overdue": "scaduta {date}"
+    },
+    "hours": {
+      "none": "— h",
+      "spentTitle": "Ore fatte / stimate",
+      "estimateTitle": "Ore stimate",
+      "spentOf": "{spent}/{estimate} h",
+      "estimate": "{estimate} h"
+    }
+  },
+  "issueCard": {
+    "star": "Aggiungi ai preferiti",
+    "unstar": "Togli dai preferiti",
+    "viewing": "{names} la sta guardando",
+    "checklist": "Checklist",
+    "checklistProgress": "{done}/{total}"
+  },
+  "issueBoard": {
+    "dragColumn": "Trascina per spostare la colonna",
+    "openHours": "Ore stimate aperte",
+    "hours": "{hours} h",
+    "addTo": "Aggiungi in {column}",
+    "hideColumn": "Togli {column} dalla board (la ritrovi in Layout)",
+    "quickAddPlaceholder": "Titolo e Invio · Esc per annullare"
+  },
+  "issueTemplates": {
+    "bug": {
+      "name": "Bug",
+      "body": "**Passi per riprodurre**\n1. \n2. \n\n**Risultato atteso**\n\n**Risultato ottenuto**\n\n**Dispositivo / browser**\n"
+    },
+    "feature": {
+      "name": "Feature",
+      "body": "**Obiettivo**\n\n**Per chi**\n\n**Note di design**\n",
+      "tasks": {
+        "criteria": "Definire i criteri di accettazione",
+        "design": "Design approvato",
+        "development": "Sviluppo",
+        "test": "Test"
+      }
+    },
+    "task": {
+      "name": "Attività",
+      "body": "**Cosa fare**\n\n**Perché**\n"
+    }
+  },
+  "issueDetail": {
+    "titleLabel": "Titolo della segnalazione",
+    "viewing": "{names} la sta guardando",
+    "close": "Chiudi",
+    "closeCompleted": "Chiudi come completata",
+    "closeNotPlanned": "Chiudi come non pianificata",
+    "reopen": "Riapri",
+    "openedUpdated": "aperta {opened} · aggiornata {updated}",
+    "description": "Descrizione",
+    "edit": "Modifica",
+    "descriptionPlaceholder": "Contesto, criteri di accettazione, link…",
+    "cancel": "Annulla",
+    "saveDescription": "Salva descrizione",
+    "noDescription": "Nessuna descrizione. Premi Modifica per aggiungerla.",
+    "startFromTemplate": "Parti da un modello:",
+    "checklist": "Checklist",
+    "checklistProgress": "{done}/{total}",
+    "removeTask": "Rimuovi “{text}”",
+    "addTask": "Aggiungi un'attività",
+    "addTaskPlaceholder": "+ aggiungi un'attività e premi Invio",
+    "citedIn": "Citata in",
+    "comment": "Commento",
+    "commentPlaceholder": "Scrivi un commento. Usa @nome per menzionare e #123 per collegare una segnalazione. Ctrl+Invio per inviare",
+    "mention": "Menziona",
+    "send": "Commenta",
+    "properties": "Proprietà",
+    "deleteTitle": "Eliminare #{id}?",
+    "deleteConfirm": "Elimina segnalazione",
+    "deleteBody": "Commenti e cronologia vengono eliminati con lei. Per conservarla, chiudila invece come non pianificata.",
+    "fields": {
+      "status": "Stato",
+      "drop": "Drop",
+      "noDrop": "Nessun drop",
+      "newDrop": "+ Nuovo drop",
+      "priority": "Priorità",
+      "noPriority": "Nessuna priorità",
+      "effort": "Stima (h)",
+      "spent": "Ore fatte",
+      "start": "Inizio",
+      "due": "Scadenza",
+      "dueToday": "Oggi",
+      "dueInWeek": "Tra 7 giorni",
+      "dueEndOfMonth": "Fine mese",
+      "dueRemove": "Rimuovi",
+      "assignees": "Assegnatari",
+      "assigneesPlaceholder": "Aggiungi qualcuno…",
+      "labels": "Etichette",
+      "labelsPlaceholder": "Aggiungi un'etichetta…",
+      "newLabel": "Nuova etichetta",
+      "newLabelPlaceholder": "+ nuova etichetta e Invio",
+      "createdOn": "Creata il {date} da {name}",
+      "delete": "Elimina segnalazione"
+    },
+    "activity": {
+      "label": "Attività",
+      "created": "<b>{actor}</b> ha aperto la segnalazione in {status}",
+      "status": "<b>{actor}</b> l'ha spostata in {status}",
+      "priority": "<b>{actor}</b> ha impostato la priorità {priority}",
+      "priorityRemoved": "<b>{actor}</b> ha rimosso la priorità",
+      "assigned": "<b>{actor}</b> ha assegnato {name}",
+      "unassigned": "<b>{actor}</b> ha rimosso {name}",
+      "reassigned": "<b>{actor}</b> l'ha riassegnata a {name}",
+      "accepted": "<b>{actor}</b> l'ha presa in carico",
+      "renamed": "<b>{actor}</b> l'ha rinominata in “{title}”",
+      "description": "<b>{actor}</b> ha modificato la descrizione",
+      "state": {
+        "open": "<b>{actor}</b> l'ha riaperta",
+        "closed": "<b>{actor}</b> l'ha chiusa come completata",
+        "not_planned": "<b>{actor}</b> l'ha chiusa come non pianificata"
+      },
+      "effort": "<b>{actor}</b> ha stimato {hours} h",
+      "effortRemoved": "<b>{actor}</b> ha rimosso la stima",
+      "spent": "<b>{actor}</b> ha registrato {hours} h",
+      "spentRemoved": "<b>{actor}</b> ha rimosso le ore fatte",
+      "start": "<b>{actor}</b> ha fissato l'inizio al {date}",
+      "startRemoved": "<b>{actor}</b> ha rimosso la data di inizio",
+      "due": "<b>{actor}</b> ha fissato la scadenza al {date}",
+      "dueRemoved": "<b>{actor}</b> ha rimosso la scadenza",
+      "labelAdded": "<b>{actor}</b> ha aggiunto l'etichetta {name}",
+      "labelRemoved": "<b>{actor}</b> ha rimosso l'etichetta {name}",
+      "drop": "<b>{actor}</b> l'ha spostata in {name}",
+      "dropRemoved": "<b>{actor}</b> l'ha tolta dal drop",
+      "taskDone": "<b>{actor}</b> ha completato “{text}”",
+      "tasksAdded": "<b>{actor}</b> ha aggiunto {count, plural, one {# attività} other {# attività}}",
+      "template": "<b>{actor}</b> ha applicato il modello {template}"
+    }
+  },
+  "newIssueModal": {
+    "title": "Nuova segnalazione",
+    "description": "Tutto il resto — priorità, persone, date — lo imposti nel dettaglio.",
+    "cancel": "Annulla",
+    "create": "Crea",
+    "issueTitle": "Titolo",
+    "issueTitlePlaceholder": "Cosa bisogna fare?",
+    "titleRequired": "Dai un titolo alla segnalazione.",
+    "template": "Modello",
+    "noTemplate": "Nessun modello",
+    "status": "Colonna"
+  },
+  "issueViewModal": {
+    "createTitle": "Nuova vista",
+    "editTitle": "Modifica vista",
+    "description": "Un filtro salvato con il suo tab. Le tue viste le vedi solo tu.",
+    "startFrom": "Parti da un modello",
+    "templates": {
+      "thisMonth": "Questo mese",
+      "thisWeek": "Questa settimana",
+      "overdue": "In ritardo",
+      "openBugs": "Bug aperti",
+      "blank": "Vuota"
+    },
+    "name": "Nome",
+    "namePlaceholder": "Es. Questo mese",
+    "nameRequired": "Dai un nome alla vista.",
+    "icon": "Icona",
+    "icons": {
+      "calendar": "Calendario",
+      "target": "Obiettivo",
+      "flag": "Bandiera",
+      "bolt": "Fulmine",
+      "folder": "Cartella",
+      "tag": "Etichetta",
+      "star": "Cuore",
+      "people": "Persone"
+    },
+    "filter": "Filtro",
+    "filterPlaceholder": "Es. due:month label:bug assignee:@me",
+    "filterHelp": "Scadenze: due:month, due:week, due:overdue, due:today. Si combinano con label:, priority:, assignee:@me… {count, plural, one {Corrisponde # segnalazione aperta.} other {Corrispondono # segnalazioni aperte.}}",
+    "layout": "Layout",
+    "layouts": {
+      "status": {
+        "name": "Colonne per stato",
+        "description": "Da fare → Rilasciato"
+      },
+      "priority": {
+        "name": "Colonne per priorità",
+        "description": "Urgente → Bassa"
+      },
+      "split": {
+        "name": "Elenco + dettaglio",
+        "description": "Come Menzioni"
+      }
+    },
+    "delete": "Elimina vista",
+    "deleteQuestion": "Eliminare “{name}”? Le segnalazioni non vengono toccate.",
+    "keep": "Tienila",
+    "deleteConfirm": "Sì, elimina",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "create": "Crea vista"
+  },
+  "boardLayoutModal": {
+    "title": "Layout di {board}",
+    "description": "Scegli le colonne da mostrare e il loro ordine. Puoi anche trascinare le intestazioni delle colonne sulla board.",
+    "reset": "Ripristina predefinito",
+    "done": "Fatto",
+    "moveUp": "Sposta {lane} su",
+    "moveDown": "Sposta {lane} giù",
+    "laneLabel": "{lane} ({count})"
+  },
+  "shortcutsModal": {
+    "title": "Scorciatoie da tastiera"
+  },
+  "commandPalette": {
+    "title": "Vai a",
+    "hint": "↑ ↓ per scegliere · Invio per aprire · Esc per chiudere",
+    "placeholder": "Cerca una segnalazione, una vista o un comando…",
+    "results": "Risultati",
+    "empty": "Nessun risultato per “{query}”."
   }
 }

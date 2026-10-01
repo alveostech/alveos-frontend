@@ -17,7 +17,7 @@ import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { StatCard } from "@/app/_components/stat-card/StatCard"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
-import { ReportCard } from "./ReportCard"
+import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { VolumeChart } from "./VolumeChart"
 import {
   CATEGORIES,
