@@ -25,11 +25,22 @@ type WebsiteModalProps = {
   open: boolean
   /** The space the new item will be created in. */
   space: KnowledgeSpace
+  /** The save is in flight. */
+  saving?: boolean
+  /** The last save failed. */
+  saveError?: boolean
   onClose: () => void
   onAdd: (values: { title: string, url: string }) => void
 }
 
-export const WebsiteModal = ({ open, space, onClose, onAdd }: WebsiteModalProps) => {
+export const WebsiteModal = ({
+  open,
+  space,
+  saving = false,
+  saveError = false,
+  onClose,
+  onAdd,
+}: WebsiteModalProps) => {
   const t = useTranslations("knowledgeExplorer")
   const [title, setTitle] = useState("")
   const [url, setUrl] = useState("")
@@ -65,10 +76,10 @@ export const WebsiteModal = ({ open, space, onClose, onAdd }: WebsiteModalProps)
       description={<SpaceVisibility space={space} />}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose} disabled={saving}>
             {t("cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID} icon={Plus}>
+          <Button type="submit" form={FORM_ID} icon={Plus} loading={saving}>
             {t("websiteModal.submit")}
           </Button>
         </>
@@ -85,7 +96,7 @@ export const WebsiteModal = ({ open, space, onClose, onAdd }: WebsiteModalProps)
           label={t("websiteModal.titleLabel")}
           placeholder={t("websiteModal.titlePlaceholder")}
           required
-          maxLength={200}
+          maxLength={255}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           error={showErrors && !title.trim() && t("errors.titleRequired")}
@@ -96,10 +107,16 @@ export const WebsiteModal = ({ open, space, onClose, onAdd }: WebsiteModalProps)
           label={t("websiteModal.urlLabel")}
           placeholder={t("websiteModal.urlPlaceholder")}
           required
+          maxLength={2048}
           value={url}
           onChange={(event) => setUrl(event.target.value)}
           error={showErrors && !parsedUrl && t("errors.invalidUrl")}
         />
+        {saveError && (
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            {t("websiteModal.saveError")}
+          </p>
+        )}
       </form>
     </Modal>
   )

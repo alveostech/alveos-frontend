@@ -370,8 +370,7 @@
   },
   "knowledgeBase": {
     "title": "Knowledge base",
-    "intro": "Uno spazio condiviso per la conoscenza del tuo team. I contenuti dell’organizzazione sono visibili a tutti; quelli di ogni reparto solo ai suoi membri.",
-    "previewNotice": "Anteprima: i contenuti sono dati di esempio e le modifiche si perdono quando ricarichi la pagina."
+    "intro": "Uno spazio condiviso per la conoscenza del tuo team. I contenuti dell’organizzazione sono visibili a tutti; quelli di ogni reparto solo ai suoi membri."
   },
   "knowledgeExplorer": {
     "treeLabel": "Conoscenza dell’organizzazione",
@@ -394,9 +393,9 @@
     },
     "types": {
       "folder": "Cartella",
-      "article": "Articolo",
-      "document": "Documento",
-      "website": "Sito web"
+      "ARTICLE": "Articolo",
+      "DOCUMENT": "Documento",
+      "WEBSITE": "Sito web"
     },
     "columns": {
       "name": "Nome",
@@ -429,14 +428,18 @@
       "create": "Crea cartella",
       "rename": "Rinomina",
       "nameRequired": "Inserisci un nome.",
-      "nameTaken": "Qui esiste già una cartella con questo nome."
+      "nameTaken": "Qui esiste già una cartella con questo nome.",
+      "saveError": "Impossibile salvare la cartella. Riprova."
     },
     "deleteModal": {
       "title": "Eliminare “{name}”?",
       "withContents": "Verrà eliminato anche tutto il suo contenuto: {folders, plural, one {# cartella} other {# cartelle}} e {items, plural, one {# elemento} other {# elementi}}. L’operazione non si può annullare.",
       "permanent": "L’operazione non si può annullare.",
       "cancel": "Annulla",
-      "confirm": "Elimina"
+      "confirm": "Elimina",
+      "checking": "Controllo del contenuto…",
+      "withUnknownContents": "Verrà eliminato anche tutto il suo contenuto. L’operazione non si può annullare.",
+      "error": "Impossibile completare l’eliminazione. Riprova."
     },
     "articleDrawer": {
       "newTitle": "Nuovo articolo",
@@ -446,12 +449,16 @@
       "contentLabel": "Contenuto",
       "contentPlaceholder": "Condividi una guida, un processo o una risposta…",
       "create": "Crea articolo",
-      "save": "Salva modifiche"
+      "save": "Salva modifiche",
+      "loadError": "Impossibile caricare l’articolo. Riprova.",
+      "saveError": "Impossibile salvare l’articolo. Riprova."
     },
     "documentModal": {
       "title": "Carica documento",
       "fileLabel": "File",
-      "submit": "Aggiungi documento"
+      "submit": "Aggiungi documento",
+      "fileHint": "PDF, Word (.docx), testo o Markdown, fino a 25 MB.",
+      "uploadError": "Impossibile caricare il documento. Riprova."
     },
     "websiteModal": {
       "title": "Aggiungi sito web",
@@ -459,14 +466,19 @@
       "titlePlaceholder": "es. Documentazione Alveos",
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
-      "submit": "Aggiungi sito"
+      "submit": "Aggiungi sito",
+      "saveError": "Impossibile aggiungere il sito web. Riprova."
     },
     "errors": {
       "titleRequired": "Inserisci un titolo.",
       "contentRequired": "Scrivi del contenuto.",
       "emptyDocument": "Scegli un file non vuoto.",
-      "invalidUrl": "Inserisci un URL valido che inizi con https:// o http://."
-    }
+      "invalidUrl": "Inserisci un URL valido che inizi con https:// o http://.",
+      "unsupportedDocument": "Scegli un file PDF, Word (.docx), di testo o Markdown.",
+      "documentTooLarge": "Scegli un file di massimo 25 MB."
+    },
+    "loadError": "Impossibile caricare la knowledge base. Riprova.",
+    "downloadError": "Impossibile scaricare il documento. Riprova."
   },
   "plugins": {
     "title": "Plugin"

@@ -1,3 +1,5 @@
+import type { KnowledgeArticleSchema, KnowledgeFolderSchema, KnowledgeItemSchema } from "@/sdk/api"
+
 /**
  * Knowledge base model. Every folder and item lives in exactly one space:
  * the organization's (`departmentId: null`, readable by every member) or a
@@ -11,45 +13,19 @@ export type KnowledgeSpace = {
   name: string
 }
 
-type SpaceLocation = {
-  organizationId: number
-  departmentId: number | null
-}
+export type KnowledgeFolder = KnowledgeFolderSchema
 
-export type KnowledgeFolder = SpaceLocation & {
-  id: string
-  /** `null` for a folder at the root of its space. */
-  parentId: string | null
-  name: string
-  updatedAt: string
-}
+// Items as listed: an article's content is only loaded when it's opened (`OpenedArticle`).
+// The API checks guarantee each type's own fields, which the SDK types leave nullable.
+export type ArticleItem = KnowledgeItemSchema & { type: "ARTICLE" }
 
-type ItemBase = SpaceLocation & {
-  id: string
-  /** `null` for an item at the root of its space. */
-  folderId: string | null
-  title: string
-  author: string
-  updatedAt: string
-}
+export type DocumentItem = KnowledgeItemSchema & { type: "DOCUMENT" }
 
-export type ArticleItem = ItemBase & {
-  type: "article"
-  /** Markdown source. */
-  content: string
-}
-
-export type DocumentItem = ItemBase & {
-  type: "document"
-  /** File size in bytes. */
-  size: number
-}
-
-export type WebsiteItem = ItemBase & {
-  type: "website"
-  url: string
-}
+export type WebsiteItem = KnowledgeItemSchema & { type: "WEBSITE", url: string }
 
 export type KnowledgeItem = ArticleItem | DocumentItem | WebsiteItem
 
 export type KnowledgeItemType = KnowledgeItem["type"]
+
+/** An article with its Markdown source. */
+export type OpenedArticle = KnowledgeArticleSchema

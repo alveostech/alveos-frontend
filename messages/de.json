@@ -370,8 +370,7 @@
   },
   "knowledgeBase": {
     "title": "Wissensdatenbank",
-    "intro": "Ein gemeinsamer Ort für das Wissen deines Teams. Inhalte der Organisation sind für alle sichtbar, die Inhalte einer Abteilung nur für ihre Mitglieder.",
-    "previewNotice": "Vorschau: Die Inhalte sind Beispieldaten, und deine Änderungen gehen verloren, wenn du die Seite neu lädst."
+    "intro": "Ein gemeinsamer Ort für das Wissen deines Teams. Inhalte der Organisation sind für alle sichtbar, die Inhalte einer Abteilung nur für ihre Mitglieder."
   },
   "knowledgeExplorer": {
     "treeLabel": "Wissen der Organisation",
@@ -394,9 +393,9 @@
     },
     "types": {
       "folder": "Ordner",
-      "article": "Artikel",
-      "document": "Dokument",
-      "website": "Website"
+      "ARTICLE": "Artikel",
+      "DOCUMENT": "Dokument",
+      "WEBSITE": "Website"
     },
     "columns": {
       "name": "Name",
@@ -429,14 +428,18 @@
       "create": "Ordner erstellen",
       "rename": "Umbenennen",
       "nameRequired": "Gib einen Namen ein.",
-      "nameTaken": "Hier gibt es schon einen Ordner mit diesem Namen."
+      "nameTaken": "Hier gibt es schon einen Ordner mit diesem Namen.",
+      "saveError": "Der Ordner konnte nicht gespeichert werden. Versuch es noch einmal."
     },
     "deleteModal": {
       "title": "„{name}“ löschen?",
       "withContents": "Alles darin wird ebenfalls gelöscht: {folders, plural, one {# Ordner} other {# Ordner}} und {items, plural, one {# Element} other {# Elemente}}. Das lässt sich nicht rückgängig machen.",
       "permanent": "Das lässt sich nicht rückgängig machen.",
       "cancel": "Abbrechen",
-      "confirm": "Löschen"
+      "confirm": "Löschen",
+      "checking": "Inhalt wird geprüft …",
+      "withUnknownContents": "Alles darin wird ebenfalls gelöscht. Das lässt sich nicht rückgängig machen.",
+      "error": "Das Löschen ist fehlgeschlagen. Versuch es noch einmal."
     },
     "articleDrawer": {
       "newTitle": "Neuer Artikel",
@@ -446,12 +449,16 @@
       "contentLabel": "Inhalt",
       "contentPlaceholder": "Teile eine Anleitung, einen Prozess oder eine Antwort…",
       "create": "Artikel erstellen",
-      "save": "Änderungen speichern"
+      "save": "Änderungen speichern",
+      "loadError": "Der Artikel konnte nicht geladen werden. Versuch es noch einmal.",
+      "saveError": "Der Artikel konnte nicht gespeichert werden. Versuch es noch einmal."
     },
     "documentModal": {
       "title": "Dokument hochladen",
       "fileLabel": "Datei",
-      "submit": "Dokument hinzufügen"
+      "submit": "Dokument hinzufügen",
+      "fileHint": "PDF, Word (.docx), Text oder Markdown, bis 25 MB.",
+      "uploadError": "Das Dokument konnte nicht hochgeladen werden. Versuch es noch einmal."
     },
     "websiteModal": {
       "title": "Website hinzufügen",
@@ -459,14 +466,19 @@
       "titlePlaceholder": "z. B. Alveos-Dokumentation",
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
-      "submit": "Website hinzufügen"
+      "submit": "Website hinzufügen",
+      "saveError": "Die Website konnte nicht hinzugefügt werden. Versuch es noch einmal."
     },
     "errors": {
       "titleRequired": "Gib einen Titel ein.",
       "contentRequired": "Schreib etwas Inhalt.",
       "emptyDocument": "Wähle eine Datei, die nicht leer ist.",
-      "invalidUrl": "Gib eine gültige URL ein, die mit https:// oder http:// beginnt."
-    }
+      "invalidUrl": "Gib eine gültige URL ein, die mit https:// oder http:// beginnt.",
+      "unsupportedDocument": "Wähle eine PDF-, Word- (.docx), Text- oder Markdown-Datei.",
+      "documentTooLarge": "Wähle eine Datei mit höchstens 25 MB."
+    },
+    "loadError": "Die Wissensdatenbank konnte nicht geladen werden. Versuch es noch einmal.",
+    "downloadError": "Das Dokument konnte nicht heruntergeladen werden. Versuch es noch einmal."
   },
   "plugins": {
     "title": "Plugins"

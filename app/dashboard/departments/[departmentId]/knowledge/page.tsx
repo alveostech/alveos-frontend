@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { ArrowRight, Globe } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useSession } from "@/app/_providers/session-provider"
 import { ORGANIZATION_SPACE_PARAM } from "@/app/_lib/knowledge/spaces"
 import { KnowledgeExplorer } from "@/app/_components/knowledge-explorer/KnowledgeExplorer"
 import { useDepartment } from "../department-context"
@@ -12,7 +11,6 @@ import { useDepartment } from "../department-context"
 // knowledge base, linked under the tree.
 const DepartmentKnowledgePage = () => {
   const t = useTranslations("department")
-  const { user } = useSession()
   const { department, membership } = useDepartment()
 
   return (
@@ -20,7 +18,6 @@ const DepartmentKnowledgePage = () => {
       organizationId={department.organizationId}
       spaces={[{ departmentId: department.id, name: department.name }]}
       membership={membership}
-      author={user?.name ?? ""}
       treeFooter={
         <Link
           href={`/dashboard/knowledge-base?space=${ORGANIZATION_SPACE_PARAM}`}
