@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
 import {
   FileText,
@@ -13,18 +13,17 @@ import {
   Search,
 } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { parseAsString, useQueryStates } from "nuqs"
+import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import { Breadcrumb } from "@/app/_components/breadcrumb/Breadcrumb"
 import { Chip } from "@/app/_components/chip/Chip"
 import { Input } from "@/app/_components/input/Input"
 import { Menu } from "@/app/_components/menu/Menu"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { TreeView, type TreeNode } from "@/app/_components/tree-view/TreeView"
-import {
-  descendantFolderIds,
-  folderPath,
-  knowledgeStore,
-  useKnowledgeState,
-} from "@/app/_lib/knowledge/knowledge-store"
+import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
+import { descendantFolderIds, folderPath } from "@/app/_lib/knowledge/folders"
+import { KnowledgeRequestError, knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
 import {
   canWriteSpace,
   fromSpaceParam,
@@ -34,7 +33,11 @@ import type {
   ArticleItem,
   KnowledgeFolder,
   KnowledgeSpace,
+  OpenedArticle,
 } from "@/app/_lib/knowledge/types"
+import { useKnowledgeFolders } from "@/app/_lib/knowledge/use-knowledge-folders"
+import { useKnowledgeItems, type KnowledgeItemsSorter } from "@/app/_lib/knowledge/use-knowledge-items"
+import { useKnowledgeSearch } from "@/app/_lib/knowledge/use-knowledge-search"
 import type { OrganizationMembership } from "@/app/_types/session"
 import { ArticleDrawer } from "./ArticleDrawer"
 import { DeleteModal, type DeleteTarget } from "./DeleteModal"
@@ -49,19 +52,17 @@ type KnowledgeExplorerProps = {
   /** The spaces to browse; the first one opens by default. */
   spaces: KnowledgeSpace[]
   membership: OrganizationMembership | undefined
-  /** Author recorded on new items. */
-  author: string
   /** Rendered under the space tree, e.g. a link to another section. */
   treeFooter?: ReactNode
 }
 
 /** Where a dialog acts: the space, and the folder new content goes into. */
-type DialogLocation = { space: KnowledgeSpace, folderId: string | null }
+type DialogLocation = { space: KnowledgeSpace, folderId: number | null }
 
 type DialogState =
   | { kind: "none" }
   | ({ kind: "folder", folder: KnowledgeFolder | null } & DialogLocation)
-  | ({ kind: "article", article: ArticleItem | null } & DialogLocation)
+  | ({ kind: "article", item: ArticleItem | null } & DialogLocation)
   | ({ kind: "document" } & DialogLocation)
   | ({ kind: "website" } & DialogLocation)
   | ({ kind: "delete", row: ExplorerRow, target: DeleteTarget } & DialogLocation)
@@ -71,109 +72,114 @@ const FOLDER_NODE_PREFIX = "folder:"
 
 const byName = (a: string, b: string) => a.localeCompare(b)
 
-const matches = (row: ExplorerRow, query: string) => {
-  const text =
-    row.kind === "folder"
-      ? row.folder.name
-      : row.item.type === "article"
-        ? `${row.item.title} ${row.item.content}`
-        : row.item.type === "website"
-          ? `${row.item.title} ${row.item.url}`
-          : row.item.title
-  return text.toLocaleLowerCase().includes(query)
-}
-
 /**
  * File-system style browser for knowledge spaces: a tree of spaces and their
- * folders, the selected folder's content, and search across every space it
- * was given. Visibility follows location, so the selected space's audience
+ * folders, the selected folder's content, and search across every space the
+ * user reads. Visibility follows location, so the selected space's audience
  * is always spelled out above the content and in every create dialog.
  */
 export const KnowledgeExplorer = ({
   organizationId,
   spaces,
   membership,
-  author,
   treeFooter,
 }: KnowledgeExplorerProps) => {
   const t = useTranslations("knowledgeExplorer")
   const pathname = usePathname()
-  const state = useKnowledgeState()
   const [query, setQuery] = useQueryStates(
-    { space: parseAsString, folder: parseAsString, q: parseAsString },
+    { space: parseAsString, folder: parseAsInteger, q: parseAsString },
     { history: "push" },
   )
+  const [{ page, sorter }, setTableQuery] = useTableQueryState()
+  const itemsSorter = (sorter ?? undefined) as KnowledgeItemsSorter
+  const searchQuery = (query.q ?? "").trim()
+
   const [dialog, setDialog] = useState<DialogState>({ kind: "none" })
   // Kept apart from `dialog`, so a closing dialog keeps its content during
   // its exit animation.
   const [dialogOpen, setDialogOpen] = useState(false)
   // The drawer's article is kept apart too: deleting from the drawer swaps
   // `dialog` to the delete confirmation while the drawer is still sliding out.
-  const [drawerArticle, setDrawerArticle] = useState<ArticleItem | null>(null)
+  const [drawerItem, setDrawerItem] = useState<ArticleItem | null>(null)
+  // Its content, loaded on opening; a late answer for another article is ignored.
+  const [openedArticle, setOpenedArticle] = useState<OpenedArticle | null>(null)
+  const [articleLoadErrorId, setArticleLoadErrorId] = useState<number | null>(null)
   const [announcement, setAnnouncement] = useState("")
-
-  const spacesKey = spaces.map((space) => space.departmentId).join(",")
-  useEffect(() => {
-    knowledgeStore.seed(organizationId, spaces, author)
-    // `spacesKey` stands for `spaces`, which is rebuilt on every render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [organizationId, spacesKey, author])
+  // In-flight state and failure of the open dialog's action.
+  const [busy, setBusy] = useState(false)
+  const [actionError, setActionError] = useState<"nameTaken" | "failed" | null>(null)
+  const [downloadError, setDownloadError] = useState(false)
 
   const requestedDepartmentId = fromSpaceParam(query.space)
   const space =
     spaces.find((candidate) => candidate.departmentId === requestedDepartmentId) ??
     spaces[0]
 
-  const inSpace = (target: KnowledgeSpace) => (entry: { organizationId: number, departmentId: number | null }) =>
-    entry.organizationId === organizationId && entry.departmentId === target.departmentId
+  const { folders, error: foldersError, reload: reloadFolders } = useKnowledgeFolders(organizationId, spaces)
+  const readableFolders = folders ?? []
 
-  const spaceOf = (entry: { departmentId: number | null }) =>
-    spaces.find((candidate) => candidate.departmentId === entry.departmentId)
+  const spaceFolders = space
+    ? readableFolders.filter((folder) => folder.departmentId === space.departmentId)
+    : []
+  const currentFolder =
+    spaceFolders.find((folder) => folder.id === query.folder) ?? null
+  const currentFolderId = currentFolder?.id ?? null
 
-  const readableFolders = state.folders.filter(
-    (folder) => folder.organizationId === organizationId && spaceOf(folder),
-  )
-  const readableItems = state.items.filter(
-    (item) => item.organizationId === organizationId && spaceOf(item),
-  )
+  const itemsQuery = useKnowledgeItems({
+    organizationId,
+    space,
+    folderId: currentFolderId,
+    page,
+    sorter: itemsSorter,
+    // wait for the tree: an unknown `folder` param falls back to the root once folders are in
+    enabled: !searchQuery && folders !== null,
+  })
+  const searchResults = useKnowledgeSearch({ organizationId, query: searchQuery, page, sorter: itemsSorter })
+
+  const loading = searchQuery ? searchResults.loading : itemsQuery.loading
+  const showLoading = useDelayedFlag(loading, 1000)
 
   if (!space) {
     return null
   }
 
-  const spaceFolders = readableFolders.filter(inSpace(space))
-  const currentFolder =
-    spaceFolders.find((folder) => folder.id === query.folder) ?? null
-  const currentFolderId = currentFolder?.id ?? null
+  const spaceOf = (entry: { departmentId: number | null }) =>
+    spaces.find((candidate) => candidate.departmentId === entry.departmentId)
+
   const writable = canWriteSpace(space, membership)
-  const searchQuery = (query.q ?? "").trim().toLocaleLowerCase()
 
   const open = (next: DialogState) => {
     if (next.kind === "article") {
-      setDrawerArticle(next.article)
+      setDrawerItem(next.item)
+      setOpenedArticle(null)
+      setArticleLoadErrorId(null)
     }
+    setBusy(false)
+    setActionError(null)
     setDialog(next)
     setDialogOpen(true)
   }
   const closeDialog = () => setDialogOpen(false)
   const here: DialogLocation = { space, folderId: currentFolderId }
 
-  const navigate = (departmentId: number | null, folderId: string | null) =>
+  const navigate = (departmentId: number | null, folderId: number | null) => {
     setQuery({ space: toSpaceParam(departmentId), folder: folderId, q: null })
+    setTableQuery({ page: null, sorter: null })
+  }
 
-  const hrefFor = (departmentId: number | null, folderId: string | null) => {
+  const hrefFor = (departmentId: number | null, folderId: number | null) => {
     const params = new URLSearchParams({ space: toSpaceParam(departmentId) })
-    if (folderId) {
-      params.set("folder", folderId)
+    if (folderId !== null) {
+      params.set("folder", String(folderId))
     }
     return `${pathname}?${params}`
   }
 
   // --- Tree -----------------------------------------------------------------
 
-  const folderNodes = (target: KnowledgeSpace, parentId: string | null): TreeNode[] =>
+  const folderNodes = (target: KnowledgeSpace, parentId: number | null): TreeNode[] =>
     readableFolders
-      .filter((folder) => inSpace(target)(folder) && folder.parentId === parentId)
+      .filter((folder) => folder.departmentId === target.departmentId && folder.parentId === parentId)
       .sort((a, b) => byName(a.name, b.name))
       .map((folder) => ({
         id: `${FOLDER_NODE_PREFIX}${folder.id}`,
@@ -212,23 +218,24 @@ export const KnowledgeExplorer = ({
 
   // --- Content --------------------------------------------------------------
 
-  const folderRows: ExplorerRow[] = [
-    ...spaceFolders
-      .filter((folder) => folder.parentId === currentFolderId)
-      .sort((a, b) => byName(a.name, b.name))
-      .map((folder) => ({ kind: "folder" as const, folder })),
-    ...readableItems
-      .filter((item) => inSpace(space)(item) && item.folderId === currentFolderId)
-      .sort((a, b) => byName(a.title, b.title))
-      .map((item) => ({ kind: "item" as const, item })),
-  ]
+  // Folders aren't paginated: they lead the first page, the items follow,
+  // one page at a time.
+  const folderRows: ExplorerRow[] = (
+    searchQuery
+      ? searchResults.folders.filter(spaceOf)
+      : spaceFolders
+          .filter((folder) => folder.parentId === currentFolderId)
+          .sort((a, b) => byName(a.name, b.name))
+  ).map((folder) => ({ kind: "folder" as const, folder }))
+  const leadingRows = page === 1 ? folderRows : []
 
-  const searchRows: ExplorerRow[] = searchQuery
-    ? [
-        ...readableFolders.map((folder) => ({ kind: "folder" as const, folder })),
-        ...readableItems.map((item) => ({ kind: "item" as const, item })),
-      ].filter((row) => matches(row, searchQuery))
-    : []
+  const { items, pagination } = searchQuery ? searchResults : itemsQuery
+  const rows: ExplorerRow[] = [
+    ...leadingRows,
+    ...items.map((item) => ({ kind: "item" as const, item })),
+  ]
+  const loadError = foldersError || (searchQuery ? searchResults.error : itemsQuery.error)
+  const firstLoad = folders === null || (loading && pagination === null)
 
   const rowSpace = (row: ExplorerRow) =>
     spaceOf(row.kind === "folder" ? row.folder : row.item)
@@ -257,16 +264,28 @@ export const KnowledgeExplorer = ({
       return
     }
     const { item } = row
-    if (item.type === "website") {
+    if (item.type === "WEBSITE") {
       window.open(item.url, "_blank", "noopener,noreferrer")
       return
     }
-    if (item.type === "article") {
-      const target = spaceOf(item)
-      if (target) {
-        open({ kind: "article", article: item, space: target, folderId: item.folderId })
-      }
+    if (item.type === "DOCUMENT") {
+      setDownloadError(false)
+      // the URL answers with `Content-Disposition: attachment`: the page stays
+      void knowledgeApi
+        .documentDownloadUrl(organizationId, item, item.id)
+        .then((url) => window.location.assign(url))
+        .catch(() => setDownloadError(true))
+      return
     }
+    const target = spaceOf(item)
+    if (!target) {
+      return
+    }
+    open({ kind: "article", item, space: target, folderId: item.folderId })
+    void knowledgeApi
+      .getArticle(organizationId, target, item.id)
+      .then(setOpenedArticle)
+      .catch(() => setArticleLoadErrorId(item.id))
   }
 
   const requestDelete = (row: ExplorerRow) => {
@@ -284,39 +303,65 @@ export const KnowledgeExplorer = ({
       })
       return
     }
-    const ids = descendantFolderIds(readableFolders, row.folder.id)
+
+    const { folder } = row
     open({
       kind: "delete",
       row,
-      target: {
-        name: row.folder.name,
-        contents: {
-          folders: ids.size - 1,
-          items: readableItems.filter((item) => item.folderId && ids.has(item.folderId)).length,
-        },
-      },
+      target: { name: folder.name, contents: "loading" },
       space: target,
-      folderId: row.folder.parentId,
+      folderId: folder.parentId,
     })
+
+    const showContents = (contents: DeleteTarget["contents"]) =>
+      setDialog((current) =>
+        current.kind === "delete" && current.row.kind === "folder" && current.row.folder.id === folder.id
+          ? { ...current, target: { ...current.target, contents } }
+          : current,
+      )
+    void knowledgeApi
+      .countFolderContents(organizationId, target, folder.id)
+      .then(showContents)
+      .catch(() => showContents("unknown"))
+  }
+
+  // Runs the open dialog's action: busy while in flight, closes on success.
+  const runAction = (action: () => Promise<string>) => {
+    setBusy(true)
+    setActionError(null)
+    void action()
+      .then((message) => {
+        setAnnouncement(message)
+        closeDialog()
+      })
+      .catch((error: unknown) => {
+        setActionError(error instanceof KnowledgeRequestError && error.status === 409 ? "nameTaken" : "failed")
+      })
+      .finally(() => setBusy(false))
   }
 
   const confirmDelete = () => {
     if (dialog.kind !== "delete") {
       return
     }
-    const { row, target } = dialog
-    if (row.kind === "folder") {
-      knowledgeStore.deleteFolder(row.folder.id)
-      // Deleting the folder on screen, or one of its ancestors, leaves
-      // nothing to show: go up to where the deleted folder was.
-      if (currentFolderId && descendantFolderIds(readableFolders, row.folder.id).has(currentFolderId)) {
-        navigate(row.folder.departmentId, row.folder.parentId)
+    const { row, target, space: rowSpaceValue } = dialog
+    runAction(async() => {
+      if (row.kind === "folder") {
+        const folderIds = descendantFolderIds(readableFolders, row.folder.id)
+        await knowledgeApi.deleteFolder(organizationId, rowSpaceValue, row.folder.id)
+        reloadFolders()
+        itemsQuery.reload()
+        // Deleting the folder on screen, or one of its ancestors, leaves
+        // nothing to show: go up to where the deleted folder was.
+        if (currentFolderId !== null && folderIds.has(currentFolderId)) {
+          navigate(row.folder.departmentId, row.folder.parentId)
+        }
+      } else {
+        await knowledgeApi.deleteItem(organizationId, rowSpaceValue, row.item.id)
+        itemsQuery.reload()
       }
-    } else {
-      knowledgeStore.deleteItem(row.item.id)
-    }
-    setAnnouncement(t("announcement.deleted", { name: target.name }))
-    closeDialog()
+      return t("announcement.deleted", { name: target.name })
+    })
   }
 
   const newMenuItems = [
@@ -330,7 +375,7 @@ export const KnowledgeExplorer = ({
       id: "article",
       label: t("newItems.article"),
       icon: NotebookPen,
-      onSelect: () => open({ kind: "article", article: null, ...here }),
+      onSelect: () => open({ kind: "article", item: null, ...here }),
     },
     {
       id: "document",
@@ -362,30 +407,28 @@ export const KnowledgeExplorer = ({
       ? readableFolders
           .filter(
             (folder) =>
-              inSpace(dialog.space)(folder) &&
+              folder.departmentId === dialog.space.departmentId &&
               folder.parentId === (dialog.folder ? dialog.folder.parentId : dialog.folderId),
           )
           .map((folder) => folder.name)
       : []
 
-  const location = (target: DialogLocation) => ({
-    organizationId,
-    departmentId: target.space.departmentId,
-    folderId: target.folderId,
-    author,
-  })
-
   return (
-    <div className="flex min-h-[36rem] flex-1 flex-col rounded-xl border border-black/8 bg-white text-black md:flex-row dark:border-white/[.145] dark:bg-black dark:text-zinc-50">
-      <aside className="flex max-h-64 shrink-0 flex-col gap-1 overflow-y-auto border-b border-black/8 p-2 md:max-h-none md:w-64 md:border-r md:border-b-0 dark:border-white/[.145]">
+    // From md up the explorer fits the viewport (12rem ≈ the page chrome around it):
+    // the trees and the content scroll inside it, never the page.
+    <div className="flex min-h-[36rem] flex-1 flex-col rounded-xl border border-black/8 bg-white text-black md:h-[calc(100dvh-12rem)] md:min-h-112 md:flex-none md:flex-row md:overflow-hidden dark:border-white/[.145] dark:bg-black dark:text-zinc-50">
+      <aside className="flex max-h-64 shrink-0 flex-col gap-1 overflow-y-auto border-b border-black/8 p-2 md:max-h-none md:w-64 md:overflow-y-visible md:border-r md:border-b-0 dark:border-white/[.145]">
+        {/* Each tree scrolls on its own; when both overflow they share the height. */}
         {organizationSpace && (
-          <TreeView
-            label={t("treeLabel")}
-            nodes={[spaceNode(organizationSpace)]}
-            selectedId={selectedNodeId}
-            onSelect={handleTreeSelect}
-            defaultExpandedIds={[`${SPACE_NODE_PREFIX}${toSpaceParam(null)}`]}
-          />
+          <div className="min-h-0 shrink overflow-y-auto">
+            <TreeView
+              label={t("treeLabel")}
+              nodes={[spaceNode(organizationSpace)]}
+              selectedId={selectedNodeId}
+              onSelect={handleTreeSelect}
+              defaultExpandedIds={[`${SPACE_NODE_PREFIX}${toSpaceParam(null)}`]}
+            />
+          </div>
         )}
         {departmentSpaces.length > 0 && (
           <>
@@ -397,19 +440,21 @@ export const KnowledgeExplorer = ({
                 {t("departmentsHeading")}
               </p>
             )}
-            <TreeView
-              label={t("departmentsHeading")}
-              nodes={departmentSpaces.map(spaceNode)}
-              selectedId={selectedNodeId}
-              onSelect={handleTreeSelect}
-            />
+            <div className="min-h-0 shrink overflow-y-auto">
+              <TreeView
+                label={t("departmentsHeading")}
+                nodes={departmentSpaces.map(spaceNode)}
+                selectedId={selectedNodeId}
+                onSelect={handleTreeSelect}
+              />
+            </div>
           </>
         )}
-        {treeFooter && <div className="mt-auto pt-4">{treeFooter}</div>}
+        {treeFooter && <div className="mt-auto shrink-0 pt-4">{treeFooter}</div>}
       </aside>
 
-      <section aria-labelledby="knowledge-explorer-title" className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-col gap-3 border-b border-black/8 px-6 pt-4 pb-4 dark:border-white/[.145]">
+      <section aria-labelledby="knowledge-explorer-title" className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex shrink-0 flex-col gap-3 border-b border-black/8 px-6 pt-4 pb-4 dark:border-white/[.145]">
           <div className="h-4">
             {!searchQuery && breadcrumbItems.length > 1 && (
               <Breadcrumb items={breadcrumbItems} />
@@ -421,7 +466,7 @@ export const KnowledgeExplorer = ({
               className="flex min-w-0 items-center gap-2 text-lg font-semibold"
             >
               {searchQuery ? (
-                t("searchResults", { count: searchRows.length })
+                t("searchResults", { count: (pagination?.totalItems ?? 0) + folderRows.length })
               ) : (
                 <>
                   {currentFolder ? (
@@ -442,9 +487,10 @@ export const KnowledgeExplorer = ({
                   placeholder={t("searchPlaceholder")}
                   prepend={<Search size={14} aria-hidden="true" />}
                   value={query.q ?? ""}
-                  onChange={(event) =>
+                  onChange={(event) => {
                     setQuery({ q: event.target.value || null }, { history: "replace" })
-                  }
+                    setTableQuery({ page: null })
+                  }}
                 />
               </div>
               {writable && !searchQuery && (
@@ -471,32 +517,34 @@ export const KnowledgeExplorer = ({
           )}
         </header>
 
-        <div className="flex-1 px-6 py-4">
-          {searchQuery ? (
-            searchRows.length > 0 ? (
-              <ExplorerTable
-                rows={searchRows}
-                canWrite={() => false}
-                location={rowLocation}
-                onOpen={openRow}
-                onRename={() => {}}
-                onDelete={() => {}}
-              />
-            ) : (
-              <p className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
-                {t("noResults", { query: (query.q ?? "").trim() })}
-              </p>
-            )
-          ) : folderRows.length > 0 ? (
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+          {(loadError || downloadError) && (
+            <p role="alert" className="mb-4 text-sm text-red-600 dark:text-red-400">
+              {loadError ? t("loadError") : t("downloadError")}
+            </p>
+          )}
+          {firstLoad ? (
+            showLoading ? <Skeleton count={4} /> : null
+          ) : rows.length > 0 ? (
             <ExplorerTable
-              rows={folderRows}
-              canWrite={() => writable}
+              rows={rows}
+              canWrite={() => !searchQuery && writable}
+              location={searchQuery ? rowLocation : undefined}
+              sorter={sorter ?? undefined}
+              onSortChange={(next) => setTableQuery({ sorter: next, page: null })}
+              pagination={pagination ?? undefined}
+              onPageChange={(next) => setTableQuery({ page: next })}
+              loading={showLoading}
               onOpen={openRow}
               onRename={(folder) =>
                 open({ kind: "folder", folder, space, folderId: folder.parentId })
               }
               onDelete={requestDelete}
             />
+          ) : searchQuery ? (
+            <p className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+              {t("noResults", { query: searchQuery })}
+            </p>
           ) : (
             <div className="flex flex-col items-center gap-2 py-16 text-center">
               <FolderOpen className="size-8 text-zinc-300 dark:text-zinc-700" aria-hidden="true" />
@@ -518,44 +566,49 @@ export const KnowledgeExplorer = ({
         folder={dialog.kind === "folder" ? dialog.folder : null}
         space={dialogSpace}
         siblingNames={siblingNames}
+        saving={busy}
+        saveError={actionError}
         onClose={closeDialog}
         onSubmit={(name) => {
           if (dialog.kind !== "folder") {
             return
           }
-          if (dialog.folder) {
-            knowledgeStore.renameFolder(dialog.folder.id, name)
-            setAnnouncement(t("announcement.updated", { name }))
-          } else {
-            knowledgeStore.createFolder({
-              organizationId,
-              departmentId: dialog.space.departmentId,
-              parentId: dialog.folderId,
-              name,
-            })
-            setAnnouncement(t("announcement.created", { name }))
-          }
-          closeDialog()
+          const { folder, space: folderSpace, folderId } = dialog
+          runAction(async() => {
+            if (folder) {
+              await knowledgeApi.renameFolder(organizationId, folderSpace, folder.id, name)
+            } else {
+              await knowledgeApi.createFolder(organizationId, folderSpace, folderId, name)
+            }
+            reloadFolders()
+            return folder ? t("announcement.updated", { name }) : t("announcement.created", { name })
+          })
         }}
       />
       <ArticleDrawer
         open={dialogOpen && dialog.kind === "article"}
-        article={drawerArticle}
+        item={drawerItem}
+        article={openedArticle !== null && openedArticle.id === drawerItem?.id ? openedArticle : null}
+        loadError={drawerItem !== null && articleLoadErrorId === drawerItem.id}
         space={dialogSpace}
         readOnly={!canWriteSpace(dialogSpace, membership)}
+        saving={busy}
+        saveError={actionError !== null}
         onClose={closeDialog}
         onSave={(values) => {
           if (dialog.kind !== "article") {
             return
           }
-          if (dialog.article) {
-            knowledgeStore.updateArticle(dialog.article.id, values)
-            setAnnouncement(t("announcement.updated", { name: values.title }))
-          } else {
-            knowledgeStore.createItem({ ...location(dialog), type: "article", ...values })
-            setAnnouncement(t("announcement.created", { name: values.title }))
-          }
-          closeDialog()
+          const { item, space: articleSpace, folderId } = dialog
+          runAction(async() => {
+            if (item) {
+              await knowledgeApi.updateArticle(organizationId, articleSpace, item.id, values)
+            } else {
+              await knowledgeApi.createArticle(organizationId, articleSpace, folderId, values)
+            }
+            itemsQuery.reload()
+            return item ? t("announcement.updated", { name: values.title }) : t("announcement.created", { name: values.title })
+          })
         }}
         onDelete={(article) =>
           requestDelete({ kind: "item", item: article })
@@ -564,37 +617,44 @@ export const KnowledgeExplorer = ({
       <DocumentModal
         open={dialogOpen && dialog.kind === "document"}
         space={dialogSpace}
+        uploading={busy}
+        uploadError={actionError !== null}
         onClose={closeDialog}
-        onAdd={(file) => {
+        onAdd={(file, mimeType) => {
           if (dialog.kind !== "document") {
             return
           }
-          knowledgeStore.createItem({
-            ...location(dialog),
-            type: "document",
-            title: file.name,
-            size: file.size,
+          const { space: documentSpace, folderId } = dialog
+          runAction(async() => {
+            await knowledgeApi.uploadDocument(organizationId, documentSpace, folderId, file, mimeType)
+            itemsQuery.reload()
+            return t("announcement.created", { name: file.name })
           })
-          setAnnouncement(t("announcement.created", { name: file.name }))
-          closeDialog()
         }}
       />
       <WebsiteModal
         open={dialogOpen && dialog.kind === "website"}
         space={dialogSpace}
+        saving={busy}
+        saveError={actionError !== null}
         onClose={closeDialog}
         onAdd={(values) => {
           if (dialog.kind !== "website") {
             return
           }
-          knowledgeStore.createItem({ ...location(dialog), type: "website", ...values })
-          setAnnouncement(t("announcement.created", { name: values.title }))
-          closeDialog()
+          const { space: websiteSpace, folderId } = dialog
+          runAction(async() => {
+            await knowledgeApi.createWebsite(organizationId, websiteSpace, folderId, values)
+            itemsQuery.reload()
+            return t("announcement.created", { name: values.title })
+          })
         }}
       />
       <DeleteModal
         open={dialogOpen && dialog.kind === "delete"}
         target={dialog.kind === "delete" ? dialog.target : null}
+        deleting={busy}
+        error={actionError !== null}
         onClose={closeDialog}
         onConfirm={confirmDelete}
       />

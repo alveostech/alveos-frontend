@@ -15,7 +15,12 @@ import {
 import { useFormatter, useTranslations } from "next-intl"
 import { NUMERIC_DATE } from "@/i18n/config"
 import { Menu, type MenuItem } from "@/app/_components/menu/Menu"
-import { Table, type TableColumn } from "@/app/_components/table/Table"
+import {
+  Table,
+  type TableColumn,
+  type TablePagination,
+  type TableSorter,
+} from "@/app/_components/table/Table"
 import type {
   KnowledgeFolder,
   KnowledgeItem,
@@ -27,9 +32,9 @@ export type ExplorerRow =
   | { kind: "item", item: KnowledgeItem }
 
 const ITEM_ICONS: Record<KnowledgeItemType, LucideIcon> = {
-  article: NotebookPen,
-  document: FileText,
-  website: Globe,
+  ARTICLE: NotebookPen,
+  DOCUMENT: FileText,
+  WEBSITE: Globe,
 }
 
 export const rowKey = (row: ExplorerRow) =>
@@ -43,6 +48,12 @@ type ExplorerTableProps = {
   canWrite: (row: ExplorerRow) => boolean
   /** Where each row lives — shown as an extra column, for search results. */
   location?: (row: ExplorerRow) => ReactNode
+  /** Sorting and pagination apply to items; folders stay first, by name. */
+  sorter?: TableSorter
+  onSortChange?: (sorter: TableSorter) => void
+  pagination?: TablePagination
+  onPageChange?: (page: number) => void
+  loading?: boolean
   onOpen: (row: ExplorerRow) => void
   onRename: (folder: KnowledgeFolder) => void
   onDelete: (row: ExplorerRow) => void
@@ -52,6 +63,11 @@ export const ExplorerTable = ({
   rows,
   canWrite,
   location,
+  sorter,
+  onSortChange,
+  pagination,
+  onPageChange,
+  loading,
   onOpen,
   onRename,
   onDelete,
@@ -69,7 +85,7 @@ export const ExplorerTable = ({
             onSelect: () => onRename(row.folder),
           },
         ]
-      : row.item.type === "article"
+      : row.item.type === "ARTICLE"
         ? [
             {
               id: "edit",
@@ -90,8 +106,9 @@ export const ExplorerTable = ({
 
   const columns: TableColumn<ExplorerRow>[] = [
     {
-      key: "name",
+      key: "title",
       header: t("columns.name"),
+      sortable: true,
       accessor: (row) => {
         const Icon = row.kind === "folder" ? Folder : ITEM_ICONS[row.item.type]
         return (
@@ -101,7 +118,7 @@ export const ExplorerTable = ({
               aria-hidden="true"
             />
             <span className="truncate">{rowName(row)}</span>
-            {row.kind === "item" && row.item.type === "website" && (
+            {row.kind === "item" && row.item.type === "WEBSITE" && (
               <ArrowUpRight className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
             )}
           </span>
@@ -114,22 +131,25 @@ export const ExplorerTable = ({
     {
       key: "type",
       header: t("columns.type"),
+      sortable: true,
       accessor: (row) =>
         row.kind === "folder" ? t("types.folder") : t(`types.${row.item.type}`),
     },
     {
-      key: "updated",
+      key: "updateTimestamp",
       header: t("columns.updated"),
+      sortable: true,
       accessor: (row) =>
         format.dateTime(
-          new Date(row.kind === "folder" ? row.folder.updatedAt : row.item.updatedAt),
+          new Date(row.kind === "folder" ? row.folder.updateTimestamp : row.item.updateTimestamp),
           NUMERIC_DATE,
         ),
     },
     {
       key: "author",
       header: t("columns.author"),
-      accessor: (row) => (row.kind === "item" ? row.item.author : "—"),
+      // null once the author's account is deleted
+      accessor: (row) => (row.kind === "item" ? row.item.author?.name ?? "—" : "—"),
     },
     {
       key: "actions",
@@ -160,6 +180,16 @@ export const ExplorerTable = ({
   ]
 
   return (
-    <Table columns={columns} data={rows} rowKey={rowKey} onRowClick={onOpen} />
+    <Table
+      columns={columns}
+      data={rows}
+      rowKey={rowKey}
+      onRowClick={onOpen}
+      sorter={sorter}
+      onSortChange={onSortChange}
+      pagination={pagination}
+      onPageChange={onPageChange}
+      loading={loading}
+    />
   )
 }

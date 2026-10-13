@@ -8,29 +8,42 @@ import { Drawer } from "@/app/_components/dialog/Drawer"
 import { Input } from "@/app/_components/input/Input"
 import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
-import type { ArticleItem, KnowledgeSpace } from "@/app/_lib/knowledge/types"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import type { ArticleItem, KnowledgeSpace, OpenedArticle } from "@/app/_lib/knowledge/types"
 import { SpaceVisibility } from "./SpaceVisibility"
 
 const FORM_ID = "knowledge-article-form"
 
 type ArticleDrawerProps = {
   open: boolean
-  /** The article to show or edit, or `null` to write a new one. */
-  article: ArticleItem | null
+  /** The listed article to show or edit, or `null` to write a new one. */
+  item: ArticleItem | null
+  /** `item` with its content, once loaded. */
+  article: OpenedArticle | null
+  /** Loading `item`'s content failed. */
+  loadError?: boolean
   /** The space the article lives in, or will be created in. */
   space: KnowledgeSpace
   /** Shows the article without editing controls. */
   readOnly?: boolean
+  /** The save is in flight. */
+  saving?: boolean
+  /** The last save failed. */
+  saveError?: boolean
   onClose: () => void
   onSave: (values: { title: string, content: string }) => void
-  onDelete: (article: ArticleItem) => void
+  onDelete: (item: ArticleItem) => void
 }
 
 export const ArticleDrawer = ({
   open,
+  item,
   article,
+  loadError = false,
   space,
   readOnly = false,
+  saving = false,
+  saveError = false,
   onClose,
   onSave,
   onDelete,
@@ -40,24 +53,35 @@ export const ArticleDrawer = ({
   const [content, setContent] = useState("")
   const [showErrors, setShowErrors] = useState(false)
 
-  // Reset the fields each time the drawer opens, from the article being
-  // edited — the drawer stays mounted between openings.
-  const [wasOpen, setWasOpen] = useState(open)
-  if (open !== wasOpen) {
-    setWasOpen(open)
-    if (open) {
-      setTitle(article?.title ?? "")
+  const loading = item !== null && article === null && !loadError
+
+  // Reset the fields each time the drawer opens and once the article's
+  // content arrives — the drawer stays mounted between openings.
+  const formKey = open ? `${item?.id ?? "new"}:${article ? "loaded" : "pending"}` : null
+  const [lastFormKey, setLastFormKey] = useState(formKey)
+  if (formKey !== lastFormKey) {
+    setLastFormKey(formKey)
+    if (formKey !== null) {
+      setTitle(article?.title ?? item?.title ?? "")
       setContent(article?.content ?? "")
       setShowErrors(false)
     }
   }
 
-  if (readOnly && article) {
+  const body = loading ? (
+    <Skeleton count={4} />
+  ) : loadError ? (
+    <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+      {t("articleDrawer.loadError")}
+    </p>
+  ) : null
+
+  if (readOnly && item) {
     return (
       <Drawer
         open={open}
         onClose={onClose}
-        title={article.title}
+        title={item.title}
         description={<SpaceVisibility space={space} />}
         footer={
           <Button variant="secondary" onClick={onClose}>
@@ -65,7 +89,7 @@ export const ArticleDrawer = ({
           </Button>
         }
       >
-        <MarkdownPreview>{article.content}</MarkdownPreview>
+        {body ?? <MarkdownPreview>{article?.content ?? ""}</MarkdownPreview>}
       </Drawer>
     )
   }
@@ -87,30 +111,37 @@ export const ArticleDrawer = ({
     <Drawer
       open={open}
       onClose={onClose}
-      title={article ? t("articleDrawer.editTitle") : t("articleDrawer.newTitle")}
+      title={item ? t("articleDrawer.editTitle") : t("articleDrawer.newTitle")}
       description={<SpaceVisibility space={space} />}
       footer={
         <>
-          {article && (
+          {item && (
             <Button
               variant="danger"
               icon={Trash2}
-              onClick={() => onDelete(article)}
+              onClick={() => onDelete(item)}
+              disabled={saving}
               className="mr-auto"
             >
               {t("actions.delete")}
             </Button>
           )}
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose} disabled={saving}>
             {t("cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID} icon={article ? Check : Plus}>
-            {article ? t("articleDrawer.save") : t("articleDrawer.create")}
+          <Button
+            type="submit"
+            form={FORM_ID}
+            icon={item ? Check : Plus}
+            loading={saving}
+            disabled={body !== null}
+          >
+            {item ? t("articleDrawer.save") : t("articleDrawer.create")}
           </Button>
         </>
       }
     >
-      <form
+      {body ?? <form
         id={FORM_ID}
         noValidate
         onSubmit={handleSubmit}
@@ -122,7 +153,7 @@ export const ArticleDrawer = ({
           label={t("articleDrawer.titleLabel")}
           placeholder={t("articleDrawer.titlePlaceholder")}
           required
-          maxLength={200}
+          maxLength={255}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           error={titleError}
@@ -137,7 +168,12 @@ export const ArticleDrawer = ({
           error={contentError}
           className="min-h-[50dvh]"
         />
-      </form>
+        {saveError && (
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            {t("articleDrawer.saveError")}
+          </p>
+        )}
+      </form>}
     </Drawer>
   )
 }

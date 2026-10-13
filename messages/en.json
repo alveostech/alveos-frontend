@@ -370,8 +370,7 @@
   },
   "knowledgeBase": {
     "title": "Knowledge base",
-    "intro": "A shared home for your team’s knowledge. Organization content is visible to everyone; each department’s content only to its members.",
-    "previewNotice": "Preview: the content is sample data, and your changes are lost when you reload the page."
+    "intro": "A shared home for your team’s knowledge. Organization content is visible to everyone; each department’s content only to its members."
   },
   "knowledgeExplorer": {
     "treeLabel": "Organization knowledge",
@@ -394,9 +393,9 @@
     },
     "types": {
       "folder": "Folder",
-      "article": "Article",
-      "document": "Document",
-      "website": "Website"
+      "ARTICLE": "Article",
+      "DOCUMENT": "Document",
+      "WEBSITE": "Website"
     },
     "columns": {
       "name": "Name",
@@ -429,14 +428,18 @@
       "create": "Create folder",
       "rename": "Rename",
       "nameRequired": "Enter a name.",
-      "nameTaken": "A folder with this name already exists here."
+      "nameTaken": "A folder with this name already exists here.",
+      "saveError": "Couldn’t save the folder. Try again."
     },
     "deleteModal": {
       "title": "Delete “{name}”?",
       "withContents": "Everything inside it is deleted too: {folders, plural, one {# folder} other {# folders}} and {items, plural, one {# item} other {# items}}. This can’t be undone.",
       "permanent": "This can’t be undone.",
       "cancel": "Cancel",
-      "confirm": "Delete"
+      "confirm": "Delete",
+      "checking": "Checking what’s inside…",
+      "withUnknownContents": "Everything inside it is deleted too. This can’t be undone.",
+      "error": "Couldn’t delete it. Try again."
     },
     "articleDrawer": {
       "newTitle": "New article",
@@ -446,12 +449,16 @@
       "contentLabel": "Content",
       "contentPlaceholder": "Share a guide, process, or answer…",
       "create": "Create article",
-      "save": "Save changes"
+      "save": "Save changes",
+      "loadError": "Couldn’t load the article. Try again.",
+      "saveError": "Couldn’t save the article. Try again."
     },
     "documentModal": {
       "title": "Upload document",
       "fileLabel": "File",
-      "submit": "Add document"
+      "submit": "Add document",
+      "fileHint": "PDF, Word (.docx), text, or Markdown, up to 25 MB.",
+      "uploadError": "Couldn’t upload the document. Try again."
     },
     "websiteModal": {
       "title": "Add website",
@@ -459,14 +466,19 @@
       "titlePlaceholder": "e.g. Alveos documentation",
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
-      "submit": "Add website"
+      "submit": "Add website",
+      "saveError": "Couldn’t add the website. Try again."
     },
     "errors": {
       "titleRequired": "Enter a title.",
       "contentRequired": "Write some content.",
       "emptyDocument": "Choose a non-empty file.",
-      "invalidUrl": "Enter a valid URL starting with https:// or http://."
-    }
+      "invalidUrl": "Enter a valid URL starting with https:// or http://.",
+      "unsupportedDocument": "Choose a PDF, Word (.docx), text, or Markdown file.",
+      "documentTooLarge": "Choose a file of 25 MB or less."
+    },
+    "loadError": "Couldn’t load the knowledge base. Try again.",
+    "downloadError": "Couldn’t download the document. Try again."
   },
   "plugins": {
     "title": "Plugins"

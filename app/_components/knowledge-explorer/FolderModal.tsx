@@ -18,6 +18,10 @@ type FolderModalProps = {
   space: KnowledgeSpace
   /** Names already used next to this folder — they can't be reused. */
   siblingNames: string[]
+  /** The save is in flight. */
+  saving?: boolean
+  /** Why the last save failed: the API found the name taken, or anything else. */
+  saveError?: "nameTaken" | "failed" | null
   onClose: () => void
   onSubmit: (name: string) => void
 }
@@ -27,6 +31,8 @@ export const FolderModal = ({
   folder,
   space,
   siblingNames,
+  saving = false,
+  saveError = null,
   onClose,
   onSubmit,
 }: FolderModalProps) => {
@@ -73,10 +79,10 @@ export const FolderModal = ({
       description={<SpaceVisibility space={space} />}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose} disabled={saving}>
             {t("cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID} icon={folder ? Check : FolderPlus}>
+          <Button type="submit" form={FORM_ID} icon={folder ? Check : FolderPlus} loading={saving}>
             {folder ? t("folderModal.rename") : t("folderModal.create")}
           </Button>
         </>
@@ -91,8 +97,17 @@ export const FolderModal = ({
           maxLength={120}
           value={name}
           onChange={(event) => setName(event.target.value)}
-          error={showErrors && error}
+          error={
+            (showErrors && error)
+            // another session took the name since the tree was loaded
+            || (saveError === "nameTaken" ? t("folderModal.nameTaken") : undefined)
+          }
         />
+        {saveError === "failed" && (
+          <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+            {t("folderModal.saveError")}
+          </p>
+        )}
       </form>
     </Modal>
   )

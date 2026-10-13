@@ -370,8 +370,7 @@
   },
   "knowledgeBase": {
     "title": "Bază de cunoștințe",
-    "intro": "Un loc comun pentru cunoștințele echipei tale. Conținutul organizației este vizibil pentru toți; cel al fiecărui departament, doar pentru membrii săi.",
-    "previewNotice": "Previzualizare: conținutul este un exemplu, iar modificările tale se pierd când reîncarci pagina."
+    "intro": "Un loc comun pentru cunoștințele echipei tale. Conținutul organizației este vizibil pentru toți; cel al fiecărui departament, doar pentru membrii săi."
   },
   "knowledgeExplorer": {
     "treeLabel": "Cunoștințele organizației",
@@ -394,9 +393,9 @@
     },
     "types": {
       "folder": "Dosar",
-      "article": "Articol",
-      "document": "Document",
-      "website": "Site web"
+      "ARTICLE": "Articol",
+      "DOCUMENT": "Document",
+      "WEBSITE": "Site web"
     },
     "columns": {
       "name": "Nume",
@@ -429,14 +428,18 @@
       "create": "Creează dosarul",
       "rename": "Redenumește",
       "nameRequired": "Introdu un nume.",
-      "nameTaken": "Aici există deja un dosar cu acest nume."
+      "nameTaken": "Aici există deja un dosar cu acest nume.",
+      "saveError": "Dosarul nu a putut fi salvat. Încearcă din nou."
     },
     "deleteModal": {
       "title": "Ștergi „{name}”?",
       "withContents": "Se șterge și tot ce conține: {folders, plural, one {# dosar} few {# dosare} other {# de dosare}} și {items, plural, one {# element} few {# elemente} other {# de elemente}}. Acțiunea nu poate fi anulată.",
       "permanent": "Acțiunea nu poate fi anulată.",
       "cancel": "Anulează",
-      "confirm": "Șterge"
+      "confirm": "Șterge",
+      "checking": "Se verifică conținutul…",
+      "withUnknownContents": "Se șterge și tot ce conține. Acțiunea nu poate fi anulată.",
+      "error": "Ștergerea nu a reușit. Încearcă din nou."
     },
     "articleDrawer": {
       "newTitle": "Articol nou",
@@ -446,12 +449,16 @@
       "contentLabel": "Conținut",
       "contentPlaceholder": "Împărtășește un ghid, un proces sau un răspuns…",
       "create": "Creează articolul",
-      "save": "Salvează modificările"
+      "save": "Salvează modificările",
+      "loadError": "Articolul nu a putut fi încărcat. Încearcă din nou.",
+      "saveError": "Articolul nu a putut fi salvat. Încearcă din nou."
     },
     "documentModal": {
       "title": "Încarcă document",
       "fileLabel": "Fișier",
-      "submit": "Adaugă documentul"
+      "submit": "Adaugă documentul",
+      "fileHint": "PDF, Word (.docx), text sau Markdown, până la 25 MB.",
+      "uploadError": "Documentul nu a putut fi încărcat. Încearcă din nou."
     },
     "websiteModal": {
       "title": "Adaugă site web",
@@ -459,14 +466,19 @@
       "titlePlaceholder": "ex. Documentația Alveos",
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
-      "submit": "Adaugă site-ul"
+      "submit": "Adaugă site-ul",
+      "saveError": "Site-ul nu a putut fi adăugat. Încearcă din nou."
     },
     "errors": {
       "titleRequired": "Introdu un titlu.",
       "contentRequired": "Scrie un conținut.",
       "emptyDocument": "Alege un fișier care nu este gol.",
-      "invalidUrl": "Introdu un URL valid care începe cu https:// sau http://."
-    }
+      "invalidUrl": "Introdu un URL valid care începe cu https:// sau http://.",
+      "unsupportedDocument": "Alege un fișier PDF, Word (.docx), text sau Markdown.",
+      "documentTooLarge": "Alege un fișier de cel mult 25 MB."
+    },
+    "loadError": "Baza de cunoștințe nu a putut fi încărcată. Încearcă din nou.",
+    "downloadError": "Documentul nu a putut fi descărcat. Încearcă din nou."
   },
   "plugins": {
     "title": "Pluginuri"
