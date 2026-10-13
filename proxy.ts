@@ -4,8 +4,9 @@ const AUTH_MARKER_COOKIE = "is_authenticated"
 
 const protectedRoutes = ["/dashboard"]
 
-// Screens for signed-out people: a signed-in visitor goes straight to the dashboard
-const signedOutRoutes = ["/", "/login"]
+// Screens for signed-out people only (their API routes refuse a session too):
+// a signed-in visitor goes straight to the dashboard
+const signedOutRoutes = ["/", "/login", "/forgot-password", "/reset-password", "/complete-account"]
 
 const matches = (path: string, route: string) => path === route || path.startsWith(`${route}/`)
 
@@ -28,5 +29,5 @@ export default function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/login", "/dashboard/:path*"],
+  matcher: ["/", "/login", "/forgot-password", "/reset-password", "/complete-account", "/dashboard/:path*"],
 }
