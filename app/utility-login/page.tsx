@@ -175,6 +175,7 @@ export default function UtilityLoginPage() {
       accessor: (user) => (
         <Button
           size="sm"
+          className={"min-w-25"}
           disabled={user.blocked}
           loading={loginAsId === user.id}
           onClick={() => void handleLoginAs(user.id)}
