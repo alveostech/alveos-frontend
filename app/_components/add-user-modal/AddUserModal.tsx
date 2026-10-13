@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type FormEvent } from "react"
 import { Send } from "lucide-react"
 import { useTranslations } from "next-intl"
 import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
@@ -10,28 +10,38 @@ import { Input } from "@/app/_components/input/Input"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Select } from "@/app/_components/input/Select"
+import client from "@/sdk/client"
 import type { OrganizationUserPublicSchema } from "@/sdk/api"
 
 type Role = OrganizationUserPublicSchema["role"]
 
 const ROLES: Role[] = ["MEMBER", "ADMIN"]
 
+const FORM_ID = "add-user-form"
+
+// Same check the browser does for type="email", enough to catch typos before the API's own check
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export type InviteResult = { status: "INVITED" | "ADDED", email: string }
+
 type AddUserModalProps = {
   open: boolean
   onClose: () => void
+  organizationId: number
   /**
    * The organization's departments, loaded by the parent before the modal opens:
    * fetching them on open would render a placeholder first and resize the modal mid-animation.
    */
   departments: DepartmentOption[]
+  /** After a successful invite; the modal closes itself. */
+  onInvited: (result: InviteResult) => void
 }
 
 /**
- * Invites a new user to the organization by email.
- * UI only for now: sending invites needs email delivery, which the API doesn't have yet —
- * the submit button stays disabled until then (validation and the request come with it).
+ * Invites someone to the organization by email: someone new gets a link to finish their
+ * account, someone who already has one is added right away (the API decides).
  */
-export const AddUserModal = ({ open, onClose, departments }: AddUserModalProps) => {
+export const AddUserModal = ({ open, onClose, organizationId, departments, onInvited }: AddUserModalProps) => {
   const t = useTranslations("addUserModal")
   const tManage = useTranslations("manageUserDrawer")
   const [name, setName] = useState("")
@@ -39,6 +49,9 @@ export const AddUserModal = ({ open, onClose, departments }: AddUserModalProps) 
   const [role, setRole] = useState<Role>("MEMBER")
   // department id → role in it, for the checked departments
   const [departmentRoles, setDepartmentRoles] = useState<Map<number, Role>>(new Map())
+  const [showErrors, setShowErrors] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState<"alreadyMember" | "failed" | null>(null)
 
   // Reset the form on each opening (the modal stays mounted between openings).
   const [wasOpen, setWasOpen] = useState(open)
@@ -49,7 +62,40 @@ export const AddUserModal = ({ open, onClose, departments }: AddUserModalProps) 
       setEmail("")
       setRole("MEMBER")
       setDepartmentRoles(new Map())
+      setShowErrors(false)
+      setSendError(null)
     }
+  }
+
+  const nameError = showErrors && !name.trim() && t("errors.nameRequired")
+  const emailError = showErrors && !EMAIL_PATTERN.test(email.trim()) && t("errors.invalidEmail")
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!name.trim() || !EMAIL_PATTERN.test(email.trim())) {
+      setShowErrors(true)
+      return
+    }
+    setSending(true)
+    setSendError(null)
+    void client.organizations
+      .inviteOrganizationUser({
+        handler: { targetOrganizationId: organizationId },
+        name: name.trim(),
+        email: email.trim(),
+        role,
+        departments: [...departmentRoles].map(([departmentId, departmentRole]) => ({ departmentId, role: departmentRole })),
+      })
+      .then(({ status, data }) => {
+        if (status !== 200) {
+          setSendError(status === 409 ? "alreadyMember" : "failed")
+          return
+        }
+        onInvited({ status: data.status, email: email.trim() })
+        onClose()
+      })
+      .catch(() => setSendError("failed"))
+      .finally(() => setSending(false))
   }
 
   const toggleDepartment = (departmentId: number, checked: boolean) =>
@@ -76,35 +122,41 @@ export const AddUserModal = ({ open, onClose, departments }: AddUserModalProps) 
       description={t("description")}
       footer={
         <>
-          <p className="mr-auto self-center text-sm text-zinc-500">{t("comingSoon")}</p>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose} disabled={sending}>
             {t("cancel")}
           </Button>
-          <Button icon={Send} disabled>
+          <Button type="submit" form={FORM_ID} icon={Send} loading={sending}>
             {t("send")}
           </Button>
         </>
       }
     >
-      <div className="flex flex-col gap-6">
+      <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             id="add-user-name"
             label={t("name")}
             required
+            maxLength={255}
             autoComplete="off"
             value={name}
             onChange={(event) => setName(event.target.value)}
+            error={nameError}
           />
           <Input
             id="add-user-email"
             type="email"
             label={t("email")}
             required
+            maxLength={255}
             autoComplete="off"
             placeholder={t("emailPlaceholder")}
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(event) => {
+              setEmail(event.target.value)
+              setSendError(null)
+            }}
+            error={emailError || (sendError === "alreadyMember" && t("errors.alreadyMember"))}
           />
         </div>
 
@@ -161,7 +213,13 @@ export const AddUserModal = ({ open, onClose, departments }: AddUserModalProps) 
             </ul>
           )}
         </fieldset>
-      </div>
+
+        {sendError === "failed" && (
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            {t("errors.failed")}
+          </p>
+        )}
+      </form>
     </Modal>
   )
 }

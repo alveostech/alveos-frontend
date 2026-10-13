@@ -122,7 +122,7 @@
     "forgotPassword": "Passwort vergessen?",
     "submit": "Anmelden",
     "submitting": "Anmeldung läuft…",
-    "noAccount": "Noch kein Konto? <link>Registrieren</link>",
+    "noAccount": "Noch kein Konto? Bitte die Admin-Person deiner Organisation, dich einzuladen.",
     "errors": {
       "invalid": "E-Mail oder Passwort ist falsch.",
       "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
@@ -653,7 +653,8 @@
     },
     "status": {
       "active": "Aktiv",
-      "blocked": "Gesperrt"
+      "blocked": "Gesperrt",
+      "invited": "Eingeladen"
     }
   },
   "organization": {
@@ -713,7 +714,9 @@
         "manage": "Verwalten",
         "block": "Sperren",
         "unblock": "Entsperren",
-        "remove": "Aus der Organisation entfernen"
+        "remove": "Aus der Organisation entfernen",
+        "resendInvite": "Einladung erneut senden",
+        "revokeInvite": "Einladung zurückziehen"
       },
       "blockModal": {
         "title": "{name} sperren?",
@@ -725,7 +728,15 @@
         "body": "Die Person verliert alle Abteilungsmitgliedschaften in dieser Organisation. Ihr Konto bleibt bestehen.",
         "confirm": "Entfernen"
       },
-      "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal."
+      "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+      "revokeModal": {
+        "title": "Einladung für {name} zurückziehen?",
+        "body": "Der Einladungslink funktioniert nicht mehr und die Person wird aus der Organisation entfernt. Du kannst sie später erneut einladen.",
+        "confirm": "Zurückziehen"
+      },
+      "inviteSent": "Einladung an {email} gesendet.",
+      "memberAdded": "{email} hatte schon ein Konto und wurde hinzugefügt.",
+      "inviteResent": "Neue Einladung an {email} gesendet."
     },
     "departments": {
       "columns": {
@@ -925,7 +936,7 @@
   },
   "addUserModal": {
     "title": "Benutzer hinzufügen",
-    "description": "Die Person bekommt eine E-Mail, um ihr Passwort festzulegen und der Organisation beizutreten.",
+    "description": "Neue Personen erhalten eine E-Mail, um ihr Passwort festzulegen und beizutreten. Wer schon ein Alveos-Konto hat, wird sofort hinzugefügt.",
     "name": "Vollständiger Name",
     "email": "E-Mail",
     "emailPlaceholder": "name@firma.de",
@@ -944,9 +955,14 @@
     "departmentsHint": "Wähle die Abteilungen, in denen die Person arbeitet, und ihre Rolle darin.",
     "noDepartments": "Diese Organisation hat noch keine Abteilungen.",
     "roleIn": "Rolle in {name}",
-    "comingSoon": "Einladungen per E-Mail kommen bald.",
     "cancel": "Abbrechen",
-    "send": "Einladung senden"
+    "send": "Einladung senden",
+    "errors": {
+      "nameRequired": "Gib den Namen ein.",
+      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+      "alreadyMember": "Diese Person ist bereits in der Organisation.",
+      "failed": "Einladung konnte nicht gesendet werden. Versuch es noch einmal."
+    }
   },
   "departmentModal": {
     "createTitle": "Neue Abteilung",
@@ -1361,5 +1377,84 @@
   "passwordInput": {
     "show": "Passwort anzeigen",
     "hide": "Passwort verbergen"
+  },
+  "completeAccount": {
+    "loadingTitle": "Einladung wird geprüft…",
+    "title": "Konto fertig einrichten",
+    "description": "Du bist zu {organizations} eingeladen. Lege Namen und Passwort fest, um loszulegen.",
+    "email": "E-Mail",
+    "name": "Name",
+    "password": "Passwort",
+    "passwordHint": "Mindestens {min} Zeichen.",
+    "confirmPassword": "Passwort bestätigen",
+    "submit": "Konto erstellen",
+    "goToLogin": "Zur Anmeldung",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorBody": "Die Einladung konnte nicht geprüft werden. Prüfe deine Verbindung und lade die Seite neu.",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "Dieser Einladungslink ist ungültig",
+        "body": "Er wurde vielleicht zurückgezogen oder falsch kopiert. Bitte die Admin-Person deiner Organisation um eine neue Einladung."
+      },
+      "EXPIRED": {
+        "title": "Diese Einladung ist abgelaufen",
+        "body": "Einladungslinks gelten 7 Tage. Bitte die Admin-Person deiner Organisation, eine neue zu senden."
+      },
+      "ALREADY_USED": {
+        "title": "Diese Einladung wurde bereits verwendet",
+        "body": "Dein Konto ist bereit: Melde dich mit E-Mail und Passwort an."
+      }
+    },
+    "errors": {
+      "nameRequired": "Gib deinen Namen ein.",
+      "tooShort": "Verwende mindestens {min} Zeichen.",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
+      "failed": "Konto konnte nicht erstellt werden. Versuch es noch einmal."
+    }
+  },
+  "forgotPassword": {
+    "title": "Passwort vergessen?",
+    "description": "Gib deine E-Mail-Adresse ein, und wir senden dir einen Link, um ein neues zu wählen.",
+    "email": "E-Mail",
+    "emailPlaceholder": "du@firma.de",
+    "submit": "Link senden",
+    "backToLogin": "Zurück zur Anmeldung",
+    "sentTitle": "Prüfe deine E-Mails",
+    "sentBody": "Falls es ein Konto für {email} gibt, ist ein Link zum Zurücksetzen des Passworts unterwegs. Er gilt 24 Stunden.",
+    "errors": {
+      "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
+      "failed": "Der Link konnte nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal."
+    }
+  },
+  "resetPassword": {
+    "title": "Neues Passwort wählen",
+    "description": "Danach bist du sofort angemeldet und überall sonst abgemeldet.",
+    "password": "Neues Passwort",
+    "passwordHint": "Mindestens {min} Zeichen.",
+    "confirmPassword": "Neues Passwort bestätigen",
+    "submit": "Passwort zurücksetzen",
+    "backToLogin": "Zurück zur Anmeldung",
+    "requestNewLink": "Neuen Link anfordern",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "Dieser Link ist ungültig",
+        "body": "Er ist vielleicht unvollständig oder wurde durch einen neueren ersetzt. Fordere einen neuen Link an."
+      },
+      "EXPIRED": {
+        "title": "Dieser Link ist abgelaufen",
+        "body": "Links zum Zurücksetzen gelten 24 Stunden. Fordere einen neuen an."
+      },
+      "ALREADY_USED": {
+        "title": "Dieser Link wurde bereits verwendet",
+        "body": "Dein Passwort wurde damit schon geändert. Melde dich mit deinem neuen Passwort an."
+      }
+    },
+    "errors": {
+      "tooShort": "Verwende mindestens {min} Zeichen.",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
+      "failed": "Passwort konnte nicht zurückgesetzt werden. Versuch es noch einmal."
+    }
   }
 }

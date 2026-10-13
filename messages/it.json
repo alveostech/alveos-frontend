@@ -122,7 +122,7 @@
     "forgotPassword": "Password dimenticata?",
     "submit": "Accedi",
     "submitting": "Accesso in corso…",
-    "noAccount": "Non hai ancora un account? <link>Registrati</link>",
+    "noAccount": "Non hai ancora un account? Chiedi all’admin della tua organizzazione di invitarti.",
     "errors": {
       "invalid": "Email o password errate.",
       "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
@@ -653,7 +653,8 @@
     },
     "status": {
       "active": "Attivo",
-      "blocked": "Bloccato"
+      "blocked": "Bloccato",
+      "invited": "Invito in sospeso"
     }
   },
   "organization": {
@@ -713,7 +714,9 @@
         "manage": "Gestisci",
         "block": "Blocca",
         "unblock": "Sblocca",
-        "remove": "Rimuovi dall'organizzazione"
+        "remove": "Rimuovi dall'organizzazione",
+        "resendInvite": "Invia di nuovo l’invito",
+        "revokeInvite": "Revoca l’invito"
       },
       "blockModal": {
         "title": "Bloccare {name}?",
@@ -725,7 +728,15 @@
         "body": "Perde tutte le appartenenze ai reparti di questa organizzazione. L'account resta.",
         "confirm": "Rimuovi"
       },
-      "actionError": "Qualcosa è andato storto. Riprova."
+      "actionError": "Qualcosa è andato storto. Riprova.",
+      "revokeModal": {
+        "title": "Revocare l’invito per {name}?",
+        "body": "Il link d’invito smette di funzionare e la persona viene rimossa dall’organizzazione. Potrai invitarla di nuovo in seguito.",
+        "confirm": "Revoca"
+      },
+      "inviteSent": "Invito inviato a {email}.",
+      "memberAdded": "{email} aveva già un account: ora fa parte dell’organizzazione.",
+      "inviteResent": "Nuovo invito inviato a {email}."
     },
     "departments": {
       "columns": {
@@ -925,7 +936,7 @@
   },
   "addUserModal": {
     "title": "Aggiungi utente",
-    "description": "Riceverà un'email per impostare la password ed entrare nell'organizzazione.",
+    "description": "Chi è nuovo riceve un’email per impostare la password e unirsi. Chi ha già un account Alveos viene aggiunto subito.",
     "name": "Nome e cognome",
     "email": "Email",
     "emailPlaceholder": "nome@azienda.it",
@@ -944,9 +955,14 @@
     "departmentsHint": "Scegli i reparti in cui lavorerà e il suo ruolo in ciascuno.",
     "noDepartments": "Questa organizzazione non ha ancora reparti.",
     "roleIn": "Ruolo in {name}",
-    "comingSoon": "Gli inviti via email arriveranno presto.",
     "cancel": "Annulla",
-    "send": "Invia invito"
+    "send": "Invia invito",
+    "errors": {
+      "nameRequired": "Inserisci il nome.",
+      "invalidEmail": "Inserisci un indirizzo email valido.",
+      "alreadyMember": "Questa persona fa già parte dell’organizzazione.",
+      "failed": "Impossibile inviare l’invito. Riprova."
+    }
   },
   "departmentModal": {
     "createTitle": "Nuovo reparto",
@@ -1361,5 +1377,84 @@
   "passwordInput": {
     "show": "Mostra password",
     "hide": "Nascondi password"
+  },
+  "completeAccount": {
+    "loadingTitle": "Verifica dell’invito…",
+    "title": "Completa il tuo account",
+    "description": "Hai ricevuto un invito per {organizations}. Imposta nome e password per iniziare.",
+    "email": "Email",
+    "name": "Nome",
+    "password": "Password",
+    "passwordHint": "Almeno {min} caratteri.",
+    "confirmPassword": "Conferma la password",
+    "submit": "Crea l’account",
+    "goToLogin": "Vai al login",
+    "errorTitle": "Qualcosa è andato storto",
+    "errorBody": "Impossibile verificare l’invito. Controlla la connessione e ricarica la pagina.",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "Questo link d’invito non è valido",
+        "body": "Potrebbe essere stato revocato o copiato male. Chiedi all’admin della tua organizzazione un nuovo invito."
+      },
+      "EXPIRED": {
+        "title": "Questo invito è scaduto",
+        "body": "I link d’invito valgono 7 giorni. Chiedi all’admin della tua organizzazione di inviarne uno nuovo."
+      },
+      "ALREADY_USED": {
+        "title": "Questo invito è già stato usato",
+        "body": "Il tuo account è pronto: accedi con email e password."
+      }
+    },
+    "errors": {
+      "nameRequired": "Inserisci il tuo nome.",
+      "tooShort": "Usa almeno {min} caratteri.",
+      "mismatch": "Le password non coincidono.",
+      "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
+      "failed": "Impossibile creare l’account. Riprova."
+    }
+  },
+  "forgotPassword": {
+    "title": "Password dimenticata?",
+    "description": "Inserisci la tua email e ti invieremo un link per sceglierne una nuova.",
+    "email": "Email",
+    "emailPlaceholder": "tu@azienda.com",
+    "submit": "Invia il link",
+    "backToLogin": "Torna al login",
+    "sentTitle": "Controlla la tua email",
+    "sentBody": "Se esiste un account per {email}, riceverai un link per reimpostarne la password. Vale 24 ore.",
+    "errors": {
+      "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
+      "failed": "Impossibile inviare il link. Controlla la connessione e riprova."
+    }
+  },
+  "resetPassword": {
+    "title": "Scegli una nuova password",
+    "description": "Subito dopo accederai, e la sessione verrà chiusa ovunque altrove.",
+    "password": "Nuova password",
+    "passwordHint": "Almeno {min} caratteri.",
+    "confirmPassword": "Conferma la nuova password",
+    "submit": "Reimposta la password",
+    "backToLogin": "Torna al login",
+    "requestNewLink": "Richiedi un nuovo link",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "Questo link non è valido",
+        "body": "Potrebbe essere incompleto o sostituito da uno più recente. Richiedi un nuovo link."
+      },
+      "EXPIRED": {
+        "title": "Questo link è scaduto",
+        "body": "I link di reimpostazione valgono 24 ore. Richiedine uno nuovo."
+      },
+      "ALREADY_USED": {
+        "title": "Questo link è già stato usato",
+        "body": "La password è già stata cambiata con questo link. Accedi con la nuova password."
+      }
+    },
+    "errors": {
+      "tooShort": "Usa almeno {min} caratteri.",
+      "mismatch": "Le password non coincidono.",
+      "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
+      "failed": "Impossibile reimpostare la password. Riprova."
+    }
   }
 }

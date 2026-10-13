@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Ban, CircleCheck, MoreHorizontal, Plus, UserCog, UserMinus } from "lucide-react"
+import { Ban, CircleCheck, MoreHorizontal, Plus, Send, UserCog, UserMinus } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { NUMERIC_DATE } from "@/i18n/config"
@@ -12,10 +12,12 @@ import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_compone
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
 import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
+import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
 import { Menu } from "@/app/_components/menu/Menu"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { ManageUserDrawer } from "@/app/_components/manage-user-drawer/ManageUserDrawer"
 import { AddUserModal } from "@/app/_components/add-user-modal/AddUserModal"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
@@ -28,7 +30,8 @@ type ListOrganizationUsersSorter = Parameters<
   typeof client.organizations.listOrganizationUsers
 >[0]["sorter"]
 
-type UserDialog = { kind: "block" | "remove", user: OrganizationUserPublicSchema }
+// "revoke" removes someone who never completed their invite (the API then deletes their pending account)
+type UserDialog = { kind: "block" | "remove" | "revoke", user: OrganizationUserPublicSchema }
 
 const ROLE_FILTERS = ["all", "admins", "members", "blocked"] as const
 type RoleFilter = (typeof ROLE_FILTERS)[number]
@@ -64,6 +67,7 @@ const OrganizationUsersPage = () => {
   const [managedUser, setManagedUser] = useState<OrganizationUserPublicSchema | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
 
   // Toolbar state — UI only for now, not applied to the listing (see the toolbar below).
   const [search, setSearch] = useState("")
@@ -166,6 +170,16 @@ const OrganizationUsersPage = () => {
     )
   }
 
+  const resendInvite = (user: OrganizationUserPublicSchema) => {
+    if (activeOrganizationId === null) {
+      return
+    }
+    runAction(
+      () => client.organizations.resendOrganizationInvite({ handler: { targetOrganizationId: activeOrganizationId }, userId: user.id }),
+      () => showToast(t("inviteResent", { email: user.email })),
+    )
+  }
+
   const unblock = (user: OrganizationUserPublicSchema) => {
     if (activeOrganizationId === null) {
       return
@@ -225,17 +239,7 @@ const OrganizationUsersPage = () => {
     {
       key: "blocked",
       header: tMembers("columns.status"),
-      accessor: (user) => (
-        <span
-          className={
-            user.blocked
-              ? "text-red-600 dark:text-red-400"
-              : "text-zinc-600 dark:text-zinc-400"
-          }
-        >
-          {user.blocked ? tMembers("status.blocked") : tMembers("status.active")}
-        </span>
-      ),
+      accessor: (user) => <MemberStatus blocked={user.blocked} accountCompleted={user.accountCompleted} />,
     },
     {
       key: "creationTimestamp",
@@ -262,13 +266,21 @@ const OrganizationUsersPage = () => {
                 icon: MoreHorizontal,
                 "aria-label": t("actions.label", { name: user.name }),
               }}
-              items={[
-                { id: "manage", label: t("actions.manage"), icon: UserCog, onSelect: () => openDrawer(user) },
-                user.blocked
-                  ? { id: "unblock", label: t("actions.unblock"), icon: CircleCheck, disabled: isSelf, onSelect: () => unblock(user) }
-                  : { id: "block", label: t("actions.block"), icon: Ban, disabled: isSelf, onSelect: () => openDialog("block", user) },
-                { id: "remove", label: t("actions.remove"), icon: UserMinus, danger: true, disabled: isSelf, onSelect: () => openDialog("remove", user) },
-              ]}
+              items={
+                user.accountCompleted
+                  ? [
+                      { id: "manage", label: t("actions.manage"), icon: UserCog, onSelect: () => openDrawer(user) },
+                      user.blocked
+                        ? { id: "unblock", label: t("actions.unblock"), icon: CircleCheck, disabled: isSelf, onSelect: () => unblock(user) }
+                        : { id: "block", label: t("actions.block"), icon: Ban, disabled: isSelf, onSelect: () => openDialog("block", user) },
+                      { id: "remove", label: t("actions.remove"), icon: UserMinus, danger: true, disabled: isSelf, onSelect: () => openDialog("remove", user) },
+                    ]
+                  : [
+                      { id: "manage", label: t("actions.manage"), icon: UserCog, onSelect: () => openDrawer(user) },
+                      { id: "resend", label: t("actions.resendInvite"), icon: Send, onSelect: () => resendInvite(user) },
+                      { id: "revoke", label: t("actions.revokeInvite"), icon: UserMinus, danger: true, onSelect: () => openDialog("revoke", user) },
+                    ]
+              }
             />
           </div>
         )
@@ -365,7 +377,12 @@ const OrganizationUsersPage = () => {
         <AddUserModal
           open={addOpen}
           onClose={() => setAddOpen(false)}
+          organizationId={activeOrganizationId}
           departments={departmentOptions ?? []}
+          onInvited={({ status, email }) => {
+            reload()
+            showToast(status === "INVITED" ? t("inviteSent", { email }) : t("memberAdded", { email }))
+          }}
         />
       )}
       {activeOrganizationId !== null && (
@@ -395,6 +412,7 @@ const OrganizationUsersPage = () => {
           }}
         />
       )}
+      <Toast toast={toast} onDismiss={dismissToast} />
     </>
   )
 }

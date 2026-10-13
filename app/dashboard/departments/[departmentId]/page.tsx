@@ -13,6 +13,7 @@ import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Button } from "@/app/_components/button/Button"
 import { Chip } from "@/app/_components/chip/Chip"
 import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
+import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
 import { Menu } from "@/app/_components/menu/Menu"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
@@ -193,15 +194,7 @@ const DepartmentMembersPage = () => {
       key: "blocked",
       header: tMembers("columns.status"),
       accessor: (member) => (
-        <span
-          className={
-            member.blocked
-              ? "text-red-600 dark:text-red-400"
-              : "text-zinc-600 dark:text-zinc-400"
-          }
-        >
-          {member.blocked ? tMembers("status.blocked") : tMembers("status.active")}
-        </span>
+        <MemberStatus blocked={member.blocked} accountCompleted={member.accountCompleted} />
       ),
     },
     {

@@ -122,7 +122,7 @@
     "forgotPassword": "Forgot password?",
     "submit": "Log in",
     "submitting": "Logging in…",
-    "noAccount": "No account yet? <link>Sign up</link>",
+    "noAccount": "No account yet? Ask your organization’s admin to invite you.",
     "errors": {
       "invalid": "Wrong email or password.",
       "tooMany": "Too many attempts. Wait a few minutes and try again.",
@@ -653,7 +653,8 @@
     },
     "status": {
       "active": "Active",
-      "blocked": "Blocked"
+      "blocked": "Blocked",
+      "invited": "Invited"
     }
   },
   "organization": {
@@ -713,7 +714,9 @@
         "manage": "Manage",
         "block": "Block",
         "unblock": "Unblock",
-        "remove": "Remove from organization"
+        "remove": "Remove from organization",
+        "resendInvite": "Resend invite",
+        "revokeInvite": "Revoke invite"
       },
       "blockModal": {
         "title": "Block {name}?",
@@ -725,7 +728,15 @@
         "body": "They lose every department membership in this organization. Their account stays.",
         "confirm": "Remove"
       },
-      "actionError": "Something went wrong. Try again."
+      "actionError": "Something went wrong. Try again.",
+      "revokeModal": {
+        "title": "Revoke the invite for {name}?",
+        "body": "Their invite link stops working and they’re removed from the organization. You can invite them again later.",
+        "confirm": "Revoke"
+      },
+      "inviteSent": "Invite sent to {email}.",
+      "memberAdded": "{email} already had an account and was added.",
+      "inviteResent": "New invite sent to {email}."
     },
     "departments": {
       "columns": {
@@ -925,7 +936,7 @@
   },
   "addUserModal": {
     "title": "Add user",
-    "description": "They'll get an email to set their password and join the organization.",
+    "description": "Someone new gets an email to set their password and join. Someone who already has an Alveos account is added right away.",
     "name": "Full name",
     "email": "Email",
     "emailPlaceholder": "name@company.com",
@@ -944,9 +955,14 @@
     "departmentsHint": "Pick the departments they'll work in, and their role in each.",
     "noDepartments": "This organization has no departments yet.",
     "roleIn": "Role in {name}",
-    "comingSoon": "Email invites are coming soon.",
     "cancel": "Cancel",
-    "send": "Send invite"
+    "send": "Send invite",
+    "errors": {
+      "nameRequired": "Enter their name.",
+      "invalidEmail": "Enter a valid email address.",
+      "alreadyMember": "This person is already in the organization.",
+      "failed": "Couldn’t send the invite. Try again."
+    }
   },
   "departmentModal": {
     "createTitle": "New department",
@@ -1361,5 +1377,84 @@
   "passwordInput": {
     "show": "Show password",
     "hide": "Hide password"
+  },
+  "completeAccount": {
+    "loadingTitle": "Checking your invite…",
+    "title": "Finish your account",
+    "description": "You’re invited to {organizations}. Set your name and password to get started.",
+    "email": "Email",
+    "name": "Name",
+    "password": "Password",
+    "passwordHint": "At least {min} characters.",
+    "confirmPassword": "Confirm password",
+    "submit": "Create account",
+    "goToLogin": "Go to login",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Couldn’t check your invite. Check your connection and reload the page.",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "This invite link isn’t valid",
+        "body": "It may have been revoked or mistyped. Ask your organization’s admin for a new invite."
+      },
+      "EXPIRED": {
+        "title": "This invite has expired",
+        "body": "Invite links work for 7 days. Ask your organization’s admin to send a new one."
+      },
+      "ALREADY_USED": {
+        "title": "This invite was already used",
+        "body": "Your account is ready: log in with your email and password."
+      }
+    },
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "tooShort": "Use at least {min} characters.",
+      "mismatch": "The passwords don’t match.",
+      "tooMany": "Too many attempts. Wait a few minutes and try again.",
+      "failed": "Couldn’t create your account. Try again."
+    }
+  },
+  "forgotPassword": {
+    "title": "Forgot your password?",
+    "description": "Enter your email and we’ll send you a link to choose a new one.",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
+    "submit": "Send reset link",
+    "backToLogin": "Back to login",
+    "sentTitle": "Check your email",
+    "sentBody": "If an account exists for {email}, a link to reset its password is on its way. It works for 24 hours.",
+    "errors": {
+      "tooMany": "Too many attempts. Wait a few minutes and try again.",
+      "failed": "Couldn’t send the link. Check your connection and try again."
+    }
+  },
+  "resetPassword": {
+    "title": "Choose a new password",
+    "description": "You’ll be signed in right after, and signed out everywhere else.",
+    "password": "New password",
+    "passwordHint": "At least {min} characters.",
+    "confirmPassword": "Confirm new password",
+    "submit": "Reset password",
+    "backToLogin": "Back to login",
+    "requestNewLink": "Request a new link",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "This reset link isn’t valid",
+        "body": "It may be incomplete or replaced by a newer one. Request a new link."
+      },
+      "EXPIRED": {
+        "title": "This reset link has expired",
+        "body": "Reset links work for 24 hours. Request a new one."
+      },
+      "ALREADY_USED": {
+        "title": "This reset link was already used",
+        "body": "Your password was already changed with it. Log in with your new password."
+      }
+    },
+    "errors": {
+      "tooShort": "Use at least {min} characters.",
+      "mismatch": "The passwords don’t match.",
+      "tooMany": "Too many attempts. Wait a few minutes and try again.",
+      "failed": "Couldn’t reset your password. Try again."
+    }
   }
 }

@@ -9,7 +9,8 @@ import { Logo, LogoMark } from "@/app/_components/logo/Logo"
 type AuthLayoutProps = {
   title: string
   description?: ReactNode
-  children: ReactNode
+  /** The form; none for a message-only screen (e.g. an expired link). */
+  children?: ReactNode
   /** Under the form — e.g. "No account? Sign up". */
   footer?: ReactNode
 }
@@ -65,14 +66,14 @@ export const AuthLayout = ({ title, description, children, footer }: AuthLayoutP
 
   return (
     <div className="flex min-h-dvh bg-white text-black dark:bg-black dark:text-zinc-50">
-      <div className="flex w-full flex-col px-6 py-8 sm:px-12 lg:w-[30rem] lg:shrink-0 xl:w-[34rem]">
+      <div className="flex w-full flex-col px-6 py-8 sm:px-12 lg:w-120 lg:shrink-0 xl:w-136">
         <Logo />
 
         <main className="flex flex-1 flex-col justify-center py-12">
           <div className="mx-auto w-full max-w-sm">
             <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
             {description && <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{description}</p>}
-            <div className="mt-8">{children}</div>
+            {children && <div className="mt-8">{children}</div>}
             {footer && <div className="mt-8 text-center text-sm text-zinc-600 dark:text-zinc-400">{footer}</div>}
           </div>
         </main>

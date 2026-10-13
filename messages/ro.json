@@ -122,7 +122,7 @@
     "forgotPassword": "Ai uitat parola?",
     "submit": "Conectează-te",
     "submitting": "Se conectează…",
-    "noAccount": "Nu ai încă un cont? <link>Înregistrează-te</link>",
+    "noAccount": "Nu ai încă un cont? Cere-i administratorului organizației tale să te invite.",
     "errors": {
       "invalid": "Email sau parolă greșită.",
       "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
@@ -653,7 +653,8 @@
     },
     "status": {
       "active": "Activ",
-      "blocked": "Blocat"
+      "blocked": "Blocat",
+      "invited": "Invitație trimisă"
     }
   },
   "organization": {
@@ -713,7 +714,9 @@
         "manage": "Gestionează",
         "block": "Blochează",
         "unblock": "Deblochează",
-        "remove": "Elimină din organizație"
+        "remove": "Elimină din organizație",
+        "resendInvite": "Retrimite invitația",
+        "revokeInvite": "Revocă invitația"
       },
       "blockModal": {
         "title": "Blochezi pe {name}?",
@@ -725,7 +728,15 @@
         "body": "Pierde toate apartenențele la departamentele din această organizație. Contul rămâne.",
         "confirm": "Elimină"
       },
-      "actionError": "Ceva n-a mers. Încearcă din nou."
+      "actionError": "Ceva n-a mers. Încearcă din nou.",
+      "revokeModal": {
+        "title": "Revoci invitația pentru {name}?",
+        "body": "Linkul de invitație nu mai funcționează, iar persoana este eliminată din organizație. O poți invita din nou mai târziu.",
+        "confirm": "Revocă"
+      },
+      "inviteSent": "Invitație trimisă către {email}.",
+      "memberAdded": "{email} avea deja un cont și acum face parte din organizație.",
+      "inviteResent": "Invitație nouă trimisă către {email}."
     },
     "departments": {
       "columns": {
@@ -925,7 +936,7 @@
   },
   "addUserModal": {
     "title": "Adaugă utilizator",
-    "description": "Va primi un email ca să-și seteze parola și să intre în organizație.",
+    "description": "Cine e nou primește un email ca să-și seteze parola și să se alăture. Cine are deja un cont Alveos este adăugat imediat.",
     "name": "Nume complet",
     "email": "Email",
     "emailPlaceholder": "nume@companie.ro",
@@ -944,9 +955,14 @@
     "departmentsHint": "Alege departamentele în care va lucra și rolul în fiecare.",
     "noDepartments": "Această organizație nu are încă departamente.",
     "roleIn": "Rol în {name}",
-    "comingSoon": "Invitațiile prin email vin în curând.",
     "cancel": "Anulează",
-    "send": "Trimite invitația"
+    "send": "Trimite invitația",
+    "errors": {
+      "nameRequired": "Introdu numele.",
+      "invalidEmail": "Introdu o adresă de email validă.",
+      "alreadyMember": "Această persoană face deja parte din organizație.",
+      "failed": "Invitația nu a putut fi trimisă. Încearcă din nou."
+    }
   },
   "departmentModal": {
     "createTitle": "Departament nou",
@@ -1361,5 +1377,84 @@
   "passwordInput": {
     "show": "Arată parola",
     "hide": "Ascunde parola"
+  },
+  "completeAccount": {
+    "loadingTitle": "Se verifică invitația…",
+    "title": "Finalizează-ți contul",
+    "description": "Ai o invitație în {organizations}. Setează-ți numele și parola ca să începi.",
+    "email": "Email",
+    "name": "Nume",
+    "password": "Parolă",
+    "passwordHint": "Cel puțin {min} caractere.",
+    "confirmPassword": "Confirmă parola",
+    "submit": "Creează contul",
+    "goToLogin": "Mergi la conectare",
+    "errorTitle": "Ceva n-a mers bine",
+    "errorBody": "Invitația nu a putut fi verificată. Verifică-ți conexiunea și reîncarcă pagina.",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "Acest link de invitație nu este valid",
+        "body": "Poate a fost revocat sau copiat greșit. Cere-i administratorului organizației tale o invitație nouă."
+      },
+      "EXPIRED": {
+        "title": "Această invitație a expirat",
+        "body": "Linkurile de invitație sunt valabile 7 zile. Cere-i administratorului organizației tale să trimită una nouă."
+      },
+      "ALREADY_USED": {
+        "title": "Această invitație a fost deja folosită",
+        "body": "Contul tău este gata: conectează-te cu emailul și parola."
+      }
+    },
+    "errors": {
+      "nameRequired": "Introdu-ți numele.",
+      "tooShort": "Folosește cel puțin {min} caractere.",
+      "mismatch": "Parolele nu coincid.",
+      "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "failed": "Contul nu a putut fi creat. Încearcă din nou."
+    }
+  },
+  "forgotPassword": {
+    "title": "Ai uitat parola?",
+    "description": "Introdu-ți emailul și îți trimitem un link ca să alegi una nouă.",
+    "email": "Email",
+    "emailPlaceholder": "tu@companie.ro",
+    "submit": "Trimite linkul",
+    "backToLogin": "Înapoi la conectare",
+    "sentTitle": "Verifică-ți emailul",
+    "sentBody": "Dacă există un cont pentru {email}, un link de resetare a parolei este pe drum. Este valabil 24 de ore.",
+    "errors": {
+      "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "failed": "Linkul nu a putut fi trimis. Verifică-ți conexiunea și încearcă din nou."
+    }
+  },
+  "resetPassword": {
+    "title": "Alege o parolă nouă",
+    "description": "Imediat după, intri în cont, iar sesiunile de pe celelalte dispozitive se închid.",
+    "password": "Parolă nouă",
+    "passwordHint": "Cel puțin {min} caractere.",
+    "confirmPassword": "Confirmă parola nouă",
+    "submit": "Resetează parola",
+    "backToLogin": "Înapoi la conectare",
+    "requestNewLink": "Cere un link nou",
+    "invalid": {
+      "NOT_FOUND": {
+        "title": "Acest link nu este valid",
+        "body": "Poate este incomplet sau a fost înlocuit de unul mai nou. Cere un link nou."
+      },
+      "EXPIRED": {
+        "title": "Acest link a expirat",
+        "body": "Linkurile de resetare sunt valabile 24 de ore. Cere unul nou."
+      },
+      "ALREADY_USED": {
+        "title": "Acest link a fost deja folosit",
+        "body": "Parola a fost deja schimbată cu acest link. Conectează-te cu parola nouă."
+      }
+    },
+    "errors": {
+      "tooShort": "Folosește cel puțin {min} caractere.",
+      "mismatch": "Parolele nu coincid.",
+      "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "failed": "Parola nu a putut fi resetată. Încearcă din nou."
+    }
   }
 }
