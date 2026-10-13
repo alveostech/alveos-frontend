@@ -1,17 +1,6 @@
-import Link from "next/link"
-import { useTranslations } from "next-intl"
+import { redirect } from "next/navigation"
 
-export default function Home() {
-  const t = useTranslations("login")
+// No landing page: signed-in visitors are sent to the dashboard by `proxy.ts`, everyone else logs in.
+const Home = () => redirect("/login")
 
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <Link
-        href="/login"
-        className="rounded bg-black px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-black"
-      >
-        {t("submit")}
-      </Link>
-    </div>
-  )
-}
+export default Home

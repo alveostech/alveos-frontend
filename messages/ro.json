@@ -114,12 +114,21 @@
     }
   },
   "login": {
-    "title": "Autentificare",
+    "title": "Bine ai revenit",
+    "description": "Conectează-te la workspace-ul tău Alveos.",
     "email": "Email",
+    "emailPlaceholder": "tu@companie.ro",
     "password": "Parolă",
-    "submit": "Autentifică-te",
-    "submitting": "Se autentifică...",
-    "failed": "Autentificarea a eșuat"
+    "forgotPassword": "Ai uitat parola?",
+    "submit": "Conectează-te",
+    "submitting": "Se conectează…",
+    "noAccount": "Nu ai încă un cont? <link>Înregistrează-te</link>",
+    "errors": {
+      "invalid": "Email sau parolă greșită.",
+      "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "network": "Alveos nu poate fi accesat. Verifică-ți conexiunea și încearcă din nou.",
+      "failed": "Nu te-am putut conecta. Încearcă din nou."
+    }
   },
   "issues": {
     "title": "Probleme",
@@ -1340,5 +1349,17 @@
       "SKY": "Bleu",
       "PURPLE": "Mov"
     }
+  },
+  "authLayout": {
+    "tagline": "Suport asistat de AI pentru toată echipa ta.",
+    "points": {
+      "tickets": "Fiecare tichet direcționat, prioritizat și rezolvat mai repede",
+      "knowledge": "O bază de cunoștințe comună pentru fiecare departament",
+      "clients": "Clienții tăi AI conectați prin MCP"
+    }
+  },
+  "passwordInput": {
+    "show": "Arată parola",
+    "hide": "Ascunde parola"
   }
 }

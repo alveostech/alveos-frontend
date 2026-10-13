@@ -9,4 +9,12 @@ const axiosConfig: AxiosRequestConfig = {
 
 const client = new Api(axiosConfig)
 
+// The API writes emails in the language in use, which the root layout puts on <html lang>
+client.instance.interceptors.request.use((config) => {
+  if (typeof document !== "undefined" && document.documentElement.lang) {
+    config.headers.set("Accept-Language", document.documentElement.lang)
+  }
+  return config
+})
+
 export default client

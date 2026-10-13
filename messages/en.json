@@ -114,12 +114,21 @@
     }
   },
   "login": {
-    "title": "Log in",
+    "title": "Welcome back",
+    "description": "Log in to your Alveos workspace.",
     "email": "Email",
+    "emailPlaceholder": "you@company.com",
     "password": "Password",
+    "forgotPassword": "Forgot password?",
     "submit": "Log in",
-    "submitting": "Logging in...",
-    "failed": "Login failed"
+    "submitting": "Logging in…",
+    "noAccount": "No account yet? <link>Sign up</link>",
+    "errors": {
+      "invalid": "Wrong email or password.",
+      "tooMany": "Too many attempts. Wait a few minutes and try again.",
+      "network": "Couldn’t reach Alveos. Check your connection and try again.",
+      "failed": "Couldn’t log you in. Try again."
+    }
   },
   "issues": {
     "title": "Issues",
@@ -1340,5 +1349,17 @@
       "SKY": "Sky blue",
       "PURPLE": "Purple"
     }
+  },
+  "authLayout": {
+    "tagline": "AI-assisted support for your whole team.",
+    "points": {
+      "tickets": "Every ticket routed, prioritized, and answered faster",
+      "knowledge": "A shared knowledge base for each department",
+      "clients": "Your AI clients connected through MCP"
+    }
+  },
+  "passwordInput": {
+    "show": "Show password",
+    "hide": "Hide password"
   }
 }

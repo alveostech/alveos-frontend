@@ -114,12 +114,21 @@
     }
   },
   "login": {
-    "title": "Anmelden",
+    "title": "Willkommen zurück",
+    "description": "Melde dich bei deinem Alveos-Workspace an.",
     "email": "E-Mail",
+    "emailPlaceholder": "du@firma.de",
     "password": "Passwort",
+    "forgotPassword": "Passwort vergessen?",
     "submit": "Anmelden",
-    "submitting": "Anmeldung läuft...",
-    "failed": "Anmeldung fehlgeschlagen"
+    "submitting": "Anmeldung läuft…",
+    "noAccount": "Noch kein Konto? <link>Registrieren</link>",
+    "errors": {
+      "invalid": "E-Mail oder Passwort ist falsch.",
+      "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
+      "network": "Alveos ist nicht erreichbar. Prüfe deine Verbindung und versuch es noch einmal.",
+      "failed": "Anmeldung nicht möglich. Versuch es noch einmal."
+    }
   },
   "issues": {
     "title": "Probleme",
@@ -1340,5 +1349,17 @@
       "SKY": "Himmelblau",
       "PURPLE": "Lila"
     }
+  },
+  "authLayout": {
+    "tagline": "KI-gestützter Support für dein ganzes Team.",
+    "points": {
+      "tickets": "Jedes Ticket schneller zugewiesen, priorisiert und beantwortet",
+      "knowledge": "Eine gemeinsame Wissensdatenbank für jede Abteilung",
+      "clients": "Deine KI-Clients per MCP verbunden"
+    }
+  },
+  "passwordInput": {
+    "show": "Passwort anzeigen",
+    "hide": "Passwort verbergen"
   }
 }
