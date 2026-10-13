@@ -4,6 +4,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react"
@@ -17,6 +18,8 @@ type SessionContextValue = {
   memberships: OrganizationMembership[]
   activeOrganizationId: number | null
   setActiveOrganizationId: (organizationId: number) => void
+  /** Reloads the user and memberships, e.g. after the profile changed. */
+  refresh: () => void
 }
 
 const STORAGE_KEY = "activeOrganizationId"
@@ -48,13 +51,18 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
   const [activeOrganizationId, setActiveOrganizationIdState] = useState<
     number | null
   >(null)
+  const [reloadKey, setReloadKey] = useState(0)
+  // Only the first load shows the loading state; a refresh swaps the data in place.
+  const loadedRef = useRef(false)
 
   useEffect(() => {
     let cancelled = false
 
     void Promise.resolve()
       .then(() => {
-        setLoading(true)
+        if (!loadedRef.current) {
+          setLoading(true)
+        }
         return client.auth.me({})
       })
       .then(({ status, data }) => {
@@ -87,13 +95,14 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
       .finally(() => {
         if (!cancelled) {
           setLoading(false)
+          loadedRef.current = true
         }
       })
 
     return () => {
       cancelled = true
     }
-  }, [router])
+  }, [router, reloadKey])
 
   const setActiveOrganizationId = (organizationId: number) => {
     setActiveOrganizationIdState(organizationId)
@@ -108,6 +117,7 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
         memberships,
         activeOrganizationId,
         setActiveOrganizationId,
+        refresh: () => setReloadKey((key) => key + 1),
       }}
     >
       {children}

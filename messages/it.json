@@ -17,13 +17,11 @@
       "plugins": "Plugin",
       "organization": "Organizzazione",
       "billing": "Fatturazione",
-      "staffTools": "Strumenti staff",
-      "alveosSettings": "Impostazioni Alveos"
+      "staffTools": "Strumenti staff"
     }
   },
   "userMenu": {
     "profile": "Profilo",
-    "accountSettings": "Impostazioni account",
     "logOut": "Esci",
     "loggingOut": "Uscita in corso…"
   },
@@ -1251,5 +1249,96 @@
     "copyLabel": "Copia {label}",
     "copied": "Copiato negli appunti.",
     "copyError": "Impossibile copiare. Seleziona il testo e copialo a mano."
+  },
+  "profile": {
+    "title": "Profilo",
+    "stats": {
+      "title": "La tua attività",
+      "loadError": "Impossibile caricare le tue statistiche. Riprova.",
+      "organizations": "Organizzazioni",
+      "departments": "Reparti",
+      "knowledgeItems": "Contenuti della knowledge base",
+      "knowledgeItemsHint": "Scritti o caricati da te",
+      "memberSince": "Iscrizione"
+    },
+    "tickets": {
+      "title": "Ticket",
+      "preview": "Anteprima",
+      "previewNotice": "Anteprima: le statistiche dei ticket sono dati di esempio finché i ticket non saranno attivi.",
+      "resolved": "Risolti",
+      "change": "+{count}",
+      "resolvedHint": "negli ultimi 30 giorni",
+      "firstResponse": "Prima risposta",
+      "minutes": "{count} min",
+      "firstResponseHint": "mediana, ultimi 30 giorni",
+      "satisfaction": "Soddisfazione",
+      "satisfactionHint": "dei ticket valutati con giudizio positivo"
+    },
+    "organizations": {
+      "title": "Le tue organizzazioni",
+      "description": "Passa a un’altra organizzazione per lavorarci.",
+      "columns": {
+        "name": "Organizzazione",
+        "role": "Il tuo ruolo",
+        "departments": "I tuoi reparti"
+      },
+      "current": "Attuale",
+      "switch": "Passa",
+      "switchTo": "Passa a {name}",
+      "empty": "Non fai ancora parte di nessuna organizzazione."
+    },
+    "settings": {
+      "title": "Impostazioni",
+      "saveError": "Impossibile salvare. Riprova.",
+      "name": {
+        "title": "Profilo",
+        "description": "Come ti vedono gli altri in Alveos.",
+        "nameLabel": "Nome",
+        "nameRequired": "Inserisci il tuo nome.",
+        "emailLabel": "Email",
+        "emailHint": "Per ora non puoi cambiare la tua email.",
+        "save": "Salva",
+        "saved": "Salvato."
+      },
+      "password": {
+        "title": "Password",
+        "description": "Cambiarla chiude la sessione su tutti gli altri dispositivi.",
+        "currentLabel": "Password attuale",
+        "currentRequired": "Inserisci la password attuale.",
+        "wrongCurrent": "Non è la tua password attuale.",
+        "newLabel": "Nuova password",
+        "newHint": "Almeno {min} caratteri.",
+        "tooShort": "Usa almeno {min} caratteri.",
+        "confirmLabel": "Conferma la nuova password",
+        "mismatch": "Le password non coincidono.",
+        "save": "Cambia password",
+        "changed": "{count, plural, =0 {Password cambiata.} one {Password cambiata. Sessione chiusa su # altro dispositivo.} other {Password cambiata. Sessioni chiuse su # altri dispositivi.}}"
+      },
+      "language": {
+        "title": "Lingua",
+        "description": "Usata in tutta l’app, su questo browser."
+      },
+      "sessions": {
+        "title": "Sessioni",
+        "description": "Esci dai dispositivi che non usi più.",
+        "loading": "Controllo dove hai effettuato l’accesso…",
+        "others": "{count, plural, =0 {Hai effettuato l’accesso solo qui.} one {Hai effettuato l’accesso anche su # altro dispositivo.} other {Hai effettuato l’accesso anche su # altri dispositivi.}}",
+        "endOthers": "Esci dalle altre sessioni",
+        "ended": "{count, plural, =0 {Nessun’altra sessione da chiudere.} one {Sessione chiusa su # altro dispositivo.} other {Sessioni chiuse su # altri dispositivi.}}"
+      }
+    }
+  },
+  "avatarColorPicker": {
+    "label": "Colore dell’avatar",
+    "colors": {
+      "BLUE": "Blu",
+      "CYAN": "Ciano",
+      "VIOLET": "Viola",
+      "PINK": "Rosa",
+      "EMERALD": "Smeraldo",
+      "ORANGE": "Arancione",
+      "SKY": "Azzurro",
+      "PURPLE": "Porpora"
+    }
   }
 }

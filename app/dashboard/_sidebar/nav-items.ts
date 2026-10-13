@@ -1,7 +1,6 @@
 import {
   House,
   Building2,
-  Settings,
   CreditCard,
   Wrench,
   CircleAlert,
@@ -66,11 +65,6 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Wrench,
     allowedGlobalRoles: ["STAFF"],
   },
-]
-
-// Pinned to the bottom of the sidebar, just above the user menu.
-export const BOTTOM_NAV_ITEMS: NavItem[] = [
-  { labelKey: "alveosSettings", href: "/dashboard/settings", icon: Settings },
 ]
 
 export const getVisibleNavItems = (

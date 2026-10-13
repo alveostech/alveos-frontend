@@ -17,13 +17,11 @@
       "plugins": "Plugins",
       "organization": "Organisation",
       "billing": "Billing",
-      "staffTools": "Staff tools",
-      "alveosSettings": "Alveos settings"
+      "staffTools": "Staff tools"
     }
   },
   "userMenu": {
     "profile": "Profile",
-    "accountSettings": "Account settings",
     "logOut": "Log out",
     "loggingOut": "Logging out…"
   },
@@ -1251,5 +1249,96 @@
     "copyLabel": "Copy {label}",
     "copied": "Copied to the clipboard.",
     "copyError": "Couldn’t copy. Select the text and copy it instead."
+  },
+  "profile": {
+    "title": "Profile",
+    "stats": {
+      "title": "Your activity",
+      "loadError": "Couldn’t load your stats. Try again.",
+      "organizations": "Organizations",
+      "departments": "Departments",
+      "knowledgeItems": "Knowledge items",
+      "knowledgeItemsHint": "Written or uploaded by you",
+      "memberSince": "Member since"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "preview": "Preview",
+      "previewNotice": "Preview: ticket stats are sample data until tickets are live.",
+      "resolved": "Resolved",
+      "change": "+{count}",
+      "resolvedHint": "in the last 30 days",
+      "firstResponse": "First response",
+      "minutes": "{count} min",
+      "firstResponseHint": "median, last 30 days",
+      "satisfaction": "Satisfaction",
+      "satisfactionHint": "of rated tickets were positive"
+    },
+    "organizations": {
+      "title": "Your organizations",
+      "description": "Switch to work in another organization.",
+      "columns": {
+        "name": "Organization",
+        "role": "Your role",
+        "departments": "Your departments"
+      },
+      "current": "Current",
+      "switch": "Switch",
+      "switchTo": "Switch to {name}",
+      "empty": "You’re not in any organization yet."
+    },
+    "settings": {
+      "title": "Settings",
+      "saveError": "Couldn’t save. Try again.",
+      "name": {
+        "title": "Profile",
+        "description": "How you appear to others in Alveos.",
+        "nameLabel": "Name",
+        "nameRequired": "Enter your name.",
+        "emailLabel": "Email",
+        "emailHint": "You can’t change your email yet.",
+        "save": "Save",
+        "saved": "Saved."
+      },
+      "password": {
+        "title": "Password",
+        "description": "Changing it signs you out on every other device.",
+        "currentLabel": "Current password",
+        "currentRequired": "Enter your current password.",
+        "wrongCurrent": "That’s not your current password.",
+        "newLabel": "New password",
+        "newHint": "At least {min} characters.",
+        "tooShort": "Use at least {min} characters.",
+        "confirmLabel": "Confirm new password",
+        "mismatch": "The passwords don’t match.",
+        "save": "Change password",
+        "changed": "{count, plural, =0 {Password changed.} one {Password changed. You were signed out on # other device.} other {Password changed. You were signed out on # other devices.}}"
+      },
+      "language": {
+        "title": "Language",
+        "description": "Used for the whole app, on this browser."
+      },
+      "sessions": {
+        "title": "Sessions",
+        "description": "Sign out on devices you no longer use.",
+        "loading": "Checking where you’re signed in…",
+        "others": "{count, plural, =0 {You’re only signed in here.} one {You’re also signed in on # other device.} other {You’re also signed in on # other devices.}}",
+        "endOthers": "Sign out other sessions",
+        "ended": "{count, plural, =0 {No other sessions to sign out.} one {Signed out on # other device.} other {Signed out on # other devices.}}"
+      }
+    }
+  },
+  "avatarColorPicker": {
+    "label": "Avatar colour",
+    "colors": {
+      "BLUE": "Blue",
+      "CYAN": "Cyan",
+      "VIOLET": "Violet",
+      "PINK": "Pink",
+      "EMERALD": "Emerald",
+      "ORANGE": "Orange",
+      "SKY": "Sky blue",
+      "PURPLE": "Purple"
+    }
   }
 }

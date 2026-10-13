@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
-import { BOTTOM_NAV_ITEMS, getVisibleNavItems, type NavItem } from "./nav-items"
+import { getVisibleNavItems, type NavItem } from "./nav-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
@@ -228,21 +228,12 @@ export const Sidebar = () => {
           collapsed ? "items-center" : "w-full"
         }`}
       >
-        {BOTTOM_NAV_ITEMS.map((item) => (
-          <NavLink
-            key={item.href}
-            item={item}
-            pathname={pathname}
-            collapsed={collapsed}
-          />
-        ))}
-
         <UserMenu
           id="sidebar-user-menu"
           name={user?.name ?? PLACEHOLDER_USER.name}
           email={user?.email ?? PLACEHOLDER_USER.email}
+          avatarColor={user?.avatarColor}
           profileHref="/dashboard/profile"
-          accountSettingsHref="/dashboard/account-settings"
           onLogout={handleLogout}
           collapsed={collapsed}
           loggingOut={loggingOut}

@@ -17,13 +17,11 @@
       "plugins": "Plugins",
       "organization": "Organisation",
       "billing": "Abrechnung",
-      "staffTools": "Staff-Tools",
-      "alveosSettings": "Alveos-Einstellungen"
+      "staffTools": "Staff-Tools"
     }
   },
   "userMenu": {
     "profile": "Profil",
-    "accountSettings": "Kontoeinstellungen",
     "logOut": "Abmelden",
     "loggingOut": "Abmeldung läuft…"
   },
@@ -1251,5 +1249,96 @@
     "copyLabel": "{label} kopieren",
     "copied": "In die Zwischenablage kopiert.",
     "copyError": "Kopieren nicht möglich. Markiere den Text und kopiere ihn manuell."
+  },
+  "profile": {
+    "title": "Profil",
+    "stats": {
+      "title": "Deine Aktivität",
+      "loadError": "Deine Statistiken konnten nicht geladen werden. Versuch es noch einmal.",
+      "organizations": "Organisationen",
+      "departments": "Abteilungen",
+      "knowledgeItems": "Wissenseinträge",
+      "knowledgeItemsHint": "Von dir geschrieben oder hochgeladen",
+      "memberSince": "Mitglied seit"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "preview": "Vorschau",
+      "previewNotice": "Vorschau: Die Ticket-Statistiken sind Beispieldaten, bis Tickets live sind.",
+      "resolved": "Gelöst",
+      "change": "+{count}",
+      "resolvedHint": "in den letzten 30 Tagen",
+      "firstResponse": "Erste Antwort",
+      "minutes": "{count} Min.",
+      "firstResponseHint": "Median, letzte 30 Tage",
+      "satisfaction": "Zufriedenheit",
+      "satisfactionHint": "der bewerteten Tickets waren positiv"
+    },
+    "organizations": {
+      "title": "Deine Organisationen",
+      "description": "Wechsle, um in einer anderen Organisation zu arbeiten.",
+      "columns": {
+        "name": "Organisation",
+        "role": "Deine Rolle",
+        "departments": "Deine Abteilungen"
+      },
+      "current": "Aktuell",
+      "switch": "Wechseln",
+      "switchTo": "Zu {name} wechseln",
+      "empty": "Du bist noch in keiner Organisation."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "saveError": "Speichern nicht möglich. Versuch es noch einmal.",
+      "name": {
+        "title": "Profil",
+        "description": "So sehen dich andere in Alveos.",
+        "nameLabel": "Name",
+        "nameRequired": "Gib deinen Namen ein.",
+        "emailLabel": "E-Mail",
+        "emailHint": "Deine E-Mail-Adresse kannst du noch nicht ändern.",
+        "save": "Speichern",
+        "saved": "Gespeichert."
+      },
+      "password": {
+        "title": "Passwort",
+        "description": "Wenn du es änderst, wirst du auf allen anderen Geräten abgemeldet.",
+        "currentLabel": "Aktuelles Passwort",
+        "currentRequired": "Gib dein aktuelles Passwort ein.",
+        "wrongCurrent": "Das ist nicht dein aktuelles Passwort.",
+        "newLabel": "Neues Passwort",
+        "newHint": "Mindestens {min} Zeichen.",
+        "tooShort": "Verwende mindestens {min} Zeichen.",
+        "confirmLabel": "Neues Passwort bestätigen",
+        "mismatch": "Die Passwörter stimmen nicht überein.",
+        "save": "Passwort ändern",
+        "changed": "{count, plural, =0 {Passwort geändert.} one {Passwort geändert. Du wurdest auf # anderen Gerät abgemeldet.} other {Passwort geändert. Du wurdest auf # anderen Geräten abgemeldet.}}"
+      },
+      "language": {
+        "title": "Sprache",
+        "description": "Gilt für die ganze App, in diesem Browser."
+      },
+      "sessions": {
+        "title": "Sitzungen",
+        "description": "Melde dich auf Geräten ab, die du nicht mehr nutzt.",
+        "loading": "Prüfe, wo du angemeldet bist…",
+        "others": "{count, plural, =0 {Du bist nur hier angemeldet.} one {Du bist auch auf # anderen Gerät angemeldet.} other {Du bist auch auf # anderen Geräten angemeldet.}}",
+        "endOthers": "Andere Sitzungen abmelden",
+        "ended": "{count, plural, =0 {Keine anderen Sitzungen zum Abmelden.} one {Auf # anderen Gerät abgemeldet.} other {Auf # anderen Geräten abgemeldet.}}"
+      }
+    }
+  },
+  "avatarColorPicker": {
+    "label": "Avatarfarbe",
+    "colors": {
+      "BLUE": "Blau",
+      "CYAN": "Cyan",
+      "VIOLET": "Violett",
+      "PINK": "Pink",
+      "EMERALD": "Smaragdgrün",
+      "ORANGE": "Orange",
+      "SKY": "Himmelblau",
+      "PURPLE": "Lila"
+    }
   }
 }

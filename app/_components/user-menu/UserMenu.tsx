@@ -2,28 +2,21 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ChevronsUpDown, LogOut, Settings, User } from "lucide-react"
+import { ChevronsUpDown, LogOut, User } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
 import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
 
 type UserMenuProps = {
   id: string
   name: string
   email: string
+  /** The user's saved colour; until the session loads, it's derived from the name. */
+  avatarColor?: AvatarColor
   profileHref: string
-  accountSettingsHref: string
   onLogout: () => void
   collapsed?: boolean
   loggingOut?: boolean
-}
-
-const getInitials = (name: string): string => {
-  const parts = name.trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) {
-    return "?"
-  }
-  const [first, second] = parts
-  return `${first[0]}${second?.[0] ?? ""}`.toUpperCase()
 }
 
 const ITEM_CLASSES =
@@ -33,8 +26,8 @@ export const UserMenu = ({
   id,
   name,
   email,
+  avatarColor,
   profileHref,
-  accountSettingsHref,
   onLogout,
   collapsed = false,
   loggingOut = false,
@@ -68,8 +61,6 @@ export const UserMenu = ({
     }
   }, [open])
 
-  const initials = getInitials(name)
-
   return (
     <div ref={containerRef} className="relative">
       <button
@@ -83,9 +74,7 @@ export const UserMenu = ({
           collapsed ? "size-10 justify-center" : "h-12 w-full gap-3 px-2"
         }`}
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
-          {initials}
-        </span>
+        <Avatar name={name} color={avatarColor} size="lg" decorative />
         {!collapsed && (
           <>
             <span className="flex min-w-0 flex-1 flex-col text-left">
@@ -108,9 +97,7 @@ export const UserMenu = ({
           className="absolute bottom-full left-0 z-20 mb-2 w-64 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black"
         >
           <div className="m-1 flex items-center gap-3 rounded-lg bg-black/5 px-3 py-3 dark:bg-white/10">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
-              {initials}
-            </span>
+            <Avatar name={name} color={avatarColor} size="xl" decorative />
             <span className="flex min-w-0 flex-col">
               <span className="truncate font-medium text-black dark:text-zinc-50">
                 {name}
@@ -129,16 +116,6 @@ export const UserMenu = ({
           >
             <User className="size-4 shrink-0" />
             {t("profile")}
-          </Link>
-
-          <Link
-            href={accountSettingsHref}
-            role="menuitem"
-            onClick={() => setOpen(false)}
-            className={ITEM_CLASSES}
-          >
-            <Settings className="size-4 shrink-0" />
-            {t("accountSettings")}
           </Link>
 
           <div className="my-1 border-t border-black/8 dark:border-white/[.145]" />

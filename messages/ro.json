@@ -17,13 +17,11 @@
       "plugins": "Pluginuri",
       "organization": "Organizație",
       "billing": "Facturare",
-      "staffTools": "Instrumente staff",
-      "alveosSettings": "Setări Alveos"
+      "staffTools": "Instrumente staff"
     }
   },
   "userMenu": {
     "profile": "Profil",
-    "accountSettings": "Setări cont",
     "logOut": "Deconectare",
     "loggingOut": "Se deconectează…"
   },
@@ -1251,5 +1249,96 @@
     "copyLabel": "Copiază {label}",
     "copied": "Copiat în clipboard.",
     "copyError": "Nu s-a putut copia. Selectează textul și copiază-l manual."
+  },
+  "profile": {
+    "title": "Profil",
+    "stats": {
+      "title": "Activitatea ta",
+      "loadError": "Statisticile tale nu au putut fi încărcate. Încearcă din nou.",
+      "organizations": "Organizații",
+      "departments": "Departamente",
+      "knowledgeItems": "Elemente de cunoștințe",
+      "knowledgeItemsHint": "Scrise sau încărcate de tine",
+      "memberSince": "Membru din"
+    },
+    "tickets": {
+      "title": "Tichete",
+      "preview": "Previzualizare",
+      "previewNotice": "Previzualizare: statisticile tichetelor sunt date de exemplu până când tichetele devin active.",
+      "resolved": "Rezolvate",
+      "change": "+{count}",
+      "resolvedHint": "în ultimele 30 de zile",
+      "firstResponse": "Primul răspuns",
+      "minutes": "{count} min",
+      "firstResponseHint": "median, ultimele 30 de zile",
+      "satisfaction": "Satisfacție",
+      "satisfactionHint": "dintre tichetele evaluate au fost pozitive"
+    },
+    "organizations": {
+      "title": "Organizațiile tale",
+      "description": "Schimbă organizația ca să lucrezi în alta.",
+      "columns": {
+        "name": "Organizație",
+        "role": "Rolul tău",
+        "departments": "Departamentele tale"
+      },
+      "current": "Actuală",
+      "switch": "Schimbă",
+      "switchTo": "Treci la {name}",
+      "empty": "Nu faci încă parte din nicio organizație."
+    },
+    "settings": {
+      "title": "Setări",
+      "saveError": "Nu s-a putut salva. Încearcă din nou.",
+      "name": {
+        "title": "Profil",
+        "description": "Cum te văd ceilalți în Alveos.",
+        "nameLabel": "Nume",
+        "nameRequired": "Introdu numele tău.",
+        "emailLabel": "Email",
+        "emailHint": "Deocamdată nu îți poți schimba emailul.",
+        "save": "Salvează",
+        "saved": "Salvat."
+      },
+      "password": {
+        "title": "Parolă",
+        "description": "Dacă o schimbi, se închid sesiunile de pe toate celelalte dispozitive.",
+        "currentLabel": "Parola actuală",
+        "currentRequired": "Introdu parola actuală.",
+        "wrongCurrent": "Aceasta nu este parola ta actuală.",
+        "newLabel": "Parolă nouă",
+        "newHint": "Cel puțin {min} caractere.",
+        "tooShort": "Folosește cel puțin {min} caractere.",
+        "confirmLabel": "Confirmă parola nouă",
+        "mismatch": "Parolele nu coincid.",
+        "save": "Schimbă parola",
+        "changed": "{count, plural, =0 {Parola a fost schimbată.} one {Parola a fost schimbată. Sesiunea de pe # alt dispozitiv a fost închisă.} few {Parola a fost schimbată. Sesiunile de pe # alte dispozitive au fost închise.} other {Parola a fost schimbată. Sesiunile de pe # de alte dispozitive au fost închise.}}"
+      },
+      "language": {
+        "title": "Limbă",
+        "description": "Folosită în toată aplicația, în acest browser."
+      },
+      "sessions": {
+        "title": "Sesiuni",
+        "description": "Deconectează-te de pe dispozitivele pe care nu le mai folosești.",
+        "loading": "Se verifică unde ai sesiuni active…",
+        "others": "{count, plural, =0 {Ai o sesiune activă doar aici.} one {Ai o sesiune activă și pe # alt dispozitiv.} few {Ai sesiuni active și pe # alte dispozitive.} other {Ai sesiuni active și pe # de alte dispozitive.}}",
+        "endOthers": "Închide celelalte sesiuni",
+        "ended": "{count, plural, =0 {Nu există alte sesiuni de închis.} one {Sesiunea de pe # alt dispozitiv a fost închisă.} few {Sesiunile de pe # alte dispozitive au fost închise.} other {Sesiunile de pe # de alte dispozitive au fost închise.}}"
+      }
+    }
+  },
+  "avatarColorPicker": {
+    "label": "Culoarea avatarului",
+    "colors": {
+      "BLUE": "Albastru",
+      "CYAN": "Cyan",
+      "VIOLET": "Violet",
+      "PINK": "Roz",
+      "EMERALD": "Smarald",
+      "ORANGE": "Portocaliu",
+      "SKY": "Bleu",
+      "PURPLE": "Mov"
+    }
   }
 }
