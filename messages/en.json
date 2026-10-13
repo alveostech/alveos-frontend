@@ -1,6 +1,5 @@
 {
   "common": {
-    "nothingHereYet": "Nothing here yet.",
     "roles": {
       "ADMIN": "Admin",
       "MEMBER": "Member"
@@ -481,7 +480,68 @@
     "downloadError": "Couldn’t download the document. Try again."
   },
   "plugins": {
-    "title": "Plugins"
+    "title": "Plugins",
+    "intro": "Connect Alveos to the AI tools and apps your team already uses.",
+    "previewNotice": "Preview: the MCP server and the integrations aren’t available yet.",
+    "mcp": {
+      "title": "Connect an AI client with MCP",
+      "description": "Use Alveos from Claude, Kiro, or any other client that supports the Model Context Protocol (MCP).",
+      "serverUrl": "Server URL",
+      "access": "Your AI client acts as you: it sees only what you can see in Alveos — your organization’s knowledge, your departments’, and their tickets. You sign in with your Alveos account; there’s no key to copy.",
+      "clientsLabel": "Setup instructions by client",
+      "clients": {
+        "CLAUDE_DESKTOP": "Claude Desktop",
+        "KIRO": "Kiro",
+        "OTHER": "Other clients"
+      },
+      "steps": {
+        "claudeDesktopOpen": "In Claude Desktop, open <b>Settings → Connectors</b>.",
+        "claudeDesktopAdd": "Choose <b>Add custom connector</b>, name it <b>Alveos</b>, and paste the server URL.",
+        "claudeDesktopSignIn": "Select <b>Connect</b>, sign in to Alveos in the browser window that opens, and approve access.",
+        "claudeDesktopTry": "In a new chat, turn on Alveos from the tools menu and ask something like “Summarize my open tickets”.",
+        "kiroOpen": "Open <code>.kiro/settings/mcp.json</code> in your workspace, or <code>~/.kiro/settings/mcp.json</code> to use Alveos in every workspace.",
+        "kiroAdd": "Add the Alveos server as below, and save the file.",
+        "kiroSignIn": "Kiro connects and opens your browser: sign in to Alveos and approve access.",
+        "kiroTry": "Check that Alveos shows as connected under <b>MCP servers</b>, then ask Kiro about your tickets.",
+        "otherRequirements": "Alveos works with any client that supports <b>remote MCP servers</b> (Streamable HTTP) with OAuth sign-in.",
+        "otherAdd": "Add a server named <code>alveos</code> with the server URL — many clients take a JSON config like this one.",
+        "otherSignIn": "When the client asks, sign in to Alveos and approve access."
+      },
+      "exampleIn": "For example, in {client}:"
+    },
+    "tools": {
+      "title": "What your AI client can do",
+      "description": "The tools Alveos offers over MCP. Your client asks before using one, depending on its settings.",
+      "columns": {
+        "name": "Tool",
+        "description": "What it does",
+        "access": "Access"
+      },
+      "reads": "Reads",
+      "writes": "Makes changes",
+      "descriptions": {
+        "search_knowledge": "Searches the knowledge base spaces you can read.",
+        "read_knowledge_item": "Reads an article, document, or website from the knowledge base.",
+        "list_tickets": "Lists and filters the tickets you can see.",
+        "get_ticket": "Reads a ticket with its conversation.",
+        "create_ticket": "Creates a ticket in one of your departments.",
+        "update_ticket": "Changes a ticket’s status, priority, or assignee.",
+        "reply_to_ticket": "Adds a reply or an internal note to a ticket."
+      }
+    },
+    "catalog": {
+      "title": "More integrations",
+      "description": "Bring Alveos into the tools your team works in.",
+      "comingSoon": "Coming soon",
+      "descriptions": {
+        "SLACK": "Get ticket updates in your channels and create tickets from messages.",
+        "TEAMS": "Get ticket updates in your chats and create tickets from messages.",
+        "JIRA": "Link tickets to Jira issues and keep their status in sync.",
+        "GMAIL": "Turn incoming emails into tickets and reply from Alveos.",
+        "OUTLOOK": "Turn incoming emails into tickets and reply from Alveos.",
+        "ZENDESK": "Import your Zendesk tickets and help center articles."
+      }
+    }
   },
   "billing": {
     "title": "Billing",
@@ -1185,5 +1245,11 @@
     "placeholder": "Search an issue, a view or a command…",
     "results": "Results",
     "empty": "Nothing found for “{query}”."
+  },
+  "codeBlock": {
+    "copy": "Copy",
+    "copyLabel": "Copy {label}",
+    "copied": "Copied to the clipboard.",
+    "copyError": "Couldn’t copy. Select the text and copy it instead."
   }
 }

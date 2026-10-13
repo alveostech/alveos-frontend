@@ -1,6 +1,5 @@
 {
   "common": {
-    "nothingHereYet": "Hier gibt es noch nichts.",
     "roles": {
       "ADMIN": "Administrator",
       "MEMBER": "Mitglied"
@@ -481,7 +480,68 @@
     "downloadError": "Das Dokument konnte nicht heruntergeladen werden. Versuch es noch einmal."
   },
   "plugins": {
-    "title": "Plugins"
+    "title": "Plugins",
+    "intro": "Verbinde Alveos mit den KI-Tools und Apps, die dein Team schon nutzt.",
+    "previewNotice": "Vorschau: Der MCP-Server und die Integrationen sind noch nicht verfügbar.",
+    "mcp": {
+      "title": "Einen KI-Client per MCP verbinden",
+      "description": "Nutze Alveos in Claude, Kiro oder jedem anderen Client, der das Model Context Protocol (MCP) unterstützt.",
+      "serverUrl": "Server-URL",
+      "access": "Dein KI-Client handelt in deinem Namen: Er sieht nur, was du in Alveos siehst — das Wissen deiner Organisation, das deiner Abteilungen und deren Tickets. Du meldest dich mit deinem Alveos-Konto an; es gibt keinen Schlüssel zu kopieren.",
+      "clientsLabel": "Einrichtung nach Client",
+      "clients": {
+        "CLAUDE_DESKTOP": "Claude Desktop",
+        "KIRO": "Kiro",
+        "OTHER": "Andere Clients"
+      },
+      "steps": {
+        "claudeDesktopOpen": "Öffne in Claude Desktop <b>Settings → Connectors</b>.",
+        "claudeDesktopAdd": "Wähle <b>Add custom connector</b>, nenne ihn <b>Alveos</b> und füge die Server-URL ein.",
+        "claudeDesktopSignIn": "Wähle <b>Connect</b>, melde dich im sich öffnenden Browserfenster bei Alveos an und bestätige den Zugriff.",
+        "claudeDesktopTry": "Aktiviere Alveos in einem neuen Chat im Tool-Menü und frag zum Beispiel „Fasse meine offenen Tickets zusammen“.",
+        "kiroOpen": "Öffne <code>.kiro/settings/mcp.json</code> in deinem Workspace oder <code>~/.kiro/settings/mcp.json</code>, um Alveos in allen Workspaces zu nutzen.",
+        "kiroAdd": "Füge den Alveos-Server wie unten hinzu und speichere die Datei.",
+        "kiroSignIn": "Kiro verbindet sich und öffnet deinen Browser: Melde dich bei Alveos an und bestätige den Zugriff.",
+        "kiroTry": "Prüfe, dass Alveos unter <b>MCP servers</b> als verbunden angezeigt wird, und frag Kiro dann nach deinen Tickets.",
+        "otherRequirements": "Alveos funktioniert mit jedem Client, der <b>Remote-MCP-Server</b> (Streamable HTTP) mit OAuth-Anmeldung unterstützt.",
+        "otherAdd": "Füge einen Server namens <code>alveos</code> mit der Server-URL hinzu — viele Clients nutzen eine JSON-Konfiguration wie diese.",
+        "otherSignIn": "Wenn der Client danach fragt, melde dich bei Alveos an und bestätige den Zugriff."
+      },
+      "exampleIn": "Zum Beispiel in {client}:"
+    },
+    "tools": {
+      "title": "Was dein KI-Client tun kann",
+      "description": "Die Tools, die Alveos über MCP anbietet. Je nach Einstellung fragt dein Client nach, bevor er eines nutzt.",
+      "columns": {
+        "name": "Tool",
+        "description": "Funktion",
+        "access": "Zugriff"
+      },
+      "reads": "Liest",
+      "writes": "Ändert Daten",
+      "descriptions": {
+        "search_knowledge": "Durchsucht die Wissensbereiche, die du lesen darfst.",
+        "read_knowledge_item": "Liest einen Artikel, ein Dokument oder eine Website aus der Wissensdatenbank.",
+        "list_tickets": "Listet und filtert die Tickets, die du sehen kannst.",
+        "get_ticket": "Liest ein Ticket mit seinem Verlauf.",
+        "create_ticket": "Erstellt ein Ticket in einer deiner Abteilungen.",
+        "update_ticket": "Ändert Status, Priorität oder Zuständigkeit eines Tickets.",
+        "reply_to_ticket": "Fügt einem Ticket eine Antwort oder interne Notiz hinzu."
+      }
+    },
+    "catalog": {
+      "title": "Weitere Integrationen",
+      "description": "Bring Alveos in die Tools, in denen dein Team arbeitet.",
+      "comingSoon": "Demnächst",
+      "descriptions": {
+        "SLACK": "Erhalte Ticket-Updates in deinen Channels und erstelle Tickets aus Nachrichten.",
+        "TEAMS": "Erhalte Ticket-Updates in deinen Chats und erstelle Tickets aus Nachrichten.",
+        "JIRA": "Verknüpfe Tickets mit Jira-Issues und halte ihren Status synchron.",
+        "GMAIL": "Mach eingehende E-Mails zu Tickets und antworte aus Alveos.",
+        "OUTLOOK": "Mach eingehende E-Mails zu Tickets und antworte aus Alveos.",
+        "ZENDESK": "Importiere deine Zendesk-Tickets und Help-Center-Artikel."
+      }
+    }
   },
   "billing": {
     "title": "Abrechnung",
@@ -1185,5 +1245,11 @@
     "placeholder": "Nach einem Problem, einer Ansicht oder einem Befehl suchen…",
     "results": "Ergebnisse",
     "empty": "Nichts gefunden für „{query}“."
+  },
+  "codeBlock": {
+    "copy": "Kopieren",
+    "copyLabel": "{label} kopieren",
+    "copied": "In die Zwischenablage kopiert.",
+    "copyError": "Kopieren nicht möglich. Markiere den Text und kopiere ihn manuell."
   }
 }

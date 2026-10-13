@@ -1,6 +1,5 @@
 {
   "common": {
-    "nothingHereYet": "Nimic aici deocamdată.",
     "roles": {
       "ADMIN": "Administrator",
       "MEMBER": "Membru"
@@ -481,7 +480,68 @@
     "downloadError": "Documentul nu a putut fi descărcat. Încearcă din nou."
   },
   "plugins": {
-    "title": "Pluginuri"
+    "title": "Pluginuri",
+    "intro": "Conectează Alveos la instrumentele AI și aplicațiile pe care echipa ta le folosește deja.",
+    "previewNotice": "Previzualizare: serverul MCP și integrările nu sunt încă disponibile.",
+    "mcp": {
+      "title": "Conectează un client AI prin MCP",
+      "description": "Folosește Alveos din Claude, Kiro sau orice alt client care suportă Model Context Protocol (MCP).",
+      "serverUrl": "URL-ul serverului",
+      "access": "Clientul tău AI acționează în numele tău: vede doar ce vezi tu în Alveos — cunoștințele organizației, ale departamentelor tale și tichetele lor. Te conectezi cu contul tău Alveos; nu trebuie să copiezi nicio cheie.",
+      "clientsLabel": "Instrucțiuni pe client",
+      "clients": {
+        "CLAUDE_DESKTOP": "Claude Desktop",
+        "KIRO": "Kiro",
+        "OTHER": "Alți clienți"
+      },
+      "steps": {
+        "claudeDesktopOpen": "În Claude Desktop, deschide <b>Settings → Connectors</b>.",
+        "claudeDesktopAdd": "Alege <b>Add custom connector</b>, numește-l <b>Alveos</b> și lipește URL-ul serverului.",
+        "claudeDesktopSignIn": "Selectează <b>Connect</b>, conectează-te la Alveos în fereastra de browser care se deschide și aprobă accesul.",
+        "claudeDesktopTry": "Într-un chat nou, activează Alveos din meniul de instrumente și întreabă, de exemplu, „Rezumă tichetele mele deschise”.",
+        "kiroOpen": "Deschide <code>.kiro/settings/mcp.json</code> în workspace-ul tău sau <code>~/.kiro/settings/mcp.json</code> ca să folosești Alveos în toate workspace-urile.",
+        "kiroAdd": "Adaugă serverul Alveos ca mai jos și salvează fișierul.",
+        "kiroSignIn": "Kiro se conectează și îți deschide browserul: conectează-te la Alveos și aprobă accesul.",
+        "kiroTry": "Verifică dacă Alveos apare ca fiind conectat la <b>MCP servers</b>, apoi întreabă-l pe Kiro despre tichetele tale.",
+        "otherRequirements": "Alveos funcționează cu orice client care suportă <b>servere MCP la distanță</b> (Streamable HTTP) cu autentificare OAuth.",
+        "otherAdd": "Adaugă un server numit <code>alveos</code> cu URL-ul serverului — mulți clienți folosesc o configurație JSON ca aceasta.",
+        "otherSignIn": "Când clientul îți cere, conectează-te la Alveos și aprobă accesul."
+      },
+      "exampleIn": "De exemplu, în {client}:"
+    },
+    "tools": {
+      "title": "Ce poate face clientul tău AI",
+      "description": "Instrumentele pe care Alveos le oferă prin MCP. În funcție de setări, clientul îți cere confirmarea înainte de a folosi unul.",
+      "columns": {
+        "name": "Instrument",
+        "description": "Ce face",
+        "access": "Acces"
+      },
+      "reads": "Citește",
+      "writes": "Face modificări",
+      "descriptions": {
+        "search_knowledge": "Caută în spațiile bazei de cunoștințe pe care le poți citi.",
+        "read_knowledge_item": "Citește un articol, un document sau un site din baza de cunoștințe.",
+        "list_tickets": "Listează și filtrează tichetele pe care le poți vedea.",
+        "get_ticket": "Citește un tichet cu conversația lui.",
+        "create_ticket": "Creează un tichet într-unul dintre departamentele tale.",
+        "update_ticket": "Schimbă starea, prioritatea sau persoana responsabilă a unui tichet.",
+        "reply_to_ticket": "Adaugă un răspuns sau o notă internă la un tichet."
+      }
+    },
+    "catalog": {
+      "title": "Mai multe integrări",
+      "description": "Adu Alveos în instrumentele în care lucrează echipa ta.",
+      "comingSoon": "În curând",
+      "descriptions": {
+        "SLACK": "Primește actualizări despre tichete în canale și creează tichete din mesaje.",
+        "TEAMS": "Primește actualizări despre tichete în chat-uri și creează tichete din mesaje.",
+        "JIRA": "Leagă tichetele de issue-uri Jira și păstrează-le starea sincronizată.",
+        "GMAIL": "Transformă emailurile primite în tichete și răspunde din Alveos.",
+        "OUTLOOK": "Transformă emailurile primite în tichete și răspunde din Alveos.",
+        "ZENDESK": "Importă tichetele și articolele din centrul de ajutor Zendesk."
+      }
+    }
   },
   "billing": {
     "title": "Facturare",
@@ -1185,5 +1245,11 @@
     "placeholder": "Caută o problemă, o vizualizare sau o comandă…",
     "results": "Rezultate",
     "empty": "Nimic găsit pentru „{query}”."
+  },
+  "codeBlock": {
+    "copy": "Copiază",
+    "copyLabel": "Copiază {label}",
+    "copied": "Copiat în clipboard.",
+    "copyError": "Nu s-a putut copia. Selectează textul și copiază-l manual."
   }
 }
