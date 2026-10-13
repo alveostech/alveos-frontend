@@ -484,7 +484,97 @@
     "title": "Pluginuri"
   },
   "billing": {
-    "title": "Facturare"
+    "title": "Facturare",
+    "intro": "Planul tău, consumul, datele de plată și facturile.",
+    "previewNotice": "Previzualizare: cifrele sunt date de exemplu, iar acțiunile nu sunt încă disponibile.",
+    "currentPlan": {
+      "title": "Planul actual",
+      "description": "Facturat lunar, per loc.",
+      "price": "{price} per loc / lună",
+      "seats": "{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
+      "renewsOn": "Se reînnoiește pe",
+      "nextInvoice": "Următoarea factură (estimare)",
+      "changePlan": "Schimbă planul",
+      "cancel": "Anulează abonamentul"
+    },
+    "status": {
+      "ACTIVE": "Activ",
+      "PAST_DUE": "Plată restantă",
+      "CANCELED": "Anulat"
+    },
+    "usage": {
+      "title": "Consumul din această perioadă",
+      "seats": "Locuri",
+      "seatsValue": "{used} din {limit} locuri",
+      "seatsCaption": "{count, plural, =0 {Nu mai sunt locuri libere.} one {# loc liber.} few {# locuri libere.} other {# de locuri libere.}}",
+      "aiCredits": "Credite AI",
+      "aiCreditsValue": "{used} din {limit} credite",
+      "aiCreditsCaption": "Se resetează pe {date}. Creditele suplimentare costă {price} la {amount}."
+    },
+    "plans": {
+      "title": "Planuri",
+      "description": "Fiecare plan include modulul de ticketing și asistentul AI.",
+      "names": {
+        "STARTER": "Starter",
+        "BUSINESS": "Business",
+        "ENTERPRISE": "Enterprise"
+      },
+      "descriptions": {
+        "STARTER": "Pentru echipe mici care încep cu suport asistat de AI.",
+        "BUSINESS": "Pentru organizații cu mai multe departamente.",
+        "ENTERPRISE": "Pentru organizații mari cu nevoi personalizate."
+      },
+      "perSeat": "per loc / lună",
+      "customPrice": "Personalizat",
+      "current": "Planul actual",
+      "choose": "Treci la {name}",
+      "contactSales": "Contactează vânzările"
+    },
+    "features": {
+      "ticketing": "Gestionarea tichetelor",
+      "organizationKnowledge": "Baza de cunoștințe a organizației",
+      "aiCredits200": "200 de credite AI per loc în fiecare lună",
+      "emailSupport": "Suport prin email",
+      "everythingInStarter": "Tot ce include Starter",
+      "departments": "Departamente cu propriile cunoștințe",
+      "aiCredits1000": "1.000 de credite AI per loc în fiecare lună",
+      "mcpAccess": "Acces API și MCP",
+      "prioritySupport": "Suport prioritar",
+      "everythingInBusiness": "Tot ce include Business",
+      "aiCreditsCustom": "O alocare personalizată de credite AI",
+      "customSla": "SLA-uri personalizate",
+      "dedicatedManager": "Un account manager dedicat"
+    },
+    "paymentMethod": {
+      "title": "Metodă de plată",
+      "card": "{brand} care se termină în {last4}",
+      "expires": "Expiră la {month}/{year}",
+      "update": "Actualizează"
+    },
+    "billingDetails": {
+      "title": "Date de facturare",
+      "description": "Apar pe fiecare factură.",
+      "companyName": "Companie",
+      "email": "Email de facturare",
+      "vatId": "Cod TVA",
+      "address": "Adresă",
+      "edit": "Editează"
+    },
+    "invoices": {
+      "title": "Facturi",
+      "columns": {
+        "number": "Factură",
+        "issuedOn": "Dată",
+        "amount": "Sumă",
+        "status": "Stare"
+      },
+      "download": "Descarcă factura {number}",
+      "empty": "Nicio factură deocamdată."
+    },
+    "invoiceStatus": {
+      "PAID": "Plătită",
+      "OPEN": "Neachitată"
+    }
   },
   "members": {
     "columns": {

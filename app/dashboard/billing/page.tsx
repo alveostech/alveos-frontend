@@ -1,16 +1,5 @@
-import { useTranslations } from "next-intl"
-import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { Billing } from "./Billing"
 
-const BillingPage = () => {
-  const t = useTranslations()
-
-  return (
-    <DashboardPage title={t("billing.title")}>
-      <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-zinc-500">{t("common.nothingHereYet")}</p>
-      </div>
-    </DashboardPage>
-  )
-}
+const BillingPage = () => <Billing />
 
 export default BillingPage

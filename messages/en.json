@@ -484,7 +484,97 @@
     "title": "Plugins"
   },
   "billing": {
-    "title": "Billing"
+    "title": "Billing",
+    "intro": "Your plan, usage, payment details, and invoices.",
+    "previewNotice": "Preview: the figures are sample data, and the actions aren’t available yet.",
+    "currentPlan": {
+      "title": "Current plan",
+      "description": "Billed monthly, per seat.",
+      "price": "{price} per seat / month",
+      "seats": "{count, plural, one {# seat} other {# seats}}",
+      "renewsOn": "Renews on",
+      "nextInvoice": "Next invoice (estimate)",
+      "changePlan": "Change plan",
+      "cancel": "Cancel subscription"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "PAST_DUE": "Past due",
+      "CANCELED": "Canceled"
+    },
+    "usage": {
+      "title": "Usage this period",
+      "seats": "Seats",
+      "seatsValue": "{used} of {limit} seats",
+      "seatsCaption": "{count, plural, =0 {No free seats left.} one {# free seat left.} other {# free seats left.}}",
+      "aiCredits": "AI credits",
+      "aiCreditsValue": "{used} of {limit} credits",
+      "aiCreditsCaption": "Resets on {date}. Extra credits cost {price} per {amount}."
+    },
+    "plans": {
+      "title": "Plans",
+      "description": "Every plan includes the ticketing module and the AI assistant.",
+      "names": {
+        "STARTER": "Starter",
+        "BUSINESS": "Business",
+        "ENTERPRISE": "Enterprise"
+      },
+      "descriptions": {
+        "STARTER": "For small teams getting started with AI-assisted support.",
+        "BUSINESS": "For organizations with several departments.",
+        "ENTERPRISE": "For large organizations with custom needs."
+      },
+      "perSeat": "per seat / month",
+      "customPrice": "Custom",
+      "current": "Current plan",
+      "choose": "Switch to {name}",
+      "contactSales": "Contact sales"
+    },
+    "features": {
+      "ticketing": "Ticket management",
+      "organizationKnowledge": "Organization knowledge base",
+      "aiCredits200": "200 AI credits per seat each month",
+      "emailSupport": "Email support",
+      "everythingInStarter": "Everything in Starter",
+      "departments": "Departments with their own knowledge",
+      "aiCredits1000": "1,000 AI credits per seat each month",
+      "mcpAccess": "API and MCP access",
+      "prioritySupport": "Priority support",
+      "everythingInBusiness": "Everything in Business",
+      "aiCreditsCustom": "A custom AI credit allowance",
+      "customSla": "Custom SLAs",
+      "dedicatedManager": "A dedicated account manager"
+    },
+    "paymentMethod": {
+      "title": "Payment method",
+      "card": "{brand} ending in {last4}",
+      "expires": "Expires {month}/{year}",
+      "update": "Update"
+    },
+    "billingDetails": {
+      "title": "Billing details",
+      "description": "Shown on every invoice.",
+      "companyName": "Company",
+      "email": "Billing email",
+      "vatId": "VAT ID",
+      "address": "Address",
+      "edit": "Edit"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "columns": {
+        "number": "Invoice",
+        "issuedOn": "Date",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "download": "Download invoice {number}",
+      "empty": "No invoices yet."
+    },
+    "invoiceStatus": {
+      "PAID": "Paid",
+      "OPEN": "Open"
+    }
   },
   "members": {
     "columns": {

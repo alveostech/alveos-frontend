@@ -484,7 +484,97 @@
     "title": "Plugin"
   },
   "billing": {
-    "title": "Fatturazione"
+    "title": "Fatturazione",
+    "intro": "Il tuo piano, i consumi, i dati di pagamento e le fatture.",
+    "previewNotice": "Anteprima: i dati sono di esempio e le azioni non sono ancora disponibili.",
+    "currentPlan": {
+      "title": "Piano attuale",
+      "description": "Fatturato ogni mese, per postazione.",
+      "price": "{price} per postazione / mese",
+      "seats": "{count, plural, one {# postazione} other {# postazioni}}",
+      "renewsOn": "Si rinnova il",
+      "nextInvoice": "Prossima fattura (stima)",
+      "changePlan": "Cambia piano",
+      "cancel": "Annulla abbonamento"
+    },
+    "status": {
+      "ACTIVE": "Attivo",
+      "PAST_DUE": "Pagamento scaduto",
+      "CANCELED": "Annullato"
+    },
+    "usage": {
+      "title": "Consumi del periodo",
+      "seats": "Postazioni",
+      "seatsValue": "{used} di {limit} postazioni",
+      "seatsCaption": "{count, plural, =0 {Nessuna postazione libera.} one {# postazione libera.} other {# postazioni libere.}}",
+      "aiCredits": "Crediti AI",
+      "aiCreditsValue": "{used} di {limit} crediti",
+      "aiCreditsCaption": "Si azzerano il {date}. I crediti extra costano {price} ogni {amount}."
+    },
+    "plans": {
+      "title": "Piani",
+      "description": "Ogni piano include il modulo ticketing e l’assistente AI.",
+      "names": {
+        "STARTER": "Starter",
+        "BUSINESS": "Business",
+        "ENTERPRISE": "Enterprise"
+      },
+      "descriptions": {
+        "STARTER": "Per piccoli team che iniziano con il supporto assistito dall’AI.",
+        "BUSINESS": "Per organizzazioni con più reparti.",
+        "ENTERPRISE": "Per grandi organizzazioni con esigenze specifiche."
+      },
+      "perSeat": "per postazione / mese",
+      "customPrice": "Su misura",
+      "current": "Piano attuale",
+      "choose": "Passa a {name}",
+      "contactSales": "Contatta le vendite"
+    },
+    "features": {
+      "ticketing": "Gestione dei ticket",
+      "organizationKnowledge": "Knowledge base dell’organizzazione",
+      "aiCredits200": "200 crediti AI per postazione ogni mese",
+      "emailSupport": "Supporto via email",
+      "everythingInStarter": "Tutto quello di Starter",
+      "departments": "Reparti con la propria knowledge base",
+      "aiCredits1000": "1.000 crediti AI per postazione ogni mese",
+      "mcpAccess": "Accesso API e MCP",
+      "prioritySupport": "Supporto prioritario",
+      "everythingInBusiness": "Tutto quello di Business",
+      "aiCreditsCustom": "Crediti AI su misura",
+      "customSla": "SLA personalizzati",
+      "dedicatedManager": "Un account manager dedicato"
+    },
+    "paymentMethod": {
+      "title": "Metodo di pagamento",
+      "card": "{brand} che termina con {last4}",
+      "expires": "Scade il {month}/{year}",
+      "update": "Aggiorna"
+    },
+    "billingDetails": {
+      "title": "Dati di fatturazione",
+      "description": "Riportati su ogni fattura.",
+      "companyName": "Azienda",
+      "email": "Email di fatturazione",
+      "vatId": "Partita IVA",
+      "address": "Indirizzo",
+      "edit": "Modifica"
+    },
+    "invoices": {
+      "title": "Fatture",
+      "columns": {
+        "number": "Fattura",
+        "issuedOn": "Data",
+        "amount": "Importo",
+        "status": "Stato"
+      },
+      "download": "Scarica la fattura {number}",
+      "empty": "Nessuna fattura per ora."
+    },
+    "invoiceStatus": {
+      "PAID": "Pagata",
+      "OPEN": "Da pagare"
+    }
   },
   "members": {
     "columns": {

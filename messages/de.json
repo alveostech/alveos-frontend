@@ -484,7 +484,97 @@
     "title": "Plugins"
   },
   "billing": {
-    "title": "Abrechnung"
+    "title": "Abrechnung",
+    "intro": "Dein Plan, deine Nutzung, Zahlungsdaten und Rechnungen.",
+    "previewNotice": "Vorschau: Die Zahlen sind Beispieldaten, und die Aktionen sind noch nicht verfügbar.",
+    "currentPlan": {
+      "title": "Aktueller Plan",
+      "description": "Monatlich abgerechnet, pro Platz.",
+      "price": "{price} pro Platz / Monat",
+      "seats": "{count, plural, one {# Platz} other {# Plätze}}",
+      "renewsOn": "Verlängert sich am",
+      "nextInvoice": "Nächste Rechnung (geschätzt)",
+      "changePlan": "Plan ändern",
+      "cancel": "Abo kündigen"
+    },
+    "status": {
+      "ACTIVE": "Aktiv",
+      "PAST_DUE": "Überfällig",
+      "CANCELED": "Gekündigt"
+    },
+    "usage": {
+      "title": "Nutzung in diesem Zeitraum",
+      "seats": "Plätze",
+      "seatsValue": "{used} von {limit} Plätzen",
+      "seatsCaption": "{count, plural, =0 {Keine freien Plätze mehr.} one {# freier Platz.} other {# freie Plätze.}}",
+      "aiCredits": "KI-Credits",
+      "aiCreditsValue": "{used} von {limit} Credits",
+      "aiCreditsCaption": "Wird am {date} zurückgesetzt. Zusätzliche Credits kosten {price} pro {amount}."
+    },
+    "plans": {
+      "title": "Pläne",
+      "description": "Jeder Plan enthält das Ticketing-Modul und den KI-Assistenten.",
+      "names": {
+        "STARTER": "Starter",
+        "BUSINESS": "Business",
+        "ENTERPRISE": "Enterprise"
+      },
+      "descriptions": {
+        "STARTER": "Für kleine Teams, die mit KI-gestütztem Support starten.",
+        "BUSINESS": "Für Organisationen mit mehreren Abteilungen.",
+        "ENTERPRISE": "Für große Organisationen mit individuellen Anforderungen."
+      },
+      "perSeat": "pro Platz / Monat",
+      "customPrice": "Individuell",
+      "current": "Aktueller Plan",
+      "choose": "Zu {name} wechseln",
+      "contactSales": "Vertrieb kontaktieren"
+    },
+    "features": {
+      "ticketing": "Ticketverwaltung",
+      "organizationKnowledge": "Wissensdatenbank der Organisation",
+      "aiCredits200": "200 KI-Credits pro Platz und Monat",
+      "emailSupport": "Support per E-Mail",
+      "everythingInStarter": "Alles aus Starter",
+      "departments": "Abteilungen mit eigenem Wissen",
+      "aiCredits1000": "1.000 KI-Credits pro Platz und Monat",
+      "mcpAccess": "API- und MCP-Zugang",
+      "prioritySupport": "Priorisierter Support",
+      "everythingInBusiness": "Alles aus Business",
+      "aiCreditsCustom": "Individuelles KI-Credit-Kontingent",
+      "customSla": "Individuelle SLAs",
+      "dedicatedManager": "Eine persönliche Ansprechperson"
+    },
+    "paymentMethod": {
+      "title": "Zahlungsmethode",
+      "card": "{brand} mit Endziffern {last4}",
+      "expires": "Gültig bis {month}/{year}",
+      "update": "Aktualisieren"
+    },
+    "billingDetails": {
+      "title": "Rechnungsdaten",
+      "description": "Erscheinen auf jeder Rechnung.",
+      "companyName": "Unternehmen",
+      "email": "Rechnungs-E-Mail",
+      "vatId": "USt-IdNr.",
+      "address": "Adresse",
+      "edit": "Bearbeiten"
+    },
+    "invoices": {
+      "title": "Rechnungen",
+      "columns": {
+        "number": "Rechnung",
+        "issuedOn": "Datum",
+        "amount": "Betrag",
+        "status": "Status"
+      },
+      "download": "Rechnung {number} herunterladen",
+      "empty": "Noch keine Rechnungen."
+    },
+    "invoiceStatus": {
+      "PAID": "Bezahlt",
+      "OPEN": "Offen"
+    }
   },
   "members": {
     "columns": {
