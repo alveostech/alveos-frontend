@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 
 const AUTH_MARKER_COOKIE = "is_authenticated"
 
-const protectedRoutes = ["/dashboard"]
+// "/oauth": the authorization page an MCP client (Claude, Kiro) opens needs the user signed in
+const protectedRoutes = ["/dashboard", "/oauth"]
 
 // Screens for signed-out people only (their API routes refuse a session too):
 // a signed-in visitor goes straight to the dashboard
@@ -17,7 +18,8 @@ export default function proxy(req: NextRequest) {
 
   if (!signedIn && protectedRoutes.some((route) => matches(path, route))) {
     const loginUrl = new URL("/login", req.nextUrl)
-    loginUrl.searchParams.set("next", path)
+    // with the query: /oauth/authorize can't resume without its `uid`
+    loginUrl.searchParams.set("next", `${path}${req.nextUrl.search}`)
     return NextResponse.redirect(loginUrl)
   }
 
@@ -29,5 +31,5 @@ export default function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/login", "/forgot-password", "/reset-password", "/complete-account", "/dashboard/:path*"],
+  matcher: ["/", "/login", "/forgot-password", "/reset-password", "/complete-account", "/dashboard/:path*", "/oauth/:path*"],
 }

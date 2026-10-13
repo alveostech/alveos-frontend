@@ -1456,5 +1456,35 @@
       "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
       "failed": "Impossibile reimpostare la password. Riprova."
     }
+  },
+  "oauthAuthorize": {
+    "loadingTitle": "Verifica della richiesta…",
+    "redirectingTitle": "Connessione in corso…",
+    "title": "Collega {client} ad Alveos",
+    "description": "{client} agirà per conto tuo, con i tuoi permessi. Scegli a cosa può accedere.",
+    "scopesLabel": "Consenti l’accesso a:",
+    "scopes": {
+      "users:read": "Vedere i profili degli altri utenti",
+      "organizations:read": "Vedere le tue organizzazioni",
+      "departments:read": "Vedere i tuoi dipartimenti",
+      "knowledge:read": "Leggere la knowledge base",
+      "knowledge:write": "Creare e modificare i contenuti della knowledge base"
+    },
+    "alwaysGranted": "Può sempre vedere chi sei e a quali organizzazioni e dipartimenti appartieni.",
+    "allow": "Consenti",
+    "deny": "Rifiuta",
+    "submitError": "Non è stato possibile completare la richiesta. Riprova.",
+    "invalid": {
+      "title": "Questa richiesta non è più valida",
+      "body": "Potrebbe essere scaduta. Avvia di nuovo il collegamento dal tuo client AI."
+    },
+    "otherAccount": {
+      "title": "Questa richiesta appartiene a un altro account",
+      "body": "È stata avviata da un altro account. Avvia di nuovo il collegamento dal tuo client AI."
+    },
+    "error": {
+      "title": "Qualcosa è andato storto",
+      "body": "Non è stato possibile verificare la richiesta. Controlla la connessione e ricarica la pagina."
+    }
   }
 }

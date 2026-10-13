@@ -1456,5 +1456,35 @@
       "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
       "failed": "Passwort konnte nicht zurückgesetzt werden. Versuch es noch einmal."
     }
+  },
+  "oauthAuthorize": {
+    "loadingTitle": "Anfrage wird geprüft…",
+    "redirectingTitle": "Verbindung wird hergestellt…",
+    "title": "{client} mit Alveos verbinden",
+    "description": "{client} handelt in deinem Namen, mit deinen Berechtigungen. Wähle aus, worauf es zugreifen darf.",
+    "scopesLabel": "Zugriff erlauben auf:",
+    "scopes": {
+      "users:read": "Profile anderer Nutzer:innen sehen",
+      "organizations:read": "Deine Organisationen sehen",
+      "departments:read": "Deine Abteilungen sehen",
+      "knowledge:read": "Die Wissensdatenbank lesen",
+      "knowledge:write": "Inhalte der Wissensdatenbank erstellen und bearbeiten"
+    },
+    "alwaysGranted": "Es kann immer sehen, wer du bist und zu welchen Organisationen und Abteilungen du gehörst.",
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "submitError": "Die Anfrage konnte nicht abgeschlossen werden. Versuch es noch einmal.",
+    "invalid": {
+      "title": "Diese Anfrage ist nicht mehr gültig",
+      "body": "Sie ist möglicherweise abgelaufen. Starte die Verbindung erneut in deinem KI-Client."
+    },
+    "otherAccount": {
+      "title": "Diese Anfrage gehört zu einem anderen Konto",
+      "body": "Sie wurde gestartet, als du mit einem anderen Konto angemeldet warst. Starte die Verbindung erneut in deinem KI-Client."
+    },
+    "error": {
+      "title": "Etwas ist schiefgelaufen",
+      "body": "Die Anfrage konnte nicht geprüft werden. Prüfe deine Verbindung und lade die Seite neu."
+    }
   }
 }

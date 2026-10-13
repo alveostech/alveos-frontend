@@ -1456,5 +1456,35 @@
       "tooMany": "Too many attempts. Wait a few minutes and try again.",
       "failed": "Couldn’t reset your password. Try again."
     }
+  },
+  "oauthAuthorize": {
+    "loadingTitle": "Checking the request…",
+    "redirectingTitle": "Connecting…",
+    "title": "Connect {client} to Alveos",
+    "description": "{client} will act on your behalf, with your own permissions. Choose what it can access.",
+    "scopesLabel": "Allow access to:",
+    "scopes": {
+      "users:read": "See other users’ profiles",
+      "organizations:read": "See your organizations",
+      "departments:read": "See your departments",
+      "knowledge:read": "Read the knowledge base",
+      "knowledge:write": "Create and edit knowledge base content"
+    },
+    "alwaysGranted": "It can always see who you are and which organizations and departments you belong to.",
+    "allow": "Allow",
+    "deny": "Deny",
+    "submitError": "Couldn’t complete the request. Try again.",
+    "invalid": {
+      "title": "This request isn’t valid anymore",
+      "body": "It may have expired. Start the connection again from your AI client."
+    },
+    "otherAccount": {
+      "title": "This request belongs to another account",
+      "body": "It was started while you were signed in as someone else. Start the connection again from your AI client."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "body": "Couldn’t check the request. Check your connection and reload the page."
+    }
   }
 }

@@ -1456,5 +1456,35 @@
       "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
       "failed": "Parola nu a putut fi resetată. Încearcă din nou."
     }
+  },
+  "oauthAuthorize": {
+    "loadingTitle": "Se verifică cererea…",
+    "redirectingTitle": "Se conectează…",
+    "title": "Conectează {client} la Alveos",
+    "description": "{client} va acționa în numele tău, cu permisiunile tale. Alege la ce poate avea acces.",
+    "scopesLabel": "Permite accesul la:",
+    "scopes": {
+      "users:read": "Vizualizarea profilurilor altor utilizatori",
+      "organizations:read": "Vizualizarea organizațiilor tale",
+      "departments:read": "Vizualizarea departamentelor tale",
+      "knowledge:read": "Citirea bazei de cunoștințe",
+      "knowledge:write": "Crearea și editarea conținutului din baza de cunoștințe"
+    },
+    "alwaysGranted": "Poate vedea mereu cine ești și din ce organizații și departamente faci parte.",
+    "allow": "Permite",
+    "deny": "Refuză",
+    "submitError": "Cererea nu a putut fi finalizată. Încearcă din nou.",
+    "invalid": {
+      "title": "Această cerere nu mai este validă",
+      "body": "Este posibil să fi expirat. Pornește din nou conectarea din clientul tău AI."
+    },
+    "otherAccount": {
+      "title": "Această cerere aparține altui cont",
+      "body": "A fost pornită dintr-un alt cont. Pornește din nou conectarea din clientul tău AI."
+    },
+    "error": {
+      "title": "Ceva n-a mers bine",
+      "body": "Cererea nu a putut fi verificată. Verifică-ți conexiunea și reîncarcă pagina."
+    }
   }
 }
