@@ -12,8 +12,15 @@ import { Textarea } from "@/app/_components/input/Textarea"
 import { IssueStateIcon } from "@/app/_components/issue-card/IssueFields"
 import { StarButton } from "@/app/_components/issue-card/StarButton"
 import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor"
+import { Select } from "@/app/_components/input/Select"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
-import { issuesStore } from "@/app/_lib/issues/issues-store"
+import { ApprovalsSection } from "@/app/_components/ticket-workflow/ApprovalsSection"
+import { SlaPanel } from "@/app/_components/ticket-workflow/SlaPanel"
+import { StageProgress } from "@/app/_components/ticket-workflow/StageProgress"
+import { TicketActions } from "@/app/_components/ticket-workflow/TicketActions"
+import { StageBadge, TicketTypeLabel } from "@/app/_components/ticket-workflow/TicketBadges"
+import { TicketFields } from "@/app/_components/ticket-workflow/TicketFields"
+import { hasPendingApproval, issuesStore } from "@/app/_lib/issues/issues-store"
 import { citingIssues, handlesOf } from "@/app/_lib/issues/mentions"
 import type { Issue, IssueMeta, IssueState } from "@/app/_lib/issues/types"
 import { IssueSidebar } from "./IssueSidebar"
@@ -46,8 +53,9 @@ const STATE_PILL_CLASSES: Record<IssueState, string> = {
 }
 
 /**
- * Everything about one issue: title, state, description, checklist, timeline,
- * comments and its properties. Mount it with `key={issue.id}` so drafts
+ * Everything about one issue: title, state, where it is in the help-desk
+ * flow (stage, approvals, SLA), description, checklist, timeline, comments
+ * and its properties. Mount it with `key={issue.id}` so drafts
  * never leak from one issue to another.
  */
 export const IssueDetail = ({
@@ -73,6 +81,7 @@ export const IssueDetail = ({
   const [bodyDraft, setBodyDraft] = useState("")
   const [newTask, setNewTask] = useState("")
   const [comment, setComment] = useState("")
+  const [commentKind, setCommentKind] = useState<"internal" | "public">("internal")
   const [confirmingDelete, setConfirmingDelete] = useState(false)
 
   // Follow renames made elsewhere (undo) unless the title is being edited.
@@ -125,7 +134,7 @@ export const IssueDetail = ({
   const sendComment = () => {
     const text = comment.trim()
     if (text) {
-      issuesStore.comment(issue.id, me, text)
+      issuesStore.comment(issue.id, me, text, commentKind === "internal")
       setComment("")
     }
   }
@@ -147,6 +156,7 @@ export const IssueDetail = ({
   const doneTasks = issue.tasks.filter((task) => task.done).length
   const cited = citingIssues(issue, issues)
   const mentionable = meta.team.filter((name) => name !== me)
+  const approvalPending = hasPendingApproval(issue)
 
   return (
     <div className="@container flex flex-col gap-5">
@@ -197,10 +207,10 @@ export const IssueDetail = ({
           </span>
           {issue.state === "open" ? (
             <>
-              <Button size="sm" variant="secondary" icon={CircleCheck} onClick={() => setState("closed")}>
+              <Button size="sm" variant="secondary" icon={CircleCheck} disabled={approvalPending} onClick={() => setState("closed")}>
                 {t("closeCompleted")}
               </Button>
-              <Button size="sm" variant="secondary" icon={CircleSlash} onClick={() => setState("not_planned")}>
+              <Button size="sm" variant="secondary" icon={CircleSlash} disabled={approvalPending} onClick={() => setState("not_planned")}>
                 {t("closeNotPlanned")}
               </Button>
             </>
@@ -216,11 +226,27 @@ export const IssueDetail = ({
             })}
           </span>
         </div>
+        {approvalPending && <p className="text-xs text-zinc-600 dark:text-zinc-400">{t("closeBlocked")}</p>}
       </div>
+
+      <section aria-labelledby={`issue-${issue.id}-flow`} className="flex flex-col gap-3 rounded-lg border border-black/8 px-3 py-3 dark:border-white/[.145]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h3 id={`issue-${issue.id}-flow`} className="text-sm font-semibold">
+            {t("flow")}
+          </h3>
+          <StageBadge stage={issue.ticket.stage} />
+          <TicketTypeLabel type={issue.ticket.type} />
+        </div>
+        <StageProgress issue={issue} now={now} />
+        <TicketActions issue={issue} me={me} now={now} onOpenIssue={onOpenIssue} />
+      </section>
 
       <div className="grid gap-6 @3xl:grid-cols-[minmax(0,1fr)_260px]">
         {/* main column */}
         <div className="flex min-w-0 flex-col gap-5">
+          <ApprovalsSection issue={issue} me={me} now={now} />
+          <SlaPanel issue={issue} now={now} />
+
           <section aria-labelledby={`issue-${issue.id}-description`} className="rounded-lg border border-black/8 dark:border-white/[.145]">
             <div className="flex items-center gap-2 border-b border-black/8 px-3 py-1.5 dark:border-white/[.145]">
               <h3 id={`issue-${issue.id}-description`} className="text-sm font-semibold">
@@ -389,16 +415,34 @@ export const IssueDetail = ({
                   </Button>
                 )
               })}
-              <Button size="sm" className="ml-auto" disabled={!comment.trim()} onClick={sendComment}>
-                {t("send")}
-              </Button>
+              <div className="ml-auto flex items-end gap-2">
+                <div className="w-48">
+                  <Select
+                    id={`issue-${issue.id}-comment-kind`}
+                    size="sm"
+                    label={<span className="sr-only">{t("commentKind.label")}</span>}
+                    value={commentKind}
+                    onChange={(value) => setCommentKind(value as "internal" | "public")}
+                    options={[
+                      { value: "internal", label: t("commentKind.internal") },
+                      { value: "public", label: t("commentKind.public") },
+                    ]}
+                  />
+                </div>
+                <Button size="sm" disabled={!comment.trim()} onClick={sendComment}>
+                  {t("send")}
+                </Button>
+              </div>
             </div>
           </div>
         </div>
 
         {/* properties */}
         <aside aria-label={t("properties")} className="@3xl:border-l @3xl:border-black/8 @3xl:pl-5 @3xl:dark:border-white/[.145]">
-          <IssueSidebar issue={issue} meta={meta} me={me} now={now} onDelete={() => setConfirmingDelete(true)} />
+          <div className="flex flex-col gap-6">
+            <TicketFields issue={issue} me={me} now={now} onOpenIssue={onOpenIssue} />
+            <IssueSidebar issue={issue} meta={meta} me={me} now={now} onDelete={() => setConfirmingDelete(true)} />
+          </div>
         </aside>
       </div>
 

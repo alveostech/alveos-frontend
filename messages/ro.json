@@ -139,7 +139,9 @@
       "team": "Echipă",
       "mentions": "Mențiuni",
       "new": "Vizualizare nouă",
-      "edit": "Editează vizualizarea {name}"
+      "edit": "Editează vizualizarea {name}",
+      "queue": "Coadă",
+      "approvals": "De aprobat"
     },
     "actions": {
       "layout": "Aranjament",
@@ -257,7 +259,9 @@
         "progress": "Nicio problemă în lucru.",
         "review": "Nicio problemă în review.",
         "closed": "Nicio problemă închisă."
-      }
+      },
+      "approvalsDescription": "Cereri care așteaptă decizia ta",
+      "emptyApprovals": "Nicio cerere nu așteaptă aprobarea ta."
     },
     "palette": {
       "view": "Vizualizare",
@@ -1150,7 +1154,8 @@
       "newLabel": "Etichetă nouă",
       "newLabelPlaceholder": "+ etichetă nouă, apoi Enter",
       "createdOn": "Creată pe {date} de {name}",
-      "delete": "Șterge problema"
+      "delete": "Șterge problema",
+      "priorityFromMatrix": "Calculată din impact × urgență"
     },
     "activity": {
       "label": "Activitate",
@@ -1183,7 +1188,40 @@
       "dropRemoved": "<b>{actor}</b> a scos-o din drop",
       "taskDone": "<b>{actor}</b> a finalizat „{text}”",
       "tasksAdded": "<b>{actor}</b> a adăugat {count, plural, one {# sarcină} few {# sarcini} other {# de sarcini}}",
-      "template": "<b>{actor}</b> a aplicat șablonul {template}"
+      "template": "<b>{actor}</b> a aplicat șablonul {template}",
+      "note": "„{note}”",
+      "stage": "<b>{actor}</b> a mutat tichetul în {stage}",
+      "stageWaiting": "<b>{actor}</b> a pus tichetul în așteptare: {reason}",
+      "approvalStarted": "<b>{actor}</b> l-a trimis la aprobare conform regulii „{rule}”",
+      "approvalRestarted": "<b>{actor}</b> a reluat aprobarea „{rule}” de la nivelul 1 (runda {round})",
+      "approvalDecision": {
+        "approved": "<b>{actor}</b> a aprobat nivelul {level} · {channel}",
+        "rejected": "<b>{actor}</b> a respins cererea la nivelul {level} · {channel}",
+        "changes_requested": "<b>{actor}</b> a cerut modificări la nivelul {level} · {channel}"
+      },
+      "approvalDecisionFor": {
+        "approved": "<b>{actor}</b> a aprobat nivelul {level} în numele lui {name} · {channel}",
+        "rejected": "<b>{actor}</b> a respins cererea la nivelul {level} în numele lui {name} · {channel}",
+        "changes_requested": "<b>{actor}</b> a cerut modificări la nivelul {level} în numele lui {name} · {channel}"
+      },
+      "approvalInvalidated": "<b>{actor}</b> a anulat aprobările date: s-a schimbat câmpul {field}",
+      "approvalReminder": "<b>{actor}</b> le-a amintit de nivelul {level}: {names}",
+      "approvalEscalated": "<b>{actor}</b> a escaladat nivelul {level} către {names}",
+      "approvalAutoApproved": "<b>{actor}</b> a aprobat automat nivelul {level}: niciun răspuns la timp",
+      "group": "<b>{actor}</b> l-a transferat grupului {group}",
+      "groupRouted": "<b>{actor}</b> l-a repartizat grupului {group}",
+      "ticketField": "<b>{actor}</b> a setat {field}: {value}",
+      "ticketFieldCleared": "<b>{actor}</b> a golit câmpul {field}",
+      "slaWarning": "<b>{actor}</b> a semnalat SLA-ul în pericol: {metric}",
+      "slaBreached": "<b>{actor}</b> a înregistrat o încălcare a SLA-ului: {metric}",
+      "linked": "<b>{actor}</b> a legat #{id}"
+    },
+    "flow": "Fluxul tichetului",
+    "closeBlocked": "Există aprobări în așteptare: tichetul nu poate fi închis încă.",
+    "commentKind": {
+      "label": "Cine vede acest comentariu",
+      "internal": "Notă internă",
+      "public": "Răspuns către solicitant"
     }
   },
   "newIssueModal": {
@@ -1486,5 +1524,270 @@
       "title": "Ceva n-a mers bine",
       "body": "Cererea nu a putut fi verificată. Verifică-ți conexiunea și reîncarcă pagina."
     }
+  },
+  "ticket": {
+    "system": "Alveos",
+    "duration": {
+      "minutes": "{minutes} min",
+      "hours": "{hours} h {minutes} min"
+    },
+    "stage": {
+      "new": "Nou",
+      "triage": "Triere",
+      "approval": "În aprobare",
+      "in_progress": "În lucru",
+      "waiting": "În așteptare",
+      "resolved": "Rezolvat",
+      "closed": "Închis",
+      "rejected": "Respins"
+    },
+    "type": {
+      "incident": "Incident",
+      "service_request": "Cerere de serviciu",
+      "change": "Schimbare",
+      "problem": "Problemă"
+    },
+    "waitReason": {
+      "customer": "se așteaptă clientul",
+      "vendor": "se așteaptă un furnizor",
+      "planned_change": "se așteaptă o schimbare planificată",
+      "requester": "solicitantul are de făcut modificări"
+    },
+    "level": {
+      "high": "Ridicat",
+      "medium": "Mediu",
+      "low": "Scăzut"
+    },
+    "outcome": {
+      "approved": "Aprobat",
+      "rejected": "Respins",
+      "changes_requested": "Modificări cerute"
+    },
+    "channel": {
+      "web": "web",
+      "email": "e-mail",
+      "mobile": "mobil"
+    },
+    "fieldName": {
+      "type": "tip",
+      "category": "categorie",
+      "department": "departament",
+      "impact": "impact",
+      "urgency": "urgență",
+      "amount": "sumă"
+    },
+    "blocked": {
+      "noTransition": "fluxul nu permite acest pas",
+      "actor": "rolul tău pe acest tichet nu permite asta",
+      "approvalRuleApplies": "nicio regulă de aprobare nu se aplică acestui tichet",
+      "noApprovalRule": "se aplică o regulă de aprobare, deci trebuie aprobat întâi",
+      "triageComplete": "setează întâi categoria, prioritatea și grupul",
+      "approvalApproved": "aprobarea nu este completă",
+      "approvalRejected": "niciun aprobator nu l-a respins",
+      "approvalChangesRequested": "niciun aprobator nu a cerut modificări",
+      "waitingOnRequester": "nu așteaptă solicitantul",
+      "notWaitingOnRequester": "așteaptă solicitantul, care trebuie să îl retrimită",
+      "withinReopenWindow": "timpul pentru redeschidere a expirat",
+      "noPendingApproval": "mai sunt aprobări în așteptare",
+      "missingWaitReason": "alege un motiv",
+      "invalidWaitReason": "doar un aprobator îl poate trimite înapoi la solicitant",
+      "missingResolution": "adaugă nota de rezolvare și categoria de închidere",
+      "missingNote": "adaugă o notă",
+      "notApprover": "nu ești aprobator la acest nivel",
+      "selfApproval": "nu poți aproba propria cerere",
+      "alreadyDecided": "această decizie a fost deja dată",
+      "approvalNotPending": "nu există nicio aprobare în așteptare",
+      "fieldLocked": "acest câmp nu se mai poate schimba după triere"
+    },
+    "progress": {
+      "label": "Progresul tichetului",
+      "done": "finalizat",
+      "waiting": "În așteptare: {reason}",
+      "rejected": "Respins de un aprobator."
+    },
+    "actions": {
+      "label": "Pașii următori",
+      "move": {
+        "startTriage": "Începe trierea",
+        "sendForApproval": "Trimite la aprobare",
+        "startWork": "Începe lucrul",
+        "hold": "Pune în așteptare",
+        "resume": "Reia lucrul",
+        "resubmit": "Retrimite la aprobare",
+        "resolve": "Rezolvă",
+        "reopen": "Redeschide",
+        "confirmClose": "Confirmă și închide"
+      },
+      "followUp": "Deschide un tichet nou legat",
+      "hint": {
+        "approval": "Se așteaptă aprobatorii. Tichetul merge mai departe singur după ce decid.",
+        "rejected": "Cererea a fost respinsă. Deschide una nouă dacă mai este nevoie.",
+        "closed": "Un tichet închis nu se redeschide: deschide unul nou, legat de acesta."
+      },
+      "blocked": "{action}: {reason}",
+      "holdTitle": "Pune #{id} în așteptare",
+      "holdDescription": "Așteptarea clientului oprește cronometrul de rezolvare; celelalte motive nu.",
+      "resolveTitle": "Rezolvă #{id}",
+      "resolveDescription": "Solicitantul poate confirma sau redeschide; altfel se închide singur.",
+      "cancel": "Anulează",
+      "reason": "Motiv",
+      "note": "Notă",
+      "closureCategory": "Categorie de închidere",
+      "closureCategoryRequired": "Alege o categorie de închidere",
+      "resolutionNote": "Notă de rezolvare",
+      "resolutionNoteRequired": "Scrie cum a fost rezolvat"
+    },
+    "approvals": {
+      "title": "Aprobări",
+      "ruleRound": "{rule} · runda {round}",
+      "delegate": "Deleagă aprobările mele",
+      "level": "Nivelul {number} · {name}",
+      "levelStatus": {
+        "waiting": "Neînceput",
+        "pending": "Se așteaptă decizia",
+        "approved": "Aprobat",
+        "rejected": "Respins",
+        "changes_requested": "Modificări cerute"
+      },
+      "progress": "{given} din {needed} aprobări",
+      "policy": {
+        "all": "trebuie să aprobe toți",
+        "any": "ajunge o aprobare",
+        "quorum": "trebuie să aprobe {needed} din {total}"
+      },
+      "decided": "{time} · {channel}",
+      "asked": "cerere trimisă {time}",
+      "decidedBy": "A decis {name} în numele său",
+      "delegatedTo": "Delegat către {name} până la {until}",
+      "quote": "„{note}”",
+      "autoApproved": "Aprobat automat: niciun răspuns la timp.",
+      "escalatedTo": "Escaladat către {names}",
+      "nextReminder": "Următoarea reamintire {time}",
+      "escalatesAt": "Escaladare {time}",
+      "autoApprovesAt": "Aprobare automată {time}",
+      "remindNow": "Trimite reamintire acum",
+      "invalidation": "Dacă schimbi {fields}, aprobările deja date se anulează și lanțul reîncepe de la nivelul 1.",
+      "yourDecision": "Decizia ta",
+      "onBehalfOf": "Decizi în numele lui {name}",
+      "openLink": "Deschide pagina pentru mobil",
+      "selfApproval": "Tu ai deschis această cerere, deci nu o poți aproba.",
+      "note": "Notă",
+      "noteCaption": "Obligatorie pentru a respinge sau a cere modificări",
+      "noteRequired": "Adaugă o notă pentru a respinge sau a cere modificări",
+      "failed": "Decizia nu a fost înregistrată. Reîncarcă pagina și încearcă din nou.",
+      "approve": "Aprobă",
+      "requestChanges": "Cere modificări",
+      "reject": "Respinge"
+    },
+    "delegation": {
+      "title": "Deleagă aprobările mele",
+      "description": "Cât durează delegarea, persoana aleasă decide în numele tău. Fiecare decizie păstrează ambele nume.",
+      "close": "Închide",
+      "save": "Adaugă delegare",
+      "to": "Deleagă către",
+      "toRequired": "Alege o persoană",
+      "from": "De la",
+      "until": "Până la",
+      "endBeforeStart": "Data de sfârșit este înaintea începutului",
+      "current": "Delegările tale",
+      "entry": "{name}, {from} – {until}",
+      "remove": "Elimină delegarea către {name}"
+    },
+    "sla": {
+      "title": "SLA",
+      "calendar": "Calendarul {site}, doar program de lucru",
+      "none": "Niciun SLA până când nu există o prioritate",
+      "metric": {
+        "first_response": "Primul răspuns",
+        "resolution": "Rezolvare"
+      },
+      "dueIn": "Expiră în {duration}",
+      "breachedBy": "Încălcat de {duration}",
+      "paused": "În pauză",
+      "met": "Respectat în {duration}",
+      "missed": "Ratat cu {duration}",
+      "approvals": "{given} din {needed} aprobări",
+      "target": "Țintă {target}",
+      "targetDeadline": "Țintă {target} · termen {deadline}"
+    },
+    "fields": {
+      "title": "Tichet",
+      "requester": "Solicitant",
+      "workflow": "Flux",
+      "workflowValue": "{type} · v{version}",
+      "transfers": "Transferuri între grupuri",
+      "type": "Tip",
+      "typeLocked": "Tipul rămâne fix după ce se încheie trierea",
+      "category": "Categorie",
+      "department": "Departament",
+      "group": "Grup",
+      "impact": "Impact",
+      "urgency": "Urgență",
+      "amount": "Sumă (€)",
+      "notSet": "Nesetat",
+      "resolution": "Rezolvare",
+      "linked": "Tichete legate",
+      "transferTitle": "Transferă către {group}",
+      "transferDescription": "Nota ajunge în istoricul tichetului, iar transferul este numărat.",
+      "cancel": "Anulează",
+      "transferConfirm": "Transferă",
+      "transferNote": "De ce este transferat?",
+      "transferNoteRequired": "Scrie de ce este transferat tichetul"
+    },
+    "queue": {
+      "stats": {
+        "open": "Deschise",
+        "awaitingApproval": "Așteaptă aprobare",
+        "slaAtRisk": "SLA în pericol",
+        "breachedToday": "SLA încălcate azi"
+      },
+      "filters": {
+        "label": "Filtrează coada",
+        "stage": "Stare",
+        "openStages": "Toate cele deschise",
+        "allStages": "Toate stările",
+        "type": "Tip",
+        "allTypes": "Toate tipurile",
+        "priority": "Prioritate",
+        "allPriorities": "Toate prioritățile",
+        "assignee": "Responsabil",
+        "anyone": "Oricine"
+      },
+      "columns": {
+        "id": "ID",
+        "subject": "Subiect",
+        "type": "Tip",
+        "priority": "Prioritate",
+        "stage": "Stare",
+        "assignee": "Responsabil",
+        "sla": "SLA"
+      },
+      "noPriority": "Fără prioritate",
+      "unassigned": "Neatribuit",
+      "empty": "Niciun tichet nu corespunde acestor filtre."
+    }
+  },
+  "approvalPage": {
+    "title": "Cerere de aprobare",
+    "done": {
+      "approved": "Aprobată. Mulțumim, cererea merge mai departe.",
+      "rejected": "Respinsă. Solicitantul va vedea motivul tău.",
+      "changes_requested": "Trimisă înapoi solicitantului împreună cu nota ta."
+    },
+    "invalid": {
+      "unknown": "Acest link nu este valid. Deschide cererea din aplicație.",
+      "used": "Acest link a fost deja folosit. Fiecare link funcționează o singură dată.",
+      "expired": "Acest link a expirat. Deschide cererea din aplicație."
+    },
+    "notNeeded": "Această cerere nu mai are nevoie de decizia ta.",
+    "requester": "Solicitant",
+    "amount": "Sumă",
+    "yourRole": "Aprobi ca",
+    "roleFor": "{level}, în numele lui {name}",
+    "given": "Aprobări date până acum",
+    "noneGiven": "Ești prima persoană care decide.",
+    "givenAt": "{level} · {time}",
+    "expires": "Acest link funcționează o singură dată și expiră pe {date}.",
+    "openTicket": "Deschide tichetul complet"
   }
 }

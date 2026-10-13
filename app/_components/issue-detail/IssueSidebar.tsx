@@ -137,6 +137,8 @@ export const IssueSidebar = ({ issue, meta, me, now, onDelete }: IssueSidebarPro
   const people = [...new Set([...meta.team, ...issue.assignees])]
   const labelNames = [...new Set([...meta.labels.map((label) => label.name), ...issue.labels])]
   const drops = issue.drop && !meta.drops.list.includes(issue.drop) ? [...meta.drops.list, issue.drop] : meta.drops.list
+  // With impact and urgency set, the priority is read off their matrix, not picked.
+  const priorityFromMatrix = !!issue.ticket.impact && !!issue.ticket.urgency
 
   return (
     <div className="flex flex-col gap-4">
@@ -180,6 +182,8 @@ export const IssueSidebar = ({ issue, meta, me, now, onDelete }: IssueSidebarPro
         id={`issue-${issue.id}-priority`}
         size="sm"
         label={t("priority")}
+        caption={priorityFromMatrix ? t("priorityFromMatrix") : undefined}
+        disabled={priorityFromMatrix}
         value={issue.priority ?? NONE}
         options={[
           { value: NONE, label: t("noPriority") },

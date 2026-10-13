@@ -7,6 +7,8 @@ export const BUILT_IN_VIEWS = [
   "mine",
   "team",
   "mentions",
+  "queue",
+  "approvals",
 ] as const
 export type BuiltInViewId = (typeof BUILT_IN_VIEWS)[number]
 
@@ -16,7 +18,7 @@ export type ViewIcon = (typeof VIEW_ICONS)[number]
 export const SEGMENTS = ["unread", "all", "open", "urgent", "progress", "review", "closed"] as const
 export type SegmentId = (typeof SEGMENTS)[number]
 
-export type ViewLayout = "overview" | "board" | "columns" | "split"
+export type ViewLayout = "overview" | "board" | "columns" | "split" | "queue"
 export type ColumnsBy = "status" | "priority"
 export type BoardId = "mine" | "team"
 
@@ -47,6 +49,9 @@ export const BUILT_IN_VIEW_DEFINITIONS: ViewDefinition[] = [
   { id: "mine", builtIn: "mine", layout: "board", fixed: "assignee:@me is:open", defaultQuery: "", board: "mine" },
   { id: "team", builtIn: "team", layout: "columns", fixed: "is:open", defaultQuery: "", segment: "open", board: "team", simple: true },
   { id: "mentions", builtIn: "mentions", layout: "split", fixed: "mentions:@me", defaultQuery: "", segment: "unread", simple: true },
+  // After the tracker's views, so their 1–4 shortcuts stay where they were.
+  { id: "queue", builtIn: "queue", layout: "queue", fixed: "", defaultQuery: "", simple: true },
+  { id: "approvals", builtIn: "approvals", layout: "split", fixed: "approval:@me", defaultQuery: "", simple: true },
 ]
 
 export type CustomViewLayout = "status" | "priority" | "split"

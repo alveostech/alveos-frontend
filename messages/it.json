@@ -139,7 +139,9 @@
       "team": "Team",
       "mentions": "Menzioni",
       "new": "Nuova vista",
-      "edit": "Modifica la vista {name}"
+      "edit": "Modifica la vista {name}",
+      "queue": "Coda",
+      "approvals": "Da approvare"
     },
     "actions": {
       "layout": "Layout",
@@ -257,7 +259,9 @@
         "progress": "Nessuna segnalazione in corso.",
         "review": "Nessuna segnalazione in review.",
         "closed": "Nessuna segnalazione chiusa."
-      }
+      },
+      "approvalsDescription": "Richieste in attesa della tua decisione",
+      "emptyApprovals": "Nessuna richiesta attende la tua approvazione."
     },
     "palette": {
       "view": "Vista",
@@ -1150,7 +1154,8 @@
       "newLabel": "Nuova etichetta",
       "newLabelPlaceholder": "+ nuova etichetta e Invio",
       "createdOn": "Creata il {date} da {name}",
-      "delete": "Elimina segnalazione"
+      "delete": "Elimina segnalazione",
+      "priorityFromMatrix": "Calcolata da impatto × urgenza"
     },
     "activity": {
       "label": "Attività",
@@ -1183,7 +1188,40 @@
       "dropRemoved": "<b>{actor}</b> l'ha tolta dal drop",
       "taskDone": "<b>{actor}</b> ha completato “{text}”",
       "tasksAdded": "<b>{actor}</b> ha aggiunto {count, plural, one {# attività} other {# attività}}",
-      "template": "<b>{actor}</b> ha applicato il modello {template}"
+      "template": "<b>{actor}</b> ha applicato il modello {template}",
+      "note": "«{note}»",
+      "stage": "<b>{actor}</b> ha spostato il ticket in {stage}",
+      "stageWaiting": "<b>{actor}</b> ha messo il ticket in attesa: {reason}",
+      "approvalStarted": "<b>{actor}</b> lo ha inviato in approvazione con la regola «{rule}»",
+      "approvalRestarted": "<b>{actor}</b> ha fatto ripartire l'approvazione «{rule}» dal livello 1 (giro {round})",
+      "approvalDecision": {
+        "approved": "<b>{actor}</b> ha approvato il livello {level} · {channel}",
+        "rejected": "<b>{actor}</b> ha rifiutato la richiesta al livello {level} · {channel}",
+        "changes_requested": "<b>{actor}</b> ha chiesto modifiche al livello {level} · {channel}"
+      },
+      "approvalDecisionFor": {
+        "approved": "<b>{actor}</b> ha approvato il livello {level} per conto di {name} · {channel}",
+        "rejected": "<b>{actor}</b> ha rifiutato la richiesta al livello {level} per conto di {name} · {channel}",
+        "changes_requested": "<b>{actor}</b> ha chiesto modifiche al livello {level} per conto di {name} · {channel}"
+      },
+      "approvalInvalidated": "<b>{actor}</b> ha annullato le approvazioni già date: è cambiato il campo {field}",
+      "approvalReminder": "<b>{actor}</b> ha sollecitato {names} per il livello {level}",
+      "approvalEscalated": "<b>{actor}</b> ha passato il livello {level} a {names}",
+      "approvalAutoApproved": "<b>{actor}</b> ha approvato in automatico il livello {level}: nessuna risposta in tempo",
+      "group": "<b>{actor}</b> lo ha trasferito al gruppo {group}",
+      "groupRouted": "<b>{actor}</b> lo ha smistato al gruppo {group}",
+      "ticketField": "<b>{actor}</b> ha impostato {field}: {value}",
+      "ticketFieldCleared": "<b>{actor}</b> ha svuotato il campo {field}",
+      "slaWarning": "<b>{actor}</b> ha segnalato lo SLA a rischio: {metric}",
+      "slaBreached": "<b>{actor}</b> ha registrato una violazione dello SLA: {metric}",
+      "linked": "<b>{actor}</b> ha collegato #{id}"
+    },
+    "flow": "Flusso del ticket",
+    "closeBlocked": "Ci sono approvazioni in sospeso: il ticket non si può ancora chiudere.",
+    "commentKind": {
+      "label": "Chi vede questo commento",
+      "internal": "Nota interna",
+      "public": "Risposta al richiedente"
     }
   },
   "newIssueModal": {
@@ -1486,5 +1524,270 @@
       "title": "Qualcosa è andato storto",
       "body": "Non è stato possibile verificare la richiesta. Controlla la connessione e ricarica la pagina."
     }
+  },
+  "ticket": {
+    "system": "Alveos",
+    "duration": {
+      "minutes": "{minutes} min",
+      "hours": "{hours} h {minutes} min"
+    },
+    "stage": {
+      "new": "Nuovo",
+      "triage": "Triage",
+      "approval": "In approvazione",
+      "in_progress": "In lavorazione",
+      "waiting": "In attesa",
+      "resolved": "Risolto",
+      "closed": "Chiuso",
+      "rejected": "Rifiutato"
+    },
+    "type": {
+      "incident": "Incident",
+      "service_request": "Richiesta di servizio",
+      "change": "Change",
+      "problem": "Problem"
+    },
+    "waitReason": {
+      "customer": "in attesa del cliente",
+      "vendor": "in attesa di un fornitore",
+      "planned_change": "in attesa di un change pianificato",
+      "requester": "il richiedente deve fare delle modifiche"
+    },
+    "level": {
+      "high": "Alto",
+      "medium": "Medio",
+      "low": "Basso"
+    },
+    "outcome": {
+      "approved": "Approvato",
+      "rejected": "Rifiutato",
+      "changes_requested": "Modifiche richieste"
+    },
+    "channel": {
+      "web": "web",
+      "email": "email",
+      "mobile": "mobile"
+    },
+    "fieldName": {
+      "type": "tipo",
+      "category": "categoria",
+      "department": "reparto",
+      "impact": "impatto",
+      "urgency": "urgenza",
+      "amount": "importo"
+    },
+    "blocked": {
+      "noTransition": "il workflow non prevede questo passaggio",
+      "actor": "il tuo ruolo su questo ticket non lo consente",
+      "approvalRuleApplies": "nessuna regola di approvazione si applica a questo ticket",
+      "noApprovalRule": "si applica una regola di approvazione, quindi va prima approvato",
+      "triageComplete": "imposta prima categoria, priorità e gruppo",
+      "approvalApproved": "l'approvazione non è completa",
+      "approvalRejected": "nessun approvatore lo ha rifiutato",
+      "approvalChangesRequested": "nessun approvatore ha chiesto modifiche",
+      "waitingOnRequester": "non è in attesa del richiedente",
+      "notWaitingOnRequester": "è in attesa del richiedente, che deve reinviarlo",
+      "withinReopenWindow": "il tempo per riaprirlo è scaduto",
+      "noPendingApproval": "ci sono ancora approvazioni in sospeso",
+      "missingWaitReason": "scegli un motivo",
+      "invalidWaitReason": "solo un approvatore può rimandarlo al richiedente",
+      "missingResolution": "aggiungi la nota di risoluzione e la categoria di chiusura",
+      "missingNote": "aggiungi una nota",
+      "notApprover": "non sei tra gli approvatori di questo livello",
+      "selfApproval": "non puoi approvare una tua richiesta",
+      "alreadyDecided": "questa decisione è già stata data",
+      "approvalNotPending": "non c'è nessuna approvazione in sospeso",
+      "fieldLocked": "questo campo non si può cambiare dopo il triage"
+    },
+    "progress": {
+      "label": "Avanzamento del ticket",
+      "done": "completato",
+      "waiting": "In attesa: {reason}",
+      "rejected": "Rifiutato da un approvatore."
+    },
+    "actions": {
+      "label": "Prossimi passi",
+      "move": {
+        "startTriage": "Avvia il triage",
+        "sendForApproval": "Invia in approvazione",
+        "startWork": "Avvia la lavorazione",
+        "hold": "Metti in attesa",
+        "resume": "Riprendi la lavorazione",
+        "resubmit": "Reinvia in approvazione",
+        "resolve": "Risolvi",
+        "reopen": "Riapri",
+        "confirmClose": "Conferma e chiudi"
+      },
+      "followUp": "Apri un nuovo ticket collegato",
+      "hint": {
+        "approval": "In attesa degli approvatori. Il ticket prosegue da solo appena decidono.",
+        "rejected": "La richiesta è stata rifiutata. Se serve ancora, aprine una nuova.",
+        "closed": "Un ticket chiuso non si riapre: apri un nuovo ticket collegato a questo."
+      },
+      "blocked": "{action}: {reason}",
+      "holdTitle": "Metti #{id} in attesa",
+      "holdDescription": "L'attesa del cliente ferma il timer di risoluzione; gli altri motivi no.",
+      "resolveTitle": "Risolvi #{id}",
+      "resolveDescription": "Il richiedente può confermare o riaprire; altrimenti si chiude da solo.",
+      "cancel": "Annulla",
+      "reason": "Motivo",
+      "note": "Nota",
+      "closureCategory": "Categoria di chiusura",
+      "closureCategoryRequired": "Scegli una categoria di chiusura",
+      "resolutionNote": "Nota di risoluzione",
+      "resolutionNoteRequired": "Scrivi come è stato risolto"
+    },
+    "approvals": {
+      "title": "Approvazioni",
+      "ruleRound": "{rule} · giro {round}",
+      "delegate": "Delega le mie approvazioni",
+      "level": "Livello {number} · {name}",
+      "levelStatus": {
+        "waiting": "Non iniziato",
+        "pending": "In attesa di decisione",
+        "approved": "Approvato",
+        "rejected": "Rifiutato",
+        "changes_requested": "Modifiche richieste"
+      },
+      "progress": "{given} di {needed} approvazioni",
+      "policy": {
+        "all": "devono approvare tutti",
+        "any": "basta un'approvazione",
+        "quorum": "devono approvare {needed} su {total}"
+      },
+      "decided": "{time} · {channel}",
+      "asked": "richiesta inviata {time}",
+      "decidedBy": "Ha deciso {name} per suo conto",
+      "delegatedTo": "Delegato a {name} fino al {until}",
+      "quote": "«{note}»",
+      "autoApproved": "Approvato in automatico: nessuna risposta in tempo.",
+      "escalatedTo": "Passato a {names}",
+      "nextReminder": "Prossimo sollecito {time}",
+      "escalatesAt": "Escalation {time}",
+      "autoApprovesAt": "Approvazione automatica {time}",
+      "remindNow": "Invia sollecito ora",
+      "invalidation": "Se cambi {fields}, le approvazioni già date decadono e la catena riparte dal livello 1.",
+      "yourDecision": "La tua decisione",
+      "onBehalfOf": "Decidi per conto di {name}",
+      "openLink": "Apri la pagina mobile",
+      "selfApproval": "Hai aperto tu questa richiesta, quindi non puoi approvarla.",
+      "note": "Nota",
+      "noteCaption": "Obbligatoria per rifiutare o chiedere modifiche",
+      "noteRequired": "Aggiungi una nota per rifiutare o chiedere modifiche",
+      "failed": "La decisione non è stata registrata. Ricarica la pagina e riprova.",
+      "approve": "Approva",
+      "requestChanges": "Richiedi modifiche",
+      "reject": "Rifiuta"
+    },
+    "delegation": {
+      "title": "Delega le mie approvazioni",
+      "description": "Per la durata della delega, la persona scelta decide per tuo conto. Ogni decisione registra entrambi i nomi.",
+      "close": "Chiudi",
+      "save": "Aggiungi delega",
+      "to": "Delega a",
+      "toRequired": "Scegli una persona",
+      "from": "Dal",
+      "until": "Al",
+      "endBeforeStart": "La data di fine viene prima dell'inizio",
+      "current": "Le tue deleghe",
+      "entry": "{name}, {from} – {until}",
+      "remove": "Rimuovi la delega a {name}"
+    },
+    "sla": {
+      "title": "SLA",
+      "calendar": "Calendario di {site}, solo orario lavorativo",
+      "none": "Nessuno SLA finché non c'è una priorità",
+      "metric": {
+        "first_response": "Prima risposta",
+        "resolution": "Risoluzione"
+      },
+      "dueIn": "Scade tra {duration}",
+      "breachedBy": "Violato da {duration}",
+      "paused": "In pausa",
+      "met": "Rispettato in {duration}",
+      "missed": "Mancato di {duration}",
+      "approvals": "{given} di {needed} approvazioni",
+      "target": "Obiettivo {target}",
+      "targetDeadline": "Obiettivo {target} · scadenza {deadline}"
+    },
+    "fields": {
+      "title": "Ticket",
+      "requester": "Richiedente",
+      "workflow": "Workflow",
+      "workflowValue": "{type} · v{version}",
+      "transfers": "Trasferimenti tra gruppi",
+      "type": "Tipo",
+      "typeLocked": "Il tipo è definitivo una volta finito il triage",
+      "category": "Categoria",
+      "department": "Reparto",
+      "group": "Gruppo",
+      "impact": "Impatto",
+      "urgency": "Urgenza",
+      "amount": "Importo (€)",
+      "notSet": "Non impostato",
+      "resolution": "Risoluzione",
+      "linked": "Ticket collegati",
+      "transferTitle": "Trasferisci a {group}",
+      "transferDescription": "La nota finisce nello storico del ticket e il trasferimento viene contato.",
+      "cancel": "Annulla",
+      "transferConfirm": "Trasferisci",
+      "transferNote": "Perché viene trasferito?",
+      "transferNoteRequired": "Scrivi perché il ticket viene trasferito"
+    },
+    "queue": {
+      "stats": {
+        "open": "Aperti",
+        "awaitingApproval": "In attesa di approvazione",
+        "slaAtRisk": "SLA a rischio",
+        "breachedToday": "SLA violati oggi"
+      },
+      "filters": {
+        "label": "Filtra la coda",
+        "stage": "Stato",
+        "openStages": "Tutti gli aperti",
+        "allStages": "Tutti gli stati",
+        "type": "Tipo",
+        "allTypes": "Tutti i tipi",
+        "priority": "Priorità",
+        "allPriorities": "Tutte le priorità",
+        "assignee": "Assegnatario",
+        "anyone": "Chiunque"
+      },
+      "columns": {
+        "id": "ID",
+        "subject": "Oggetto",
+        "type": "Tipo",
+        "priority": "Priorità",
+        "stage": "Stato",
+        "assignee": "Assegnatario",
+        "sla": "SLA"
+      },
+      "noPriority": "Nessuna priorità",
+      "unassigned": "Non assegnato",
+      "empty": "Nessun ticket corrisponde a questi filtri."
+    }
+  },
+  "approvalPage": {
+    "title": "Richiesta di approvazione",
+    "done": {
+      "approved": "Approvata. Grazie, la richiesta prosegue.",
+      "rejected": "Rifiutata. Il richiedente vedrà la tua motivazione.",
+      "changes_requested": "Rimandata al richiedente con la tua nota."
+    },
+    "invalid": {
+      "unknown": "Questo link non è valido. Apri la richiesta dall'app.",
+      "used": "Questo link è già stato usato. Ogni link funziona una volta sola.",
+      "expired": "Questo link è scaduto. Apri la richiesta dall'app."
+    },
+    "notNeeded": "Questa richiesta non ha più bisogno della tua decisione.",
+    "requester": "Richiedente",
+    "amount": "Importo",
+    "yourRole": "Approvi come",
+    "roleFor": "{level}, per conto di {name}",
+    "given": "Approvazioni già date",
+    "noneGiven": "Sei la prima persona a decidere.",
+    "givenAt": "{level} · {time}",
+    "expires": "Questo link funziona una volta sola e scade il {date}.",
+    "openTicket": "Apri il ticket completo"
   }
 }

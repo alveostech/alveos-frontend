@@ -3,7 +3,7 @@
 import type { ReactNode } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import { parseDay } from "@/app/_lib/issues/query"
-import type { Issue, IssueEvent } from "@/app/_lib/issues/types"
+import { SYSTEM_ACTOR, type Issue, type IssueEvent, type TicketLevel, type TicketType } from "@/app/_lib/issues/types"
 import { RichText } from "./RichText"
 
 type IssueTimelineProps = {
@@ -20,6 +20,8 @@ export const IssueTimeline = ({ issue, issues, me, now, onOpenIssue }: IssueTime
   const tStatus = useTranslations("issueFields.status")
   const tPriority = useTranslations("issueFields.priority")
   const tTemplate = useTranslations("issueTemplates")
+  const tTicket = useTranslations("ticket")
+  const tKind = useTranslations("issueDetail.commentKind")
   const format = useFormatter()
   const day = (value: string) => format.dateTime(parseDay(value), { day: "numeric", month: "short" })
 
@@ -69,8 +71,55 @@ export const IssueTimeline = ({ issue, issues, me, now, onOpenIssue }: IssueTime
         return say("tasksAdded", { count: event.count })
       case "template":
         return say("template", { template: tTemplate(`${event.template}.name`) })
+      case "stage":
+        return event.to === "waiting" && event.reason
+          ? say("stageWaiting", { reason: tTicket(`waitReason.${event.reason}`) })
+          : say("stage", { stage: tTicket(`stage.${event.to}`) })
+      case "approvalStarted":
+        return event.round > 1
+          ? say("approvalRestarted", { rule: event.rule, round: event.round })
+          : say("approvalStarted", { rule: event.rule })
+      case "approvalDecision": {
+        const values = { level: event.level + 1, channel: tTicket(`channel.${event.channel}`) }
+        return event.onBehalfOf
+          ? say(`approvalDecisionFor.${event.outcome}`, { ...values, name: event.onBehalfOf })
+          : say(`approvalDecision.${event.outcome}`, values)
+      }
+      case "approvalInvalidated":
+        return say("approvalInvalidated", { field: tTicket(`fieldName.${event.field}`) })
+      case "approvalReminder":
+        return say("approvalReminder", { level: event.level + 1, names: format.list(event.names) })
+      case "approvalEscalated":
+        return say("approvalEscalated", { level: event.level + 1, names: format.list(event.names) })
+      case "approvalAutoApproved":
+        return say("approvalAutoApproved", { level: event.level + 1 })
+      case "group":
+        return event.note ? say("group", { group: event.to }) : say("groupRouted", { group: event.to })
+      case "ticketField": {
+        const field = tTicket(`fieldName.${event.field}`)
+        if (event.value === null) {
+          return say("ticketFieldCleared", { field })
+        }
+        const value =
+          event.field === "type"
+            ? tTicket(`type.${event.value as TicketType}`)
+            : event.field === "impact" || event.field === "urgency"
+              ? tTicket(`level.${event.value as TicketLevel}`)
+              : event.value
+        return say("ticketField", { field, value })
+      }
+      case "slaWarning":
+        return say("slaWarning", { metric: tTicket(`sla.metric.${event.metric}`) })
+      case "slaBreached":
+        return say("slaBreached", { metric: tTicket(`sla.metric.${event.metric}`) })
+      case "linked":
+        return say("linked", { id: event.id })
     }
   }
+
+  /** What was written along with a move: the reason for a hold, a rejection, a transfer. */
+  const noteOf = (event: IssueEvent) =>
+    (event.type === "stage" || event.type === "group" || event.type === "approvalDecision") && event.note ? event.note : null
 
   const entries = [...issue.activity].sort((a, b) => a.at - b.at)
 
@@ -90,6 +139,11 @@ export const IssueTimeline = ({ issue, issues, me, now, onOpenIssue }: IssueTime
                 <div className="flex items-center gap-2 rounded-t-lg border-b border-black/8 bg-zinc-50 px-3 py-1.5 text-xs dark:border-white/[.145] dark:bg-white/[.03]">
                   <span className="font-semibold text-black dark:text-zinc-50">{entry.who}</span>
                   {when}
+                  {entry.internal !== undefined && (
+                    <span className="ml-auto font-medium text-zinc-600 dark:text-zinc-400">
+                      {tKind(entry.internal ? "internal" : "public")}
+                    </span>
+                  )}
                 </div>
                 <p className="px-3 py-2 text-sm whitespace-pre-wrap text-black dark:text-zinc-100">
                   <RichText text={entry.text} me={me} issues={issues} onOpenIssue={onOpenIssue} />
@@ -101,8 +155,11 @@ export const IssueTimeline = ({ issue, issues, me, now, onOpenIssue }: IssueTime
         return (
           <li key={entry.id} className="relative py-1.5 text-sm text-zinc-600 dark:text-zinc-400">
             <span aria-hidden="true" className="absolute top-3 -left-[27px] size-2.5 rounded-full border-2 border-black/20 bg-white dark:border-white/30 dark:bg-zinc-950" />
-            {describe(entry.event, entry.who)}{" "}
+            {describe(entry.event, entry.who === SYSTEM_ACTOR ? tTicket("system") : entry.who)}{" "}
             {when}
+            {noteOf(entry.event) && (
+              <span className="mt-0.5 block text-zinc-700 dark:text-zinc-300">{t("note", { note: noteOf(entry.event) ?? "" })}</span>
+            )}
           </li>
         )
       })}

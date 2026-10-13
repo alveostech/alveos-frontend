@@ -139,7 +139,9 @@
       "team": "Team",
       "mentions": "Erwähnungen",
       "new": "Neue Ansicht",
-      "edit": "Ansicht {name} bearbeiten"
+      "edit": "Ansicht {name} bearbeiten",
+      "queue": "Warteschlange",
+      "approvals": "Zu genehmigen"
     },
     "actions": {
       "layout": "Layout",
@@ -257,7 +259,9 @@
         "progress": "Keine Probleme in Arbeit.",
         "review": "Keine Probleme im Review.",
         "closed": "Keine geschlossenen Probleme."
-      }
+      },
+      "approvalsDescription": "Anfragen, die auf deine Entscheidung warten",
+      "emptyApprovals": "Nichts wartet auf deine Genehmigung."
     },
     "palette": {
       "view": "Ansicht",
@@ -1150,7 +1154,8 @@
       "newLabel": "Neues Label",
       "newLabelPlaceholder": "+ neues Label, dann Enter",
       "createdOn": "Erstellt am {date} von {name}",
-      "delete": "Problem löschen"
+      "delete": "Problem löschen",
+      "priorityFromMatrix": "Ergibt sich aus Auswirkung × Dringlichkeit"
     },
     "activity": {
       "label": "Aktivität",
@@ -1183,7 +1188,40 @@
       "dropRemoved": "<b>{actor}</b> hat es aus dem Drop genommen",
       "taskDone": "<b>{actor}</b> hat „{text}“ erledigt",
       "tasksAdded": "<b>{actor}</b> hat {count, plural, one {# Aufgabe} other {# Aufgaben}} hinzugefügt",
-      "template": "<b>{actor}</b> hat die Vorlage {template} angewendet"
+      "template": "<b>{actor}</b> hat die Vorlage {template} angewendet",
+      "note": "„{note}“",
+      "stage": "<b>{actor}</b> hat das Ticket nach {stage} verschoben",
+      "stageWaiting": "<b>{actor}</b> hat das Ticket pausiert: {reason}",
+      "approvalStarted": "<b>{actor}</b> hat es nach der Regel „{rule}“ zur Genehmigung geschickt",
+      "approvalRestarted": "<b>{actor}</b> hat die Genehmigung „{rule}“ ab Stufe 1 neu gestartet (Runde {round})",
+      "approvalDecision": {
+        "approved": "<b>{actor}</b> hat Stufe {level} genehmigt · {channel}",
+        "rejected": "<b>{actor}</b> hat die Anfrage auf Stufe {level} abgelehnt · {channel}",
+        "changes_requested": "<b>{actor}</b> hat auf Stufe {level} Änderungen verlangt · {channel}"
+      },
+      "approvalDecisionFor": {
+        "approved": "<b>{actor}</b> hat Stufe {level} im Namen von {name} genehmigt · {channel}",
+        "rejected": "<b>{actor}</b> hat die Anfrage auf Stufe {level} im Namen von {name} abgelehnt · {channel}",
+        "changes_requested": "<b>{actor}</b> hat auf Stufe {level} im Namen von {name} Änderungen verlangt · {channel}"
+      },
+      "approvalInvalidated": "<b>{actor}</b> hat die erteilten Genehmigungen aufgehoben: Feld {field} wurde geändert",
+      "approvalReminder": "<b>{actor}</b> hat {names} an Stufe {level} erinnert",
+      "approvalEscalated": "<b>{actor}</b> hat Stufe {level} an {names} eskaliert",
+      "approvalAutoApproved": "<b>{actor}</b> hat Stufe {level} automatisch genehmigt: keine Antwort in der Frist",
+      "group": "<b>{actor}</b> hat es an die Gruppe {group} übergeben",
+      "groupRouted": "<b>{actor}</b> hat es der Gruppe {group} zugeteilt",
+      "ticketField": "<b>{actor}</b> hat {field} gesetzt: {value}",
+      "ticketFieldCleared": "<b>{actor}</b> hat das Feld {field} geleert",
+      "slaWarning": "<b>{actor}</b> hat das SLA als gefährdet markiert: {metric}",
+      "slaBreached": "<b>{actor}</b> hat eine SLA-Verletzung vermerkt: {metric}",
+      "linked": "<b>{actor}</b> hat #{id} verknüpft"
+    },
+    "flow": "Ticket-Ablauf",
+    "closeBlocked": "Genehmigungen stehen noch aus: Das Ticket kann noch nicht geschlossen werden.",
+    "commentKind": {
+      "label": "Wer diesen Kommentar sieht",
+      "internal": "Interne Notiz",
+      "public": "Antwort an die anfragende Person"
     }
   },
   "newIssueModal": {
@@ -1486,5 +1524,270 @@
       "title": "Etwas ist schiefgelaufen",
       "body": "Die Anfrage konnte nicht geprüft werden. Prüfe deine Verbindung und lade die Seite neu."
     }
+  },
+  "ticket": {
+    "system": "Alveos",
+    "duration": {
+      "minutes": "{minutes} Min.",
+      "hours": "{hours} Std. {minutes} Min."
+    },
+    "stage": {
+      "new": "Neu",
+      "triage": "Triage",
+      "approval": "In Genehmigung",
+      "in_progress": "In Bearbeitung",
+      "waiting": "Wartet",
+      "resolved": "Gelöst",
+      "closed": "Geschlossen",
+      "rejected": "Abgelehnt"
+    },
+    "type": {
+      "incident": "Incident",
+      "service_request": "Serviceanfrage",
+      "change": "Change",
+      "problem": "Problem"
+    },
+    "waitReason": {
+      "customer": "wartet auf den Kunden",
+      "vendor": "wartet auf einen Lieferanten",
+      "planned_change": "wartet auf einen geplanten Change",
+      "requester": "die anfragende Person muss etwas ändern"
+    },
+    "level": {
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig"
+    },
+    "outcome": {
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "changes_requested": "Änderungen verlangt"
+    },
+    "channel": {
+      "web": "Web",
+      "email": "E-Mail",
+      "mobile": "Mobil"
+    },
+    "fieldName": {
+      "type": "Typ",
+      "category": "Kategorie",
+      "department": "Abteilung",
+      "impact": "Auswirkung",
+      "urgency": "Dringlichkeit",
+      "amount": "Betrag"
+    },
+    "blocked": {
+      "noTransition": "der Workflow sieht diesen Schritt nicht vor",
+      "actor": "deine Rolle bei diesem Ticket erlaubt das nicht",
+      "approvalRuleApplies": "für dieses Ticket gilt keine Genehmigungsregel",
+      "noApprovalRule": "es gilt eine Genehmigungsregel, also braucht es zuerst die Genehmigung",
+      "triageComplete": "setze zuerst Kategorie, Priorität und Gruppe",
+      "approvalApproved": "die Genehmigung ist nicht abgeschlossen",
+      "approvalRejected": "niemand hat es abgelehnt",
+      "approvalChangesRequested": "niemand hat Änderungen verlangt",
+      "waitingOnRequester": "es wartet nicht auf die anfragende Person",
+      "notWaitingOnRequester": "es wartet auf die anfragende Person, die es erneut einreichen muss",
+      "withinReopenWindow": "die Frist zum Wiedereröffnen ist abgelaufen",
+      "noPendingApproval": "es stehen noch Genehmigungen aus",
+      "missingWaitReason": "wähle einen Grund",
+      "invalidWaitReason": "nur wer genehmigt, kann es an die anfragende Person zurückgeben",
+      "missingResolution": "ergänze Lösungsnotiz und Abschlusskategorie",
+      "missingNote": "ergänze eine Notiz",
+      "notApprover": "du genehmigst auf dieser Stufe nicht",
+      "selfApproval": "du kannst deine eigene Anfrage nicht genehmigen",
+      "alreadyDecided": "diese Entscheidung wurde schon getroffen",
+      "approvalNotPending": "es steht keine Genehmigung aus",
+      "fieldLocked": "dieses Feld lässt sich nach der Triage nicht mehr ändern"
+    },
+    "progress": {
+      "label": "Fortschritt des Tickets",
+      "done": "erledigt",
+      "waiting": "Pausiert: {reason}",
+      "rejected": "Bei der Genehmigung abgelehnt."
+    },
+    "actions": {
+      "label": "Nächste Schritte",
+      "move": {
+        "startTriage": "Triage starten",
+        "sendForApproval": "Zur Genehmigung schicken",
+        "startWork": "Bearbeitung starten",
+        "hold": "Pausieren",
+        "resume": "Bearbeitung fortsetzen",
+        "resubmit": "Erneut zur Genehmigung schicken",
+        "resolve": "Lösen",
+        "reopen": "Wieder öffnen",
+        "confirmClose": "Bestätigen und schließen"
+      },
+      "followUp": "Folgeticket öffnen",
+      "hint": {
+        "approval": "Wartet auf die Genehmigung. Das Ticket geht von selbst weiter, sobald entschieden ist.",
+        "rejected": "Die Anfrage wurde abgelehnt. Öffne eine neue, falls sie noch gebraucht wird.",
+        "closed": "Ein geschlossenes Ticket wird nicht wieder geöffnet: Öffne ein verknüpftes Folgeticket."
+      },
+      "blocked": "{action}: {reason}",
+      "holdTitle": "#{id} pausieren",
+      "holdDescription": "Warten auf den Kunden hält die Lösungszeit an; die anderen Gründe nicht.",
+      "resolveTitle": "#{id} lösen",
+      "resolveDescription": "Die anfragende Person kann bestätigen oder wieder öffnen; sonst schließt es sich von selbst.",
+      "cancel": "Abbrechen",
+      "reason": "Grund",
+      "note": "Notiz",
+      "closureCategory": "Abschlusskategorie",
+      "closureCategoryRequired": "Wähle eine Abschlusskategorie",
+      "resolutionNote": "Lösungsnotiz",
+      "resolutionNoteRequired": "Schreib, wie es gelöst wurde"
+    },
+    "approvals": {
+      "title": "Genehmigungen",
+      "ruleRound": "{rule} · Runde {round}",
+      "delegate": "Meine Genehmigungen delegieren",
+      "level": "Stufe {number} · {name}",
+      "levelStatus": {
+        "waiting": "Nicht begonnen",
+        "pending": "Wartet auf Entscheidung",
+        "approved": "Genehmigt",
+        "rejected": "Abgelehnt",
+        "changes_requested": "Änderungen verlangt"
+      },
+      "progress": "{given} von {needed} Genehmigungen",
+      "policy": {
+        "all": "alle müssen genehmigen",
+        "any": "eine Genehmigung genügt",
+        "quorum": "{needed} von {total} müssen genehmigen"
+      },
+      "decided": "{time} · {channel}",
+      "asked": "angefragt {time}",
+      "decidedBy": "Entschieden von {name} in Vertretung",
+      "delegatedTo": "Delegiert an {name} bis {until}",
+      "quote": "„{note}“",
+      "autoApproved": "Automatisch genehmigt: keine Antwort in der Frist.",
+      "escalatedTo": "Eskaliert an {names}",
+      "nextReminder": "Nächste Erinnerung {time}",
+      "escalatesAt": "Eskalation {time}",
+      "autoApprovesAt": "Automatische Genehmigung {time}",
+      "remindNow": "Jetzt erinnern",
+      "invalidation": "Wenn du {fields} änderst, verfallen die erteilten Genehmigungen und die Kette beginnt wieder bei Stufe 1.",
+      "yourDecision": "Deine Entscheidung",
+      "onBehalfOf": "Du entscheidest im Namen von {name}",
+      "openLink": "Mobile Seite öffnen",
+      "selfApproval": "Du hast diese Anfrage gestellt und kannst sie deshalb nicht genehmigen.",
+      "note": "Notiz",
+      "noteCaption": "Pflicht, um abzulehnen oder Änderungen zu verlangen",
+      "noteRequired": "Ergänze eine Notiz, um abzulehnen oder Änderungen zu verlangen",
+      "failed": "Die Entscheidung wurde nicht gespeichert. Lade die Seite neu und versuch es noch einmal.",
+      "approve": "Genehmigen",
+      "requestChanges": "Änderungen verlangen",
+      "reject": "Ablehnen"
+    },
+    "delegation": {
+      "title": "Meine Genehmigungen delegieren",
+      "description": "Solange die Delegation läuft, entscheidet die gewählte Person in deinem Namen. Jede Entscheidung hält beide Namen fest.",
+      "close": "Schließen",
+      "save": "Delegation hinzufügen",
+      "to": "Delegieren an",
+      "toRequired": "Wähle eine Person",
+      "from": "Von",
+      "until": "Bis",
+      "endBeforeStart": "Das Enddatum liegt vor dem Beginn",
+      "current": "Deine Delegationen",
+      "entry": "{name}, {from} – {until}",
+      "remove": "Delegation an {name} entfernen"
+    },
+    "sla": {
+      "title": "SLA",
+      "calendar": "Kalender {site}, nur Arbeitszeit",
+      "none": "Kein SLA, solange keine Priorität gesetzt ist",
+      "metric": {
+        "first_response": "Erste Antwort",
+        "resolution": "Lösung"
+      },
+      "dueIn": "Fällig in {duration}",
+      "breachedBy": "Seit {duration} verletzt",
+      "paused": "Pausiert",
+      "met": "Eingehalten in {duration}",
+      "missed": "Um {duration} verfehlt",
+      "approvals": "{given} von {needed} Genehmigungen",
+      "target": "Ziel {target}",
+      "targetDeadline": "Ziel {target} · Frist {deadline}"
+    },
+    "fields": {
+      "title": "Ticket",
+      "requester": "Angefragt von",
+      "workflow": "Workflow",
+      "workflowValue": "{type} · v{version}",
+      "transfers": "Gruppenwechsel",
+      "type": "Typ",
+      "typeLocked": "Der Typ steht fest, sobald die Triage vorbei ist",
+      "category": "Kategorie",
+      "department": "Abteilung",
+      "group": "Gruppe",
+      "impact": "Auswirkung",
+      "urgency": "Dringlichkeit",
+      "amount": "Betrag (€)",
+      "notSet": "Nicht gesetzt",
+      "resolution": "Lösung",
+      "linked": "Verknüpfte Tickets",
+      "transferTitle": "An {group} übergeben",
+      "transferDescription": "Die Notiz kommt in den Verlauf des Tickets, und die Übergabe wird gezählt.",
+      "cancel": "Abbrechen",
+      "transferConfirm": "Übergeben",
+      "transferNote": "Warum wird es übergeben?",
+      "transferNoteRequired": "Schreib, warum das Ticket übergeben wird"
+    },
+    "queue": {
+      "stats": {
+        "open": "Offen",
+        "awaitingApproval": "Warten auf Genehmigung",
+        "slaAtRisk": "SLA gefährdet",
+        "breachedToday": "SLA heute verletzt"
+      },
+      "filters": {
+        "label": "Warteschlange filtern",
+        "stage": "Status",
+        "openStages": "Alle offenen",
+        "allStages": "Alle Status",
+        "type": "Typ",
+        "allTypes": "Alle Typen",
+        "priority": "Priorität",
+        "allPriorities": "Alle Prioritäten",
+        "assignee": "Zugewiesen an",
+        "anyone": "Alle"
+      },
+      "columns": {
+        "id": "ID",
+        "subject": "Betreff",
+        "type": "Typ",
+        "priority": "Priorität",
+        "stage": "Status",
+        "assignee": "Zugewiesen an",
+        "sla": "SLA"
+      },
+      "noPriority": "Keine Priorität",
+      "unassigned": "Nicht zugewiesen",
+      "empty": "Kein Ticket passt zu diesen Filtern."
+    }
+  },
+  "approvalPage": {
+    "title": "Genehmigungsanfrage",
+    "done": {
+      "approved": "Genehmigt. Danke, die Anfrage geht weiter.",
+      "rejected": "Abgelehnt. Die anfragende Person sieht deine Begründung.",
+      "changes_requested": "Mit deiner Notiz an die anfragende Person zurückgegeben."
+    },
+    "invalid": {
+      "unknown": "Dieser Link ist nicht gültig. Öffne die Anfrage in der App.",
+      "used": "Dieser Link wurde schon benutzt. Jeder Link funktioniert einmal.",
+      "expired": "Dieser Link ist abgelaufen. Öffne die Anfrage in der App."
+    },
+    "notNeeded": "Diese Anfrage braucht deine Entscheidung nicht mehr.",
+    "requester": "Angefragt von",
+    "amount": "Betrag",
+    "yourRole": "Du genehmigst als",
+    "roleFor": "{level}, im Namen von {name}",
+    "given": "Bisherige Genehmigungen",
+    "noneGiven": "Du entscheidest als Erste oder Erster.",
+    "givenAt": "{level} · {time}",
+    "expires": "Dieser Link funktioniert einmal und läuft am {date} ab.",
+    "openTicket": "Ganzes Ticket öffnen"
   }
 }

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
-import { AtSign, Columns3, Keyboard, LayoutGrid, Pencil, Plus, Search, UserRound, Users, type LucideIcon } from "lucide-react"
+import { AtSign, Columns3, Inbox, Keyboard, LayoutGrid, Pencil, Plus, Search, Stamp, UserRound, Users, type LucideIcon } from "lucide-react"
 import { useNow, useTranslations } from "next-intl"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import { useSession } from "@/app/_providers/session-provider"
@@ -26,11 +26,12 @@ import { NewIssueModal, type NewIssueDraft } from "@/app/_components/new-issue-m
 import { ShortcutsModal } from "@/app/_components/shortcuts-modal/ShortcutsModal"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
-import { issuesStore, useIssuesState } from "@/app/_lib/issues/issues-store"
+import { issuesStore, ticketEnv, useIssuesState } from "@/app/_lib/issues/issues-store"
 import { latestMention } from "@/app/_lib/issues/mentions"
 import { MOCK_VIEWERS } from "@/app/_lib/issues/mock-data"
 import { prefsStore, useIssuePrefs } from "@/app/_lib/issues/prefs-store"
 import { defaultsFromQuery, filterIssues, type QueryContext } from "@/app/_lib/issues/query"
+import { awaitsDecisionFrom } from "@/app/_lib/issues/ticket-engine"
 import type { Issue, IssuePriority, IssueStatus } from "@/app/_lib/issues/types"
 import {
   BUILT_IN_VIEW_DEFINITIONS,
@@ -57,6 +58,7 @@ import { OpenedFooter, OverdueFooter, StatusFooter, UpdatedFooter } from "./_vie
 import { useLaneInfo } from "./_views/lanes"
 import { MentionFooter } from "./_views/MentionFooter"
 import { OverviewView } from "./_views/OverviewView"
+import { QueueView } from "./_views/QueueView"
 import { SplitView } from "./_views/SplitView"
 
 type DialogKind = "none" | "new" | "view" | "layout" | "palette" | "shortcuts"
@@ -69,6 +71,8 @@ const BUILT_IN_VIEW_ICONS: Record<BuiltInViewId, LucideIcon> = {
   mine: UserRound,
   team: Users,
   mentions: AtSign,
+  queue: Inbox,
+  approvals: Stamp,
 }
 
 const effectiveQuery = (view: ViewDefinition, query: string) => [view.fixed, query].join(" ").trim()
@@ -110,13 +114,24 @@ export const Issues = () => {
     }
   }, [me])
 
+  // The background job of the mock: reminders, escalations, SLA events, automatic closure.
+  useEffect(() => {
+    if (state.ready) {
+      issuesStore.tick(clock)
+    }
+  }, [clock, state.ready])
+
   const issues = state.issues
   const meta = state.meta
   // The clock ticks once a minute; never let it lag behind the latest edit,
   // or a change made seconds ago would read "in 12 seconds".
   const now = issues.reduce((latest, issue) => Math.max(latest, issue.updatedAt), clock)
   const stars = useMemo(() => new Set(prefs.stars), [prefs.stars])
-  const queryContext: QueryContext = { me, stars, currentDrop: meta.drops.current, now }
+  const awaitingMyApproval = useMemo(() => {
+    const env = ticketEnv(state, clock)
+    return new Set(state.issues.filter((issue) => awaitsDecisionFrom(issue, me, env)).map((issue) => issue.id))
+  }, [state, clock, me])
+  const queryContext: QueryContext = { me, stars, currentDrop: meta.drops.current, now, awaitingMyApproval }
 
   const views = [...BUILT_IN_VIEW_DEFINITIONS, ...prefs.customViews.map(customViewDefinition)]
   const view = views.find((item) => item.id === url.view) ?? views[0]
@@ -380,7 +395,7 @@ export const Issues = () => {
   const renderView = () => {
     if (splitIssues) {
       const lane = singleLane ? laneInfo(singleLane) : null
-      const Icon = view.icon ? VIEW_ICON_COMPONENTS[view.icon] : AtSign
+      const Icon = view.icon ? VIEW_ICON_COMPONENTS[view.icon] : view.builtIn ? BUILT_IN_VIEW_ICONS[view.builtIn] : AtSign
       return (
         <SplitView
           column={
@@ -395,8 +410,19 @@ export const Issues = () => {
                   id: view.id,
                   title: viewName(view),
                   icon: Icon,
-                  description: view.id === "mentions" ? t("split.mentionsDescription") : view.sortByDue ? t("split.byDue") : t("split.byUpdate"),
-                  emptyMessage: segment ? t(`split.empty.${segment}`) : t("split.emptyLane"),
+                  description:
+                    view.id === "mentions"
+                      ? t("split.mentionsDescription")
+                      : view.id === "approvals"
+                        ? t("split.approvalsDescription")
+                        : view.sortByDue
+                          ? t("split.byDue")
+                          : t("split.byUpdate"),
+                  emptyMessage: segment
+                    ? t(`split.empty.${segment}`)
+                    : view.id === "approvals"
+                      ? t("split.emptyApprovals")
+                      : t("split.emptyLane"),
                 }
           }
           issues={splitIssues}
@@ -419,6 +445,8 @@ export const Issues = () => {
     switch (view.layout) {
       case "overview":
         return <OverviewView issues={list} />
+      case "queue":
+        return <QueueView issues={list} />
       case "board":
       case "columns":
         return (
@@ -456,7 +484,7 @@ export const Issues = () => {
           value: item.id,
           label: viewName(item),
           icon: item.builtIn ? BUILT_IN_VIEW_ICONS[item.builtIn] : item.icon ? VIEW_ICON_COMPONENTS[item.icon] : undefined,
-          count: !state.ready || item.layout === "overview" ? undefined : item.id === "mentions" ? unreadCount : listFor(item, item.id === view.id ? query : item.defaultQuery).list.length,
+          count: !state.ready || item.layout === "overview" || item.layout === "queue" ? undefined : item.id === "mentions" ? unreadCount : listFor(item, item.id === view.id ? query : item.defaultQuery).list.length,
         }))}
       />
       {customView && (

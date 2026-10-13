@@ -139,7 +139,9 @@
       "team": "Team",
       "mentions": "Mentions",
       "new": "New view",
-      "edit": "Edit the view {name}"
+      "edit": "Edit the view {name}",
+      "queue": "Queue",
+      "approvals": "To approve"
     },
     "actions": {
       "layout": "Layout",
@@ -257,7 +259,9 @@
         "progress": "No issues in progress.",
         "review": "No issues in review.",
         "closed": "No closed issues."
-      }
+      },
+      "approvalsDescription": "Requests waiting for your decision",
+      "emptyApprovals": "Nothing is waiting for your approval."
     },
     "palette": {
       "view": "View",
@@ -1150,7 +1154,8 @@
       "newLabel": "New label",
       "newLabelPlaceholder": "+ new label, then Enter",
       "createdOn": "Created {date} by {name}",
-      "delete": "Delete issue"
+      "delete": "Delete issue",
+      "priorityFromMatrix": "Set by impact × urgency"
     },
     "activity": {
       "label": "Activity",
@@ -1183,7 +1188,40 @@
       "dropRemoved": "<b>{actor}</b> removed it from the drop",
       "taskDone": "<b>{actor}</b> completed “{text}”",
       "tasksAdded": "<b>{actor}</b> added {count, plural, one {# task} other {# tasks}}",
-      "template": "<b>{actor}</b> applied the {template} template"
+      "template": "<b>{actor}</b> applied the {template} template",
+      "note": "“{note}”",
+      "stage": "<b>{actor}</b> moved the ticket to {stage}",
+      "stageWaiting": "<b>{actor}</b> put the ticket on hold: {reason}",
+      "approvalStarted": "<b>{actor}</b> sent it for approval under “{rule}”",
+      "approvalRestarted": "<b>{actor}</b> restarted the approval under “{rule}” from level 1 (round {round})",
+      "approvalDecision": {
+        "approved": "<b>{actor}</b> approved level {level} · {channel}",
+        "rejected": "<b>{actor}</b> rejected the request at level {level} · {channel}",
+        "changes_requested": "<b>{actor}</b> asked for changes at level {level} · {channel}"
+      },
+      "approvalDecisionFor": {
+        "approved": "<b>{actor}</b> approved level {level} on behalf of {name} · {channel}",
+        "rejected": "<b>{actor}</b> rejected the request at level {level} on behalf of {name} · {channel}",
+        "changes_requested": "<b>{actor}</b> asked for changes at level {level} on behalf of {name} · {channel}"
+      },
+      "approvalInvalidated": "<b>{actor}</b> voided the approvals given: {field} changed",
+      "approvalReminder": "<b>{actor}</b> reminded {names} about level {level}",
+      "approvalEscalated": "<b>{actor}</b> escalated level {level} to {names}",
+      "approvalAutoApproved": "<b>{actor}</b> approved level {level} automatically: nobody answered in time",
+      "group": "<b>{actor}</b> moved it to the {group} group",
+      "groupRouted": "<b>{actor}</b> routed it to the {group} group",
+      "ticketField": "<b>{actor}</b> set {field} to {value}",
+      "ticketFieldCleared": "<b>{actor}</b> cleared {field}",
+      "slaWarning": "<b>{actor}</b> flagged the SLA as at risk: {metric}",
+      "slaBreached": "<b>{actor}</b> recorded an SLA breach: {metric}",
+      "linked": "<b>{actor}</b> linked #{id}"
+    },
+    "flow": "Ticket flow",
+    "closeBlocked": "Approvals are pending: the ticket can't be closed yet.",
+    "commentKind": {
+      "label": "Who sees this comment",
+      "internal": "Internal note",
+      "public": "Reply to requester"
     }
   },
   "newIssueModal": {
@@ -1484,7 +1522,272 @@
     },
     "error": {
       "title": "Something went wrong",
-      "body": "Couldn’t check the request. Check your connection and reload the page."
+      "body": "Couldn't check the request. Check your connection and reload the page."
     }
+  },
+  "ticket": {
+    "system": "Alveos",
+    "duration": {
+      "minutes": "{minutes} min",
+      "hours": "{hours} h {minutes} min"
+    },
+    "stage": {
+      "new": "New",
+      "triage": "Triage",
+      "approval": "In approval",
+      "in_progress": "In progress",
+      "waiting": "Waiting",
+      "resolved": "Resolved",
+      "closed": "Closed",
+      "rejected": "Rejected"
+    },
+    "type": {
+      "incident": "Incident",
+      "service_request": "Service request",
+      "change": "Change",
+      "problem": "Problem"
+    },
+    "waitReason": {
+      "customer": "waiting for the customer",
+      "vendor": "waiting for a vendor",
+      "planned_change": "waiting for a planned change",
+      "requester": "the requester has changes to make"
+    },
+    "level": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "outcome": {
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "changes_requested": "Changes requested"
+    },
+    "channel": {
+      "web": "web",
+      "email": "email",
+      "mobile": "mobile"
+    },
+    "fieldName": {
+      "type": "type",
+      "category": "category",
+      "department": "department",
+      "impact": "impact",
+      "urgency": "urgency",
+      "amount": "amount"
+    },
+    "blocked": {
+      "noTransition": "the workflow doesn't allow this move",
+      "actor": "your role on this ticket can't do it",
+      "approvalRuleApplies": "no approval rule applies to this ticket",
+      "noApprovalRule": "an approval rule applies, so it needs approval first",
+      "triageComplete": "set category, priority and group first",
+      "approvalApproved": "the approval isn't complete",
+      "approvalRejected": "no approver has rejected it",
+      "approvalChangesRequested": "no approver has asked for changes",
+      "waitingOnRequester": "it isn't waiting for the requester",
+      "notWaitingOnRequester": "it is waiting for the requester, who has to resubmit it",
+      "withinReopenWindow": "the time to reopen it has passed",
+      "noPendingApproval": "approvals are still pending",
+      "missingWaitReason": "choose a reason",
+      "invalidWaitReason": "only an approver can send it back to the requester",
+      "missingResolution": "add a resolution note and a closure category",
+      "missingNote": "add a note",
+      "notApprover": "you aren't an approver at this level",
+      "selfApproval": "you can't approve your own request",
+      "alreadyDecided": "this decision has already been given",
+      "approvalNotPending": "no approval is pending",
+      "fieldLocked": "this field can't change after triage"
+    },
+    "progress": {
+      "label": "Ticket progress",
+      "done": "done",
+      "waiting": "On hold: {reason}",
+      "rejected": "Rejected by an approver."
+    },
+    "actions": {
+      "label": "Next steps",
+      "move": {
+        "startTriage": "Start triage",
+        "sendForApproval": "Send for approval",
+        "startWork": "Start work",
+        "hold": "Put on hold",
+        "resume": "Resume work",
+        "resubmit": "Resubmit for approval",
+        "resolve": "Resolve",
+        "reopen": "Reopen",
+        "confirmClose": "Confirm and close"
+      },
+      "followUp": "Open a follow-up ticket",
+      "hint": {
+        "approval": "Waiting for the approvers. The ticket moves on by itself once they decide.",
+        "rejected": "The request was rejected. Open a new one if it is still needed.",
+        "closed": "A closed ticket can't be reopened: open a follow-up linked to this one."
+      },
+      "blocked": "{action}: {reason}",
+      "holdTitle": "Put #{id} on hold",
+      "holdDescription": "Waiting for the customer stops the resolution clock; the other reasons don't.",
+      "resolveTitle": "Resolve #{id}",
+      "resolveDescription": "The requester can confirm or reopen it; otherwise it closes by itself.",
+      "cancel": "Cancel",
+      "reason": "Reason",
+      "note": "Note",
+      "closureCategory": "Closure category",
+      "closureCategoryRequired": "Choose a closure category",
+      "resolutionNote": "Resolution note",
+      "resolutionNoteRequired": "Say how it was resolved"
+    },
+    "approvals": {
+      "title": "Approvals",
+      "ruleRound": "{rule} · round {round}",
+      "delegate": "Delegate my approvals",
+      "level": "Level {number} · {name}",
+      "levelStatus": {
+        "waiting": "Not started",
+        "pending": "Waiting for a decision",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "changes_requested": "Changes requested"
+      },
+      "progress": "{given} of {needed} approvals",
+      "policy": {
+        "all": "everyone must approve",
+        "any": "one approval is enough",
+        "quorum": "{needed} of {total} must approve"
+      },
+      "decided": "{time} · {channel}",
+      "asked": "asked {time}",
+      "decidedBy": "Decided by {name} on their behalf",
+      "delegatedTo": "Delegated to {name} until {until}",
+      "quote": "“{note}”",
+      "autoApproved": "Approved automatically: nobody answered in time.",
+      "escalatedTo": "Escalated to {names}",
+      "nextReminder": "Next reminder {time}",
+      "escalatesAt": "Escalates {time}",
+      "autoApprovesAt": "Approves automatically {time}",
+      "remindNow": "Send reminder now",
+      "invalidation": "Changing {fields} voids the approvals already given and restarts the chain from level 1.",
+      "yourDecision": "Your decision",
+      "onBehalfOf": "You decide on behalf of {name}",
+      "openLink": "Open the mobile page",
+      "selfApproval": "You opened this request, so you can't approve it.",
+      "note": "Note",
+      "noteCaption": "Required to reject or to ask for changes",
+      "noteRequired": "Add a note to reject or to ask for changes",
+      "failed": "The decision wasn't recorded. Reload the page and try again.",
+      "approve": "Approve",
+      "requestChanges": "Request changes",
+      "reject": "Reject"
+    },
+    "delegation": {
+      "title": "Delegate my approvals",
+      "description": "While the delegation lasts, your colleague can decide on your behalf. Every decision records both names.",
+      "close": "Close",
+      "save": "Add delegation",
+      "to": "Delegate to",
+      "toRequired": "Choose a colleague",
+      "from": "From",
+      "until": "Until",
+      "endBeforeStart": "The end date comes before the start",
+      "current": "Your delegations",
+      "entry": "{name}, {from} – {until}",
+      "remove": "Remove the delegation to {name}"
+    },
+    "sla": {
+      "title": "SLA",
+      "calendar": "{site} calendar, working hours only",
+      "none": "No SLA until the priority is set",
+      "metric": {
+        "first_response": "First response",
+        "resolution": "Resolution"
+      },
+      "dueIn": "Due in {duration}",
+      "breachedBy": "Breached by {duration}",
+      "paused": "Paused",
+      "met": "Met in {duration}",
+      "missed": "Missed by {duration}",
+      "approvals": "{given} of {needed} approvals",
+      "target": "Target {target}",
+      "targetDeadline": "Target {target} · deadline {deadline}"
+    },
+    "fields": {
+      "title": "Ticket",
+      "requester": "Requester",
+      "workflow": "Workflow",
+      "workflowValue": "{type} · v{version}",
+      "transfers": "Group transfers",
+      "type": "Type",
+      "typeLocked": "The type is settled once triage is over",
+      "category": "Category",
+      "department": "Department",
+      "group": "Group",
+      "impact": "Impact",
+      "urgency": "Urgency",
+      "amount": "Amount (€)",
+      "notSet": "Not set",
+      "resolution": "Resolution",
+      "linked": "Linked tickets",
+      "transferTitle": "Move to {group}",
+      "transferDescription": "The note goes into the ticket's history, and the transfer is counted.",
+      "cancel": "Cancel",
+      "transferConfirm": "Move ticket",
+      "transferNote": "Why is it moving?",
+      "transferNoteRequired": "Say why the ticket is moving"
+    },
+    "queue": {
+      "stats": {
+        "open": "Open",
+        "awaitingApproval": "Awaiting approval",
+        "slaAtRisk": "SLA at risk",
+        "breachedToday": "SLA breached today"
+      },
+      "filters": {
+        "label": "Filter the queue",
+        "stage": "Stage",
+        "openStages": "All open",
+        "allStages": "All stages",
+        "type": "Type",
+        "allTypes": "All types",
+        "priority": "Priority",
+        "allPriorities": "All priorities",
+        "assignee": "Assignee",
+        "anyone": "Anyone"
+      },
+      "columns": {
+        "id": "ID",
+        "subject": "Subject",
+        "type": "Type",
+        "priority": "Priority",
+        "stage": "Stage",
+        "assignee": "Assignee",
+        "sla": "SLA"
+      },
+      "noPriority": "No priority",
+      "unassigned": "Unassigned",
+      "empty": "No tickets match these filters."
+    }
+  },
+  "approvalPage": {
+    "title": "Approval request",
+    "done": {
+      "approved": "Approved. Thank you, the request moves on.",
+      "rejected": "Rejected. The requester will see your reason.",
+      "changes_requested": "Sent back to the requester with your note."
+    },
+    "invalid": {
+      "unknown": "This link isn't valid. Open the request from the app instead.",
+      "used": "This link has already been used. Each link works once.",
+      "expired": "This link has expired. Open the request from the app instead."
+    },
+    "notNeeded": "This request no longer needs your decision.",
+    "requester": "Requester",
+    "amount": "Amount",
+    "yourRole": "You approve as",
+    "roleFor": "{level}, on behalf of {name}",
+    "given": "Approvals so far",
+    "noneGiven": "You are the first to decide.",
+    "givenAt": "{level} · {time}",
+    "expires": "This link works once and expires on {date}.",
+    "openTicket": "Open the full ticket"
   }
 }

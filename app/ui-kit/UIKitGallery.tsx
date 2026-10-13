@@ -45,6 +45,8 @@ import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { DueChip, HoursChip, LabelChip, PriorityBadge, StatusBadge } from "@/app/_components/issue-card/IssueFields"
 import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { DEFAULT_TICKETING_CONFIG } from "@/app/_lib/issues/ticket-config"
+import { newTicketData } from "@/app/_lib/issues/ticket-engine"
 import type { Issue, IssueLabel } from "@/app/_lib/issues/types"
 
 // Fixed at load, so the gallery's cards render the same on every render.
@@ -82,6 +84,7 @@ const galleryIssue = (overrides: Partial<Issue>): Issue => ({
   closedAt: null,
   createdBy: "Ada Lovelace",
   activity: [],
+  ticket: newTicketData("incident", "Ada Lovelace", DEFAULT_TICKETING_CONFIG),
   ...overrides,
 })
 
