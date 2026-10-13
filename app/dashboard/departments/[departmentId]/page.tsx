@@ -12,6 +12,7 @@ import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_compone
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Button } from "@/app/_components/button/Button"
 import { Chip } from "@/app/_components/chip/Chip"
+import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
 import { Menu } from "@/app/_components/menu/Menu"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
@@ -173,13 +174,12 @@ const DepartmentMembersPage = () => {
       header: tMembers("columns.name"),
       sortable: true,
       accessor: (member) => (
-        <div className="flex flex-col">
-          <span className="flex items-center gap-2 font-medium text-black dark:text-zinc-50">
-            {member.name}
-            {member.id === currentUser?.id && <Chip>{t("you")}</Chip>}
-          </span>
-          <span className="text-xs text-zinc-500">{member.email}</span>
-        </div>
+        <UserIdentity
+          name={member.name}
+          email={member.email}
+          avatarColor={member.avatarColor}
+          badge={member.id === currentUser?.id && <Chip>{t("you")}</Chip>}
+        />
       ),
     },
     {

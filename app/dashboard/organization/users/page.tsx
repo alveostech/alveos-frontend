@@ -11,6 +11,7 @@ import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
 import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_components/table/Table"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
+import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
 import { Menu } from "@/app/_components/menu/Menu"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { ManageUserDrawer } from "@/app/_components/manage-user-drawer/ManageUserDrawer"
@@ -182,13 +183,12 @@ const OrganizationUsersPage = () => {
       header: tMembers("columns.name"),
       sortable: true,
       accessor: (user) => (
-        <div className="flex flex-col">
-          <span className="flex items-center gap-2 font-medium text-black dark:text-zinc-50">
-            {user.name}
-            {user.id === currentUser?.id && <Chip>{t("you")}</Chip>}
-          </span>
-          <span className="text-xs text-zinc-500">{user.email}</span>
-        </div>
+        <UserIdentity
+          name={user.name}
+          email={user.email}
+          avatarColor={user.avatarColor}
+          badge={user.id === currentUser?.id && <Chip>{t("you")}</Chip>}
+        />
       ),
     },
     {
