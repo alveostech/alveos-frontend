@@ -63,6 +63,8 @@ type Fixture = {
   updated: number
   author: string
   comments?: [who: string, daysAgo: number, text: string][]
+  /** Teammates looking at the issue right now. */
+  viewers?: string[]
   /** Help-desk side of the fixture; without it, one is derived from the status and labels. */
   ticket?: TicketFixture
 }
@@ -101,6 +103,7 @@ const reply = (hoursAgo: number, user: string): TicketStep => ({
 const TICKET_FIXTURES: Fixture[] = [
   {
     title: "Printer on the second floor is offline",
+    due: 3,
     body: "Nobody on the second floor can print since this morning.",
     status: "todo",
     created: 0.004,
@@ -110,6 +113,12 @@ const TICKET_FIXTURES: Fixture[] = [
   },
   {
     title: "Checkout returns 502 for customers in the EU",
+    assignees: ["Marco Pini", "Luca Bertoni", "Elena Guerra"],
+    effort: 6,
+    spent: 2,
+    due: 0,
+    tasks: [["Roll back the gateway config", true], ["Check the EU load balancer", false]],
+    viewers: ["Giulia Sarti"],
     body: "Started with the 14:00 deploy. Orders from the EU region fail at payment.",
     status: "progress",
     labels: ["bug", "backend"],
@@ -128,6 +137,10 @@ const TICKET_FIXTURES: Fixture[] = [
   },
   {
     title: "Shared mailbox stopped syncing on mobile",
+    effort: 3,
+    spent: 1,
+    due: 1,
+    viewers: ["Marco Pini", "Luca Bertoni"],
     body: "The support@ mailbox shows nothing newer than yesterday on phones. Desktop is fine.",
     status: "progress",
     assignees: [ME],
@@ -165,6 +178,9 @@ const TICKET_FIXTURES: Fixture[] = [
   },
   {
     title: "VPN access for the new contractor",
+    assignees: ["Giulia Sarti"],
+    effort: 1,
+    due: 2,
     body: "Contractor starting Monday on the billing migration. Needs VPN and read access to staging.",
     status: "todo",
     created: 0.25,
@@ -242,6 +258,7 @@ const FIXTURES: Fixture[] = [
   ...TICKET_FIXTURES,
   {
     title: "Ticket list freezes when a queue has more than 2,000 items",
+    viewers: ["Giulia Sarti", "Luca Bertoni"],
     body: "Scrolling the queue stutters and the tab eventually stops responding.\n\n**Steps**\n1. Open a queue with 2,000+ tickets\n2. Scroll quickly to the bottom\n\nWe probably need virtualisation. @marco can you take a look?",
     status: "progress",
     priority: "urgent",
@@ -262,6 +279,7 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "SSO login loops back to the sign-in page on Safari",
+    tasks: [["Reproduce on Safari 18", true], ["Fix the SameSite cookie", false]],
     body: "Safari blocks the third-party cookie set during the SAML callback.",
     status: "todo",
     priority: "urgent",
@@ -278,6 +296,7 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "Add bulk reassignment to the queue",
+    viewers: ["Giulia Sarti"],
     body: "Agents want to select several tickets and move them to another person in one go.",
     status: "todo",
     priority: "high",
@@ -292,6 +311,7 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "Webhook retries are not exponential",
+    viewers: ["Luca Bertoni"],
     body: "Retries fire every 5 seconds, which hammers customers' endpoints during an outage.",
     status: "review",
     priority: "high",
@@ -416,6 +436,8 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "SLA timer keeps running while the ticket waits for the customer",
+    spent: 3,
+    viewers: ["Marco Pini"],
     body: "Paused states should stop the SLA clock. @{me} this blocks the Enterprise renewal.",
     status: "todo",
     priority: "urgent",
@@ -430,6 +452,10 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "Keyboard shortcuts for the ticket view",
+    priority: "low",
+    assignees: ["Elena Guerra"],
+    effort: 5,
+    due: 12,
     status: "todo",
     labels: ["feature", "ux"],
     created: 0.6,
@@ -438,6 +464,8 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "Insights: first response time is wrong across midnight",
+    pending: [ME],
+    tasks: [["Reproduce across timezones", true], ["Store timestamps in UTC", false], ["Backfill the report", false]],
     status: "progress",
     priority: "high",
     labels: ["bug"],
@@ -477,6 +505,8 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "Canned responses in the reply editor",
+    pending: [ME],
+    viewers: ["Marco Pini", "Elena Guerra"],
     status: "todo",
     priority: "medium",
     labels: ["feature"],
@@ -489,6 +519,11 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "Mobile: sidebar covers the ticket content",
+    assignees: ["Giulia Sarti", "Luca Bertoni"],
+    effort: 4,
+    due: 1,
+    tasks: [["Reproduce on iPhone 15", true], ["Collapse the sidebar under 768px", false]],
+    viewers: ["Marco Pini"],
     status: "todo",
     priority: "high",
     labels: ["bug", "ux", "frontend"],
@@ -510,10 +545,12 @@ const FIXTURES: Fixture[] = [
   },
   {
     title: "Slow dashboard load for large organisations",
+    tasks: [["Profile the queries", true], ["Cache the widgets", true], ["Paginate the activity feed", false]],
+    viewers: ["Giulia Sarti", "Elena Guerra", "Luca Bertoni"],
     status: "review",
     priority: "urgent",
     labels: ["performance", "backend"],
-    assignees: ["Marco Pini"],
+    assignees: ["Marco Pini", "Elena Guerra", "Luca Bertoni"],
     effort: 10,
     spent: 14,
     due: 0,
@@ -741,7 +778,6 @@ export const seedIssues = (me: string, now: number, config: TicketingConfig = se
 }
 
 /** Teammates currently looking at an issue — a stand-in for live presence. */
-export const MOCK_VIEWERS: Record<number, string[]> = {
-  24: ["Marco Pini"],
-  4: ["Giulia Sarti", "Luca Bertoni"],
-}
+export const MOCK_VIEWERS: Record<number, string[]> = Object.fromEntries(
+  FIXTURES.flatMap((fixture, index) => (fixture.viewers ? [[FIXTURES.length - index, fixture.viewers]] : [])),
+)

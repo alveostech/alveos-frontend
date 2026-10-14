@@ -142,8 +142,7 @@
       "updated": "updated {time}",
       "updatedCreatedBy": "Updated {time} · created by {name}",
       "opened": "opened {time}",
-      "openedBy": "opened {time} by {name}",
-      "overdueSince": "overdue since {date}"
+      "openedBy": "opened {time} by {name}"
     },
     "lanes": {
       "approve": {
@@ -1040,7 +1039,16 @@
     "unstar": "Remove from favourites",
     "viewing": "{names} looking at it now",
     "checklist": "Checklist",
-    "checklistProgress": "{done}/{total}"
+    "checklistProgress": "{done}/{total}",
+    "assigned": "Assigned",
+    "unassigned": "Unassigned",
+    "timeTitle": "Hours spent / estimated",
+    "time": "{spent}/{estimate} h",
+    "dueTitle": "Due date",
+    "dueOverdue": "{count, plural, one {Overdue by # day} other {Overdue by # days}}",
+    "dueToday": "Due today",
+    "dueTomorrow": "Due tomorrow",
+    "dueOn": "Due {date}"
   },
   "issueBoard": {
     "dragColumn": "Drag to move the column",

@@ -142,8 +142,7 @@
       "updated": "aggiornata {time}",
       "updatedCreatedBy": "Aggiornata {time} · creata da {name}",
       "opened": "aperta {time}",
-      "openedBy": "aperta {time} da {name}",
-      "overdueSince": "scaduta il {date}"
+      "openedBy": "aperta {time} da {name}"
     },
     "lanes": {
       "approve": {
@@ -1040,7 +1039,16 @@
     "unstar": "Togli dai preferiti",
     "viewing": "{names} la sta guardando",
     "checklist": "Checklist",
-    "checklistProgress": "{done}/{total}"
+    "checklistProgress": "{done}/{total}",
+    "assigned": "Assegnatari",
+    "unassigned": "Nessun assegnatario",
+    "timeTitle": "Ore spese / stimate",
+    "time": "{spent}/{estimate} h",
+    "dueTitle": "Scadenza",
+    "dueOverdue": "{count, plural, one {Scaduta da # giorno} other {Scaduta da # giorni}}",
+    "dueToday": "Scade oggi",
+    "dueTomorrow": "Scade domani",
+    "dueOn": "Scade il {date}"
   },
   "issueBoard": {
     "dragColumn": "Trascina per spostare la colonna",

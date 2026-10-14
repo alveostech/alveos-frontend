@@ -17,7 +17,7 @@ export const MentionFooter = ({ issue }: { issue: Issue }) => {
   }
   const snippet = mention.text.replace(/\s+/g, " ").slice(0, 200)
   return (
-    <span className="line-clamp-2 min-w-0 leading-snug">
+    <span className="min-w-0 truncate">
       {t.rich("mention", {
         name: mention.who.split(" ")[0],
         time: format.relativeTime(mention.at, page.now),

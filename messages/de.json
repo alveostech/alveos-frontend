@@ -142,8 +142,7 @@
       "updated": "aktualisiert {time}",
       "updatedCreatedBy": "Aktualisiert {time} · erstellt von {name}",
       "opened": "eröffnet {time}",
-      "openedBy": "eröffnet {time} von {name}",
-      "overdueSince": "überfällig seit {date}"
+      "openedBy": "eröffnet {time} von {name}"
     },
     "lanes": {
       "approve": {
@@ -1040,7 +1039,16 @@
     "unstar": "Aus Favoriten entfernen",
     "viewing": "{names} sieht es sich gerade an",
     "checklist": "Checkliste",
-    "checklistProgress": "{done}/{total}"
+    "checklistProgress": "{done}/{total}",
+    "assigned": "Zugewiesen",
+    "unassigned": "Nicht zugewiesen",
+    "timeTitle": "Aufgewendete / geschätzte Stunden",
+    "time": "{spent}/{estimate} h",
+    "dueTitle": "Fälligkeit",
+    "dueOverdue": "{count, plural, one {Seit # Tag überfällig} other {Seit # Tagen überfällig}}",
+    "dueToday": "Heute fällig",
+    "dueTomorrow": "Morgen fällig",
+    "dueOn": "Fällig am {date}"
   },
   "issueBoard": {
     "dragColumn": "Ziehen, um die Spalte zu verschieben",

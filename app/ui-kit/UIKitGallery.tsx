@@ -207,7 +207,6 @@ export const UIKitGallery = () => {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
   const [switchOn, setSwitchOn] = useState(true)
-  const [starred, setStarred] = useState<number[]>([24])
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
@@ -721,16 +720,9 @@ export const UIKitGallery = () => {
             <IssueCard
               key={issue.id}
               issue={issue}
-              labels={GALLERY_LABELS}
               now={GALLERY_NOW}
-              starred={starred.includes(issue.id)}
-              onToggleStar={() =>
-                setStarred((current) =>
-                  current.includes(issue.id) ? current.filter((id) => id !== issue.id) : [...current, issue.id],
-                )
-              }
               onOpen={() => showToast(`Open #${issue.id}`)}
-              viewers={index === 0 ? ["Alan Turing"] : []}
+              viewers={[["Alan Turing", "Ada Lovelace"], ["Grace Hopper"], [], []][index] ?? []}
               footer={<StatusBadge status={issue.status} />}
               selected={index === 3}
             />
@@ -754,7 +746,7 @@ export const UIKitGallery = () => {
               canHide: true,
               emptyMessage: "Drag an issue here",
               children: GALLERY_ISSUES.slice(1, 3).map((issue) => (
-                <IssueCard key={issue.id} issue={issue} labels={GALLERY_LABELS} now={GALLERY_NOW} starred={false} onToggleStar={() => {}} onOpen={() => {}} draggable />
+                <IssueCard key={issue.id} issue={issue} now={GALLERY_NOW} onOpen={() => {}} draggable />
               )),
             },
             {
@@ -769,7 +761,7 @@ export const UIKitGallery = () => {
               canHide: true,
               emptyMessage: "Drag an issue here",
               children: GALLERY_ISSUES.slice(0, 1).map((issue) => (
-                <IssueCard key={issue.id} issue={issue} labels={GALLERY_LABELS} now={GALLERY_NOW} starred={false} onToggleStar={() => {}} onOpen={() => {}} draggable />
+                <IssueCard key={issue.id} issue={issue} now={GALLERY_NOW} onOpen={() => {}} draggable />
               )),
             },
             {

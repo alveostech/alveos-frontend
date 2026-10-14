@@ -142,8 +142,7 @@
       "updated": "actualizată {time}",
       "updatedCreatedBy": "Actualizată {time} · creată de {name}",
       "opened": "deschisă {time}",
-      "openedBy": "deschisă {time} de {name}",
-      "overdueSince": "întârziată din {date}"
+      "openedBy": "deschisă {time} de {name}"
     },
     "lanes": {
       "approve": {
@@ -1040,7 +1039,16 @@
     "unstar": "Scoate de la favorite",
     "viewing": "{names} se uită la ea acum",
     "checklist": "Listă de verificare",
-    "checklistProgress": "{done}/{total}"
+    "checklistProgress": "{done}/{total}",
+    "assigned": "Responsabili",
+    "unassigned": "Neasignat",
+    "timeTitle": "Ore lucrate / estimate",
+    "time": "{spent}/{estimate} h",
+    "dueTitle": "Termen",
+    "dueOverdue": "{count, plural, one {Întârziat cu # zi} few {Întârziat cu # zile} other {Întârziat cu # de zile}}",
+    "dueToday": "Scadent azi",
+    "dueTomorrow": "Scadent mâine",
+    "dueOn": "Scadent pe {date}"
   },
   "issueBoard": {
     "dragColumn": "Trage ca să muți coloana",

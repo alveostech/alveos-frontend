@@ -54,7 +54,7 @@ import { FilterPills } from "./FilterPills"
 import { IssuesPageProvider, type IssuesPageContextValue } from "./issues-context"
 import { IssuesToolbar } from "./IssuesToolbar"
 import { BoardView } from "./_views/BoardView"
-import { OpenedFooter, OverdueFooter, StatusFooter, UpdatedFooter } from "./_views/card-footers"
+import { OpenedFooter, StatusFooter, UpdatedFooter } from "./_views/card-footers"
 import { useLaneInfo } from "./_views/lanes"
 import { MentionFooter } from "./_views/MentionFooter"
 import { OverviewView } from "./_views/OverviewView"
@@ -388,7 +388,7 @@ export const Issues = () => {
       return <OpenedFooter issue={issue} />
     }
     if (singleLane === "_late") {
-      return <OverdueFooter issue={issue} />
+      return <UpdatedFooter issue={issue} />
     }
     return singleLane && !singleLane.startsWith("_") ? <UpdatedFooter issue={issue} withStatus={false} /> : <StatusFooter issue={issue} />
   }

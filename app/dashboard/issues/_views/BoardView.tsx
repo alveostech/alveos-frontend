@@ -23,7 +23,7 @@ import {
   type LaneId,
 } from "@/app/_lib/issues/views"
 import { PageIssueCard, useIssuesPage } from "../issues-context"
-import { OpenedFooter, OverdueFooter, StatusFooter, UpdatedByFooter, UpdatedFooter } from "./card-footers"
+import { OpenedFooter, StatusFooter, UpdatedByFooter, UpdatedFooter } from "./card-footers"
 import { useLaneInfo, usePriorityColumnInfo } from "./lanes"
 
 export type BoardMode = { kind: "lanes", board: BoardId } | { kind: "status" } | { kind: "priority" }
@@ -91,9 +91,8 @@ export const BoardView = ({ issues, mode, label, sortByDue = false }: BoardViewP
       case "_new":
         return <OpenedFooter issue={issue} />
       case "_approve":
-        return <UpdatedFooter issue={issue} />
       case "_late":
-        return <OverdueFooter issue={issue} />
+        return <UpdatedFooter issue={issue} />
       case "_urgent":
       case "_fav":
         return <StatusFooter issue={issue} />

@@ -33,18 +33,27 @@ export const STATUS_DOT_CLASSES: Record<IssueStatus, string> = {
   done: "bg-emerald-600 dark:bg-emerald-400",
 }
 
-export const PRIORITY_TONES: Record<IssuePriority, StatusDotTone> = {
-  urgent: "danger",
-  high: "warning",
-  medium: "accent",
-  low: "success",
+/** Solid priority colour (tokens in `globals.css`), for dots, chips and column headers. */
+export const PRIORITY_DOT_CLASSES: Record<IssuePriority, string> = {
+  urgent: "bg-priority-urgent",
+  high: "bg-priority-high",
+  medium: "bg-priority-medium",
+  low: "bg-priority-low",
 }
 
-export const PRIORITY_DOT_CLASSES: Record<IssuePriority, string> = {
-  urgent: "bg-red-600 dark:bg-red-400",
-  high: "bg-amber-500",
-  medium: "bg-blue-600 dark:bg-blue-400",
-  low: "bg-emerald-600 dark:bg-emerald-400",
+/** The same colour as a CSS value, for borders set inline. */
+export const PRIORITY_COLOR_VARS: Record<IssuePriority, string> = {
+  urgent: "var(--priority-urgent)",
+  high: "var(--priority-high)",
+  medium: "var(--priority-medium)",
+  low: "var(--priority-low)",
+}
+
+const PRIORITY_TEXT_CLASSES: Record<IssuePriority, string> = {
+  urgent: "text-orange-700 dark:text-orange-400",
+  high: "text-yellow-700 dark:text-yellow-400",
+  medium: "text-blue-700 dark:text-blue-400",
+  low: "text-zinc-600 dark:text-zinc-400",
 }
 
 const LABEL_COLOR_CLASSES: Record<LabelColor, string> = {
@@ -79,9 +88,12 @@ export const StatusBadge = ({ status }: { status: IssueStatus }) => {
 export const PriorityBadge = ({ priority }: { priority: IssuePriority }) => {
   const t = useTranslations("issueFields.priority")
   return (
-    <StatusDot tone={PRIORITY_TONES[priority]} shape="square">
+    <span
+      className={`inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap ${PRIORITY_TEXT_CLASSES[priority]}`}
+    >
+      <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-[2px] ${PRIORITY_DOT_CLASSES[priority]}`} />
       {t(priority)}
-    </StatusDot>
+    </span>
   )
 }
 

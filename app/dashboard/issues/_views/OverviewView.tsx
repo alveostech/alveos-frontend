@@ -43,7 +43,7 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
   return (
     // Clicks here act on the issue without opening it.
     <div
-      className="mt-1 flex flex-wrap items-center gap-1.5 border-t border-black/8 pt-2 dark:border-white/[.145]"
+      className={reassigning ? "flex flex-wrap items-center gap-1.5" : "grid grid-cols-2 gap-1.5"}
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => event.stopPropagation()}
     >
@@ -72,7 +72,7 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
         <>
           <Button
             size="sm"
-            className="h-7!"
+            className="h-7! w-full"
             onClick={() => {
               issuesStore.accept(issue.id, page.me)
               page.showToast(t("accepted", { id: issue.id }))
@@ -80,7 +80,7 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
           >
             {t("accept")}
           </Button>
-          <Button size="sm" variant="secondary" className="h-7!" onClick={() => setReassigning(true)}>
+          <Button size="sm" variant="secondary" className="h-7! w-full" onClick={() => setReassigning(true)}>
             {t("reassign")}
           </Button>
         </>
