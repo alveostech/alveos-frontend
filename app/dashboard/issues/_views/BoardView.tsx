@@ -84,12 +84,14 @@ export const BoardView = ({ issues, mode, label, sortByDue = false }: BoardViewP
   const lanes: LaneId[] = board ? visibleLanes(board, layout) : [...ISSUE_STATUSES]
   const visible = new Set(lanes)
   const laneFor = (issue: Issue): LaneId =>
-    board ? laneOf(board, issue, visible, { now: page.now, stars: page.stars }) : issue.status
+    board ? laneOf(board, issue, visible, { now: page.now, stars: page.stars, awaitingMyApproval: page.queryContext.awaitingMyApproval }) : issue.status
 
   const footerFor = (lane: LaneId, issue: Issue): ReactNode => {
     switch (lane) {
       case "_new":
         return <OpenedFooter issue={issue} />
+      case "_approve":
+        return <UpdatedFooter issue={issue} />
       case "_late":
         return <OverdueFooter issue={issue} />
       case "_urgent":
@@ -111,11 +113,11 @@ export const BoardView = ({ issues, mode, label, sortByDue = false }: BoardViewP
       count: items.length,
       hours: board === "mine" ? openHours(items) : undefined,
       acceptsDrop: isStatusLane(lane) || lane === "_fav",
-      canQuickAdd: lane !== "_late",
+      canQuickAdd: lane !== "_late" && lane !== "_approve",
       canHide: !!board && lanes.length > 1,
       emptyMessage:
-        lane === "_new" || lane === "_urgent" || lane === "_late" || lane === "_fav"
-          ? t(`empty.${lane.slice(1) as "new" | "urgent" | "late" | "fav"}`)
+        lane === "_approve" || lane === "_new" || lane === "_urgent" || lane === "_late" || lane === "_fav"
+          ? t(`empty.${lane.slice(1) as "approve" | "new" | "urgent" | "late" | "fav"}`)
           : t("emptyDrop"),
       children: items.map((issue) => (
         <PageIssueCard key={issue.id} issue={issue} draggable footer={footerFor(lane, issue)} />

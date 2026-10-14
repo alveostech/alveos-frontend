@@ -62,37 +62,6 @@
       "introHandover": "If a case needs a person, I hand the conversation over to your team.",
       "footnote": "{count, plural, one {# tool connected} other {# tools connected}} · I ask before anything sensitive"
     },
-    "queue": {
-      "label": "My queue",
-      "filterLabel": "Filter the queue",
-      "filters": {
-        "routed": "Routed to you",
-        "open": "Open",
-        "waiting": "Waiting",
-        "resolved": "Resolved",
-        "all": "All"
-      },
-      "sortHint": "Routed first, then by SLA deadline",
-      "panelLabel": "Queue",
-      "empty": "No tickets in this view.",
-      "columns": {
-        "ticket": "Ticket",
-        "subject": "Subject",
-        "category": "AI category",
-        "priority": "Priority",
-        "sla": "SLA",
-        "status": "Status",
-        "updated": "Updated"
-      },
-      "newChip": "New",
-      "uncategorised": "Uncategorised",
-      "routedByTriage": "Routed to you by triage",
-      "takeIt": "Take it",
-      "reassign": "Reassign",
-      "summary": "Showing {visible} of {total} in this view · {assigned, plural, one {# assigned ticket} other {# assigned tickets}}",
-      "seeLess": "See less",
-      "seeMore": "See more ({count})"
-    },
     "tickets": {
       "ticket": "Ticket",
       "newMessages": "{count, plural, one {# new message} other {# new messages}}",
@@ -139,9 +108,7 @@
       "team": "Team",
       "mentions": "Mentions",
       "new": "New view",
-      "edit": "Edit the view {name}",
-      "queue": "Queue",
-      "approvals": "To approve"
+      "edit": "Edit the view {name}"
     },
     "actions": {
       "layout": "Layout",
@@ -159,8 +126,6 @@
       "closed": "Closed"
     },
     "toolbar": {
-      "placeholder": "Filter by words, #number or field:value",
-      "count": "{count, plural, one {# issue} other {# issues}}",
       "reset": "Reset filter",
       "quick": {
         "all": "All",
@@ -181,6 +146,10 @@
       "overdueSince": "overdue since {date}"
     },
     "lanes": {
+      "approve": {
+        "title": "To approve",
+        "description": "Requests waiting for your decision"
+      },
       "new": {
         "title": "New",
         "description": "To do, created in the last 7 days"
@@ -209,6 +178,7 @@
     "board": {
       "emptyDrop": "Drag an issue here or press +",
       "empty": {
+        "approve": "Nothing is waiting for your approval.",
         "new": "No new issues for you.",
         "urgent": "No urgent issues for you.",
         "late": "Nothing overdue. Well done.",
@@ -259,9 +229,7 @@
         "progress": "No issues in progress.",
         "review": "No issues in review.",
         "closed": "No closed issues."
-      },
-      "approvalsDescription": "Requests waiting for your decision",
-      "emptyApprovals": "Nothing is waiting for your approval."
+      }
     },
     "palette": {
       "view": "View",
@@ -291,7 +259,6 @@
     "shortcuts": {
       "palette": "Search and jump to an issue, a view or a command",
       "newIssue": "New issue",
-      "search": "Go to the search bar",
       "move": "Next / previous issue",
       "open": "Open the focused issue",
       "comment": "Write a comment on the open issue",
@@ -1262,9 +1229,30 @@
       "star": "Heart",
       "people": "People"
     },
-    "filter": "Filter",
-    "filterPlaceholder": "e.g. due:month label:bug assignee:@me",
-    "filterHelp": "Due dates: due:month, due:week, due:overdue, due:today. Combine them with label:, priority:, assignee:@me… {count, plural, one {# open issue matches.} other {# open issues match.}}",
+    "filters": "Which issues",
+    "status": "Status",
+    "anyStatus": "Any status",
+    "priority": "Priority",
+    "anyPriority": "Any priority",
+    "labels": "Labels",
+    "anyLabel": "Any label",
+    "assignee": "Assigned to",
+    "assignees": {
+      "any": "Anyone",
+      "me": "Me",
+      "none": "No one"
+    },
+    "due": "Due date",
+    "dueOptions": {
+      "any": "Any time",
+      "today": "Today",
+      "week": "Next 7 days",
+      "month": "This month",
+      "overdue": "Overdue",
+      "none": "No due date"
+    },
+    "matches": "{count, plural, one {# open issue matches.} other {# open issues match.}}",
+    "keptFilters": "Other filters saved earlier on this view stay as they are.",
     "layout": "Layout",
     "layouts": {
       "status": {
@@ -1706,7 +1694,6 @@
       "paused": "Paused",
       "met": "Met in {duration}",
       "missed": "Missed by {duration}",
-      "approvals": "{given} of {needed} approvals",
       "target": "Target {target}",
       "targetDeadline": "Target {target} · deadline {deadline}"
     },
@@ -1733,38 +1720,6 @@
       "transferConfirm": "Move ticket",
       "transferNote": "Why is it moving?",
       "transferNoteRequired": "Say why the ticket is moving"
-    },
-    "queue": {
-      "stats": {
-        "open": "Open",
-        "awaitingApproval": "Awaiting approval",
-        "slaAtRisk": "SLA at risk",
-        "breachedToday": "SLA breached today"
-      },
-      "filters": {
-        "label": "Filter the queue",
-        "stage": "Stage",
-        "openStages": "All open",
-        "allStages": "All stages",
-        "type": "Type",
-        "allTypes": "All types",
-        "priority": "Priority",
-        "allPriorities": "All priorities",
-        "assignee": "Assignee",
-        "anyone": "Anyone"
-      },
-      "columns": {
-        "id": "ID",
-        "subject": "Subject",
-        "type": "Type",
-        "priority": "Priority",
-        "stage": "Stage",
-        "assignee": "Assignee",
-        "sla": "SLA"
-      },
-      "noPriority": "No priority",
-      "unassigned": "Unassigned",
-      "empty": "No tickets match these filters."
     }
   },
   "approvalPage": {

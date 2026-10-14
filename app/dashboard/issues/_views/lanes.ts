@@ -7,7 +7,8 @@ import { isStatusLane, type LaneId, type SmartLaneId } from "@/app/_lib/issues/v
 
 export type LaneInfo = { title: string, description: string, dotClassName: string }
 
-const SMART_LANE_KEYS: Record<SmartLaneId, "new" | "urgent" | "late" | "fav"> = {
+const SMART_LANE_KEYS: Record<SmartLaneId, "approve" | "new" | "urgent" | "late" | "fav"> = {
+  _approve: "approve",
   _new: "new",
   _urgent: "urgent",
   _late: "late",
@@ -15,6 +16,7 @@ const SMART_LANE_KEYS: Record<SmartLaneId, "new" | "urgent" | "late" | "fav"> = 
 }
 
 const SMART_LANE_DOTS: Record<SmartLaneId, string> = {
+  _approve: "bg-amber-500",
   _new: "bg-sky-500",
   _urgent: "bg-red-600 dark:bg-red-400",
   _late: "bg-rose-500",

@@ -62,37 +62,6 @@
       "introHandover": "Se un caso richiede una persona, passo la conversazione al tuo team.",
       "footnote": "{count, plural, one {# strumento collegato} other {# strumenti collegati}} · Chiedo conferma prima di qualsiasi azione sensibile"
     },
-    "queue": {
-      "label": "La mia coda",
-      "filterLabel": "Filtra la coda",
-      "filters": {
-        "routed": "Assegnati a te",
-        "open": "Aperti",
-        "waiting": "In attesa",
-        "resolved": "Risolti",
-        "all": "Tutti"
-      },
-      "sortHint": "Prima gli assegnati, poi per scadenza SLA",
-      "panelLabel": "Coda",
-      "empty": "Nessun ticket in questa vista.",
-      "columns": {
-        "ticket": "Ticket",
-        "subject": "Oggetto",
-        "category": "Categoria IA",
-        "priority": "Priorità",
-        "sla": "SLA",
-        "status": "Stato",
-        "updated": "Aggiornato"
-      },
-      "newChip": "Nuovo",
-      "uncategorised": "Non categorizzato",
-      "routedByTriage": "Assegnato a te dal triage",
-      "takeIt": "Prendi in carico",
-      "reassign": "Riassegna",
-      "summary": "Visualizzati {visible} di {total} in questa vista · {assigned, plural, one {# ticket assegnato} other {# ticket assegnati}}",
-      "seeLess": "Mostra meno",
-      "seeMore": "Mostra altri ({count})"
-    },
     "tickets": {
       "ticket": "Ticket",
       "newMessages": "{count, plural, one {# nuovo messaggio} other {# nuovi messaggi}}",
@@ -139,9 +108,7 @@
       "team": "Team",
       "mentions": "Menzioni",
       "new": "Nuova vista",
-      "edit": "Modifica la vista {name}",
-      "queue": "Coda",
-      "approvals": "Da approvare"
+      "edit": "Modifica la vista {name}"
     },
     "actions": {
       "layout": "Layout",
@@ -159,8 +126,6 @@
       "closed": "Chiuse"
     },
     "toolbar": {
-      "placeholder": "Filtra per parole, #numero o campo:valore",
-      "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
       "reset": "Ripristina filtro",
       "quick": {
         "all": "Tutte",
@@ -181,6 +146,10 @@
       "overdueSince": "scaduta il {date}"
     },
     "lanes": {
+      "approve": {
+        "title": "Da approvare",
+        "description": "Richieste in attesa della tua decisione"
+      },
       "new": {
         "title": "Nuove",
         "description": "Da fare, create negli ultimi 7 giorni"
@@ -209,6 +178,7 @@
     "board": {
       "emptyDrop": "Trascina qui una segnalazione o premi +",
       "empty": {
+        "approve": "Nessuna richiesta attende la tua approvazione.",
         "new": "Nessuna segnalazione nuova per te.",
         "urgent": "Nessuna segnalazione urgente per te.",
         "late": "Niente in ritardo. Bene così.",
@@ -259,9 +229,7 @@
         "progress": "Nessuna segnalazione in corso.",
         "review": "Nessuna segnalazione in review.",
         "closed": "Nessuna segnalazione chiusa."
-      },
-      "approvalsDescription": "Richieste in attesa della tua decisione",
-      "emptyApprovals": "Nessuna richiesta attende la tua approvazione."
+      }
     },
     "palette": {
       "view": "Vista",
@@ -291,7 +259,6 @@
     "shortcuts": {
       "palette": "Cerca e salta a una segnalazione, una vista o un comando",
       "newIssue": "Nuova segnalazione",
-      "search": "Vai alla barra di ricerca",
       "move": "Segnalazione successiva / precedente",
       "open": "Apri la segnalazione selezionata",
       "comment": "Scrivi un commento nella segnalazione aperta",
@@ -1262,9 +1229,30 @@
       "star": "Cuore",
       "people": "Persone"
     },
-    "filter": "Filtro",
-    "filterPlaceholder": "Es. due:month label:bug assignee:@me",
-    "filterHelp": "Scadenze: due:month, due:week, due:overdue, due:today. Si combinano con label:, priority:, assignee:@me… {count, plural, one {Corrisponde # segnalazione aperta.} other {Corrispondono # segnalazioni aperte.}}",
+    "filters": "Quali issue",
+    "status": "Stato",
+    "anyStatus": "Qualsiasi stato",
+    "priority": "Priorità",
+    "anyPriority": "Qualsiasi priorità",
+    "labels": "Etichette",
+    "anyLabel": "Qualsiasi etichetta",
+    "assignee": "Assegnata a",
+    "assignees": {
+      "any": "Chiunque",
+      "me": "Me",
+      "none": "Nessuno"
+    },
+    "due": "Scadenza",
+    "dueOptions": {
+      "any": "Qualsiasi data",
+      "today": "Oggi",
+      "week": "Prossimi 7 giorni",
+      "month": "Questo mese",
+      "overdue": "Scadute",
+      "none": "Senza scadenza"
+    },
+    "matches": "{count, plural, one {# issue aperta corrisponde.} other {# issue aperte corrispondono.}}",
+    "keptFilters": "Gli altri filtri salvati in precedenza su questa vista restano invariati.",
     "layout": "Layout",
     "layouts": {
       "status": {
@@ -1706,7 +1694,6 @@
       "paused": "In pausa",
       "met": "Rispettato in {duration}",
       "missed": "Mancato di {duration}",
-      "approvals": "{given} di {needed} approvazioni",
       "target": "Obiettivo {target}",
       "targetDeadline": "Obiettivo {target} · scadenza {deadline}"
     },
@@ -1733,38 +1720,6 @@
       "transferConfirm": "Trasferisci",
       "transferNote": "Perché viene trasferito?",
       "transferNoteRequired": "Scrivi perché il ticket viene trasferito"
-    },
-    "queue": {
-      "stats": {
-        "open": "Aperti",
-        "awaitingApproval": "In attesa di approvazione",
-        "slaAtRisk": "SLA a rischio",
-        "breachedToday": "SLA violati oggi"
-      },
-      "filters": {
-        "label": "Filtra la coda",
-        "stage": "Stato",
-        "openStages": "Tutti gli aperti",
-        "allStages": "Tutti gli stati",
-        "type": "Tipo",
-        "allTypes": "Tutti i tipi",
-        "priority": "Priorità",
-        "allPriorities": "Tutte le priorità",
-        "assignee": "Assegnatario",
-        "anyone": "Chiunque"
-      },
-      "columns": {
-        "id": "ID",
-        "subject": "Oggetto",
-        "type": "Tipo",
-        "priority": "Priorità",
-        "stage": "Stato",
-        "assignee": "Assegnatario",
-        "sla": "SLA"
-      },
-      "noPriority": "Nessuna priorità",
-      "unassigned": "Non assegnato",
-      "empty": "Nessun ticket corrisponde a questi filtri."
     }
   },
   "approvalPage": {

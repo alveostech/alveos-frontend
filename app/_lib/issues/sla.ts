@@ -190,10 +190,3 @@ export const slaStatus = (
     breachedAt,
   }
 }
-
-/** The timer that matters most right now: the first response until it's given, then the resolution. */
-export const leadingSla = (issue: Issue, policy: SlaPolicy, calendar: BusinessCalendar, now: number) => {
-  const response = slaStatus(issue, "first_response", policy, calendar, now)
-  const live = (status: SlaStatus | null) => !!status && ["ok", "warning", "breached"].includes(status.state)
-  return live(response) ? response : slaStatus(issue, "resolution", policy, calendar, now)
-}

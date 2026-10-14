@@ -62,37 +62,6 @@
       "introHandover": "Dacă un caz necesită o persoană, predau conversația echipei tale.",
       "footnote": "{count, plural, one {# instrument conectat} few {# instrumente conectate} other {# de instrumente conectate}} · Cer confirmare înainte de orice acțiune sensibilă"
     },
-    "queue": {
-      "label": "Coada mea",
-      "filterLabel": "Filtrează coada",
-      "filters": {
-        "routed": "Atribuite ție",
-        "open": "Deschise",
-        "waiting": "În așteptare",
-        "resolved": "Rezolvate",
-        "all": "Toate"
-      },
-      "sortHint": "Mai întâi cele atribuite, apoi după termenul SLA",
-      "panelLabel": "Coadă",
-      "empty": "Niciun tichet în această vizualizare.",
-      "columns": {
-        "ticket": "Tichet",
-        "subject": "Subiect",
-        "category": "Categorie AI",
-        "priority": "Prioritate",
-        "sla": "SLA",
-        "status": "Stare",
-        "updated": "Actualizat"
-      },
-      "newChip": "Nou",
-      "uncategorised": "Necategorizat",
-      "routedByTriage": "Atribuit ție de triaj",
-      "takeIt": "Preia",
-      "reassign": "Reatribuie",
-      "summary": "Se afișează {visible} din {total} în această vizualizare · {assigned, plural, one {# tichet atribuit} few {# tichete atribuite} other {# de tichete atribuite}}",
-      "seeLess": "Arată mai puțin",
-      "seeMore": "Arată mai mult ({count})"
-    },
     "tickets": {
       "ticket": "Tichet",
       "newMessages": "{count, plural, one {# mesaj nou} few {# mesaje noi} other {# de mesaje noi}}",
@@ -139,9 +108,7 @@
       "team": "Echipă",
       "mentions": "Mențiuni",
       "new": "Vizualizare nouă",
-      "edit": "Editează vizualizarea {name}",
-      "queue": "Coadă",
-      "approvals": "De aprobat"
+      "edit": "Editează vizualizarea {name}"
     },
     "actions": {
       "layout": "Aranjament",
@@ -159,8 +126,6 @@
       "closed": "Închise"
     },
     "toolbar": {
-      "placeholder": "Filtrează după cuvinte, #număr sau câmp:valoare",
-      "count": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
       "reset": "Resetează filtrul",
       "quick": {
         "all": "Toate",
@@ -181,6 +146,10 @@
       "overdueSince": "întârziată din {date}"
     },
     "lanes": {
+      "approve": {
+        "title": "De aprobat",
+        "description": "Cereri care așteaptă decizia ta"
+      },
       "new": {
         "title": "Noi",
         "description": "De făcut, create în ultimele 7 zile"
@@ -209,6 +178,7 @@
     "board": {
       "emptyDrop": "Trage aici o problemă sau apasă +",
       "empty": {
+        "approve": "Nicio cerere nu așteaptă aprobarea ta.",
         "new": "Nicio problemă nouă pentru tine.",
         "urgent": "Nicio problemă urgentă pentru tine.",
         "late": "Nimic întârziat. Bravo.",
@@ -259,9 +229,7 @@
         "progress": "Nicio problemă în lucru.",
         "review": "Nicio problemă în review.",
         "closed": "Nicio problemă închisă."
-      },
-      "approvalsDescription": "Cereri care așteaptă decizia ta",
-      "emptyApprovals": "Nicio cerere nu așteaptă aprobarea ta."
+      }
     },
     "palette": {
       "view": "Vizualizare",
@@ -291,7 +259,6 @@
     "shortcuts": {
       "palette": "Caută și sari la o problemă, o vizualizare sau o comandă",
       "newIssue": "Problemă nouă",
-      "search": "Mergi la bara de căutare",
       "move": "Problema următoare / anterioară",
       "open": "Deschide problema selectată",
       "comment": "Scrie un comentariu la problema deschisă",
@@ -1262,9 +1229,30 @@
       "star": "Inimă",
       "people": "Persoane"
     },
-    "filter": "Filtru",
-    "filterPlaceholder": "de ex. due:month label:bug assignee:@me",
-    "filterHelp": "Termene: due:month, due:week, due:overdue, due:today. Se combină cu label:, priority:, assignee:@me… {count, plural, one {Se potrivește # problemă deschisă.} few {Se potrivesc # probleme deschise.} other {Se potrivesc # de probleme deschise.}}",
+    "filters": "Ce issue-uri",
+    "status": "Stare",
+    "anyStatus": "Orice stare",
+    "priority": "Prioritate",
+    "anyPriority": "Orice prioritate",
+    "labels": "Etichete",
+    "anyLabel": "Orice etichetă",
+    "assignee": "Atribuit lui",
+    "assignees": {
+      "any": "Oricine",
+      "me": "Mie",
+      "none": "Nimănui"
+    },
+    "due": "Termen",
+    "dueOptions": {
+      "any": "Oricând",
+      "today": "Azi",
+      "week": "Următoarele 7 zile",
+      "month": "Luna aceasta",
+      "overdue": "Depășite",
+      "none": "Fără termen"
+    },
+    "matches": "{count, plural, one {# issue deschis corespunde.} few {# issue-uri deschise corespund.} other {# de issue-uri deschise corespund.}}",
+    "keptFilters": "Alte filtre salvate anterior în această vizualizare rămân neschimbate.",
     "layout": "Aranjament",
     "layouts": {
       "status": {
@@ -1706,7 +1694,6 @@
       "paused": "În pauză",
       "met": "Respectat în {duration}",
       "missed": "Ratat cu {duration}",
-      "approvals": "{given} din {needed} aprobări",
       "target": "Țintă {target}",
       "targetDeadline": "Țintă {target} · termen {deadline}"
     },
@@ -1733,38 +1720,6 @@
       "transferConfirm": "Transferă",
       "transferNote": "De ce este transferat?",
       "transferNoteRequired": "Scrie de ce este transferat tichetul"
-    },
-    "queue": {
-      "stats": {
-        "open": "Deschise",
-        "awaitingApproval": "Așteaptă aprobare",
-        "slaAtRisk": "SLA în pericol",
-        "breachedToday": "SLA încălcate azi"
-      },
-      "filters": {
-        "label": "Filtrează coada",
-        "stage": "Stare",
-        "openStages": "Toate cele deschise",
-        "allStages": "Toate stările",
-        "type": "Tip",
-        "allTypes": "Toate tipurile",
-        "priority": "Prioritate",
-        "allPriorities": "Toate prioritățile",
-        "assignee": "Responsabil",
-        "anyone": "Oricine"
-      },
-      "columns": {
-        "id": "ID",
-        "subject": "Subiect",
-        "type": "Tip",
-        "priority": "Prioritate",
-        "stage": "Stare",
-        "assignee": "Responsabil",
-        "sla": "SLA"
-      },
-      "noPriority": "Fără prioritate",
-      "unassigned": "Neatribuit",
-      "empty": "Niciun tichet nu corespunde acestor filtre."
     }
   },
   "approvalPage": {

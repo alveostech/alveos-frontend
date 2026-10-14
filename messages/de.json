@@ -62,37 +62,6 @@
       "introHandover": "Wenn ein Fall eine Person braucht, übergebe ich das Gespräch an dein Team.",
       "footnote": "{count, plural, one {# Tool verbunden} other {# Tools verbunden}} · Bei sensiblen Aktionen frage ich vorher nach"
     },
-    "queue": {
-      "label": "Meine Warteschlange",
-      "filterLabel": "Warteschlange filtern",
-      "filters": {
-        "routed": "Dir zugewiesen",
-        "open": "Offen",
-        "waiting": "Wartend",
-        "resolved": "Gelöst",
-        "all": "Alle"
-      },
-      "sortHint": "Zugewiesene zuerst, dann nach SLA-Frist",
-      "panelLabel": "Warteschlange",
-      "empty": "Keine Tickets in dieser Ansicht.",
-      "columns": {
-        "ticket": "Ticket",
-        "subject": "Betreff",
-        "category": "KI-Kategorie",
-        "priority": "Priorität",
-        "sla": "SLA",
-        "status": "Status",
-        "updated": "Aktualisiert"
-      },
-      "newChip": "Neu",
-      "uncategorised": "Nicht kategorisiert",
-      "routedByTriage": "Dir von der Triage zugewiesen",
-      "takeIt": "Übernehmen",
-      "reassign": "Neu zuweisen",
-      "summary": "{visible} von {total} in dieser Ansicht · {assigned, plural, one {# zugewiesenes Ticket} other {# zugewiesene Tickets}}",
-      "seeLess": "Weniger anzeigen",
-      "seeMore": "Mehr anzeigen ({count})"
-    },
     "tickets": {
       "ticket": "Ticket",
       "newMessages": "{count, plural, one {# neue Nachricht} other {# neue Nachrichten}}",
@@ -139,9 +108,7 @@
       "team": "Team",
       "mentions": "Erwähnungen",
       "new": "Neue Ansicht",
-      "edit": "Ansicht {name} bearbeiten",
-      "queue": "Warteschlange",
-      "approvals": "Zu genehmigen"
+      "edit": "Ansicht {name} bearbeiten"
     },
     "actions": {
       "layout": "Layout",
@@ -159,8 +126,6 @@
       "closed": "Geschlossen"
     },
     "toolbar": {
-      "placeholder": "Nach Wörtern, #Nummer oder feld:wert filtern",
-      "count": "{count, plural, one {# Problem} other {# Probleme}}",
       "reset": "Filter zurücksetzen",
       "quick": {
         "all": "Alle",
@@ -181,6 +146,10 @@
       "overdueSince": "überfällig seit {date}"
     },
     "lanes": {
+      "approve": {
+        "title": "Zu genehmigen",
+        "description": "Anfragen, die auf deine Entscheidung warten"
+      },
       "new": {
         "title": "Neu",
         "description": "Zu erledigen, in den letzten 7 Tagen erstellt"
@@ -209,6 +178,7 @@
     "board": {
       "emptyDrop": "Zieh ein Problem hierher oder drück +",
       "empty": {
+        "approve": "Nichts wartet auf deine Genehmigung.",
         "new": "Keine neuen Probleme für dich.",
         "urgent": "Keine dringenden Probleme für dich.",
         "late": "Nichts überfällig. Gut so.",
@@ -259,9 +229,7 @@
         "progress": "Keine Probleme in Arbeit.",
         "review": "Keine Probleme im Review.",
         "closed": "Keine geschlossenen Probleme."
-      },
-      "approvalsDescription": "Anfragen, die auf deine Entscheidung warten",
-      "emptyApprovals": "Nichts wartet auf deine Genehmigung."
+      }
     },
     "palette": {
       "view": "Ansicht",
@@ -291,7 +259,6 @@
     "shortcuts": {
       "palette": "Nach einem Problem, einer Ansicht oder einem Befehl suchen und hinspringen",
       "newIssue": "Neues Problem",
-      "search": "Zur Suchleiste",
       "move": "Nächstes / vorheriges Problem",
       "open": "Ausgewähltes Problem öffnen",
       "comment": "Kommentar zum offenen Problem schreiben",
@@ -1262,9 +1229,30 @@
       "star": "Herz",
       "people": "Personen"
     },
-    "filter": "Filter",
-    "filterPlaceholder": "z. B. due:month label:bug assignee:@me",
-    "filterHelp": "Fälligkeiten: due:month, due:week, due:overdue, due:today. Kombinierbar mit label:, priority:, assignee:@me… {count, plural, one {# offenes Problem passt.} other {# offene Probleme passen.}}",
+    "filters": "Welche Issues",
+    "status": "Status",
+    "anyStatus": "Jeder Status",
+    "priority": "Priorität",
+    "anyPriority": "Jede Priorität",
+    "labels": "Labels",
+    "anyLabel": "Jedes Label",
+    "assignee": "Zugewiesen an",
+    "assignees": {
+      "any": "Alle",
+      "me": "Mich",
+      "none": "Niemanden"
+    },
+    "due": "Fälligkeit",
+    "dueOptions": {
+      "any": "Jederzeit",
+      "today": "Heute",
+      "week": "Nächste 7 Tage",
+      "month": "Diesen Monat",
+      "overdue": "Überfällig",
+      "none": "Ohne Fälligkeit"
+    },
+    "matches": "{count, plural, one {# offenes Issue passt.} other {# offene Issues passen.}}",
+    "keptFilters": "Andere, früher in dieser Ansicht gespeicherte Filter bleiben erhalten.",
     "layout": "Layout",
     "layouts": {
       "status": {
@@ -1706,7 +1694,6 @@
       "paused": "Pausiert",
       "met": "Eingehalten in {duration}",
       "missed": "Um {duration} verfehlt",
-      "approvals": "{given} von {needed} Genehmigungen",
       "target": "Ziel {target}",
       "targetDeadline": "Ziel {target} · Frist {deadline}"
     },
@@ -1733,38 +1720,6 @@
       "transferConfirm": "Übergeben",
       "transferNote": "Warum wird es übergeben?",
       "transferNoteRequired": "Schreib, warum das Ticket übergeben wird"
-    },
-    "queue": {
-      "stats": {
-        "open": "Offen",
-        "awaitingApproval": "Warten auf Genehmigung",
-        "slaAtRisk": "SLA gefährdet",
-        "breachedToday": "SLA heute verletzt"
-      },
-      "filters": {
-        "label": "Warteschlange filtern",
-        "stage": "Status",
-        "openStages": "Alle offenen",
-        "allStages": "Alle Status",
-        "type": "Typ",
-        "allTypes": "Alle Typen",
-        "priority": "Priorität",
-        "allPriorities": "Alle Prioritäten",
-        "assignee": "Zugewiesen an",
-        "anyone": "Alle"
-      },
-      "columns": {
-        "id": "ID",
-        "subject": "Betreff",
-        "type": "Typ",
-        "priority": "Priorität",
-        "stage": "Status",
-        "assignee": "Zugewiesen an",
-        "sla": "SLA"
-      },
-      "noPriority": "Keine Priorität",
-      "unassigned": "Nicht zugewiesen",
-      "empty": "Kein Ticket passt zu diesen Filtern."
     }
   },
   "approvalPage": {

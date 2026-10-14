@@ -7,8 +7,6 @@ export const BUILT_IN_VIEWS = [
   "mine",
   "team",
   "mentions",
-  "queue",
-  "approvals",
 ] as const
 export type BuiltInViewId = (typeof BUILT_IN_VIEWS)[number]
 
@@ -18,7 +16,7 @@ export type ViewIcon = (typeof VIEW_ICONS)[number]
 export const SEGMENTS = ["unread", "all", "open", "urgent", "progress", "review", "closed"] as const
 export type SegmentId = (typeof SEGMENTS)[number]
 
-export type ViewLayout = "overview" | "board" | "columns" | "split" | "queue"
+export type ViewLayout = "overview" | "board" | "columns" | "split"
 export type ColumnsBy = "status" | "priority"
 export type BoardId = "mine" | "team"
 
@@ -49,9 +47,6 @@ export const BUILT_IN_VIEW_DEFINITIONS: ViewDefinition[] = [
   { id: "mine", builtIn: "mine", layout: "board", fixed: "assignee:@me is:open", defaultQuery: "", board: "mine" },
   { id: "team", builtIn: "team", layout: "columns", fixed: "is:open", defaultQuery: "", segment: "open", board: "team", simple: true },
   { id: "mentions", builtIn: "mentions", layout: "split", fixed: "mentions:@me", defaultQuery: "", segment: "unread", simple: true },
-  // After the tracker's views, so their 1–4 shortcuts stay where they were.
-  { id: "queue", builtIn: "queue", layout: "queue", fixed: "", defaultQuery: "", simple: true },
-  { id: "approvals", builtIn: "approvals", layout: "split", fixed: "approval:@me", defaultQuery: "", simple: true },
 ]
 
 export type CustomViewLayout = "status" | "priority" | "split"
@@ -107,11 +102,11 @@ export const segmentMatches = (
 
 /* ---------- board lanes ---------- */
 
-export type SmartLaneId = "_new" | "_urgent" | "_late" | "_fav"
+export type SmartLaneId = "_approve" | "_new" | "_urgent" | "_late" | "_fav"
 export type LaneId = IssueStatus | SmartLaneId
 
 export const BOARD_LANES: Record<BoardId, LaneId[]> = {
-  mine: ["_new", "_urgent", "_late", "_fav", ...ISSUE_STATUSES],
+  mine: ["_approve", "_new", "_urgent", "_late", "_fav", ...ISSUE_STATUSES],
   team: ["_late", ...ISSUE_STATUSES],
 }
 
@@ -135,11 +130,16 @@ export const visibleLanes = (board: BoardId, layout: BoardLayout | undefined): L
 export const NEW_ISSUE_DAYS = 7
 const DAY_MS = 24 * 60 * 60 * 1000
 
-export type LaneContext = { now: number, stars: ReadonlySet<number> }
+export type LaneContext = {
+  now: number
+  stars: ReadonlySet<number>
+  /** Tickets waiting for a decision the signed-in user can give. */
+  awaitingMyApproval?: ReadonlySet<number>
+}
 
 /**
- * The one visible lane an issue lands in. My work: released, then late,
- * urgent, favourite, new, else its status. Team: late, else its status.
+ * The one visible lane an issue lands in. My work: released, then to
+ * approve, late, urgent, favourite, new, else its status. Team: late, else its status.
  */
 export const laneOf = (
   board: BoardId,
@@ -149,6 +149,9 @@ export const laneOf = (
 ): LaneId => {
   if (issue.status === "done") {
     return "done"
+  }
+  if (board === "mine" && visible.has("_approve") && context.awaitingMyApproval?.has(issue.id)) {
+    return "_approve"
   }
   if (visible.has("_late") && isOverdue(issue, context.now)) {
     return "_late"

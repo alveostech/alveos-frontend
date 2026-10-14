@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
-import { AtSign, Columns3, Inbox, Keyboard, LayoutGrid, Pencil, Plus, Search, Stamp, UserRound, Users, type LucideIcon } from "lucide-react"
+import { AtSign, Columns3, Keyboard, LayoutGrid, Pencil, Plus, RotateCcw, Search, UserRound, Users, type LucideIcon } from "lucide-react"
 import { useNow, useTranslations } from "next-intl"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import { useSession } from "@/app/_providers/session-provider"
@@ -52,13 +52,12 @@ import {
 } from "@/app/_lib/issues/views"
 import { FilterPills } from "./FilterPills"
 import { IssuesPageProvider, type IssuesPageContextValue } from "./issues-context"
-import { ISSUES_SEARCH_ID, IssuesToolbar } from "./IssuesToolbar"
+import { IssuesToolbar } from "./IssuesToolbar"
 import { BoardView } from "./_views/BoardView"
 import { OpenedFooter, OverdueFooter, StatusFooter, UpdatedFooter } from "./_views/card-footers"
 import { useLaneInfo } from "./_views/lanes"
 import { MentionFooter } from "./_views/MentionFooter"
 import { OverviewView } from "./_views/OverviewView"
-import { QueueView } from "./_views/QueueView"
 import { SplitView } from "./_views/SplitView"
 
 type DialogKind = "none" | "new" | "view" | "layout" | "palette" | "shortcuts"
@@ -71,8 +70,6 @@ const BUILT_IN_VIEW_ICONS: Record<BuiltInViewId, LucideIcon> = {
   mine: UserRound,
   team: Users,
   mentions: AtSign,
-  queue: Inbox,
-  approvals: Stamp,
 }
 
 const effectiveQuery = (view: ViewDefinition, query: string) => [view.fixed, query].join(" ").trim()
@@ -144,8 +141,17 @@ export const Issues = () => {
   }
   const segmentOf = (item: ViewDefinition): SegmentId | null =>
     item.segment ? (prefs.segments[item.id] ?? item.segment) : null
+  // My work also holds what waits for my approval, even when it isn't assigned to me.
+  const approvalLaneShown = visibleLanes("mine", prefs.layouts.mine).includes("_approve")
   const listFor = (item: ViewDefinition, itemQuery: string) => {
-    const base = filterIssues(issues, effectiveQuery(item, itemQuery), queryContext)
+    const own = filterIssues(issues, effectiveQuery(item, itemQuery), queryContext)
+    const base =
+      item.board === "mine" && approvalLaneShown
+        ? [
+            ...own,
+            ...filterIssues(issues, `approval:@me ${itemQuery}`.trim(), queryContext).filter((issue) => !own.includes(issue)),
+          ]
+        : own
     const segment = segmentOf(item)
     const unread = (issue: Issue) => isUnread(issue) || (item.id === view.id && readNow.has(issue.id))
     return { base, list: segment ? base.filter((issue) => segmentMatches(segment, issue, unread)) : base }
@@ -158,7 +164,7 @@ export const Issues = () => {
   const board: BoardId | null = view.board ?? null
   const lanes = board ? visibleLanes(board, prefs.layouts[board]) : []
   const singleLane: LaneId | null = board && lanes.length === 1 ? lanes[0] : null
-  const laneContext = { now, stars }
+  const laneContext = { now, stars, awaitingMyApproval }
 
   const splitIssues: Issue[] | null =
     view.layout === "split"
@@ -309,11 +315,6 @@ export const Issues = () => {
     if (event.key === "?") {
       event.preventDefault()
       setDialog("shortcuts")
-    } else if (event.key === "/") {
-      event.preventDefault()
-      const field = document.getElementById(ISSUES_SEARCH_ID) as HTMLInputElement | null
-      field?.focus()
-      field?.select()
     } else if (event.key === "n" || event.key === "N") {
       event.preventDefault()
       setDialog("new")
@@ -403,7 +404,7 @@ export const Issues = () => {
               ? {
                   id: singleLane ?? "lane",
                   ...lane,
-                  canQuickAdd: singleLane !== "_late",
+                  canQuickAdd: singleLane !== "_late" && singleLane !== "_approve",
                   emptyMessage: t("split.emptyLane"),
                 }
               : {
@@ -413,16 +414,12 @@ export const Issues = () => {
                   description:
                     view.id === "mentions"
                       ? t("split.mentionsDescription")
-                      : view.id === "approvals"
-                        ? t("split.approvalsDescription")
-                        : view.sortByDue
+                      : view.sortByDue
                           ? t("split.byDue")
                           : t("split.byUpdate"),
                   emptyMessage: segment
                     ? t(`split.empty.${segment}`)
-                    : view.id === "approvals"
-                      ? t("split.emptyApprovals")
-                      : t("split.emptyLane"),
+                    : t("split.emptyLane"),
                 }
           }
           issues={splitIssues}
@@ -445,8 +442,6 @@ export const Issues = () => {
     switch (view.layout) {
       case "overview":
         return <OverviewView issues={list} />
-      case "queue":
-        return <QueueView issues={list} />
       case "board":
       case "columns":
         return (
@@ -484,7 +479,7 @@ export const Issues = () => {
           value: item.id,
           label: viewName(item),
           icon: item.builtIn ? BUILT_IN_VIEW_ICONS[item.builtIn] : item.icon ? VIEW_ICON_COMPONENTS[item.icon] : undefined,
-          count: !state.ready || item.layout === "overview" || item.layout === "queue" ? undefined : item.id === "mentions" ? unreadCount : listFor(item, item.id === view.id ? query : item.defaultQuery).list.length,
+          count: !state.ready || item.layout === "overview" ? undefined : item.id === "mentions" ? unreadCount : listFor(item, item.id === view.id ? query : item.defaultQuery).list.length,
         }))}
       />
       {customView && (
@@ -502,6 +497,20 @@ export const Issues = () => {
       <Button variant="ghost" size="sm" icon={Plus} className="mb-1 shrink-0 text-zinc-500!" onClick={() => openViewDialog(null)}>
         {t("views.new")}
       </Button>
+      {state.ready && (
+        <div className="mb-1 ml-auto flex shrink-0 items-center gap-2 pl-3">
+          {url.q !== null && url.q !== view.defaultQuery && (
+            <Button size="sm" variant="ghost" icon={RotateCcw} onClick={() => void setUrl({ q: null })}>
+              {t("toolbar.reset")}
+            </Button>
+          )}
+          {board && (
+            <Button size="sm" variant="secondary" icon={Columns3} onClick={() => setDialog("layout")}>
+              <span className="hidden sm:inline">{t("actions.layout")}</span>
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 
@@ -515,13 +524,14 @@ export const Issues = () => {
         title={t("title")}
         headerActions={
           <>
-            {board && (
-              <Button size="sm" variant="secondary" icon={Columns3} onClick={() => setDialog("layout")}>
-                <span className="hidden sm:inline">{t("actions.layout")}</span>
-              </Button>
-            )}
-            <Button size="sm" variant="secondary" icon={Search} onClick={() => setDialog("palette")} className="hidden md:inline-flex">
-              {t("actions.goTo")}
+            <Button
+              size="sm"
+              variant="secondary"
+              icon={Search}
+              onClick={() => setDialog("palette")}
+              className="hidden md:inline-flex md:w-[21rem] [&>span]:w-full"
+            >
+              <span className="mr-auto">{t("actions.goTo")}</span>
               <kbd className="rounded border border-black/8 px-1 font-sans text-[11px] text-zinc-500 dark:border-white/[.145]">Ctrl K</kbd>
             </Button>
             <Button size="sm" icon={Plus} onClick={() => setDialog("new")}>
@@ -535,16 +545,8 @@ export const Issues = () => {
           showSkeleton && <Skeleton count={6} />
         ) : (
           <IssuesPageProvider value={context}>
-            <IssuesToolbar
-              query={query}
-              onQueryChange={setQuery}
-              modified={url.q !== null && url.q !== view.defaultQuery}
-              onReset={() => void setUrl({ q: null })}
-              count={list.length}
-              simple={!!view.simple}
-            />
-
             <div className="flex flex-col gap-3">
+              {!view.simple && <IssuesToolbar query={query} onQueryChange={setQuery} />}
               {segment && (
                 <FilterPills
                   label={t("segments.label")}
@@ -599,6 +601,8 @@ export const Issues = () => {
           view={viewDialog.view}
           initial={viewDialog.initial}
           countOpen={(text) => filterIssues(issues, text, queryContext).filter((issue) => issue.state === "open").length}
+          team={meta.team}
+          labels={meta.labels.map((label) => label.name)}
           onSave={(saved) => {
             const existed = prefs.customViews.some((item) => item.id === saved.id)
             prefsStore.saveCustomView(saved)
@@ -638,7 +642,6 @@ export const Issues = () => {
           shortcuts={[
             { keys: ["Ctrl", "K"], description: t("shortcuts.palette") },
             { keys: ["N"], description: t("shortcuts.newIssue") },
-            { keys: ["/"], description: t("shortcuts.search") },
             { keys: ["J", "K"], description: t("shortcuts.move") },
             { keys: ["Enter"], description: t("shortcuts.open") },
             { keys: ["C"], description: t("shortcuts.comment") },
