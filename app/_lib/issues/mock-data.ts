@@ -160,6 +160,9 @@ const TICKET_FIXTURES: Fixture[] = [
   },
   {
     title: "12 laptops for the new support hires",
+    assignees: ["Giulia Sarti", "Marco Pini"],
+    due: 6,
+    viewers: ["Elena Guerra"],
     body: "Twelve people start on the 1st. Standard support configuration, 16 GB.",
     status: "todo",
     created: 1.3,
@@ -198,6 +201,10 @@ const TICKET_FIXTURES: Fixture[] = [
   },
   {
     title: "Upgrade the primary database to PostgreSQL 17",
+    effort: 16,
+    due: 10,
+    tasks: [["Rehearse on staging", true], ["Freeze window agreed", false], ["Rollback script", false]],
+    viewers: ["Luca Bertoni", "Giulia Sarti"],
     body: "Planned for the next maintenance window. Rollback plan and downtime estimate in the description.",
     status: "todo",
     assignees: ["Marco Pini"],

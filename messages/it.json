@@ -188,15 +188,15 @@
     "overview": {
       "label": "Panoramica",
       "viewAll": "Vedi tutte",
+      "approve": {
+        "title": "Da approvare",
+        "description": "Richieste che aspettano la tua decisione",
+        "empty": "Niente in attesa della tua approvazione."
+      },
       "pending": {
         "title": "Assegnate a me",
         "description": "Nuove segnalazioni assegnate a te, da prendere in carico o riassegnare",
         "empty": "Nessuna nuova segnalazione da prendere in carico."
-      },
-      "urgent": {
-        "title": "Urgenti",
-        "description": "Tutte le segnalazioni aperte con priorità Urgente",
-        "empty": "Nessuna segnalazione urgente aperta."
       },
       "latest": {
         "title": "Ultime aperte",
@@ -210,7 +210,12 @@
       "reassignTo": "Riassegna a",
       "cancel": "Annulla",
       "accepted": "#{id} presa in carico: la trovi in My work",
-      "reassigned": "#{id} riassegnata a {name}"
+      "reassigned": "#{id} riassegnata a {name}",
+      "approveAction": "Approva",
+      "review": "Esamina",
+      "approvedToast": "#{id} approvata",
+      "approveFailed": "Non è stato possibile approvare #{id}: aprila per vedere perché",
+      "requested": "richiesta {time}"
     },
     "split": {
       "detailLabel": "Dettaglio della segnalazione",

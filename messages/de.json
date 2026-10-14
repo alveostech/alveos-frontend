@@ -188,15 +188,15 @@
     "overview": {
       "label": "Übersicht",
       "viewAll": "Alle ansehen",
+      "approve": {
+        "title": "Zu genehmigen",
+        "description": "Anfragen, die auf deine Entscheidung warten",
+        "empty": "Nichts wartet auf deine Genehmigung."
+      },
       "pending": {
         "title": "Mir zugewiesen",
         "description": "Neue Probleme für dich, zum Übernehmen oder Weitergeben",
         "empty": "Keine neuen Probleme zu übernehmen."
-      },
-      "urgent": {
-        "title": "Dringend",
-        "description": "Alle offenen Probleme mit Priorität Dringend",
-        "empty": "Keine offenen dringenden Probleme."
       },
       "latest": {
         "title": "Gerade eröffnet",
@@ -210,7 +210,12 @@
       "reassignTo": "Weitergeben an",
       "cancel": "Abbrechen",
       "accepted": "#{id} übernommen: du findest es unter Meine Arbeit",
-      "reassigned": "#{id} an {name} weitergegeben"
+      "reassigned": "#{id} an {name} weitergegeben",
+      "approveAction": "Genehmigen",
+      "review": "Prüfen",
+      "approvedToast": "#{id} genehmigt",
+      "approveFailed": "#{id} konnte nicht genehmigt werden: öffne es, um den Grund zu sehen",
+      "requested": "angefragt {time}"
     },
     "split": {
       "detailLabel": "Problemdetails",

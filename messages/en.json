@@ -188,15 +188,15 @@
     "overview": {
       "label": "Overview",
       "viewAll": "View all",
+      "approve": {
+        "title": "To approve",
+        "description": "Requests waiting for your decision",
+        "empty": "Nothing waiting for your approval."
+      },
       "pending": {
         "title": "Assigned to me",
         "description": "New issues assigned to you, to take on or reassign",
         "empty": "No new issues to take on."
-      },
-      "urgent": {
-        "title": "Urgent",
-        "description": "Every open issue with Urgent priority",
-        "empty": "No open urgent issues."
       },
       "latest": {
         "title": "Just opened",
@@ -210,7 +210,12 @@
       "reassignTo": "Reassign to",
       "cancel": "Cancel",
       "accepted": "#{id} taken on: you'll find it in My work",
-      "reassigned": "#{id} reassigned to {name}"
+      "reassigned": "#{id} reassigned to {name}",
+      "approveAction": "Approve",
+      "review": "Review",
+      "approvedToast": "#{id} approved",
+      "approveFailed": "Couldn't approve #{id}: open it to see why",
+      "requested": "requested {time}"
     },
     "split": {
       "detailLabel": "Issue detail",

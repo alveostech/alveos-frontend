@@ -188,15 +188,15 @@
     "overview": {
       "label": "Privire de ansamblu",
       "viewAll": "Vezi toate",
+      "approve": {
+        "title": "De aprobat",
+        "description": "Cereri care așteaptă decizia ta",
+        "empty": "Nimic nu așteaptă aprobarea ta."
+      },
       "pending": {
         "title": "Atribuite mie",
         "description": "Probleme noi atribuite ție, de preluat sau de reatribuit",
         "empty": "Nicio problemă nouă de preluat."
-      },
-      "urgent": {
-        "title": "Urgente",
-        "description": "Toate problemele deschise cu prioritate Urgentă",
-        "empty": "Nicio problemă urgentă deschisă."
       },
       "latest": {
         "title": "Deschise recent",
@@ -210,7 +210,12 @@
       "reassignTo": "Reatribuie lui",
       "cancel": "Anulează",
       "accepted": "#{id} preluată: o găsești în Munca mea",
-      "reassigned": "#{id} reatribuită lui {name}"
+      "reassigned": "#{id} reatribuită lui {name}",
+      "approveAction": "Aprobă",
+      "review": "Examinează",
+      "approvedToast": "#{id} aprobat",
+      "approveFailed": "Nu am putut aproba #{id}: deschide-l ca să vezi de ce",
+      "requested": "cerută {time}"
     },
     "split": {
       "detailLabel": "Detaliile problemei",
