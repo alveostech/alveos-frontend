@@ -35,6 +35,12 @@ const assignmentOf = (issue: Issue, me: string) => {
   return entry ? { who: entry.who, at: entry.at } : { who: issue.createdBy, at: issue.createdAt }
 }
 
+// Same tinted style as the approval buttons, in neutral tones.
+const TAKE_ON_CLASSES =
+  "h-7! w-full border-zinc-900/20! bg-zinc-900/10! text-zinc-900! hover:bg-zinc-900/15! dark:border-white/20! dark:bg-white/15! dark:text-zinc-50! dark:hover:bg-white/25!"
+const REASSIGN_CLASSES =
+  "h-7! w-full border-zinc-500/25! bg-zinc-500/10! text-zinc-600! hover:bg-zinc-500/20! dark:border-zinc-400/20! dark:bg-zinc-400/10! dark:text-zinc-400! dark:hover:bg-zinc-400/20!"
+
 const PendingActions = ({ issue }: { issue: Issue }) => {
   const t = useTranslations("issues.overview")
   const page = useIssuesPage()
@@ -73,7 +79,8 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
         <>
           <Button
             size="sm"
-            className="h-7! w-full"
+            variant="secondary"
+            className={TAKE_ON_CLASSES}
             onClick={() => {
               issuesStore.accept(issue.id, page.me)
               page.showToast(t("accepted", { id: issue.id }))
@@ -81,7 +88,7 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
           >
             {t("accept")}
           </Button>
-          <Button size="sm" variant="secondary" className="h-7! w-full" onClick={() => setReassigning(true)}>
+          <Button size="sm" variant="secondary" className={REASSIGN_CLASSES} onClick={() => setReassigning(true)}>
             {t("reassign")}
           </Button>
         </>
