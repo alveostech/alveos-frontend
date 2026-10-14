@@ -754,6 +754,9 @@ export const seedIssues = (me: string, now: number, config: TicketingConfig = se
       accepted: assignees.filter((name) => !pending.includes(name)),
       effort: fixture.effort ?? null,
       spent: fixture.spent ?? null,
+      timeLog: fixture.spent
+        ? [{ id: `${id}-time-0`, who: assignees[0] ?? author, at: updatedAt, hours: fixture.spent, note: "" }]
+        : [],
       state,
       start: fixture.start === undefined ? null : isoDay(addDays(today, fixture.start)),
       due: fixture.due === undefined ? null : isoDay(addDays(today, fixture.due)),

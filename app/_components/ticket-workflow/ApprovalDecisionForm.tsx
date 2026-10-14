@@ -14,10 +14,16 @@ type ApprovalDecisionFormProps = {
   onDecide: (outcome: ApprovalOutcome, note: string) => boolean
   /** Full-width buttons stacked for a phone. */
   stacked?: boolean
+  /** The note's label is hidden and its rule moves into the placeholder: for a box that is already titled. */
+  compact?: boolean
 }
 
+const OUTLINE = "bg-transparent! dark:border-[#2a2a31]! dark:bg-transparent! dark:hover:bg-white/5!"
+const REJECT =
+  "border-red-300! bg-transparent! text-red-700! hover:bg-red-50! dark:border-[#7f1d1d]! dark:bg-transparent! dark:text-[#fca5a5]! dark:hover:bg-red-950/40!"
+
 /** A note and the three answers an approver can give. Rejecting or asking for changes needs the note. */
-export const ApprovalDecisionForm = ({ id, onDecide, stacked = false }: ApprovalDecisionFormProps) => {
+export const ApprovalDecisionForm = ({ id, onDecide, stacked = false, compact = false }: ApprovalDecisionFormProps) => {
   const t = useTranslations("ticket.approvals")
   const [note, setNote] = useState("")
   const [missingNote, setMissingNote] = useState(false)
@@ -39,9 +45,10 @@ export const ApprovalDecisionForm = ({ id, onDecide, stacked = false }: Approval
     <div className="flex flex-col gap-3">
       <Textarea
         id={`${id}-note`}
-        label={t("note")}
-        caption={t("noteCaption")}
-        rows={3}
+        label={compact ? <span className="sr-only">{t("note")}</span> : t("note")}
+        caption={compact ? undefined : t("noteCaption")}
+        placeholder={compact ? t("notePlaceholder") : undefined}
+        rows={compact ? 2 : 3}
         maxLength={500}
         value={note}
         onChange={(event) => {
@@ -49,6 +56,7 @@ export const ApprovalDecisionForm = ({ id, onDecide, stacked = false }: Approval
           setMissingNote(false)
         }}
         error={missingNote ? t("noteRequired") : undefined}
+        className={compact ? "dark:border-[#26262c]! dark:bg-[#141417]!" : ""}
       />
       {failed && (
         <p role="alert" className="text-sm text-red-700 dark:text-red-400">
@@ -63,12 +71,12 @@ export const ApprovalDecisionForm = ({ id, onDecide, stacked = false }: Approval
           size={stacked ? "lg" : "sm"}
           variant="secondary"
           icon={MessageSquareWarning}
-          className={buttonClass}
+          className={`${buttonClass} ${OUTLINE}`}
           onClick={() => decide("changes_requested")}
         >
           {t("requestChanges")}
         </Button>
-        <Button size={stacked ? "lg" : "sm"} variant="danger" icon={X} className={buttonClass} onClick={() => decide("rejected")}>
+        <Button size={stacked ? "lg" : "sm"} variant="secondary" icon={X} className={`${buttonClass} ${REJECT}`} onClick={() => decide("rejected")}>
           {t("reject")}
         </Button>
       </div>

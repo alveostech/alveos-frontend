@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { FieldChrome } from "./FieldChrome"
+import { FieldChrome, fieldSurfaceClasses, type FieldVariant } from "./FieldChrome"
 
 export type SelectSize = "sm" | "md" | "lg"
 
@@ -18,6 +18,7 @@ type SelectProps = {
   value?: string
   onChange?: (value: string) => void
   size?: SelectSize
+  variant?: FieldVariant
   label?: ReactNode
   description?: string
   caption?: ReactNode
@@ -44,6 +45,7 @@ export const Select = ({
   value,
   onChange,
   size = "md",
+  variant = "default",
   label,
   description,
   caption,
@@ -137,13 +139,19 @@ export const Select = ({
           type="button"
           id={id}
           disabled={disabled}
+          aria-haspopup="listbox"
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 text-left outline-none transition-colors duration-150 disabled:cursor-not-allowed disabled:bg-black/5 dark:bg-black dark:disabled:bg-white/5 ${
+          className={`group/select flex w-full items-center justify-between gap-2 rounded-lg border text-left outline-none transition-colors duration-150 disabled:cursor-not-allowed disabled:bg-black/5 dark:disabled:bg-white/5 ${
             SIZE_CLASSES[size]
           } ${
-            hasError
-              ? "border-red-400 hover:border-red-500 dark:border-red-800 dark:hover:border-red-700"
-              : "border-black/8 hover:border-black/20 dark:border-white/[.145] dark:hover:border-white/30"
+            variant === "inline"
+              ? `px-2 disabled:cursor-default disabled:bg-transparent dark:disabled:bg-transparent ${fieldSurfaceClasses(variant, hasError)}`
+              : `bg-white px-3 dark:bg-black ${
+                  hasError
+                    ? "border-red-400 hover:border-red-500 dark:border-red-800 dark:hover:border-red-700"
+                    : "border-black/8 hover:border-black/20 dark:border-white/[.145] dark:hover:border-white/30"
+                }`
           }`}
         >
           <span className={`truncate ${selected ? "text-black dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-600"}`}>
@@ -152,7 +160,13 @@ export const Select = ({
               <span className="ml-1.5 text-zinc-400 italic dark:text-zinc-600">{selected.subtitle}</span>
             )}
           </span>
-          <ChevronDown size={16} className={`shrink-0 text-zinc-400 transition-transform dark:text-zinc-600 ${open ? "rotate-180" : ""}`} />
+          <ChevronDown
+            size={16}
+            aria-hidden="true"
+            className={`shrink-0 text-zinc-400 transition-[rotate,opacity] dark:text-zinc-600 ${open ? "rotate-180" : ""} ${
+              variant === "inline" ? `group-disabled/select:hidden ${open ? "" : "opacity-0 group-hover/select:opacity-100 group-focus-visible/select:opacity-100"}` : ""
+            }`}
+          />
         </button>
 
         {open && (

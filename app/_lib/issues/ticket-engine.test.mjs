@@ -37,6 +37,7 @@ const makeIssue = (ticket = {}, issue = {}) => ({
   accepted: [],
   effort: null,
   spent: null,
+  timeLog: [],
   state: "open",
   start: null,
   due: null,

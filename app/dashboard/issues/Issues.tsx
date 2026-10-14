@@ -230,14 +230,6 @@ export const Issues = () => {
     )
   }
 
-  const onDeleted = (snapshot: Issue) => {
-    closeIssue()
-    showToast(t("toast.deleted", { id: snapshot.id }), {
-      label: t("toast.undo"),
-      onAction: () => issuesStore.restore([snapshot]),
-    })
-  }
-
   const createFromModal = (draft: NewIssueDraft) => {
     const template = templates.find((item) => item.id === draft.template)
     const id = create({ title: draft.title, status: draft.status, body: template?.body, tasks: template?.tasks })
@@ -435,7 +427,6 @@ export const Issues = () => {
                   })
               : undefined
           }
-          onDeleted={onDeleted}
         />
       )
     }
@@ -586,7 +577,6 @@ export const Issues = () => {
                   onToggleStar={() => toggleStar(drawerIssue.id)}
                   viewers={MOCK_VIEWERS[drawerIssue.id] ?? []}
                   onOpenIssue={openIssue}
-                  onDeleted={onDeleted}
                 />
               )}
             </Drawer>

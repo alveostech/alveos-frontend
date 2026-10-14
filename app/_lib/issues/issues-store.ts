@@ -183,6 +183,7 @@ export const issuesStore = {
       accepted: input.accepted ?? [],
       effort: null,
       spent: null,
+      timeLog: [],
       state: "open",
       start: null,
       due: input.due ?? null,
@@ -231,6 +232,21 @@ export const issuesStore = {
       updatedAt: now,
       activity: [...issue.activity, { id: newId("comment"), at: now, who, kind: "comment", text, internal }],
     }))
+  },
+
+  /** Adds a time entry; the hours spent are its total, never typed in by hand. */
+  logTime: (id: number, who: string, hours: number, note: string) => {
+    const at = Date.now()
+    mapIssue(id, (issue) => {
+      const timeLog = [...issue.timeLog, { id: newId("time"), who, at, hours, note }]
+      return {
+        ...issue,
+        timeLog,
+        spent: timeLog.reduce((total, entry) => total + entry.hours, 0),
+        updatedAt: at,
+        activity: [...issue.activity, eventEntry(who, { type: "spent", hours })],
+      }
+    })
   },
 
   /* ---------- help-desk flow: every change goes through the ticket engine ---------- */

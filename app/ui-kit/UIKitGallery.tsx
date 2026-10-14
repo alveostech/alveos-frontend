@@ -24,6 +24,7 @@ import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { Switch } from "@/app/_components/input/Switch"
+import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { WelcomeBanner } from "@/app/_components/welcome-banner/WelcomeBanner"
@@ -71,6 +72,7 @@ const galleryIssue = (overrides: Partial<Issue>): Issue => ({
   accepted: [],
   effort: 12,
   spent: 7,
+  timeLog: [],
   state: "open",
   start: null,
   due: galleryDay(-2),
@@ -207,6 +209,8 @@ export const UIKitGallery = () => {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
   const [switchOn, setSwitchOn] = useState(true)
+  const [inlineGroup, setInlineGroup] = useState<string | undefined>("desk")
+  const [audience, setAudience] = useState<"internal" | "public">("internal")
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
@@ -280,6 +284,13 @@ export const UIKitGallery = () => {
           <Input id="input-prepend" label="With prepend" prepend={<Check size={16} />} placeholder="Prepend icon" />
           <Input id="input-append" label="With append" append={<Check size={16} />} placeholder="Append icon" />
         </div>
+
+        <SubHeading>Inline (reads as text until hovered or focused)</SubHeading>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <Input id="input-inline" variant="inline" size="sm" label="Inline" defaultValue="12 laptops for the new support hires" />
+          <Input id="input-inline-empty" variant="inline" size="sm" label="Inline, empty" placeholder="Add a task and press Enter" />
+          <Input id="input-inline-error" variant="inline" size="sm" label="Inline with error" error="Enter a number." defaultValue="abc" />
+        </div>
       </Section>
 
       <Section title="Textarea">
@@ -289,6 +300,7 @@ export const UIKitGallery = () => {
           <Textarea id="textarea-error" label="With error" error="This field is required." placeholder="Type something" />
           <Textarea id="textarea-disabled" label="Disabled" disabled defaultValue="Can't edit this" />
           <Textarea id="textarea-not-resizable" label="Not resizable" resizable={false} placeholder="Fixed size" />
+          <Textarea id="textarea-inline" variant="inline" label="Inline" rows={2} resizable={false} defaultValue="Twelve people start on the 1st. Standard support configuration, 16 GB." />
         </div>
       </Section>
 
@@ -492,7 +504,33 @@ export const UIKitGallery = () => {
               { value: "b", label: "Unavailable", disabled: true },
             ]}
           />
+          <Select
+            id="select-inline"
+            variant="inline"
+            size="sm"
+            label="Inline"
+            value={inlineGroup}
+            onChange={setInlineGroup}
+            options={[
+              { value: "desk", label: "Service desk" },
+              { value: "network", label: "Network" },
+            ]}
+          />
+          <Select id="select-inline-disabled" variant="inline" size="sm" label="Inline, disabled" disabled value="sr" options={[{ value: "sr", label: "Service request" }]} />
         </div>
+      </Section>
+
+      <Section title="Segmented control">
+        <SegmentedControl
+          name="gallery-audience"
+          label="Who sees this comment"
+          value={audience}
+          onChange={setAudience}
+          items={[
+            { value: "internal", label: "Internal" },
+            { value: "public", label: "To requester" },
+          ]}
+        />
       </Section>
 
       <Section title="Switch">
@@ -681,6 +719,7 @@ export const UIKitGallery = () => {
       <Section title="Avatar">
         <div className="flex flex-wrap items-center gap-4">
           <Avatar name="Ada Lovelace" />
+          <Avatar name="Alan Turing" size="base" />
           <Avatar name="Grace Hopper" size="md" />
           <AvatarStack names={["Ada Lovelace", "Grace Hopper", "Alan Turing"]} />
         </div>

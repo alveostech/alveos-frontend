@@ -1,10 +1,11 @@
 import { InputHTMLAttributes, ReactNode } from "react"
-import { FieldChrome } from "./FieldChrome"
+import { FieldChrome, fieldSurfaceClasses, type FieldVariant } from "./FieldChrome"
 
 export type InputSize = "sm" | "md" | "lg"
 
 type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
   size?: InputSize
+  variant?: FieldVariant
   label?: ReactNode
   description?: string
   caption?: ReactNode
@@ -22,6 +23,7 @@ const SIZE_CLASSES: Record<InputSize, string> = {
 
 export const Input = ({
   size = "md",
+  variant = "default",
   label,
   description,
   caption,
@@ -59,13 +61,12 @@ export const Input = ({
           disabled={disabled}
           readOnly={readOnly}
           required={required}
-          className={`w-full rounded-lg border bg-white px-3 outline-none transition-colors duration-150 placeholder:text-zinc-400 disabled:cursor-not-allowed disabled:bg-black/5 dark:bg-black dark:placeholder:text-zinc-600 dark:disabled:bg-white/5 ${
+          className={`w-full rounded-lg border outline-none transition-colors duration-150 placeholder:text-zinc-400 disabled:cursor-not-allowed disabled:bg-black/5 dark:placeholder:text-zinc-600 dark:disabled:bg-white/5 ${
             SIZE_CLASSES[size]
-          } ${prepend ? "pl-9" : ""} ${append ? "pr-9" : ""} ${
-            hasError
-              ? "border-red-400 hover:border-red-500 focus:border-red-600 dark:border-red-800 dark:hover:border-red-700 dark:focus:border-red-500"
-              : "border-black/8 hover:border-black/20 focus:border-black dark:border-white/[.145] dark:hover:border-white/30 dark:focus:border-zinc-50"
-          } ${className ?? ""}`}
+          } ${variant === "inline" ? "px-2" : "px-3"} ${prepend ? "pl-9" : ""} ${append ? "pr-9" : ""} ${fieldSurfaceClasses(
+            variant,
+            hasError,
+          )} ${className ?? ""}`}
           {...props}
         />
         {append && (

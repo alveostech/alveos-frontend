@@ -69,6 +69,9 @@ export type IssueEvent =
   | { type: "slaBreached", metric: SlaMetric }
   | { type: "linked", id: number }
 
+/** Work someone logged on the issue. */
+export type TimeEntry = { id: string, who: string, at: number, hours: number, note: string }
+
 export type IssueActivity = { id: string, at: number, who: string } & (
   /** `internal` comments are notes for the team; the others are replies the requester sees. */
   | { kind: "comment", text: string, internal?: boolean }
@@ -89,8 +92,9 @@ export type Issue = {
   accepted: string[]
   /** Estimated hours. */
   effort: number | null
-  /** Hours actually spent. */
+  /** Hours actually spent: the total of `timeLog`, never typed in by hand. */
   spent: number | null
+  timeLog: TimeEntry[]
   state: IssueState
   /** `YYYY-MM-DD`. */
   start: string | null

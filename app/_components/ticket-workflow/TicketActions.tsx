@@ -6,6 +6,7 @@ import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
 import { Select } from "@/app/_components/input/Select"
 import { Textarea } from "@/app/_components/input/Textarea"
+import { OUTLINE_BUTTON } from "@/app/_components/issue-detail/styles"
 import { issuesStore } from "@/app/_lib/issues/issues-store"
 import { optionsFor } from "@/app/_lib/issues/ticket-engine"
 import { WAIT_REASONS, type Issue, type TicketStage, type WaitReason } from "@/app/_lib/issues/types"
@@ -38,7 +39,8 @@ const HOLD_REASONS = WAIT_REASONS.filter((reason) => reason !== "requester")
 
 /**
  * The moves the workflow allows from the ticket's stage. The ones this person
- * can't make stay visible, disabled, with the reason spelled out.
+ * can't make stay visible, disabled, with the reason spelled out. What the
+ * stage itself means is said by whoever shows the progress, not here.
  */
 export const TicketActions = ({ issue, me, now, onOpenIssue }: TicketActionsProps) => {
   const t = useTranslations("ticket.actions")
@@ -82,16 +84,19 @@ export const TicketActions = ({ issue, me, now, onOpenIssue }: TicketActionsProp
   }
 
   const blocked = options.filter((option) => option.blocked)
-  const hint = stage === "approval" || stage === "rejected" || stage === "closed" ? t(`hint.${stage}`) : null
+  if (options.length === 0 && stage !== "closed") {
+    return null
+  }
 
   return (
-    <div className="flex flex-col gap-2">
-      <div role="group" aria-label={t("label")} className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-col items-end gap-1.5">
+      <div role="group" aria-label={t("label")} className="flex flex-wrap items-center justify-end gap-2">
         {options.map((option, index) => (
           <Button
             key={option.to}
             size="sm"
             variant={index === 0 && !option.blocked ? "primary" : "secondary"}
+            className={index === 0 && !option.blocked ? "" : OUTLINE_BUTTON}
             disabled={!!option.blocked}
             aria-describedby={option.blocked ? `${formId}-blocked-${option.to}` : undefined}
             onClick={() => run(option)}
@@ -103,6 +108,7 @@ export const TicketActions = ({ issue, me, now, onOpenIssue }: TicketActionsProp
           <Button
             size="sm"
             variant="secondary"
+            className={OUTLINE_BUTTON}
             onClick={() => {
               const followUp = issuesStore.createFollowUp(issue.id, me)
               if (followUp !== null) {
@@ -114,9 +120,8 @@ export const TicketActions = ({ issue, me, now, onOpenIssue }: TicketActionsProp
           </Button>
         )}
       </div>
-      {hint && <p className="text-xs text-zinc-600 dark:text-zinc-400">{hint}</p>}
       {blocked.length > 0 && (
-        <ul className="flex flex-col gap-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+        <ul className="flex flex-col items-end gap-0.5 text-xs text-zinc-500 dark:text-[#8b8b95]">
           {blocked.map((option) => (
             <li key={option.to} id={`${formId}-blocked-${option.to}`}>
               {t("blocked", { action: labelOf(option), reason: tBlocked(option.blocked ?? "actor") })}

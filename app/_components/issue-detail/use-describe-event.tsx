@@ -2,32 +2,35 @@
 
 import type { ReactNode } from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import type { ChangeClause } from "@/app/_lib/issues/activity"
 import { parseDay } from "@/app/_lib/issues/query"
-import { SYSTEM_ACTOR, type Issue, type IssueEvent, type TicketLevel, type TicketType } from "@/app/_lib/issues/types"
-import { RichText } from "./RichText"
+import { SYSTEM_ACTOR, type IssueEvent, type TicketLevel, type TicketType } from "@/app/_lib/issues/types"
 
-type IssueTimelineProps = {
-  issue: Issue
-  issues: Issue[]
-  me: string
-  now: number
-  onOpenIssue: (id: number) => void
-}
+type TicketFieldEvent = Extract<IssueEvent, { type: "ticketField" }>
 
-/** Every change and comment on the issue, oldest first. */
-export const IssueTimeline = ({ issue, issues, me, now, onOpenIssue }: IssueTimelineProps) => {
+/** Turns log entries into sentences: a whole one per change, or a clause for a grouped line. */
+export const useDescribeEvent = () => {
   const t = useTranslations("issueDetail.activity")
   const tStatus = useTranslations("issueFields.status")
   const tPriority = useTranslations("issueFields.priority")
   const tTemplate = useTranslations("issueTemplates")
   const tTicket = useTranslations("ticket")
-  const tKind = useTranslations("issueDetail.commentKind")
   const format = useFormatter()
   const day = (value: string) => format.dateTime(parseDay(value), { day: "numeric", month: "short" })
 
+  const actorName = (who: string) => (who === SYSTEM_ACTOR ? tTicket("system") : who)
+
+  const fieldValue = (event: TicketFieldEvent) =>
+    event.field === "type"
+      ? tTicket(`type.${event.value as TicketType}`)
+      : event.field === "impact" || event.field === "urgency"
+        ? tTicket(`level.${event.value as TicketLevel}`)
+        : (event.value ?? "")
+
   // The actor is part of each message, so word order stays right in every language.
-  const describe = (event: IssueEvent, actor: string): ReactNode => {
-    const b = (chunks: ReactNode) => <span className="font-medium text-black dark:text-zinc-50">{chunks}</span>
+  const sentence = (event: IssueEvent, who: string): ReactNode => {
+    const actor = actorName(who)
+    const b = (chunks: ReactNode) => <span className="font-medium text-black dark:text-zinc-100">{chunks}</span>
     const say = (key: Parameters<typeof t.rich>[0], values: Record<string, string | number> = {}) =>
       t.rich(key, { ...values, actor, b })
     switch (event.type) {
@@ -97,16 +100,7 @@ export const IssueTimeline = ({ issue, issues, me, now, onOpenIssue }: IssueTime
         return event.note ? say("group", { group: event.to }) : say("groupRouted", { group: event.to })
       case "ticketField": {
         const field = tTicket(`fieldName.${event.field}`)
-        if (event.value === null) {
-          return say("ticketFieldCleared", { field })
-        }
-        const value =
-          event.field === "type"
-            ? tTicket(`type.${event.value as TicketType}`)
-            : event.field === "impact" || event.field === "urgency"
-              ? tTicket(`level.${event.value as TicketLevel}`)
-              : event.value
-        return say("ticketField", { field, value })
+        return event.value === null ? say("ticketFieldCleared", { field }) : say("ticketField", { field, value: fieldValue(event) })
       }
       case "slaWarning":
         return say("slaWarning", { metric: tTicket(`sla.metric.${event.metric}`) })
@@ -117,52 +111,56 @@ export const IssueTimeline = ({ issue, issues, me, now, onOpenIssue }: IssueTime
     }
   }
 
-  /** What was written along with a move: the reason for a hold, a rejection, a transfer. */
-  const noteOf = (event: IssueEvent) =>
-    (event.type === "stage" || event.type === "group" || event.type === "approvalDecision") && event.note ? event.note : null
+  /** The clause without its actor, for a grouped line; `null` when this kind of change has none. */
+  const clause = (item: ChangeClause): string | null => {
+    const c = (key: Parameters<typeof t>[0], values: Record<string, string | number> = {}) => t(key, values)
+    switch (item.kind) {
+      case "assigned":
+      case "unassigned":
+      case "labelAdded":
+      case "labelRemoved":
+        return c(`clause.${item.kind}`, { names: format.list(item.names), count: item.names.length })
+      case "fields":
+        return item.events.length === 1
+          ? c("clause.field", { field: tTicket(`fieldName.${item.events[0].field}`), value: fieldValue(item.events[0]) })
+          : c("clause.fields", { fields: format.list(item.events.map((event) => tTicket(`fieldName.${event.field}`))) })
+    }
+    const { event } = item
+    switch (event.type) {
+      case "created":
+        return c("clause.created")
+      case "stage":
+        return event.to === "waiting" ? null : c("clause.stage", { stage: tTicket(`stage.${event.to}`) })
+      case "status":
+        return c("clause.status", { status: tStatus(event.to) })
+      case "priority":
+        return event.to ? c("clause.priority", { priority: tPriority(event.to) }) : null
+      case "group":
+        return c("clause.group", { group: event.to })
+      case "approvalStarted":
+        return c("clause.approvalStarted")
+      case "due":
+        return event.date ? c("clause.due", { date: day(event.date) }) : null
+      case "start":
+        return event.date ? c("clause.start", { date: day(event.date) }) : null
+      case "effort":
+        return event.hours === null ? null : c("clause.effort", { hours: event.hours })
+      case "spent":
+        return event.hours === null ? null : c("clause.spent", { hours: event.hours })
+      case "accepted":
+        return c("clause.accepted")
+      case "description":
+        return c("clause.description")
+      case "renamed":
+        return c("clause.renamed", { title: event.title })
+      case "tasksAdded":
+        return c("clause.tasksAdded", { count: event.count })
+      case "taskDone":
+        return c("clause.taskDone", { text: event.text })
+      default:
+        return null
+    }
+  }
 
-  const entries = [...issue.activity].sort((a, b) => a.at - b.at)
-
-  return (
-    <ol aria-label={t("label")} className="ml-3 flex flex-col border-l-2 border-black/8 pl-5 dark:border-white/[.145]">
-      {entries.map((entry) => {
-        const when = (
-          <time dateTime={new Date(entry.at).toISOString()} className="text-xs text-zinc-400 dark:text-zinc-500">
-            {format.relativeTime(entry.at, now)}
-          </time>
-        )
-        if (entry.kind === "comment") {
-          return (
-            <li key={entry.id} className="relative py-2">
-              <span aria-hidden="true" className="absolute top-4 -left-[27px] size-2.5 rounded-full border-2 border-blue-500 bg-white dark:bg-zinc-950" />
-              <div className="rounded-lg border border-black/8 dark:border-white/[.145]">
-                <div className="flex items-center gap-2 rounded-t-lg border-b border-black/8 bg-zinc-50 px-3 py-1.5 text-xs dark:border-white/[.145] dark:bg-white/[.03]">
-                  <span className="font-semibold text-black dark:text-zinc-50">{entry.who}</span>
-                  {when}
-                  {entry.internal !== undefined && (
-                    <span className="ml-auto font-medium text-zinc-600 dark:text-zinc-400">
-                      {tKind(entry.internal ? "internal" : "public")}
-                    </span>
-                  )}
-                </div>
-                <p className="px-3 py-2 text-sm whitespace-pre-wrap text-black dark:text-zinc-100">
-                  <RichText text={entry.text} me={me} issues={issues} onOpenIssue={onOpenIssue} />
-                </p>
-              </div>
-            </li>
-          )
-        }
-        return (
-          <li key={entry.id} className="relative py-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-            <span aria-hidden="true" className="absolute top-3 -left-[27px] size-2.5 rounded-full border-2 border-black/20 bg-white dark:border-white/30 dark:bg-zinc-950" />
-            {describe(entry.event, entry.who === SYSTEM_ACTOR ? tTicket("system") : entry.who)}{" "}
-            {when}
-            {noteOf(entry.event) && (
-              <span className="mt-0.5 block text-zinc-700 dark:text-zinc-300">{t("note", { note: noteOf(entry.event) ?? "" })}</span>
-            )}
-          </li>
-        )
-      })}
-    </ol>
-  )
+  return { sentence, clause, actorName }
 }

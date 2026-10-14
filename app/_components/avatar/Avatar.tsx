@@ -29,15 +29,6 @@ const SIZE_CLASSES: Record<AvatarSize, string> = {
   "2xl": "size-14 text-lg",
 }
 
-/** The ring separates overlapping avatars, so it takes the colour of the surface behind them. */
-export type AvatarRing = "page" | "card" | "none"
-
-const RING_CLASSES: Record<AvatarRing, string> = {
-  page: "ring-2 ring-white dark:ring-zinc-950",
-  card: "ring-2 ring-white dark:ring-[#141417]",
-  none: "",
-}
-
 export const initialsOf = (name: string) =>
   name
     .split(/\s+/)

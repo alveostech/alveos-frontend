@@ -1,57 +1,68 @@
 "use client"
 
-import { useFormatter, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
+import { BOX, LABEL_TEXT, MUTED_TEXT, TITLE_TEXT } from "@/app/_components/issue-detail/styles"
 import { slaStatus, type SlaState } from "@/app/_lib/issues/sla"
 import type { Issue, SlaMetric } from "@/app/_lib/issues/types"
-import { SLA_TONE_CLASSES, useDuration, useSlaText, useTicketing } from "./use-ticketing"
+import { useDuration, useSlaText, useTicketing } from "./use-ticketing"
 
 const METRICS: SlaMetric[] = ["first_response", "resolution"]
 
+// Colour only where it means something: green when kept, yellow when it needs attention.
+const TEXT_CLASSES: Record<SlaState, string> = {
+  ok: "text-zinc-700 dark:text-zinc-300",
+  warning: "text-amber-700 dark:text-[#facc15]",
+  breached: "text-amber-700 dark:text-[#facc15]",
+  paused: "text-zinc-500 dark:text-[#8b8b95]",
+  met: "text-emerald-700 dark:text-[#86efac]",
+  missed: "text-amber-700 dark:text-[#facc15]",
+}
+
 const BAR_CLASSES: Record<SlaState, string> = {
-  ok: "bg-emerald-500",
-  warning: "bg-amber-500",
-  breached: "bg-red-600 dark:bg-red-500",
+  ok: "bg-zinc-500 dark:bg-zinc-400",
+  warning: "bg-amber-500 dark:bg-[#facc15]",
+  breached: "bg-amber-500 dark:bg-[#facc15]",
   // Striped, so a stopped clock reads as stopped without relying on colour.
-  paused: "bg-[repeating-linear-gradient(135deg,var(--color-zinc-400)_0_4px,transparent_4px_8px)]",
-  met: "bg-zinc-400 dark:bg-zinc-500",
-  missed: "bg-red-600 dark:bg-red-500",
+  paused: "bg-[repeating-linear-gradient(135deg,var(--color-zinc-500)_0_3px,transparent_3px_6px)]",
+  met: "bg-emerald-600 dark:bg-[#86efac]",
+  missed: "bg-amber-500 dark:bg-[#facc15]",
 }
 
 /** Both SLA clocks of a ticket: how much of each target is used, and whether it is running. */
 export const SlaPanel = ({ issue, now }: { issue: Issue, now: number }) => {
   const t = useTranslations("ticket.sla")
-  const format = useFormatter()
   const duration = useDuration()
   const slaText = useSlaText()
   const { config } = useTicketing(now)
   const headingId = `issue-${issue.id}-sla`
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-lg border border-black/8 px-3 py-2.5 dark:border-white/[.145]">
-      <div className="flex flex-wrap items-baseline gap-x-3">
-        <h3 id={headingId} className="text-sm font-semibold">
+    <section aria-labelledby={headingId} className={`${BOX} flex flex-col gap-4 p-4`}>
+      <div className="flex flex-wrap items-baseline gap-x-2">
+        <h2 id={headingId} className={`text-sm font-medium ${TITLE_TEXT}`}>
           {t("title")}
-        </h3>
-        <span className="text-xs text-zinc-600 dark:text-zinc-400">{t("calendar", { site: config.calendar.site })}</span>
+        </h2>
+        <span className={`text-[12.5px] ${LABEL_TEXT}`}>{t("calendar", { site: config.calendar.site })}</span>
       </div>
       {!issue.priority ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("none")}</p>
+        <p className={`text-sm ${LABEL_TEXT}`}>{t("none")}</p>
       ) : (
         METRICS.map((metric) => {
           const status = slaStatus(issue, metric, config.sla, config.calendar, now)
           if (!status) {
             return null
           }
-          const { text, tone } = slaText(status)
-          const used = Math.min(100, Math.round((status.elapsed / status.target) * 100))
+          const { text } = slaText(status)
+          // A paused clock shows a full striped bar: what matters is that it is stopped.
+          const used = status.state === "paused" ? 100 : Math.min(100, Math.round((status.elapsed / status.target) * 100))
           const labelId = `${headingId}-${metric}`
           return (
-            <div key={metric} className="flex flex-col gap-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                <span id={labelId} className="font-medium">
+            <div key={metric} className="flex flex-col gap-1.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-[13px]">
+                <span id={labelId} className="text-zinc-700 dark:text-zinc-300">
                   {t(`metric.${metric}`)}
                 </span>
-                <span className={`text-xs ${SLA_TONE_CLASSES[tone]}`}>{text}</span>
+                <span className={TEXT_CLASSES[status.state]}>{status.state === "paused" ? t("pausedDuring", { stage: issue.ticket.stage }) : text}</span>
               </div>
               <span
                 role="progressbar"
@@ -60,18 +71,11 @@ export const SlaPanel = ({ issue, now }: { issue: Issue, now: number }) => {
                 aria-valuemax={100}
                 aria-valuenow={used}
                 aria-valuetext={text}
-                className="h-1.5 overflow-hidden rounded-full bg-black/8 dark:bg-white/10"
+                className="h-1 overflow-hidden rounded-full bg-black/8 dark:bg-[#222227]"
               >
                 <span className={`block h-full rounded-full ${BAR_CLASSES[status.state]}`} style={{ width: `${used}%` }} />
               </span>
-              <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                {status.deadline !== null
-                  ? t("targetDeadline", {
-                      target: duration(status.target),
-                      deadline: format.dateTime(status.deadline, { dateStyle: "medium", timeStyle: "short" }),
-                    })
-                  : t("target", { target: duration(status.target) })}
-              </span>
+              <span className={`text-xs ${MUTED_TEXT}`}>{t("target", { target: duration(status.target) })}</span>
             </div>
           )
         })
