@@ -16,11 +16,10 @@ type SplitViewProps = {
   /** On wide screens the detail opens beside the list instead of in the drawer. */
   paneActive: boolean
   onQuickAdd?: (title: string) => void
-  onDeleted: (snapshot: Issue) => void
 }
 
 /** A list on the left and, on wide screens, the selected issue on the right — like an inbox. */
-export const SplitView = ({ column, issues, footerFor, paneActive, onQuickAdd, onDeleted }: SplitViewProps) => {
+export const SplitView = ({ column, issues, footerFor, paneActive, onQuickAdd }: SplitViewProps) => {
   const t = useTranslations("issues.split")
   const page = useIssuesPage()
   const selected = paneActive ? issues.find((issue) => issue.id === page.openIssueId) : undefined
@@ -44,7 +43,7 @@ export const SplitView = ({ column, issues, footerFor, paneActive, onQuickAdd, o
       {paneActive && (
         <section
           aria-label={t("detailLabel")}
-          className="relative min-w-0 self-start rounded-xl border border-black/8 bg-white p-5 lg:max-h-[calc(100dvh-var(--board-top)-2rem)] lg:overflow-y-auto dark:border-white/[.145] dark:bg-zinc-950"
+          className="relative min-w-0 self-start rounded-xl border border-black/8 bg-white p-5 lg:h-[calc(100dvh-var(--board-top)-2rem)] lg:overflow-y-auto dark:border-white/[.145] dark:bg-zinc-950"
         >
           {selected ? (
             <IssueDetail
@@ -58,11 +57,9 @@ export const SplitView = ({ column, issues, footerFor, paneActive, onQuickAdd, o
               onToggleStar={() => page.toggleStar(selected.id)}
               viewers={page.viewersOf(selected.id)}
               onOpenIssue={page.openIssue}
-              onDeleted={onDeleted}
-              onClose={page.closeIssue}
             />
           ) : (
-            <div className="flex flex-col items-center gap-2 py-16 text-center text-sm text-zinc-500">
+            <div className="flex h-full flex-col items-center justify-center gap-2 py-16 text-center text-sm text-zinc-500">
               <MousePointerClick size={20} aria-hidden="true" />
               {t("pickOne")}
             </div>

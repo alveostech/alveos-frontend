@@ -62,37 +62,6 @@
       "introHandover": "Se un caso richiede una persona, passo la conversazione al tuo team.",
       "footnote": "{count, plural, one {# strumento collegato} other {# strumenti collegati}} · Chiedo conferma prima di qualsiasi azione sensibile"
     },
-    "queue": {
-      "label": "La mia coda",
-      "filterLabel": "Filtra la coda",
-      "filters": {
-        "routed": "Assegnati a te",
-        "open": "Aperti",
-        "waiting": "In attesa",
-        "resolved": "Risolti",
-        "all": "Tutti"
-      },
-      "sortHint": "Prima gli assegnati, poi per scadenza SLA",
-      "panelLabel": "Coda",
-      "empty": "Nessun ticket in questa vista.",
-      "columns": {
-        "ticket": "Ticket",
-        "subject": "Oggetto",
-        "category": "Categoria IA",
-        "priority": "Priorità",
-        "sla": "SLA",
-        "status": "Stato",
-        "updated": "Aggiornato"
-      },
-      "newChip": "Nuovo",
-      "uncategorised": "Non categorizzato",
-      "routedByTriage": "Assegnato a te dal triage",
-      "takeIt": "Prendi in carico",
-      "reassign": "Riassegna",
-      "summary": "Visualizzati {visible} di {total} in questa vista · {assigned, plural, one {# ticket assegnato} other {# ticket assegnati}}",
-      "seeLess": "Mostra meno",
-      "seeMore": "Mostra altri ({count})"
-    },
     "tickets": {
       "ticket": "Ticket",
       "newMessages": "{count, plural, one {# nuovo messaggio} other {# nuovi messaggi}}",
@@ -144,7 +113,7 @@
     "actions": {
       "layout": "Layout",
       "goTo": "Vai a…",
-      "newIssue": "Nuova segnalazione"
+      "newIssue": "Nuovo ticket"
     },
     "segments": {
       "label": "Filtra la vista",
@@ -157,8 +126,6 @@
       "closed": "Chiuse"
     },
     "toolbar": {
-      "placeholder": "Filtra per parole, #numero o campo:valore",
-      "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
       "reset": "Ripristina filtro",
       "quick": {
         "all": "Tutte",
@@ -175,10 +142,13 @@
       "updated": "aggiornata {time}",
       "updatedCreatedBy": "Aggiornata {time} · creata da {name}",
       "opened": "aperta {time}",
-      "openedBy": "aperta {time} da {name}",
-      "overdueSince": "scaduta il {date}"
+      "openedBy": "aperta {time} da {name}"
     },
     "lanes": {
+      "approve": {
+        "title": "Da approvare",
+        "description": "Richieste in attesa della tua decisione"
+      },
       "new": {
         "title": "Nuove",
         "description": "Da fare, create negli ultimi 7 giorni"
@@ -207,6 +177,7 @@
     "board": {
       "emptyDrop": "Trascina qui una segnalazione o premi +",
       "empty": {
+        "approve": "Nessuna richiesta attende la tua approvazione.",
         "new": "Nessuna segnalazione nuova per te.",
         "urgent": "Nessuna segnalazione urgente per te.",
         "late": "Niente in ritardo. Bene così.",
@@ -217,15 +188,15 @@
     "overview": {
       "label": "Panoramica",
       "viewAll": "Vedi tutte",
+      "approve": {
+        "title": "Da approvare",
+        "description": "Richieste che aspettano la tua decisione",
+        "empty": "Niente in attesa della tua approvazione."
+      },
       "pending": {
         "title": "Assegnate a me",
         "description": "Nuove segnalazioni assegnate a te, da prendere in carico o riassegnare",
         "empty": "Nessuna nuova segnalazione da prendere in carico."
-      },
-      "urgent": {
-        "title": "Urgenti",
-        "description": "Tutte le segnalazioni aperte con priorità Urgente",
-        "empty": "Nessuna segnalazione urgente aperta."
       },
       "latest": {
         "title": "Ultime aperte",
@@ -239,7 +210,12 @@
       "reassignTo": "Riassegna a",
       "cancel": "Annulla",
       "accepted": "#{id} presa in carico: la trovi in My work",
-      "reassigned": "#{id} riassegnata a {name}"
+      "reassigned": "#{id} riassegnata a {name}",
+      "approveAction": "Approva",
+      "review": "Esamina",
+      "approvedToast": "#{id} approvata",
+      "approveFailed": "Non è stato possibile approvare #{id}: aprila per vedere perché",
+      "requested": "richiesta {time}"
     },
     "split": {
       "detailLabel": "Dettaglio della segnalazione",
@@ -267,9 +243,6 @@
       "newView": "Nuova vista",
       "shortcuts": "Scorciatoie da tastiera"
     },
-    "drawer": {
-      "title": "Segnalazione #{id}"
-    },
     "toast": {
       "starred": "#{id} aggiunta ai preferiti",
       "unstarred": "#{id} tolta dai preferiti",
@@ -287,13 +260,15 @@
     "shortcuts": {
       "palette": "Cerca e salta a una segnalazione, una vista o un comando",
       "newIssue": "Nuova segnalazione",
-      "search": "Vai alla barra di ricerca",
       "move": "Segnalazione successiva / precedente",
       "open": "Apri la segnalazione selezionata",
       "comment": "Scrivi un commento nella segnalazione aperta",
       "tabs": "Vai al tab corrispondente",
       "close": "Chiudi la segnalazione o la finestra",
       "help": "Mostra questo elenco"
+    },
+    "drawer": {
+      "title": "Segnalazione #{id}"
     }
   },
   "insights": {
@@ -1069,7 +1044,16 @@
     "unstar": "Togli dai preferiti",
     "viewing": "{names} la sta guardando",
     "checklist": "Checklist",
-    "checklistProgress": "{done}/{total}"
+    "checklistProgress": "{done}/{total}",
+    "assigned": "Assegnatari",
+    "unassigned": "Nessun assegnatario",
+    "timeTitle": "Ore spese / stimate",
+    "time": "{spent}/{estimate} h",
+    "dueTitle": "Scadenza",
+    "dueOverdue": "{count, plural, one {Scaduta da # giorno} other {Scaduta da # giorni}}",
+    "dueToday": "Scade oggi",
+    "dueTomorrow": "Scade domani",
+    "dueOn": "Scade il {date}"
   },
   "issueBoard": {
     "dragColumn": "Trascina per spostare la colonna",
@@ -1103,58 +1087,22 @@
     "titleLabel": "Titolo della segnalazione",
     "viewing": "{names} la sta guardando",
     "close": "Chiudi",
-    "closeCompleted": "Chiudi come completata",
-    "closeNotPlanned": "Chiudi come non pianificata",
-    "reopen": "Riapri",
-    "openedUpdated": "aperta {opened} · aggiornata {updated}",
     "description": "Descrizione",
-    "edit": "Modifica",
-    "descriptionPlaceholder": "Contesto, criteri di accettazione, link…",
-    "cancel": "Annulla",
-    "saveDescription": "Salva descrizione",
-    "noDescription": "Nessuna descrizione. Premi Modifica per aggiungerla.",
+    "descriptionPlaceholder": "Aggiungi una descrizione: contesto, cosa serve, link…",
     "startFromTemplate": "Parti da un modello:",
     "checklist": "Checklist",
     "checklistProgress": "{done}/{total}",
     "removeTask": "Rimuovi “{text}”",
     "addTask": "Aggiungi un'attività",
-    "addTaskPlaceholder": "+ aggiungi un'attività e premi Invio",
-    "citedIn": "Citata in",
+    "addTaskPlaceholder": "Aggiungi un'attività e premi Invio",
     "comment": "Commento",
-    "commentPlaceholder": "Scrivi un commento. Usa @nome per menzionare e #123 per collegare una segnalazione. Ctrl+Invio per inviare",
+    "commentPlaceholder": "Scrivi un commento. @nome per menzionare, #123 per collegare un ticket",
     "mention": "Menziona",
     "send": "Commenta",
     "properties": "Proprietà",
-    "deleteTitle": "Eliminare #{id}?",
-    "deleteConfirm": "Elimina segnalazione",
-    "deleteBody": "Commenti e cronologia vengono eliminati con lei. Per conservarla, chiudila invece come non pianificata.",
-    "fields": {
-      "status": "Stato",
-      "drop": "Drop",
-      "noDrop": "Nessun drop",
-      "newDrop": "+ Nuovo drop",
-      "priority": "Priorità",
-      "noPriority": "Nessuna priorità",
-      "effort": "Stima (h)",
-      "spent": "Ore fatte",
-      "start": "Inizio",
-      "due": "Scadenza",
-      "dueToday": "Oggi",
-      "dueInWeek": "Tra 7 giorni",
-      "dueEndOfMonth": "Fine mese",
-      "dueRemove": "Rimuovi",
-      "assignees": "Assegnatari",
-      "assigneesPlaceholder": "Aggiungi qualcuno…",
-      "labels": "Etichette",
-      "labelsPlaceholder": "Aggiungi un'etichetta…",
-      "newLabel": "Nuova etichetta",
-      "newLabelPlaceholder": "+ nuova etichetta e Invio",
-      "createdOn": "Creata il {date} da {name}",
-      "delete": "Elimina segnalazione"
-    },
     "activity": {
       "label": "Attività",
-      "created": "<b>{actor}</b> ha aperto la segnalazione in {status}",
+      "created": "<b>{actor}</b> ha aperto il ticket",
       "status": "<b>{actor}</b> l'ha spostata in {status}",
       "priority": "<b>{actor}</b> ha impostato la priorità {priority}",
       "priorityRemoved": "<b>{actor}</b> ha rimosso la priorità",
@@ -1183,20 +1131,298 @@
       "dropRemoved": "<b>{actor}</b> l'ha tolta dal drop",
       "taskDone": "<b>{actor}</b> ha completato “{text}”",
       "tasksAdded": "<b>{actor}</b> ha aggiunto {count, plural, one {# attività} other {# attività}}",
-      "template": "<b>{actor}</b> ha applicato il modello {template}"
+      "template": "<b>{actor}</b> ha applicato il modello {template}",
+      "note": "«{note}»",
+      "stage": "<b>{actor}</b> ha spostato il ticket in {stage}",
+      "stageWaiting": "<b>{actor}</b> ha messo il ticket in attesa: {reason}",
+      "approvalStarted": "<b>{actor}</b> lo ha inviato in approvazione con la regola «{rule}»",
+      "approvalRestarted": "<b>{actor}</b> ha fatto ripartire l'approvazione «{rule}» dal livello 1 (giro {round})",
+      "approvalDecision": {
+        "approved": "<b>{actor}</b> ha approvato il livello {level} · {channel}",
+        "rejected": "<b>{actor}</b> ha rifiutato la richiesta al livello {level} · {channel}",
+        "changes_requested": "<b>{actor}</b> ha chiesto modifiche al livello {level} · {channel}"
+      },
+      "approvalDecisionFor": {
+        "approved": "<b>{actor}</b> ha approvato il livello {level} per conto di {name} · {channel}",
+        "rejected": "<b>{actor}</b> ha rifiutato la richiesta al livello {level} per conto di {name} · {channel}",
+        "changes_requested": "<b>{actor}</b> ha chiesto modifiche al livello {level} per conto di {name} · {channel}"
+      },
+      "approvalInvalidated": "<b>{actor}</b> ha annullato le approvazioni già date: è cambiato il campo {field}",
+      "approvalReminder": "<b>{actor}</b> ha sollecitato {names} per il livello {level}",
+      "approvalEscalated": "<b>{actor}</b> ha passato il livello {level} a {names}",
+      "approvalAutoApproved": "<b>{actor}</b> ha approvato in automatico il livello {level}: nessuna risposta in tempo",
+      "group": "<b>{actor}</b> lo ha trasferito al gruppo {group}",
+      "groupRouted": "<b>{actor}</b> lo ha smistato al gruppo {group}",
+      "ticketField": "<b>{actor}</b> ha impostato {field}: {value}",
+      "ticketFieldCleared": "<b>{actor}</b> ha svuotato il campo {field}",
+      "slaWarning": "<b>{actor}</b> ha segnalato lo SLA a rischio: {metric}",
+      "slaBreached": "<b>{actor}</b> ha registrato una violazione dello SLA: {metric}",
+      "linked": "<b>{actor}</b> ha collegato #{id}",
+      "tabsLabel": "Mostra",
+      "tabs": {
+        "all": "Tutta l'attività",
+        "comments": "Commenti",
+        "history": "Cronologia",
+        "time": "Ore registrate"
+      },
+      "empty": {
+        "all": "Non è ancora successo niente.",
+        "comments": "Ancora nessun commento.",
+        "history": "Ancora nessuna modifica."
+      },
+      "grouped": "<b>{actor}</b> {changes}",
+      "showChanges": "{count, plural, one {Mostra # modifica} other {Mostra # modifiche}}",
+      "hideChanges": "Nascondi modifiche",
+      "clause": {
+        "created": "ha aperto il ticket",
+        "assigned": "ha assegnato {names}",
+        "unassigned": "ha tolto l'assegnazione a {names}",
+        "labelAdded": "ha aggiunto {count, plural, one {l'etichetta} other {le etichette}} {names}",
+        "labelRemoved": "ha tolto {count, plural, one {l'etichetta} other {le etichette}} {names}",
+        "field": "ha impostato {field} a {value}",
+        "fields": "ha impostato {fields}",
+        "stage": "l'ha spostato in {stage}",
+        "status": "l'ha spostato in {status}",
+        "priority": "ha impostato la priorità a {priority}",
+        "group": "l'ha instradato a {group}",
+        "approvalStarted": "l'ha mandato in approvazione",
+        "due": "ha impostato la scadenza al {date}",
+        "start": "ha impostato l'inizio al {date}",
+        "effort": "ha stimato {hours} h",
+        "spent": "ha registrato {hours} h",
+        "accepted": "l'ha preso in carico",
+        "description": "ha modificato la descrizione",
+        "renamed": "l'ha rinominato in “{title}”",
+        "tasksAdded": "ha aggiunto {count, plural, one {# attività} other {# attività}}",
+        "taskDone": "ha completato “{text}”",
+        "others": "{count, plural, one {ha fatto # altra modifica} other {ha fatto altre # modifiche}}"
+      },
+      "decision": {
+        "approved": "<b>{actor}</b> <outcome>ha approvato il livello {level}</outcome>",
+        "rejected": "<b>{actor}</b> <outcome>ha rifiutato al livello {level}</outcome>",
+        "changes_requested": "<b>{actor}</b> <outcome>ha chiesto modifiche al livello {level}</outcome>"
+      },
+      "decisionFor": {
+        "approved": "<b>{actor}</b> <outcome>ha approvato il livello {level}</outcome> per conto di {name}",
+        "rejected": "<b>{actor}</b> <outcome>ha rifiutato al livello {level}</outcome> per conto di {name}",
+        "changes_requested": "<b>{actor}</b> <outcome>ha chiesto modifiche al livello {level}</outcome> per conto di {name}"
+      }
+    },
+    "commentKind": {
+      "label": "Chi vede questo commento",
+      "internal": "Interno",
+      "public": "Al richiedente"
+    },
+    "openedBy": "aperta {opened} da {name} · aggiornata {updated}",
+    "flow": {
+      "label": "Flusso del ticket",
+      "approval": "In attesa degli approvatori. Va avanti da solo quando decidono, e fino ad allora non si può chiudere."
+    },
+    "timeLog": {
+      "title": "Registra ore su #{id}",
+      "description": "Aggiungi le ore che hai lavorato. Il tempo speso è il totale di tutte le registrazioni.",
+      "cancel": "Annulla",
+      "save": "Registra ore",
+      "hours": "Ore lavorate",
+      "hoursCaption": "Fino a 24, a quarti d'ora",
+      "hoursInvalid": "Inserisci da 0,25 a 24 ore",
+      "note": "Su cosa hai lavorato?",
+      "empty": "Ancora nessuna ora registrata.",
+      "total": "Totale <mono>{hours}h</mono>",
+      "hoursValue": "{hours}h"
+    },
+    "details": {
+      "title": "Dettagli",
+      "requester": "Richiedente",
+      "assigned": "Assegnato a",
+      "addAssignee": "Aggiungi assegnatario",
+      "assigneesPlaceholder": "Aggiungi qualcuno…",
+      "done": "Fatto",
+      "group": "Gruppo",
+      "dueDate": "Scadenza",
+      "noDueDate": "Nessuna scadenza",
+      "from": "dal {date}",
+      "dueIn": "{days, plural, =0 {Scade oggi} one {Scade tra # giorno} other {Scade tra # giorni}}",
+      "overdue": "{days, plural, one {Scaduto da # giorno} other {Scaduto da # giorni}}",
+      "start": "Inizio",
+      "due": "Scadenza",
+      "dueToday": "Oggi",
+      "dueInWeek": "Tra 7 giorni",
+      "dueEndOfMonth": "Fine mese",
+      "dueRemove": "Rimuovi",
+      "time": "Tempo",
+      "hoursValue": "{hours}h",
+      "setEstimate": "Imposta stima",
+      "ofEstimate": "su {hours}h stimate",
+      "estimate": "Stima in ore",
+      "logTime": "Registra ore",
+      "drop": "Drop",
+      "noDrop": "Nessun drop",
+      "newDrop": "+ Nuovo drop",
+      "classification": "Classificazione",
+      "type": "Tipo",
+      "typeLocked": "Bloccato dopo il triage",
+      "category": "Categoria",
+      "amount": "Importo",
+      "restartsApprovals": "Se li cambi, le approvazioni ripartono",
+      "department": "Reparto",
+      "impact": "Impatto",
+      "urgency": "Urgenza",
+      "priority": "Priorità",
+      "priorityFromMatrix": "Da impatto × urgenza",
+      "notSet": "Non impostato",
+      "labels": "Etichette",
+      "addLabel": "Aggiungi",
+      "labelsPlaceholder": "Aggiungi un'etichetta…",
+      "newLabel": "Nuova etichetta",
+      "newLabelPlaceholder": "+ nuova etichetta, poi Invio",
+      "resolution": "Risoluzione",
+      "related": "Collegati",
+      "transferTitle": "Sposta in {group}",
+      "transferDescription": "La nota finisce nella cronologia del ticket e il trasferimento viene contato.",
+      "cancel": "Annulla",
+      "transferConfirm": "Sposta ticket",
+      "transferNote": "Perché lo sposti?",
+      "transferNoteRequired": "Scrivi perché sposti il ticket"
+    },
+    "system": {
+      "title": "Info di sistema",
+      "id": "ID",
+      "workflow": "Workflow",
+      "workflowValue": "{type} · v{version}",
+      "transfers": "Cambi di gruppo",
+      "created": "Creato",
+      "createdValue": "{date} · {name}",
+      "updated": "Aggiornato"
     }
   },
   "newIssueModal": {
-    "title": "Nuova segnalazione",
-    "description": "Tutto il resto — priorità, persone, date — lo imposti nel dettaglio.",
+    "title": "Nuovo ticket",
+    "description": "Tutto il resto (priorità, persone, date) lo imposti nel dettaglio.",
     "cancel": "Annulla",
     "create": "Crea",
     "issueTitle": "Titolo",
-    "issueTitlePlaceholder": "Cosa bisogna fare?",
+    "issueTitlePlaceholder": "Cosa deve succedere?",
     "titleRequired": "Dai un titolo alla segnalazione.",
-    "template": "Modello",
-    "noTemplate": "Nessun modello",
-    "status": "Colonna"
+    "mode": {
+      "label": "Modalità di lavoro",
+      "form": "Solo modulo",
+      "assisted": "Modulo + Assistente AI"
+    },
+    "audience": "Per chi è?",
+    "audiences": {
+      "internal": "Interno",
+      "external": "Esterno"
+    },
+    "audienceNotes": {
+      "internal": "Richiesta tra colleghi o verso un dipartimento",
+      "external": "Richiesta di un cliente esterno, visibile anche a lui"
+    },
+    "type": "Tipo",
+    "types": {
+      "incident": {
+        "label": "Problema",
+        "caption": "Qualcosa non funziona"
+      },
+      "service_request": {
+        "label": "Richiesta di servizio",
+        "caption": "Ti serve qualcosa"
+      },
+      "question": {
+        "label": "Domanda",
+        "caption": "Ti serve un'informazione"
+      }
+    }
+  },
+  "newTicketForm": {
+    "title": "Nuovo ticket",
+    "newBadge": "Nuovo",
+    "titleLabel": "Titolo",
+    "editTitle": "Modifica titolo",
+    "titleRequired": "Dai un titolo al ticket.",
+    "changeAudience": "Clicca per passare da interno a esterno",
+    "changeType": "Clicca per cambiare il tipo",
+    "audiences": {
+      "internal": "Interno",
+      "external": "Esterno"
+    },
+    "created": "Creato",
+    "setInFirstStep": "Scelto nel primo passaggio · clicca per cambiare",
+    "visibility": {
+      "internal": "Visibile a te, al dipartimento scelto e ai follower.",
+      "external": "Il cliente vede titolo, descrizione e risposte. Le note interne restano nascoste."
+    },
+    "description": "Descrizione",
+    "descriptionPlaceholder": "Descrivi di cosa hai bisogno: cosa, per chi ed entro quando.",
+    "descriptionRequired": "Descrivi di cosa hai bisogno.",
+    "details": "Dettagli",
+    "requester": "Richiedente",
+    "you": "{name} (tu)",
+    "addPerson": "Aggiungi persona",
+    "onBehalf": "Per conto di qualcun altro",
+    "department": "Dipartimento",
+    "addDepartment": "Aggiungi dipartimento",
+    "customer": "Cliente",
+    "customerPlaceholder": "Cerca un cliente o un contatto…",
+    "respondingTeam": "Team che risponde",
+    "approver": "Approvatore",
+    "approverHint": "Compilato automaticamente con il responsabile del dipartimento",
+    "needsApproval": "Serve un'approvazione prima di iniziare",
+    "priority": "Priorità",
+    "dueDate": "Scadenza",
+    "assignee": "Assegnatario",
+    "assignToMe": "Assegna a me",
+    "followers": "Follower",
+    "or": "o",
+    "labels": "Etichette",
+    "addLabel": "Etichetta",
+    "attachments": "Allegati",
+    "cancel": "Annulla",
+    "create": "Crea ticket",
+    "assistedDescriptionHint": "È l'unica cosa che scrivi. L'agente AI compila il resto partendo da ticket simili già risolti.",
+    "filledByAi": "Dati compilati dall'AI",
+    "aiFindingsHeadline": "Dal titolo: la KB IT ha una risposta",
+    "similarTickets": "Ticket simili",
+    "duplicates": "Possibili duplicati"
+  },
+  "aiFillBar": {
+    "uses": "Usa: {sources}",
+    "localContext": "Contesto locale",
+    "filling": "Compilazione…",
+    "filled": "{count, plural, one {# campo compilato} other {# campi compilati}}",
+    "undo": "Annulla",
+    "fillAgain": "Compila di nuovo"
+  },
+  "aiFindings": {
+    "view": "Vedi"
+  },
+  "favoriteButton": {
+    "add": "Aggiungi ai preferiti",
+    "remove": "Rimuovi dai preferiti"
+  },
+  "richTextInput": {
+    "toolbar": "Formattazione",
+    "bold": "Grassetto",
+    "italic": "Corsivo",
+    "bulletList": "Elenco puntato",
+    "link": "Link",
+    "mention": "Menziona"
+  },
+  "checklist": {
+    "title": "Checklist",
+    "progress": "{done} di {total} completate",
+    "addItem": "Aggiungi voce",
+    "newItem": "Nuova voce"
+  },
+  "fileDropZone": {
+    "prompt": "Trascina qui i file o <browse>sfoglia</browse>",
+    "remove": "Rimuovi {name}"
+  },
+  "prioritySelect": {
+    "urgent": "Critica",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Bassa"
   },
   "issueViewModal": {
     "createTitle": "Nuova vista",
@@ -1224,9 +1450,30 @@
       "star": "Cuore",
       "people": "Persone"
     },
-    "filter": "Filtro",
-    "filterPlaceholder": "Es. due:month label:bug assignee:@me",
-    "filterHelp": "Scadenze: due:month, due:week, due:overdue, due:today. Si combinano con label:, priority:, assignee:@me… {count, plural, one {Corrisponde # segnalazione aperta.} other {Corrispondono # segnalazioni aperte.}}",
+    "filters": "Quali issue",
+    "status": "Stato",
+    "anyStatus": "Qualsiasi stato",
+    "priority": "Priorità",
+    "anyPriority": "Qualsiasi priorità",
+    "labels": "Etichette",
+    "anyLabel": "Qualsiasi etichetta",
+    "assignee": "Assegnata a",
+    "assignees": {
+      "any": "Chiunque",
+      "me": "Me",
+      "none": "Nessuno"
+    },
+    "due": "Scadenza",
+    "dueOptions": {
+      "any": "Qualsiasi data",
+      "today": "Oggi",
+      "week": "Prossimi 7 giorni",
+      "month": "Questo mese",
+      "overdue": "Scadute",
+      "none": "Senza scadenza"
+    },
+    "matches": "{count, plural, one {# issue aperta corrisponde.} other {# issue aperte corrispondono.}}",
+    "keptFilters": "Gli altri filtri salvati in precedenza su questa vista restano invariati.",
     "layout": "Layout",
     "layouts": {
       "status": {
@@ -1486,5 +1733,219 @@
       "title": "Qualcosa è andato storto",
       "body": "Non è stato possibile verificare la richiesta. Controlla la connessione e ricarica la pagina."
     }
+  },
+  "ticket": {
+    "system": "Alveos",
+    "duration": {
+      "minutes": "{minutes} min",
+      "hours": "{hours} h {minutes} min"
+    },
+    "stage": {
+      "new": "Nuovo",
+      "triage": "Triage",
+      "approval": "In approvazione",
+      "in_progress": "In lavorazione",
+      "waiting": "In attesa",
+      "resolved": "Risolto",
+      "closed": "Chiuso",
+      "rejected": "Rifiutato"
+    },
+    "type": {
+      "incident": "Incident",
+      "service_request": "Richiesta di servizio",
+      "question": "Domanda",
+      "change": "Change",
+      "problem": "Problem"
+    },
+    "waitReason": {
+      "customer": "in attesa del cliente",
+      "vendor": "in attesa di un fornitore",
+      "planned_change": "in attesa di un change pianificato",
+      "requester": "il richiedente deve fare delle modifiche"
+    },
+    "level": {
+      "high": "Alto",
+      "medium": "Medio",
+      "low": "Basso"
+    },
+    "outcome": {
+      "approved": "Approvato",
+      "rejected": "Rifiutato",
+      "changes_requested": "Modifiche richieste"
+    },
+    "channel": {
+      "web": "web",
+      "email": "email",
+      "mobile": "mobile"
+    },
+    "fieldName": {
+      "type": "tipo",
+      "category": "categoria",
+      "department": "reparto",
+      "impact": "impatto",
+      "urgency": "urgenza",
+      "amount": "importo"
+    },
+    "blocked": {
+      "noTransition": "il workflow non prevede questo passaggio",
+      "actor": "il tuo ruolo su questo ticket non lo consente",
+      "approvalRuleApplies": "nessuna regola di approvazione si applica a questo ticket",
+      "noApprovalRule": "si applica una regola di approvazione, quindi va prima approvato",
+      "triageComplete": "imposta prima categoria, priorità e gruppo",
+      "approvalApproved": "l'approvazione non è completa",
+      "approvalRejected": "nessun approvatore lo ha rifiutato",
+      "approvalChangesRequested": "nessun approvatore ha chiesto modifiche",
+      "waitingOnRequester": "non è in attesa del richiedente",
+      "notWaitingOnRequester": "è in attesa del richiedente, che deve reinviarlo",
+      "withinReopenWindow": "il tempo per riaprirlo è scaduto",
+      "noPendingApproval": "ci sono ancora approvazioni in sospeso",
+      "missingWaitReason": "scegli un motivo",
+      "invalidWaitReason": "solo un approvatore può rimandarlo al richiedente",
+      "missingResolution": "aggiungi la nota di risoluzione e la categoria di chiusura",
+      "missingNote": "aggiungi una nota",
+      "notApprover": "non sei tra gli approvatori di questo livello",
+      "selfApproval": "non puoi approvare una tua richiesta",
+      "alreadyDecided": "questa decisione è già stata data",
+      "approvalNotPending": "non c'è nessuna approvazione in sospeso",
+      "fieldLocked": "questo campo non si può cambiare dopo il triage"
+    },
+    "progress": {
+      "label": "Avanzamento del ticket",
+      "done": "completato",
+      "waiting": "In attesa: {reason}",
+      "rejected": "Rifiutato da un approvatore."
+    },
+    "actions": {
+      "label": "Prossimi passi",
+      "move": {
+        "startTriage": "Avvia il triage",
+        "sendForApproval": "Invia in approvazione",
+        "startWork": "Avvia la lavorazione",
+        "hold": "Metti in attesa",
+        "resume": "Riprendi la lavorazione",
+        "resubmit": "Reinvia in approvazione",
+        "resolve": "Risolvi",
+        "reopen": "Riapri",
+        "confirmClose": "Conferma e chiudi"
+      },
+      "followUp": "Apri un nuovo ticket collegato",
+      "hint": {
+        "approval": "In attesa degli approvatori. Il ticket prosegue da solo appena decidono.",
+        "rejected": "La richiesta è stata rifiutata. Se serve ancora, aprine una nuova.",
+        "closed": "Un ticket chiuso non si riapre: apri un nuovo ticket collegato a questo."
+      },
+      "blocked": "{action}: {reason}",
+      "holdTitle": "Metti #{id} in attesa",
+      "holdDescription": "L'attesa del cliente ferma il timer di risoluzione; gli altri motivi no.",
+      "resolveTitle": "Risolvi #{id}",
+      "resolveDescription": "Il richiedente può confermare o riaprire; altrimenti si chiude da solo.",
+      "cancel": "Annulla",
+      "reason": "Motivo",
+      "note": "Nota",
+      "closureCategory": "Categoria di chiusura",
+      "closureCategoryRequired": "Scegli una categoria di chiusura",
+      "resolutionNote": "Nota di risoluzione",
+      "resolutionNoteRequired": "Scrivi come è stato risolto"
+    },
+    "approvals": {
+      "title": "Approvazioni",
+      "ruleRound": "{rule} · giro {round}",
+      "delegate": "Delega le mie approvazioni",
+      "level": "Livello {number} · {name}",
+      "levelStatus": {
+        "waiting": "Non iniziato",
+        "pending": "In attesa di decisione",
+        "approved": "Approvato",
+        "rejected": "Rifiutato",
+        "changes_requested": "Modifiche richieste"
+      },
+      "progress": "{given} di {needed} approvazioni",
+      "policy": {
+        "all": "devono approvare tutti",
+        "any": "basta un'approvazione",
+        "quorum": "devono approvare {needed} su {total}"
+      },
+      "decided": "{time} · {channel}",
+      "asked": "richiesta inviata {time}",
+      "decidedBy": "deciso da {name} per suo conto",
+      "delegatedTo": "delegato a {name} fino al {until}",
+      "quote": "«{note}»",
+      "autoApproved": "Approvato in automatico: nessuna risposta in tempo.",
+      "escalatedTo": "Passato a {names}",
+      "nextReminder": "Prossimo sollecito {time}",
+      "escalatesAt": "Escalation {time}",
+      "autoApprovesAt": "Approvazione automatica {time}",
+      "remindNow": "Sollecita ora",
+      "invalidation": "Se cambi {fields}, le approvazioni già date decadono e la catena riparte dal livello 1.",
+      "yourDecision": "La tua decisione",
+      "onBehalfOf": "Decidi per conto di {name}",
+      "openLink": "Apri la pagina mobile",
+      "selfApproval": "Hai aperto tu questa richiesta, quindi non puoi approvarla.",
+      "note": "Nota",
+      "noteCaption": "Obbligatoria per rifiutare o chiedere modifiche",
+      "noteRequired": "Aggiungi una nota per rifiutare o chiedere modifiche",
+      "failed": "La decisione non è stata registrata. Ricarica la pagina e riprova.",
+      "approve": "Approva",
+      "requestChanges": "Chiedi modifiche",
+      "reject": "Rifiuta",
+      "summary": "{rule}{round, plural, =1 {} other { · giro #}}",
+      "summaryLevel": "{rule}{round, plural, =1 {} other { · giro #}} · livello {level} di {total}",
+      "onBehalfOfShort": "per conto di {name}",
+      "notePlaceholder": "Aggiungi una nota (obbligatoria per rifiutare o chiedere modifiche)"
+    },
+    "delegation": {
+      "title": "Delega le mie approvazioni",
+      "description": "Per la durata della delega, la persona scelta decide per tuo conto. Ogni decisione registra entrambi i nomi.",
+      "close": "Chiudi",
+      "save": "Aggiungi delega",
+      "to": "Delega a",
+      "toRequired": "Scegli una persona",
+      "from": "Dal",
+      "until": "Al",
+      "endBeforeStart": "La data di fine viene prima dell'inizio",
+      "current": "Le tue deleghe",
+      "entry": "{name}, {from} – {until}",
+      "remove": "Rimuovi la delega a {name}"
+    },
+    "sla": {
+      "title": "SLA",
+      "calendar": "Calendario di {site}, orario lavorativo",
+      "none": "Nessuno SLA finché non c'è una priorità",
+      "metric": {
+        "first_response": "Prima risposta",
+        "resolution": "Risoluzione"
+      },
+      "dueIn": "Scade tra {duration}",
+      "breachedBy": "Violato da {duration}",
+      "paused": "In pausa",
+      "met": "Rispettato in {duration}",
+      "missed": "Mancato di {duration}",
+      "target": "Obiettivo {target}",
+      "targetDeadline": "Obiettivo {target} · scadenza {deadline}",
+      "pausedDuring": "{stage, select, approval {In pausa durante l'approvazione} waiting {In pausa durante l'attesa} other {In pausa}}"
+    }
+  },
+  "approvalPage": {
+    "title": "Richiesta di approvazione",
+    "done": {
+      "approved": "Approvata. Grazie, la richiesta prosegue.",
+      "rejected": "Rifiutata. Il richiedente vedrà la tua motivazione.",
+      "changes_requested": "Rimandata al richiedente con la tua nota."
+    },
+    "invalid": {
+      "unknown": "Questo link non è valido. Apri la richiesta dall'app.",
+      "used": "Questo link è già stato usato. Ogni link funziona una volta sola.",
+      "expired": "Questo link è scaduto. Apri la richiesta dall'app."
+    },
+    "notNeeded": "Questa richiesta non ha più bisogno della tua decisione.",
+    "requester": "Richiedente",
+    "amount": "Importo",
+    "yourRole": "Approvi come",
+    "roleFor": "{level}, per conto di {name}",
+    "given": "Approvazioni già date",
+    "noneGiven": "Sei la prima persona a decidere.",
+    "givenAt": "{level} · {time}",
+    "expires": "Questo link funziona una volta sola e scade il {date}.",
+    "openTicket": "Apri il ticket completo"
   }
 }

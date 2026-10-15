@@ -1,5 +1,25 @@
 import { ReactNode } from "react"
 
+/** `inline` reads as plain text until hovered or focused: for values edited in place, e.g. a detail page. */
+export type FieldVariant = "default" | "inline"
+
+/**
+ * Border and background of a field's control, shared by every field with a `variant`.
+ * `focus` covers inputs; `aria-expanded` covers a Select whose list is open.
+ */
+export const fieldSurfaceClasses = (variant: FieldVariant, hasError: boolean) => {
+  if (variant === "inline") {
+    return hasError
+      ? "border-red-400 bg-transparent dark:border-red-800"
+      : "border-transparent bg-transparent hover:border-black/15 hover:bg-black/[.03] focus:border-black/30 focus:bg-black/[.03] aria-expanded:border-black/30 dark:hover:border-[#34343c] dark:hover:bg-[#18181c] dark:focus:border-[#34343c] dark:focus:bg-[#18181c] dark:aria-expanded:border-[#34343c] dark:aria-expanded:bg-[#18181c]"
+  }
+  return `bg-white dark:bg-black ${
+    hasError
+      ? "border-red-400 hover:border-red-500 focus:border-red-600 dark:border-red-800 dark:hover:border-red-700 dark:focus:border-red-500"
+      : "border-black/8 hover:border-black/20 focus:border-black dark:border-white/[.145] dark:hover:border-white/30 dark:focus:border-zinc-50"
+  }`
+}
+
 type FieldChromeProps = {
   id?: string
   label?: ReactNode

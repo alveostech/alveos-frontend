@@ -1,15 +1,16 @@
 "use client"
 
 import { useState } from "react"
-import { Clock, TriangleAlert, UserRound } from "lucide-react"
+import { Clock, Stamp, UserRound } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
+import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
 import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
+import { currentLevelIndex } from "@/app/_lib/issues/approvals"
 import { issuesStore } from "@/app/_lib/issues/issues-store"
 import type { Issue } from "@/app/_lib/issues/types"
-import { byRecentUpdate } from "@/app/_lib/issues/views"
 import { PageIssueCard, useIssuesPage } from "../issues-context"
-import { OpenedFooter, StatusFooter, UpdatedFooter } from "./card-footers"
+import { OpenedFooter, StatusFooter } from "./card-footers"
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -34,6 +35,9 @@ const assignmentOf = (issue: Issue, me: string) => {
   return entry ? { who: entry.who, at: entry.at } : { who: issue.createdBy, at: issue.createdAt }
 }
 
+// A little see-through, so the standard buttons don't shout on every card.
+const PENDING_BUTTON_CLASSES = "h-7! w-full opacity-85 transition-opacity hover:opacity-100"
+
 const PendingActions = ({ issue }: { issue: Issue }) => {
   const t = useTranslations("issues.overview")
   const page = useIssuesPage()
@@ -43,7 +47,7 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
   return (
     // Clicks here act on the issue without opening it.
     <div
-      className="mt-1 flex flex-wrap items-center gap-1.5 border-t border-black/8 pt-2 dark:border-white/[.145]"
+      className={reassigning ? "flex flex-wrap items-center gap-1.5" : "grid grid-cols-2 gap-1.5"}
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => event.stopPropagation()}
     >
@@ -72,7 +76,7 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
         <>
           <Button
             size="sm"
-            className="h-7!"
+            className={PENDING_BUTTON_CLASSES}
             onClick={() => {
               issuesStore.accept(issue.id, page.me)
               page.showToast(t("accepted", { id: issue.id }))
@@ -80,7 +84,7 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
           >
             {t("accept")}
           </Button>
-          <Button size="sm" variant="secondary" className="h-7!" onClick={() => setReassigning(true)}>
+          <Button size="sm" variant="secondary" className={PENDING_BUTTON_CLASSES} onClick={() => setReassigning(true)}>
             {t("reassign")}
           </Button>
         </>
@@ -89,7 +93,62 @@ const PendingActions = ({ issue }: { issue: Issue }) => {
   )
 }
 
-/** Three things to look at first: new work for me, urgent issues, what was opened today. */
+/** When the level waiting for a decision opened. */
+const approvalSinceOf = (issue: Issue) => {
+  const chain = issue.ticket.approval
+  const index = chain ? currentLevelIndex(chain) : -1
+  return (index >= 0 ? chain?.levels[index].startedAt : null) ?? issue.updatedAt
+}
+
+/** Who asked and since when; the due date sits on the right of the card footer. */
+const ApprovalFooter = ({ issue }: { issue: Issue }) => {
+  const t = useTranslations("issues.overview")
+  const format = useFormatter()
+  const { now } = useIssuesPage()
+  return (
+    <>
+      <Avatar name={issue.ticket.requester} ring="none" />
+      <span className="min-w-0 truncate">{t("requested", { time: format.relativeTime(approvalSinceOf(issue), now) })}</span>
+    </>
+  )
+}
+
+// Tinted colours for this banner only, on top of the secondary button.
+const APPROVE_CLASSES =
+  "h-7! w-full border-emerald-700/30! bg-emerald-600/15! text-emerald-800! hover:bg-emerald-600/25! dark:border-emerald-400/25! dark:bg-emerald-500/15! dark:text-emerald-300! dark:hover:bg-emerald-500/25!"
+const REVIEW_CLASSES =
+  "h-7! w-full border-pink-600/30! bg-pink-500/10! text-pink-700! hover:bg-pink-500/20! dark:border-pink-400/25! dark:bg-pink-400/15! dark:text-pink-300! dark:hover:bg-pink-400/25!"
+
+/** Approving is one click; rejecting or asking for changes needs a note, so it happens in the detail. */
+const ApprovalActions = ({ issue }: { issue: Issue }) => {
+  const t = useTranslations("issues.overview")
+  const page = useIssuesPage()
+  return (
+    // Clicks here act on the issue without opening it.
+    <div
+      className="grid grid-cols-2 gap-1.5"
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+    >
+      <Button
+        size="sm"
+        variant="secondary"
+        className={APPROVE_CLASSES}
+        onClick={() => {
+          const result = issuesStore.decide(issue.id, page.me, "approved", "")
+          page.showToast(result.ok ? t("approvedToast", { id: issue.id }) : t("approveFailed", { id: issue.id }))
+        }}
+      >
+        {t("approveAction")}
+      </Button>
+      <Button size="sm" variant="secondary" className={REVIEW_CLASSES} onClick={() => page.openIssue(issue.id)}>
+        {t("review")}
+      </Button>
+    </div>
+  )
+}
+
+/** Three things to look at first: what waits for my approval, new work for me, what was opened today. */
 export const OverviewView = ({ issues }: { issues: Issue[] }) => {
   const t = useTranslations("issues.overview")
   const format = useFormatter()
@@ -98,7 +157,10 @@ export const OverviewView = ({ issues }: { issues: Issue[] }) => {
   const pending = issues
     .filter((issue) => isPendingFor(issue, page.me))
     .sort((a, b) => assignmentOf(b, page.me).at - assignmentOf(a, page.me).at)
-  const urgent = issues.filter((issue) => issue.state === "open" && issue.priority === "urgent").sort(byRecentUpdate)
+  // The longest wait first: someone is blocked on each of these.
+  const approve = issues
+    .filter((issue) => page.queryContext.awaitingMyApproval?.has(issue.id))
+    .sort((a, b) => approvalSinceOf(a) - approvalSinceOf(b))
   const latest = issues
     .filter((issue) => page.now - issue.createdAt <= DAY_MS)
     .sort((a, b) => b.createdAt - a.createdAt)
@@ -114,6 +176,20 @@ export const OverviewView = ({ issues }: { issues: Issue[] }) => {
       label={t("label")}
       fillHeight
       columns={[
+        {
+          id: "approve",
+          title: t("approve.title"),
+          description: t("approve.description"),
+          icon: Stamp,
+          count: approve.length,
+          emptyMessage: t("approve.empty"),
+          headerAction: viewAll(() => page.goToView("mine")),
+          children: approve.map((issue) => (
+            <PageIssueCard key={issue.id} issue={issue} footer={<ApprovalFooter issue={issue} />}>
+              <ApprovalActions issue={issue} />
+            </PageIssueCard>
+          )),
+        },
         {
           id: "pending",
           title: t("pending.title"),
@@ -141,18 +217,6 @@ export const OverviewView = ({ issues }: { issues: Issue[] }) => {
               </PageIssueCard>
             )
           }),
-        },
-        {
-          id: "urgent",
-          title: t("urgent.title"),
-          description: t("urgent.description"),
-          icon: TriangleAlert,
-          count: urgent.length,
-          emptyMessage: t("urgent.empty"),
-          headerAction: viewAll(() => page.goToView("team", { segment: "urgent" })),
-          children: urgent.map((issue) => (
-            <PageIssueCard key={issue.id} issue={issue} footer={<UpdatedFooter issue={issue} />} />
-          )),
         },
         {
           id: "latest",

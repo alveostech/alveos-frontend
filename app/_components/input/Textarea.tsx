@@ -1,7 +1,8 @@
 import { TextareaHTMLAttributes, ReactNode, useState } from "react"
-import { FieldChrome } from "./FieldChrome"
+import { FieldChrome, fieldSurfaceClasses, type FieldVariant } from "./FieldChrome"
 
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  variant?: FieldVariant
   label?: ReactNode
   description?: string
   caption?: ReactNode
@@ -11,6 +12,7 @@ type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
 }
 
 export const Textarea = ({
+  variant = "default",
   label,
   description,
   caption,
@@ -59,13 +61,9 @@ export const Textarea = ({
           }
           onChange?.(e)
         }}
-        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none transition-colors duration-150 placeholder:text-zinc-400 disabled:cursor-not-allowed disabled:bg-black/5 dark:bg-black dark:placeholder:text-zinc-600 dark:disabled:bg-white/5 ${
+        className={`w-full rounded-lg border py-2 text-sm outline-none transition-colors duration-150 placeholder:text-zinc-400 disabled:cursor-not-allowed disabled:bg-black/5 dark:placeholder:text-zinc-600 dark:disabled:bg-white/5 ${
           resizable ? "resize-y" : "resize-none"
-        } ${
-          hasError
-            ? "border-red-400 hover:border-red-500 focus:border-red-600 dark:border-red-800 dark:hover:border-red-700 dark:focus:border-red-500"
-            : "border-black/8 hover:border-black/20 focus:border-black dark:border-white/[.145] dark:hover:border-white/30 dark:focus:border-zinc-50"
-        } ${className ?? ""}`}
+        } ${variant === "inline" ? "px-2" : "px-3"} ${fieldSurfaceClasses(variant, hasError)} ${className ?? ""}`}
         {...props}
       />
       {maxLength !== undefined && (

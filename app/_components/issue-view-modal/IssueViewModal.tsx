@@ -17,7 +17,18 @@ import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
 import { Input } from "@/app/_components/input/Input"
+import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
+import { Select } from "@/app/_components/input/Select"
+import { ISSUE_PRIORITIES, ISSUE_STATUSES, type IssuePriority, type IssueStatus } from "@/app/_lib/issues/types"
+import {
+  EMPTY_VIEW_FILTER,
+  VIEW_DUE_OPTIONS,
+  viewFilterFromQuery,
+  viewFilterToQuery,
+  type ViewDue,
+  type ViewFilter,
+} from "@/app/_lib/issues/view-filter"
 import {
   VIEW_ICONS,
   type CustomView,
@@ -39,6 +50,11 @@ export const VIEW_ICON_COMPONENTS: Record<ViewIcon, LucideIcon> = {
 
 const FORM_ID = "issue-view-form"
 const LAYOUTS: CustomViewLayout[] = ["status", "priority", "split"]
+// The Select's value for "no filter on this field".
+const ANY = "any"
+const DUE_CHOICES = [ANY, ...VIEW_DUE_OPTIONS] as const
+
+const newViewId = () => `view-${Date.now().toString(36)}`
 
 type Template = { key: "thisMonth" | "thisWeek" | "overdue" | "openBugs" | "blank", icon: ViewIcon, query: string, layout: CustomViewLayout }
 
@@ -59,18 +75,24 @@ type IssueViewModalProps = {
   view: CustomView | null
   /** Starting values for a new view, e.g. the current search. */
   initial?: IssueViewDraft
-  /** How many open issues a filter matches, shown live under the field. */
+  /** How many open issues a filter matches, shown live under the fields. */
   countOpen: (query: string) => number
+  /** Team members, for the assignee field. */
+  team: string[]
+  /** Label names, for the labels field. */
+  labels: string[]
   onSave: (view: CustomView) => void
   onDelete: (id: string) => void
 }
 
 /** Creates or edits a saved view: a name, an icon, a filter and a layout. */
-export const IssueViewModal = ({ open, onClose, view, initial, countOpen, onSave, onDelete }: IssueViewModalProps) => {
+export const IssueViewModal = ({ open, onClose, view, initial, countOpen, team, labels, onSave, onDelete }: IssueViewModalProps) => {
   const t = useTranslations("issueViewModal")
+  const tStatus = useTranslations("issueFields.status")
+  const tPriority = useTranslations("issueFields.priority")
   const [name, setName] = useState("")
   const [icon, setIcon] = useState<ViewIcon>("calendar")
-  const [query, setQuery] = useState("")
+  const [filter, setFilter] = useState<ViewFilter>(EMPTY_VIEW_FILTER)
   const [layout, setLayout] = useState<CustomViewLayout>("status")
   const [segment, setSegment] = useState<SegmentId>("open")
   const [confirmingDelete, setConfirmingDelete] = useState(false)
@@ -82,13 +104,16 @@ export const IssueViewModal = ({ open, onClose, view, initial, countOpen, onSave
     if (open) {
       setName(view?.name ?? initial?.name ?? "")
       setIcon(view?.icon ?? initial?.icon ?? "calendar")
-      setQuery(view?.query ?? initial?.query ?? "")
+      setFilter(viewFilterFromQuery(view?.query ?? initial?.query ?? "", team, labels))
       setLayout(view?.layout ?? initial?.layout ?? "status")
       setSegment(view?.segment ?? "open")
       setConfirmingDelete(false)
       setShowErrors(false)
     }
   }
+
+  const query = viewFilterToQuery(filter)
+  const updateFilter = (patch: Partial<ViewFilter>) => setFilter((current) => ({ ...current, ...patch }))
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
@@ -97,10 +122,10 @@ export const IssueViewModal = ({ open, onClose, view, initial, countOpen, onSave
       return
     }
     onSave({
-      id: view?.id ?? `view-${Date.now().toString(36)}`,
+      id: view?.id ?? newViewId(),
       name: name.trim(),
       icon,
-      query: query.trim(),
+      query,
       layout,
       segment,
     })
@@ -150,7 +175,7 @@ export const IssueViewModal = ({ open, onClose, view, initial, countOpen, onSave
                       setName(t(`templates.${template.key}`))
                     }
                     setIcon(template.icon)
-                    setQuery(template.query)
+                    setFilter(viewFilterFromQuery(template.query, team, labels))
                     setLayout(template.layout)
                   }}
                 >
@@ -193,17 +218,58 @@ export const IssueViewModal = ({ open, onClose, view, initial, countOpen, onSave
           </div>
         </div>
 
-        <Input
-          id="issue-view-query"
-          label={t("filter")}
-          placeholder={t("filterPlaceholder")}
-          autoComplete="off"
-          spellCheck={false}
-          className="font-mono"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          caption={t("filterHelp", { count: countOpen(query) })}
-        />
+        <fieldset className="flex flex-col gap-3">
+          <legend className="mb-2 text-sm font-medium">{t("filters")}</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <MultiSelectSearchable
+              id="issue-view-status"
+              label={t("status")}
+              placeholder={t("anyStatus")}
+              options={ISSUE_STATUSES.map((item) => ({ value: item, label: tStatus(item) }))}
+              values={filter.statuses}
+              onChange={(values) => updateFilter({ statuses: values as IssueStatus[] })}
+            />
+            <MultiSelectSearchable
+              id="issue-view-priority"
+              label={t("priority")}
+              placeholder={t("anyPriority")}
+              options={ISSUE_PRIORITIES.map((item) => ({ value: item, label: tPriority(item) }))}
+              values={filter.priorities}
+              onChange={(values) => updateFilter({ priorities: values as IssuePriority[] })}
+            />
+            <MultiSelectSearchable
+              id="issue-view-labels"
+              label={t("labels")}
+              placeholder={t("anyLabel")}
+              options={labels.map((item) => ({ value: item, label: item }))}
+              values={filter.labels}
+              onChange={(values) => updateFilter({ labels: values })}
+            />
+            <Select
+              id="issue-view-assignee"
+              label={t("assignee")}
+              value={filter.assignee ?? ANY}
+              onChange={(value) => updateFilter({ assignee: value === ANY ? null : value })}
+              options={[
+                { value: ANY, label: t("assignees.any") },
+                { value: "@me", label: t("assignees.me") },
+                { value: "@none", label: t("assignees.none") },
+                ...team.map((name) => ({ value: name, label: name })),
+              ]}
+            />
+            <Select
+              id="issue-view-due"
+              label={t("due")}
+              value={filter.due ?? ANY}
+              onChange={(value) => updateFilter({ due: value === ANY ? null : (value as ViewDue) })}
+              options={DUE_CHOICES.map((item) => ({ value: item, label: t(`dueOptions.${item}`) }))}
+            />
+          </div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400" aria-live="polite">
+            {t("matches", { count: countOpen(query) })}
+            {filter.rest && ` ${t("keptFilters")}`}
+          </p>
+        </fieldset>
 
         <RadioGroup
           name="issue-view-layout"

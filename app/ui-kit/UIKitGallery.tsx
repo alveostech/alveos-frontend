@@ -3,6 +3,7 @@
 import { useState } from "react"
 import {
   Check,
+  Copy,
   Trash2,
   ArrowRight,
   CircleAlert,
@@ -11,6 +12,7 @@ import {
   Ticket as TicketIcon,
   Folder,
   Globe,
+  Lock,
   MoreHorizontal,
   Pencil,
   Plus,
@@ -20,10 +22,25 @@ import { Input } from "@/app/_components/input/Input"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Radio } from "@/app/_components/input/Radio"
+import { RadioCardGroup } from "@/app/_components/input/RadioCardGroup"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { Switch } from "@/app/_components/input/Switch"
+import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
+import { Callout } from "@/app/_components/callout/Callout"
+import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
+import { AiFillBar } from "@/app/_components/ai-fill-bar/AiFillBar"
+import { AiFindingsCard } from "@/app/_components/ai-findings/AiFindingsCard"
+import { Checklist, type ChecklistItem } from "@/app/_components/checklist/Checklist"
+import { DashedAddButton } from "@/app/_components/dashed-add-button/DashedAddButton"
+import { FavoriteButton } from "@/app/_components/favorite-button/FavoriteButton"
+import { FieldRow } from "@/app/_components/field-row/FieldRow"
+import { FileDropZone } from "@/app/_components/file-drop-zone/FileDropZone"
+import { OptionChip } from "@/app/_components/option-chip/OptionChip"
+import { PersonChip } from "@/app/_components/person-chip/PersonChip"
+import { PrioritySelect } from "@/app/_components/priority-select/PrioritySelect"
+import { RichTextInput } from "@/app/_components/rich-text-input/RichTextInput"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { WelcomeBanner } from "@/app/_components/welcome-banner/WelcomeBanner"
@@ -45,7 +62,9 @@ import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { DueChip, HoursChip, LabelChip, PriorityBadge, StatusBadge } from "@/app/_components/issue-card/IssueFields"
 import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
-import type { Issue, IssueLabel } from "@/app/_lib/issues/types"
+import { DEFAULT_TICKETING_CONFIG } from "@/app/_lib/issues/ticket-config"
+import { newTicketData } from "@/app/_lib/issues/ticket-engine"
+import type { Issue, IssueLabel, IssuePriority } from "@/app/_lib/issues/types"
 
 // Fixed at load, so the gallery's cards render the same on every render.
 const GALLERY_NOW = Date.now()
@@ -69,6 +88,7 @@ const galleryIssue = (overrides: Partial<Issue>): Issue => ({
   accepted: [],
   effort: 12,
   spent: 7,
+  timeLog: [],
   state: "open",
   start: null,
   due: galleryDay(-2),
@@ -82,6 +102,7 @@ const galleryIssue = (overrides: Partial<Issue>): Issue => ({
   closedAt: null,
   createdBy: "Ada Lovelace",
   activity: [],
+  ticket: newTicketData("incident", "Ada Lovelace", DEFAULT_TICKETING_CONFIG),
   ...overrides,
 })
 
@@ -204,7 +225,20 @@ export const UIKitGallery = () => {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
   const [switchOn, setSwitchOn] = useState(true)
-  const [starred, setStarred] = useState<number[]>([24])
+  const [inlineGroup, setInlineGroup] = useState<string | undefined>("desk")
+  const [audience, setAudience] = useState<"internal" | "public">("internal")
+  const [ticketAudience, setTicketAudience] = useState<"internal" | "external">("internal")
+  const [cardValue, setCardValue] = useState("request")
+  const [favorite, setFavorite] = useState(false)
+  const [ticketBody, setTicketBody] = useState("")
+  const [ticketPriority, setTicketPriority] = useState<IssuePriority>("medium")
+  const [checklistItems, setChecklistItems] = useState<ChecklistItem[]>([
+    { id: "order", text: "Order 12 laptops (14\", 16 GB)", done: true },
+    { id: "image", text: "Install the standard Support image", done: false },
+    { id: "handover", text: "Hand over laptops on Mon, Nov 2", done: false },
+  ])
+  const [galleryFiles, setGalleryFiles] = useState<File[]>([])
+  const [galleryFilled, setGalleryFilled] = useState<number | null>(11)
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
@@ -278,6 +312,13 @@ export const UIKitGallery = () => {
           <Input id="input-prepend" label="With prepend" prepend={<Check size={16} />} placeholder="Prepend icon" />
           <Input id="input-append" label="With append" append={<Check size={16} />} placeholder="Append icon" />
         </div>
+
+        <SubHeading>Inline (reads as text until hovered or focused)</SubHeading>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <Input id="input-inline" variant="inline" size="sm" label="Inline" defaultValue="12 laptops for the new support hires" />
+          <Input id="input-inline-empty" variant="inline" size="sm" label="Inline, empty" placeholder="Add a task and press Enter" />
+          <Input id="input-inline-error" variant="inline" size="sm" label="Inline with error" error="Enter a number." defaultValue="abc" />
+        </div>
       </Section>
 
       <Section title="Textarea">
@@ -287,6 +328,7 @@ export const UIKitGallery = () => {
           <Textarea id="textarea-error" label="With error" error="This field is required." placeholder="Type something" />
           <Textarea id="textarea-disabled" label="Disabled" disabled defaultValue="Can't edit this" />
           <Textarea id="textarea-not-resizable" label="Not resizable" resizable={false} placeholder="Fixed size" />
+          <Textarea id="textarea-inline" variant="inline" label="Inline" rows={2} resizable={false} defaultValue="Twelve people start on the 1st. Standard support configuration, 16 GB." />
         </div>
       </Section>
 
@@ -445,6 +487,19 @@ export const UIKitGallery = () => {
             { value: "c", label: "Option C (disabled)", disabled: true },
           ]}
         />
+
+        <SubHeading>Radio cards</SubHeading>
+        <RadioCardGroup
+          name="radio-cards"
+          label="Type"
+          value={cardValue}
+          onChange={setCardValue}
+          items={[
+            { value: "problem", label: "Problem", caption: "Something isn't working" },
+            { value: "request", label: "Service request", caption: "You need something" },
+            { value: "question", label: "Question (disabled)", caption: "You need some information", disabled: true },
+          ]}
+        />
       </Section>
 
       <Section title="Select">
@@ -489,6 +544,116 @@ export const UIKitGallery = () => {
               { value: "a", label: "Available" },
               { value: "b", label: "Unavailable", disabled: true },
             ]}
+          />
+          <Select
+            id="select-inline"
+            variant="inline"
+            size="sm"
+            label="Inline"
+            value={inlineGroup}
+            onChange={setInlineGroup}
+            options={[
+              { value: "desk", label: "Service desk" },
+              { value: "network", label: "Network" },
+            ]}
+          />
+          <Select id="select-inline-disabled" variant="inline" size="sm" label="Inline, disabled" disabled value="sr" options={[{ value: "sr", label: "Service request" }]} />
+        </div>
+      </Section>
+
+      <Section title="Segmented control">
+        <SegmentedControl
+          label="Who sees this comment"
+          value={audience}
+          onChange={setAudience}
+          items={[
+            { value: "internal", label: "Internal" },
+            { value: "public", label: "To requester" },
+          ]}
+        />
+
+        <SubHeading>Large, with icons</SubHeading>
+        <div className="flex max-w-lg flex-col gap-2">
+          <SegmentedControl
+            label="Who is it for"
+            size="lg"
+            value={ticketAudience}
+            onChange={setTicketAudience}
+            items={[
+              { value: "internal", label: "Internal", icon: Lock },
+              { value: "external", label: "External", icon: Globe },
+            ]}
+          />
+          <Callout tone={ticketAudience === "external" ? "warning" : "accent"}>
+            {ticketAudience === "internal" ? "A request between colleagues" : "A request from a customer, who sees it too"}
+          </Callout>
+        </div>
+      </Section>
+
+      <Section title="New ticket form">
+        <div className="scheme-light flex flex-col gap-6 rounded-[14px] bg-[#F2F5F5] p-6 text-sm text-[#12201F]">
+          <SubHeading>Option chips · favorite</SubHeading>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <OptionChip icon={ticketAudience === "internal" ? Lock : Globe} onClick={() => setTicketAudience((current) => (current === "internal" ? "external" : "internal"))}>
+              {ticketAudience === "internal" ? "Internal" : "External"}
+            </OptionChip>
+            <OptionChip swatch="#2F9E44">Service request</OptionChip>
+            <FavoriteButton active={favorite} onToggle={() => setFavorite((current) => !current)} />
+          </div>
+
+          <SubHeading>Rich text input</SubHeading>
+          <RichTextInput id="gallery-rich-text" value={ticketBody} onChange={setTicketBody} placeholder="Describe what you need" />
+
+          <SubHeading>Field rows · person chip · dashed add buttons · priority select</SubHeading>
+          <div className="@container rounded-[14px] border border-[#DCE4E3] bg-white px-6 py-1">
+            <FieldRow label="Requester" required>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <PersonChip name="Giulia Sarti" label="Giulia Sarti (you)" />
+                <DashedAddButton>Add person</DashedAddButton>
+              </div>
+            </FieldRow>
+            <FieldRow label="Priority" htmlFor="gallery-priority">
+              <PrioritySelect id="gallery-priority" value={ticketPriority} onChange={setTicketPriority} />
+            </FieldRow>
+            <FieldRow label="Labels">
+              <DashedAddButton size="sm">Label</DashedAddButton>
+            </FieldRow>
+          </div>
+
+          <SubHeading>Checklist</SubHeading>
+          <Checklist
+            id="gallery-checklist"
+            items={checklistItems}
+            onToggle={(id) => setChecklistItems((current) => current.map((item) => (item.id === id ? { ...item, done: !item.done } : item)))}
+            onAdd={(text) => setChecklistItems((current) => [...current, { id: crypto.randomUUID(), text, done: false }])}
+          />
+
+          <SubHeading>AI badge · AI fill bar · AI findings</SubHeading>
+          <div className="flex flex-wrap items-center gap-2">
+            <AiBadge>Form + AI Assistant</AiBadge>
+            <AiBadge size="sm">Data filled by AI</AiBadge>
+          </div>
+          <AiFillBar
+            sources={["Organization KB", "IT KB", "Support KB"]}
+            filled={galleryFilled}
+            filling={false}
+            onUndo={() => setGalleryFilled(null)}
+            onFillAgain={() => setGalleryFilled(11)}
+          />
+          <AiFindingsCard
+            headline="From the title: the IT KB has an answer"
+            findings={[
+              { id: "similar", icon: TicketIcon, label: "Similar tickets · 3", onView: () => showToast("Similar tickets") },
+              { id: "duplicates", icon: Copy, label: "Possible duplicates · 2", onView: () => showToast("Possible duplicates") },
+            ]}
+          />
+
+          <SubHeading>File drop zone</SubHeading>
+          <FileDropZone
+            id="gallery-files"
+            files={galleryFiles}
+            onAdd={(added) => setGalleryFiles((current) => [...current, ...added])}
+            onRemove={(index) => setGalleryFiles((current) => current.filter((_, at) => at !== index))}
           />
         </div>
       </Section>
@@ -679,6 +844,7 @@ export const UIKitGallery = () => {
       <Section title="Avatar">
         <div className="flex flex-wrap items-center gap-4">
           <Avatar name="Ada Lovelace" />
+          <Avatar name="Alan Turing" size="base" />
           <Avatar name="Grace Hopper" size="md" />
           <AvatarStack names={["Ada Lovelace", "Grace Hopper", "Alan Turing"]} />
         </div>
@@ -718,16 +884,9 @@ export const UIKitGallery = () => {
             <IssueCard
               key={issue.id}
               issue={issue}
-              labels={GALLERY_LABELS}
               now={GALLERY_NOW}
-              starred={starred.includes(issue.id)}
-              onToggleStar={() =>
-                setStarred((current) =>
-                  current.includes(issue.id) ? current.filter((id) => id !== issue.id) : [...current, issue.id],
-                )
-              }
               onOpen={() => showToast(`Open #${issue.id}`)}
-              viewers={index === 0 ? ["Alan Turing"] : []}
+              viewers={[["Alan Turing", "Ada Lovelace"], ["Grace Hopper"], [], []][index] ?? []}
               footer={<StatusBadge status={issue.status} />}
               selected={index === 3}
             />
@@ -751,7 +910,7 @@ export const UIKitGallery = () => {
               canHide: true,
               emptyMessage: "Drag an issue here",
               children: GALLERY_ISSUES.slice(1, 3).map((issue) => (
-                <IssueCard key={issue.id} issue={issue} labels={GALLERY_LABELS} now={GALLERY_NOW} starred={false} onToggleStar={() => {}} onOpen={() => {}} draggable />
+                <IssueCard key={issue.id} issue={issue} now={GALLERY_NOW} onOpen={() => {}} draggable />
               )),
             },
             {
@@ -766,7 +925,7 @@ export const UIKitGallery = () => {
               canHide: true,
               emptyMessage: "Drag an issue here",
               children: GALLERY_ISSUES.slice(0, 1).map((issue) => (
-                <IssueCard key={issue.id} issue={issue} labels={GALLERY_LABELS} now={GALLERY_NOW} starred={false} onToggleStar={() => {}} onOpen={() => {}} draggable />
+                <IssueCard key={issue.id} issue={issue} now={GALLERY_NOW} onOpen={() => {}} draggable />
               )),
             },
             {

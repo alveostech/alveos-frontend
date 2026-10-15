@@ -19,6 +19,8 @@ export type QueryContext = {
   currentDrop: string | null
   /** Epoch ms — passed in so filtering stays pure. */
   now: number
+  /** Tickets waiting for a decision the signed-in user can give, for `approval:@me`. */
+  awaitingMyApproval?: ReadonlySet<number>
 }
 
 const STATUS_ALIASES: Record<IssueStatus, string[]> = {
@@ -183,6 +185,14 @@ const matchesField = (
         default:
           return false
       }
+    case "stage":
+      return issue.ticket.stage === value.replaceAll(" ", "_")
+    case "type":
+      return issue.ticket.type === value.replaceAll(" ", "_")
+    case "approval":
+      return value === "@me"
+        ? !!context.awaitingMyApproval?.has(issue.id)
+        : issue.ticket.stage === "approval" && issue.ticket.approval?.status === value
     case "drop":
       if (value === "current") {
         return !!issue.drop && issue.drop === context.currentDrop

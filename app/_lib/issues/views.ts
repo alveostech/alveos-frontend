@@ -102,11 +102,11 @@ export const segmentMatches = (
 
 /* ---------- board lanes ---------- */
 
-export type SmartLaneId = "_new" | "_urgent" | "_late" | "_fav"
+export type SmartLaneId = "_approve" | "_new" | "_urgent" | "_late" | "_fav"
 export type LaneId = IssueStatus | SmartLaneId
 
 export const BOARD_LANES: Record<BoardId, LaneId[]> = {
-  mine: ["_new", "_urgent", "_late", "_fav", ...ISSUE_STATUSES],
+  mine: ["_approve", "_new", "_urgent", "_late", "_fav", ...ISSUE_STATUSES],
   team: ["_late", ...ISSUE_STATUSES],
 }
 
@@ -130,11 +130,16 @@ export const visibleLanes = (board: BoardId, layout: BoardLayout | undefined): L
 export const NEW_ISSUE_DAYS = 7
 const DAY_MS = 24 * 60 * 60 * 1000
 
-export type LaneContext = { now: number, stars: ReadonlySet<number> }
+export type LaneContext = {
+  now: number
+  stars: ReadonlySet<number>
+  /** Tickets waiting for a decision the signed-in user can give. */
+  awaitingMyApproval?: ReadonlySet<number>
+}
 
 /**
- * The one visible lane an issue lands in. My work: released, then late,
- * urgent, favourite, new, else its status. Team: late, else its status.
+ * The one visible lane an issue lands in. My work: released, then to
+ * approve, late, urgent, favourite, new, else its status. Team: late, else its status.
  */
 export const laneOf = (
   board: BoardId,
@@ -144,6 +149,9 @@ export const laneOf = (
 ): LaneId => {
   if (issue.status === "done") {
     return "done"
+  }
+  if (board === "mine" && visible.has("_approve") && context.awaitingMyApproval?.has(issue.id)) {
+    return "_approve"
   }
   if (visible.has("_late") && isOverdue(issue, context.now)) {
     return "_late"

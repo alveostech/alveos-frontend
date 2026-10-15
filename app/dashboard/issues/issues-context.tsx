@@ -47,7 +47,7 @@ export const useIssuesPage = () => {
   return value
 }
 
-/** `IssueCard` wired to the page: open, favourite, viewers. */
+/** `IssueCard` wired to the page: open, selection, viewers. */
 export const PageIssueCard = ({
   issue,
   footer,
@@ -65,10 +65,7 @@ export const PageIssueCard = ({
   return (
     <IssueCard
       issue={issue}
-      labels={page.meta.labels}
       now={page.now}
-      starred={page.stars.has(issue.id)}
-      onToggleStar={() => page.toggleStar(issue.id)}
       onOpen={() => page.openIssue(issue.id)}
       viewers={page.viewersOf(issue.id)}
       footer={footer}

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
-import { AtSign, Columns3, Keyboard, LayoutGrid, Pencil, Plus, Search, UserRound, Users, type LucideIcon } from "lucide-react"
+import { AtSign, Columns3, Keyboard, LayoutGrid, Pencil, Plus, RotateCcw, Search, UserRound, Users, type LucideIcon } from "lucide-react"
 import { useNow, useTranslations } from "next-intl"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import { useSession } from "@/app/_providers/session-provider"
@@ -16,21 +16,24 @@ import { Drawer } from "@/app/_components/dialog/Drawer"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { IssueStateIcon, PriorityBadge } from "@/app/_components/issue-card/IssueFields"
 import { IssueDetail, issueCommentFieldId } from "@/app/_components/issue-detail/IssueDetail"
-import { useIssueTemplates } from "@/app/_components/issue-detail/use-issue-templates"
 import {
   IssueViewModal,
   VIEW_ICON_COMPONENTS,
   type IssueViewDraft,
 } from "@/app/_components/issue-view-modal/IssueViewModal"
-import { NewIssueModal, type NewIssueDraft } from "@/app/_components/new-issue-modal/NewIssueModal"
+import { NewIssueModal, type NewIssueDraft, type NewIssueMode } from "@/app/_components/new-issue-modal/NewIssueModal"
+import { NewTicketAssistedDrawer } from "@/app/_components/new-ticket-form/NewTicketAssistedDrawer"
+import { NewTicketDrawer } from "@/app/_components/new-ticket-form/NewTicketDrawer"
+import type { NewTicket } from "@/app/_components/new-ticket-form/use-new-ticket-draft"
 import { ShortcutsModal } from "@/app/_components/shortcuts-modal/ShortcutsModal"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
-import { issuesStore, useIssuesState } from "@/app/_lib/issues/issues-store"
+import { issuesStore, ticketEnv, useIssuesState, type NewIssue } from "@/app/_lib/issues/issues-store"
 import { latestMention } from "@/app/_lib/issues/mentions"
 import { MOCK_VIEWERS } from "@/app/_lib/issues/mock-data"
 import { prefsStore, useIssuePrefs } from "@/app/_lib/issues/prefs-store"
 import { defaultsFromQuery, filterIssues, type QueryContext } from "@/app/_lib/issues/query"
+import { awaitsDecisionFrom } from "@/app/_lib/issues/ticket-engine"
 import type { Issue, IssuePriority, IssueStatus } from "@/app/_lib/issues/types"
 import {
   BUILT_IN_VIEW_DEFINITIONS,
@@ -51,15 +54,15 @@ import {
 } from "@/app/_lib/issues/views"
 import { FilterPills } from "./FilterPills"
 import { IssuesPageProvider, type IssuesPageContextValue } from "./issues-context"
-import { ISSUES_SEARCH_ID, IssuesToolbar } from "./IssuesToolbar"
+import { IssuesToolbar } from "./IssuesToolbar"
 import { BoardView } from "./_views/BoardView"
-import { OpenedFooter, OverdueFooter, StatusFooter, UpdatedFooter } from "./_views/card-footers"
+import { OpenedFooter, StatusFooter, UpdatedFooter } from "./_views/card-footers"
 import { useLaneInfo } from "./_views/lanes"
 import { MentionFooter } from "./_views/MentionFooter"
 import { OverviewView } from "./_views/OverviewView"
 import { SplitView } from "./_views/SplitView"
 
-type DialogKind = "none" | "new" | "view" | "layout" | "palette" | "shortcuts"
+type DialogKind = "none" | "new" | "compose" | "assist" | "view" | "layout" | "palette" | "shortcuts"
 
 const VIEW_PANEL_ID = "issues-view-panel"
 const WIDE_QUERY = "(min-width: 1024px)"
@@ -89,7 +92,6 @@ export const Issues = () => {
   const prefs = useIssuePrefs()
   const clock = useNow({ updateInterval: 60_000 }).getTime()
   const wide = useMediaQuery(WIDE_QUERY)
-  const templates = useIssueTemplates()
   const laneInfo = useLaneInfo()
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const [url, setUrl] = useQueryStates(
@@ -101,6 +103,8 @@ export const Issues = () => {
   const [dialog, setDialog] = useState<DialogKind>("none")
   const [viewDialog, setViewDialog] = useState<{ view: CustomView | null, initial?: IssueViewDraft }>({ view: null })
   const [drawerIssueId, setDrawerIssueId] = useState<number | null>(null)
+  // What the popup picked; kept on close, so the creation drawer doesn't empty as it slides out.
+  const [composeDraft, setComposeDraft] = useState<NewIssueDraft | null>(null)
   const showSkeleton = useDelayedFlag(!state.ready, 1000)
   const setPanel = useDocumentTop<HTMLDivElement>("--board-top")
 
@@ -110,13 +114,24 @@ export const Issues = () => {
     }
   }, [me])
 
+  // The background job of the mock: reminders, escalations, SLA events, automatic closure.
+  useEffect(() => {
+    if (state.ready) {
+      issuesStore.tick(clock)
+    }
+  }, [clock, state.ready])
+
   const issues = state.issues
   const meta = state.meta
   // The clock ticks once a minute; never let it lag behind the latest edit,
   // or a change made seconds ago would read "in 12 seconds".
   const now = issues.reduce((latest, issue) => Math.max(latest, issue.updatedAt), clock)
   const stars = useMemo(() => new Set(prefs.stars), [prefs.stars])
-  const queryContext: QueryContext = { me, stars, currentDrop: meta.drops.current, now }
+  const awaitingMyApproval = useMemo(() => {
+    const env = ticketEnv(state, clock)
+    return new Set(state.issues.filter((issue) => awaitsDecisionFrom(issue, me, env)).map((issue) => issue.id))
+  }, [state, clock, me])
+  const queryContext: QueryContext = { me, stars, currentDrop: meta.drops.current, now, awaitingMyApproval }
 
   const views = [...BUILT_IN_VIEW_DEFINITIONS, ...prefs.customViews.map(customViewDefinition)]
   const view = views.find((item) => item.id === url.view) ?? views[0]
@@ -129,8 +144,17 @@ export const Issues = () => {
   }
   const segmentOf = (item: ViewDefinition): SegmentId | null =>
     item.segment ? (prefs.segments[item.id] ?? item.segment) : null
+  // My work also holds what waits for my approval, even when it isn't assigned to me.
+  const approvalLaneShown = visibleLanes("mine", prefs.layouts.mine).includes("_approve")
   const listFor = (item: ViewDefinition, itemQuery: string) => {
-    const base = filterIssues(issues, effectiveQuery(item, itemQuery), queryContext)
+    const own = filterIssues(issues, effectiveQuery(item, itemQuery), queryContext)
+    const base =
+      item.board === "mine" && approvalLaneShown
+        ? [
+            ...own,
+            ...filterIssues(issues, `approval:@me ${itemQuery}`.trim(), queryContext).filter((issue) => !own.includes(issue)),
+          ]
+        : own
     const segment = segmentOf(item)
     const unread = (issue: Issue) => isUnread(issue) || (item.id === view.id && readNow.has(issue.id))
     return { base, list: segment ? base.filter((issue) => segmentMatches(segment, issue, unread)) : base }
@@ -143,7 +167,7 @@ export const Issues = () => {
   const board: BoardId | null = view.board ?? null
   const lanes = board ? visibleLanes(board, prefs.layouts[board]) : []
   const singleLane: LaneId | null = board && lanes.length === 1 ? lanes[0] : null
-  const laneContext = { now, stars }
+  const laneContext = { now, stars, awaitingMyApproval }
 
   const splitIssues: Issue[] | null =
     view.layout === "split"
@@ -190,7 +214,7 @@ export const Issues = () => {
     showToast(starred ? t("toast.starred", { id }) : t("toast.unstarred", { id }))
   }
 
-  const create = (input: { title: string, status: IssueStatus, priority?: IssuePriority, body?: string, tasks?: string[] }) => {
+  const create = (input: Pick<NewIssue, "title" | "status" | "priority" | "type" | "audience" | "body" | "due" | "tasks">) => {
     const defaults = defaultsFromQuery(effectiveQuery(view, query), queryContext)
     const id = issuesStore.create({ ...defaults, ...input, priority: input.priority ?? defaults.priority }, me)
     showToast(t("toast.created", { id }))
@@ -209,17 +233,26 @@ export const Issues = () => {
     )
   }
 
-  const onDeleted = (snapshot: Issue) => {
-    closeIssue()
-    showToast(t("toast.deleted", { id: snapshot.id }), {
-      label: t("toast.undo"),
-      onAction: () => issuesStore.restore([snapshot]),
-    })
+  const createFromModal = (draft: NewIssueDraft, mode: NewIssueMode) => {
+    // The whole ticket is filled in first, by hand or with the assistant; it's created from the drawer.
+    setComposeDraft(draft)
+    setDialog(mode === "form" ? "compose" : "assist")
   }
 
-  const createFromModal = (draft: NewIssueDraft) => {
-    const template = templates.find((item) => item.id === draft.template)
-    const id = create({ title: draft.title, status: draft.status, body: template?.body, tasks: template?.tasks })
+  const createFromForm = (ticket: NewTicket) => {
+    const id = create({
+      title: ticket.title,
+      status: "todo",
+      type: ticket.type,
+      audience: ticket.audience,
+      body: ticket.body,
+      priority: ticket.priority,
+      due: ticket.due,
+      tasks: ticket.tasks.map(({ text, done }) => ({ text, done })),
+    })
+    if (ticket.favorite) {
+      prefsStore.toggleStar(id)
+    }
     setDialog("none")
     void setUrl({ issue: id })
   }
@@ -294,11 +327,6 @@ export const Issues = () => {
     if (event.key === "?") {
       event.preventDefault()
       setDialog("shortcuts")
-    } else if (event.key === "/") {
-      event.preventDefault()
-      const field = document.getElementById(ISSUES_SEARCH_ID) as HTMLInputElement | null
-      field?.focus()
-      field?.select()
     } else if (event.key === "n" || event.key === "N") {
       event.preventDefault()
       setDialog("new")
@@ -372,7 +400,7 @@ export const Issues = () => {
       return <OpenedFooter issue={issue} />
     }
     if (singleLane === "_late") {
-      return <OverdueFooter issue={issue} />
+      return <UpdatedFooter issue={issue} />
     }
     return singleLane && !singleLane.startsWith("_") ? <UpdatedFooter issue={issue} withStatus={false} /> : <StatusFooter issue={issue} />
   }
@@ -380,7 +408,7 @@ export const Issues = () => {
   const renderView = () => {
     if (splitIssues) {
       const lane = singleLane ? laneInfo(singleLane) : null
-      const Icon = view.icon ? VIEW_ICON_COMPONENTS[view.icon] : AtSign
+      const Icon = view.icon ? VIEW_ICON_COMPONENTS[view.icon] : view.builtIn ? BUILT_IN_VIEW_ICONS[view.builtIn] : AtSign
       return (
         <SplitView
           column={
@@ -388,15 +416,22 @@ export const Issues = () => {
               ? {
                   id: singleLane ?? "lane",
                   ...lane,
-                  canQuickAdd: singleLane !== "_late",
+                  canQuickAdd: singleLane !== "_late" && singleLane !== "_approve",
                   emptyMessage: t("split.emptyLane"),
                 }
               : {
                   id: view.id,
                   title: viewName(view),
                   icon: Icon,
-                  description: view.id === "mentions" ? t("split.mentionsDescription") : view.sortByDue ? t("split.byDue") : t("split.byUpdate"),
-                  emptyMessage: segment ? t(`split.empty.${segment}`) : t("split.emptyLane"),
+                  description:
+                    view.id === "mentions"
+                      ? t("split.mentionsDescription")
+                      : view.sortByDue
+                          ? t("split.byDue")
+                          : t("split.byUpdate"),
+                  emptyMessage: segment
+                    ? t(`split.empty.${segment}`)
+                    : t("split.emptyLane"),
                 }
           }
           issues={splitIssues}
@@ -412,7 +447,6 @@ export const Issues = () => {
                   })
               : undefined
           }
-          onDeleted={onDeleted}
         />
       )
     }
@@ -474,6 +508,20 @@ export const Issues = () => {
       <Button variant="ghost" size="sm" icon={Plus} className="mb-1 shrink-0 text-zinc-500!" onClick={() => openViewDialog(null)}>
         {t("views.new")}
       </Button>
+      {state.ready && (
+        <div className="mb-1 ml-auto flex shrink-0 items-center gap-2 pl-3">
+          {url.q !== null && url.q !== view.defaultQuery && (
+            <Button size="sm" variant="ghost" icon={RotateCcw} onClick={() => void setUrl({ q: null })}>
+              {t("toolbar.reset")}
+            </Button>
+          )}
+          {board && (
+            <Button size="sm" variant="secondary" icon={Columns3} onClick={() => setDialog("layout")}>
+              <span className="hidden sm:inline">{t("actions.layout")}</span>
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 
@@ -487,17 +535,18 @@ export const Issues = () => {
         title={t("title")}
         headerActions={
           <>
-            {board && (
-              <Button size="sm" variant="secondary" icon={Columns3} onClick={() => setDialog("layout")}>
-                <span className="hidden sm:inline">{t("actions.layout")}</span>
-              </Button>
-            )}
-            <Button size="sm" variant="secondary" icon={Search} onClick={() => setDialog("palette")} className="hidden md:inline-flex">
-              {t("actions.goTo")}
+            <Button
+              size="sm"
+              variant="secondary"
+              icon={Search}
+              onClick={() => setDialog("palette")}
+              className="hidden md:inline-flex md:w-[21rem] [&>span]:w-full"
+            >
+              <span className="mr-auto">{t("actions.goTo")}</span>
               <kbd className="rounded border border-black/8 px-1 font-sans text-[11px] text-zinc-500 dark:border-white/[.145]">Ctrl K</kbd>
             </Button>
             <Button size="sm" icon={Plus} onClick={() => setDialog("new")}>
-              <span className="hidden sm:inline">{t("actions.newIssue")}</span>
+              {t("actions.newIssue")}
             </Button>
           </>
         }
@@ -507,16 +556,8 @@ export const Issues = () => {
           showSkeleton && <Skeleton count={6} />
         ) : (
           <IssuesPageProvider value={context}>
-            <IssuesToolbar
-              query={query}
-              onQueryChange={setQuery}
-              modified={url.q !== null && url.q !== view.defaultQuery}
-              onReset={() => void setUrl({ q: null })}
-              count={list.length}
-              simple={!!view.simple}
-            />
-
             <div className="flex flex-col gap-3">
+              {!view.simple && <IssuesToolbar query={query} onQueryChange={setQuery} />}
               {segment && (
                 <FilterPills
                   label={t("segments.label")}
@@ -556,7 +597,6 @@ export const Issues = () => {
                   onToggleStar={() => toggleStar(drawerIssue.id)}
                   viewers={MOCK_VIEWERS[drawerIssue.id] ?? []}
                   onOpenIssue={openIssue}
-                  onDeleted={onDeleted}
                 />
               )}
             </Drawer>
@@ -565,12 +605,30 @@ export const Issues = () => {
 
         <NewIssueModal open={dialog === "new"} onClose={() => setDialog("none")} onCreate={createFromModal} />
 
+        <NewTicketDrawer
+          open={dialog === "compose"}
+          onClose={() => setDialog("none")}
+          initial={composeDraft}
+          requester={me}
+          onCreate={createFromForm}
+        />
+
+        <NewTicketAssistedDrawer
+          open={dialog === "assist"}
+          onClose={() => setDialog("none")}
+          initial={composeDraft}
+          requester={me}
+          onCreate={createFromForm}
+        />
+
         <IssueViewModal
           open={dialog === "view"}
           onClose={() => setDialog("none")}
           view={viewDialog.view}
           initial={viewDialog.initial}
           countOpen={(text) => filterIssues(issues, text, queryContext).filter((issue) => issue.state === "open").length}
+          team={meta.team}
+          labels={meta.labels.map((label) => label.name)}
           onSave={(saved) => {
             const existed = prefs.customViews.some((item) => item.id === saved.id)
             prefsStore.saveCustomView(saved)
@@ -610,7 +668,6 @@ export const Issues = () => {
           shortcuts={[
             { keys: ["Ctrl", "K"], description: t("shortcuts.palette") },
             { keys: ["N"], description: t("shortcuts.newIssue") },
-            { keys: ["/"], description: t("shortcuts.search") },
             { keys: ["J", "K"], description: t("shortcuts.move") },
             { keys: ["Enter"], description: t("shortcuts.open") },
             { keys: ["C"], description: t("shortcuts.comment") },

@@ -62,37 +62,6 @@
       "introHandover": "If a case needs a person, I hand the conversation over to your team.",
       "footnote": "{count, plural, one {# tool connected} other {# tools connected}} · I ask before anything sensitive"
     },
-    "queue": {
-      "label": "My queue",
-      "filterLabel": "Filter the queue",
-      "filters": {
-        "routed": "Routed to you",
-        "open": "Open",
-        "waiting": "Waiting",
-        "resolved": "Resolved",
-        "all": "All"
-      },
-      "sortHint": "Routed first, then by SLA deadline",
-      "panelLabel": "Queue",
-      "empty": "No tickets in this view.",
-      "columns": {
-        "ticket": "Ticket",
-        "subject": "Subject",
-        "category": "AI category",
-        "priority": "Priority",
-        "sla": "SLA",
-        "status": "Status",
-        "updated": "Updated"
-      },
-      "newChip": "New",
-      "uncategorised": "Uncategorised",
-      "routedByTriage": "Routed to you by triage",
-      "takeIt": "Take it",
-      "reassign": "Reassign",
-      "summary": "Showing {visible} of {total} in this view · {assigned, plural, one {# assigned ticket} other {# assigned tickets}}",
-      "seeLess": "See less",
-      "seeMore": "See more ({count})"
-    },
     "tickets": {
       "ticket": "Ticket",
       "newMessages": "{count, plural, one {# new message} other {# new messages}}",
@@ -144,7 +113,7 @@
     "actions": {
       "layout": "Layout",
       "goTo": "Go to…",
-      "newIssue": "New issue"
+      "newIssue": "New ticket"
     },
     "segments": {
       "label": "Filter the view",
@@ -157,8 +126,6 @@
       "closed": "Closed"
     },
     "toolbar": {
-      "placeholder": "Filter by words, #number or field:value",
-      "count": "{count, plural, one {# issue} other {# issues}}",
       "reset": "Reset filter",
       "quick": {
         "all": "All",
@@ -175,10 +142,13 @@
       "updated": "updated {time}",
       "updatedCreatedBy": "Updated {time} · created by {name}",
       "opened": "opened {time}",
-      "openedBy": "opened {time} by {name}",
-      "overdueSince": "overdue since {date}"
+      "openedBy": "opened {time} by {name}"
     },
     "lanes": {
+      "approve": {
+        "title": "To approve",
+        "description": "Requests waiting for your decision"
+      },
       "new": {
         "title": "New",
         "description": "To do, created in the last 7 days"
@@ -207,6 +177,7 @@
     "board": {
       "emptyDrop": "Drag an issue here or press +",
       "empty": {
+        "approve": "Nothing is waiting for your approval.",
         "new": "No new issues for you.",
         "urgent": "No urgent issues for you.",
         "late": "Nothing overdue. Well done.",
@@ -217,15 +188,15 @@
     "overview": {
       "label": "Overview",
       "viewAll": "View all",
+      "approve": {
+        "title": "To approve",
+        "description": "Requests waiting for your decision",
+        "empty": "Nothing waiting for your approval."
+      },
       "pending": {
         "title": "Assigned to me",
         "description": "New issues assigned to you, to take on or reassign",
         "empty": "No new issues to take on."
-      },
-      "urgent": {
-        "title": "Urgent",
-        "description": "Every open issue with Urgent priority",
-        "empty": "No open urgent issues."
       },
       "latest": {
         "title": "Just opened",
@@ -239,7 +210,12 @@
       "reassignTo": "Reassign to",
       "cancel": "Cancel",
       "accepted": "#{id} taken on: you'll find it in My work",
-      "reassigned": "#{id} reassigned to {name}"
+      "reassigned": "#{id} reassigned to {name}",
+      "approveAction": "Approve",
+      "review": "Review",
+      "approvedToast": "#{id} approved",
+      "approveFailed": "Couldn't approve #{id}: open it to see why",
+      "requested": "requested {time}"
     },
     "split": {
       "detailLabel": "Issue detail",
@@ -267,9 +243,6 @@
       "newView": "New view",
       "shortcuts": "Keyboard shortcuts"
     },
-    "drawer": {
-      "title": "Issue #{id}"
-    },
     "toast": {
       "starred": "#{id} added to favourites",
       "unstarred": "#{id} removed from favourites",
@@ -287,13 +260,15 @@
     "shortcuts": {
       "palette": "Search and jump to an issue, a view or a command",
       "newIssue": "New issue",
-      "search": "Go to the search bar",
       "move": "Next / previous issue",
       "open": "Open the focused issue",
       "comment": "Write a comment on the open issue",
       "tabs": "Go to the matching tab",
       "close": "Close the issue or the dialog",
       "help": "Show this list"
+    },
+    "drawer": {
+      "title": "Issue #{id}"
     }
   },
   "insights": {
@@ -1069,7 +1044,16 @@
     "unstar": "Remove from favourites",
     "viewing": "{names} looking at it now",
     "checklist": "Checklist",
-    "checklistProgress": "{done}/{total}"
+    "checklistProgress": "{done}/{total}",
+    "assigned": "Assigned",
+    "unassigned": "Unassigned",
+    "timeTitle": "Hours spent / estimated",
+    "time": "{spent}/{estimate} h",
+    "dueTitle": "Due date",
+    "dueOverdue": "{count, plural, one {Overdue by # day} other {Overdue by # days}}",
+    "dueToday": "Due today",
+    "dueTomorrow": "Due tomorrow",
+    "dueOn": "Due {date}"
   },
   "issueBoard": {
     "dragColumn": "Drag to move the column",
@@ -1103,58 +1087,22 @@
     "titleLabel": "Issue title",
     "viewing": "{names} looking at it now",
     "close": "Close",
-    "closeCompleted": "Close as completed",
-    "closeNotPlanned": "Close as not planned",
-    "reopen": "Reopen",
-    "openedUpdated": "opened {opened} · updated {updated}",
     "description": "Description",
-    "edit": "Edit",
-    "descriptionPlaceholder": "Context, acceptance criteria, links…",
-    "cancel": "Cancel",
-    "saveDescription": "Save description",
-    "noDescription": "No description yet. Press Edit to add one.",
+    "descriptionPlaceholder": "Add a description: context, what's needed, links…",
     "startFromTemplate": "Start from a template:",
     "checklist": "Checklist",
     "checklistProgress": "{done}/{total}",
     "removeTask": "Remove “{text}”",
     "addTask": "Add a task",
-    "addTaskPlaceholder": "+ add a task and press Enter",
-    "citedIn": "Cited in",
+    "addTaskPlaceholder": "Add a task and press Enter",
     "comment": "Comment",
-    "commentPlaceholder": "Write a comment. Use @name to mention someone and #123 to link an issue. Ctrl+Enter to send",
+    "commentPlaceholder": "Write a comment. @name to mention, #123 to link a ticket",
     "mention": "Mention",
     "send": "Comment",
     "properties": "Properties",
-    "deleteTitle": "Delete #{id}?",
-    "deleteConfirm": "Delete issue",
-    "deleteBody": "Its comments and history go with it. To keep it, close it as not planned instead.",
-    "fields": {
-      "status": "Status",
-      "drop": "Drop",
-      "noDrop": "No drop",
-      "newDrop": "+ New drop",
-      "priority": "Priority",
-      "noPriority": "No priority",
-      "effort": "Estimate (h)",
-      "spent": "Hours spent",
-      "start": "Start",
-      "due": "Due date",
-      "dueToday": "Today",
-      "dueInWeek": "In 7 days",
-      "dueEndOfMonth": "End of month",
-      "dueRemove": "Remove",
-      "assignees": "Assignees",
-      "assigneesPlaceholder": "Add someone…",
-      "labels": "Labels",
-      "labelsPlaceholder": "Add a label…",
-      "newLabel": "New label",
-      "newLabelPlaceholder": "+ new label, then Enter",
-      "createdOn": "Created {date} by {name}",
-      "delete": "Delete issue"
-    },
     "activity": {
       "label": "Activity",
-      "created": "<b>{actor}</b> opened the issue in {status}",
+      "created": "<b>{actor}</b> opened the ticket",
       "status": "<b>{actor}</b> moved it to {status}",
       "priority": "<b>{actor}</b> set the priority to {priority}",
       "priorityRemoved": "<b>{actor}</b> removed the priority",
@@ -1183,20 +1131,298 @@
       "dropRemoved": "<b>{actor}</b> removed it from the drop",
       "taskDone": "<b>{actor}</b> completed “{text}”",
       "tasksAdded": "<b>{actor}</b> added {count, plural, one {# task} other {# tasks}}",
-      "template": "<b>{actor}</b> applied the {template} template"
+      "template": "<b>{actor}</b> applied the {template} template",
+      "note": "“{note}”",
+      "stage": "<b>{actor}</b> moved the ticket to {stage}",
+      "stageWaiting": "<b>{actor}</b> put the ticket on hold: {reason}",
+      "approvalStarted": "<b>{actor}</b> sent it for approval under “{rule}”",
+      "approvalRestarted": "<b>{actor}</b> restarted the approval under “{rule}” from level 1 (round {round})",
+      "approvalDecision": {
+        "approved": "<b>{actor}</b> approved level {level} · {channel}",
+        "rejected": "<b>{actor}</b> rejected the request at level {level} · {channel}",
+        "changes_requested": "<b>{actor}</b> asked for changes at level {level} · {channel}"
+      },
+      "approvalDecisionFor": {
+        "approved": "<b>{actor}</b> approved level {level} on behalf of {name} · {channel}",
+        "rejected": "<b>{actor}</b> rejected the request at level {level} on behalf of {name} · {channel}",
+        "changes_requested": "<b>{actor}</b> asked for changes at level {level} on behalf of {name} · {channel}"
+      },
+      "approvalInvalidated": "<b>{actor}</b> voided the approvals given: {field} changed",
+      "approvalReminder": "<b>{actor}</b> reminded {names} about level {level}",
+      "approvalEscalated": "<b>{actor}</b> escalated level {level} to {names}",
+      "approvalAutoApproved": "<b>{actor}</b> approved level {level} automatically: nobody answered in time",
+      "group": "<b>{actor}</b> moved it to the {group} group",
+      "groupRouted": "<b>{actor}</b> routed it to the {group} group",
+      "ticketField": "<b>{actor}</b> set {field} to {value}",
+      "ticketFieldCleared": "<b>{actor}</b> cleared {field}",
+      "slaWarning": "<b>{actor}</b> flagged the SLA as at risk: {metric}",
+      "slaBreached": "<b>{actor}</b> recorded an SLA breach: {metric}",
+      "linked": "<b>{actor}</b> linked #{id}",
+      "tabsLabel": "Show",
+      "tabs": {
+        "all": "All activity",
+        "comments": "Comments",
+        "history": "History",
+        "time": "Time log"
+      },
+      "empty": {
+        "all": "Nothing has happened yet.",
+        "comments": "No comments yet.",
+        "history": "No changes yet."
+      },
+      "grouped": "<b>{actor}</b> {changes}",
+      "showChanges": "{count, plural, one {Show # change} other {Show # changes}}",
+      "hideChanges": "Hide changes",
+      "clause": {
+        "created": "opened the ticket",
+        "assigned": "assigned {names}",
+        "unassigned": "unassigned {names}",
+        "labelAdded": "added {count, plural, one {the label} other {the labels}} {names}",
+        "labelRemoved": "removed {count, plural, one {the label} other {the labels}} {names}",
+        "field": "set {field} to {value}",
+        "fields": "set {fields}",
+        "stage": "moved it to {stage}",
+        "status": "moved it to {status}",
+        "priority": "set priority to {priority}",
+        "group": "routed it to {group}",
+        "approvalStarted": "sent it for approval",
+        "due": "set the due date to {date}",
+        "start": "set the start date to {date}",
+        "effort": "estimated {hours} h",
+        "spent": "logged {hours} h",
+        "accepted": "took it on",
+        "description": "edited the description",
+        "renamed": "renamed it to “{title}”",
+        "tasksAdded": "added {count, plural, one {# task} other {# tasks}}",
+        "taskDone": "completed “{text}”",
+        "others": "{count, plural, one {made # other change} other {made # other changes}}"
+      },
+      "decision": {
+        "approved": "<b>{actor}</b> <outcome>approved level {level}</outcome>",
+        "rejected": "<b>{actor}</b> <outcome>rejected level {level}</outcome>",
+        "changes_requested": "<b>{actor}</b> <outcome>asked for changes at level {level}</outcome>"
+      },
+      "decisionFor": {
+        "approved": "<b>{actor}</b> <outcome>approved level {level}</outcome> on behalf of {name}",
+        "rejected": "<b>{actor}</b> <outcome>rejected level {level}</outcome> on behalf of {name}",
+        "changes_requested": "<b>{actor}</b> <outcome>asked for changes at level {level}</outcome> on behalf of {name}"
+      }
+    },
+    "commentKind": {
+      "label": "Who sees this comment",
+      "internal": "Internal",
+      "public": "To requester"
+    },
+    "openedBy": "opened {opened} by {name} · updated {updated}",
+    "flow": {
+      "label": "Ticket flow",
+      "approval": "Waiting for approvers. It moves on by itself once they decide, and it can't be closed until then."
+    },
+    "timeLog": {
+      "title": "Log time on #{id}",
+      "description": "Add the hours you worked. The time spent is the total of every entry.",
+      "cancel": "Cancel",
+      "save": "Log time",
+      "hours": "Hours worked",
+      "hoursCaption": "Up to 24, in quarters of an hour",
+      "hoursInvalid": "Enter between 0.25 and 24 hours",
+      "note": "What did you work on?",
+      "empty": "No time logged yet.",
+      "total": "Total <mono>{hours}h</mono>",
+      "hoursValue": "{hours}h"
+    },
+    "details": {
+      "title": "Details",
+      "requester": "Requester",
+      "assigned": "Assigned",
+      "addAssignee": "Add assignee",
+      "assigneesPlaceholder": "Add someone…",
+      "done": "Done",
+      "group": "Group",
+      "dueDate": "Due date",
+      "noDueDate": "No due date",
+      "from": "from {date}",
+      "dueIn": "{days, plural, =0 {Due today} one {Due in # day} other {Due in # days}}",
+      "overdue": "{days, plural, one {# day past due} other {# days past due}}",
+      "start": "Start",
+      "due": "Due",
+      "dueToday": "Today",
+      "dueInWeek": "In 7 days",
+      "dueEndOfMonth": "End of month",
+      "dueRemove": "Remove",
+      "time": "Time",
+      "hoursValue": "{hours}h",
+      "setEstimate": "Set estimate",
+      "ofEstimate": "of {hours}h estimated",
+      "estimate": "Estimate in hours",
+      "logTime": "Log time",
+      "drop": "Drop",
+      "noDrop": "No drop",
+      "newDrop": "+ New drop",
+      "classification": "Classification",
+      "type": "Type",
+      "typeLocked": "Locked once triage is over",
+      "category": "Category",
+      "amount": "Amount",
+      "restartsApprovals": "Changing these restarts approvals",
+      "department": "Department",
+      "impact": "Impact",
+      "urgency": "Urgency",
+      "priority": "Priority",
+      "priorityFromMatrix": "From impact × urgency",
+      "notSet": "Not set",
+      "labels": "Labels",
+      "addLabel": "Add",
+      "labelsPlaceholder": "Add a label…",
+      "newLabel": "New label",
+      "newLabelPlaceholder": "+ new label, then Enter",
+      "resolution": "Resolution",
+      "related": "Related",
+      "transferTitle": "Move to {group}",
+      "transferDescription": "The note goes into the ticket's history, and the transfer is counted.",
+      "cancel": "Cancel",
+      "transferConfirm": "Move ticket",
+      "transferNote": "Why is it moving?",
+      "transferNoteRequired": "Say why the ticket is moving"
+    },
+    "system": {
+      "title": "System info",
+      "id": "ID",
+      "workflow": "Workflow",
+      "workflowValue": "{type} · v{version}",
+      "transfers": "Group transfers",
+      "created": "Created",
+      "createdValue": "{date} · {name}",
+      "updated": "Updated"
     }
   },
   "newIssueModal": {
-    "title": "New issue",
-    "description": "Everything else — priority, people, dates — you can set in the detail.",
+    "title": "New ticket",
+    "description": "Everything else (priority, people, dates) you can set in the detail.",
     "cancel": "Cancel",
     "create": "Create",
     "issueTitle": "Title",
     "issueTitlePlaceholder": "What needs to happen?",
     "titleRequired": "Give the issue a title.",
-    "template": "Template",
-    "noTemplate": "No template",
-    "status": "Column"
+    "mode": {
+      "label": "Work mode",
+      "form": "Form only",
+      "assisted": "Form + AI Assistant"
+    },
+    "audience": "Who is it for?",
+    "audiences": {
+      "internal": "Internal",
+      "external": "External"
+    },
+    "audienceNotes": {
+      "internal": "A request between colleagues or to a department",
+      "external": "A request from an external customer, who sees it too"
+    },
+    "type": "Type",
+    "types": {
+      "incident": {
+        "label": "Problem",
+        "caption": "Something isn't working"
+      },
+      "service_request": {
+        "label": "Service request",
+        "caption": "You need something"
+      },
+      "question": {
+        "label": "Question",
+        "caption": "You need some information"
+      }
+    }
+  },
+  "newTicketForm": {
+    "title": "New ticket",
+    "newBadge": "New",
+    "titleLabel": "Title",
+    "editTitle": "Edit title",
+    "titleRequired": "Give the ticket a title.",
+    "changeAudience": "Click to switch between internal and external",
+    "changeType": "Click to change the type",
+    "audiences": {
+      "internal": "Internal",
+      "external": "External"
+    },
+    "created": "Created",
+    "setInFirstStep": "Set in the first step · click to change",
+    "visibility": {
+      "internal": "Visible to you, the chosen department and followers.",
+      "external": "The customer sees title, description and replies. Internal notes stay hidden."
+    },
+    "description": "Description",
+    "descriptionPlaceholder": "Describe what you need: what, for whom and by when.",
+    "descriptionRequired": "Describe what you need.",
+    "details": "Details",
+    "requester": "Requester",
+    "you": "{name} (you)",
+    "addPerson": "Add person",
+    "onBehalf": "On behalf of someone else",
+    "department": "Department",
+    "addDepartment": "Add department",
+    "customer": "Customer",
+    "customerPlaceholder": "Search a customer or contact…",
+    "respondingTeam": "Responding team",
+    "approver": "Approver",
+    "approverHint": "Filled in automatically with the department's team lead",
+    "needsApproval": "Needs approval before work starts",
+    "priority": "Priority",
+    "dueDate": "Due date",
+    "assignee": "Assignee",
+    "assignToMe": "Assign to me",
+    "followers": "Followers",
+    "or": "or",
+    "labels": "Labels",
+    "addLabel": "Label",
+    "attachments": "Attachments",
+    "cancel": "Cancel",
+    "create": "Create ticket",
+    "assistedDescriptionHint": "This is the only thing you write. The AI agent fills in the rest from similar past tickets.",
+    "filledByAi": "Data filled by AI",
+    "aiFindingsHeadline": "From the title: the IT KB has an answer",
+    "similarTickets": "Similar tickets",
+    "duplicates": "Possible duplicates"
+  },
+  "aiFillBar": {
+    "uses": "Uses: {sources}",
+    "localContext": "Local context",
+    "filling": "Filling in…",
+    "filled": "{count, plural, one {Filled # field} other {Filled # fields}}",
+    "undo": "Undo",
+    "fillAgain": "Fill again"
+  },
+  "aiFindings": {
+    "view": "View"
+  },
+  "favoriteButton": {
+    "add": "Add to favorites",
+    "remove": "Remove from favorites"
+  },
+  "richTextInput": {
+    "toolbar": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "bulletList": "Bulleted list",
+    "link": "Link",
+    "mention": "Mention"
+  },
+  "checklist": {
+    "title": "Checklist",
+    "progress": "{done} of {total} done",
+    "addItem": "Add item",
+    "newItem": "New item"
+  },
+  "fileDropZone": {
+    "prompt": "Drop files here or <browse>browse</browse>",
+    "remove": "Remove {name}"
+  },
+  "prioritySelect": {
+    "urgent": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
   },
   "issueViewModal": {
     "createTitle": "New view",
@@ -1224,9 +1450,30 @@
       "star": "Heart",
       "people": "People"
     },
-    "filter": "Filter",
-    "filterPlaceholder": "e.g. due:month label:bug assignee:@me",
-    "filterHelp": "Due dates: due:month, due:week, due:overdue, due:today. Combine them with label:, priority:, assignee:@me… {count, plural, one {# open issue matches.} other {# open issues match.}}",
+    "filters": "Which issues",
+    "status": "Status",
+    "anyStatus": "Any status",
+    "priority": "Priority",
+    "anyPriority": "Any priority",
+    "labels": "Labels",
+    "anyLabel": "Any label",
+    "assignee": "Assigned to",
+    "assignees": {
+      "any": "Anyone",
+      "me": "Me",
+      "none": "No one"
+    },
+    "due": "Due date",
+    "dueOptions": {
+      "any": "Any time",
+      "today": "Today",
+      "week": "Next 7 days",
+      "month": "This month",
+      "overdue": "Overdue",
+      "none": "No due date"
+    },
+    "matches": "{count, plural, one {# open issue matches.} other {# open issues match.}}",
+    "keptFilters": "Other filters saved earlier on this view stay as they are.",
     "layout": "Layout",
     "layouts": {
       "status": {
@@ -1484,7 +1731,221 @@
     },
     "error": {
       "title": "Something went wrong",
-      "body": "Couldn’t check the request. Check your connection and reload the page."
+      "body": "Couldn't check the request. Check your connection and reload the page."
     }
+  },
+  "ticket": {
+    "system": "Alveos",
+    "duration": {
+      "minutes": "{minutes} min",
+      "hours": "{hours} h {minutes} min"
+    },
+    "stage": {
+      "new": "New",
+      "triage": "Triage",
+      "approval": "In approval",
+      "in_progress": "In progress",
+      "waiting": "Waiting",
+      "resolved": "Resolved",
+      "closed": "Closed",
+      "rejected": "Rejected"
+    },
+    "type": {
+      "incident": "Incident",
+      "service_request": "Service request",
+      "question": "Question",
+      "change": "Change",
+      "problem": "Problem"
+    },
+    "waitReason": {
+      "customer": "waiting for the customer",
+      "vendor": "waiting for a vendor",
+      "planned_change": "waiting for a planned change",
+      "requester": "the requester has changes to make"
+    },
+    "level": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "outcome": {
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "changes_requested": "Changes requested"
+    },
+    "channel": {
+      "web": "web",
+      "email": "email",
+      "mobile": "mobile"
+    },
+    "fieldName": {
+      "type": "type",
+      "category": "category",
+      "department": "department",
+      "impact": "impact",
+      "urgency": "urgency",
+      "amount": "amount"
+    },
+    "blocked": {
+      "noTransition": "the workflow doesn't allow this move",
+      "actor": "your role on this ticket can't do it",
+      "approvalRuleApplies": "no approval rule applies to this ticket",
+      "noApprovalRule": "an approval rule applies, so it needs approval first",
+      "triageComplete": "set category, priority and group first",
+      "approvalApproved": "the approval isn't complete",
+      "approvalRejected": "no approver has rejected it",
+      "approvalChangesRequested": "no approver has asked for changes",
+      "waitingOnRequester": "it isn't waiting for the requester",
+      "notWaitingOnRequester": "it is waiting for the requester, who has to resubmit it",
+      "withinReopenWindow": "the time to reopen it has passed",
+      "noPendingApproval": "approvals are still pending",
+      "missingWaitReason": "choose a reason",
+      "invalidWaitReason": "only an approver can send it back to the requester",
+      "missingResolution": "add a resolution note and a closure category",
+      "missingNote": "add a note",
+      "notApprover": "you aren't an approver at this level",
+      "selfApproval": "you can't approve your own request",
+      "alreadyDecided": "this decision has already been given",
+      "approvalNotPending": "no approval is pending",
+      "fieldLocked": "this field can't change after triage"
+    },
+    "progress": {
+      "label": "Ticket progress",
+      "done": "done",
+      "waiting": "On hold: {reason}",
+      "rejected": "Rejected by an approver."
+    },
+    "actions": {
+      "label": "Next steps",
+      "move": {
+        "startTriage": "Start triage",
+        "sendForApproval": "Send for approval",
+        "startWork": "Start work",
+        "hold": "Put on hold",
+        "resume": "Resume work",
+        "resubmit": "Resubmit for approval",
+        "resolve": "Resolve",
+        "reopen": "Reopen",
+        "confirmClose": "Confirm and close"
+      },
+      "followUp": "Open a follow-up ticket",
+      "hint": {
+        "approval": "Waiting for the approvers. The ticket moves on by itself once they decide.",
+        "rejected": "The request was rejected. Open a new one if it is still needed.",
+        "closed": "A closed ticket can't be reopened: open a follow-up linked to this one."
+      },
+      "blocked": "{action}: {reason}",
+      "holdTitle": "Put #{id} on hold",
+      "holdDescription": "Waiting for the customer stops the resolution clock; the other reasons don't.",
+      "resolveTitle": "Resolve #{id}",
+      "resolveDescription": "The requester can confirm or reopen it; otherwise it closes by itself.",
+      "cancel": "Cancel",
+      "reason": "Reason",
+      "note": "Note",
+      "closureCategory": "Closure category",
+      "closureCategoryRequired": "Choose a closure category",
+      "resolutionNote": "Resolution note",
+      "resolutionNoteRequired": "Say how it was resolved"
+    },
+    "approvals": {
+      "title": "Approvals",
+      "ruleRound": "{rule} · round {round}",
+      "delegate": "Delegate my approvals",
+      "level": "Level {number} · {name}",
+      "levelStatus": {
+        "waiting": "Not started",
+        "pending": "Waiting for a decision",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "changes_requested": "Changes requested"
+      },
+      "progress": "{given} of {needed} approvals",
+      "policy": {
+        "all": "everyone must approve",
+        "any": "one approval is enough",
+        "quorum": "{needed} of {total} must approve"
+      },
+      "decided": "{time} · {channel}",
+      "asked": "asked {time}",
+      "decidedBy": "decided by {name} on their behalf",
+      "delegatedTo": "delegated to {name} until {until}",
+      "quote": "“{note}”",
+      "autoApproved": "Approved automatically: nobody answered in time.",
+      "escalatedTo": "Escalated to {names}",
+      "nextReminder": "Next reminder {time}",
+      "escalatesAt": "Escalates {time}",
+      "autoApprovesAt": "Approves automatically {time}",
+      "remindNow": "Remind now",
+      "invalidation": "Changing {fields} voids the approvals already given and restarts the chain from level 1.",
+      "yourDecision": "Your decision",
+      "onBehalfOf": "You decide on behalf of {name}",
+      "openLink": "Open the mobile page",
+      "selfApproval": "You opened this request, so you can't approve it.",
+      "note": "Note",
+      "noteCaption": "Required to reject or to ask for changes",
+      "noteRequired": "Add a note to reject or to ask for changes",
+      "failed": "The decision wasn't recorded. Reload the page and try again.",
+      "approve": "Approve",
+      "requestChanges": "Ask for changes",
+      "reject": "Reject",
+      "summary": "{rule}{round, plural, =1 {} other { · round #}}",
+      "summaryLevel": "{rule}{round, plural, =1 {} other { · round #}} · level {level} of {total}",
+      "onBehalfOfShort": "on behalf of {name}",
+      "notePlaceholder": "Add a note (required to reject or ask for changes)"
+    },
+    "delegation": {
+      "title": "Delegate my approvals",
+      "description": "While the delegation lasts, your colleague can decide on your behalf. Every decision records both names.",
+      "close": "Close",
+      "save": "Add delegation",
+      "to": "Delegate to",
+      "toRequired": "Choose a colleague",
+      "from": "From",
+      "until": "Until",
+      "endBeforeStart": "The end date comes before the start",
+      "current": "Your delegations",
+      "entry": "{name}, {from} – {until}",
+      "remove": "Remove the delegation to {name}"
+    },
+    "sla": {
+      "title": "SLA",
+      "calendar": "{site} calendar, working hours",
+      "none": "No SLA until the priority is set",
+      "metric": {
+        "first_response": "First response",
+        "resolution": "Resolution"
+      },
+      "dueIn": "Due in {duration}",
+      "breachedBy": "Breached by {duration}",
+      "paused": "Paused",
+      "met": "Met in {duration}",
+      "missed": "Missed by {duration}",
+      "target": "Target {target}",
+      "targetDeadline": "Target {target} · deadline {deadline}",
+      "pausedDuring": "{stage, select, approval {Paused during approval} waiting {Paused while waiting} other {Paused}}"
+    }
+  },
+  "approvalPage": {
+    "title": "Approval request",
+    "done": {
+      "approved": "Approved. Thank you, the request moves on.",
+      "rejected": "Rejected. The requester will see your reason.",
+      "changes_requested": "Sent back to the requester with your note."
+    },
+    "invalid": {
+      "unknown": "This link isn't valid. Open the request from the app instead.",
+      "used": "This link has already been used. Each link works once.",
+      "expired": "This link has expired. Open the request from the app instead."
+    },
+    "notNeeded": "This request no longer needs your decision.",
+    "requester": "Requester",
+    "amount": "Amount",
+    "yourRole": "You approve as",
+    "roleFor": "{level}, on behalf of {name}",
+    "given": "Approvals so far",
+    "noneGiven": "You are the first to decide.",
+    "givenAt": "{level} · {time}",
+    "expires": "This link works once and expires on {date}.",
+    "openTicket": "Open the full ticket"
   }
 }

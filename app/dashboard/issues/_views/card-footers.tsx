@@ -2,17 +2,30 @@
 
 import type { ReactNode } from "react"
 import { useFormatter, useTranslations } from "next-intl"
-import { StatusBadge } from "@/app/_components/issue-card/IssueFields"
-import { parseDay } from "@/app/_lib/issues/query"
+import { STATUS_DOT_CLASSES } from "@/app/_components/issue-card/IssueFields"
 import type { Issue } from "@/app/_lib/issues/types"
 import { useIssuesPage } from "../issues-context"
 
-const Separator = () => <span aria-hidden="true">·</span>
+const Separator = () => (
+  <span aria-hidden="true" className="text-zinc-300 dark:text-[#5f5f68]">
+    ·
+  </span>
+)
+
+const StatusLabel = ({ issue }: { issue: Issue }) => {
+  const t = useTranslations("issueFields.status")
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5 text-zinc-800 dark:text-[#e4e4e7]">
+      <span aria-hidden="true" className={`size-2 rounded-full ${STATUS_DOT_CLASSES[issue.status]}`} />
+      {t(issue.status)}
+    </span>
+  )
+}
 
 /** The status, then one more piece of context. */
 export const StatusFooter = ({ issue, children }: { issue: Issue, children?: ReactNode }) => (
   <>
-    <StatusBadge status={issue.status} />
+    <StatusLabel issue={issue} />
     {children && (
       <>
         <Separator />
@@ -55,21 +68,6 @@ export const OpenedFooter = ({ issue, withAuthor = false }: { issue: Issue, with
   return (
     <StatusFooter issue={issue}>
       {withAuthor ? t("openedBy", { time, name: issue.createdBy.split(" ")[0] }) : t("opened", { time })}
-    </StatusFooter>
-  )
-}
-
-export const OverdueFooter = ({ issue }: { issue: Issue }) => {
-  const t = useTranslations("issues.card")
-  const format = useFormatter()
-  if (!issue.due) {
-    return <StatusFooter issue={issue} />
-  }
-  return (
-    <StatusFooter issue={issue}>
-      <span className="text-red-600 dark:text-red-400">
-        {t("overdueSince", { date: format.dateTime(parseDay(issue.due), { day: "numeric", month: "short" }) })}
-      </span>
     </StatusFooter>
   )
 }
