@@ -113,7 +113,7 @@
     "actions": {
       "layout": "Aranjament",
       "goTo": "Mergi la…",
-      "newIssue": "Problemă nouă"
+      "newIssue": "Tichet nou"
     },
     "segments": {
       "label": "Filtrează vizualizarea",

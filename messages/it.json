@@ -113,7 +113,7 @@
     "actions": {
       "layout": "Layout",
       "goTo": "Vai a…",
-      "newIssue": "Nuova segnalazione"
+      "newIssue": "Nuovo ticket"
     },
     "segments": {
       "label": "Filtra la vista",

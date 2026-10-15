@@ -546,7 +546,7 @@ export const Issues = () => {
               <kbd className="rounded border border-black/8 px-1 font-sans text-[11px] text-zinc-500 dark:border-white/[.145]">Ctrl K</kbd>
             </Button>
             <Button size="sm" icon={Plus} onClick={() => setDialog("new")}>
-              <span className="hidden sm:inline">{t("actions.newIssue")}</span>
+              {t("actions.newIssue")}
             </Button>
           </>
         }
