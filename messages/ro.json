@@ -1334,6 +1334,96 @@
       }
     }
   },
+  "newTicketForm": {
+    "title": "Tichet nou",
+    "newBadge": "Nou",
+    "titleLabel": "Titlu",
+    "editTitle": "Editează titlul",
+    "titleRequired": "Dă un titlu tichetului.",
+    "changeAudience": "Apasă pentru a trece între intern și extern",
+    "changeType": "Apasă pentru a schimba tipul",
+    "audiences": {
+      "internal": "Intern",
+      "external": "Extern"
+    },
+    "created": "Creat",
+    "setInFirstStep": "Ales la primul pas · apasă pentru a schimba",
+    "visibility": {
+      "internal": "Vizibil pentru tine, departamentul ales și urmăritori.",
+      "external": "Clientul vede titlul, descrierea și răspunsurile. Notele interne rămân ascunse."
+    },
+    "description": "Descriere",
+    "descriptionPlaceholder": "Descrie de ce ai nevoie: ce, pentru cine și până când.",
+    "descriptionRequired": "Descrie de ce ai nevoie.",
+    "details": "Detalii",
+    "requester": "Solicitant",
+    "you": "{name} (tu)",
+    "addPerson": "Adaugă persoană",
+    "onBehalf": "În numele altcuiva",
+    "department": "Departament",
+    "addDepartment": "Adaugă departament",
+    "customer": "Client",
+    "customerPlaceholder": "Caută un client sau un contact…",
+    "respondingTeam": "Echipa care răspunde",
+    "approver": "Aprobator",
+    "approverHint": "Completat automat cu șeful de echipă al departamentului",
+    "needsApproval": "Necesită aprobare înainte de începerea lucrului",
+    "priority": "Prioritate",
+    "dueDate": "Termen",
+    "assignee": "Responsabil",
+    "assignToMe": "Atribuie-mi mie",
+    "followers": "Urmăritori",
+    "or": "sau",
+    "labels": "Etichete",
+    "addLabel": "Etichetă",
+    "attachments": "Atașamente",
+    "cancel": "Anulează",
+    "create": "Creează tichet",
+    "assistedDescriptionHint": "Este singurul lucru pe care îl scrii. Agentul AI completează restul pe baza unor tichete similare din trecut.",
+    "filledByAi": "Date completate de AI",
+    "aiFindingsHeadline": "Din titlu: KB-ul IT are un răspuns",
+    "similarTickets": "Tichete similare",
+    "duplicates": "Posibile duplicate"
+  },
+  "aiFillBar": {
+    "uses": "Folosește: {sources}",
+    "localContext": "Context local",
+    "filling": "Se completează…",
+    "filled": "{count, plural, one {# câmp completat} few {# câmpuri completate} other {# de câmpuri completate}}",
+    "undo": "Anulează",
+    "fillAgain": "Completează din nou"
+  },
+  "aiFindings": {
+    "view": "Vezi"
+  },
+  "favoriteButton": {
+    "add": "Adaugă la favorite",
+    "remove": "Elimină din favorite"
+  },
+  "richTextInput": {
+    "toolbar": "Formatare",
+    "bold": "Îngroșat",
+    "italic": "Cursiv",
+    "bulletList": "Listă cu buline",
+    "link": "Link",
+    "mention": "Menționează"
+  },
+  "checklist": {
+    "title": "Listă de verificare",
+    "progress": "{done} din {total} finalizate",
+    "addItem": "Adaugă element",
+    "newItem": "Element nou"
+  },
+  "fileDropZone": {
+    "prompt": "Trage fișierele aici sau <browse>răsfoiește</browse>",
+    "remove": "Elimină {name}"
+  },
+  "prioritySelect": {
+    "urgent": "Critică",
+    "high": "Ridicată",
+    "medium": "Medie",
+    "low": "Scăzută"
+  },
   "issueViewModal": {
     "createTitle": "Vizualizare nouă",
     "editTitle": "Editează vizualizarea",

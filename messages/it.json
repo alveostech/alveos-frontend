@@ -1334,6 +1334,96 @@
       }
     }
   },
+  "newTicketForm": {
+    "title": "Nuovo ticket",
+    "newBadge": "Nuovo",
+    "titleLabel": "Titolo",
+    "editTitle": "Modifica titolo",
+    "titleRequired": "Dai un titolo al ticket.",
+    "changeAudience": "Clicca per passare da interno a esterno",
+    "changeType": "Clicca per cambiare il tipo",
+    "audiences": {
+      "internal": "Interno",
+      "external": "Esterno"
+    },
+    "created": "Creato",
+    "setInFirstStep": "Scelto nel primo passaggio · clicca per cambiare",
+    "visibility": {
+      "internal": "Visibile a te, al dipartimento scelto e ai follower.",
+      "external": "Il cliente vede titolo, descrizione e risposte. Le note interne restano nascoste."
+    },
+    "description": "Descrizione",
+    "descriptionPlaceholder": "Descrivi di cosa hai bisogno: cosa, per chi ed entro quando.",
+    "descriptionRequired": "Descrivi di cosa hai bisogno.",
+    "details": "Dettagli",
+    "requester": "Richiedente",
+    "you": "{name} (tu)",
+    "addPerson": "Aggiungi persona",
+    "onBehalf": "Per conto di qualcun altro",
+    "department": "Dipartimento",
+    "addDepartment": "Aggiungi dipartimento",
+    "customer": "Cliente",
+    "customerPlaceholder": "Cerca un cliente o un contatto…",
+    "respondingTeam": "Team che risponde",
+    "approver": "Approvatore",
+    "approverHint": "Compilato automaticamente con il responsabile del dipartimento",
+    "needsApproval": "Serve un'approvazione prima di iniziare",
+    "priority": "Priorità",
+    "dueDate": "Scadenza",
+    "assignee": "Assegnatario",
+    "assignToMe": "Assegna a me",
+    "followers": "Follower",
+    "or": "o",
+    "labels": "Etichette",
+    "addLabel": "Etichetta",
+    "attachments": "Allegati",
+    "cancel": "Annulla",
+    "create": "Crea ticket",
+    "assistedDescriptionHint": "È l'unica cosa che scrivi. L'agente AI compila il resto partendo da ticket simili già risolti.",
+    "filledByAi": "Dati compilati dall'AI",
+    "aiFindingsHeadline": "Dal titolo: la KB IT ha una risposta",
+    "similarTickets": "Ticket simili",
+    "duplicates": "Possibili duplicati"
+  },
+  "aiFillBar": {
+    "uses": "Usa: {sources}",
+    "localContext": "Contesto locale",
+    "filling": "Compilazione…",
+    "filled": "{count, plural, one {# campo compilato} other {# campi compilati}}",
+    "undo": "Annulla",
+    "fillAgain": "Compila di nuovo"
+  },
+  "aiFindings": {
+    "view": "Vedi"
+  },
+  "favoriteButton": {
+    "add": "Aggiungi ai preferiti",
+    "remove": "Rimuovi dai preferiti"
+  },
+  "richTextInput": {
+    "toolbar": "Formattazione",
+    "bold": "Grassetto",
+    "italic": "Corsivo",
+    "bulletList": "Elenco puntato",
+    "link": "Link",
+    "mention": "Menziona"
+  },
+  "checklist": {
+    "title": "Checklist",
+    "progress": "{done} di {total} completate",
+    "addItem": "Aggiungi voce",
+    "newItem": "Nuova voce"
+  },
+  "fileDropZone": {
+    "prompt": "Trascina qui i file o <browse>sfoglia</browse>",
+    "remove": "Rimuovi {name}"
+  },
+  "prioritySelect": {
+    "urgent": "Critica",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Bassa"
+  },
   "issueViewModal": {
     "createTitle": "Nuova vista",
     "editTitle": "Modifica vista",

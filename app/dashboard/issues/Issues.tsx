@@ -21,7 +21,10 @@ import {
   VIEW_ICON_COMPONENTS,
   type IssueViewDraft,
 } from "@/app/_components/issue-view-modal/IssueViewModal"
-import { NewIssueModal, type NewIssueDraft } from "@/app/_components/new-issue-modal/NewIssueModal"
+import { NewIssueModal, type NewIssueDraft, type NewIssueMode } from "@/app/_components/new-issue-modal/NewIssueModal"
+import { NewTicketAssistedDrawer } from "@/app/_components/new-ticket-form/NewTicketAssistedDrawer"
+import { NewTicketDrawer } from "@/app/_components/new-ticket-form/NewTicketDrawer"
+import type { NewTicket } from "@/app/_components/new-ticket-form/use-new-ticket-draft"
 import { ShortcutsModal } from "@/app/_components/shortcuts-modal/ShortcutsModal"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
@@ -59,7 +62,7 @@ import { MentionFooter } from "./_views/MentionFooter"
 import { OverviewView } from "./_views/OverviewView"
 import { SplitView } from "./_views/SplitView"
 
-type DialogKind = "none" | "new" | "view" | "layout" | "palette" | "shortcuts"
+type DialogKind = "none" | "new" | "compose" | "assist" | "view" | "layout" | "palette" | "shortcuts"
 
 const VIEW_PANEL_ID = "issues-view-panel"
 const WIDE_QUERY = "(min-width: 1024px)"
@@ -100,6 +103,8 @@ export const Issues = () => {
   const [dialog, setDialog] = useState<DialogKind>("none")
   const [viewDialog, setViewDialog] = useState<{ view: CustomView | null, initial?: IssueViewDraft }>({ view: null })
   const [drawerIssueId, setDrawerIssueId] = useState<number | null>(null)
+  // What the popup picked; kept on close, so the creation drawer doesn't empty as it slides out.
+  const [composeDraft, setComposeDraft] = useState<NewIssueDraft | null>(null)
   const showSkeleton = useDelayedFlag(!state.ready, 1000)
   const setPanel = useDocumentTop<HTMLDivElement>("--board-top")
 
@@ -209,7 +214,7 @@ export const Issues = () => {
     showToast(starred ? t("toast.starred", { id }) : t("toast.unstarred", { id }))
   }
 
-  const create = (input: Pick<NewIssue, "title" | "status" | "priority" | "type" | "audience">) => {
+  const create = (input: Pick<NewIssue, "title" | "status" | "priority" | "type" | "audience" | "body" | "due" | "tasks">) => {
     const defaults = defaultsFromQuery(effectiveQuery(view, query), queryContext)
     const id = issuesStore.create({ ...defaults, ...input, priority: input.priority ?? defaults.priority }, me)
     showToast(t("toast.created", { id }))
@@ -228,8 +233,26 @@ export const Issues = () => {
     )
   }
 
-  const createFromModal = (draft: NewIssueDraft) => {
-    const id = create({ title: draft.title, status: "todo", type: draft.type, audience: draft.audience })
+  const createFromModal = (draft: NewIssueDraft, mode: NewIssueMode) => {
+    // The whole ticket is filled in first, by hand or with the assistant; it's created from the drawer.
+    setComposeDraft(draft)
+    setDialog(mode === "form" ? "compose" : "assist")
+  }
+
+  const createFromForm = (ticket: NewTicket) => {
+    const id = create({
+      title: ticket.title,
+      status: "todo",
+      type: ticket.type,
+      audience: ticket.audience,
+      body: ticket.body,
+      priority: ticket.priority,
+      due: ticket.due,
+      tasks: ticket.tasks.map(({ text, done }) => ({ text, done })),
+    })
+    if (ticket.favorite) {
+      prefsStore.toggleStar(id)
+    }
     setDialog("none")
     void setUrl({ issue: id })
   }
@@ -581,6 +604,22 @@ export const Issues = () => {
         )}
 
         <NewIssueModal open={dialog === "new"} onClose={() => setDialog("none")} onCreate={createFromModal} />
+
+        <NewTicketDrawer
+          open={dialog === "compose"}
+          onClose={() => setDialog("none")}
+          initial={composeDraft}
+          requester={me}
+          onCreate={createFromForm}
+        />
+
+        <NewTicketAssistedDrawer
+          open={dialog === "assist"}
+          onClose={() => setDialog("none")}
+          initial={composeDraft}
+          requester={me}
+          onCreate={createFromForm}
+        />
 
         <IssueViewModal
           open={dialog === "view"}

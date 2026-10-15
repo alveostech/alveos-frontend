@@ -31,11 +31,11 @@ const PANEL_CLASSES = [
 ].join(" ")
 const BUTTON_CLASSES =
   "h-10! rounded-[9px]! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670]"
-const PRIMARY_BUTTON_CLASSES = [
+export const PRIMARY_BUTTON_CLASSES = [
   BUTTON_CLASSES,
   "border-0! bg-[#0B6670]! pr-4! pl-3! font-semibold! text-white! hover:bg-[#09565E]! [&>span]:gap-1.5 [&_svg]:size-4 [&_svg]:stroke-[2.2]",
 ].join(" ")
-const SECONDARY_BUTTON_CLASSES = [
+export const SECONDARY_BUTTON_CLASSES = [
   BUTTON_CLASSES,
   "border-[#C9D4D3]! bg-white! px-4! font-medium! text-[#12201F]! hover:bg-[#F2F5F5]!",
 ].join(" ")
@@ -46,17 +46,17 @@ const INPUT_ERROR_CLASSES = "border-[#B3261E]!"
 const LABEL_CLASSES = "text-[13px] font-semibold"
 
 /** The types offered at creation; change and problem are set later, by the team. */
-const CREATE_TYPES = ["incident", "service_request", "question"] as const satisfies TicketType[]
+export const CREATE_TYPES = ["incident", "service_request", "question"] as const satisfies TicketType[]
 
 export type NewIssueDraft = { title: string, audience: TicketAudience, type: TicketType }
 
 /** Whether the AI assistant helps while filling the form. */
-type NewIssueMode = "form" | "assisted"
+export type NewIssueMode = "form" | "assisted"
 
 type NewIssueModalProps = {
   open: boolean
   onClose: () => void
-  onCreate: (draft: NewIssueDraft) => void
+  onCreate: (draft: NewIssueDraft, mode: NewIssueMode) => void
 }
 
 /** A title, who the ticket is for and its type — the rest is edited in the detail. */
@@ -85,7 +85,7 @@ export const NewIssueModal = ({ open, onClose, onCreate }: NewIssueModalProps) =
       setShowErrors(true)
       return
     }
-    onCreate({ title: title.trim(), audience, type })
+    onCreate({ title: title.trim(), audience, type }, mode)
   }
 
   const titleError = showErrors && !title.trim()

@@ -1334,6 +1334,96 @@
       }
     }
   },
+  "newTicketForm": {
+    "title": "New ticket",
+    "newBadge": "New",
+    "titleLabel": "Title",
+    "editTitle": "Edit title",
+    "titleRequired": "Give the ticket a title.",
+    "changeAudience": "Click to switch between internal and external",
+    "changeType": "Click to change the type",
+    "audiences": {
+      "internal": "Internal",
+      "external": "External"
+    },
+    "created": "Created",
+    "setInFirstStep": "Set in the first step · click to change",
+    "visibility": {
+      "internal": "Visible to you, the chosen department and followers.",
+      "external": "The customer sees title, description and replies. Internal notes stay hidden."
+    },
+    "description": "Description",
+    "descriptionPlaceholder": "Describe what you need: what, for whom and by when.",
+    "descriptionRequired": "Describe what you need.",
+    "details": "Details",
+    "requester": "Requester",
+    "you": "{name} (you)",
+    "addPerson": "Add person",
+    "onBehalf": "On behalf of someone else",
+    "department": "Department",
+    "addDepartment": "Add department",
+    "customer": "Customer",
+    "customerPlaceholder": "Search a customer or contact…",
+    "respondingTeam": "Responding team",
+    "approver": "Approver",
+    "approverHint": "Filled in automatically with the department's team lead",
+    "needsApproval": "Needs approval before work starts",
+    "priority": "Priority",
+    "dueDate": "Due date",
+    "assignee": "Assignee",
+    "assignToMe": "Assign to me",
+    "followers": "Followers",
+    "or": "or",
+    "labels": "Labels",
+    "addLabel": "Label",
+    "attachments": "Attachments",
+    "cancel": "Cancel",
+    "create": "Create ticket",
+    "assistedDescriptionHint": "This is the only thing you write. The AI agent fills in the rest from similar past tickets.",
+    "filledByAi": "Data filled by AI",
+    "aiFindingsHeadline": "From the title: the IT KB has an answer",
+    "similarTickets": "Similar tickets",
+    "duplicates": "Possible duplicates"
+  },
+  "aiFillBar": {
+    "uses": "Uses: {sources}",
+    "localContext": "Local context",
+    "filling": "Filling in…",
+    "filled": "{count, plural, one {Filled # field} other {Filled # fields}}",
+    "undo": "Undo",
+    "fillAgain": "Fill again"
+  },
+  "aiFindings": {
+    "view": "View"
+  },
+  "favoriteButton": {
+    "add": "Add to favorites",
+    "remove": "Remove from favorites"
+  },
+  "richTextInput": {
+    "toolbar": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "bulletList": "Bulleted list",
+    "link": "Link",
+    "mention": "Mention"
+  },
+  "checklist": {
+    "title": "Checklist",
+    "progress": "{done} of {total} done",
+    "addItem": "Add item",
+    "newItem": "New item"
+  },
+  "fileDropZone": {
+    "prompt": "Drop files here or <browse>browse</browse>",
+    "remove": "Remove {name}"
+  },
+  "prioritySelect": {
+    "urgent": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
   "issueViewModal": {
     "createTitle": "New view",
     "editTitle": "Edit view",

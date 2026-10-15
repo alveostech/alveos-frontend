@@ -111,7 +111,8 @@ export type NewIssue = {
   title: string
   status: IssueStatus
   body?: string
-  tasks?: string[]
+  /** Plain text for a new to-do; with `done` when it was ticked off while creating. */
+  tasks?: (string | { text: string, done: boolean })[]
   type?: TicketType
   audience?: TicketAudience
 } & Partial<Pick<Issue, "priority" | "labels" | "assignees" | "accepted" | "drop" | "due">>
@@ -189,7 +190,9 @@ export const issuesStore = {
       start: null,
       due: input.due ?? null,
       drop: input.drop ?? null,
-      tasks: (input.tasks ?? []).map((text) => ({ id: newId("task"), text, done: false })),
+      tasks: (input.tasks ?? []).map((task) =>
+        typeof task === "string" ? { id: newId("task"), text: task, done: false } : { id: newId("task"), ...task },
+      ),
       createdAt: now,
       updatedAt: now,
       closedAt: null,

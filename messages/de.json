@@ -1334,6 +1334,96 @@
       }
     }
   },
+  "newTicketForm": {
+    "title": "Neues Ticket",
+    "newBadge": "Neu",
+    "titleLabel": "Titel",
+    "editTitle": "Titel bearbeiten",
+    "titleRequired": "Gib dem Ticket einen Titel.",
+    "changeAudience": "Klicke, um zwischen intern und extern zu wechseln",
+    "changeType": "Klicke, um den Typ zu ändern",
+    "audiences": {
+      "internal": "Intern",
+      "external": "Extern"
+    },
+    "created": "Erstellt",
+    "setInFirstStep": "Im ersten Schritt gewählt · zum Ändern klicken",
+    "visibility": {
+      "internal": "Sichtbar für dich, die gewählte Abteilung und Follower.",
+      "external": "Der Kunde sieht Titel, Beschreibung und Antworten. Interne Notizen bleiben verborgen."
+    },
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Beschreibe, was du brauchst: was, für wen und bis wann.",
+    "descriptionRequired": "Beschreibe, was du brauchst.",
+    "details": "Details",
+    "requester": "Anfragende Person",
+    "you": "{name} (du)",
+    "addPerson": "Person hinzufügen",
+    "onBehalf": "Im Namen einer anderen Person",
+    "department": "Abteilung",
+    "addDepartment": "Abteilung hinzufügen",
+    "customer": "Kunde",
+    "customerPlaceholder": "Kunden oder Kontakt suchen…",
+    "respondingTeam": "Zuständiges Team",
+    "approver": "Genehmigende Person",
+    "approverHint": "Wird automatisch mit der Teamleitung der Abteilung ausgefüllt",
+    "needsApproval": "Genehmigung vor Arbeitsbeginn nötig",
+    "priority": "Priorität",
+    "dueDate": "Fällig am",
+    "assignee": "Zuständig",
+    "assignToMe": "Mir zuweisen",
+    "followers": "Follower",
+    "or": "oder",
+    "labels": "Labels",
+    "addLabel": "Label",
+    "attachments": "Anhänge",
+    "cancel": "Abbrechen",
+    "create": "Ticket erstellen",
+    "assistedDescriptionHint": "Das ist das Einzige, was du schreibst. Der KI-Agent füllt den Rest anhand ähnlicher früherer Tickets aus.",
+    "filledByAi": "Von der KI ausgefüllt",
+    "aiFindingsHeadline": "Aus dem Titel: Die IT-KB hat eine Antwort",
+    "similarTickets": "Ähnliche Tickets",
+    "duplicates": "Mögliche Duplikate"
+  },
+  "aiFillBar": {
+    "uses": "Nutzt: {sources}",
+    "localContext": "Lokaler Kontext",
+    "filling": "Wird ausgefüllt…",
+    "filled": "{count, plural, one {# Feld ausgefüllt} other {# Felder ausgefüllt}}",
+    "undo": "Rückgängig",
+    "fillAgain": "Neu ausfüllen"
+  },
+  "aiFindings": {
+    "view": "Ansehen"
+  },
+  "favoriteButton": {
+    "add": "Zu Favoriten hinzufügen",
+    "remove": "Aus Favoriten entfernen"
+  },
+  "richTextInput": {
+    "toolbar": "Formatierung",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "bulletList": "Aufzählung",
+    "link": "Link",
+    "mention": "Erwähnen"
+  },
+  "checklist": {
+    "title": "Checkliste",
+    "progress": "{done} von {total} erledigt",
+    "addItem": "Eintrag hinzufügen",
+    "newItem": "Neuer Eintrag"
+  },
+  "fileDropZone": {
+    "prompt": "Dateien hier ablegen oder <browse>durchsuchen</browse>",
+    "remove": "{name} entfernen"
+  },
+  "prioritySelect": {
+    "urgent": "Kritisch",
+    "high": "Hoch",
+    "medium": "Mittel",
+    "low": "Niedrig"
+  },
   "issueViewModal": {
     "createTitle": "Neue Ansicht",
     "editTitle": "Ansicht bearbeiten",
