@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Globe, Lock, Plus } from "lucide-react"
+import { Globe, Lock, Plus, Sparkle } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { Callout } from "@/app/_components/callout/Callout"
@@ -19,11 +19,12 @@ const FORM_ID = "new-issue-form"
  */
 const PANEL_CLASSES = [
   "scheme-light mt-24! mb-auto! max-w-[600px]! rounded-2xl! border-transparent! bg-white! text-[#12201F]! shadow-[0_24px_60px_rgba(12,42,45,0.28)]! open:backdrop:bg-[rgba(12,42,45,0.42)]!",
-  // Header: title, description, close button.
-  "[&_header]:border-[#E3E9E8] [&_header]:pt-[22px] [&_header]:pb-[18px] [&_header>div]:pt-0",
+  // Header: title, mode switch and close button on one row, description below.
+  "[&_header]:border-[#E3E9E8] [&_header]:pt-5 [&_header]:pr-5 [&_header]:pb-[18px] [&_header]:pl-6",
   "[&_h2]:text-[19px] [&_h2]:font-semibold [&_h2]:text-[#12201F]",
   "[&_header_p]:mt-1.5 [&_header_p]:text-[13.5px] [&_header_p]:leading-normal [&_header_p]:text-[#4F6260]",
-  "[&_header_button]:size-9 [&_header_button]:text-[#3D504E] [&_header_button_svg]:size-[18px] [&_header_button:hover]:bg-black/5!",
+  // Close button only: the mode switch's options are buttons too.
+  "[&_header_button:not([role=radio])]:size-9 [&_header_button:not([role=radio])]:text-[#3D504E] [&_header_button:not([role=radio])_svg]:size-[18px] [&_header_button:not([role=radio]):hover]:bg-black/5!",
   // Body and footer.
   "[&>div>div]:py-[22px]",
   "[&_footer]:gap-2.5 [&_footer]:border-[#E3E9E8] [&_footer]:bg-[#FAFCFC]",
@@ -49,6 +50,9 @@ const CREATE_TYPES = ["incident", "service_request", "question"] as const satisf
 
 export type NewIssueDraft = { title: string, audience: TicketAudience, type: TicketType }
 
+/** Whether the AI assistant helps while filling the form. */
+type NewIssueMode = "form" | "assisted"
+
 type NewIssueModalProps = {
   open: boolean
   onClose: () => void
@@ -62,6 +66,7 @@ export const NewIssueModal = ({ open, onClose, onCreate }: NewIssueModalProps) =
   const [audience, setAudience] = useState<TicketAudience>("internal")
   const [type, setType] = useState<TicketType>("service_request")
   const [showErrors, setShowErrors] = useState(false)
+  const [mode, setMode] = useState<NewIssueMode>("assisted")
   const [wasOpen, setWasOpen] = useState(open)
 
   if (open !== wasOpen) {
@@ -92,6 +97,18 @@ export const NewIssueModal = ({ open, onClose, onCreate }: NewIssueModalProps) =
       title={t("title")}
       description={t("description")}
       className={PANEL_CLASSES}
+      headerActions={
+        <SegmentedControl
+          label={t("mode.label")}
+          size="md"
+          value={mode}
+          onChange={setMode}
+          items={[
+            { value: "form", label: t("mode.form") },
+            { value: "assisted", label: t("mode.assisted"), icon: Sparkle },
+          ]}
+        />
+      }
       footer={
         <>
           <Button variant="secondary" onClick={onClose} className={SECONDARY_BUTTON_CLASSES}>

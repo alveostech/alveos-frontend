@@ -1304,6 +1304,11 @@
     "issueTitle": "Titel",
     "issueTitlePlaceholder": "Was muss passieren?",
     "titleRequired": "Gib dem Problem einen Titel.",
+    "mode": {
+      "label": "Arbeitsmodus",
+      "form": "Nur Formular",
+      "assisted": "Formular + KI-Assistent"
+    },
     "audience": "Für wen ist es?",
     "audiences": {
       "internal": "Intern",

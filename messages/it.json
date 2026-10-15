@@ -1304,6 +1304,11 @@
     "issueTitle": "Titolo",
     "issueTitlePlaceholder": "Cosa deve succedere?",
     "titleRequired": "Dai un titolo alla segnalazione.",
+    "mode": {
+      "label": "Modalità di lavoro",
+      "form": "Solo modulo",
+      "assisted": "Modulo + Assistente AI"
+    },
     "audience": "Per chi è?",
     "audiences": {
       "internal": "Interno",

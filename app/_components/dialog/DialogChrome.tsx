@@ -21,6 +21,9 @@ export type DialogChromeProps = {
   /** Actions, right-aligned below a divider. A submit button for a form in
    * `children` links to it with the `form` attribute. */
   footer?: ReactNode
+  /** Controls on the title's row, before the close button; the description then
+   * moves under that row, full width. */
+  headerActions?: ReactNode
   children: ReactNode
 }
 
@@ -30,33 +33,55 @@ export const DialogChrome = ({
   title,
   description,
   footer,
+  headerActions,
   children,
   onClose,
 }: DialogChromeProps & { titleId: string, onClose: () => void }) => {
   const t = useTranslations("dialog")
 
+  const closeButton = (
+    <Button
+      variant="ghost"
+      size="sm"
+      square
+      icon={X}
+      aria-label={t("close")}
+      onClick={onClose}
+    />
+  )
+
   return (
     <div className="flex h-full max-h-[inherit] flex-col">
-      <header className="flex shrink-0 items-start justify-between gap-4 border-b border-black/8 px-6 py-4 dark:border-white/[.145]">
-        <div className="min-w-0 pt-1">
-          <h2 id={titleId} className="text-base font-semibold break-words">
-            {title}
-          </h2>
+      {headerActions ? (
+        <header className="shrink-0 border-b border-black/8 px-6 py-4 dark:border-white/[.145]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 id={titleId} className="min-w-0 flex-1 text-base font-semibold break-words">
+              {title}
+            </h2>
+            {headerActions}
+            {closeButton}
+          </div>
           {description && (
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
               {description}
             </p>
           )}
-        </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          square
-          icon={X}
-          aria-label={t("close")}
-          onClick={onClose}
-        />
-      </header>
+        </header>
+      ) : (
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-black/8 px-6 py-4 dark:border-white/[.145]">
+          <div className="min-w-0 pt-1">
+            <h2 id={titleId} className="text-base font-semibold break-words">
+              {title}
+            </h2>
+            {description && (
+              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                {description}
+              </p>
+            )}
+          </div>
+          {closeButton}
+        </header>
+      )}
       <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
       {footer && (
         <footer className="flex shrink-0 justify-end gap-2 border-t border-black/8 px-6 py-4 dark:border-white/[.145]">

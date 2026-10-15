@@ -1304,6 +1304,11 @@
     "issueTitle": "Title",
     "issueTitlePlaceholder": "What needs to happen?",
     "titleRequired": "Give the issue a title.",
+    "mode": {
+      "label": "Work mode",
+      "form": "Form only",
+      "assisted": "Form + AI Assistant"
+    },
     "audience": "Who is it for?",
     "audiences": {
       "internal": "Internal",

@@ -1304,6 +1304,11 @@
     "issueTitle": "Titlu",
     "issueTitlePlaceholder": "Ce trebuie să se întâmple?",
     "titleRequired": "Dă un titlu problemei.",
+    "mode": {
+      "label": "Mod de lucru",
+      "form": "Doar formular",
+      "assisted": "Formular + Asistent AI"
+    },
     "audience": "Pentru cine este?",
     "audiences": {
       "internal": "Intern",
