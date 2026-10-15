@@ -3,6 +3,9 @@
 import type { ReactNode } from "react"
 import { Sparkles, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { AI_ACCENT_SOFT } from "@/app/_components/ai-badge/AiBadge"
+import { Button } from "@/app/_components/button/Button"
+import { BOX, TITLE_TEXT } from "@/app/_components/issue-detail/styles"
 
 export type AiFinding = {
   id: string
@@ -18,14 +21,14 @@ type AiFindingsCardProps = {
   findings: AiFinding[]
 }
 
-/** What the AI assistant found while a ticket is written: an answer, similar tickets, duplicates. Always light. */
+/** What the AI assistant found while a ticket is written: an answer, similar tickets, duplicates. */
 export const AiFindingsCard = ({ headline, findings }: AiFindingsCardProps) => {
   const t = useTranslations("aiFindings")
 
   return (
-    <section className="flex flex-col gap-2.5 rounded-[14px] border border-[#DCE4E3] bg-white px-2.5 pt-3 pb-2.5">
-      <p className="flex items-center gap-2.5 px-1.5 text-[13px] text-[#12201F]">
-        <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#E6F4F2] text-[#0B6670]">
+    <section className={`${BOX} flex flex-col gap-2.5 p-3`}>
+      <p className={`flex items-center gap-2.5 text-sm ${TITLE_TEXT}`}>
+        <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-lg ${AI_ACCENT_SOFT}`}>
           <Sparkles className="size-3.5" strokeWidth={2} />
         </span>
         {headline}
@@ -33,16 +36,15 @@ export const AiFindingsCard = ({ headline, findings }: AiFindingsCardProps) => {
       {findings.length > 0 && (
         <ul className="flex flex-col gap-2">
           {findings.map(({ id, icon: Icon, label, onView }) => (
-            <li key={id} className="flex min-h-11 items-center gap-3 rounded-[10px] border border-[#F5DDB8] bg-[#FFF4E5] pr-2 pl-4 text-[13px] text-[#7C3A06]">
+            <li
+              key={id}
+              className="flex min-h-10 items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 pr-1.5 pl-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300"
+            >
               <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={2} />
               <span className="min-w-0 flex-1">{label}</span>
-              <button
-                type="button"
-                onClick={onView}
-                className="shrink-0 cursor-pointer rounded-md px-2 py-1 text-xs text-[#3D504E] transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670]"
-              >
+              <Button variant="ghost" size="sm" onClick={onView} className="h-7! px-2! text-xs! text-inherit!">
                 {t("view")}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

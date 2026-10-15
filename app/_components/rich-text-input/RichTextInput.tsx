@@ -20,19 +20,19 @@ type RichTextInputProps = {
 type Edit = { text: string, select: [number, number] }
 
 const TOOL_CLASSES =
-  "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#3D504E] transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670]"
+  "inline-flex h-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-black/5 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
 
 type ToolProps = { label: string, onClick: () => void, wide?: boolean, children: ReactNode }
 
 const Tool = ({ label, onClick, wide = false, children }: ToolProps) => (
-  <button type="button" aria-label={label} title={label} onClick={onClick} className={`${TOOL_CLASSES} ${wide ? "gap-1 px-2 text-[12.5px]" : "w-8"}`}>
+  <button type="button" aria-label={label} title={label} onClick={onClick} className={`${TOOL_CLASSES} ${wide ? "gap-1 px-2 text-xs" : "w-7"}`}>
     {children}
   </button>
 )
 
 /**
  * A Markdown textarea with a formatting toolbar: bold, italic, list, link and mention
- * insert their Markdown around the selection. Always light.
+ * insert their Markdown around the selection.
  */
 export const RichTextInput = ({ id, value, onChange, placeholder, rows = 5, required, invalid, describedBy }: RichTextInputProps) => {
   const t = useTranslations("richTextInput")
@@ -74,9 +74,18 @@ export const RichTextInput = ({ id, value, onChange, placeholder, rows = 5, requ
 
   return (
     <div
-      className={`overflow-hidden rounded-[10px] border bg-white focus-within:border-[#0B6670] ${invalid ? "border-[#B3261E]" : "border-[#DCE4E3]"}`}
+      className={`overflow-hidden rounded-lg border transition-colors duration-150 ${
+        invalid
+          ? "border-red-400 dark:border-red-800"
+          : "border-black/8 hover:border-black/20 focus-within:border-black! dark:border-white/[.145] dark:hover:border-white/30 dark:focus-within:border-zinc-50!"
+      } bg-white dark:bg-black`}
     >
-      <div role="toolbar" aria-label={t("toolbar")} aria-controls={id} className="flex items-center gap-0.5 border-b border-[#E3E9E8] bg-[#FAFCFC] px-1.5 py-1">
+      <div
+        role="toolbar"
+        aria-label={t("toolbar")}
+        aria-controls={id}
+        className="flex items-center gap-0.5 border-b border-black/8 bg-zinc-50 px-1.5 py-1 dark:border-white/[.145] dark:bg-white/5"
+      >
         <Tool label={t("bold")} onClick={() => wrap("**")}>
           <span aria-hidden className="text-sm font-bold">B</span>
         </Tool>
@@ -89,7 +98,7 @@ export const RichTextInput = ({ id, value, onChange, placeholder, rows = 5, requ
         <Tool label={t("link")} onClick={link}>
           <Link aria-hidden className="size-4" strokeWidth={2} />
         </Tool>
-        <span aria-hidden className="mx-1.5 h-[18px] w-px shrink-0 bg-[#DCE4E3]" />
+        <span aria-hidden className="mx-1.5 h-4 w-px shrink-0 bg-black/10 dark:bg-white/15" />
         <Tool label={t("mention")} onClick={mention} wide>
           <AtSign aria-hidden className="size-3.5" strokeWidth={2} />
           <span aria-hidden>{t("mention")}</span>
@@ -105,7 +114,7 @@ export const RichTextInput = ({ id, value, onChange, placeholder, rows = 5, requ
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="block w-full resize-y bg-transparent px-3.5 py-3 text-[15px] leading-[1.6] text-[#12201F] outline-none placeholder:text-[#8A9A98]"
+        className="block w-full resize-y bg-transparent px-3 py-2 text-sm leading-relaxed outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
       />
     </div>
   )

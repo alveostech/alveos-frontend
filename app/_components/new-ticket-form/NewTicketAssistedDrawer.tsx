@@ -6,10 +6,13 @@ import { useTranslations } from "next-intl"
 import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
 import { AiFillBar } from "@/app/_components/ai-fill-bar/AiFillBar"
 import { AiFindingsCard } from "@/app/_components/ai-findings/AiFindingsCard"
+import { AI_ACCENT_SOFT } from "@/app/_components/ai-badge/AiBadge"
 import type { ChecklistItem } from "@/app/_components/checklist/Checklist"
+import { fieldSurfaceClasses } from "@/app/_components/input/FieldChrome"
 import { mockAiFill } from "@/app/_lib/issues/mock-ai-fill"
 import type { IssuePriority } from "@/app/_lib/issues/types"
 import type { NewTicketDrawerProps } from "./NewTicketDrawer"
+import { fieldLabelClasses } from "./styles"
 import { AttachmentsCard, ChecklistCard, DescriptionError, DetailsCard, NewTicketShell, TicketMainCard } from "./ticket-sections"
 import { useNewTicketDraft } from "./use-new-ticket-draft"
 
@@ -105,15 +108,14 @@ export const NewTicketAssistedDrawer = ({ open, onClose, initial, requester, onC
     <NewTicketShell open={open} onClose={onClose} onSubmit={(event) => draft.submit(event, onCreate)}>
       <TicketMainCard draft={draft} extraChip={<AiBadge>{tModes("assisted")}</AiBadge>}>
         <div className="flex items-start gap-3">
-          <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#E6F4F2] text-[#0B6670]">
+          <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-lg ${AI_ACCENT_SOFT}`}>
             <Sparkles className="size-4" strokeWidth={2} />
           </span>
           <div className="flex flex-col gap-0.5">
-            <label htmlFor={ids.body} className={`text-[13px] font-semibold ${bodyError ? "text-[#B3261E]" : "text-[#12201F]"}`}>
-              {t("description")}
-              <span aria-hidden className="text-[#B3261E]"> *</span>
+            <label htmlFor={ids.body} className={fieldLabelClasses(bodyError)}>
+              {t("description")} *
             </label>
-            <p id={hintId} className="text-xs text-[#4F6260]">
+            <p id={hintId} className="text-xs text-zinc-500 dark:text-zinc-400">
               {t("assistedDescriptionHint")}
             </p>
           </div>
@@ -127,9 +129,7 @@ export const NewTicketAssistedDrawer = ({ open, onClose, initial, requester, onC
           placeholder={t("descriptionPlaceholder")}
           value={body}
           onChange={(event) => draft.setBody(event.target.value)}
-          className={`block w-full resize-y rounded-[10px] border-[1.5px] bg-white px-3.5 py-3 text-[15px] leading-[1.6] text-[#12201F] outline-none placeholder:text-[#8A9A98] focus:border-[#0B6670] focus:shadow-[0_0_0_3px_#DDEFEC] ${
-            bodyError ? "border-[#B3261E]" : "border-[#DCE4E3] hover:border-[#C9D4D3]"
-          }`}
+          className={`block w-full resize-y rounded-lg border px-3 py-2 text-sm leading-relaxed outline-none transition-colors duration-150 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 ${fieldSurfaceClasses("default", bodyError)}`}
         />
         <DescriptionError draft={draft} />
         <AiFillBar sources={AI_SOURCES} filled={filled} filling={filling} onUndo={undo} onFillAgain={fill} />

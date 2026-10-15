@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl"
 import type { NewIssueDraft } from "@/app/_components/new-issue-modal/NewIssueModal"
 import { RichTextInput } from "@/app/_components/rich-text-input/RichTextInput"
+import { fieldLabelClasses } from "./styles"
 import { AttachmentsCard, ChecklistCard, DescriptionError, DetailsCard, NewTicketShell, TicketMainCard } from "./ticket-sections"
 import { useNewTicketDraft, type NewTicket } from "./use-new-ticket-draft"
 
@@ -28,9 +29,8 @@ export const NewTicketDrawer = ({ open, onClose, initial, requester, onCreate }:
   return (
     <NewTicketShell open={open} onClose={onClose} onSubmit={(event) => draft.submit(event, onCreate)}>
       <TicketMainCard draft={draft}>
-        <label htmlFor={ids.body} className={`text-[13px] font-semibold ${bodyError ? "text-[#B3261E]" : "text-[#12201F]"}`}>
-          {t("description")}
-          <span aria-hidden className="text-[#B3261E]"> *</span>
+        <label htmlFor={ids.body} className={fieldLabelClasses(bodyError)}>
+          {t("description")} *
         </label>
         <RichTextInput
           id={ids.body}

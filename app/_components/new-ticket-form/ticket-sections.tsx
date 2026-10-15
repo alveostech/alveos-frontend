@@ -12,24 +12,15 @@ import { FavoriteButton } from "@/app/_components/favorite-button/FavoriteButton
 import { FieldRow } from "@/app/_components/field-row/FieldRow"
 import { FileDropZone } from "@/app/_components/file-drop-zone/FileDropZone"
 import { Checkbox } from "@/app/_components/input/Checkbox"
+import { fieldSurfaceClasses } from "@/app/_components/input/FieldChrome"
+import { Input } from "@/app/_components/input/Input"
+import { BOX, DIVIDER, LABEL_TEXT, SECTION_TITLE, SUNKEN, TITLE_TEXT } from "@/app/_components/issue-detail/styles"
 import { Menu } from "@/app/_components/menu/Menu"
-import { CREATE_TYPES, PRIMARY_BUTTON_CLASSES, SECONDARY_BUTTON_CLASSES } from "@/app/_components/new-issue-modal/NewIssueModal"
+import { CREATE_TYPES } from "@/app/_components/new-issue-modal/NewIssueModal"
 import { OptionChip, OptionSwatch } from "@/app/_components/option-chip/OptionChip"
 import { PersonChip } from "@/app/_components/person-chip/PersonChip"
 import { PrioritySelect } from "@/app/_components/priority-select/PrioritySelect"
-import {
-  CARD_CLASSES,
-  CARD_TITLE_CLASSES,
-  CHECKBOX_CLASSES,
-  ERROR_TEXT_CLASSES,
-  FIELD_CLASSES,
-  LINK_CLASSES,
-  PANEL_CLASSES,
-  RESPONDING_TEAM,
-  TYPE_COLORS,
-  TYPE_MENU_CLASSES,
-  TYPE_TRIGGER_CLASSES,
-} from "./styles"
+import { ERROR_TEXT_CLASSES, RESPONDING_TEAM, TYPE_COLORS } from "./styles"
 import type { NewTicketDraft } from "./use-new-ticket-draft"
 
 /*
@@ -49,19 +40,15 @@ export const NewTicketShell = ({ open, onClose, onSubmit, children }: NewTicketS
   const t = useTranslations("newTicketForm")
 
   return (
-    <Drawer open={open} onClose={onClose} size="lg" title={t("title")} className={PANEL_CLASSES}>
+    <Drawer open={open} onClose={onClose} size="lg" title={t("title")}>
       <div className="@container">
-        <form
-          noValidate
-          onSubmit={onSubmit}
-          className="mx-auto flex max-w-[820px] flex-col gap-4 px-6 pt-8 pb-12 @max-[760px]:px-4 @max-[760px]:pt-6 @max-[760px]:pb-8"
-        >
+        <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
           {children}
-          <div className="flex justify-end gap-2.5 pt-1">
-            <Button variant="secondary" onClick={onClose} className={SECONDARY_BUTTON_CLASSES}>
+          <div className="flex justify-end gap-2 pt-1">
+            <Button variant="secondary" onClick={onClose}>
               {t("cancel")}
             </Button>
-            <Button type="submit" icon={Plus} className={PRIMARY_BUTTON_CLASSES}>
+            <Button type="submit" icon={Plus}>
               {t("create")}
             </Button>
           </div>
@@ -134,11 +121,11 @@ const TitleBox = ({ id, value, onChange, invalid, errorId }: TitleBoxProps) => {
 
   return (
     <div
-      className={`relative min-w-0 rounded-lg border py-1 pr-9 pl-3 transition-colors ${
-        invalid ? "border-[#B3261E]" : editing ? "border-[#0B6670]" : "border-[#DCE4E3]"
+      className={`relative min-w-0 rounded-lg border py-1 pr-9 pl-3 transition-colors ${fieldSurfaceClasses("inline", invalid)} ${
+        editing && !invalid ? "border-black/30! dark:border-[#34343c]!" : ""
       }`}
     >
-      <div className="grid min-w-0 text-[22px] font-semibold tracking-[-0.01em]">
+      <div className="grid min-w-0 text-2xl leading-tight font-medium">
         <span aria-hidden className="invisible col-start-1 row-start-1 overflow-hidden whitespace-pre">
           {value || " "}
         </span>
@@ -156,7 +143,7 @@ const TitleBox = ({ id, value, onChange, invalid, errorId }: TitleBoxProps) => {
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
           onBlur={() => setEditing(false)}
-          className={`col-start-1 row-start-1 w-full min-w-[2ch] bg-transparent text-[#12201F] outline-none ${editing ? "" : "pointer-events-none"}`}
+          className={`col-start-1 row-start-1 w-full min-w-[2ch] bg-transparent outline-none ${TITLE_TEXT} ${editing ? "" : "pointer-events-none"}`}
         />
       </div>
       <button
@@ -168,8 +155,8 @@ const TitleBox = ({ id, value, onChange, invalid, errorId }: TitleBoxProps) => {
         // Keeps the input focused, so pressing the pencil while editing doesn't blur it first.
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => (editing ? stop() : start())}
-        className={`absolute top-1 right-1 grid size-6 cursor-pointer place-items-center rounded-md transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670] ${
-          editing ? "text-[#0B6670]" : "text-[#4F6260]"
+        className={`absolute top-1 right-1 grid size-6 cursor-pointer place-items-center rounded-md transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50 ${
+          editing ? TITLE_TEXT : LABEL_TEXT
         }`}
       >
         <Pencil aria-hidden className="size-3.5" strokeWidth={2} />
@@ -193,7 +180,7 @@ export const TicketMainCard = ({ draft, extraChip, children }: TicketMainCardPro
   const { ids, title, titleError, audience, type } = draft
 
   return (
-    <section className={`${CARD_CLASSES} flex flex-col gap-3.5 px-6 py-[22px] shadow-[0_1px_2px_rgba(12,42,45,0.04)]`}>
+    <section className={`${BOX} flex flex-col gap-3 p-4`}>
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-3">
           <label htmlFor={ids.title} className="sr-only">
@@ -207,7 +194,7 @@ export const TicketMainCard = ({ draft, extraChip, children }: TicketMainCardPro
               invalid={titleError}
               errorId={ids.titleError}
             />
-            <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#E6F4F2] px-2.5 text-[11px] font-bold tracking-[0.08em] text-[#0B6670] uppercase">
+            <span className="mt-2 inline-flex h-6 shrink-0 items-center rounded-full bg-black/5 px-2.5 text-xs font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
               {t("newBadge")}
             </span>
           </div>
@@ -228,34 +215,31 @@ export const TicketMainCard = ({ draft, extraChip, children }: TicketMainCardPro
         >
           {t(`audiences.${audience}`)}
         </OptionChip>
-        <div className={TYPE_MENU_CLASSES}>
-          <Menu
-            id={ids.type}
-            trigger={{
-              variant: "secondary",
-              size: "sm",
-              title: t("changeType"),
-              className: TYPE_TRIGGER_CLASSES,
-              children: (
-                <>
-                  <OptionSwatch color={TYPE_COLORS[type]} />
-                  {tTypes(`${type}.label`)}
-                </>
-              ),
-            }}
-            items={CREATE_TYPES.map((value) => ({ id: value, label: tTypes(`${value}.label`), onSelect: () => draft.setType(value) }))}
-          />
-        </div>
-        <span className="inline-flex h-8 items-center rounded bg-[#DFE3E6] px-2 text-[11px] font-bold tracking-[0.05em] text-[#2E3B4E] uppercase">
+        <Menu
+          id={ids.type}
+          trigger={{
+            variant: "secondary",
+            size: "sm",
+            title: t("changeType"),
+            children: (
+              <>
+                <OptionSwatch color={TYPE_COLORS[type]} />
+                {tTypes(`${type}.label`)}
+              </>
+            ),
+          }}
+          items={CREATE_TYPES.map((value) => ({ id: value, label: tTypes(`${value}.label`), onSelect: () => draft.setType(value) }))}
+        />
+        <span className="inline-flex h-8 items-center rounded-lg bg-black/5 px-2.5 text-xs font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
           {t("created")}
         </span>
         {extraChip}
-        <span className="ml-1 text-xs text-[#4F6260]">{t("setInFirstStep")}</span>
+        <span className={`ml-1 text-xs ${LABEL_TEXT}`}>{t("setInFirstStep")}</span>
       </div>
 
       <Callout tone={audience === "external" ? "warning" : "accent"}>{t(`visibility.${audience}`)}</Callout>
 
-      <div className="flex flex-col gap-2 border-t border-[#E3E9E8] pt-3.5">{children}</div>
+      <div className={`flex flex-col gap-2 border-t pt-3 ${DIVIDER}`}>{children}</div>
     </section>
   )
 }
@@ -278,18 +262,18 @@ export const DetailsCard = ({ draft, requester, badge }: { draft: NewTicketDraft
   const addDepartment = <DashedAddButton>{t("addDepartment")}</DashedAddButton>
 
   return (
-    <section className={`${CARD_CLASSES} px-6 pt-1.5 pb-2.5`}>
-      <div className="mt-3.5 mb-1 flex flex-wrap items-center gap-2">
-        <h3 className={CARD_TITLE_CLASSES}>{t("details")}</h3>
+    <section className={`${BOX} px-4 pt-4 pb-1`}>
+      <div className="mb-1 flex flex-wrap items-center gap-2">
+        <h3 className={SECTION_TITLE}>{t("details")}</h3>
         {badge}
       </div>
       <FieldRow label={t("requester")} required>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <PersonChip name={requester} label={t("you", { name: requester })} />
           {addPerson}
-          <button type="button" className={LINK_CLASSES}>
+          <Button variant="ghost" size="sm">
             {t("onBehalf")}
-          </button>
+          </Button>
         </div>
       </FieldRow>
       {draft.audience === "internal" ? (
@@ -299,18 +283,17 @@ export const DetailsCard = ({ draft, requester, badge }: { draft: NewTicketDraft
       ) : (
         <>
           <FieldRow label={t("customer")} htmlFor={ids.customer} required>
-            <input
+            <Input
               id={ids.customer}
               type="search"
               autoComplete="off"
               placeholder={t("customerPlaceholder")}
               value={draft.customer}
               onChange={(event) => draft.setCustomer(event.target.value)}
-              className={`${FIELD_CLASSES} h-[38px] w-full px-3 text-sm placeholder:text-[#8A9A98]`}
             />
           </FieldRow>
           <FieldRow label={t("respondingTeam")}>
-            <span className="inline-flex h-9 items-center rounded-lg border border-[#DCE4E3] px-3 text-[13.5px] text-[#12201F]">
+            <span className={`inline-flex h-9 items-center rounded-lg border px-3 text-sm ${SUNKEN} ${DIVIDER} ${TITLE_TEXT}`}>
               {RESPONDING_TEAM}
             </span>
           </FieldRow>
@@ -318,45 +301,38 @@ export const DetailsCard = ({ draft, requester, badge }: { draft: NewTicketDraft
       )}
       <FieldRow label={t("approver")} alignTop>
         <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             {addPerson}
-            <span className="text-xs text-[#4F6260]">{t("approverHint")}</span>
+            <span className={`text-xs ${LABEL_TEXT}`}>{t("approverHint")}</span>
           </div>
-          <div className={CHECKBOX_CLASSES}>
-            <Checkbox
-              id={ids.approval}
-              label={t("needsApproval")}
-              checked={draft.needsApproval}
-              onChange={(event) => draft.setNeedsApproval(event.target.checked)}
-              className="border-[#B5C4C2]! bg-white! checked:border-[#0B6670]! checked:bg-[#0B6670]! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670]"
-            />
-          </div>
+          <Checkbox
+            id={ids.approval}
+            label={t("needsApproval")}
+            checked={draft.needsApproval}
+            onChange={(event) => draft.setNeedsApproval(event.target.checked)}
+          />
         </div>
       </FieldRow>
       <FieldRow label={t("priority")} htmlFor={ids.priority}>
         <PrioritySelect id={ids.priority} value={draft.priority} onChange={draft.setPriority} />
       </FieldRow>
       <FieldRow label={t("dueDate")} htmlFor={ids.due}>
-        <input
-          id={ids.due}
-          type="date"
-          value={draft.due}
-          onChange={(event) => draft.setDue(event.target.value)}
-          className={`${FIELD_CLASSES} h-9 px-2.5 text-[13.5px]`}
-        />
+        <div className="w-44">
+          <Input id={ids.due} type="date" value={draft.due} onChange={(event) => draft.setDue(event.target.value)} />
+        </div>
       </FieldRow>
       <FieldRow label={t("assignee")}>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           {addPerson}
-          <button type="button" className={LINK_CLASSES}>
+          <Button variant="ghost" size="sm">
             {t("assignToMe")}
-          </button>
+          </Button>
         </div>
       </FieldRow>
       <FieldRow label={t("followers")}>
         <div className="flex flex-wrap items-center gap-2">
           {addPerson}
-          <span className="text-[12.5px] text-[#4F6260]">{t("or")}</span>
+          <span className={`text-xs ${LABEL_TEXT}`}>{t("or")}</span>
           {addDepartment}
         </div>
       </FieldRow>
@@ -368,7 +344,7 @@ export const DetailsCard = ({ draft, requester, badge }: { draft: NewTicketDraft
 }
 
 export const ChecklistCard = ({ draft, badge }: { draft: NewTicketDraft, badge?: ReactNode }) => (
-  <section className={`${CARD_CLASSES} px-6 pt-[18px] pb-5`}>
+  <section>
     <Checklist
       id={draft.ids.tasks}
       items={draft.tasks}
@@ -385,8 +361,8 @@ export const AttachmentsCard = ({ draft }: { draft: NewTicketDraft }) => {
   const t = useTranslations("newTicketForm")
 
   return (
-    <section className={`${CARD_CLASSES} flex flex-col gap-3 px-6 pt-[18px] pb-5`}>
-      <h3 className={CARD_TITLE_CLASSES}>{t("attachments")}</h3>
+    <section className={`${BOX} flex flex-col gap-3 p-4`}>
+      <h3 className={SECTION_TITLE}>{t("attachments")}</h3>
       <FileDropZone
         id={draft.ids.files}
         files={draft.files}

@@ -3,6 +3,7 @@
 import { useState, type DragEvent } from "react"
 import { Paperclip, Upload, X } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { Button } from "@/app/_components/button/Button"
 
 type FileDropZoneProps = {
   id: string
@@ -11,7 +12,7 @@ type FileDropZoneProps = {
   onRemove: (index: number) => void
 }
 
-/** Drop files or browse for them, several at once; the picked files are listed below. Always light. */
+/** Drop files or browse for them, several at once; the picked files are listed below. */
 export const FileDropZone = ({ id, files, onAdd, onRemove }: FileDropZoneProps) => {
   const t = useTranslations("fileDropZone")
   const [over, setOver] = useState(false)
@@ -32,13 +33,17 @@ export const FileDropZone = ({ id, files, onAdd, onRemove }: FileDropZoneProps) 
         }}
         onDragLeave={() => setOver(false)}
         onDrop={handleDrop}
-        className={`flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-dashed px-4 text-[13px] text-[#3D504E] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#0B6670] ${
-          over ? "border-[#0B6670] bg-[#E6F4F2]" : "border-[#B5C4C2] hover:bg-[#FAFCFC]"
+        className={`flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-4 text-sm text-zinc-500 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-black dark:text-zinc-400 dark:has-focus-visible:outline-zinc-50 ${
+          over
+            ? "border-black bg-black/5 dark:border-zinc-50 dark:bg-white/10"
+            : "border-black/20 hover:bg-black/3 dark:border-[#34343c] dark:hover:bg-white/5"
         }`}
       >
         <Upload aria-hidden className="size-4 shrink-0" strokeWidth={2} />
         <span>
-          {t.rich("prompt", { browse: (chunks) => <span className="text-[#0B6670] underline">{chunks}</span> })}
+          {t.rich("prompt", {
+            browse: (chunks) => <span className="font-medium text-black underline dark:text-zinc-50">{chunks}</span>,
+          })}
         </span>
         <input
           id={id}
@@ -57,19 +62,20 @@ export const FileDropZone = ({ id, files, onAdd, onRemove }: FileDropZoneProps) 
           {files.map((file, index) => (
             <li
               key={`${file.name}-${index}`}
-              className="flex items-center gap-2 rounded-lg border border-[#DCE4E3] py-1 pr-1 pl-3 text-[13px] text-[#12201F]"
+              className="flex items-center gap-2 rounded-lg border border-black/8 py-1 pr-1 pl-3 text-sm text-black dark:border-white/[.145] dark:text-zinc-50"
             >
-              <Paperclip aria-hidden className="size-3.5 shrink-0 text-[#4F6260]" strokeWidth={2} />
+              <Paperclip aria-hidden className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" strokeWidth={2} />
               <span className="min-w-0 flex-1 truncate">{file.name}</span>
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="sm"
+                square
+                icon={X}
                 aria-label={t("remove", { name: file.name })}
                 title={t("remove", { name: file.name })}
                 onClick={() => onRemove(index)}
-                className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-[#3D504E] hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670]"
-              >
-                <X aria-hidden className="size-3.5" strokeWidth={2} />
-              </button>
+                className="size-7!"
+              />
             </li>
           ))}
         </ul>

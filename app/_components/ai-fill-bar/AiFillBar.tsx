@@ -2,6 +2,8 @@
 
 import { FileText } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { AI_ACCENT_TEXT } from "@/app/_components/ai-badge/AiBadge"
+import { Button } from "@/app/_components/button/Button"
 import { DashedAddButton } from "@/app/_components/dashed-add-button/DashedAddButton"
 
 type AiFillBarProps = {
@@ -16,19 +18,18 @@ type AiFillBarProps = {
   onAddContext?: () => void
 }
 
-const SMALL_BUTTON_CLASSES =
-  "inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md border border-[#C9D4D3] bg-white px-2.5 text-xs font-medium text-[#12201F] transition-colors hover:bg-[#F2F5F5] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670]"
+const SMALL_BUTTON_CLASSES = "h-7! px-2.5! text-xs!"
 
 /**
  * Under a field the AI assistant reads: where it looks, extra context to give it,
- * and what it filled in — with undo and a new fill. Always light.
+ * and what it filled in — with undo and a new fill.
  */
 export const AiFillBar = ({ sources, filled, filling, onUndo, onFillAgain, onAddContext }: AiFillBarProps) => {
   const t = useTranslations("aiFillBar")
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#4F6260]">
+      <div className="flex flex-wrap items-center gap-2.5 text-xs text-zinc-500 dark:text-zinc-400">
         <span className="inline-flex items-center gap-1.5">
           <FileText aria-hidden className="size-3.5 shrink-0" strokeWidth={2} />
           {t("uses", { sources: sources.join(" · ") })}
@@ -36,18 +37,18 @@ export const AiFillBar = ({ sources, filled, filling, onUndo, onFillAgain, onAdd
         <DashedAddButton onClick={onAddContext}>{t("localContext")}</DashedAddButton>
       </div>
       <div className="flex items-center gap-2">
-        <span aria-live="polite" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B6670]">
+        <span aria-live="polite" className={`inline-flex items-center gap-1.5 text-xs font-medium ${AI_ACCENT_TEXT}`}>
           {(filling || filled !== null) && (
-            <span aria-hidden className={`size-1.5 rounded-full bg-[#12B886] ${filling ? "animate-pulse" : ""}`} />
+            <span aria-hidden className={`size-1.5 rounded-full bg-violet-500 ${filling ? "animate-pulse" : ""}`} />
           )}
           {filling ? t("filling") : filled !== null ? t("filled", { count: filled }) : null}
         </span>
-        <button type="button" disabled={filled === null || filling} onClick={onUndo} className={SMALL_BUTTON_CLASSES}>
+        <Button variant="secondary" size="sm" disabled={filled === null || filling} onClick={onUndo} className={SMALL_BUTTON_CLASSES}>
           {t("undo")}
-        </button>
-        <button type="button" disabled={filling} onClick={onFillAgain} className={SMALL_BUTTON_CLASSES}>
+        </Button>
+        <Button variant="secondary" size="sm" disabled={filling} onClick={onFillAgain} className={SMALL_BUTTON_CLASSES}>
           {t("fillAgain")}
-        </button>
+        </Button>
       </div>
     </div>
   )

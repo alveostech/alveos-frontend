@@ -60,6 +60,7 @@ import { Menu } from "@/app/_components/menu/Menu"
 import { Avatar, AvatarStack } from "@/app/_components/avatar/Avatar"
 import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { DueChip, HoursChip, LabelChip, PriorityBadge, StatusBadge } from "@/app/_components/issue-card/IssueFields"
+import { BOX } from "@/app/_components/issue-detail/styles"
 import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { DEFAULT_TICKETING_CONFIG } from "@/app/_lib/issues/ticket-config"
@@ -591,7 +592,7 @@ export const UIKitGallery = () => {
       </Section>
 
       <Section title="New ticket form">
-        <div className="scheme-light flex flex-col gap-6 rounded-[14px] bg-[#F2F5F5] p-6 text-sm text-[#12201F]">
+        <div className="flex flex-col gap-6">
           <SubHeading>Option chips · favorite</SubHeading>
           <div className="flex flex-wrap items-center gap-1.5">
             <OptionChip icon={ticketAudience === "internal" ? Lock : Globe} onClick={() => setTicketAudience((current) => (current === "internal" ? "external" : "internal"))}>
@@ -605,7 +606,7 @@ export const UIKitGallery = () => {
           <RichTextInput id="gallery-rich-text" value={ticketBody} onChange={setTicketBody} placeholder="Describe what you need" />
 
           <SubHeading>Field rows · person chip · dashed add buttons · priority select</SubHeading>
-          <div className="@container rounded-[14px] border border-[#DCE4E3] bg-white px-6 py-1">
+          <div className={`@container px-4 py-1 ${BOX}`}>
             <FieldRow label="Requester" required>
               <div className="flex flex-wrap items-center gap-2.5">
                 <PersonChip name="Giulia Sarti" label="Giulia Sarti (you)" />
