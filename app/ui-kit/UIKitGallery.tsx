@@ -844,7 +844,7 @@ export const UIKitGallery = () => {
       <Section title="Avatar">
         <div className="flex flex-wrap items-center gap-4">
           <Avatar name="Ada Lovelace" />
-          <Avatar name="Alan Turing" size="base" />
+          <Avatar name="Alan Turing" size="md" />
           <Avatar name="Grace Hopper" size="md" />
           <AvatarStack names={["Ada Lovelace", "Grace Hopper", "Alan Turing"]} />
         </div>

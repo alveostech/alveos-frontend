@@ -165,7 +165,7 @@ const CommentCard = ({ entry, issues, me, now, onOpenIssue }: { entry: CommentEn
   const { actorName } = useDescribeEvent()
   return (
     <li className="flex gap-3 py-2">
-      <Avatar name={actorName(entry.who)} size="md" ring="none" />
+      <Avatar name={actorName(entry.who)} size="md"/>
       <article className={`${BOX} min-w-0 flex-1 px-4 py-3`}>
         <p className={`flex flex-wrap items-baseline gap-x-1.5 text-[12.5px] ${MUTED_TEXT}`}>
           <span className={`font-medium ${TITLE_TEXT}`}>{actorName(entry.who)}</span>
@@ -200,7 +200,7 @@ const DecisionCard = ({ entry, now }: { entry: DecisionEntry, now: number }) => 
   }
   return (
     <li className="flex gap-3 py-2">
-      <Avatar name={actorName(entry.who)} size="md" ring="none" />
+      <Avatar name={actorName(entry.who)} size="md"/>
       <article className={`${BOX} min-w-0 flex-1 px-4 py-3`}>
         <p className={`text-[12.5px] ${MUTED_TEXT}`}>
           {event.onBehalfOf

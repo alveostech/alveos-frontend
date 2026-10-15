@@ -107,7 +107,7 @@ const ApprovalFooter = ({ issue }: { issue: Issue }) => {
   const { now } = useIssuesPage()
   return (
     <>
-      <Avatar name={issue.ticket.requester} ring="none" />
+      <Avatar name={issue.ticket.requester}/>
       <span className="min-w-0 truncate">{t("requested", { time: format.relativeTime(approvalSinceOf(issue), now) })}</span>
     </>
   )

@@ -47,7 +47,7 @@ export const CommentComposer = ({ issue, me, team }: { issue: Issue, me: string,
 
   return (
     <div className="flex gap-3">
-      <Avatar name={me} size="md" ring="none" />
+      <Avatar name={me} size="md"/>
       <div className={`${BOX} min-w-0 flex-1`}>
         <Textarea
           id={fieldId}

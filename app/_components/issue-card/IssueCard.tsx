@@ -127,7 +127,7 @@ export const IssueCard = ({
               <span className="sr-only">{viewing}</span>
               <span className="flex -space-x-[5px]">
                 {viewers.map((name) => (
-                  <Avatar key={name} name={name} size="sm" ring="card" />
+                  <Avatar key={name} name={name} size="sm" />
                 ))}
               </span>
             </span>
@@ -179,7 +179,7 @@ export const IssueCard = ({
               <span>{t("assigned")}</span>
               <span className="flex gap-1">
                 {issue.assignees.map((name) => (
-                  <Avatar key={name} name={name} size="sm" ring="none" />
+                  <Avatar key={name} name={name} size="sm"/>
                 ))}
               </span>
             </>

@@ -301,7 +301,7 @@ export const DetailsPanel = ({ issue, issues, meta, me, now, onOpenIssue }: Deta
 
         <Row label={t("requester")}>
           <StaticValue>
-            <Avatar name={ticket.requester} size="base" ring="none" />
+            <Avatar name={ticket.requester} size="md"/>
             <span className="truncate">{ticket.requester}</span>
           </StaticValue>
         </Row>
@@ -309,7 +309,7 @@ export const DetailsPanel = ({ issue, issues, meta, me, now, onOpenIssue }: Deta
         <Row label={t("assigned")}>
           <div className="flex min-h-8 flex-wrap items-center gap-1 px-2">
             {issue.assignees.map((name) => (
-              <Avatar key={name} name={name} size="base" ring="none" />
+              <Avatar key={name} name={name} size="md"/>
             ))}
             <Button
               variant="secondary"

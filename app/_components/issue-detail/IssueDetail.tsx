@@ -138,7 +138,7 @@ export const IssueDetail = ({ issue, issues, meta, me, now, starred, onToggleSta
                 <span className="flex items-center gap-1.5" title={t("viewing", { names: format.list(others) })}>
                   <Eye size={16} aria-hidden="true" className="text-zinc-400 dark:text-[#8b8b95]" />
                   <span className="sr-only">{t("viewing", { names: format.list(others) })}</span>
-                  <AvatarStack names={others} size="base" />
+                  <AvatarStack names={others} size="md" />
                 </span>
                 <span aria-hidden="true" className="h-5 w-px bg-black/10 dark:bg-[#26262c]" />
               </>
