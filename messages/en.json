@@ -1297,16 +1297,37 @@
     }
   },
   "newIssueModal": {
-    "title": "New issue",
-    "description": "Everything else — priority, people, dates — you can set in the detail.",
+    "title": "New ticket",
+    "description": "Everything else (priority, people, dates) you can set in the detail.",
     "cancel": "Cancel",
     "create": "Create",
     "issueTitle": "Title",
     "issueTitlePlaceholder": "What needs to happen?",
     "titleRequired": "Give the issue a title.",
-    "template": "Template",
-    "noTemplate": "No template",
-    "status": "Column"
+    "audience": "Who is it for?",
+    "audiences": {
+      "internal": "Internal",
+      "external": "External"
+    },
+    "audienceNotes": {
+      "internal": "A request between colleagues or to a department",
+      "external": "A request from an external customer, who sees it too"
+    },
+    "type": "Type",
+    "types": {
+      "incident": {
+        "label": "Problem",
+        "caption": "Something isn't working"
+      },
+      "service_request": {
+        "label": "Service request",
+        "caption": "You need something"
+      },
+      "question": {
+        "label": "Question",
+        "caption": "You need some information"
+      }
+    }
   },
   "issueViewModal": {
     "createTitle": "New view",
@@ -1637,6 +1658,7 @@
     "type": {
       "incident": "Incident",
       "service_request": "Service request",
+      "question": "Question",
       "change": "Change",
       "problem": "Problem"
     },

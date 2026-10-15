@@ -87,7 +87,6 @@ export const CommentComposer = ({ issue, me, team }: { issue: Issue, me: string,
           )}
           <div className="ml-auto flex items-center gap-2">
             <SegmentedControl
-              name={`issue-${issue.id}-comment-kind`}
               label={t("commentKind.label")}
               value={kind}
               onChange={setKind}

@@ -9,6 +9,7 @@ import type {
   IssuePriority,
   IssueState,
   IssueStatus,
+  TicketAudience,
   TicketLevel,
   TicketStage,
   TicketType,
@@ -77,7 +78,7 @@ type TicketStep = {
   run: (issue: Issue, env: TicketEnv, who: (name: string) => string) => TicketResult
 }
 
-type TicketFixture = { type: TicketType, steps: TicketStep[] }
+type TicketFixture = { type: TicketType, audience?: TicketAudience, steps: TicketStep[] }
 
 const move = (hoursAgo: number, to: TicketStage, user: string, values?: TransitionValues): TicketStep => ({
   hoursAgo,
@@ -149,6 +150,7 @@ const TICKET_FIXTURES: Fixture[] = [
     author: "Elena Guerra",
     ticket: {
       type: "incident",
+      audience: "external",
       steps: [
         move(7, "triage", "Marco Pini"),
         fields(6.9, "Marco Pini", { category: "Software", department: "Support", impact: "medium", urgency: "high" }),
@@ -771,7 +773,7 @@ export const seedIssues = (me: string, now: number, config: TicketingConfig = se
       closedAt: state === "open" ? null : updatedAt,
       createdBy: author,
       activity,
-      ticket: newTicketData(ticket.type, author, config),
+      ticket: newTicketData(ticket.type, author, config, ticket.audience),
     }
     const env = (at: number): TicketEnv => ({ config, delegations: [], team, now: at, issues: [] })
     // A step the engine refuses is skipped: the fixture just stays where it got to.

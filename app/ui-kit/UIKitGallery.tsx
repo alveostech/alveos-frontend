@@ -11,6 +11,7 @@ import {
   Ticket as TicketIcon,
   Folder,
   Globe,
+  Lock,
   MoreHorizontal,
   Pencil,
   Plus,
@@ -20,11 +21,13 @@ import { Input } from "@/app/_components/input/Input"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Radio } from "@/app/_components/input/Radio"
+import { RadioCardGroup } from "@/app/_components/input/RadioCardGroup"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { Switch } from "@/app/_components/input/Switch"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
+import { Callout } from "@/app/_components/callout/Callout"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { WelcomeBanner } from "@/app/_components/welcome-banner/WelcomeBanner"
@@ -211,6 +214,8 @@ export const UIKitGallery = () => {
   const [switchOn, setSwitchOn] = useState(true)
   const [inlineGroup, setInlineGroup] = useState<string | undefined>("desk")
   const [audience, setAudience] = useState<"internal" | "public">("internal")
+  const [ticketAudience, setTicketAudience] = useState<"internal" | "external">("internal")
+  const [cardValue, setCardValue] = useState("request")
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
@@ -459,6 +464,19 @@ export const UIKitGallery = () => {
             { value: "c", label: "Option C (disabled)", disabled: true },
           ]}
         />
+
+        <SubHeading>Radio cards</SubHeading>
+        <RadioCardGroup
+          name="radio-cards"
+          label="Type"
+          value={cardValue}
+          onChange={setCardValue}
+          items={[
+            { value: "problem", label: "Problem", caption: "Something isn't working" },
+            { value: "request", label: "Service request", caption: "You need something" },
+            { value: "question", label: "Question (disabled)", caption: "You need some information", disabled: true },
+          ]}
+        />
       </Section>
 
       <Section title="Select">
@@ -522,7 +540,6 @@ export const UIKitGallery = () => {
 
       <Section title="Segmented control">
         <SegmentedControl
-          name="gallery-audience"
           label="Who sees this comment"
           value={audience}
           onChange={setAudience}
@@ -531,6 +548,23 @@ export const UIKitGallery = () => {
             { value: "public", label: "To requester" },
           ]}
         />
+
+        <SubHeading>Large, with icons</SubHeading>
+        <div className="flex max-w-lg flex-col gap-2">
+          <SegmentedControl
+            label="Who is it for"
+            size="lg"
+            value={ticketAudience}
+            onChange={setTicketAudience}
+            items={[
+              { value: "internal", label: "Internal", icon: Lock },
+              { value: "external", label: "External", icon: Globe },
+            ]}
+          />
+          <Callout tone={ticketAudience === "external" ? "warning" : "accent"}>
+            {ticketAudience === "internal" ? "A request between colleagues" : "A request from a customer, who sees it too"}
+          </Callout>
+        </div>
       </Section>
 
       <Section title="Switch">

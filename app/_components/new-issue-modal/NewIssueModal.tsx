@@ -1,19 +1,53 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Plus } from "lucide-react"
+import { Globe, Lock, Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
+import { Callout } from "@/app/_components/callout/Callout"
 import { Modal } from "@/app/_components/dialog/Modal"
 import { Input } from "@/app/_components/input/Input"
-import { Select } from "@/app/_components/input/Select"
-import { ISSUE_STATUSES, type IssueStatus, type IssueTemplateId } from "@/app/_lib/issues/types"
-import { useIssueTemplates } from "@/app/_components/issue-detail/use-issue-templates"
+import { RadioCardGroup } from "@/app/_components/input/RadioCardGroup"
+import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
+import type { TicketAudience, TicketType } from "@/app/_lib/issues/types"
 
 const FORM_ID = "new-issue-form"
-const NO_TEMPLATE = "__none"
 
-export type NewIssueDraft = { title: string, status: IssueStatus, template: IssueTemplateId | null }
+/*
+ * Calypso look, always light — also when the app is dark: this dialog restyles
+ * the shared Modal, Button and Input from outside, so the rest of the app keeps its own.
+ */
+const PANEL_CLASSES = [
+  "scheme-light mt-24! mb-auto! max-w-[600px]! rounded-2xl! border-transparent! bg-white! text-[#12201F]! shadow-[0_24px_60px_rgba(12,42,45,0.28)]! open:backdrop:bg-[rgba(12,42,45,0.42)]!",
+  // Header: title, description, close button.
+  "[&_header]:border-[#E3E9E8] [&_header]:pt-[22px] [&_header]:pb-[18px] [&_header>div]:pt-0",
+  "[&_h2]:text-[19px] [&_h2]:font-semibold [&_h2]:text-[#12201F]",
+  "[&_header_p]:mt-1.5 [&_header_p]:text-[13.5px] [&_header_p]:leading-normal [&_header_p]:text-[#4F6260]",
+  "[&_header_button]:size-9 [&_header_button]:text-[#3D504E] [&_header_button_svg]:size-[18px] [&_header_button:hover]:bg-black/5!",
+  // Body and footer.
+  "[&>div>div]:py-[22px]",
+  "[&_footer]:gap-2.5 [&_footer]:border-[#E3E9E8] [&_footer]:bg-[#FAFCFC]",
+].join(" ")
+const BUTTON_CLASSES =
+  "h-10! rounded-[9px]! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6670]"
+const PRIMARY_BUTTON_CLASSES = [
+  BUTTON_CLASSES,
+  "border-0! bg-[#0B6670]! pr-4! pl-3! font-semibold! text-white! hover:bg-[#09565E]! [&>span]:gap-1.5 [&_svg]:size-4 [&_svg]:stroke-[2.2]",
+].join(" ")
+const SECONDARY_BUTTON_CLASSES = [
+  BUTTON_CLASSES,
+  "border-[#C9D4D3]! bg-white! px-4! font-medium! text-[#12201F]! hover:bg-[#F2F5F5]!",
+].join(" ")
+const INPUT_CLASSES =
+  "h-[46px]! rounded-[10px]! border-[1.5px]! bg-white! px-3.5! text-[15px]! placeholder:text-[#8A9A98]! focus:shadow-[0_0_0_3px_#DDEFEC]"
+const INPUT_BORDER_CLASSES = "border-[#DCE4E3]! hover:border-[#C9D4D3]! focus:border-[#0B6670]!"
+const INPUT_ERROR_CLASSES = "border-[#B3261E]!"
+const LABEL_CLASSES = "text-[13px] font-semibold"
+
+/** The types offered at creation; change and problem are set later, by the team. */
+const CREATE_TYPES = ["incident", "service_request", "question"] as const satisfies TicketType[]
+
+export type NewIssueDraft = { title: string, audience: TicketAudience, type: TicketType }
 
 type NewIssueModalProps = {
   open: boolean
@@ -21,14 +55,12 @@ type NewIssueModalProps = {
   onCreate: (draft: NewIssueDraft) => void
 }
 
-/** A title, an optional template and the column it starts in — the rest is edited in the detail. */
+/** A title, who the ticket is for and its type — the rest is edited in the detail. */
 export const NewIssueModal = ({ open, onClose, onCreate }: NewIssueModalProps) => {
   const t = useTranslations("newIssueModal")
-  const tStatus = useTranslations("issueFields.status")
-  const templates = useIssueTemplates()
   const [title, setTitle] = useState("")
-  const [status, setStatus] = useState<IssueStatus>("todo")
-  const [template, setTemplate] = useState<string>(NO_TEMPLATE)
+  const [audience, setAudience] = useState<TicketAudience>("internal")
+  const [type, setType] = useState<TicketType>("service_request")
   const [showErrors, setShowErrors] = useState(false)
   const [wasOpen, setWasOpen] = useState(open)
 
@@ -36,8 +68,8 @@ export const NewIssueModal = ({ open, onClose, onCreate }: NewIssueModalProps) =
     setWasOpen(open)
     if (open) {
       setTitle("")
-      setStatus("todo")
-      setTemplate(NO_TEMPLATE)
+      setAudience("internal")
+      setType("service_request")
       setShowErrors(false)
     }
   }
@@ -48,12 +80,10 @@ export const NewIssueModal = ({ open, onClose, onCreate }: NewIssueModalProps) =
       setShowErrors(true)
       return
     }
-    onCreate({
-      title: title.trim(),
-      status,
-      template: template === NO_TEMPLATE ? null : (template as IssueTemplateId),
-    })
+    onCreate({ title: title.trim(), audience, type })
   }
+
+  const titleError = showErrors && !title.trim()
 
   return (
     <Modal
@@ -61,48 +91,64 @@ export const NewIssueModal = ({ open, onClose, onCreate }: NewIssueModalProps) =
       onClose={onClose}
       title={t("title")}
       description={t("description")}
+      className={PANEL_CLASSES}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose} className={SECONDARY_BUTTON_CLASSES}>
             {t("cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID} icon={Plus}>
+          <Button type="submit" form={FORM_ID} icon={Plus} className={PRIMARY_BUTTON_CLASSES}>
             {t("create")}
           </Button>
         </>
       }
     >
-      <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex flex-col gap-[22px]">
         <Input
           id="new-issue-title"
-          label={t("issueTitle")}
+          label={
+            <span className={`${LABEL_CLASSES} ${titleError ? "text-[#B3261E]" : "text-[#12201F]"}`}>
+              {t("issueTitle")}
+              <span aria-hidden className="text-[#B3261E]"> *</span>
+            </span>
+          }
           placeholder={t("issueTitlePlaceholder")}
           required
+          omitRequiredStar
           maxLength={200}
           autoComplete="off"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          error={showErrors && !title.trim() ? t("titleRequired") : undefined}
+          className={`${INPUT_CLASSES} ${titleError ? INPUT_ERROR_CLASSES : INPUT_BORDER_CLASSES}`}
+          error={titleError ? <span className="text-[#B3261E]">{t("titleRequired")}</span> : undefined}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Select
-            id="new-issue-template"
-            label={t("template")}
-            value={template}
-            onChange={setTemplate}
-            options={[
-              { value: NO_TEMPLATE, label: t("noTemplate") },
-              ...templates.map((item) => ({ value: item.id, label: item.name })),
+        <div className="flex flex-col gap-2">
+          <span aria-hidden className={`${LABEL_CLASSES} text-[#12201F]`}>
+            {t("audience")}
+          </span>
+          <SegmentedControl
+            label={t("audience")}
+            size="lg"
+            value={audience}
+            onChange={setAudience}
+            items={[
+              { value: "internal", label: t("audiences.internal"), icon: Lock },
+              { value: "external", label: t("audiences.external"), icon: Globe },
             ]}
           />
-          <Select
-            id="new-issue-status"
-            label={t("status")}
-            value={status}
-            onChange={(value) => setStatus(value as IssueStatus)}
-            options={ISSUE_STATUSES.map((item) => ({ value: item, label: tStatus(item) }))}
-          />
+          <Callout tone={audience === "external" ? "warning" : "accent"}>{t(`audienceNotes.${audience}`)}</Callout>
         </div>
+        <RadioCardGroup
+          name="new-issue-type"
+          label={t("type")}
+          value={type}
+          onChange={setType}
+          items={CREATE_TYPES.map((value) => ({
+            value,
+            label: t(`types.${value}.label`),
+            caption: t(`types.${value}.caption`),
+          }))}
+        />
       </form>
     </Modal>
   )

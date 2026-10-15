@@ -1297,16 +1297,37 @@
     }
   },
   "newIssueModal": {
-    "title": "Problemă nouă",
-    "description": "Restul — prioritate, persoane, date — le setezi în detalii.",
+    "title": "Tichet nou",
+    "description": "Restul (prioritate, persoane, date) le setezi în detalii.",
     "cancel": "Anulează",
     "create": "Creează",
     "issueTitle": "Titlu",
     "issueTitlePlaceholder": "Ce trebuie să se întâmple?",
     "titleRequired": "Dă un titlu problemei.",
-    "template": "Șablon",
-    "noTemplate": "Fără șablon",
-    "status": "Coloană"
+    "audience": "Pentru cine este?",
+    "audiences": {
+      "internal": "Intern",
+      "external": "Extern"
+    },
+    "audienceNotes": {
+      "internal": "O cerere între colegi sau către un departament",
+      "external": "O cerere de la un client extern, care o vede și el"
+    },
+    "type": "Tip",
+    "types": {
+      "incident": {
+        "label": "Problemă",
+        "caption": "Ceva nu funcționează"
+      },
+      "service_request": {
+        "label": "Cerere de serviciu",
+        "caption": "Ai nevoie de ceva"
+      },
+      "question": {
+        "label": "Întrebare",
+        "caption": "Ai nevoie de o informație"
+      }
+    }
   },
   "issueViewModal": {
     "createTitle": "Vizualizare nouă",
@@ -1637,6 +1658,7 @@
     "type": {
       "incident": "Incident",
       "service_request": "Cerere de serviciu",
+      "question": "Întrebare",
       "change": "Schimbare",
       "problem": "Problemă"
     },

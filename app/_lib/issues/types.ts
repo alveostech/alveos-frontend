@@ -122,8 +122,12 @@ export type IssueMeta = {
 
 /* ---------- help-desk lifecycle ---------- */
 
-export const TICKET_TYPES = ["incident", "service_request", "change", "problem"] as const
+export const TICKET_TYPES = ["incident", "service_request", "question", "change", "problem"] as const
 export type TicketType = (typeof TICKET_TYPES)[number]
+
+/** `external` tickets come from a customer, who sees them too; `internal` ones stay between colleagues. */
+export const TICKET_AUDIENCES = ["internal", "external"] as const
+export type TicketAudience = (typeof TICKET_AUDIENCES)[number]
 
 /** Where the ticket is in its lifecycle — who holds it is `group` and `assignees`. */
 export const TICKET_STAGES = [
@@ -195,6 +199,7 @@ export type TicketFieldName = "type" | "category" | "department" | "impact" | "u
 
 export type TicketData = {
   type: TicketType
+  audience: TicketAudience
   stage: TicketStage
   waitReason: WaitReason | null
   /** The workflow version the ticket was born with. */

@@ -1,7 +1,7 @@
 "use client"
 
 import type { DragEvent, KeyboardEvent, ReactNode } from "react"
-import { Bug, Clock, Eye, LifeBuoy, ListChecks, Puzzle, Timer, Wrench, type LucideIcon } from "lucide-react"
+import { Bug, CircleHelp, Clock, Eye, LifeBuoy, ListChecks, Puzzle, Timer, Wrench, type LucideIcon } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { parseDay, startOfDay } from "@/app/_lib/issues/query"
@@ -31,6 +31,7 @@ type IssueCardProps = {
 const TYPE_ICONS: Record<TicketType, LucideIcon> = {
   incident: Bug,
   service_request: LifeBuoy,
+  question: CircleHelp,
   change: Wrench,
   problem: Puzzle,
 }

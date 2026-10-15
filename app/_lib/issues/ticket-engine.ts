@@ -6,6 +6,7 @@ import type {
   Issue,
   IssueEvent,
   SlaMetric,
+  TicketAudience,
   TicketData,
   TicketFieldName,
   TicketLevel,
@@ -67,8 +68,14 @@ const patchTicket = (issue: Issue, patch: Partial<TicketData>): Issue => ({
   ticket: { ...issue.ticket, ...patch },
 })
 
-export const newTicketData = (type: TicketType, requester: string, config: TicketingConfig): TicketData => ({
+export const newTicketData = (
+  type: TicketType,
+  requester: string,
+  config: TicketingConfig,
+  audience: TicketAudience = "internal",
+): TicketData => ({
   type,
+  audience,
   stage: "new",
   waitReason: null,
   workflowVersion: latestWorkflow(config.workflows, type)?.version ?? 1,

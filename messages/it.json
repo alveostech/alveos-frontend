@@ -1297,16 +1297,37 @@
     }
   },
   "newIssueModal": {
-    "title": "Nuova segnalazione",
-    "description": "Tutto il resto — priorità, persone, date — lo imposti nel dettaglio.",
+    "title": "Nuovo ticket",
+    "description": "Tutto il resto (priorità, persone, date) lo imposti nel dettaglio.",
     "cancel": "Annulla",
     "create": "Crea",
     "issueTitle": "Titolo",
-    "issueTitlePlaceholder": "Cosa bisogna fare?",
+    "issueTitlePlaceholder": "Cosa deve succedere?",
     "titleRequired": "Dai un titolo alla segnalazione.",
-    "template": "Modello",
-    "noTemplate": "Nessun modello",
-    "status": "Colonna"
+    "audience": "Per chi è?",
+    "audiences": {
+      "internal": "Interno",
+      "external": "Esterno"
+    },
+    "audienceNotes": {
+      "internal": "Richiesta tra colleghi o verso un dipartimento",
+      "external": "Richiesta di un cliente esterno, visibile anche a lui"
+    },
+    "type": "Tipo",
+    "types": {
+      "incident": {
+        "label": "Problema",
+        "caption": "Qualcosa non funziona"
+      },
+      "service_request": {
+        "label": "Richiesta di servizio",
+        "caption": "Ti serve qualcosa"
+      },
+      "question": {
+        "label": "Domanda",
+        "caption": "Ti serve un'informazione"
+      }
+    }
   },
   "issueViewModal": {
     "createTitle": "Nuova vista",
@@ -1637,6 +1658,7 @@
     "type": {
       "incident": "Incident",
       "service_request": "Richiesta di servizio",
+      "question": "Domanda",
       "change": "Change",
       "problem": "Problem"
     },

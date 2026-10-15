@@ -12,7 +12,7 @@ import type {
 import type { ApprovalToken, Delegation, TokenCheck } from "./approvals"
 import type { TicketingConfig } from "./ticket-config"
 import type { TicketEnv, TicketFieldPatch, TicketResult } from "./ticket-engine"
-import type { ApprovalChannel, ApprovalOutcome, TicketStage, TicketType } from "./types"
+import type { ApprovalChannel, ApprovalOutcome, TicketAudience, TicketStage, TicketType } from "./types"
 import type { TransitionValues } from "./workflow"
 import { checkToken, consumeToken, createToken } from "./approvals"
 import { LABEL_COLORS } from "./types"
@@ -113,6 +113,7 @@ export type NewIssue = {
   body?: string
   tasks?: string[]
   type?: TicketType
+  audience?: TicketAudience
 } & Partial<Pick<Issue, "priority" | "labels" | "assignees" | "accepted" | "drop" | "due">>
 
 /** What the ticket engine needs to judge a ticket as things stand at `now`. */
@@ -194,7 +195,7 @@ export const issuesStore = {
       closedAt: null,
       createdBy: who,
       activity: [eventEntry(who, { type: "created", status: input.status })],
-      ticket: newTicketData(input.type ?? "service_request", who, state.ticketing.config),
+      ticket: newTicketData(input.type ?? "service_request", who, state.ticketing.config, input.audience),
     }
     setState({ ...state, issues: [...state.issues, issue] })
     return id

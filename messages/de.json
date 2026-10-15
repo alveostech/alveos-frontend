@@ -1297,16 +1297,37 @@
     }
   },
   "newIssueModal": {
-    "title": "Neues Problem",
-    "description": "Alles andere — Priorität, Personen, Termine — stellst du in den Details ein.",
+    "title": "Neues Ticket",
+    "description": "Alles andere (Priorität, Personen, Termine) stellst du in den Details ein.",
     "cancel": "Abbrechen",
     "create": "Erstellen",
     "issueTitle": "Titel",
     "issueTitlePlaceholder": "Was muss passieren?",
     "titleRequired": "Gib dem Problem einen Titel.",
-    "template": "Vorlage",
-    "noTemplate": "Keine Vorlage",
-    "status": "Spalte"
+    "audience": "Für wen ist es?",
+    "audiences": {
+      "internal": "Intern",
+      "external": "Extern"
+    },
+    "audienceNotes": {
+      "internal": "Eine Anfrage unter Kolleg*innen oder an eine Abteilung",
+      "external": "Eine Anfrage von externer Kundschaft, die sie auch sieht"
+    },
+    "type": "Typ",
+    "types": {
+      "incident": {
+        "label": "Problem",
+        "caption": "Etwas funktioniert nicht"
+      },
+      "service_request": {
+        "label": "Serviceanfrage",
+        "caption": "Du brauchst etwas"
+      },
+      "question": {
+        "label": "Frage",
+        "caption": "Du brauchst eine Information"
+      }
+    }
   },
   "issueViewModal": {
     "createTitle": "Neue Ansicht",
@@ -1637,6 +1658,7 @@
     "type": {
       "incident": "Incident",
       "service_request": "Serviceanfrage",
+      "question": "Frage",
       "change": "Change",
       "problem": "Problem"
     },

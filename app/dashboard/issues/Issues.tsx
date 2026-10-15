@@ -16,7 +16,6 @@ import { Drawer } from "@/app/_components/dialog/Drawer"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { IssueStateIcon, PriorityBadge } from "@/app/_components/issue-card/IssueFields"
 import { IssueDetail, issueCommentFieldId } from "@/app/_components/issue-detail/IssueDetail"
-import { useIssueTemplates } from "@/app/_components/issue-detail/use-issue-templates"
 import {
   IssueViewModal,
   VIEW_ICON_COMPONENTS,
@@ -26,7 +25,7 @@ import { NewIssueModal, type NewIssueDraft } from "@/app/_components/new-issue-m
 import { ShortcutsModal } from "@/app/_components/shortcuts-modal/ShortcutsModal"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
-import { issuesStore, ticketEnv, useIssuesState } from "@/app/_lib/issues/issues-store"
+import { issuesStore, ticketEnv, useIssuesState, type NewIssue } from "@/app/_lib/issues/issues-store"
 import { latestMention } from "@/app/_lib/issues/mentions"
 import { MOCK_VIEWERS } from "@/app/_lib/issues/mock-data"
 import { prefsStore, useIssuePrefs } from "@/app/_lib/issues/prefs-store"
@@ -90,7 +89,6 @@ export const Issues = () => {
   const prefs = useIssuePrefs()
   const clock = useNow({ updateInterval: 60_000 }).getTime()
   const wide = useMediaQuery(WIDE_QUERY)
-  const templates = useIssueTemplates()
   const laneInfo = useLaneInfo()
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const [url, setUrl] = useQueryStates(
@@ -211,7 +209,7 @@ export const Issues = () => {
     showToast(starred ? t("toast.starred", { id }) : t("toast.unstarred", { id }))
   }
 
-  const create = (input: { title: string, status: IssueStatus, priority?: IssuePriority, body?: string, tasks?: string[] }) => {
+  const create = (input: Pick<NewIssue, "title" | "status" | "priority" | "type" | "audience">) => {
     const defaults = defaultsFromQuery(effectiveQuery(view, query), queryContext)
     const id = issuesStore.create({ ...defaults, ...input, priority: input.priority ?? defaults.priority }, me)
     showToast(t("toast.created", { id }))
@@ -231,8 +229,7 @@ export const Issues = () => {
   }
 
   const createFromModal = (draft: NewIssueDraft) => {
-    const template = templates.find((item) => item.id === draft.template)
-    const id = create({ title: draft.title, status: draft.status, body: template?.body, tasks: template?.tasks })
+    const id = create({ title: draft.title, status: "todo", type: draft.type, audience: draft.audience })
     setDialog("none")
     void setUrl({ issue: id })
   }

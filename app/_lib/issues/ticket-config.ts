@@ -88,6 +88,19 @@ export const DEFAULT_TICKETING_CONFIG: TicketingConfig = {
     withApproval("service_request", 1, { autoTriage: false, reopenWindowDays: 7, autoCloseDays: 7 }),
     // v2 closes sooner; requests opened under v1 keep their seven days.
     withApproval("service_request", 2, { autoTriage: false, reopenWindowDays: 7, autoCloseDays: 5 }),
+    // Questions only need an answer: no approval stage.
+    {
+      type: "question",
+      version: 1,
+      stages: STAGES_WITH_APPROVAL.filter((stage) => stage !== "approval" && stage !== "rejected"),
+      transitions: [
+        ...WORK_TRANSITIONS,
+        { from: "triage", to: "in_progress", actors: ["operator"], guards: ["triageComplete"] },
+      ],
+      autoTriage: false,
+      reopenWindowDays: 7,
+      autoCloseDays: 3,
+    },
     withApproval("change", 1, { autoTriage: false, reopenWindowDays: 14, autoCloseDays: 7 }),
     withApproval("problem", 1, { autoTriage: false, reopenWindowDays: 14, autoCloseDays: 10 }),
   ],
