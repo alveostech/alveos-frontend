@@ -14,7 +14,7 @@ import {
 import { toDateKey } from "./my-work"
 import type { BoardIssue, IssueSla } from "./types"
 
-const minutesFromNow = (minutes: number) => new Date(Date.now() + minutes * 60 * 1000).toISOString()
+export const minutesFromNow = (minutes: number) => new Date(Date.now() + minutes * 60 * 1000).toISOString()
 
 const HOUR = 60
 const DAY = 24 * HOUR
@@ -25,17 +25,17 @@ const dayFromToday = (offset: number) => {
   return toDateKey(date)
 }
 
-const sla = (target: IssueSla["target"], minutes: number, paused = false): IssueSla => ({
+export const sla = (target: IssueSla["target"], minutes: number, paused = false): IssueSla => ({
   target,
   dueAt: minutesFromNow(minutes),
   paused,
 })
 
-const JANE = { id: 1, name: "Jane Cooper" }
-const MARCO = { id: 2, name: "Marco Rossi" }
-const ANA = { id: 3, name: "Ana Lungu" }
+export const JANE = { id: 1, name: "Jane Cooper" }
+export const MARCO = { id: 2, name: "Marco Rossi" }
+export const ANA = { id: 3, name: "Ana Lungu" }
 
-const boardIssue = (issue: Pick<BoardIssue, "id" | "title" | "priority" | "type" | "status"> & Partial<BoardIssue>): BoardIssue => ({
+export const boardIssue = (issue: Pick<BoardIssue, "id" | "title" | "priority" | "type" | "status"> & Partial<BoardIssue>): BoardIssue => ({
   department: SUPPORT,
   project: null,
   due: null,

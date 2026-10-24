@@ -1,0 +1,173 @@
+"use client"
+
+import { useState } from "react"
+import { useTranslations } from "next-intl"
+import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
+import { IssueCard } from "@/app/_components/issue-card/IssueCard"
+import { IssueSwimlanes } from "@/app/_components/issue-swimlanes/IssueSwimlanes"
+import { MoveStatusModal } from "@/app/_components/move-status-modal/MoveStatusModal"
+import type { ProjectIssueGroup } from "@/app/_hooks/use-project-issues-query-state"
+import { ISSUE_STATUS_KINDS, type BoardIssue, type IssueStatusKind } from "@/app/_lib/issues/types"
+import { useBoardOrder } from "@/app/_lib/issues/use-board-order"
+import type { ProjectIssuesData } from "@/app/_lib/issues/use-project-issues"
+
+type ProjectBoardProps = {
+  data: ProjectIssuesData
+  projectName: string
+  /** Ignored for a single-department project, whose board is that department's statuses. */
+  group: ProjectIssueGroup
+}
+
+/** A drop on a kind column that still needs a status picked, and where the card lands. */
+type PendingMove = { issue: BoardIssue, kind: IssueStatusKind, index: number }
+
+/**
+ * A project's board. One department: its status columns. Several: grouped by
+ * status kind, or one row per department with its own status columns.
+ * Moves and reordering are local only, until changes can be saved.
+ */
+export const ProjectBoard = ({ data, projectName, group }: ProjectBoardProps) => {
+  const t = useTranslations("project.issues")
+  const tKind = useTranslations("statusKind")
+  // Issue id → the status it was moved to.
+  const [movedTo, setMovedTo] = useState<Record<number, number>>({})
+  const order = useBoardOrder()
+  // Kept apart from the open flag, so the modal keeps its content through the exit animation.
+  const [pendingMove, setPendingMove] = useState<PendingMove | null>(null)
+  const [moveOpen, setMoveOpen] = useState(false)
+
+  const statusesOf = (departmentId: number) =>
+    data.departments.find((entry) => entry.department.id === departmentId)?.statuses ?? []
+
+  const issues = order.sort(
+    data.issues.map((issue) => {
+      const moved = statusesOf(issue.department.id).find((status) => status.id === movedTo[issue.id])
+      return moved ? { ...issue, status: moved } : issue
+    }),
+  )
+  const allIds = issues.map((issue) => issue.id)
+
+  // Puts the card at `index` among the other cards that `inColumn` keeps.
+  const placeIn = (issueId: number, index: number, inColumn: (issue: BoardIssue) => boolean) =>
+    order.place(
+      allIds,
+      issueId,
+      issues.filter((issue) => issue.id !== issueId && inColumn(issue)).map((issue) => issue.id),
+      index,
+    )
+
+  // A status column: its own one reorders the card, another one also moves it. An issue only
+  // ever moves between its own department's statuses — its home never changes.
+  const dropOnStatus = (statusId: number, issueId: number, index: number) => {
+    const issue = issues.find((candidate) => candidate.id === issueId)
+    if (!issue || !statusesOf(issue.department.id).some((status) => status.id === statusId)) {
+      return
+    }
+    placeIn(issueId, index, (candidate) => candidate.status.id === statusId)
+    setMovedTo((current) => ({ ...current, [issueId]: statusId }))
+  }
+
+  const statusColumns = (issuesOfDepartment: BoardIssue[], departmentId: number, compact = false) =>
+    statusesOf(departmentId).map((status) => ({
+      id: String(status.id),
+      title: status.name,
+      kind: status.kind,
+      cards: issuesOfDepartment
+        .filter((issue) => issue.status.id === status.id)
+        .map((issue) => ({
+          id: issue.id,
+          content: <IssueCard issue={issue} now={data.now} draggable compact={compact} showProject={false} />,
+        })),
+    }))
+
+  if (data.departments.length <= 1) {
+    const departmentId = data.departments[0]?.department.id ?? 0
+    return (
+      <IssueBoard
+        label={t("boardLabel", { project: projectName })}
+        columns={statusColumns(issues, departmentId)}
+        onDropIssue={(columnId, issueId, index) => dropOnStatus(Number(columnId), issueId, index)}
+      />
+    )
+  }
+
+  if (group === "department") {
+    return (
+      <IssueSwimlanes
+        lanes={data.departments.map(({ department }, index) => {
+          const ofDepartment = issues.filter((issue) => issue.department.id === department.id)
+          return {
+            id: String(department.id),
+            title: department.name,
+            meta: t("laneCount", { count: ofDepartment.length }),
+            // The project's departments come lead first.
+            badge: index === 0 ? t("lead") : undefined,
+            content: (
+              <IssueBoard
+                label={t("laneBoardLabel", { department: department.name })}
+                columns={statusColumns(ofDepartment, department.id, true)}
+                onDropIssue={(columnId, issueId, dropIndex) => dropOnStatus(Number(columnId), issueId, dropIndex)}
+              />
+            ),
+          }
+        })}
+      />
+    )
+  }
+
+  // Grouped by kind, a column doesn't name a status: moving to another kind asks which of the
+  // department's statuses to use. Within its own kind, the card is only reordered.
+  const moveOptions = pendingMove
+    ? statusesOf(pendingMove.issue.department.id).filter((status) => status.kind === pendingMove.kind)
+    : []
+
+  return (
+    <>
+      <IssueBoard
+        label={t("boardLabel", { project: projectName })}
+        columns={ISSUE_STATUS_KINDS.map((kind) => ({
+          id: kind,
+          title: tKind(kind),
+          cards: issues
+            .filter((issue) => issue.status.kind === kind)
+            .map((issue) => ({
+              id: issue.id,
+              content: <IssueCard issue={issue} now={data.now} draggable showContext showProject={false} />,
+            })),
+        }))}
+        onDropIssue={(columnId, issueId, index) => {
+          const issue = issues.find((candidate) => candidate.id === issueId)
+          const kind = ISSUE_STATUS_KINDS.find((candidate) => candidate === columnId)
+          if (!issue || !kind) {
+            return
+          }
+          if (issue.status.kind === kind) {
+            placeIn(issueId, index, (candidate) => candidate.status.kind === kind)
+            return
+          }
+          // The department has no status of that kind: nowhere to move it.
+          if (!statusesOf(issue.department.id).some((status) => status.kind === kind)) {
+            return
+          }
+          setPendingMove({ issue, kind, index })
+          setMoveOpen(true)
+        }}
+      />
+      {pendingMove && (
+        <MoveStatusModal
+          key={`${pendingMove.issue.id}-${pendingMove.kind}`}
+          open={moveOpen}
+          onClose={() => setMoveOpen(false)}
+          issueTitle={pendingMove.issue.title}
+          departmentName={pendingMove.issue.department.name}
+          statuses={moveOptions}
+          onConfirm={(statusId) => {
+            placeIn(pendingMove.issue.id, pendingMove.index, (candidate) => candidate.status.kind === pendingMove.kind)
+            setMovedTo((current) => ({ ...current, [pendingMove.issue.id]: statusId }))
+            setMoveOpen(false)
+          }}
+        />
+      )}
+    </>
+  )
+}

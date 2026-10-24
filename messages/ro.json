@@ -571,11 +571,6 @@
     "issues": {
       "viewsLabel": "Vizualizări salvate",
       "allIssues": "Toate problemele",
-      "layoutLabel": "Aspect",
-      "layouts": {
-        "board": "Board",
-        "list": "Listă"
-      },
       "boardLabel": "Board-ul {department}",
       "triage": {
         "message": "<b>{count, plural, one {# problemă trebuie triată.} few {# probleme trebuie triate.} other {# de probleme trebuie triate.}}</b> Trimise din pagina publică fără toate câmpurile obligatorii; rămân în afara board-ului până sunt completate.",
@@ -1051,7 +1046,8 @@
       "due": "Termen",
       "sla": "SLA",
       "project": "Proiect",
-      "updated": "Actualizată"
+      "updated": "Actualizată",
+      "department": "Departament"
     },
     "selectAll": "Selectează tot",
     "selectRow": "Selectează „{title}”",
@@ -1102,7 +1098,6 @@
     },
     "adminBadge": "Admin",
     "placeholders": {
-      "issues": "Aici vor apărea problemele proiectului.",
       "members": "Aici vor apărea membrii proiectului.",
       "settings": "Aici vor apărea setările proiectului."
     },
@@ -1142,6 +1137,30 @@
         "published": "Publicat",
         "draft": "Ciornă"
       }
+    },
+    "issues": {
+      "boardLabel": "Board-ul {project}",
+      "listLabel": "Problemele {project}",
+      "laneBoardLabel": "Board-ul {department}",
+      "laneCount": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+      "lead": "Coordonator",
+      "groupLabel": "Grupare",
+      "groups": {
+        "kind": "După tip de status",
+        "department": "După departament"
+      },
+      "singleDepartmentNote": "Toate problemele sunt din {department}, așa că board-ul folosește statusurile lui"
     }
+  },
+  "issueLayoutSwitch": {
+    "label": "Aspect",
+    "board": "Board",
+    "list": "Listă"
+  },
+  "moveStatusModal": {
+    "title": "În ce status o muți?",
+    "description": "{department} are propriile statusuri: alege unde merge „{issue}”.",
+    "status": "Status",
+    "confirm": "Mută"
   }
 }

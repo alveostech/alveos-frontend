@@ -1,7 +1,7 @@
 "use client"
 
 import { use } from "react"
-import { notFound } from "next/navigation"
+import { notFound, usePathname } from "next/navigation"
 import { Lock, Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
@@ -18,6 +18,7 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
   const tProjects = useTranslations("projects")
   const { projectId } = use(params)
   const { isPinned, togglePin } = usePinnedViews()
+  const pathname = usePathname()
   const project = findMockProject(Number(projectId))
 
   if (!project) {
@@ -30,6 +31,8 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
   return (
     <DashboardPage
       title={project.name}
+      // The issues board scrolls inside its columns, so that tab fills the viewport.
+      fillViewport={pathname === `${baseHref}/issues`}
       breadcrumbItems={[
         { href: "/dashboard/projects", label: tProjects("title") },
         { href: baseHref, label: project.name },

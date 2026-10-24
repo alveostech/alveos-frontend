@@ -6,7 +6,8 @@ export const ISSUE_PRIORITIES = ["urgent", "high", "medium", "low"] as const
 export type IssuePriority = (typeof ISSUE_PRIORITIES)[number]
 
 /** What a department's status means to the platform, whatever its name. */
-export type IssueStatusKind = "open" | "waiting" | "done"
+export const ISSUE_STATUS_KINDS = ["open", "waiting", "done"] as const
+export type IssueStatusKind = (typeof ISSUE_STATUS_KINDS)[number]
 
 export type IssueStatus = {
   id: number

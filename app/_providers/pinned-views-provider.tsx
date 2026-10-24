@@ -3,14 +3,12 @@
 import { createContext, useContext, useState, type ReactNode } from "react"
 
 /**
- * What a pin belongs to: views of the Issues page, of a department or of a
- * project, or (`projects`) the projects themselves.
+ * What a pin belongs to: views of the Issues page or of a department, or
+ * (`projects`) the projects themselves — projects have no saved views.
  */
-export type PinScope = "issues" | "projects" | `department-${number}` | `project-${number}`
+export type PinScope = "issues" | "projects" | `department-${number}`
 
 export const departmentPinScope = (departmentId: number): PinScope => `department-${departmentId}`
-
-export const projectPinScope = (projectId: number): PinScope => `project-${projectId}`
 
 type PinnedViewsContextValue = {
   /** The ids of a scope's pinned views, in the order they were pinned. */

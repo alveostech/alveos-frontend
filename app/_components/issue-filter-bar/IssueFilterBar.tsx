@@ -23,13 +23,15 @@ type IssueFilterBarProps = {
   leading?: ReactNode
   /** Extra controls on the right, before "Save view" — e.g. a columns menu. */
   actions?: ReactNode
+  /** Off where views can't be saved (e.g. a project's issues): no "Save view" button. */
+  canSaveView?: boolean
 }
 
 /**
  * The filter row above an issue list or board: one chip per filter, "+ Filter"
  * to add one, and "Save view" on the far right. Both dialogs are still empty.
  */
-export const IssueFilterBar = ({ id, filters, leading, actions }: IssueFilterBarProps) => {
+export const IssueFilterBar = ({ id, filters, leading, actions, canSaveView = true }: IssueFilterBarProps) => {
   const t = useTranslations("issueFilterBar")
   const [addOpen, setAddOpen] = useState(false)
   const [saveOpen, setSaveOpen] = useState(false)
@@ -51,9 +53,11 @@ export const IssueFilterBar = ({ id, filters, leading, actions }: IssueFilterBar
 
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {actions}
-        <Button variant="secondary" size="sm" onClick={() => setSaveOpen(true)}>
-          {t("saveView")}
-        </Button>
+        {canSaveView && (
+          <Button variant="secondary" size="sm" onClick={() => setSaveOpen(true)}>
+            {t("saveView")}
+          </Button>
+        )}
       </div>
 
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title={t("addTitle")}>

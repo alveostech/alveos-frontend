@@ -571,11 +571,6 @@
     "issues": {
       "viewsLabel": "Gespeicherte Ansichten",
       "allIssues": "Alle Probleme",
-      "layoutLabel": "Layout",
-      "layouts": {
-        "board": "Board",
-        "list": "Liste"
-      },
       "boardLabel": "Board von {department}",
       "triage": {
         "message": "<b>{count, plural, one {# Problem muss gesichtet werden.} other {# Probleme müssen gesichtet werden.}}</b> Über die öffentliche Seite ohne alle Pflichtfelder eingereicht; sie erscheinen erst auf dem Board, wenn sie vervollständigt sind.",
@@ -1051,7 +1046,8 @@
       "due": "Fällig",
       "sla": "SLA",
       "project": "Projekt",
-      "updated": "Aktualisiert"
+      "updated": "Aktualisiert",
+      "department": "Abteilung"
     },
     "selectAll": "Alle auswählen",
     "selectRow": "„{title}“ auswählen",
@@ -1102,7 +1098,6 @@
     },
     "adminBadge": "Admin",
     "placeholders": {
-      "issues": "Hier erscheinen die Probleme des Projekts.",
       "members": "Hier erscheinen die Mitglieder des Projekts.",
       "settings": "Hier erscheinen die Einstellungen des Projekts."
     },
@@ -1142,6 +1137,30 @@
         "published": "Veröffentlicht",
         "draft": "Entwurf"
       }
+    },
+    "issues": {
+      "boardLabel": "Board von {project}",
+      "listLabel": "Probleme von {project}",
+      "laneBoardLabel": "Board von {department}",
+      "laneCount": "{count, plural, one {# Problem} other {# Probleme}}",
+      "lead": "Leitung",
+      "groupLabel": "Gruppieren",
+      "groups": {
+        "kind": "Nach Art",
+        "department": "Nach Abteilung"
+      },
+      "singleDepartmentNote": "Alle Probleme sind aus {department}, daher nutzt das Board deren Status"
     }
+  },
+  "issueLayoutSwitch": {
+    "label": "Layout",
+    "board": "Board",
+    "list": "Liste"
+  },
+  "moveStatusModal": {
+    "title": "In welchen Status verschieben?",
+    "description": "{department} hat eigene Status: Wähle, wohin „{issue}“ kommt.",
+    "status": "Status",
+    "confirm": "Verschieben"
   }
 }

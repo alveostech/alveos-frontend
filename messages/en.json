@@ -571,11 +571,6 @@
     "issues": {
       "viewsLabel": "Saved views",
       "allIssues": "All issues",
-      "layoutLabel": "Layout",
-      "layouts": {
-        "board": "Board",
-        "list": "List"
-      },
       "boardLabel": "{department} board",
       "triage": {
         "message": "<b>{count, plural, one {# issue needs triage.} other {# issues need triage.}}</b> Submitted from the public page with required fields missing; they stay off the board until completed.",
@@ -1051,7 +1046,8 @@
       "due": "Due",
       "sla": "SLA",
       "project": "Project",
-      "updated": "Updated"
+      "updated": "Updated",
+      "department": "Department"
     },
     "selectAll": "Select all",
     "selectRow": "Select “{title}”",
@@ -1102,7 +1098,6 @@
     },
     "adminBadge": "Admin",
     "placeholders": {
-      "issues": "The project's issues will show here.",
       "members": "The project's members will show here.",
       "settings": "The project's settings will show here."
     },
@@ -1142,6 +1137,30 @@
         "published": "Published",
         "draft": "Draft"
       }
+    },
+    "issues": {
+      "boardLabel": "{project} board",
+      "listLabel": "{project} issues",
+      "laneBoardLabel": "{department} board",
+      "laneCount": "{count, plural, one {# issue} other {# issues}}",
+      "lead": "Lead",
+      "groupLabel": "Group",
+      "groups": {
+        "kind": "By kind",
+        "department": "By department"
+      },
+      "singleDepartmentNote": "All issues are from {department}, so the board uses its statuses"
     }
+  },
+  "issueLayoutSwitch": {
+    "label": "Layout",
+    "board": "Board",
+    "list": "List"
+  },
+  "moveStatusModal": {
+    "title": "Move to which status?",
+    "description": "{department} has its own statuses: pick where “{issue}” goes.",
+    "status": "Status",
+    "confirm": "Move"
   }
 }

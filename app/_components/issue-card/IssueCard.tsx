@@ -19,16 +19,30 @@ type IssueCardProps = {
   now: number
   /** Lets the card be dragged onto an `IssueBoard` column. */
   draggable?: boolean
+  /** Shows the issue's department and status as chips — for a board whose columns aren't one department's statuses. */
+  showContext?: boolean
+  /** Only the title (and priority edge), for a dense board such as one row per department. */
+  compact?: boolean
+  /** Off on a project's own board, where every card would name the same project. */
+  showProject?: boolean
 }
 
 /**
  * An issue on a board: priority as the left edge, title, type, SLA and
  * assignee; checklist progress, sharing and project on a second line when set.
  */
-export const IssueCard = ({ issue, now, draggable = false }: IssueCardProps) => {
+export const IssueCard = ({
+  issue,
+  now,
+  draggable = false,
+  showContext = false,
+  compact = false,
+  showProject = true,
+}: IssueCardProps) => {
   const t = useTranslations("issueCard")
   const tPriority = useTranslations("issuePriority")
-  const hasDetails = issue.checklist.total > 0 || issue.sharedWith > 0 || issue.project !== null
+  const project = showProject ? issue.project : null
+  const hasDetails = issue.checklist.total > 0 || issue.sharedWith > 0 || project !== null
 
   return (
     <article
@@ -37,7 +51,9 @@ export const IssueCard = ({ issue, now, draggable = false }: IssueCardProps) => 
         event.dataTransfer.setData(ISSUE_DRAG_TYPE, String(issue.id))
         event.dataTransfer.effectAllowed = "move"
       }}
-      className={`flex flex-col gap-2 rounded-lg border border-l-[3px] border-black/8 bg-white px-3 py-2.5 text-sm shadow-xs dark:border-white/[.145] dark:bg-zinc-950 ${
+      className={`flex flex-col gap-2 rounded-lg border border-l-[3px] border-black/8 bg-white shadow-xs dark:border-white/[.145] dark:bg-zinc-950 ${
+        compact ? "px-2.5 py-1.5 text-[13px]" : "px-3 py-2.5 text-sm"
+      } ${
         PRIORITY_BORDER_CLASSES[issue.priority]
       } ${draggable ? "cursor-grab active:cursor-grabbing" : ""}`}
     >
@@ -45,34 +61,53 @@ export const IssueCard = ({ issue, now, draggable = false }: IssueCardProps) => 
         {issue.title}
         <span className="sr-only">
           {" "}
-          {tPriority("label", { priority: tPriority(`values.${issue.priority}`) })}
+          {tPriority("label", {
+            priority: tPriority(`values.${issue.priority}`),
+          })}
         </span>
       </span>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <IssueTypeBadge color={issue.type.color}>{issue.type.name}</IssueTypeBadge>
-        {issue.sla && <SlaLabel sla={issue.sla} now={now} />}
-        <span className="ml-auto flex">
-          {issue.assignee ? (
-            <Avatar name={issue.assignee.name} />
-          ) : (
-            <span
-              role="img"
-              aria-label={t("unassigned")}
-              title={t("unassigned")}
-              className="size-5 rounded-full border border-dashed border-zinc-400 dark:border-zinc-500"
-            />
+      {!compact && (
+        <div className="flex flex-wrap items-center gap-2">
+          {showContext && (
+            <>
+              <Chip>{issue.department.name}</Chip>
+              <Chip>{issue.status.name}</Chip>
+            </>
           )}
-        </span>
-      </div>
+          <IssueTypeBadge color={issue.type.color}>
+            {issue.type.name}
+          </IssueTypeBadge>
+          {issue.sla && <SlaLabel sla={issue.sla} now={now} />}
+          <span className="ml-auto flex">
+            {issue.assignee ? (
+              <Avatar name={issue.assignee.name} />
+            ) : (
+              <span
+                role="img"
+                aria-label={t("unassigned")}
+                title={t("unassigned")}
+                className="size-5 rounded-full border border-dashed border-zinc-400 dark:border-zinc-500"
+              />
+            )}
+          </span>
+        </div>
+      )}
 
-      {hasDetails && (
+      {!compact && hasDetails && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
           {issue.checklist.total > 0 && (
-            <span>{t("checklist", { done: issue.checklist.done, total: issue.checklist.total })}</span>
+            <span>
+              {t("checklist", {
+                done: issue.checklist.done,
+                total: issue.checklist.total,
+              })}
+            </span>
           )}
-          {issue.sharedWith > 0 && <span>{t("shared", { count: issue.sharedWith })}</span>}
-          {issue.project && <Chip>{issue.project.name}</Chip>}
+          {issue.sharedWith > 0 && (
+            <span>{t("shared", { count: issue.sharedWith })}</span>
+          )}
+          {project && <Chip>{project.name}</Chip>}
         </div>
       )}
     </article>

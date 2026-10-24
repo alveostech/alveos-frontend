@@ -571,11 +571,6 @@
     "issues": {
       "viewsLabel": "Viste salvate",
       "allIssues": "Tutte le segnalazioni",
-      "layoutLabel": "Layout",
-      "layouts": {
-        "board": "Bacheca",
-        "list": "Elenco"
-      },
       "boardLabel": "Bacheca di {department}",
       "triage": {
         "message": "<b>{count, plural, one {# segnalazione da smistare.} other {# segnalazioni da smistare.}}</b> Inviate dalla pagina pubblica senza alcuni campi obbligatori; restano fuori dalla bacheca finché non vengono completate.",
@@ -1051,7 +1046,8 @@
       "due": "Scadenza",
       "sla": "SLA",
       "project": "Progetto",
-      "updated": "Aggiornata"
+      "updated": "Aggiornata",
+      "department": "Reparto"
     },
     "selectAll": "Seleziona tutte",
     "selectRow": "Seleziona “{title}”",
@@ -1102,7 +1098,6 @@
     },
     "adminBadge": "Admin",
     "placeholders": {
-      "issues": "Qui verranno mostrate le segnalazioni del progetto.",
       "members": "Qui verranno mostrati i membri del progetto.",
       "settings": "Qui verranno mostrate le impostazioni del progetto."
     },
@@ -1142,6 +1137,30 @@
         "published": "Pubblicato",
         "draft": "Bozza"
       }
+    },
+    "issues": {
+      "boardLabel": "Bacheca di {project}",
+      "listLabel": "Segnalazioni di {project}",
+      "laneBoardLabel": "Bacheca di {department}",
+      "laneCount": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
+      "lead": "Guida",
+      "groupLabel": "Raggruppa",
+      "groups": {
+        "kind": "Per tipo di stato",
+        "department": "Per reparto"
+      },
+      "singleDepartmentNote": "Tutte le segnalazioni sono di {department}, quindi la bacheca usa i suoi stati"
     }
+  },
+  "issueLayoutSwitch": {
+    "label": "Layout",
+    "board": "Bacheca",
+    "list": "Elenco"
+  },
+  "moveStatusModal": {
+    "title": "In quale stato spostarla?",
+    "description": "{department} ha i suoi stati: scegli dove va “{issue}”.",
+    "status": "Stato",
+    "confirm": "Sposta"
   }
 }

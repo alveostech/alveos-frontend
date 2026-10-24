@@ -5,12 +5,7 @@ import { useTranslations } from "next-intl"
 import { ALL_ISSUES_VIEW } from "@/app/_hooks/use-issues-view-query-state"
 import { findMockProject } from "@/app/_lib/issues/projects-mock"
 import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
-import {
-  departmentPinScope,
-  projectPinScope,
-  usePinnedViews,
-  type PinScope,
-} from "@/app/_providers/pinned-views-provider"
+import { departmentPinScope, usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import { ISSUES_TABS } from "../issues/_tabs/tab-items"
 
 export type SidebarSubItem = {
@@ -37,11 +32,12 @@ export const usePinnedSidebarItems = () => {
       return tab ? [{ id: tab.id, label: tIssues(tab.labelKey), href: tab.href, active: pathname === tab.href }] : []
     })
 
-  // Departments and projects share the same views: every issue, plus the saved ones.
-  const issueViews = (scope: PinScope, baseHref: string): SidebarSubItem[] => {
+  // A department's views: every issue, plus the saved ones.
+  const department = (departmentId: number): SidebarSubItem[] => {
+    const baseHref = `/dashboard/departments/${departmentId}`
     const activeView = pathname === baseHref ? (searchParams.get("view") ?? ALL_ISSUES_VIEW) : null
 
-    return pinnedIn(scope).flatMap((viewId) => {
+    return pinnedIn(departmentPinScope(departmentId)).flatMap((viewId) => {
       const label =
         viewId === ALL_ISSUES_VIEW
           ? tDepartment("allIssues")
@@ -60,16 +56,11 @@ export const usePinnedSidebarItems = () => {
     })
   }
 
-  const department = (departmentId: number) =>
-    issueViews(departmentPinScope(departmentId), `/dashboard/departments/${departmentId}`)
-
-  const project = (projectId: number) => issueViews(projectPinScope(projectId), `/dashboard/projects/${projectId}/issues`)
-
   const projects = () =>
     pinnedIn("projects").flatMap((projectId) => {
       const found = findMockProject(Number(projectId))
       return found ? [{ id: found.id, name: found.name }] : []
     })
 
-  return { issues, department, project, projects }
+  return { issues, department, projects }
 }

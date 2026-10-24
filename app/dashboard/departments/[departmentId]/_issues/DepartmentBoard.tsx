@@ -9,6 +9,7 @@ import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useBoardOrder } from "@/app/_lib/issues/use-board-order"
 import { useDepartmentIssues } from "@/app/_lib/issues/use-department-issues"
 import type { BoardIssue } from "@/app/_lib/issues/types"
 import { useDepartment } from "../department-context"
@@ -19,14 +20,16 @@ export const DepartmentBoard = () => {
   const { department } = useDepartment()
   const { data, loading } = useDepartmentIssues(department.id)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  // Moved locally only, until status changes can be saved: issue id → status id.
+  // Moved and reordered locally only, until changes can be saved: issue id → status id.
   const [movedTo, setMovedTo] = useState<Record<number, number>>({})
+  const order = useBoardOrder()
 
   if (!data) {
     return showLoadingSkeleton ? <Skeleton count={4} /> : null
   }
 
   const statusIdOf = (issue: BoardIssue) => movedTo[issue.id] ?? issue.status.id
+  const issues = order.sort(data.issues)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
@@ -52,16 +55,22 @@ export const DepartmentBoard = () => {
           id: String(status.id),
           title: status.name,
           kind: status.kind,
-          cards: data.issues
+          cards: issues
             .filter((issue) => statusIdOf(issue) === status.id)
             .map((issue) => ({
               id: issue.id,
               content: <IssueCard issue={issue} now={data.now} draggable />,
             })),
         }))}
-        onDropIssue={(columnId, issueId) =>
-          setMovedTo((current) => ({ ...current, [issueId]: Number(columnId) }))
-        }
+        // Its own column reorders the card; another one also moves it to that status.
+        onDropIssue={(columnId, issueId, index) => {
+          const statusId = Number(columnId)
+          const columnIds = issues
+            .filter((issue) => statusIdOf(issue) === statusId && issue.id !== issueId)
+            .map((issue) => issue.id)
+          order.place(issues.map((issue) => issue.id), issueId, columnIds, index)
+          setMovedTo((current) => ({ ...current, [issueId]: statusId }))
+        }}
       />
     </div>
   )

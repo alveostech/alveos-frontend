@@ -249,31 +249,17 @@ export const Sidebar = () => {
             )}
           </div>
         )}
-        {pinnedItems.projects().map((project) => {
-          const href = `/dashboard/projects/${project.id}`
-          const link = (
-            <EntityLink
-              key={project.id}
-              href={href}
-              name={project.name}
-              icon={Folder}
-              pathname={pathname}
-              collapsed={collapsed}
-            />
-          )
-          if (collapsed) {
-            return link
-          }
-          return (
-            <SidebarExpandable
-              key={project.id}
-              id={`project-${project.id}`}
-              name={project.name}
-              link={link}
-              subItems={pinnedItems.project(project.id)}
-            />
-          )
-        })}
+        {/* Projects have no saved views, so no dropdown under them. */}
+        {pinnedItems.projects().map((project) => (
+          <EntityLink
+            key={project.id}
+            href={`/dashboard/projects/${project.id}`}
+            name={project.name}
+            icon={Folder}
+            pathname={pathname}
+            collapsed={collapsed}
+          />
+        ))}
         <EntityLink
           href="/dashboard/projects"
           name={t("allProjects")}

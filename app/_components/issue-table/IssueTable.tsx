@@ -11,7 +11,8 @@ import type { BoardIssue, IssueStatusKind } from "@/app/_lib/issues/types"
 export type IssueTableGroup = {
   id: string
   title: string
-  kind: IssueStatusKind
+  /** Draws the kind's dot before the title, for a group of statuses or one kind; omit for e.g. a department. */
+  kind?: IssueStatusKind
   issues: BoardIssue[]
 }
 
@@ -34,9 +35,13 @@ type IssueTableProps = {
   selection?: IssueTableSelection
   /** Shown when every group is empty. */
   emptyMessage?: string
+  /** Adds a Department column after Status, for issues from several departments (e.g. a project's). */
+  showDepartment?: boolean
+  /** Off where every row would name the same project (e.g. a project's own list). */
+  showProject?: boolean
 }
 
-const COLUMNS = ["title", "type", "status", "priority", "assignee", "due", "sla", "project", "updated"] as const
+type IssueTableColumn = "title" | "type" | "status" | "department" | "priority" | "assignee" | "due" | "sla" | "project" | "updated"
 
 const CELL_CLASSES = "px-4 py-2.5 whitespace-nowrap"
 
@@ -44,7 +49,17 @@ const CELL_CLASSES = "px-4 py-2.5 whitespace-nowrap"
  * Issues in a table, split into titled groups (e.g. one per status), with
  * optional row selection. Same look as `Table`; scrolls sideways on narrow screens.
  */
-export const IssueTable = ({ id, label, groups, now, today, selection, emptyMessage }: IssueTableProps) => {
+export const IssueTable = ({
+  id,
+  label,
+  groups,
+  now,
+  today,
+  selection,
+  emptyMessage,
+  showDepartment = false,
+  showProject = true,
+}: IssueTableProps) => {
   const t = useTranslations("issueTable")
   const tPriority = useTranslations("issuePriority")
   const format = useFormatter()
@@ -85,7 +100,59 @@ export const IssueTable = ({ id, label, groups, now, today, selection, emptyMess
     return format.dateTime(dueDate, { day: "numeric", month: "short" })
   }
 
-  const columnCount = COLUMNS.length + (selection ? 1 : 0)
+  const none = <span className="text-zinc-400 dark:text-zinc-500">—</span>
+
+  const columns: IssueTableColumn[] = [
+    "title",
+    "type",
+    "status",
+    ...(showDepartment ? (["department"] as const) : []),
+    "priority",
+    "assignee",
+    "due",
+    "sla",
+    ...(showProject ? (["project"] as const) : []),
+    "updated",
+  ]
+
+  const cell = (column: IssueTableColumn, issue: BoardIssue) => {
+    switch (column) {
+      case "title":
+        return <span className="text-black dark:text-zinc-50">{issue.title}</span>
+      case "type":
+        return <IssueTypeBadge color={issue.type.color}>{issue.type.name}</IssueTypeBadge>
+      case "status":
+        return issue.status.name
+      case "department":
+        return issue.department.name
+      case "priority":
+        return (
+          <span className="flex items-center gap-2">
+            <PriorityBar priority={issue.priority} size="sm" decorative />
+            <span className="first-letter:uppercase">{tPriority(`values.${issue.priority}`)}</span>
+          </span>
+        )
+      case "assignee":
+        return issue.assignee ? (
+          <span className="flex items-center gap-2">
+            <Avatar name={issue.assignee.name} decorative />
+            {issue.assignee.name}
+          </span>
+        ) : (
+          <span className="text-zinc-400 dark:text-zinc-500">{t("unassigned")}</span>
+        )
+      case "due":
+        return dueCell(issue)
+      case "sla":
+        return issue.sla ? <SlaLabel sla={issue.sla} now={now} /> : none
+      case "project":
+        return issue.project?.name ?? none
+      case "updated":
+        return format.relativeTime(new Date(issue.updatedAt), now)
+    }
+  }
+
+  const columnCount = columns.length + (selection ? 1 : 0)
 
   return (
     <div className="overflow-x-auto rounded-xl border border-black/8 dark:border-white/[.145]">
@@ -105,7 +172,7 @@ export const IssueTable = ({ id, label, groups, now, today, selection, emptyMess
                 />
               </th>
             )}
-            {COLUMNS.map((column) => (
+            {columns.map((column) => (
               <th key={column} className={`${CELL_CLASSES} font-medium`}>
                 {t(`columns.${column}`)}
               </th>
@@ -118,7 +185,7 @@ export const IssueTable = ({ id, label, groups, now, today, selection, emptyMess
             <tr className="border-b border-black/8 bg-zinc-50 dark:border-white/[.145] dark:bg-white/[.03]">
               <th colSpan={columnCount} scope="colgroup" className="px-4 py-2 text-xs font-semibold text-black dark:text-zinc-50">
                 <span className="flex items-center gap-2">
-                  <StatusKindDot kind={group.kind} />
+                  {group.kind && <StatusKindDot kind={group.kind} />}
                   {group.title}
                   <span className="font-mono font-normal text-zinc-500 dark:text-zinc-400">
                     {format.number(group.issues.length)}
@@ -146,35 +213,11 @@ export const IssueTable = ({ id, label, groups, now, today, selection, emptyMess
                       />
                     </td>
                   )}
-                  <td className={`${CELL_CLASSES} text-black dark:text-zinc-50`}>{issue.title}</td>
-                  <td className={CELL_CLASSES}>
-                    <IssueTypeBadge color={issue.type.color}>{issue.type.name}</IssueTypeBadge>
-                  </td>
-                  <td className={CELL_CLASSES}>{issue.status.name}</td>
-                  <td className={CELL_CLASSES}>
-                    <span className="flex items-center gap-2">
-                      <PriorityBar priority={issue.priority} size="sm" decorative />
-                      <span className="first-letter:uppercase">{tPriority(`values.${issue.priority}`)}</span>
-                    </span>
-                  </td>
-                  <td className={CELL_CLASSES}>
-                    {issue.assignee ? (
-                      <span className="flex items-center gap-2">
-                        <Avatar name={issue.assignee.name} decorative />
-                        {issue.assignee.name}
-                      </span>
-                    ) : (
-                      <span className="text-zinc-400 dark:text-zinc-500">{t("unassigned")}</span>
-                    )}
-                  </td>
-                  <td className={CELL_CLASSES}>{dueCell(issue)}</td>
-                  <td className={CELL_CLASSES}>
-                    {issue.sla ? <SlaLabel sla={issue.sla} now={now} /> : <span className="text-zinc-400 dark:text-zinc-500">—</span>}
-                  </td>
-                  <td className={CELL_CLASSES}>
-                    {issue.project?.name ?? <span className="text-zinc-400 dark:text-zinc-500">—</span>}
-                  </td>
-                  <td className={CELL_CLASSES}>{format.relativeTime(new Date(issue.updatedAt), now)}</td>
+                  {columns.map((column) => (
+                    <td key={column} className={CELL_CLASSES}>
+                      {cell(column, issue)}
+                    </td>
+                  ))}
                 </tr>
               )
             })}
