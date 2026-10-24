@@ -18,7 +18,11 @@
       "organization": "Organizație",
       "billing": "Facturare",
       "staffTools": "Instrumente staff"
-    }
+    },
+    "showViews": "Arată vizualizările fixate la {name}",
+    "hideViews": "Ascunde vizualizările fixate la {name}",
+    "projects": "Proiecte",
+    "allProjects": "Toate proiectele"
   },
   "userMenu": {
     "profile": "Profil",
@@ -1058,5 +1062,86 @@
     "label": "Acțiuni în masă",
     "selected": "{count, plural, one {# selectată} few {# selectate} other {# de selectate}}",
     "clear": "Golește selecția"
+  },
+  "pinButton": {
+    "pin": "Fixează „{name}” în bara laterală",
+    "unpin": "Scoate „{name}” din bara laterală"
+  },
+  "projects": {
+    "title": "Proiecte",
+    "newProject": "Proiect nou",
+    "scopeLabel": "Ce proiecte",
+    "scopes": {
+      "mine": "Proiectele mele",
+      "all": "Toate cele vizibile"
+    },
+    "leadAny": "Departament coordonator: oricare",
+    "searchPlaceholder": "Caută proiecte"
+  },
+  "projectCard": {
+    "lead": "Coordonator: {department}",
+    "leadUntil": "Coordonator: {department} · până pe {date}",
+    "empty": "Încă nicio problemă. Mută aici probleme sau creează una din proiect.",
+    "issues": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}"
+  },
+  "statusKindProgress": {
+    "summary": "{open} deschise, {waiting} în așteptare, {done} închise",
+    "open": "{count} deschise",
+    "waiting": "{count} în așteptare",
+    "done": "{count} închise"
+  },
+  "project": {
+    "newIssue": "Problemă nouă",
+    "visibility": "Coordonator: {department} · vizibil pentru {count, plural, one {# membru} few {# membri} other {# de membri}} ai săi, adminii {department} și adminii organizației",
+    "tabsLabel": "Secțiunile proiectului",
+    "tabs": {
+      "overview": "Prezentare",
+      "issues": "Probleme",
+      "members": "Membri",
+      "settings": "Setări"
+    },
+    "adminBadge": "Admin",
+    "placeholders": {
+      "issues": "Aici vor apărea problemele proiectului.",
+      "members": "Aici vor apărea membrii proiectului.",
+      "settings": "Aici vor apărea setările proiectului."
+    },
+    "about": {
+      "title": "Despre",
+      "dates": "Perioadă",
+      "lead": "Coordonator",
+      "departments": "Departamente",
+      "until": "Până pe {date}"
+    },
+    "progress": {
+      "title": "Progres",
+      "summary": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}} · {percent} închise",
+      "empty": "Încă nicio problemă."
+    },
+    "overdue": {
+      "title": "Întârziate",
+      "summary": "{issues, plural, =0 {} one {# problemă} few {# probleme} other {# de probleme}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# element de checklist} few {# elemente de checklist} other {# de elemente de checklist}}",
+      "empty": "Nimic întârziat.",
+      "daysLate": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
+      "markDone": "Marchează „{text}” ca făcut"
+    },
+    "activity": {
+      "title": "Activitate recentă",
+      "empty": "Încă nicio activitate.",
+      "showAll": "Arată toată activitatea",
+      "statusChanged": "<b>{actor}</b> a mutat <i>{issue}</i> în {status}",
+      "changesAccepted": "<b>{actor}</b> a acceptat {count, plural, one {# modificare} few {# modificări} other {# de modificări}} din <i>{source}</i>",
+      "movedIntoProject": "<b>{actor}</b> a mutat <i>{issue}</i> în acest proiect",
+      "memberAdded": "<b>{actor}</b> l-a adăugat pe {member} ({department}) ca membru"
+    },
+    "knowledge": {
+      "title": "Cunoștințe asociate",
+      "link": "Asociază articol",
+      "empty": "Niciun articol asociat.",
+      "status": {
+        "published": "Publicat",
+        "draft": "Ciornă"
+      }
+    }
   }
 }

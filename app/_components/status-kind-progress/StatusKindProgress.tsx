@@ -1,0 +1,57 @@
+import { useTranslations } from "next-intl"
+import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/StatusKindBadge"
+import type { IssueStatusKind } from "@/app/_lib/issues/types"
+
+const KINDS: IssueStatusKind[] = ["open", "waiting", "done"]
+
+type StatusKindCounts = Record<IssueStatusKind, number>
+
+/**
+ * How a set of issues splits across Open, Waiting and Done, as one bar —
+ * e.g. a project's progress. Empty, it's just the grey track.
+ */
+export const StatusKindProgress = ({ counts }: { counts: StatusKindCounts }) => {
+  const t = useTranslations("statusKindProgress")
+  const total = counts.open + counts.waiting + counts.done
+
+  if (total === 0) {
+    return <span aria-hidden="true" className="block h-1.5 rounded-full bg-zinc-100 dark:bg-white/10" />
+  }
+
+  return (
+    <span
+      role="img"
+      aria-label={t("summary", counts)}
+      className="flex h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10"
+    >
+      {KINDS.map(
+        (kind) =>
+          counts[kind] > 0 && (
+            <span
+              key={kind}
+              className={STATUS_KIND_COLOR_CLASSES[kind]}
+              style={{ width: `${(counts[kind] / total) * 100}%` }}
+            />
+          ),
+      )}
+    </span>
+  )
+}
+
+/** The legend of a `StatusKindProgress`: a dot and a count per kind, kinds with none left out. */
+export const StatusKindLegend = ({ counts }: { counts: StatusKindCounts }) => {
+  const t = useTranslations("statusKindProgress")
+  return (
+    <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+      {KINDS.map(
+        (kind) =>
+          counts[kind] > 0 && (
+            <span key={kind} className="flex items-center gap-1.5">
+              <span aria-hidden="true" className={`size-2 rounded-full ${STATUS_KIND_COLOR_CLASSES[kind]}`} />
+              {t(kind, { count: counts[kind] })}
+            </span>
+          ),
+      )}
+    </span>
+  )
+}

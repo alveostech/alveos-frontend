@@ -1,0 +1,86 @@
+import type { ReactNode } from "react"
+import Link from "next/link"
+import { Folder } from "lucide-react"
+import { useFormatter, useTranslations } from "next-intl"
+import { AvatarStack } from "@/app/_components/avatar/Avatar"
+import { Chip } from "@/app/_components/chip/Chip"
+import { StatusKindLegend, StatusKindProgress } from "@/app/_components/status-kind-progress/StatusKindProgress"
+import { fromDateKey } from "@/app/_lib/issues/my-work"
+import type { ProjectSummary } from "@/app/_lib/issues/types"
+
+// Members shown as avatars before the rest fold into "+N".
+const MAX_AVATARS = 3
+
+type ProjectCardProps = {
+  project: ProjectSummary
+  href: string
+  /** A control in the top-right corner, above the card's link — e.g. a `PinButton`. */
+  action?: ReactNode
+}
+
+/**
+ * A project in a grid: name, lead department and end date, description,
+ * departments, progress by status kind and members. The whole card is a link;
+ * a project with no issues yet gets a dashed border and a hint instead of its description.
+ */
+export const ProjectCard = ({ project, href, action }: ProjectCardProps) => {
+  const t = useTranslations("projectCard")
+  const format = useFormatter()
+  const { open, waiting, done } = project.issueCounts
+  const empty = open + waiting + done === 0
+  const lead = project.endDate
+    ? t("leadUntil", {
+        department: project.leadDepartment.name,
+        date: format.dateTime(fromDateKey(project.endDate), { day: "numeric", month: "short" }),
+      })
+    : t("lead", { department: project.leadDepartment.name })
+
+  return (
+    // `group` reveals an unpinned PinButton on hover or focus.
+    <article
+      className={`group relative flex h-full flex-col gap-3 rounded-xl border bg-white p-4 transition-colors focus-within:border-black/25 hover:border-black/25 dark:bg-black dark:focus-within:border-white/30 dark:hover:border-white/30 ${
+        empty ? "border-dashed border-black/15 dark:border-white/20" : "border-black/8 dark:border-white/[.145]"
+      }`}
+    >
+      <div className="flex items-start gap-3">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300">
+          <Folder aria-hidden className="size-[18px]" />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          {/* Stretched over the whole card, so the card is one big link. */}
+          <Link
+            href={href}
+            className="truncate font-semibold text-black outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-black dark:text-zinc-50 dark:focus-visible:after:outline-zinc-50"
+          >
+            {project.name}
+          </Link>
+          <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">{lead}</span>
+        </div>
+        {action && <span className="relative z-10 -mt-1 -mr-1 flex">{action}</span>}
+      </div>
+
+      <p className="line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
+        {empty ? t("empty") : project.description}
+      </p>
+
+      <div className="flex flex-wrap gap-1.5">
+        {project.departments.map((department) => (
+          <Chip key={department.id}>{department.name}</Chip>
+        ))}
+      </div>
+
+      <StatusKindProgress counts={project.issueCounts} />
+
+      <div className="flex items-center gap-2.5">
+        {empty ? (
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("issues", { count: 0 })}</span>
+        ) : (
+          <StatusKindLegend counts={project.issueCounts} />
+        )}
+        <span className="ml-auto">
+          <AvatarStack names={project.members.map((member) => member.name)} size="md" max={MAX_AVATARS} />
+        </span>
+      </div>
+    </article>
+  )
+}

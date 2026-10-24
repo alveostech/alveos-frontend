@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useFormatter } from "next-intl"
@@ -12,6 +13,12 @@ export type PageTabItem = {
   count?: number
   /** `warning` draws the count as an orange badge, for a tab that needs attention (e.g. triage). */
   countTone?: PageTabCountTone
+  /** A small outlined tag after the label, e.g. "Admin" on a tab only admins can use. */
+  badge?: string
+  /** Active only on `href` itself — for a tab whose href is the parent of the others (e.g. an overview). */
+  exact?: boolean
+  /** A small control after the label, inside the tab's underline but outside its link — e.g. a `PinButton`. */
+  action?: ReactNode
 }
 
 const COUNT_CLASSES: Record<PageTabCountTone, string> = {
@@ -38,23 +45,36 @@ export const PageTabs = ({ items, label, className }: PageTabsProps) => {
   return (
     <nav aria-label={label} className={`mt-4 -mb-px flex gap-1 overflow-x-auto ${className ?? ""}`}>
       {items.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+        const active = pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`))
         return (
-          <Link
+          // `group` reveals the action on hover or focus, e.g. an unpinned PinButton.
+          <div
             key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={`flex shrink-0 items-center gap-2 border-b-2 px-3 py-2 text-sm ${
-              active
-                ? "border-black font-medium text-black dark:border-white dark:text-zinc-50"
-                : "border-transparent text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+            className={`group flex shrink-0 items-center border-b-2 ${item.action ? "pr-1" : ""} ${
+              active ? "border-black dark:border-white" : "border-transparent"
             }`}
           >
-            {item.label}
-            {item.count !== undefined && (
-              <span className={COUNT_CLASSES[item.countTone ?? "default"]}>{format.number(item.count)}</span>
-            )}
-          </Link>
+            <Link
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center gap-2 px-3 py-2 text-sm ${item.action ? "pr-1" : ""} ${
+                active
+                  ? "font-medium text-black dark:text-zinc-50"
+                  : "text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+              }`}
+            >
+              {item.label}
+              {item.count !== undefined && (
+                <span className={COUNT_CLASSES[item.countTone ?? "default"]}>{format.number(item.count)}</span>
+              )}
+              {item.badge && (
+                <span className="rounded border border-black/10 px-1.5 text-[10.5px] font-normal text-zinc-500 dark:border-white/15 dark:text-zinc-400">
+                  {item.badge}
+                </span>
+              )}
+            </Link>
+            {item.action}
+          </div>
         )
       })}
     </nav>

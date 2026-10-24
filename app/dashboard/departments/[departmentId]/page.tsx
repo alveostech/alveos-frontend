@@ -6,12 +6,15 @@ import { FilterChip } from "@/app/_components/filter-chip/FilterChip"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { IssueFilterBar } from "@/app/_components/issue-filter-bar/IssueFilterBar"
 import { Menu } from "@/app/_components/menu/Menu"
+import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { ALL_ISSUES_VIEW, useIssuesViewQueryState } from "@/app/_hooks/use-issues-view-query-state"
 import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
 import type { IssueLayout } from "@/app/_lib/issues/types"
+import { departmentPinScope, usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import { DepartmentBoard } from "./_issues/DepartmentBoard"
 import { DepartmentList } from "./_issues/DepartmentList"
+import { useDepartment } from "./department-context"
 
 const PANEL_ID = "department-issues-panel"
 
@@ -22,9 +25,16 @@ const DepartmentIssuesPage = () => {
   const t = useTranslations("department.issues")
   const tFilters = useTranslations("issueFilters")
   const [{ view, layout }, setQueryState] = useIssuesViewQueryState()
+  const { department } = useDepartment()
+  const { isPinned, togglePin } = usePinnedViews()
+  const pinScope = departmentPinScope(department.id)
 
   // A view id from an old link that no longer exists falls back to every issue.
   const activeView = MOCK_SAVED_VIEWS.some((savedView) => savedView.id === view) ? view : ALL_ISSUES_VIEW
+
+  const pinAction = (viewId: string, name: string) => (
+    <PinButton name={name} pinned={isPinned(pinScope, viewId)} onToggle={() => togglePin(pinScope, viewId)} />
+  )
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
@@ -35,11 +45,12 @@ const DepartmentIssuesPage = () => {
         value={activeView}
         onChange={(nextView) => setQueryState({ view: nextView })}
         items={[
-          { value: ALL_ISSUES_VIEW, label: t("allIssues") },
+          { value: ALL_ISSUES_VIEW, label: t("allIssues"), action: pinAction(ALL_ISSUES_VIEW, t("allIssues")) },
           ...MOCK_SAVED_VIEWS.map((savedView) => ({
             value: savedView.id,
             label: savedView.name,
             icon: savedView.sharedWithDepartment ? Users : undefined,
+            action: pinAction(savedView.id, savedView.name),
           })),
         ]}
         className="border-b border-black/8 dark:border-white/[.145]"

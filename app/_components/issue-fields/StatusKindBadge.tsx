@@ -7,7 +7,8 @@ const KIND_CLASSES: Record<IssueStatusKind, string> = {
   done: "bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300",
 }
 
-const DOT_CLASSES: Record<IssueStatusKind, string> = {
+/** A status kind's solid colour: its dot, its share of a progress bar. */
+export const STATUS_KIND_COLOR_CLASSES: Record<IssueStatusKind, string> = {
   open: "bg-blue-500",
   waiting: "bg-amber-500",
   done: "bg-green-600",
@@ -16,7 +17,7 @@ const DOT_CLASSES: Record<IssueStatusKind, string> = {
 /** A status's kind as a coloured dot, before its name (e.g. a list group's header). */
 export const StatusKindDot = ({ kind }: { kind: IssueStatusKind }) => {
   const t = useTranslations("statusKind")
-  return <span role="img" aria-label={t(kind)} title={t(kind)} className={`size-2 shrink-0 rounded-full ${DOT_CLASSES[kind]}`} />
+  return <span role="img" aria-label={t(kind)} title={t(kind)} className={`size-2 shrink-0 rounded-full ${STATUS_KIND_COLOR_CLASSES[kind]}`} />
 }
 
 /** What a status means to the platform (Open, Waiting, Done), e.g. on a board column. */

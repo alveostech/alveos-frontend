@@ -18,7 +18,11 @@
       "organization": "Organisation",
       "billing": "Abrechnung",
       "staffTools": "Staff-Tools"
-    }
+    },
+    "showViews": "Unter {name} angeheftete Ansichten anzeigen",
+    "hideViews": "Unter {name} angeheftete Ansichten ausblenden",
+    "projects": "Projekte",
+    "allProjects": "Alle Projekte"
   },
   "userMenu": {
     "profile": "Profil",
@@ -1058,5 +1062,86 @@
     "label": "Sammelaktionen",
     "selected": "{count} ausgewählt",
     "clear": "Auswahl aufheben"
+  },
+  "pinButton": {
+    "pin": "„{name}“ in der Seitenleiste anheften",
+    "unpin": "„{name}“ aus der Seitenleiste lösen"
+  },
+  "projects": {
+    "title": "Projekte",
+    "newProject": "Neues Projekt",
+    "scopeLabel": "Welche Projekte",
+    "scopes": {
+      "mine": "Meine Projekte",
+      "all": "Alle sichtbaren"
+    },
+    "leadAny": "Leitende Abteilung: alle",
+    "searchPlaceholder": "Projekte suchen"
+  },
+  "projectCard": {
+    "lead": "Leitung: {department}",
+    "leadUntil": "Leitung: {department} · bis {date}",
+    "empty": "Noch keine Probleme. Verschiebe welche hierher oder erstelle eines im Projekt.",
+    "issues": "{count, plural, one {# Problem} other {# Probleme}}"
+  },
+  "statusKindProgress": {
+    "summary": "{open} offen, {waiting} wartend, {done} erledigt",
+    "open": "{count} offen",
+    "waiting": "{count} wartend",
+    "done": "{count} erledigt"
+  },
+  "project": {
+    "newIssue": "Neues Problem",
+    "visibility": "Leitung: {department} · sichtbar für {count, plural, one {# Mitglied} other {# Mitglieder}}, {department}-Admins und Organisations-Admins",
+    "tabsLabel": "Projektbereiche",
+    "tabs": {
+      "overview": "Übersicht",
+      "issues": "Probleme",
+      "members": "Mitglieder",
+      "settings": "Einstellungen"
+    },
+    "adminBadge": "Admin",
+    "placeholders": {
+      "issues": "Hier erscheinen die Probleme des Projekts.",
+      "members": "Hier erscheinen die Mitglieder des Projekts.",
+      "settings": "Hier erscheinen die Einstellungen des Projekts."
+    },
+    "about": {
+      "title": "Über",
+      "dates": "Zeitraum",
+      "lead": "Leitung",
+      "departments": "Abteilungen",
+      "until": "Bis {date}"
+    },
+    "progress": {
+      "title": "Fortschritt",
+      "summary": "{count, plural, one {# Problem} other {# Probleme}} · {percent} erledigt",
+      "empty": "Noch keine Probleme."
+    },
+    "overdue": {
+      "title": "Überfällig",
+      "summary": "{issues, plural, =0 {} one {# Problem} other {# Probleme}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# Checklistenpunkt} other {# Checklistenpunkte}}",
+      "empty": "Nichts überfällig.",
+      "daysLate": "{count, plural, one {# Tag} other {# Tage}}",
+      "markDone": "„{text}“ als erledigt markieren"
+    },
+    "activity": {
+      "title": "Letzte Aktivität",
+      "empty": "Noch keine Aktivität.",
+      "showAll": "Alle Aktivitäten anzeigen",
+      "statusChanged": "<b>{actor}</b> hat <i>{issue}</i> nach {status} verschoben",
+      "changesAccepted": "<b>{actor}</b> hat {count, plural, one {# Änderung} other {# Änderungen}} aus <i>{source}</i> übernommen",
+      "movedIntoProject": "<b>{actor}</b> hat <i>{issue}</i> in dieses Projekt verschoben",
+      "memberAdded": "<b>{actor}</b> hat {member} ({department}) als Mitglied hinzugefügt"
+    },
+    "knowledge": {
+      "title": "Verknüpftes Wissen",
+      "link": "Artikel verknüpfen",
+      "empty": "Keine verknüpften Artikel.",
+      "status": {
+        "published": "Veröffentlicht",
+        "draft": "Entwurf"
+      }
+    }
   }
 }

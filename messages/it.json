@@ -18,7 +18,11 @@
       "organization": "Organizzazione",
       "billing": "Fatturazione",
       "staffTools": "Strumenti staff"
-    }
+    },
+    "showViews": "Mostra le viste fissate in {name}",
+    "hideViews": "Nascondi le viste fissate in {name}",
+    "projects": "Progetti",
+    "allProjects": "Tutti i progetti"
   },
   "userMenu": {
     "profile": "Profilo",
@@ -1058,5 +1062,86 @@
     "label": "Azioni multiple",
     "selected": "{count, plural, one {# selezionata} other {# selezionate}}",
     "clear": "Annulla selezione"
+  },
+  "pinButton": {
+    "pin": "Fissa “{name}” nella sidebar",
+    "unpin": "Togli “{name}” dalla sidebar"
+  },
+  "projects": {
+    "title": "Progetti",
+    "newProject": "Nuovo progetto",
+    "scopeLabel": "Quali progetti",
+    "scopes": {
+      "mine": "I miei progetti",
+      "all": "Tutti quelli visibili"
+    },
+    "leadAny": "Reparto guida: qualsiasi",
+    "searchPlaceholder": "Cerca progetti"
+  },
+  "projectCard": {
+    "lead": "Guida: {department}",
+    "leadUntil": "Guida: {department} · fino al {date}",
+    "empty": "Ancora nessuna segnalazione. Spostane qui o creane una dal progetto.",
+    "issues": "{count, plural, one {# segnalazione} other {# segnalazioni}}"
+  },
+  "statusKindProgress": {
+    "summary": "{open} aperte, {waiting} in attesa, {done} chiuse",
+    "open": "{count} aperte",
+    "waiting": "{count} in attesa",
+    "done": "{count} chiuse"
+  },
+  "project": {
+    "newIssue": "Nuova segnalazione",
+    "visibility": "Guida: {department} · visibile ai suoi {count, plural, one {# membro} other {# membri}}, agli admin di {department} e agli admin dell’organizzazione",
+    "tabsLabel": "Sezioni del progetto",
+    "tabs": {
+      "overview": "Panoramica",
+      "issues": "Segnalazioni",
+      "members": "Membri",
+      "settings": "Impostazioni"
+    },
+    "adminBadge": "Admin",
+    "placeholders": {
+      "issues": "Qui verranno mostrate le segnalazioni del progetto.",
+      "members": "Qui verranno mostrati i membri del progetto.",
+      "settings": "Qui verranno mostrate le impostazioni del progetto."
+    },
+    "about": {
+      "title": "Informazioni",
+      "dates": "Date",
+      "lead": "Guida",
+      "departments": "Reparti",
+      "until": "Fino al {date}"
+    },
+    "progress": {
+      "title": "Avanzamento",
+      "summary": "{count, plural, one {# segnalazione} other {# segnalazioni}} · {percent} chiuse",
+      "empty": "Ancora nessuna segnalazione."
+    },
+    "overdue": {
+      "title": "In ritardo",
+      "summary": "{issues, plural, =0 {} one {# segnalazione} other {# segnalazioni}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# voce di checklist} other {# voci di checklist}}",
+      "empty": "Niente in ritardo.",
+      "daysLate": "{count, plural, one {# giorno} other {# giorni}}",
+      "markDone": "Segna “{text}” come fatto"
+    },
+    "activity": {
+      "title": "Attività recente",
+      "empty": "Ancora nessuna attività.",
+      "showAll": "Mostra tutta l’attività",
+      "statusChanged": "<b>{actor}</b> ha spostato <i>{issue}</i> in {status}",
+      "changesAccepted": "<b>{actor}</b> ha accettato {count, plural, one {# modifica} other {# modifiche}} da <i>{source}</i>",
+      "movedIntoProject": "<b>{actor}</b> ha spostato <i>{issue}</i> in questo progetto",
+      "memberAdded": "<b>{actor}</b> ha aggiunto {member} ({department}) come membro"
+    },
+    "knowledge": {
+      "title": "Conoscenza collegata",
+      "link": "Collega articolo",
+      "empty": "Nessun articolo collegato.",
+      "status": {
+        "published": "Pubblicato",
+        "draft": "Bozza"
+      }
+    }
   }
 }

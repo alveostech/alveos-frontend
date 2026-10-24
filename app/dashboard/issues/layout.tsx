@@ -1,8 +1,7 @@
 import { useTranslations } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
-import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
-import { ISSUES_TABS } from "./_tabs/tab-items"
+import { IssuesTabs } from "./_tabs/IssuesTabs"
 
 const IssuesLayout = ({ children }: LayoutProps<"/dashboard/issues">) => {
   const t = useTranslations("issues")
@@ -18,12 +17,7 @@ const IssuesLayout = ({ children }: LayoutProps<"/dashboard/issues">) => {
           placeholder={t("searchPlaceholder")}
         />
       }
-      headerBottom={
-        <PageTabs
-          label={t("tabsLabel")}
-          items={ISSUES_TABS.map((tab) => ({ href: tab.href, label: t(`tabs.${tab.labelKey}`) }))}
-        />
-      }
+      headerBottom={<IssuesTabs />}
     >
       {children}
     </DashboardPage>

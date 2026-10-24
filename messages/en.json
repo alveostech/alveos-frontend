@@ -18,7 +18,11 @@
       "organization": "Organisation",
       "billing": "Billing",
       "staffTools": "Staff tools"
-    }
+    },
+    "showViews": "Show the views pinned under {name}",
+    "hideViews": "Hide the views pinned under {name}",
+    "projects": "Projects",
+    "allProjects": "All projects"
   },
   "userMenu": {
     "profile": "Profile",
@@ -1058,5 +1062,86 @@
     "label": "Bulk actions",
     "selected": "{count} selected",
     "clear": "Clear selection"
+  },
+  "pinButton": {
+    "pin": "Pin “{name}” to the sidebar",
+    "unpin": "Unpin “{name}” from the sidebar"
+  },
+  "projects": {
+    "title": "Projects",
+    "newProject": "New project",
+    "scopeLabel": "Which projects",
+    "scopes": {
+      "mine": "My projects",
+      "all": "All I can see"
+    },
+    "leadAny": "Lead department: any",
+    "searchPlaceholder": "Search projects"
+  },
+  "projectCard": {
+    "lead": "Lead: {department}",
+    "leadUntil": "Lead: {department} · until {date}",
+    "empty": "No issues yet. Move issues in, or create one from the project.",
+    "issues": "{count, plural, one {# issue} other {# issues}}"
+  },
+  "statusKindProgress": {
+    "summary": "{open} open, {waiting} waiting, {done} done",
+    "open": "{count} open",
+    "waiting": "{count} waiting",
+    "done": "{count} done"
+  },
+  "project": {
+    "newIssue": "New issue",
+    "visibility": "Lead: {department} · visible to its {count, plural, one {# member} other {# members}}, {department} admins and org admins",
+    "tabsLabel": "Project sections",
+    "tabs": {
+      "overview": "Overview",
+      "issues": "Issues",
+      "members": "Members",
+      "settings": "Settings"
+    },
+    "adminBadge": "Admin",
+    "placeholders": {
+      "issues": "The project's issues will show here.",
+      "members": "The project's members will show here.",
+      "settings": "The project's settings will show here."
+    },
+    "about": {
+      "title": "About",
+      "dates": "Dates",
+      "lead": "Lead",
+      "departments": "Departments",
+      "until": "Until {date}"
+    },
+    "progress": {
+      "title": "Progress",
+      "summary": "{count, plural, one {# issue} other {# issues}} · {percent} done",
+      "empty": "No issues yet."
+    },
+    "overdue": {
+      "title": "Overdue",
+      "summary": "{issues, plural, =0 {} one {# issue} other {# issues}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# checklist item} other {# checklist items}}",
+      "empty": "Nothing overdue.",
+      "daysLate": "{count, plural, one {# day} other {# days}}",
+      "markDone": "Mark “{text}” as done"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "empty": "No activity yet.",
+      "showAll": "Show all activity",
+      "statusChanged": "<b>{actor}</b> moved <i>{issue}</i> to {status}",
+      "changesAccepted": "<b>{actor}</b> accepted {count, plural, one {# change} other {# changes}} from <i>{source}</i>",
+      "movedIntoProject": "<b>{actor}</b> moved <i>{issue}</i> into this project",
+      "memberAdded": "<b>{actor}</b> added {member} ({department}) as a member"
+    },
+    "knowledge": {
+      "title": "Linked knowledge",
+      "link": "Link article",
+      "empty": "No linked articles.",
+      "status": {
+        "published": "Published",
+        "draft": "Draft"
+      }
+    }
   }
 }
