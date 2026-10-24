@@ -50,7 +50,26 @@
     }
   },
   "issues": {
-    "title": "Probleme"
+    "title": "Probleme",
+    "searchPlaceholder": "Caută probleme",
+    "tabsLabel": "Vizualizări probleme",
+    "tabs": {
+      "myWork": "Munca mea",
+      "all": "Toate problemele",
+      "triage": "De triat",
+      "mentions": "Mențiuni și partajate"
+    },
+    "myWork": {
+      "label": "Munca mea",
+      "empty": "Nu ai nimic asignat.",
+      "due": "Termen {relative}",
+      "groups": {
+        "sources": "Surse de revizuit",
+        "overdue": "Întârziate",
+        "today": "Azi",
+        "upcoming": "Urmează"
+      }
+    }
   },
   "insights": {
     "title": "Analize"
@@ -473,6 +492,7 @@
     },
     "actionError": "Ceva n-a mers. Încearcă din nou.",
     "tabs": {
+      "issues": "Probleme",
       "members": "Membri",
       "knowledge": "Cunoștințe",
       "publicPage": "Pagina publică",
@@ -543,6 +563,28 @@
       },
       "comingSoon": "Publicarea paginilor publice vine în curând.",
       "save": "Salvează modificările"
+    },
+    "issues": {
+      "viewsLabel": "Vizualizări salvate",
+      "allIssues": "Toate problemele",
+      "layoutLabel": "Aspect",
+      "layouts": {
+        "board": "Board",
+        "list": "Listă"
+      },
+      "boardLabel": "Board-ul {department}",
+      "triage": {
+        "message": "<b>{count, plural, one {# problemă trebuie triată.} few {# probleme trebuie triate.} other {# de probleme trebuie triate.}}</b> Trimise din pagina publică fără toate câmpurile obligatorii; rămân în afara board-ului până sunt completate.",
+        "review": "Revizuiește"
+      },
+      "listLabel": "Problemele {department}",
+      "bulk": {
+        "changeStatus": "Schimbă statusul",
+        "assign": "Asignează",
+        "priority": "Prioritate",
+        "moveToProject": "Mută în proiect",
+        "addLabel": "Adaugă etichetă"
+      }
     }
   },
   "assistantPanel": {
@@ -930,5 +972,91 @@
       "title": "Ceva n-a mers bine",
       "body": "Cererea nu a putut fi verificată. Verifică-ți conexiunea și reîncarcă pagina."
     }
+  },
+  "groupedList": {
+    "empty": "Nimic aici."
+  },
+  "issuePriority": {
+    "label": "Prioritate {priority}",
+    "values": {
+      "urgent": "urgentă",
+      "high": "ridicată",
+      "medium": "medie",
+      "low": "scăzută"
+    }
+  },
+  "workItemRow": {
+    "departmentStatus": "{department} · {status}",
+    "sharedWithYou": "Partajată cu tine",
+    "checklistItem": "Element de checklist",
+    "markDone": "Marchează „{text}” ca făcut",
+    "inIssue": "în: {title}",
+    "reminder": "Memento {time}",
+    "proposedChanges": "{count, plural, one {# modificare propusă} few {# modificări propuse} other {# de modificări propuse}}",
+    "onIssue": "pe: {title}",
+    "review": "Revizuiește",
+    "sourceKinds": {
+      "video": "Video",
+      "audio": "Audio",
+      "document": "Document"
+    }
+  },
+  "issueFilterBar": {
+    "add": "Filtru",
+    "addTitle": "Adaugă un filtru",
+    "saveView": "Salvează vizualizarea"
+  },
+  "issueFilters": {
+    "departmentAll": "Departament: toate",
+    "priorityAny": "Prioritate: oricare",
+    "assigneeAnyone": "Responsabil: oricine",
+    "typeAll": "Tip: toate",
+    "columns": "Coloane",
+    "groupStatus": "Grupare: Status",
+    "sortDue": "Sortare: Termen"
+  },
+  "statusKind": {
+    "open": "Deschis",
+    "waiting": "În așteptare",
+    "done": "Închis"
+  },
+  "sla": {
+    "reply": "Răspuns în {duration}",
+    "resolve": "Rezolvare în {duration}",
+    "breached": "SLA depășit",
+    "paused": "SLA în pauză",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}"
+  },
+  "issueCard": {
+    "unassigned": "Neasignată",
+    "checklist": "Checklist {done}/{total}",
+    "shared": "Partajată · {count}"
+  },
+  "issueBoard": {
+    "emptyColumn": "Nicio problemă"
+  },
+  "issueTable": {
+    "columns": {
+      "title": "Titlu",
+      "type": "Tip",
+      "status": "Status",
+      "priority": "Prioritate",
+      "assignee": "Responsabil",
+      "due": "Termen",
+      "sla": "SLA",
+      "project": "Proiect",
+      "updated": "Actualizată"
+    },
+    "selectAll": "Selectează tot",
+    "selectRow": "Selectează „{title}”",
+    "unassigned": "Neasignată",
+    "empty": "Nicio problemă."
+  },
+  "bulkActionBar": {
+    "label": "Acțiuni în masă",
+    "selected": "{count, plural, one {# selectată} few {# selectate} other {# de selectate}}",
+    "clear": "Golește selecția"
   }
 }

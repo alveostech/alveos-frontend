@@ -1,9 +1,6 @@
-import { useTranslations } from "next-intl"
-import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { redirect } from "next/navigation"
+import { ISSUES_TABS } from "./_tabs/tab-items"
 
-const IssuesPage = () => {
-  const t = useTranslations("issues")
-  return <DashboardPage title={t("title")}>{null}</DashboardPage>
-}
+const IssuesPage = () => redirect(ISSUES_TABS[0].href)
 
 export default IssuesPage

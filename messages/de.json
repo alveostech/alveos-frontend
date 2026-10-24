@@ -50,7 +50,26 @@
     }
   },
   "issues": {
-    "title": "Probleme"
+    "title": "Probleme",
+    "searchPlaceholder": "Probleme suchen",
+    "tabsLabel": "Problemansichten",
+    "tabs": {
+      "myWork": "Meine Arbeit",
+      "all": "Alle Probleme",
+      "triage": "Zu sichten",
+      "mentions": "Erwähnungen und geteilt"
+    },
+    "myWork": {
+      "label": "Meine Arbeit",
+      "empty": "Dir ist nichts zugewiesen.",
+      "due": "Fällig {relative}",
+      "groups": {
+        "sources": "Zu prüfende Quellen",
+        "overdue": "Überfällig",
+        "today": "Heute",
+        "upcoming": "Demnächst"
+      }
+    }
   },
   "insights": {
     "title": "Analysen"
@@ -473,6 +492,7 @@
     },
     "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
     "tabs": {
+      "issues": "Probleme",
       "members": "Mitglieder",
       "knowledge": "Wissen",
       "publicPage": "Öffentliche Seite",
@@ -543,6 +563,28 @@
       },
       "comingSoon": "Das Veröffentlichen öffentlicher Seiten kommt bald.",
       "save": "Änderungen speichern"
+    },
+    "issues": {
+      "viewsLabel": "Gespeicherte Ansichten",
+      "allIssues": "Alle Probleme",
+      "layoutLabel": "Layout",
+      "layouts": {
+        "board": "Board",
+        "list": "Liste"
+      },
+      "boardLabel": "Board von {department}",
+      "triage": {
+        "message": "<b>{count, plural, one {# Problem muss gesichtet werden.} other {# Probleme müssen gesichtet werden.}}</b> Über die öffentliche Seite ohne alle Pflichtfelder eingereicht; sie erscheinen erst auf dem Board, wenn sie vervollständigt sind.",
+        "review": "Prüfen"
+      },
+      "listLabel": "Probleme von {department}",
+      "bulk": {
+        "changeStatus": "Status ändern",
+        "assign": "Zuweisen",
+        "priority": "Priorität",
+        "moveToProject": "In Projekt verschieben",
+        "addLabel": "Label hinzufügen"
+      }
     }
   },
   "assistantPanel": {
@@ -930,5 +972,91 @@
       "title": "Etwas ist schiefgelaufen",
       "body": "Die Anfrage konnte nicht geprüft werden. Prüfe deine Verbindung und lade die Seite neu."
     }
+  },
+  "groupedList": {
+    "empty": "Hier ist nichts."
+  },
+  "issuePriority": {
+    "label": "Priorität: {priority}",
+    "values": {
+      "urgent": "Dringend",
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig"
+    }
+  },
+  "workItemRow": {
+    "departmentStatus": "{department} · {status}",
+    "sharedWithYou": "Mit dir geteilt",
+    "checklistItem": "Checklistenpunkt",
+    "markDone": "„{text}“ als erledigt markieren",
+    "inIssue": "in: {title}",
+    "reminder": "Erinnerung {time}",
+    "proposedChanges": "{count, plural, one {# vorgeschlagene Änderung} other {# vorgeschlagene Änderungen}}",
+    "onIssue": "zu: {title}",
+    "review": "Prüfen",
+    "sourceKinds": {
+      "video": "Video",
+      "audio": "Audio",
+      "document": "Dokument"
+    }
+  },
+  "issueFilterBar": {
+    "add": "Filter",
+    "addTitle": "Filter hinzufügen",
+    "saveView": "Ansicht speichern"
+  },
+  "issueFilters": {
+    "departmentAll": "Abteilung: alle",
+    "priorityAny": "Priorität: beliebig",
+    "assigneeAnyone": "Zuständig: alle",
+    "typeAll": "Typ: alle",
+    "columns": "Spalten",
+    "groupStatus": "Gruppieren: Status",
+    "sortDue": "Sortieren: Fälligkeit"
+  },
+  "statusKind": {
+    "open": "Offen",
+    "waiting": "Wartend",
+    "done": "Erledigt"
+  },
+  "sla": {
+    "reply": "Antwort in {duration}",
+    "resolve": "Lösung in {duration}",
+    "breached": "SLA verletzt",
+    "paused": "SLA pausiert",
+    "minutes": "{count} Min.",
+    "hours": "{count} Std.",
+    "days": "{count, plural, one {# Tag} other {# Tagen}}"
+  },
+  "issueCard": {
+    "unassigned": "Nicht zugewiesen",
+    "checklist": "Checkliste {done}/{total}",
+    "shared": "Geteilt · {count}"
+  },
+  "issueBoard": {
+    "emptyColumn": "Keine Probleme"
+  },
+  "issueTable": {
+    "columns": {
+      "title": "Titel",
+      "type": "Typ",
+      "status": "Status",
+      "priority": "Priorität",
+      "assignee": "Zuständig",
+      "due": "Fällig",
+      "sla": "SLA",
+      "project": "Projekt",
+      "updated": "Aktualisiert"
+    },
+    "selectAll": "Alle auswählen",
+    "selectRow": "„{title}“ auswählen",
+    "unassigned": "Nicht zugewiesen",
+    "empty": "Keine Probleme."
+  },
+  "bulkActionBar": {
+    "label": "Sammelaktionen",
+    "selected": "{count} ausgewählt",
+    "clear": "Auswahl aufheben"
   }
 }

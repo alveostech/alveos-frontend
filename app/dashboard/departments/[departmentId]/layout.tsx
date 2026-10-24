@@ -150,13 +150,18 @@ const DepartmentLayout = ({
       ]
     : undefined
 
+  const tabs = getDepartmentTabs(department.id)
+  // The issues board scrolls inside its columns, so that tab fills the viewport.
+  const onIssuesTab = tabs.some((tab) => tab.labelKey === "issues" && tab.href === pathname)
+
   return (
     <DashboardPage
       title={department.name}
       breadcrumbItems={breadcrumbItems}
+      fillViewport={onIssuesTab}
       headerBottom={
         <nav className="mt-4 -mb-px flex gap-1">
-          {getDepartmentTabs(department.id).map((tab) => {
+          {tabs.map((tab) => {
             const active = pathname === tab.href
             const count = tab.labelKey === "members" ? memberCount : null
             return (

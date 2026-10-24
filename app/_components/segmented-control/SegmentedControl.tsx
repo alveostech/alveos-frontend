@@ -15,6 +15,8 @@ type SegmentedControlProps<Value extends string> = {
   onChange: (value: Value) => void
   /** `sm` sits inline in a toolbar; `md` is a compact switch, e.g. in a dialog header; `lg` fills the width of a form, one equal column per item. */
   size?: SegmentedControlSize
+  /** Shows only each item's icon; its label becomes the accessible name and tooltip. */
+  iconOnly?: boolean
   className?: string
 }
 
@@ -47,6 +49,7 @@ export const SegmentedControl = <Value extends string>({
   value,
   onChange,
   size = "sm",
+  iconOnly = false,
   className,
 }: SegmentedControlProps<Value>) => {
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
@@ -76,13 +79,15 @@ export const SegmentedControl = <Value extends string>({
             type="button"
             role="radio"
             aria-checked={checked}
+            aria-label={iconOnly ? item.label : undefined}
+            title={iconOnly ? item.label : undefined}
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(item.value)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={`flex cursor-pointer items-center whitespace-nowrap transition-colors select-none focus-visible:outline-2 ${OPTION_CLASSES[size]}`}
           >
             {Icon && <Icon aria-hidden strokeWidth={2} className={size === "lg" ? "size-4" : "size-3.5"} />}
-            {item.label}
+            {!iconOnly && item.label}
           </button>
         )
       })}

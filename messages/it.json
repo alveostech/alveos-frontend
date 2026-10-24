@@ -50,7 +50,26 @@
     }
   },
   "issues": {
-    "title": "Segnalazioni"
+    "title": "Segnalazioni",
+    "searchPlaceholder": "Cerca segnalazioni",
+    "tabsLabel": "Viste delle segnalazioni",
+    "tabs": {
+      "myWork": "Il mio lavoro",
+      "all": "Tutte le segnalazioni",
+      "triage": "Da smistare",
+      "mentions": "Menzioni e condivise"
+    },
+    "myWork": {
+      "label": "Il mio lavoro",
+      "empty": "Niente assegnato a te.",
+      "due": "Scadenza {relative}",
+      "groups": {
+        "sources": "Fonti da rivedere",
+        "overdue": "In ritardo",
+        "today": "Oggi",
+        "upcoming": "Prossime"
+      }
+    }
   },
   "insights": {
     "title": "Analisi"
@@ -473,6 +492,7 @@
     },
     "actionError": "Qualcosa è andato storto. Riprova.",
     "tabs": {
+      "issues": "Segnalazioni",
       "members": "Membri",
       "knowledge": "Conoscenza",
       "publicPage": "Pagina pubblica",
@@ -543,6 +563,28 @@
       },
       "comingSoon": "La pubblicazione delle pagine pubbliche arriverà presto.",
       "save": "Salva modifiche"
+    },
+    "issues": {
+      "viewsLabel": "Viste salvate",
+      "allIssues": "Tutte le segnalazioni",
+      "layoutLabel": "Layout",
+      "layouts": {
+        "board": "Bacheca",
+        "list": "Elenco"
+      },
+      "boardLabel": "Bacheca di {department}",
+      "triage": {
+        "message": "<b>{count, plural, one {# segnalazione da smistare.} other {# segnalazioni da smistare.}}</b> Inviate dalla pagina pubblica senza alcuni campi obbligatori; restano fuori dalla bacheca finché non vengono completate.",
+        "review": "Rivedi"
+      },
+      "listLabel": "Segnalazioni di {department}",
+      "bulk": {
+        "changeStatus": "Cambia stato",
+        "assign": "Assegna",
+        "priority": "Priorità",
+        "moveToProject": "Sposta nel progetto",
+        "addLabel": "Aggiungi etichetta"
+      }
     }
   },
   "assistantPanel": {
@@ -930,5 +972,91 @@
       "title": "Qualcosa è andato storto",
       "body": "Non è stato possibile verificare la richiesta. Controlla la connessione e ricarica la pagina."
     }
+  },
+  "groupedList": {
+    "empty": "Niente qui."
+  },
+  "issuePriority": {
+    "label": "Priorità {priority}",
+    "values": {
+      "urgent": "urgente",
+      "high": "alta",
+      "medium": "media",
+      "low": "bassa"
+    }
+  },
+  "workItemRow": {
+    "departmentStatus": "{department} · {status}",
+    "sharedWithYou": "Condivisa con te",
+    "checklistItem": "Voce di checklist",
+    "markDone": "Segna “{text}” come fatto",
+    "inIssue": "in: {title}",
+    "reminder": "Promemoria {time}",
+    "proposedChanges": "{count, plural, one {# modifica proposta} other {# modifiche proposte}}",
+    "onIssue": "su: {title}",
+    "review": "Rivedi",
+    "sourceKinds": {
+      "video": "Video",
+      "audio": "Audio",
+      "document": "Documento"
+    }
+  },
+  "issueFilterBar": {
+    "add": "Filtro",
+    "addTitle": "Aggiungi un filtro",
+    "saveView": "Salva vista"
+  },
+  "issueFilters": {
+    "departmentAll": "Reparto: tutti",
+    "priorityAny": "Priorità: qualsiasi",
+    "assigneeAnyone": "Assegnatario: chiunque",
+    "typeAll": "Tipo: tutti",
+    "columns": "Colonne",
+    "groupStatus": "Raggruppa: Stato",
+    "sortDue": "Ordina: Scadenza"
+  },
+  "statusKind": {
+    "open": "Aperto",
+    "waiting": "In attesa",
+    "done": "Chiuso"
+  },
+  "sla": {
+    "reply": "Rispondi entro {duration}",
+    "resolve": "Risolvi entro {duration}",
+    "breached": "SLA violato",
+    "paused": "SLA in pausa",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "days": "{count, plural, one {# giorno} other {# giorni}}"
+  },
+  "issueCard": {
+    "unassigned": "Non assegnata",
+    "checklist": "Checklist {done}/{total}",
+    "shared": "Condivisa · {count}"
+  },
+  "issueBoard": {
+    "emptyColumn": "Nessuna segnalazione"
+  },
+  "issueTable": {
+    "columns": {
+      "title": "Titolo",
+      "type": "Tipo",
+      "status": "Stato",
+      "priority": "Priorità",
+      "assignee": "Assegnatario",
+      "due": "Scadenza",
+      "sla": "SLA",
+      "project": "Progetto",
+      "updated": "Aggiornata"
+    },
+    "selectAll": "Seleziona tutte",
+    "selectRow": "Seleziona “{title}”",
+    "unassigned": "Non assegnata",
+    "empty": "Nessuna segnalazione."
+  },
+  "bulkActionBar": {
+    "label": "Azioni multiple",
+    "selected": "{count, plural, one {# selezionata} other {# selezionate}}",
+    "clear": "Annulla selezione"
   }
 }

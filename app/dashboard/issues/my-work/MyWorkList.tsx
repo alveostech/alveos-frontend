@@ -1,0 +1,86 @@
+"use client"
+
+import { useState } from "react"
+import { useFormatter, useTranslations } from "next-intl"
+import { GroupedList, type GroupedListGroup } from "@/app/_components/grouped-list/GroupedList"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { ChecklistItemRow } from "@/app/_components/work-item-row/ChecklistItemRow"
+import { IssueRow } from "@/app/_components/work-item-row/IssueRow"
+import { SourceRow } from "@/app/_components/work-item-row/SourceRow"
+import { WorkItemMeta } from "@/app/_components/work-item-row/WorkItemRow"
+import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { fromDateKey, type MyWorkItem } from "@/app/_lib/issues/my-work"
+import { useMyWork } from "@/app/_lib/issues/use-my-work"
+
+export const MyWorkList = () => {
+  const t = useTranslations("issues.myWork")
+  const format = useFormatter()
+  const { groups, today, loading } = useMyWork()
+  const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  // Ticked locally only, until checklist items can be saved.
+  const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())
+
+  if (!groups || !today) {
+    return showLoadingSkeleton ? <Skeleton count={6} /> : null
+  }
+
+  const toggleChecked = (id: number, checked: boolean) =>
+    setCheckedIds((current) => {
+      const next = new Set(current)
+      if (checked) {
+        next.add(id)
+      } else {
+        next.delete(id)
+      }
+      return next
+    })
+
+  // Today's rows need no due date: the group says it.
+  const dueMeta = (due: string | null, overdue: boolean) =>
+    due !== null &&
+    due !== today && (
+      <WorkItemMeta tone={overdue ? "danger" : "default"}>
+        {t("due", { relative: format.relativeTime(fromDateKey(due), { now: fromDateKey(today), unit: "day" }) })}
+      </WorkItemMeta>
+    )
+
+  const toRows = (items: MyWorkItem[], overdue = false): GroupedListGroup["rows"] =>
+    items.map((entry) =>
+      entry.kind === "issue"
+        ? {
+            id: `issue-${entry.issue.id}`,
+            content: <IssueRow issue={entry.issue} extraMeta={dueMeta(entry.issue.due, overdue)} />,
+          }
+        : {
+            id: `checklist-${entry.item.id}`,
+            content: (
+              <ChecklistItemRow
+                item={entry.item}
+                checked={checkedIds.has(entry.item.id)}
+                onCheckedChange={(checked) => toggleChecked(entry.item.id, checked)}
+                extraMeta={dueMeta(entry.item.due, overdue)}
+              />
+            ),
+          },
+    )
+
+  return (
+    <GroupedList
+      label={t("label")}
+      emptyMessage={t("empty")}
+      groups={[
+        {
+          id: "sources",
+          title: t("groups.sources"),
+          rows: groups.sources.map((source) => ({
+            id: `source-${source.id}`,
+            content: <SourceRow source={source} />,
+          })),
+        },
+        { id: "overdue", title: t("groups.overdue"), tone: "danger", rows: toRows(groups.overdue, true) },
+        { id: "today", title: t("groups.today"), rows: toRows(groups.today) },
+        { id: "upcoming", title: t("groups.upcoming"), rows: toRows(groups.upcoming) },
+      ]}
+    />
+  )
+}

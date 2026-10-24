@@ -50,7 +50,26 @@
     }
   },
   "issues": {
-    "title": "Issues"
+    "title": "Issues",
+    "searchPlaceholder": "Search issues",
+    "tabsLabel": "Issue views",
+    "tabs": {
+      "myWork": "My work",
+      "all": "All issues",
+      "triage": "Needs triage",
+      "mentions": "Mentions and shared"
+    },
+    "myWork": {
+      "label": "My work",
+      "empty": "Nothing assigned to you.",
+      "due": "Due {relative}",
+      "groups": {
+        "sources": "Sources to review",
+        "overdue": "Overdue",
+        "today": "Today",
+        "upcoming": "Upcoming"
+      }
+    }
   },
   "insights": {
     "title": "Insights"
@@ -473,6 +492,7 @@
     },
     "actionError": "Something went wrong. Try again.",
     "tabs": {
+      "issues": "Issues",
       "members": "Members",
       "knowledge": "Knowledge",
       "publicPage": "Public page",
@@ -543,6 +563,28 @@
       },
       "comingSoon": "Publishing public pages is coming soon.",
       "save": "Save changes"
+    },
+    "issues": {
+      "viewsLabel": "Saved views",
+      "allIssues": "All issues",
+      "layoutLabel": "Layout",
+      "layouts": {
+        "board": "Board",
+        "list": "List"
+      },
+      "boardLabel": "{department} board",
+      "triage": {
+        "message": "<b>{count, plural, one {# issue needs triage.} other {# issues need triage.}}</b> Submitted from the public page with required fields missing; they stay off the board until completed.",
+        "review": "Review"
+      },
+      "listLabel": "{department} issues",
+      "bulk": {
+        "changeStatus": "Change status",
+        "assign": "Assign",
+        "priority": "Priority",
+        "moveToProject": "Move to project",
+        "addLabel": "Add label"
+      }
     }
   },
   "assistantPanel": {
@@ -930,5 +972,91 @@
       "title": "Something went wrong",
       "body": "Couldn't check the request. Check your connection and reload the page."
     }
+  },
+  "groupedList": {
+    "empty": "Nothing here."
+  },
+  "issuePriority": {
+    "label": "{priority} priority",
+    "values": {
+      "urgent": "Urgent",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    }
+  },
+  "workItemRow": {
+    "departmentStatus": "{department} · {status}",
+    "sharedWithYou": "Shared with you",
+    "checklistItem": "Checklist item",
+    "markDone": "Mark “{text}” as done",
+    "inIssue": "in: {title}",
+    "reminder": "Reminder {time}",
+    "proposedChanges": "{count, plural, one {# proposed change} other {# proposed changes}}",
+    "onIssue": "on: {title}",
+    "review": "Review",
+    "sourceKinds": {
+      "video": "Video",
+      "audio": "Audio",
+      "document": "Document"
+    }
+  },
+  "issueFilterBar": {
+    "add": "Filter",
+    "addTitle": "Add a filter",
+    "saveView": "Save view"
+  },
+  "issueFilters": {
+    "departmentAll": "Department: all",
+    "priorityAny": "Priority: any",
+    "assigneeAnyone": "Assignee: anyone",
+    "typeAll": "Type: all",
+    "columns": "Columns",
+    "groupStatus": "Group: Status",
+    "sortDue": "Sort: Due date"
+  },
+  "statusKind": {
+    "open": "Open",
+    "waiting": "Waiting",
+    "done": "Done"
+  },
+  "sla": {
+    "reply": "Reply in {duration}",
+    "resolve": "Resolve in {duration}",
+    "breached": "SLA breached",
+    "paused": "SLA paused",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "days": "{count, plural, one {# day} other {# days}}"
+  },
+  "issueCard": {
+    "unassigned": "Unassigned",
+    "checklist": "Checklist {done}/{total}",
+    "shared": "Shared · {count}"
+  },
+  "issueBoard": {
+    "emptyColumn": "No issues"
+  },
+  "issueTable": {
+    "columns": {
+      "title": "Title",
+      "type": "Type",
+      "status": "Status",
+      "priority": "Priority",
+      "assignee": "Assignee",
+      "due": "Due",
+      "sla": "SLA",
+      "project": "Project",
+      "updated": "Updated"
+    },
+    "selectAll": "Select all",
+    "selectRow": "Select “{title}”",
+    "unassigned": "Unassigned",
+    "empty": "No issues."
+  },
+  "bulkActionBar": {
+    "label": "Bulk actions",
+    "selected": "{count} selected",
+    "clear": "Clear selection"
   }
 }
