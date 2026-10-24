@@ -22,7 +22,7 @@ export const DepartmentList = () => {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-h-0 flex-col gap-4">
       {selectedIds.size > 0 && (
         <BulkActionBar
           count={selectedIds.size}

@@ -155,13 +155,15 @@ export const IssueTable = ({
   const columnCount = columns.length + (selection ? 1 : 0)
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-black/8 dark:border-white/[.145]">
+    // The wrapper is the scroll container on both axes, so the header can stick to its top.
+    <div className="min-h-0 overflow-auto rounded-xl border border-black/8 dark:border-white/[.145]">
       <table
         aria-label={label}
         className="w-full min-w-[960px] text-left text-sm [&>tbody:last-child>tr:last-child]:border-0"
       >
-        <thead>
-          <tr className="border-b border-black/8 text-zinc-500 dark:border-white/[.145]">
+        {/* A collapsed border would scroll away with the rows: the line under the header is an inset shadow. */}
+        <thead className="sticky top-0 z-10 bg-zinc-50 dark:bg-black">
+          <tr className="text-zinc-500 [&>th]:shadow-[inset_0_-1px_0_rgb(0_0_0/0.08)] dark:[&>th]:shadow-[inset_0_-1px_0_rgb(255_255_255/0.145)]">
             {selection && (
               <th className="w-10 px-4 py-2.5">
                 <Checkbox
