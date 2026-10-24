@@ -2,14 +2,22 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 import { Folder } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
+import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
 import { AvatarStack } from "@/app/_components/avatar/Avatar"
 import { Chip } from "@/app/_components/chip/Chip"
 import { StatusKindLegend, StatusKindProgress } from "@/app/_components/status-kind-progress/StatusKindProgress"
 import { fromDateKey } from "@/app/_lib/issues/my-work"
-import type { ProjectSummary } from "@/app/_lib/issues/types"
+import type { ProjectHealth, ProjectSummary } from "@/app/_lib/issues/types"
 
 // Members shown as avatars before the rest fold into "+N".
 const MAX_AVATARS = 3
+
+const HEALTH_CLASSES: Record<ProjectHealth, string> = {
+  atRisk: "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
+  onTrack: "bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300",
+  quiet: "bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300",
+  empty: "bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300",
+}
 
 type ProjectCardProps = {
   project: ProjectSummary
@@ -19,15 +27,17 @@ type ProjectCardProps = {
 }
 
 /**
- * A project in a grid: name, lead department and end date, description,
- * departments, progress by status kind and members. The whole card is a link;
- * a project with no issues yet gets a dashed border and a hint instead of its description.
+ * A project in a grid: name, lead department and end date, health, description,
+ * progress by status kind, departments, members and the assistant's note. The whole
+ * card is a link; a project with no issues yet gets a dashed border and a hint
+ * instead of its description.
  */
 export const ProjectCard = ({ project, href, action }: ProjectCardProps) => {
   const t = useTranslations("projectCard")
   const format = useFormatter()
   const { open, waiting, done } = project.issueCounts
-  const empty = open + waiting + done === 0
+  const total = open + waiting + done
+  const empty = total === 0
   const lead = project.endDate
     ? t("leadUntil", {
         department: project.leadDepartment.name,
@@ -56,6 +66,9 @@ export const ProjectCard = ({ project, href, action }: ProjectCardProps) => {
           </Link>
           <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">{lead}</span>
         </div>
+        <span className={`rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap ${HEALTH_CLASSES[project.health]}`}>
+          {t(`health.${project.health}`)}
+        </span>
         {action && <span className="relative z-10 -mt-1 -mr-1 flex">{action}</span>}
       </div>
 
@@ -63,24 +76,37 @@ export const ProjectCard = ({ project, href, action }: ProjectCardProps) => {
         {empty ? t("empty") : project.description}
       </p>
 
-      <div className="flex flex-wrap gap-1.5">
-        {project.departments.map((department) => (
-          <Chip key={department.id}>{department.name}</Chip>
-        ))}
+      <div className="flex items-center gap-3">
+        <span className="flex-1">
+          <StatusKindProgress counts={project.issueCounts} />
+        </span>
+        <span className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+          {format.number(empty ? 0 : done / total, { style: "percent" })}
+        </span>
       </div>
 
-      <StatusKindProgress counts={project.issueCounts} />
+      {empty ? (
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("issues", { count: 0 })}</span>
+      ) : (
+        <StatusKindLegend counts={project.issueCounts} />
+      )}
 
       <div className="flex items-center gap-2.5">
-        {empty ? (
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("issues", { count: 0 })}</span>
-        ) : (
-          <StatusKindLegend counts={project.issueCounts} />
-        )}
-        <span className="ml-auto">
+        <div className="flex min-w-0 flex-wrap gap-1.5">
+          {project.departments.map((department) => (
+            <Chip key={department.id}>{department.name}</Chip>
+          ))}
+        </div>
+        <span className="ml-auto shrink-0">
           <AvatarStack names={project.members.map((member) => member.name)} size="md" max={MAX_AVATARS} />
         </span>
       </div>
+
+      {project.insight && (
+        <span className="flex">
+          <AiBadge size="sm">{project.insight}</AiBadge>
+        </span>
+      )}
     </article>
   )
 }

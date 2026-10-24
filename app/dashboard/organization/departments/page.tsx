@@ -1,16 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ExternalLink, Globe, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
-import { useFormatter, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
-import { NUMERIC_DATE } from "@/i18n/config"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
-import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_components/table/Table"
+import type { TablePagination } from "@/app/_components/table/Table"
+import { DepartmentCard } from "@/app/_components/department-card/DepartmentCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
@@ -20,19 +19,15 @@ import { DepartmentModal } from "@/app/_components/department-modal/DepartmentMo
 import type { DepartmentSummarySchema } from "@/sdk/api"
 import { useOrganizationSummary } from "../_summary/summary-context"
 
-type ListOrganizationDepartmentsSorter = Parameters<
-  typeof client.departments.listOrganizationDepartments
->[0]["sorter"]
-
 const departmentHref = (departmentId: number) => `/dashboard/departments/${departmentId}`
 
 const OrganizationDepartmentsPage = () => {
   const t = useTranslations("organization.departments")
-  const format = useFormatter()
   const router = useRouter()
   const { activeOrganizationId } = useSession()
   const { refreshSummary } = useOrganizationSummary()
-  const [{ page, sorter }, setQueryState] = useTableQueryState()
+  const tTable = useTranslations("table")
+  const [{ page }, setQueryState] = useTableQueryState()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [departments, setDepartments] = useState<DepartmentSummarySchema[]>([])
@@ -64,7 +59,8 @@ const OrganizationDepartmentsPage = () => {
         return client.departments.listOrganizationDepartments({
           handler: { targetOrganizationId: activeOrganizationId },
           page,
-          sorter: (sorter ?? undefined) as ListOrganizationDepartmentsSorter,
+          // cards have no column headers to sort by: always by name
+          sorter: "name",
         })
       })
       .then(({ status, data }) => {
@@ -87,7 +83,7 @@ const OrganizationDepartmentsPage = () => {
     return () => {
       cancelled = true
     }
-  }, [activeOrganizationId, page, sorter, reloadKey])
+  }, [activeOrganizationId, page, reloadKey])
 
   // After a change: reload the list and the layout's summary counts.
   const reload = () => {
@@ -128,76 +124,25 @@ const OrganizationDepartmentsPage = () => {
       .finally(() => setDeleting(false))
   }
 
-  const columns: TableColumn<DepartmentSummarySchema>[] = [
-    {
-      key: "name",
-      header: t("columns.name"),
-      sortable: true,
-      accessor: (department) => (
-        // a real link keeps open-in-new-tab; the row already navigates on a plain click
-        <Link
-          href={departmentHref(department.id)}
-          onClick={(event) => event.stopPropagation()}
-          className="font-medium text-black hover:underline dark:text-zinc-50"
-        >
-          {department.name}
-        </Link>
-      ),
-    },
-    {
-      key: "memberCount",
-      header: t("columns.members"),
-      accessor: (department) => (
-        <span className="font-mono">{format.number(department.memberCount)}</span>
-      ),
-    },
-    {
-      key: "admins",
-      header: t("columns.admins"),
-      accessor: (department) => department.admins.length > 0
-        ? format.list(department.admins.map(({ name }) => name))
-        : <span className="text-zinc-400 dark:text-zinc-600">{t("noAdmins")}</span>,
-    },
-    {
-      key: "publicPage",
-      header: t("columns.publicPage"),
-      // no public pages backend yet, so no department has a published page
-      accessor: () => <span className="text-zinc-400 dark:text-zinc-600">{t("publicPageNotSetUp")}</span>,
-    },
-    {
-      key: "creationTimestamp",
-      header: t("columns.created"),
-      sortable: true,
-      accessor: (department) =>
-        format.dateTime(new Date(department.creationTimestamp), NUMERIC_DATE),
-    },
-    {
-      key: "actions",
-      header: "",
-      accessor: (department) => (
-        // the row navigates: keep the menu's clicks and keys from reaching it
-        <div onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
-          <Menu
-            id={`department-actions-${department.id}`}
-            align="end"
-            trigger={{
-              variant: "ghost",
-              size: "sm",
-              square: true,
-              icon: MoreHorizontal,
-              "aria-label": t("actions.label", { name: department.name }),
-            }}
-            items={[
-              { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(departmentHref(department.id)) },
-              { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openDepartmentModal(department) },
-              { id: "public-page", label: t("actions.publicPage"), icon: Globe, onSelect: () => router.push(`${departmentHref(department.id)}/public-page`) },
-              { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(department) },
-            ]}
-          />
-        </div>
-      ),
-    },
-  ]
+  const actionsMenu = (department: DepartmentSummarySchema) => (
+    <Menu
+      id={`department-actions-${department.id}`}
+      align="end"
+      trigger={{
+        variant: "ghost",
+        size: "sm",
+        square: true,
+        icon: MoreHorizontal,
+        "aria-label": t("actions.label", { name: department.name }),
+      }}
+      items={[
+        { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(departmentHref(department.id)) },
+        { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openDepartmentModal(department) },
+        { id: "public-page", label: t("actions.publicPage"), icon: Globe, onSelect: () => router.push(`${departmentHref(department.id)}/public-page`) },
+        { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(department) },
+      ]}
+    />
+  )
 
   if (loading && pagination === null) {
     return showLoadingSkeleton ? <Skeleton count={4} /> : null
@@ -209,7 +154,7 @@ const OrganizationDepartmentsPage = () => {
 
   return (
     <>
-      {/* the page header is shared by both tabs, so tab actions sit in a toolbar above the table */}
+      {/* the page header is shared by both tabs, so tab actions sit in a toolbar above the cards */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
         {/* UI only: search isn't applied yet — it needs a shared filter pattern
             in Table + CrudMixin first (see the KB's table guide) */}
@@ -226,18 +171,57 @@ const OrganizationDepartmentsPage = () => {
           {t("newDepartment")}
         </Button>
       </div>
-      <Table
-        columns={columns}
-        data={departments}
-        rowKey={(department) => department.id}
-        sorter={sorter as TableSorter | undefined}
-        onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
-        pagination={pagination ?? undefined}
-        onPageChange={(nextPage) => setQueryState({ page: nextPage })}
-        emptyMessage={t("empty")}
-        loading={showLoadingSkeleton}
-        onRowClick={(department) => router.push(departmentHref(department.id))}
-      />
+      {departments.length === 0 ? (
+        <p className="text-sm text-zinc-500">{t("empty")}</p>
+      ) : (
+        <div
+          className={`grid gap-4 transition-opacity duration-150 sm:grid-cols-2 xl:grid-cols-3 ${
+            showLoadingSkeleton ? "pointer-events-none opacity-50" : ""
+          }`}
+        >
+          {departments.map((department) => (
+            <DepartmentCard
+              key={department.id}
+              departmentId={department.id}
+              name={department.name}
+              href={departmentHref(department.id)}
+              memberCount={department.memberCount}
+              adminNames={department.admins.map(({ name }) => name)}
+              createdAt={department.creationTimestamp}
+              action={actionsMenu(department)}
+            />
+          ))}
+        </div>
+      )}
+      {pagination && pagination.totalPages > 1 && (
+        <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
+          <span>
+            {tTable("range", {
+              from: (pagination.page - 1) * pagination.nItems + 1,
+              to: Math.min(pagination.page * pagination.nItems, pagination.totalItems),
+              total: pagination.totalItems,
+            })}
+          </span>
+          <div className="flex gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={pagination.page <= 1}
+              onClick={() => setQueryState({ page: pagination.page - 1 })}
+            >
+              {tTable("previous")}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={pagination.page >= pagination.totalPages}
+              onClick={() => setQueryState({ page: pagination.page + 1 })}
+            >
+              {tTable("next")}
+            </Button>
+          </div>
+        </div>
+      )}
       {activeOrganizationId !== null && (
         <DepartmentModal
           open={departmentModalOpen}

@@ -22,16 +22,20 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
       "Luca Bianchi",
       "Eva Novak",
     ),
+    health: "atRisk",
+    insight: "2 overdue · gasket supplier late",
   },
   {
     id: 2,
     name: "Customer portal",
     leadDepartment: DEVELOPMENT,
-    description: "Self-service portal where customers follow their tickets.",
+    description: "Self-service portal where customers follow their requests.",
     endDate: null,
     departments: [DEVELOPMENT],
     issueCounts: { open: 5, waiting: 1, done: 9 },
     members: people("Marco Rossi", "Jane Cooper", "Paul Weber", "Ines Moreau"),
+    health: "onTrack",
+    insight: null,
   },
   {
     id: 3,
@@ -42,6 +46,8 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
     departments: [OPERATIONS, SUPPORT],
     issueCounts: { open: 7, waiting: 0, done: 4 },
     members: people("Tom Keller", "Ana Lungu"),
+    health: "quiet",
+    insight: "no activity for 6 days",
   },
   {
     id: 4,
@@ -52,6 +58,8 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
     departments: [SUPPORT],
     issueCounts: { open: 0, waiting: 0, done: 0 },
     members: people("Jane Cooper"),
+    health: "empty",
+    insight: null,
   },
 ]
 

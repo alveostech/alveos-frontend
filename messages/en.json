@@ -364,9 +364,9 @@
   "organization": {
     "title": "Organization",
     "tabs": {
-      "users": "Users",
       "departments": "Departments",
-      "settings": "Settings"
+      "projects": "Projects",
+      "users": "Users"
     },
     "contextLink": {
       "label": "Organization context",
@@ -471,6 +471,11 @@
         "confirm": "Delete",
         "error": "Couldn't delete the department. Try again."
       }
+    },
+    "projects": {
+      "subtitle": "Groups of issues across departments.",
+      "anyDepartment": "Any department",
+      "empty": "No projects match these filters."
     }
   },
   "department": {
@@ -497,12 +502,20 @@
     "actionError": "Something went wrong. Try again.",
     "tabs": {
       "issues": "Issues",
-      "members": "Members",
+      "members": "Team",
       "knowledge": "Knowledge",
       "publicPage": "Public page",
       "settings": "Settings"
     },
     "settings": {
+      "nav": {
+        "label": "Settings sections",
+        "general": "General",
+        "members": "Members",
+        "statuses": "Statuses",
+        "issueTypes": "Issue types",
+        "customFields": "Custom fields"
+      },
       "general": {
         "title": "General",
         "description": "How this department appears across your organization.",
@@ -513,11 +526,143 @@
         "save": "Save changes",
         "saved": "Saved"
       },
+      "logo": {
+        "title": "Logo",
+        "description": "Shown on this department's public page."
+      },
+      "closing": {
+        "title": "Closing",
+        "description": "What happens to issues once their work is done.",
+        "autoClose": "Close issues automatically",
+        "reopenHint": "Issues close after the days below in a Done status without a reply. A customer reply before then reopens the issue in its previous Open status.",
+        "days": "Days without a reply",
+        "daysUnit": "days",
+        "daysInvalid": "Enter a whole number of days between 1 and {max}."
+      },
       "danger": {
         "title": "Danger zone",
         "delete": "Delete department",
         "deleteDescription": "Removes the department and every membership in it. This can't be undone.",
         "deleteAction": "Delete"
+      },
+      "statuses": {
+        "title": "Statuses",
+        "description": "One list for every {department} issue, in board order. Issues can move between any statuses. The kind tells Alveos what a status means.",
+        "addStatus": "Add status",
+        "columns": {
+          "name": "Name",
+          "kind": "Kind",
+          "issues": "Issues"
+        },
+        "nameLabel": "Status name",
+        "reorder": "Drag to reorder {name}",
+        "kindLocked": "Kind can change only while the status is empty",
+        "newStatus": "New",
+        "add": "Add",
+        "delete": "Delete",
+        "deleteRequired": "At least one Open and one Done status are needed.",
+        "legend": {
+          "open": "<b>Open</b> · counted as open work in My work, the overview and the AI",
+          "waiting": "<b>Waiting</b> · pauses the SLA clock",
+          "done": "<b>Done</b> · closes the issue: stops reminders and SLA, proposes a KB article"
+        },
+        "rules": "Renaming is always safe. A status's kind can change only while no issue uses it. At least one Open and one Done status are needed."
+      },
+      "issueTypes": {
+        "newType": "New type",
+        "defaultName": "New type",
+        "archivedNone": "Archived types: none",
+        "archived": "Archived types:",
+        "archivedNotice": "This type is archived: it can't be used for new issues. Existing issues keep it.",
+        "name": "Name",
+        "nameRequired": "Enter a name.",
+        "behaviour": "Behaviour",
+        "requester": "Requester",
+        "requesterOwn": "This is {department}'s customer type: the public page creates it. Only one type per department can have a requester.",
+        "requesterTaken": "{type} already has the requester. Only one type per department can have one.",
+        "requesterOff": "Issues of this type have a customer who writes in from the public page. Only one type per department can have a requester.",
+        "publicReplies": "Public replies",
+        "publicRepliesDescription": "Staff can reply to the requester from the issue",
+        "sla": "SLA",
+        "slaDescription": "Counted 24/7, paused in Waiting statuses",
+        "slaColumns": {
+          "priority": "Priority",
+          "firstResponse": "First response",
+          "resolution": "Resolution"
+        },
+        "firstResponseHours": "{priority} first response, in hours",
+        "resolutionHours": "{priority} resolution, in hours",
+        "hours": "h",
+        "slaInvalid": "Every SLA target needs at least 1 hour.",
+        "fields": "Fields",
+        "manageFields": "Manage {department}'s fields",
+        "fieldColumns": {
+          "field": "Field",
+          "kind": "Kind",
+          "used": "Used",
+          "required": "Required"
+        },
+        "usedLabel": "Use {field}",
+        "requiredLabel": "Make {field} required",
+        "reorder": "Drag to reorder {name}",
+        "noFields": "This department has no fields yet.",
+        "fieldsNote": "Making a field required applies to new issues only; existing ones show a “missing” hint.",
+        "archive": "Archive type",
+        "archiveHint": "Archived types can't be used for new issues; existing issues keep them",
+        "archiveLast": "At least one active type is needed.",
+        "archiveRequester": "The public page creates this type, so it can't be archived.",
+        "restore": "Restore type",
+        "discard": "Discard",
+        "save": "Save type",
+        "saved": "Saved",
+        "discardModal": {
+          "title": "Discard changes?",
+          "body": "Your changes to {name} aren't saved yet.",
+          "confirm": "Discard"
+        }
+      },
+      "customFields": {
+        "title": "Custom fields",
+        "description": "Shared by {department}'s types; each type picks the ones it uses. In-use fields and options are archived, never deleted.",
+        "addField": "Add field",
+        "columns": {
+          "field": "Field",
+          "kind": "Kind",
+          "usedBy": "Used by",
+          "issues": "Issues with a value"
+        },
+        "nameLabel": "Field name",
+        "showOptions": "Show the options of {name}",
+        "hideOptions": "Hide the options of {name}",
+        "noType": "No type",
+        "noFields": "No custom fields yet.",
+        "archive": "Archive",
+        "archiveHint": "It leaves every type; issues keep their value, read-only",
+        "delete": "Delete",
+        "restore": "Restore",
+        "deletableNote": "{name} was never filled in, so it can be deleted for good.",
+        "optionsTitle": "Options, in the order people see them",
+        "optionName": "Option name",
+        "reorderOption": "Drag to reorder {name}",
+        "optionIssues": "{count, plural, one {# issue} other {# issues}}",
+        "optionKeep": "{count, plural, one {# issue keeps it} other {# issues keep it}}",
+        "archivedTag": "Archived",
+        "addOption": "Add option",
+        "add": "Add",
+        "lastOption": "A select field needs at least one active option.",
+        "kindLocked": "Kind can't change. Create a new field and archive this one instead.",
+        "renameNote": "Renaming a field or an option updates every issue and its history.",
+        "archivedTitle": "Archived fields · {count}",
+        "archivedRow": "<b>{name}</b> · {kind} · archived {date} · {count, plural, one {# issue keeps its value} other {# issues keep their value}}, read-only",
+        "deleteModal": {
+          "title": "Delete “{name}”?",
+          "body": "It was never filled in, so no value is lost. It's removed from every type.",
+          "confirm": "Delete"
+        }
+      },
+      "members": {
+        "title": "Members",
+        "description": "Who works in {department} and what they can do."
       }
     },
     "organizationKnowledge": "Organization knowledge",
@@ -708,6 +853,14 @@
     "addCount": "{count, plural, one {Add # member} other {Add # members}}",
     "saveError": "Couldn't add the members. Try again."
   },
+  "departmentMembersManager": {
+    "admins": "Department admins",
+    "adminCount": "{count, plural, one {# admin} other {# admins}}",
+    "noAdmins": "No admins yet.",
+    "you": "{name} (you)",
+    "roles": "<b>Admins</b> manage the department's settings and members. <b>Members</b> work on its issues.",
+    "lastAdmin": "A department always needs at least one admin: the last one can't be made a member or removed."
+  },
   "publicPagePreview": {
     "headingPlaceholder": "Your heading",
     "subject": "Subject",
@@ -850,6 +1003,42 @@
       "SKY": "Sky blue",
       "PURPLE": "Purple"
     }
+  },
+  "issueTypeColorPicker": {
+    "label": "Badge colour",
+    "colors": {
+      "zinc": "Grey",
+      "red": "Red",
+      "orange": "Orange",
+      "amber": "Amber",
+      "green": "Green",
+      "cyan": "Cyan",
+      "blue": "Blue",
+      "violet": "Violet"
+    }
+  },
+  "logoPicker": {
+    "upload": "Upload logo",
+    "replace": "Replace logo",
+    "remove": "Remove",
+    "previewAlt": "{name} logo",
+    "hint": "PNG, SVG, JPEG or WebP, up to {size} MB.",
+    "tooLarge": "The file is larger than {size} MB. Pick a smaller one."
+  },
+  "addCustomFieldModal": {
+    "title": "Add field",
+    "description": "Each type then picks whether it uses the field.",
+    "name": "Name",
+    "nameRequired": "Enter a name.",
+    "kind": "Kind",
+    "kindHint": "The kind can't change later.",
+    "confirm": "Add field"
+  },
+  "customFieldKinds": {
+    "text": "Text",
+    "singleSelect": "Single select",
+    "multiSelect": "Multi-select",
+    "date": "Date"
   },
   "authLayout": {
     "tagline": "AI-assisted support for your whole team.",
@@ -1072,13 +1261,40 @@
       "all": "All I can see"
     },
     "leadAny": "Lead department: any",
+    "leadIs": "Lead department: {department}",
     "searchPlaceholder": "Search projects"
   },
   "projectCard": {
     "lead": "Lead: {department}",
     "leadUntil": "Lead: {department} · until {date}",
     "empty": "No issues yet. Move issues in, or create one from the project.",
-    "issues": "{count, plural, one {# issue} other {# issues}}"
+    "issues": "{count, plural, one {# issue} other {# issues}}",
+    "health": {
+      "atRisk": "At risk",
+      "onTrack": "On track",
+      "quiet": "Quiet",
+      "empty": "Empty"
+    }
+  },
+  "departmentCard": {
+    "members": "Department · {count, plural, one {# member} other {# members}}",
+    "open": "{count} open",
+    "health": {
+      "atRisk": "At risk",
+      "onTrack": "On track"
+    },
+    "slaOnTime": "SLA on time",
+    "percent": "{value}%",
+    "noSla": "—",
+    "breached": "Breached",
+    "needsTriage": "Needs triage",
+    "admins": "Admins",
+    "noAdmins": "No admins",
+    "types": "Types",
+    "noTypes": "No types",
+    "publicPage": "Public page",
+    "publicPageNotSetUp": "Not set up",
+    "created": "Created"
   },
   "statusKindProgress": {
     "summary": "{open} open, {waiting} waiting, {done} done",
@@ -1162,5 +1378,19 @@
     "description": "{department} has its own statuses: pick where “{issue}” goes.",
     "status": "Status",
     "confirm": "Move"
+  },
+  "deleteStatusModal": {
+    "title": "Delete “{name}”?",
+    "inUse": "{count, plural, one {<b># issue</b> uses} other {<b># issues</b> use}} this status. Choose where {count, plural, one {it goes} other {they go}}; the status is then removed from the board.",
+    "empty": "No issue uses this status. It's removed from the board.",
+    "moveTo": "{count, plural, one {Move it to} other {Move them to}}",
+    "slaResumes": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: the SLA clock starts running again.",
+    "slaPauses": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: the SLA clock pauses.",
+    "closes": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: {count, plural, one {it closes} other {they close}}, without KB proposals.",
+    "reopens": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: {count, plural, one {it reopens} other {they reopen}}.",
+    "closeHint": "Picking {status} would close {count, plural, one {it} other {them}} instead, without KB proposals.",
+    "activity": "The move is recorded in each issue's activity. Saved views that hid this column simply lose it.",
+    "confirmMove": "{count, plural, one {Move # issue and delete} other {Move # issues and delete}}",
+    "confirmDelete": "Delete"
   }
 }

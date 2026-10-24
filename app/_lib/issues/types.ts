@@ -86,6 +86,9 @@ export type Project = {
   leadDepartment: { id: number, name: string }
 }
 
+/** How a project is doing: late work, steady progress, no recent activity, or no issues yet. */
+export type ProjectHealth = "atRisk" | "onTrack" | "quiet" | "empty"
+
 /** A project as the projects list shows it: what it is, who is in it, how far along it is. */
 export type ProjectSummary = Project & {
   description: string
@@ -95,6 +98,9 @@ export type ProjectSummary = Project & {
   departments: { id: number, name: string }[]
   issueCounts: Record<IssueStatusKind, number>
   members: { id: number, name: string }[]
+  health: ProjectHealth
+  /** The assistant's one-line note on what needs attention, if anything. */
+  insight: string | null
 }
 
 type DepartmentRef = { id: number, name: string }

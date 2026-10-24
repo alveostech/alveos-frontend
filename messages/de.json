@@ -364,9 +364,9 @@
   "organization": {
     "title": "Organisation",
     "tabs": {
-      "users": "Benutzer",
       "departments": "Abteilungen",
-      "settings": "Einstellungen"
+      "projects": "Projekte",
+      "users": "Benutzer"
     },
     "contextLink": {
       "label": "Organisationskontext",
@@ -471,6 +471,11 @@
         "confirm": "Löschen",
         "error": "Die Abteilung konnte nicht gelöscht werden. Versuch es noch einmal."
       }
+    },
+    "projects": {
+      "subtitle": "Gruppen von Problemen über Abteilungen hinweg.",
+      "anyDepartment": "Alle Abteilungen",
+      "empty": "Keine Projekte passen zu diesen Filtern."
     }
   },
   "department": {
@@ -497,12 +502,20 @@
     "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
     "tabs": {
       "issues": "Probleme",
-      "members": "Mitglieder",
+      "members": "Team",
       "knowledge": "Wissen",
       "publicPage": "Öffentliche Seite",
       "settings": "Einstellungen"
     },
     "settings": {
+      "nav": {
+        "label": "Bereiche der Einstellungen",
+        "general": "Allgemein",
+        "members": "Mitglieder",
+        "statuses": "Status",
+        "issueTypes": "Problemtypen",
+        "customFields": "Benutzerdefinierte Felder"
+      },
       "general": {
         "title": "Allgemein",
         "description": "Wie diese Abteilung in deiner Organisation erscheint.",
@@ -513,11 +526,143 @@
         "save": "Änderungen speichern",
         "saved": "Gespeichert"
       },
+      "logo": {
+        "title": "Logo",
+        "description": "Wird auf der öffentlichen Seite dieser Abteilung angezeigt."
+      },
+      "closing": {
+        "title": "Schließen",
+        "description": "Was mit Problemen passiert, wenn die Arbeit erledigt ist.",
+        "autoClose": "Probleme automatisch schließen",
+        "reopenHint": "Probleme werden nach den unten angegebenen Tagen in einem Erledigt-Status ohne Antwort geschlossen. Antwortet der Kunde vorher, wird das Problem in seinem vorherigen Offen-Status wieder geöffnet.",
+        "days": "Tage ohne Antwort",
+        "daysUnit": "Tage",
+        "daysInvalid": "Gib eine ganze Zahl von Tagen zwischen 1 und {max} ein."
+      },
       "danger": {
         "title": "Gefahrenbereich",
         "delete": "Abteilung löschen",
         "deleteDescription": "Entfernt die Abteilung und alle Mitgliedschaften darin. Das kann nicht rückgängig gemacht werden.",
         "deleteAction": "Löschen"
+      },
+      "statuses": {
+        "title": "Status",
+        "description": "Eine Liste für alle Probleme von {department}, in der Reihenfolge des Boards. Probleme können zwischen beliebigen Status wechseln. Die Art sagt Alveos, was ein Status bedeutet.",
+        "addStatus": "Status hinzufügen",
+        "columns": {
+          "name": "Name",
+          "kind": "Art",
+          "issues": "Probleme"
+        },
+        "nameLabel": "Name des Status",
+        "reorder": "{name} zum Umsortieren ziehen",
+        "kindLocked": "Die Art lässt sich nur ändern, solange der Status leer ist",
+        "newStatus": "Neu",
+        "add": "Hinzufügen",
+        "delete": "Löschen",
+        "deleteRequired": "Es braucht mindestens einen Status „Offen“ und einen „Erledigt“.",
+        "legend": {
+          "open": "<b>Offen</b> · zählt als offene Arbeit in Meine Arbeit, in der Übersicht und für die KI",
+          "waiting": "<b>Wartend</b> · pausiert die SLA-Uhr",
+          "done": "<b>Erledigt</b> · schließt das Problem: stoppt Erinnerungen und SLA, schlägt einen KB-Artikel vor"
+        },
+        "rules": "Umbenennen ist immer sicher. Die Art eines Status lässt sich nur ändern, solange kein Problem ihn nutzt. Es braucht mindestens einen Status „Offen“ und einen „Erledigt“."
+      },
+      "issueTypes": {
+        "newType": "Neuer Typ",
+        "defaultName": "Neuer Typ",
+        "archivedNone": "Archivierte Typen: keine",
+        "archived": "Archivierte Typen:",
+        "archivedNotice": "Dieser Typ ist archiviert: Er kann nicht für neue Probleme verwendet werden. Bestehende Probleme behalten ihn.",
+        "name": "Name",
+        "nameRequired": "Gib einen Namen ein.",
+        "behaviour": "Verhalten",
+        "requester": "Anfragende Person",
+        "requesterOwn": "Das ist der Kundentyp von {department}: Die öffentliche Seite erstellt ihn. Nur ein Typ pro Abteilung kann eine anfragende Person haben.",
+        "requesterTaken": "{type} hat bereits die anfragende Person. Nur ein Typ pro Abteilung kann sie haben.",
+        "requesterOff": "Probleme dieses Typs haben einen Kunden, der über die öffentliche Seite schreibt. Nur ein Typ pro Abteilung kann eine anfragende Person haben.",
+        "publicReplies": "Öffentliche Antworten",
+        "publicRepliesDescription": "Das Team kann der anfragenden Person aus dem Problem antworten",
+        "sla": "SLA",
+        "slaDescription": "Rund um die Uhr gezählt, pausiert in Wartend-Status",
+        "slaColumns": {
+          "priority": "Priorität",
+          "firstResponse": "Erste Antwort",
+          "resolution": "Lösung"
+        },
+        "firstResponseHours": "Erste Antwort bei Priorität {priority}, in Stunden",
+        "resolutionHours": "Lösung bei Priorität {priority}, in Stunden",
+        "hours": "h",
+        "slaInvalid": "Jedes SLA-Ziel braucht mindestens 1 Stunde.",
+        "fields": "Felder",
+        "manageFields": "Felder von {department} verwalten",
+        "fieldColumns": {
+          "field": "Feld",
+          "kind": "Art",
+          "used": "Verwendet",
+          "required": "Pflicht"
+        },
+        "usedLabel": "{field} verwenden",
+        "requiredLabel": "{field} zur Pflicht machen",
+        "reorder": "{name} zum Umsortieren ziehen",
+        "noFields": "Diese Abteilung hat noch keine Felder.",
+        "fieldsNote": "Ein Pflichtfeld gilt nur für neue Probleme; bestehende zeigen einen Hinweis „fehlt“.",
+        "archive": "Typ archivieren",
+        "archiveHint": "Archivierte Typen können nicht für neue Probleme verwendet werden; bestehende Probleme behalten sie",
+        "archiveLast": "Es braucht mindestens einen aktiven Typ.",
+        "archiveRequester": "Die öffentliche Seite erstellt diesen Typ, daher kann er nicht archiviert werden.",
+        "restore": "Typ wiederherstellen",
+        "discard": "Verwerfen",
+        "save": "Typ speichern",
+        "saved": "Gespeichert",
+        "discardModal": {
+          "title": "Änderungen verwerfen?",
+          "body": "Deine Änderungen an {name} sind noch nicht gespeichert.",
+          "confirm": "Verwerfen"
+        }
+      },
+      "customFields": {
+        "title": "Benutzerdefinierte Felder",
+        "description": "Von den Typen von {department} geteilt; jeder Typ wählt die, die er verwendet. Verwendete Felder und Optionen werden archiviert, nie gelöscht.",
+        "addField": "Feld hinzufügen",
+        "columns": {
+          "field": "Feld",
+          "kind": "Art",
+          "usedBy": "Verwendet von",
+          "issues": "Probleme mit Wert"
+        },
+        "nameLabel": "Name des Felds",
+        "showOptions": "Optionen von {name} anzeigen",
+        "hideOptions": "Optionen von {name} ausblenden",
+        "noType": "Kein Typ",
+        "noFields": "Noch keine benutzerdefinierten Felder.",
+        "archive": "Archivieren",
+        "archiveHint": "Es verschwindet aus allen Typen; Probleme behalten ihren Wert, schreibgeschützt",
+        "delete": "Löschen",
+        "restore": "Wiederherstellen",
+        "deletableNote": "{name} wurde nie ausgefüllt und kann daher endgültig gelöscht werden.",
+        "optionsTitle": "Optionen, in der Reihenfolge, in der man sie sieht",
+        "optionName": "Name der Option",
+        "reorderOption": "{name} zum Umsortieren ziehen",
+        "optionIssues": "{count, plural, one {# Problem} other {# Probleme}}",
+        "optionKeep": "{count, plural, one {# Problem behält sie} other {# Probleme behalten sie}}",
+        "archivedTag": "Archiviert",
+        "addOption": "Option hinzufügen",
+        "add": "Hinzufügen",
+        "lastOption": "Ein Auswahlfeld braucht mindestens eine aktive Option.",
+        "kindLocked": "Die Art lässt sich nicht ändern. Erstelle ein neues Feld und archiviere dieses.",
+        "renameNote": "Das Umbenennen eines Felds oder einer Option aktualisiert jedes Problem und seinen Verlauf.",
+        "archivedTitle": "Archivierte Felder · {count}",
+        "archivedRow": "<b>{name}</b> · {kind} · archiviert am {date} · {count, plural, one {# Problem behält seinen Wert} other {# Probleme behalten ihren Wert}}, schreibgeschützt",
+        "deleteModal": {
+          "title": "„{name}“ löschen?",
+          "body": "Es wurde nie ausgefüllt, daher geht kein Wert verloren. Es wird aus allen Typen entfernt.",
+          "confirm": "Löschen"
+        }
+      },
+      "members": {
+        "title": "Mitglieder",
+        "description": "Wer in {department} arbeitet und mit welcher Rolle."
       }
     },
     "organizationKnowledge": "Wissen der Organisation",
@@ -708,6 +853,14 @@
     "addCount": "{count, plural, one {# Mitglied hinzufügen} other {# Mitglieder hinzufügen}}",
     "saveError": "Die Mitglieder konnten nicht hinzugefügt werden. Versuch es noch einmal."
   },
+  "departmentMembersManager": {
+    "admins": "Admins der Abteilung",
+    "adminCount": "{count, plural, one {# Admin} other {# Admins}}",
+    "noAdmins": "Noch keine Admins.",
+    "you": "{name} (du)",
+    "roles": "<b>Admins</b> verwalten die Einstellungen und Mitglieder der Abteilung. <b>Mitglieder</b> arbeiten an ihren Problemen.",
+    "lastAdmin": "Eine Abteilung braucht immer mindestens einen Admin: Der letzte kann nicht zum Mitglied gemacht oder entfernt werden."
+  },
   "publicPagePreview": {
     "headingPlaceholder": "Deine Überschrift",
     "subject": "Betreff",
@@ -850,6 +1003,42 @@
       "SKY": "Himmelblau",
       "PURPLE": "Lila"
     }
+  },
+  "issueTypeColorPicker": {
+    "label": "Badge-Farbe",
+    "colors": {
+      "zinc": "Grau",
+      "red": "Rot",
+      "orange": "Orange",
+      "amber": "Bernstein",
+      "green": "Grün",
+      "cyan": "Cyan",
+      "blue": "Blau",
+      "violet": "Violett"
+    }
+  },
+  "logoPicker": {
+    "upload": "Logo hochladen",
+    "replace": "Logo ersetzen",
+    "remove": "Entfernen",
+    "previewAlt": "Logo von {name}",
+    "hint": "PNG, SVG, JPEG oder WebP, bis {size} MB.",
+    "tooLarge": "Die Datei ist größer als {size} MB. Wähle eine kleinere."
+  },
+  "addCustomFieldModal": {
+    "title": "Feld hinzufügen",
+    "description": "Danach wählt jeder Typ, ob er das Feld verwendet.",
+    "name": "Name",
+    "nameRequired": "Gib einen Namen ein.",
+    "kind": "Art",
+    "kindHint": "Die Art lässt sich später nicht ändern.",
+    "confirm": "Feld hinzufügen"
+  },
+  "customFieldKinds": {
+    "text": "Text",
+    "singleSelect": "Einfachauswahl",
+    "multiSelect": "Mehrfachauswahl",
+    "date": "Datum"
   },
   "authLayout": {
     "tagline": "KI-gestützter Support für dein ganzes Team.",
@@ -1072,13 +1261,40 @@
       "all": "Alle sichtbaren"
     },
     "leadAny": "Leitende Abteilung: alle",
+    "leadIs": "Leitende Abteilung: {department}",
     "searchPlaceholder": "Projekte suchen"
   },
   "projectCard": {
     "lead": "Leitung: {department}",
     "leadUntil": "Leitung: {department} · bis {date}",
     "empty": "Noch keine Probleme. Verschiebe welche hierher oder erstelle eines im Projekt.",
-    "issues": "{count, plural, one {# Problem} other {# Probleme}}"
+    "issues": "{count, plural, one {# Problem} other {# Probleme}}",
+    "health": {
+      "atRisk": "Gefährdet",
+      "onTrack": "Im Plan",
+      "quiet": "Ruhig",
+      "empty": "Leer"
+    }
+  },
+  "departmentCard": {
+    "members": "Abteilung · {count, plural, one {# Mitglied} other {# Mitglieder}}",
+    "open": "{count} offen",
+    "health": {
+      "atRisk": "Gefährdet",
+      "onTrack": "Im Plan"
+    },
+    "slaOnTime": "SLA eingehalten",
+    "percent": "{value} %",
+    "noSla": "—",
+    "breached": "Überschritten",
+    "needsTriage": "Zu sichten",
+    "admins": "Admins",
+    "noAdmins": "Keine Admins",
+    "types": "Typen",
+    "noTypes": "Keine Typen",
+    "publicPage": "Öffentliche Seite",
+    "publicPageNotSetUp": "Nicht eingerichtet",
+    "created": "Erstellt"
   },
   "statusKindProgress": {
     "summary": "{open} offen, {waiting} wartend, {done} erledigt",
@@ -1162,5 +1378,19 @@
     "description": "{department} hat eigene Status: Wähle, wohin „{issue}“ kommt.",
     "status": "Status",
     "confirm": "Verschieben"
+  },
+  "deleteStatusModal": {
+    "title": "„{name}“ löschen?",
+    "inUse": "{count, plural, one {<b># Problem</b> nutzt} other {<b># Probleme</b> nutzen}} diesen Status. Wähle, wohin {count, plural, one {es kommt} other {sie kommen}}; danach wird der Status vom Board entfernt.",
+    "empty": "Kein Problem nutzt diesen Status. Er wird vom Board entfernt.",
+    "moveTo": "Verschieben nach",
+    "slaResumes": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: Die SLA-Uhr läuft wieder.",
+    "slaPauses": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: Die SLA-Uhr pausiert.",
+    "closes": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: {count, plural, one {Es wird} other {Sie werden}} ohne KB-Vorschläge geschlossen.",
+    "reopens": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: {count, plural, one {Es wird} other {Sie werden}} wieder geöffnet.",
+    "closeHint": "Mit {status} {count, plural, one {würde es} other {würden sie}} stattdessen geschlossen, ohne KB-Vorschläge.",
+    "activity": "Die Verschiebung wird in der Aktivität jedes Problems festgehalten. Gespeicherte Ansichten, die diese Spalte ausgeblendet haben, verlieren sie einfach.",
+    "confirmMove": "{count, plural, one {# Problem verschieben und löschen} other {# Probleme verschieben und löschen}}",
+    "confirmDelete": "Löschen"
   }
 }
