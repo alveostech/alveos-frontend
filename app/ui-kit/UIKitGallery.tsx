@@ -3,7 +3,6 @@
 import { useState } from "react"
 import {
   Check,
-  Copy,
   Trash2,
   ArrowRight,
   CircleAlert,
@@ -30,16 +29,11 @@ import { Switch } from "@/app/_components/input/Switch"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
-import { AiFillBar } from "@/app/_components/ai-fill-bar/AiFillBar"
-import { AiFindingsCard } from "@/app/_components/ai-findings/AiFindingsCard"
-import { Checklist, type ChecklistItem } from "@/app/_components/checklist/Checklist"
 import { DashedAddButton } from "@/app/_components/dashed-add-button/DashedAddButton"
 import { FavoriteButton } from "@/app/_components/favorite-button/FavoriteButton"
-import { FieldRow } from "@/app/_components/field-row/FieldRow"
 import { FileDropZone } from "@/app/_components/file-drop-zone/FileDropZone"
 import { OptionChip } from "@/app/_components/option-chip/OptionChip"
 import { PersonChip } from "@/app/_components/person-chip/PersonChip"
-import { PrioritySelect } from "@/app/_components/priority-select/PrioritySelect"
 import { RichTextInput } from "@/app/_components/rich-text-input/RichTextInput"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
@@ -48,7 +42,6 @@ import { StatCard } from "@/app/_components/stat-card/StatCard"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { Chip } from "@/app/_components/chip/Chip"
 import { StatusDot } from "@/app/_components/status-dot/StatusDot"
-import { SlaIndicator } from "@/app/_components/sla-indicator/SlaIndicator"
 import { AssistantPanel } from "@/app/_components/assistant-panel/AssistantPanel"
 import { RecordPanel, RecordIcon } from "@/app/_components/record-panel/RecordPanel"
 import { Modal, type ModalSize } from "@/app/_components/dialog/Modal"
@@ -58,61 +51,7 @@ import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor
 import { TreeView } from "@/app/_components/tree-view/TreeView"
 import { Menu } from "@/app/_components/menu/Menu"
 import { Avatar, AvatarStack } from "@/app/_components/avatar/Avatar"
-import { IssueCard } from "@/app/_components/issue-card/IssueCard"
-import { DueChip, HoursChip, LabelChip, PriorityBadge, StatusBadge } from "@/app/_components/issue-card/IssueFields"
-import { BOX } from "@/app/_components/issue-detail/styles"
-import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
-import { DEFAULT_TICKETING_CONFIG } from "@/app/_lib/issues/ticket-config"
-import { newTicketData } from "@/app/_lib/issues/ticket-engine"
-import type { Issue, IssueLabel, IssuePriority } from "@/app/_lib/issues/types"
-
-// Fixed at load, so the gallery's cards render the same on every render.
-const GALLERY_NOW = Date.now()
-const GALLERY_DAY = 24 * 60 * 60 * 1000
-const galleryDay = (offset: number) => new Date(GALLERY_NOW + offset * GALLERY_DAY).toISOString().slice(0, 10)
-
-const GALLERY_LABELS: IssueLabel[] = [
-  { name: "bug", color: "red" },
-  { name: "frontend", color: "green" },
-  { name: "ux", color: "purple" },
-]
-
-const galleryIssue = (overrides: Partial<Issue>): Issue => ({
-  id: 24,
-  title: "Ticket list freezes when a queue has more than 2,000 items",
-  body: "",
-  status: "progress",
-  priority: "urgent",
-  labels: ["bug", "frontend"],
-  assignees: ["Ada Lovelace", "Grace Hopper"],
-  accepted: [],
-  effort: 12,
-  spent: 7,
-  timeLog: [],
-  state: "open",
-  start: null,
-  due: galleryDay(-2),
-  drop: null,
-  tasks: [
-    { id: "a", text: "Reproduce", done: true },
-    { id: "b", text: "Fix", done: false },
-  ],
-  createdAt: GALLERY_NOW - 6 * GALLERY_DAY,
-  updatedAt: GALLERY_NOW - 60 * 60 * 1000,
-  closedAt: null,
-  createdBy: "Ada Lovelace",
-  activity: [],
-  ticket: newTicketData("incident", "Ada Lovelace", DEFAULT_TICKETING_CONFIG),
-  ...overrides,
-})
-
-const GALLERY_ISSUES: Issue[] = [
-  galleryIssue({}),
-  galleryIssue({ id: 21, title: "Dark mode: charts use hard-coded light colours", status: "todo", priority: "medium", labels: ["ux"], assignees: ["Alan Turing"], effort: 3, spent: null, due: galleryDay(14), tasks: [] }),
-  galleryIssue({ id: 18, title: "Keyboard shortcuts for the ticket view", status: "todo", priority: null, labels: [], assignees: [], effort: null, spent: null, due: null, tasks: [] }),
-  galleryIssue({ id: 9, title: "Empty state for queues with no tickets", status: "done", priority: "low", labels: ["ux"], state: "closed", effort: 1, spent: 1, due: null, tasks: [] }),
-]
 
 const GALLERY_ORGANIZATIONS = [
   { id: 1, name: "Acme Corp", role: "ADMIN" },
@@ -135,7 +74,7 @@ const GALLERY_RECORD_ITEMS = [
     href: "/dashboard",
     icon: <RecordIcon icon={CircleAlert} tone="danger" label="SLA breached" />,
     context: "Routed to you · Kubico SRL",
-    meta: <SlaIndicator minutes={-18} />,
+    meta: "12 min ago",
   },
   {
     id: "customer-kubico",
@@ -232,14 +171,7 @@ export const UIKitGallery = () => {
   const [cardValue, setCardValue] = useState("request")
   const [favorite, setFavorite] = useState(false)
   const [ticketBody, setTicketBody] = useState("")
-  const [ticketPriority, setTicketPriority] = useState<IssuePriority>("medium")
-  const [checklistItems, setChecklistItems] = useState<ChecklistItem[]>([
-    { id: "order", text: "Order 12 laptops (14\", 16 GB)", done: true },
-    { id: "image", text: "Install the standard Support image", done: false },
-    { id: "handover", text: "Hand over laptops on Mon, Nov 2", done: false },
-  ])
   const [galleryFiles, setGalleryFiles] = useState<File[]>([])
-  const [galleryFilled, setGalleryFilled] = useState<number | null>(11)
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
@@ -591,7 +523,7 @@ export const UIKitGallery = () => {
         </div>
       </Section>
 
-      <Section title="New ticket form">
+      <Section title="Form building blocks">
         <div className="flex flex-col gap-6">
           <SubHeading>Option chips · favorite</SubHeading>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -605,49 +537,18 @@ export const UIKitGallery = () => {
           <SubHeading>Rich text input</SubHeading>
           <RichTextInput id="gallery-rich-text" value={ticketBody} onChange={setTicketBody} placeholder="Describe what you need" />
 
-          <SubHeading>Field rows · person chip · dashed add buttons · priority select</SubHeading>
-          <div className={`@container px-4 py-1 ${BOX}`}>
-            <FieldRow label="Requester" required>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <PersonChip name="Giulia Sarti" label="Giulia Sarti (you)" />
-                <DashedAddButton>Add person</DashedAddButton>
-              </div>
-            </FieldRow>
-            <FieldRow label="Priority" htmlFor="gallery-priority">
-              <PrioritySelect id="gallery-priority" value={ticketPriority} onChange={setTicketPriority} />
-            </FieldRow>
-            <FieldRow label="Labels">
-              <DashedAddButton size="sm">Label</DashedAddButton>
-            </FieldRow>
+          <SubHeading>Person chip · dashed add buttons</SubHeading>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <PersonChip name="Giulia Sarti" label="Giulia Sarti (you)" />
+            <DashedAddButton>Add person</DashedAddButton>
+            <DashedAddButton size="sm">Label</DashedAddButton>
           </div>
 
-          <SubHeading>Checklist</SubHeading>
-          <Checklist
-            id="gallery-checklist"
-            items={checklistItems}
-            onToggle={(id) => setChecklistItems((current) => current.map((item) => (item.id === id ? { ...item, done: !item.done } : item)))}
-            onAdd={(text) => setChecklistItems((current) => [...current, { id: crypto.randomUUID(), text, done: false }])}
-          />
-
-          <SubHeading>AI badge · AI fill bar · AI findings</SubHeading>
+          <SubHeading>AI badge</SubHeading>
           <div className="flex flex-wrap items-center gap-2">
             <AiBadge>Form + AI Assistant</AiBadge>
             <AiBadge size="sm">Data filled by AI</AiBadge>
           </div>
-          <AiFillBar
-            sources={["Organization KB", "IT KB", "Support KB"]}
-            filled={galleryFilled}
-            filling={false}
-            onUndo={() => setGalleryFilled(null)}
-            onFillAgain={() => setGalleryFilled(11)}
-          />
-          <AiFindingsCard
-            headline="From the title: the IT KB has an answer"
-            findings={[
-              { id: "similar", icon: TicketIcon, label: "Similar tickets · 3", onView: () => showToast("Similar tickets") },
-              { id: "duplicates", icon: Copy, label: "Possible duplicates · 2", onView: () => showToast("Possible duplicates") },
-            ]}
-          />
 
           <SubHeading>File drop zone</SubHeading>
           <FileDropZone
@@ -776,14 +677,6 @@ export const UIKitGallery = () => {
         </div>
       </Section>
 
-      <Section title="SLA indicator">
-        <div className="flex flex-wrap items-center gap-4">
-          <SlaIndicator minutes={188} />
-          <SlaIndicator minutes={23} />
-          <SlaIndicator minutes={-18} />
-        </div>
-      </Section>
-
       <Section title="Stat card">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Assigned to me" value={15} delta="+3" footnote="vs yesterday" />
@@ -849,102 +742,6 @@ export const UIKitGallery = () => {
           <Avatar name="Grace Hopper" size="md" />
           <AvatarStack names={["Ada Lovelace", "Grace Hopper", "Alan Turing"]} />
         </div>
-      </Section>
-
-      <Section title="Issue fields">
-        <div className="flex flex-wrap items-center gap-3">
-          <StatusBadge status="todo" />
-          <StatusBadge status="progress" />
-          <StatusBadge status="review" />
-          <StatusBadge status="done" />
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <PriorityBadge priority="urgent" />
-          <PriorityBadge priority="high" />
-          <PriorityBadge priority="medium" />
-          <PriorityBadge priority="low" />
-          <LabelChip name="bug" labels={GALLERY_LABELS} />
-          <LabelChip name="ux" labels={GALLERY_LABELS} />
-          <LabelChip name="unknown" labels={GALLERY_LABELS} />
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <DueChip issue={{ due: galleryDay(5), state: "open" }} now={GALLERY_NOW} />
-          <DueChip issue={{ due: galleryDay(-2), state: "open" }} now={GALLERY_NOW} />
-          <DueChip issue={{ due: null, state: "open" }} now={GALLERY_NOW} />
-          <HoursChip issue={{ effort: 8, spent: null }} />
-          <HoursChip issue={{ effort: 8, spent: 5 }} />
-          <HoursChip issue={{ effort: 8, spent: 11 }} />
-          <HoursChip issue={{ effort: null, spent: null }} />
-        </div>
-      </Section>
-
-      <Section title="Issue card">
-        <SubHeading>Urgent and overdue · medium · empty facts · closed and selected</SubHeading>
-        <div className="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {GALLERY_ISSUES.map((issue, index) => (
-            <IssueCard
-              key={issue.id}
-              issue={issue}
-              now={GALLERY_NOW}
-              onOpen={() => showToast(`Open #${issue.id}`)}
-              viewers={[["Alan Turing", "Ada Lovelace"], ["Grace Hopper"], [], []][index] ?? []}
-              footer={<StatusBadge status={issue.status} />}
-              selected={index === 3}
-            />
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Issue board">
-        <IssueBoard
-          label="Gallery board"
-          columns={[
-            {
-              id: "todo",
-              title: "To do",
-              description: "Agreed and allocated to a drop",
-              dotClassName: "bg-zinc-500",
-              count: 2,
-              hours: 3,
-              acceptsDrop: true,
-              canQuickAdd: true,
-              canHide: true,
-              emptyMessage: "Drag an issue here",
-              children: GALLERY_ISSUES.slice(1, 3).map((issue) => (
-                <IssueCard key={issue.id} issue={issue} now={GALLERY_NOW} onOpen={() => {}} draggable />
-              )),
-            },
-            {
-              id: "progress",
-              title: "In progress",
-              description: "Someone is working on it",
-              dotClassName: "bg-amber-500",
-              count: 1,
-              hours: 12,
-              acceptsDrop: true,
-              canQuickAdd: true,
-              canHide: true,
-              emptyMessage: "Drag an issue here",
-              children: GALLERY_ISSUES.slice(0, 1).map((issue) => (
-                <IssueCard key={issue.id} issue={issue} now={GALLERY_NOW} onOpen={() => {}} draggable />
-              )),
-            },
-            {
-              id: "review",
-              title: "In review",
-              description: "Pull request open or in testing",
-              dotClassName: "bg-blue-600",
-              count: 0,
-              acceptsDrop: true,
-              emptyMessage: "Drag an issue here",
-              children: null,
-            },
-          ]}
-          onDropIssue={(column, id) => showToast(`#${id} dropped on ${column}`)}
-          onQuickAdd={(column, title) => showToast(`New “${title}” in ${column}`)}
-          onHideColumn={(column) => showToast(`Hide ${column}`)}
-          onReorderColumns={(ids) => showToast(`Order: ${ids.join(", ")}`)}
-        />
       </Section>
 
       <Section title="Toast">

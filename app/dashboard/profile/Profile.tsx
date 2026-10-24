@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation"
 import { useFormatter, useTranslations } from "next-intl"
-import { ArrowRightLeft, Info } from "lucide-react"
+import { ArrowRightLeft } from "lucide-react"
 import { NUMERIC_DATE } from "@/i18n/config"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
@@ -14,7 +14,6 @@ import { Table, type TableColumn } from "@/app/_components/table/Table"
 import { useMyStats } from "@/app/_lib/profile/use-my-stats"
 import { useSession } from "@/app/_providers/session-provider"
 import type { OrganizationMembership } from "@/app/_types/session"
-import { MOCK_TICKET_STATS } from "./profile-data"
 import { ProfileSettings } from "./ProfileSettings"
 
 export const Profile = () => {
@@ -126,37 +125,6 @@ export const Profile = () => {
               loading={statsLoading}
             />
           </div>
-        </section>
-
-        <section aria-labelledby="profile-tickets-title" className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 id="profile-tickets-title" className="text-sm font-semibold text-black dark:text-zinc-50">
-              {t("tickets.title")}
-            </h2>
-            <Chip>{t("tickets.preview")}</Chip>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <StatCard
-              label={t("tickets.resolved")}
-              value={format.number(MOCK_TICKET_STATS.resolved)}
-              delta={t("tickets.change", { count: MOCK_TICKET_STATS.resolvedChange })}
-              footnote={t("tickets.resolvedHint")}
-            />
-            <StatCard
-              label={t("tickets.firstResponse")}
-              value={t("tickets.minutes", { count: MOCK_TICKET_STATS.firstResponseMinutes })}
-              footnote={t("tickets.firstResponseHint")}
-            />
-            <StatCard
-              label={t("tickets.satisfaction")}
-              value={format.number(MOCK_TICKET_STATS.satisfaction, { style: "percent" })}
-              footnote={t("tickets.satisfactionHint")}
-            />
-          </div>
-          <p className="flex items-center gap-2 text-xs text-zinc-500">
-            <Info size={14} className="shrink-0" aria-hidden="true" />
-            {t("tickets.previewNotice")}
-          </p>
         </section>
 
         <section aria-labelledby="profile-organizations-title" className="flex flex-col gap-3">

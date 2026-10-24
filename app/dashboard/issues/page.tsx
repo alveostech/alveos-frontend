@@ -1,11 +1,9 @@
-"use client"
-
-import { useSession } from "@/app/_providers/session-provider"
-import { Issues } from "./Issues"
+import { useTranslations } from "next-intl"
+import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 
 const IssuesPage = () => {
-  const { activeOrganizationId } = useSession()
-  return <Issues key={activeOrganizationId} />
+  const t = useTranslations("issues")
+  return <DashboardPage title={t("title")}>{null}</DashboardPage>
 }
 
 export default IssuesPage
