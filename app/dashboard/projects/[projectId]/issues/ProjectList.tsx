@@ -9,10 +9,12 @@ type ProjectListProps = {
   projectName: string
   /** Ignored for a single-department project, grouped by that department's statuses. */
   group: ProjectIssueGroup
+  /** Opens a row's issue, e.g. in the drawer. */
+  onOpenIssue: (issueId: number) => void
 }
 
 /** A project's issues as a table, grouped the same way as its board. */
-export const ProjectList = ({ data, projectName, group }: ProjectListProps) => {
+export const ProjectList = ({ data, projectName, group, onOpenIssue }: ProjectListProps) => {
   const t = useTranslations("project.issues")
   const tKind = useTranslations("statusKind")
   const single = data.departments.length <= 1
@@ -46,6 +48,7 @@ export const ProjectList = ({ data, projectName, group }: ProjectListProps) => {
       groups={groups}
       showDepartment={!single}
       showProject={false}
+      onOpenIssue={onOpenIssue}
     />
   )
 }

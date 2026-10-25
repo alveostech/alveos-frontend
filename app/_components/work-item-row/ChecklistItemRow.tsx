@@ -11,10 +11,12 @@ type ChecklistItemRowProps = {
   onCheckedChange: (checked: boolean) => void
   /** Extra `WorkItemMeta` that depends on where the row is shown, e.g. its due date. */
   extraMeta?: ReactNode
+  /** Opens the issue the item belongs to, e.g. in the drawer. */
+  onOpen?: () => void
 }
 
 /** A checklist item in a work list, with the issue it belongs to and its reminder. */
-export const ChecklistItemRow = ({ item, checked, onCheckedChange, extraMeta }: ChecklistItemRowProps) => {
+export const ChecklistItemRow = ({ item, checked, onCheckedChange, extraMeta, onOpen }: ChecklistItemRowProps) => {
   const t = useTranslations("workItemRow")
   const format = useFormatter()
   return (
@@ -29,6 +31,7 @@ export const ChecklistItemRow = ({ item, checked, onCheckedChange, extraMeta }: 
       }
       title={<span className={checked ? "text-zinc-500 line-through dark:text-zinc-400" : undefined}>{item.text}</span>}
       badge={<IssueTypeBadge color="zinc">{t("checklistItem")}</IssueTypeBadge>}
+      onOpen={onOpen}
       meta={
         <>
           <WorkItemMeta>{t("inIssue", { title: item.issue.title })}</WorkItemMeta>

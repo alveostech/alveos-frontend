@@ -1392,5 +1392,239 @@
     "activity": "Die Verschiebung wird in der Aktivität jedes Problems festgehalten. Gespeicherte Ansichten, die diese Spalte ausgeblendet haben, verlieren sie einfach.",
     "confirmMove": "{count, plural, one {# Problem verschieben und löschen} other {# Probleme verschieben und löschen}}",
     "confirmDelete": "Löschen"
+  },
+  "issueDetail": {
+    "visibility": {
+      "banner": "<b>{count, plural, one {# Person} other {# Personen}} außerhalb von {department}</b> {count, plural, one {kann} other {können}} dieses Problem sehen: {who}. Sie können interne Notizen lesen.",
+      "projectMembers": "{count, plural, one {# Mitglied} other {# Mitglieder}} von {project}",
+      "sharedWith": "{count, plural, one {# Person, mit der es geteilt wurde} other {# Personen, mit denen es geteilt wurde}} ({names})",
+      "manageAccess": "Zugriff verwalten",
+      "inline": "{count, plural, one {# Person} other {# Personen}} außerhalb von {department} {count, plural, one {kann es sehen} other {können es sehen}}"
+    },
+    "checklist": {
+      "title": "Checkliste",
+      "progress": "{done} von {total} erledigt",
+      "progressShort": "{done} von {total}",
+      "doneAt": "Erledigt {relative}",
+      "markDone": "„{text}“ als erledigt markieren",
+      "addItem": "Punkt hinzufügen",
+      "empty": "Noch keine Punkte.",
+      "newItemLabel": "Neuer Checklistenpunkt",
+      "newItemPlaceholder": "Was ist zu tun?",
+      "add": "Hinzufügen",
+      "cancel": "Abbrechen",
+      "due": "Fälligkeitsdatum",
+      "reminderHint": "Am Morgen der Fälligkeit eine E-Mail an die zuständige Person senden",
+      "reminderNeedsDue": "Lege ein Fälligkeitsdatum fest, um erinnert zu werden",
+      "noOwner": "Niemand zuständig",
+      "editTitle": "Checklistenpunkt bearbeiten",
+      "editItem": "„{text}“ bearbeiten",
+      "text": "Text",
+      "textRequired": "Schreib, was zu tun ist.",
+      "owner": "Zuständig",
+      "save": "Speichern",
+      "dueRelative": "Fällig {relative}",
+      "reminderOn": "Erinnerung aktiv"
+    },
+    "sources": {
+      "title": "Quellen",
+      "attach": "Aufnahme oder Datei anhängen",
+      "empty": "Noch keine Quellen.",
+      "kinds": {
+        "video": "Aufnahme",
+        "audio": "Audio",
+        "document": "Dokument",
+        "email": "E-Mail"
+      },
+      "uploaded": "{kind} · hochgeladen von {name}",
+      "accepted": "{kind} · {count, plural, one {# Änderung übernommen} other {# Änderungen übernommen}}",
+      "toReview": "Zu prüfen · {count, plural, one {# Änderung} other {# Änderungen}}",
+      "processed": "Verarbeitet",
+      "review": "Prüfen",
+      "open": "Öffnen",
+      "processing": "Wird verarbeitet …",
+      "attachShort": "Anhängen",
+      "allSources": "Alle Quellen ({count})"
+    },
+    "conversation": {
+      "label": "Unterhaltung",
+      "filtersLabel": "Unterhaltung filtern",
+      "filters": {
+        "all": "Alle",
+        "replies": "Antworten an Kunden",
+        "internal": "Interne Notizen",
+        "activity": "Aktivität"
+      },
+      "empty": "Hier ist noch nichts.",
+      "byline": "<b>{author}</b> · {role} · {relative}",
+      "roles": {
+        "customer": "Kunde",
+        "reply": "Antwort",
+        "internalNote": "interne Notiz"
+      },
+      "log": {
+        "field": "{name} auf {value}",
+        "fieldsSet": "{actor} hat {fields} gesetzt",
+        "shared": "{actor} hat dieses Problem mit {person} ({department}) geteilt",
+        "movedIntoProject": "{actor} hat dieses Problem nach {project} verschoben",
+        "statusChanged": "{actor} hat den Status auf {status} geändert",
+        "assigneeChanged": "{actor} hat dieses Problem {assignee} zugewiesen",
+        "priorityChanged": "{actor} hat die Priorität auf {priority} gesetzt",
+        "checklistItemAdded": "{actor} hat den Checklistenpunkt „{text}“ hinzugefügt",
+        "otherIssueUpdated": "{actor} hat {issue} ({department}) eine Notiz hinzugefügt",
+        "issueCreated": "{actor} hat {type} „{title}“ in {department} erstellt",
+        "assigneeRemoved": "{actor} hat die Zuständigkeit entfernt",
+        "dueChanged": "{actor} hat das Fälligkeitsdatum auf {due} gesetzt",
+        "dueRemoved": "{actor} hat das Fälligkeitsdatum entfernt",
+        "labelsChanged": "{actor} hat die Labels auf {labels} gesetzt",
+        "labelsRemoved": "{actor} hat die Labels entfernt",
+        "emptyValue": "leer",
+        "checklistItemUpdated": "{actor} hat „{text}“ aktualisiert: {changes}",
+        "itemChanges": {
+          "text": "Text zu „{text}“",
+          "owner": "zuständig {owner}",
+          "noOwner": "niemand zuständig",
+          "due": "fällig {due}",
+          "noDue": "kein Fälligkeitsdatum",
+          "reminderOn": "Erinnerung an",
+          "reminderOff": "Erinnerung aus"
+        }
+      },
+      "fromSource": "<from>aus <i>{source}</i></from>",
+      "fromSourceAt": "<from>aus <i>{source}</i>, {time}</from>"
+    },
+    "composer": {
+      "modeLabel": "Nachrichtentyp",
+      "modes": {
+        "reply": "Kunden antworten",
+        "note": "Interne Notiz"
+      },
+      "messageLabel": "Nachricht",
+      "replyPlaceholder": "Schreib eine Antwort, die {name} sieht …",
+      "notePlaceholder": "Schreib eine Notiz, die nur dein Team sieht …",
+      "sendReply": "Antwort senden",
+      "addNote": "Notiz hinzufügen",
+      "send": "Senden"
+    },
+    "properties": {
+      "label": "Eigenschaften",
+      "groups": {
+        "details": "Details",
+        "fields": "Felder von {type}",
+        "sla": "SLA · {priority}",
+        "access": "Wer es sehen kann"
+      },
+      "status": "Status",
+      "priority": "Priorität",
+      "assignee": "Zuständig",
+      "requester": "Anfragende Person",
+      "due": "Fälligkeitsdatum",
+      "project": "Projekt",
+      "department": "Abteilung",
+      "labels": "Labels",
+      "unassigned": "Nicht zugewiesen",
+      "none": "Keine",
+      "empty": "Leer",
+      "required": "Pflichtfeld",
+      "fixed": "Fest",
+      "homeDepartment": "{department} (Heimat)",
+      "projectMembers": "{count, plural, one {# Mitglied} other {# Mitglieder}} von {project}",
+      "sharedWith": "Geteilt mit",
+      "people": "{count, plural, one {# Person} other {# Personen}}",
+      "always": "Immer",
+      "admins": "Admins von {department}, Organisations-Admins",
+      "customer": "Kunde",
+      "repliesOnly": "Nur Antworten",
+      "sla": {
+        "firstResponse": "Erste Antwort",
+        "resolution": "Lösung",
+        "target": "Ziel {target}",
+        "met": "Erfüllt in {duration} (Ziel {target})",
+        "left": "{left} übrig von {target}",
+        "breached": "Verletzt",
+        "paused": "{duration} in Wartestatus pausiert"
+      },
+      "addLabel": "Label hinzufügen"
+    },
+    "share": "Teilen",
+    "moreActions": "Weitere Aktionen",
+    "opened": {
+      "publicPage": "Eröffnet {relative} von {name} über die öffentliche Seite",
+      "email": "Eröffnet {relative} von {name} per E-Mail",
+      "internal": "Eröffnet {relative} von {name}"
+    },
+    "description": "Beschreibung",
+    "noDescription": "Keine Beschreibung.",
+    "drawer": {
+      "openFullPage": "Ganze Seite öffnen",
+      "openFullPageHint": "Ganze Seite in neuem Tab öffnen (Strg/⌘ + Enter)",
+      "copyLink": "Link kopieren",
+      "linkCopied": "Link kopiert",
+      "allFields": "Alle Felder und SLA-Details"
+    }
+  },
+  "sourceReview": {
+    "title": "Änderungen aus „{source}“ prüfen",
+    "meta": "{format} · hochgeladen von {name} · zu <i>{issue}</i>",
+    "metaTimed": "{format} · {duration} · hochgeladen von {name} · zu <i>{issue}</i>",
+    "sourceLabel": "Quelle",
+    "changesLabel": "Vorgeschlagene Änderungen",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "jumpTo": "Zu {time} springen",
+    "summary": "Zusammenfassung",
+    "transcript": "Transkript",
+    "proposed": "{count, plural, one {# vorgeschlagene Änderung} other {# vorgeschlagene Änderungen}}",
+    "acceptAll": "Alle übernehmen",
+    "footerSummary": "{accepted} übernommen · {rejected} abgelehnt · jede Änderung wird als „aus {source}“ mit Zeitstempel protokolliert",
+    "saveForLater": "Für später speichern",
+    "apply": "{count, plural, =0 {Keine Änderungen anwenden} one {# Änderung anwenden} other {# Änderungen anwenden}}",
+    "changes": {
+      "kinds": {
+        "note": "Interne Notiz",
+        "field": "Feld",
+        "checklistItem": "Checklistenpunkt",
+        "status": "Status",
+        "assignee": "Zuständig",
+        "priority": "Priorität",
+        "otherIssue": "Anderes Problem · Update",
+        "newIssue": "Neues Problem"
+      },
+      "states": {
+        "editing": "wird bearbeitet",
+        "rejected": "abgelehnt"
+      },
+      "kindWithState": "{kind} · {state}",
+      "accept": "Übernehmen",
+      "edit": "Bearbeiten",
+      "reject": "Ablehnen",
+      "undo": "Rückgängig",
+      "cancel": "Abbrechen",
+      "done": "Fertig",
+      "fromTime": "aus {time}",
+      "empty": "leer",
+      "unassigned": "Nicht zugewiesen",
+      "noOwner": "Niemand zuständig",
+      "reminder": "Erinnerung",
+      "slaPauses": "(SLA pausiert)",
+      "fieldBody": "{name}: <old>{from}</old> → <b>{to}</b>",
+      "fromTo": "<old>{from}</old> → <b>{to}</b>",
+      "otherIssueBody": "Notiz zu <issue>{title}</issue> ({department}) hinzufügen: „{note}“",
+      "newIssueBody": "<b>{type}</b> in {department} erstellen: „{title}“",
+      "fields": {
+        "text": "Text",
+        "note": "Notiz",
+        "title": "Titel",
+        "owner": "Zuständig",
+        "due": "Fälligkeitsdatum",
+        "reminder": "Am Morgen der Fälligkeit erinnern",
+        "status": "Status",
+        "assignee": "Zuständig",
+        "priority": "Priorität"
+      }
+    },
+    "appliedLabel": "Angewendete Änderungen",
+    "applied": "{count, plural, one {# angewendete Änderung} other {# angewendete Änderungen}}",
+    "noneApplied": "Keine Änderungen angewendet: Alle vorgeschlagenen Änderungen wurden abgelehnt."
   }
 }

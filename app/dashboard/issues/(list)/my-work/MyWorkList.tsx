@@ -9,6 +9,7 @@ import { IssueRow } from "@/app/_components/work-item-row/IssueRow"
 import { SourceRow } from "@/app/_components/work-item-row/SourceRow"
 import { WorkItemMeta } from "@/app/_components/work-item-row/WorkItemRow"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { fromDateKey, type MyWorkItem } from "@/app/_lib/issues/my-work"
 import { useMyWork } from "@/app/_lib/issues/use-my-work"
 
@@ -19,6 +20,7 @@ export const MyWorkList = () => {
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   // Ticked locally only, until checklist items can be saved.
   const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())
+  const { openIssue } = useIssueDrawerQueryState()
 
   if (!groups || !today) {
     return showLoadingSkeleton ? <Skeleton count={6} /> : null
@@ -49,7 +51,13 @@ export const MyWorkList = () => {
       entry.kind === "issue"
         ? {
             id: `issue-${entry.issue.id}`,
-            content: <IssueRow issue={entry.issue} extraMeta={dueMeta(entry.issue.due, overdue)} />,
+            content: (
+              <IssueRow
+                issue={entry.issue}
+                extraMeta={dueMeta(entry.issue.due, overdue)}
+                onOpen={() => openIssue(entry.issue.id)}
+              />
+            ),
           }
         : {
             id: `checklist-${entry.item.id}`,
@@ -59,6 +67,7 @@ export const MyWorkList = () => {
                 checked={checkedIds.has(entry.item.id)}
                 onCheckedChange={(checked) => toggleChecked(entry.item.id, checked)}
                 extraMeta={dueMeta(entry.item.due, overdue)}
+                onOpen={() => openIssue(entry.item.issue.id)}
               />
             ),
           },
@@ -74,7 +83,13 @@ export const MyWorkList = () => {
           title: t("groups.sources"),
           rows: groups.sources.map((source) => ({
             id: `source-${source.id}`,
-            content: <SourceRow source={source} />,
+            content: (
+              <SourceRow
+                source={source}
+                onReview={() => openIssue(source.issue.id, source.id)}
+                onOpen={() => openIssue(source.issue.id)}
+              />
+            ),
           })),
         },
         { id: "overdue", title: t("groups.overdue"), tone: "danger", rows: toRows(groups.overdue, true) },

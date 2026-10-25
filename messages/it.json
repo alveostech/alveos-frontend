@@ -1392,5 +1392,239 @@
     "activity": "Lo spostamento resta nell'attività di ogni segnalazione. Le viste salvate che nascondevano questa colonna semplicemente la perdono.",
     "confirmMove": "{count, plural, one {Sposta # segnalazione ed elimina} other {Sposta # segnalazioni ed elimina}}",
     "confirmDelete": "Elimina"
+  },
+  "issueDetail": {
+    "visibility": {
+      "banner": "<b>{count, plural, one {# persona} other {# persone}} fuori da {department}</b> {count, plural, one {può} other {possono}} vedere questa segnalazione: {who}. Possono leggere le note interne.",
+      "projectMembers": "{count, plural, one {# membro} other {# membri}} di {project}",
+      "sharedWith": "{count, plural, one {# persona} other {# persone}} con cui è stata condivisa ({names})",
+      "manageAccess": "Gestisci l'accesso",
+      "inline": "{count, plural, one {# persona} other {# persone}} fuori da {department} {count, plural, one {può vederla} other {possono vederla}}"
+    },
+    "checklist": {
+      "title": "Checklist",
+      "progress": "{done} su {total} fatte",
+      "progressShort": "{done} su {total}",
+      "doneAt": "Fatto {relative}",
+      "markDone": "Segna “{text}” come fatto",
+      "addItem": "Aggiungi voce",
+      "empty": "Ancora nessuna voce.",
+      "newItemLabel": "Nuova voce della checklist",
+      "newItemPlaceholder": "Cosa c’è da fare?",
+      "add": "Aggiungi",
+      "cancel": "Annulla",
+      "due": "Scadenza",
+      "reminderHint": "Invia un'email al responsabile la mattina della scadenza",
+      "reminderNeedsDue": "Imposta una scadenza per avere un promemoria",
+      "noOwner": "Nessun responsabile",
+      "editTitle": "Modifica voce della checklist",
+      "editItem": "Modifica “{text}”",
+      "text": "Testo",
+      "textRequired": "Scrivi cosa c’è da fare.",
+      "owner": "Responsabile",
+      "save": "Salva",
+      "dueRelative": "Scadenza {relative}",
+      "reminderOn": "Promemoria attivo"
+    },
+    "sources": {
+      "title": "Fonti",
+      "attach": "Allega una registrazione o un file",
+      "empty": "Ancora nessuna fonte.",
+      "kinds": {
+        "video": "Registrazione",
+        "audio": "Audio",
+        "document": "Documento",
+        "email": "Email"
+      },
+      "uploaded": "{kind} · caricata da {name}",
+      "accepted": "{kind} · {count, plural, one {# modifica accettata} other {# modifiche accettate}}",
+      "toReview": "Da rivedere · {count, plural, one {# modifica} other {# modifiche}}",
+      "processed": "Elaborata",
+      "review": "Rivedi",
+      "open": "Apri",
+      "processing": "In elaborazione…",
+      "attachShort": "Allega",
+      "allSources": "Tutte le fonti ({count})"
+    },
+    "conversation": {
+      "label": "Conversazione",
+      "filtersLabel": "Filtra la conversazione",
+      "filters": {
+        "all": "Tutto",
+        "replies": "Risposte al cliente",
+        "internal": "Note interne",
+        "activity": "Attività"
+      },
+      "empty": "Ancora niente qui.",
+      "byline": "<b>{author}</b> · {role} · {relative}",
+      "roles": {
+        "customer": "cliente",
+        "reply": "risposta",
+        "internalNote": "nota interna"
+      },
+      "log": {
+        "field": "{name} a {value}",
+        "fieldsSet": "{actor} ha impostato {fields}",
+        "shared": "{actor} ha condiviso questa segnalazione con {person} ({department})",
+        "movedIntoProject": "{actor} ha spostato questa segnalazione in {project}",
+        "statusChanged": "{actor} ha cambiato lo stato in {status}",
+        "assigneeChanged": "{actor} ha assegnato questa segnalazione a {assignee}",
+        "priorityChanged": "{actor} ha impostato la priorità a {priority}",
+        "checklistItemAdded": "{actor} ha aggiunto la voce di checklist “{text}”",
+        "otherIssueUpdated": "{actor} ha aggiunto una nota a {issue} ({department})",
+        "issueCreated": "{actor} ha creato {type} “{title}” in {department}",
+        "assigneeRemoved": "{actor} ha rimosso l'assegnatario",
+        "dueChanged": "{actor} ha impostato la scadenza a {due}",
+        "dueRemoved": "{actor} ha rimosso la scadenza",
+        "labelsChanged": "{actor} ha impostato le etichette {labels}",
+        "labelsRemoved": "{actor} ha rimosso le etichette",
+        "emptyValue": "vuoto",
+        "checklistItemUpdated": "{actor} ha aggiornato “{text}”: {changes}",
+        "itemChanges": {
+          "text": "testo in “{text}”",
+          "owner": "responsabile {owner}",
+          "noOwner": "nessun responsabile",
+          "due": "scadenza {due}",
+          "noDue": "nessuna scadenza",
+          "reminderOn": "promemoria attivo",
+          "reminderOff": "promemoria disattivato"
+        }
+      },
+      "fromSource": "<from>da <i>{source}</i></from>",
+      "fromSourceAt": "<from>da <i>{source}</i>, {time}</from>"
+    },
+    "composer": {
+      "modeLabel": "Tipo di messaggio",
+      "modes": {
+        "reply": "Rispondi al cliente",
+        "note": "Nota interna"
+      },
+      "messageLabel": "Messaggio",
+      "replyPlaceholder": "Scrivi una risposta che vedrà {name}…",
+      "notePlaceholder": "Scrivi una nota che vedrà solo il tuo team…",
+      "sendReply": "Invia risposta",
+      "addNote": "Aggiungi nota",
+      "send": "Invia"
+    },
+    "properties": {
+      "label": "Proprietà",
+      "groups": {
+        "details": "Dettagli",
+        "fields": "Campi di {type}",
+        "sla": "SLA · {priority}",
+        "access": "Chi può vederla"
+      },
+      "status": "Stato",
+      "priority": "Priorità",
+      "assignee": "Assegnatario",
+      "requester": "Richiedente",
+      "due": "Scadenza",
+      "project": "Progetto",
+      "department": "Reparto",
+      "labels": "Etichette",
+      "unassigned": "Non assegnata",
+      "none": "Nessuno",
+      "empty": "Vuoto",
+      "required": "obbligatorio",
+      "fixed": "Fisso",
+      "homeDepartment": "{department} (di origine)",
+      "projectMembers": "{count, plural, one {# membro} other {# membri}} di {project}",
+      "sharedWith": "Condivisa con",
+      "people": "{count, plural, one {# persona} other {# persone}}",
+      "always": "Sempre",
+      "admins": "Admin di {department}, admin dell'organizzazione",
+      "customer": "Cliente",
+      "repliesOnly": "Solo le risposte",
+      "sla": {
+        "firstResponse": "Prima risposta",
+        "resolution": "Risoluzione",
+        "target": "Obiettivo {target}",
+        "met": "Rispettato in {duration} (obiettivo {target})",
+        "left": "{left} rimaste su {target}",
+        "breached": "Violato",
+        "paused": "In pausa per {duration} negli stati di attesa"
+      },
+      "addLabel": "Aggiungi un'etichetta"
+    },
+    "share": "Condividi",
+    "moreActions": "Altre azioni",
+    "opened": {
+      "publicPage": "Aperta {relative} da {name} tramite la pagina pubblica",
+      "email": "Aperta {relative} da {name} via email",
+      "internal": "Aperta {relative} da {name}"
+    },
+    "description": "Descrizione",
+    "noDescription": "Nessuna descrizione.",
+    "drawer": {
+      "openFullPage": "Apri la pagina intera",
+      "openFullPageHint": "Apri la pagina intera in una nuova scheda (Ctrl/⌘ + Invio)",
+      "copyLink": "Copia link",
+      "linkCopied": "Link copiato",
+      "allFields": "Tutti i campi e i dettagli SLA"
+    }
+  },
+  "sourceReview": {
+    "title": "Rivedi le modifiche da “{source}”",
+    "meta": "{format} · caricata da {name} · su <i>{issue}</i>",
+    "metaTimed": "{format} · {duration} · caricata da {name} · su <i>{issue}</i>",
+    "sourceLabel": "Fonte",
+    "changesLabel": "Modifiche proposte",
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "jumpTo": "Vai a {time}",
+    "summary": "Riepilogo",
+    "transcript": "Trascrizione",
+    "proposed": "{count, plural, one {# modifica proposta} other {# modifiche proposte}}",
+    "acceptAll": "Accetta tutte",
+    "footerSummary": "{accepted} accettate · {rejected} rifiutate · ogni modifica viene registrata come “da {source}” con il suo timestamp",
+    "saveForLater": "Salva per dopo",
+    "apply": "{count, plural, =0 {Non applicare modifiche} one {Applica # modifica} other {Applica # modifiche}}",
+    "changes": {
+      "kinds": {
+        "note": "Nota interna",
+        "field": "Campo",
+        "checklistItem": "Voce di checklist",
+        "status": "Stato",
+        "assignee": "Assegnatario",
+        "priority": "Priorità",
+        "otherIssue": "Altra segnalazione · aggiornamento",
+        "newIssue": "Nuova segnalazione"
+      },
+      "states": {
+        "editing": "in modifica",
+        "rejected": "rifiutata"
+      },
+      "kindWithState": "{kind} · {state}",
+      "accept": "Accetta",
+      "edit": "Modifica",
+      "reject": "Rifiuta",
+      "undo": "Annulla rifiuto",
+      "cancel": "Annulla",
+      "done": "Fatto",
+      "fromTime": "da {time}",
+      "empty": "vuoto",
+      "unassigned": "Non assegnata",
+      "noOwner": "Nessun responsabile",
+      "reminder": "Promemoria",
+      "slaPauses": "(lo SLA va in pausa)",
+      "fieldBody": "{name}: <old>{from}</old> → <b>{to}</b>",
+      "fromTo": "<old>{from}</old> → <b>{to}</b>",
+      "otherIssueBody": "Aggiungi una nota a <issue>{title}</issue> ({department}): “{note}”",
+      "newIssueBody": "Crea <b>{type}</b> in {department}: “{title}”",
+      "fields": {
+        "text": "Testo",
+        "note": "Nota",
+        "title": "Titolo",
+        "owner": "Responsabile",
+        "due": "Scadenza",
+        "reminder": "Ricorda al responsabile la mattina della scadenza",
+        "status": "Stato",
+        "assignee": "Assegnatario",
+        "priority": "Priorità"
+      }
+    },
+    "appliedLabel": "Modifiche applicate",
+    "applied": "{count, plural, one {# modifica applicata} other {# modifiche applicate}}",
+    "noneApplied": "Nessuna modifica applicata: tutte le modifiche proposte sono state rifiutate."
   }
 }

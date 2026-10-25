@@ -1,0 +1,195 @@
+"use client"
+
+import { useState, type ReactNode } from "react"
+import { useTranslations } from "next-intl"
+import { Avatar } from "@/app/_components/avatar/Avatar"
+import type { FieldVariant } from "@/app/_components/input/FieldChrome"
+import { Input } from "@/app/_components/input/Input"
+import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
+import { Select } from "@/app/_components/input/Select"
+import { PriorityBar } from "@/app/_components/issue-fields/PriorityBar"
+import { StatusKindDot } from "@/app/_components/issue-fields/StatusKindBadge"
+import {
+  ISSUE_PRIORITIES,
+  type IssueDetail,
+  type IssueEdit,
+  type IssueEditOptions,
+  type IssueFieldValue,
+  type PersonRef,
+} from "@/app/_lib/issues/types"
+
+/** The value of a person `Select` for "nobody". */
+const UNASSIGNED = ""
+
+// Each control sits next to its label in a properties list, which names it
+// through `<label htmlFor={id}>`: none of them shows a label of its own.
+type PropertyFieldProps = {
+  /** The control's id, for the property's label. */
+  id: string
+  issue: IssueDetail
+  options: IssueEditOptions
+  onEdit: (edit: IssueEdit) => void
+}
+
+export const StatusField = ({ id, issue, options, onEdit }: PropertyFieldProps) => (
+  <Select
+    id={id}
+    size="sm"
+    variant="inline"
+    options={options.statuses.map((status) => ({
+      value: String(status.id),
+      label: (
+        <span className="flex items-center gap-1.5">
+          <StatusKindDot kind={status.kind} />
+          {status.name}
+        </span>
+      ),
+    }))}
+    value={String(issue.status.id)}
+    onChange={(value) => {
+      const status = options.statuses.find((item) => String(item.id) === value)
+      if (status) {
+        onEdit({ kind: "status", status })
+      }
+    }}
+  />
+)
+
+export const PriorityField = ({ id, issue, onEdit }: Omit<PropertyFieldProps, "options">) => {
+  const tPriority = useTranslations("issuePriority")
+  return (
+    <Select
+      id={id}
+      size="sm"
+      variant="inline"
+      options={ISSUE_PRIORITIES.map((priority) => ({
+        value: priority,
+        label: (
+          <span className="flex items-center gap-2">
+            <PriorityBar priority={priority} size="sm" decorative />
+            {tPriority(`values.${priority}`)}
+          </span>
+        ),
+      }))}
+      value={issue.priority}
+      onChange={(value) => {
+        const priority = ISSUE_PRIORITIES.find((item) => item === value)
+        if (priority) {
+          onEdit({ kind: "priority", priority })
+        }
+      }}
+    />
+  )
+}
+
+type PersonFieldProps = {
+  id: string
+  people: PersonRef[]
+  value: PersonRef | null
+  onChange: (person: PersonRef | null) => void
+  /** The first option, for nobody, e.g. "Unassigned". */
+  noneLabel: string
+  /** Shown above the field, e.g. in a form; in a properties list the property's label names it instead. */
+  label?: ReactNode
+  /** `inline` (the default) in a properties list; `default` in a form. */
+  variant?: FieldVariant
+}
+
+/** Picks a person, or nobody, shown with their avatar: an issue's assignee, a checklist item's owner. */
+export const PersonField = ({ id, people, value, onChange, noneLabel, label, variant = "inline" }: PersonFieldProps) => (
+  <Select
+    id={id}
+    size="sm"
+    variant={variant}
+    label={label}
+    options={[
+      { value: UNASSIGNED, label: <span className="text-zinc-500 dark:text-zinc-400">{noneLabel}</span> },
+      ...people.map((person) => ({
+        value: String(person.id),
+        label: (
+          <span className="flex items-center gap-1.5">
+            <Avatar name={person.name} decorative />
+            {person.name}
+          </span>
+        ),
+      })),
+    ]}
+    value={value ? String(value.id) : UNASSIGNED}
+    onChange={(next) => onChange(people.find((person) => String(person.id) === next) ?? null)}
+  />
+)
+
+export const AssigneeField = ({ id, issue, options, onEdit }: PropertyFieldProps) => {
+  const t = useTranslations("issueDetail.properties")
+  return (
+    <PersonField
+      id={id}
+      people={options.people}
+      value={issue.assignee}
+      onChange={(assignee) => onEdit({ kind: "assignee", assignee })}
+      noneLabel={t("unassigned")}
+    />
+  )
+}
+
+export const DueField = ({ id, issue, onEdit }: Omit<PropertyFieldProps, "options">) => (
+  <Input
+    id={id}
+    type="date"
+    size="sm"
+    variant="inline"
+    value={issue.due ?? ""}
+    onChange={(event) => onEdit({ kind: "due", due: event.target.value || null })}
+  />
+)
+
+export const LabelsField = ({ id, issue, options, onEdit }: PropertyFieldProps) => {
+  const t = useTranslations("issueDetail.properties")
+  return (
+    <MultiSelectSearchable
+      id={id}
+      options={options.labels.map((label) => ({ value: label, label }))}
+      values={issue.labels}
+      onChange={(labels) => onEdit({ kind: "labels", labels })}
+      placeholder={t("addLabel")}
+    />
+  )
+}
+
+type CustomFieldProps = {
+  id: string
+  field: IssueFieldValue
+  onEdit: (edit: IssueEdit) => void
+}
+
+/** A custom field's text, saved when the field loses focus or on Enter, so typing doesn't log every keystroke. */
+export const CustomField = ({ id, field, onEdit }: CustomFieldProps) => {
+  const t = useTranslations("issueDetail.properties")
+  const [text, setText] = useState(field.value ?? "")
+  // Follows the field when its value changes from elsewhere (e.g. a source's review).
+  const [shownValue, setShownValue] = useState(field.value)
+  if (field.value !== shownValue) {
+    setShownValue(field.value)
+    setText(field.value ?? "")
+  }
+
+  const save = () => onEdit({ kind: "field", fieldId: field.id, value: text.trim() || null })
+
+  return (
+    <Input
+      id={id}
+      size="sm"
+      variant="inline"
+      value={text}
+      placeholder={t("empty")}
+      error={field.required && !text.trim()}
+      onChange={(event) => setText(event.target.value)}
+      onBlur={save}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.currentTarget.blur()
+        }
+      }}
+    />
+  )
+}

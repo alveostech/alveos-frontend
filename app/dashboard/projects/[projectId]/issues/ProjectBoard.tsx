@@ -16,6 +16,8 @@ type ProjectBoardProps = {
   projectName: string
   /** Ignored for a single-department project, whose board is that department's statuses. */
   group: ProjectIssueGroup
+  /** Opens a card's issue, e.g. in the drawer. */
+  onOpenIssue: (issueId: number) => void
 }
 
 /** A drop on a kind column that still needs a status picked, and where the card lands. */
@@ -26,7 +28,7 @@ type PendingMove = { issue: BoardIssue, kind: IssueStatusKind, index: number }
  * status kind, or one row per department with its own status columns.
  * Moves and reordering are local only, until changes can be saved.
  */
-export const ProjectBoard = ({ data, projectName, group }: ProjectBoardProps) => {
+export const ProjectBoard = ({ data, projectName, group, onOpenIssue }: ProjectBoardProps) => {
   const t = useTranslations("project.issues")
   const tKind = useTranslations("statusKind")
   // Issue id → the status it was moved to.
@@ -76,7 +78,7 @@ export const ProjectBoard = ({ data, projectName, group }: ProjectBoardProps) =>
         .filter((issue) => issue.status.id === status.id)
         .map((issue) => ({
           id: issue.id,
-          content: <IssueCard issue={issue} now={data.now} draggable compact={compact} showProject={false} />,
+          content: <IssueCard issue={issue} now={data.now} draggable compact={compact} showProject={false} onOpen={() => onOpenIssue(issue.id)} />,
         })),
     }))
 
@@ -132,7 +134,7 @@ export const ProjectBoard = ({ data, projectName, group }: ProjectBoardProps) =>
             .filter((issue) => issue.status.kind === kind)
             .map((issue) => ({
               id: issue.id,
-              content: <IssueCard issue={issue} now={data.now} draggable showContext showProject={false} />,
+              content: <IssueCard issue={issue} now={data.now} draggable showContext showProject={false} onOpen={() => onOpenIssue(issue.id)} />,
             })),
         }))}
         onDropIssue={(columnId, issueId, index) => {

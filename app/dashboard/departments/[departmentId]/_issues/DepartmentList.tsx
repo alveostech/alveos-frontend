@@ -6,6 +6,7 @@ import { BulkActionBar } from "@/app/_components/bulk-action-bar/BulkActionBar"
 import { IssueTable } from "@/app/_components/issue-table/IssueTable"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { useDepartmentIssues } from "@/app/_lib/issues/use-department-issues"
 import { useDepartment } from "../department-context"
 
@@ -16,6 +17,7 @@ export const DepartmentList = () => {
   const { data, loading } = useDepartmentIssues(department.id)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<number>>(new Set())
+  const { openIssue } = useIssueDrawerQueryState()
 
   if (!data) {
     return showLoadingSkeleton ? <Skeleton count={6} /> : null
@@ -43,6 +45,7 @@ export const DepartmentList = () => {
         now={data.now}
         today={data.today}
         selection={{ selectedIds, onChange: setSelectedIds }}
+        onOpenIssue={openIssue}
         groups={data.statuses.map((status) => ({
           id: String(status.id),
           title: status.name,

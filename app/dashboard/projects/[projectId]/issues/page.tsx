@@ -2,10 +2,12 @@
 
 import { useTranslations } from "next-intl"
 import { IssueColumnsMenu } from "@/app/_components/issue-columns-menu/IssueColumnsMenu"
+import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
 import { IssueWorkspace } from "@/app/_components/issue-workspace/IssueWorkspace"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { useProjectIssuesQueryState, type ProjectIssueGroup } from "@/app/_hooks/use-project-issues-query-state"
 import { useProjectIssues } from "@/app/_lib/issues/use-project-issues"
 import { useProject } from "../project-context"
@@ -21,6 +23,7 @@ const ProjectIssuesPage = () => {
   const [{ layout, group }, setQueryState] = useProjectIssuesQueryState()
   const { data, loading } = useProjectIssues(project)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  const { openIssue } = useIssueDrawerQueryState()
   const single = project.departments.length <= 1
 
   return (
@@ -56,10 +59,11 @@ const ProjectIssuesPage = () => {
       {!data ? (
         showLoadingSkeleton && <Skeleton count={4} />
       ) : layout === "board" ? (
-        <ProjectBoard data={data} projectName={project.name} group={group} />
+        <ProjectBoard data={data} projectName={project.name} group={group} onOpenIssue={openIssue} />
       ) : (
-        <ProjectList data={data} projectName={project.name} group={group} />
+        <ProjectList data={data} projectName={project.name} group={group} onOpenIssue={openIssue} />
       )}
+      <UrlIssueDrawer />
     </IssueWorkspace>
   )
 }

@@ -25,6 +25,8 @@ type IssueCardProps = {
   compact?: boolean
   /** Off on a project's own board, where every card would name the same project. */
   showProject?: boolean
+  /** Opens the issue (e.g. in a drawer) on a click anywhere on the card; the title is the keyboard's way in. */
+  onOpen?: () => void
 }
 
 /**
@@ -38,11 +40,23 @@ export const IssueCard = ({
   showContext = false,
   compact = false,
   showProject = true,
+  onOpen,
 }: IssueCardProps) => {
   const t = useTranslations("issueCard")
   const tPriority = useTranslations("issuePriority")
   const project = showProject ? issue.project : null
   const hasDetails = issue.checklist.total > 0 || issue.sharedWith > 0 || project !== null
+  const title = (
+    <>
+      {issue.title}
+      <span className="sr-only">
+        {" "}
+        {tPriority("label", {
+          priority: tPriority(`values.${issue.priority}`),
+        })}
+      </span>
+    </>
+  )
 
   return (
     <article
@@ -51,21 +65,25 @@ export const IssueCard = ({
         event.dataTransfer.setData(ISSUE_DRAG_TYPE, String(issue.id))
         event.dataTransfer.effectAllowed = "move"
       }}
+      // No click follows a drag, so dropping a card doesn't open it.
+      onClick={onOpen}
       className={`flex flex-col gap-2 rounded-lg border border-l-[3px] border-black/8 bg-white shadow-xs dark:border-white/[.145] dark:bg-zinc-950 ${
         compact ? "px-2.5 py-1.5 text-[13px]" : "px-3 py-2.5 text-sm"
       } ${
         PRIORITY_BORDER_CLASSES[issue.priority]
-      } ${draggable ? "cursor-grab active:cursor-grabbing" : ""}`}
+      } ${draggable ? "cursor-grab active:cursor-grabbing" : onOpen ? "cursor-pointer" : ""}`}
     >
-      <span className="text-black dark:text-zinc-50">
-        {issue.title}
-        <span className="sr-only">
-          {" "}
-          {tPriority("label", {
-            priority: tPriority(`values.${issue.priority}`),
-          })}
-        </span>
-      </span>
+      {onOpen ? (
+        // Without its own handler: the click bubbles up to the card's.
+        <button
+          type="button"
+          className="cursor-[inherit] rounded-sm text-left text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-50 dark:focus-visible:outline-zinc-50"
+        >
+          {title}
+        </button>
+      ) : (
+        <span className="text-black dark:text-zinc-50">{title}</span>
+      )}
 
       {!compact && (
         <div className="flex flex-wrap items-center gap-2">

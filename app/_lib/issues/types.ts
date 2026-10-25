@@ -162,3 +162,188 @@ export type Source = {
   proposedChanges: number
   issue: IssueRef
 }
+
+export type PersonRef = { id: number, name: string }
+
+/** Who an issue is for: a customer (from the public page or email) or a colleague. */
+export type IssueRequester = {
+  name: string
+  customer: boolean
+  /** Where the issue came from. */
+  channel: "publicPage" | "email" | "internal"
+}
+
+/** A field of the issue's type, defined by its department's admins. */
+export type IssueFieldValue = {
+  id: number
+  name: string
+  required: boolean
+  value: string | null
+}
+
+/** A follow-up inside an issue, as the issue itself lists it. */
+export type IssueChecklistEntry = {
+  id: number
+  text: string
+  assignee: PersonRef | null
+  /** Local calendar date, YYYY-MM-DD. */
+  due: string | null
+  /** ISO date-time it was ticked off, or `null` while open. */
+  doneAt: string | null
+  /** An email reminder is set for the due date. */
+  reminder: boolean
+}
+
+export type IssueSourceKind = SourceKind | "email"
+
+/** Evidence attached to an issue: still being processed, its change set waiting for review, or already processed. */
+export type IssueSource = {
+  id: number
+  title: string
+  kind: IssueSourceKind
+  uploadedBy: string
+} & (
+  | { state: "processing" }
+  | { state: "toReview", proposedChanges: number }
+  /** The changes its review applied to the issue, as accepted (and maybe edited). */
+  | { state: "processed", appliedChanges: ProposedChange[] }
+)
+
+/** The source a change came from, and the moment in it (seconds), if it has a timeline (e.g. not an email). */
+export type SourceRef = {
+  title: string
+  at: number | null
+}
+
+/** One entry of an issue's conversation: a message, or a line of its activity log. */
+export type IssueConversationEntry = {
+  id: number
+  /** ISO date-time. */
+  at: string
+  /** Set when the entry comes from an accepted change of a source's review. */
+  source?: SourceRef
+} & (
+  | { kind: "message", author: string, fromCustomer: boolean, internal: boolean, body: string }
+  | { kind: "fieldsSet", actor: string, fields: { name: string, value: string }[] }
+  | { kind: "shared", actor: string, person: string, department: string }
+  | { kind: "movedIntoProject", actor: string, project: string }
+  | { kind: "statusChanged", actor: string, status: string }
+  /** `null` once nobody is assigned. */
+  | { kind: "assigneeChanged", actor: string, assignee: string | null }
+  | { kind: "priorityChanged", actor: string, priority: IssuePriority }
+  | { kind: "checklistItemAdded", actor: string, text: string }
+  /** One save of a checklist item's details: `text` is its wording before the save. */
+  | { kind: "checklistItemUpdated", actor: string, text: string, changes: ChecklistItemChange[] }
+  /** `due` is a local calendar date, YYYY-MM-DD, or `null` once cleared. */
+  | { kind: "dueChanged", actor: string, due: string | null }
+  | { kind: "labelsChanged", actor: string, labels: string[] }
+  | { kind: "otherIssueUpdated", actor: string, issueTitle: string, department: string }
+  | { kind: "issueCreated", actor: string, title: string, type: string, department: string }
+)
+
+/** Where the issue stands against its type's SLA targets. */
+export type IssueSlaDetail = {
+  firstResponse: { targetMinutes: number, metInMinutes: number | null }
+  resolution: { targetMinutes: number, dueAt: string }
+  /** Time spent in Waiting statuses, when the clock stops. */
+  pausedMinutes: number
+}
+
+/** Everything the issue page and drawer show beyond the board's fields. */
+export type IssueDetail = BoardIssue & {
+  description: string
+  requester: IssueRequester
+  /** ISO date-time. */
+  openedAt: string
+  labels: string[]
+  /** The type's custom fields, in the order its form shows them. */
+  fields: IssueFieldValue[]
+  checklistItems: IssueChecklistEntry[]
+  sources: IssueSource[]
+  /** Oldest first. */
+  conversation: IssueConversationEntry[]
+  slaDetail: IssueSlaDetail | null
+  /** Who can see the issue besides its home department. */
+  visibility: {
+    /** Members of the issue's project; 0 without a project. */
+    projectMembers: number
+    /** Of those, the ones from other departments. */
+    projectMembersOutside: number
+    sharedWith: PersonRef[]
+  }
+}
+
+/** A change a source's review proposes, at a moment of the source (seconds). Nothing happens until it's accepted. */
+export type ProposedChange = {
+  id: number
+  at: number
+} & (
+  /** The summary, added as an internal note. */
+  | { kind: "note", body: string }
+  | { kind: "field", fieldId: number, name: string, from: string | null, to: string }
+  | { kind: "checklistItem", text: string, assignee: PersonRef | null, due: string | null, reminder: boolean }
+  /** Never to a Done status: closing stays a deliberate action of the home department. */
+  | { kind: "status", from: IssueStatus, to: IssueStatus }
+  | { kind: "assignee", from: PersonRef | null, to: PersonRef }
+  | { kind: "priority", from: IssuePriority, to: IssuePriority }
+  /** A note on another issue the reviewer can access. */
+  | { kind: "otherIssue", issue: IssueRef, department: string, note: string }
+  | { kind: "newIssue", type: string, department: string, title: string }
+)
+
+/** What processing a source produced: its summary and transcript, and the change set to review. */
+export type SourceReview = {
+  /** The file's format, e.g. "MP4". */
+  format: string
+  /** `null` without a timeline, e.g. an email or a document. */
+  durationSeconds: number | null
+  summary: string
+  transcript: { at: number, text: string }[]
+  changes: ProposedChange[]
+  /** What an edited change can pick from: the department's people, and its statuses that aren't Done. */
+  options: { people: PersonRef[], statuses: IssueStatus[] }
+}
+
+/** A reviewer's call on one proposed change, possibly edited first. */
+export type ChangeDecision = {
+  change: ProposedChange
+  accepted: boolean
+}
+
+/** A change made by hand from an issue's properties; one property at a time. */
+export type IssueEdit =
+  | { kind: "status", status: IssueStatus }
+  | { kind: "priority", priority: IssuePriority }
+  | { kind: "assignee", assignee: PersonRef | null }
+  /** Local calendar date, YYYY-MM-DD, or `null` to clear it. */
+  | { kind: "due", due: string | null }
+  | { kind: "labels", labels: string[] }
+  | { kind: "field", fieldId: number, value: string | null }
+
+/** What an issue's editable properties can be set to. */
+export type IssueEditOptions = {
+  /** The home department's statuses, in board order. */
+  statuses: IssueStatus[]
+  people: PersonRef[]
+  /** Labels already in use in the department. */
+  labels: string[]
+}
+
+/** What one save changed on a checklist item, for the activity log. */
+export type ChecklistItemChange =
+  | { kind: "text", text: string }
+  /** The owner's name, or `null` for none. */
+  | { kind: "owner", owner: string | null }
+  /** Local calendar date, YYYY-MM-DD, or `null` for none. */
+  | { kind: "due", due: string | null }
+  | { kind: "reminder", reminder: boolean }
+
+/** A checklist item's editable details, saved together. */
+export type ChecklistItemDetails = Pick<IssueChecklistEntry, "text" | "assignee" | "due" | "reminder">
+
+/** A change to an issue's checklist, made by hand. */
+export type ChecklistEdit =
+  | { kind: "add", text: string, assignee: PersonRef | null, due: string | null }
+  | { kind: "toggle", itemId: number, done: boolean }
+  /** Saves the item's details at once. A reminder needs a due date: it's sent the morning the item is due. */
+  | { kind: "update", itemId: number, details: ChecklistItemDetails }

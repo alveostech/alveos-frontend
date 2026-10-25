@@ -1,0 +1,92 @@
+"use client"
+
+import { useFormatter, useTranslations } from "next-intl"
+import { IssueChecklist } from "@/app/_components/issue-detail/IssueChecklist"
+import { IssueChips } from "@/app/_components/issue-detail/IssueChips"
+import { IssueComposer } from "@/app/_components/issue-detail/IssueComposer"
+import { IssueConversation } from "@/app/_components/issue-detail/IssueConversation"
+import { IssueProperties } from "@/app/_components/issue-detail/IssueProperties"
+import { IssueAttachButton, IssueSourceList } from "@/app/_components/issue-detail/IssueSources"
+import { IssueVisibilityNote } from "@/app/_components/issue-detail/IssueVisibilityNote"
+import { useSourceReviewDrawer } from "@/app/_components/issue-detail/use-source-review-drawer"
+import { SectionCard } from "@/app/_components/section-card/SectionCard"
+import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
+import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
+import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
+
+const CARD_CLASSES = "flex min-w-0 flex-col rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
+
+// The body of an issue's page, once loaded: what it is, its work, its
+// conversation, and its properties on the side. Every change stays local.
+export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
+  const t = useTranslations("issueDetail")
+  const format = useFormatter()
+  const { now, today } = data
+  const local = useLocalIssue(data.issue)
+  const { issue } = local
+  const sourceReview = useSourceReviewDrawer(local)
+  const doneItems = issue.checklistItems.filter((item) => item.doneAt !== null).length
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <IssueChips issue={issue} now={now} showStatus />
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">
+          {t(`opened.${issue.requester.channel}`, {
+            relative: format.relativeTime(new Date(issue.openedAt), now),
+            name: issue.requester.name,
+          })}
+        </span>
+      </div>
+
+      <IssueVisibilityNote issue={issue} />
+
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="flex min-w-0 flex-col gap-4">
+          <SectionCard title={t("description")}>
+            {issue.description ? (
+              <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{issue.description}</p>
+            ) : (
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("noDescription")}</p>
+            )}
+          </SectionCard>
+
+          <SectionCard
+            title={t("checklist.title")}
+            meta={
+              issue.checklistItems.length > 0 &&
+              t("checklist.progress", { done: doneItems, total: issue.checklistItems.length })
+            }
+          >
+            <IssueChecklist
+              id="issue-checklist"
+              items={issue.checklistItems}
+              people={data.options.people}
+              onEdit={local.editChecklist}
+              now={now}
+              today={today}
+            />
+          </SectionCard>
+
+          <SectionCard
+            title={t("sources.title")}
+            meta={issue.sources.length > 0 ? format.number(issue.sources.length) : undefined}
+            action={<IssueAttachButton onAttach={local.attach} />}
+          >
+            <IssueSourceList sources={issue.sources} onOpenSource={sourceReview.openReview} />
+          </SectionCard>
+
+          <section aria-label={t("conversation.label")} className={CARD_CLASSES}>
+            <IssueConversation id="issue-conversation" entries={issue.conversation} now={now}>
+              <IssueComposer id="issue-composer" requester={issue.requester.name} onSend={local.send} />
+            </IssueConversation>
+          </section>
+        </div>
+
+        <IssueProperties issue={issue} options={data.options} onEdit={local.edit} now={now} />
+      </div>
+
+      <SourceReviewDrawer {...sourceReview.drawerProps} />
+    </div>
+  )
+}

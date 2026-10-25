@@ -1392,5 +1392,239 @@
     "activity": "The move is recorded in each issue's activity. Saved views that hid this column simply lose it.",
     "confirmMove": "{count, plural, one {Move # issue and delete} other {Move # issues and delete}}",
     "confirmDelete": "Delete"
+  },
+  "issueDetail": {
+    "visibility": {
+      "banner": "<b>{count, plural, one {# person} other {# people}} outside {department}</b> can see this issue: {who}. They can read internal notes.",
+      "projectMembers": "{count} {project} {count, plural, one {member} other {members}}",
+      "sharedWith": "{count, plural, one {# person} other {# people}} it was shared with ({names})",
+      "manageAccess": "Manage access",
+      "inline": "{count, plural, one {# person} other {# people}} outside {department} can see it"
+    },
+    "checklist": {
+      "title": "Checklist",
+      "progress": "{done} of {total} done",
+      "progressShort": "{done} of {total}",
+      "doneAt": "Done {relative}",
+      "markDone": "Mark “{text}” as done",
+      "addItem": "Add item",
+      "empty": "No items yet.",
+      "newItemLabel": "New checklist item",
+      "newItemPlaceholder": "What needs doing?",
+      "add": "Add",
+      "cancel": "Cancel",
+      "due": "Due date",
+      "reminderHint": "Email the owner the morning it's due",
+      "reminderNeedsDue": "Set a due date to get a reminder",
+      "noOwner": "No owner",
+      "editTitle": "Edit checklist item",
+      "editItem": "Edit “{text}”",
+      "text": "Text",
+      "textRequired": "Write what needs doing.",
+      "owner": "Owner",
+      "save": "Save",
+      "dueRelative": "Due {relative}",
+      "reminderOn": "Reminder on"
+    },
+    "sources": {
+      "title": "Sources",
+      "attach": "Attach a recording or file",
+      "empty": "No sources yet.",
+      "kinds": {
+        "video": "Recording",
+        "audio": "Audio",
+        "document": "Document",
+        "email": "Email"
+      },
+      "uploaded": "{kind} · uploaded by {name}",
+      "accepted": "{kind} · {count, plural, one {# change accepted} other {# changes accepted}}",
+      "toReview": "To review · {count, plural, one {# change} other {# changes}}",
+      "processed": "Processed",
+      "review": "Review",
+      "open": "Open",
+      "processing": "Processing…",
+      "attachShort": "Attach",
+      "allSources": "All sources ({count})"
+    },
+    "conversation": {
+      "filtersLabel": "Filter the conversation",
+      "filters": {
+        "all": "All",
+        "replies": "Replies to customer",
+        "internal": "Internal notes",
+        "activity": "Activity"
+      },
+      "empty": "Nothing here yet.",
+      "byline": "<b>{author}</b> · {role} · {relative}",
+      "roles": {
+        "customer": "customer",
+        "reply": "reply",
+        "internalNote": "internal note"
+      },
+      "log": {
+        "field": "{name} to {value}",
+        "fieldsSet": "{actor} set {fields}",
+        "shared": "{actor} shared this issue with {person} ({department})",
+        "movedIntoProject": "{actor} moved this issue into {project}",
+        "statusChanged": "{actor} changed the status to {status}",
+        "assigneeChanged": "{actor} assigned this issue to {assignee}",
+        "priorityChanged": "{actor} set the priority to {priority}",
+        "checklistItemAdded": "{actor} added the checklist item “{text}”",
+        "otherIssueUpdated": "{actor} added a note to {issue} ({department})",
+        "issueCreated": "{actor} created the {type} “{title}” in {department}",
+        "assigneeRemoved": "{actor} removed the assignee",
+        "dueChanged": "{actor} set the due date to {due}",
+        "dueRemoved": "{actor} removed the due date",
+        "labelsChanged": "{actor} set the labels to {labels}",
+        "labelsRemoved": "{actor} removed the labels",
+        "emptyValue": "empty",
+        "checklistItemUpdated": "{actor} updated “{text}”: {changes}",
+        "itemChanges": {
+          "text": "text to “{text}”",
+          "owner": "owner {owner}",
+          "noOwner": "no owner",
+          "due": "due {due}",
+          "noDue": "no due date",
+          "reminderOn": "reminder on",
+          "reminderOff": "reminder off"
+        }
+      },
+      "label": "Conversation",
+      "fromSource": "<from>from <i>{source}</i></from>",
+      "fromSourceAt": "<from>from <i>{source}</i>, {time}</from>"
+    },
+    "composer": {
+      "modeLabel": "Message type",
+      "modes": {
+        "reply": "Reply to customer",
+        "note": "Internal note"
+      },
+      "messageLabel": "Message",
+      "replyPlaceholder": "Write a reply {name} will see…",
+      "notePlaceholder": "Write a note only your team will see…",
+      "sendReply": "Send reply",
+      "addNote": "Add note",
+      "send": "Send"
+    },
+    "properties": {
+      "label": "Properties",
+      "groups": {
+        "details": "Details",
+        "fields": "{type} fields",
+        "sla": "SLA · {priority}",
+        "access": "Who can see this"
+      },
+      "status": "Status",
+      "priority": "Priority",
+      "assignee": "Assignee",
+      "requester": "Requester",
+      "due": "Due date",
+      "project": "Project",
+      "department": "Department",
+      "labels": "Labels",
+      "unassigned": "Unassigned",
+      "none": "None",
+      "empty": "Empty",
+      "required": "required",
+      "fixed": "Fixed",
+      "homeDepartment": "{department} (home)",
+      "projectMembers": "{count, plural, one {# member} other {# members}} of {project}",
+      "sharedWith": "Shared with",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "always": "Always",
+      "admins": "{department} admins, org admins",
+      "customer": "Customer",
+      "repliesOnly": "Replies only",
+      "sla": {
+        "firstResponse": "First response",
+        "resolution": "Resolution",
+        "target": "Target {target}",
+        "met": "Met in {duration} (target {target})",
+        "left": "{left} left of {target}",
+        "breached": "Breached",
+        "paused": "Paused {duration} in Waiting statuses"
+      },
+      "addLabel": "Add a label"
+    },
+    "share": "Share",
+    "moreActions": "More actions",
+    "opened": {
+      "publicPage": "Opened {relative} by {name} via the public page",
+      "email": "Opened {relative} by {name} by email",
+      "internal": "Opened {relative} by {name}"
+    },
+    "description": "Description",
+    "noDescription": "No description.",
+    "drawer": {
+      "openFullPage": "Open full page",
+      "openFullPageHint": "Open the full page in a new tab (Ctrl/⌘ + Enter)",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "allFields": "All fields and SLA details"
+    }
+  },
+  "sourceReview": {
+    "title": "Review changes from “{source}”",
+    "meta": "{format} · uploaded by {name} · on <i>{issue}</i>",
+    "metaTimed": "{format} · {duration} · uploaded by {name} · on <i>{issue}</i>",
+    "sourceLabel": "Source",
+    "changesLabel": "Proposed changes",
+    "play": "Play",
+    "pause": "Pause",
+    "jumpTo": "Jump to {time}",
+    "summary": "Summary",
+    "transcript": "Transcript",
+    "proposed": "{count, plural, one {# proposed change} other {# proposed changes}}",
+    "acceptAll": "Accept all",
+    "footerSummary": "{accepted} accepted · {rejected} rejected · every change is logged as “from {source}” with its timestamp",
+    "saveForLater": "Save for later",
+    "apply": "{count, plural, =0 {Apply no changes} one {Apply # change} other {Apply # changes}}",
+    "changes": {
+      "kinds": {
+        "note": "Internal note",
+        "field": "Field",
+        "checklistItem": "Checklist item",
+        "status": "Status",
+        "assignee": "Assignee",
+        "priority": "Priority",
+        "otherIssue": "Another issue · update",
+        "newIssue": "New issue"
+      },
+      "states": {
+        "editing": "editing",
+        "rejected": "rejected"
+      },
+      "kindWithState": "{kind} · {state}",
+      "accept": "Accept",
+      "edit": "Edit",
+      "reject": "Reject",
+      "undo": "Undo",
+      "cancel": "Cancel",
+      "done": "Done",
+      "fromTime": "from {time}",
+      "empty": "empty",
+      "unassigned": "Unassigned",
+      "noOwner": "No owner",
+      "reminder": "Reminder",
+      "slaPauses": "(SLA pauses)",
+      "fieldBody": "{name}: <old>{from}</old> → <b>{to}</b>",
+      "fromTo": "<old>{from}</old> → <b>{to}</b>",
+      "otherIssueBody": "Add a note to <issue>{title}</issue> ({department}): “{note}”",
+      "newIssueBody": "Create a <b>{type}</b> in {department}: “{title}”",
+      "fields": {
+        "text": "Text",
+        "note": "Note",
+        "title": "Title",
+        "owner": "Owner",
+        "due": "Due date",
+        "reminder": "Remind the owner the morning it's due",
+        "status": "Status",
+        "assignee": "Assignee",
+        "priority": "Priority"
+      }
+    },
+    "appliedLabel": "Applied changes",
+    "applied": "{count, plural, one {# applied change} other {# applied changes}}",
+    "noneApplied": "No changes were applied: every proposed change was rejected."
   }
 }

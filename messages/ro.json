@@ -1392,5 +1392,239 @@
     "activity": "Mutarea apare în activitatea fiecărei probleme. Vizualizările salvate care ascundeau această coloană pur și simplu o pierd.",
     "confirmMove": "{count, plural, one {Mută # problemă și șterge} few {Mută # probleme și șterge} other {Mută # de probleme și șterge}}",
     "confirmDelete": "Șterge"
+  },
+  "issueDetail": {
+    "visibility": {
+      "banner": "<b>{count, plural, one {# persoană} few {# persoane} other {# de persoane}} din afara {department}</b> {count, plural, one {poate} other {pot}} vedea această problemă: {who}. Pot citi notele interne.",
+      "projectMembers": "{count, plural, one {# membru} few {# membri} other {# de membri}} din {project}",
+      "sharedWith": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}} cu care a fost partajată ({names})",
+      "manageAccess": "Gestionează accesul",
+      "inline": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}} din afara {department} {count, plural, one {o poate vedea} other {o pot vedea}}"
+    },
+    "checklist": {
+      "title": "Checklist",
+      "progress": "{done} din {total} gata",
+      "progressShort": "{done} din {total}",
+      "doneAt": "Gata {relative}",
+      "markDone": "Marchează „{text}” ca gata",
+      "addItem": "Adaugă element",
+      "empty": "Încă niciun element.",
+      "newItemLabel": "Element nou în checklist",
+      "newItemPlaceholder": "Ce trebuie făcut?",
+      "add": "Adaugă",
+      "cancel": "Anulează",
+      "due": "Termen",
+      "reminderHint": "Trimite un email responsabilului în dimineața termenului",
+      "reminderNeedsDue": "Setează un termen ca să primești un memento",
+      "noOwner": "Fără responsabil",
+      "editTitle": "Editează elementul de checklist",
+      "editItem": "Editează „{text}”",
+      "text": "Text",
+      "textRequired": "Scrie ce trebuie făcut.",
+      "owner": "Responsabil",
+      "save": "Salvează",
+      "dueRelative": "Termen {relative}",
+      "reminderOn": "Memento activ"
+    },
+    "sources": {
+      "title": "Surse",
+      "attach": "Atașează o înregistrare sau un fișier",
+      "empty": "Încă nicio sursă.",
+      "kinds": {
+        "video": "Înregistrare",
+        "audio": "Audio",
+        "document": "Document",
+        "email": "Email"
+      },
+      "uploaded": "{kind} · încărcată de {name}",
+      "accepted": "{kind} · {count, plural, one {# modificare acceptată} few {# modificări acceptate} other {# de modificări acceptate}}",
+      "toReview": "De revizuit · {count, plural, one {# modificare} few {# modificări} other {# de modificări}}",
+      "processed": "Procesată",
+      "review": "Revizuiește",
+      "open": "Deschide",
+      "processing": "Se procesează…",
+      "attachShort": "Atașează",
+      "allSources": "Toate sursele ({count})"
+    },
+    "conversation": {
+      "label": "Conversație",
+      "filtersLabel": "Filtrează conversația",
+      "filters": {
+        "all": "Tot",
+        "replies": "Răspunsuri către client",
+        "internal": "Note interne",
+        "activity": "Activitate"
+      },
+      "empty": "Încă nimic aici.",
+      "byline": "<b>{author}</b> · {role} · {relative}",
+      "roles": {
+        "customer": "client",
+        "reply": "răspuns",
+        "internalNote": "notă internă"
+      },
+      "log": {
+        "field": "{name} la {value}",
+        "fieldsSet": "{actor} a setat {fields}",
+        "shared": "{actor} a partajat această problemă cu {person} ({department})",
+        "movedIntoProject": "{actor} a mutat această problemă în {project}",
+        "statusChanged": "{actor} a schimbat statusul în {status}",
+        "assigneeChanged": "{actor} a asignat această problemă lui {assignee}",
+        "priorityChanged": "{actor} a setat prioritatea la {priority}",
+        "checklistItemAdded": "{actor} a adăugat elementul de checklist „{text}”",
+        "otherIssueUpdated": "{actor} a adăugat o notă la {issue} ({department})",
+        "issueCreated": "{actor} a creat {type} „{title}” în {department}",
+        "assigneeRemoved": "{actor} a eliminat responsabilul",
+        "dueChanged": "{actor} a setat termenul la {due}",
+        "dueRemoved": "{actor} a eliminat termenul",
+        "labelsChanged": "{actor} a setat etichetele {labels}",
+        "labelsRemoved": "{actor} a eliminat etichetele",
+        "emptyValue": "gol",
+        "checklistItemUpdated": "{actor} a actualizat „{text}”: {changes}",
+        "itemChanges": {
+          "text": "textul în „{text}”",
+          "owner": "responsabil {owner}",
+          "noOwner": "fără responsabil",
+          "due": "termen {due}",
+          "noDue": "fără termen",
+          "reminderOn": "memento activ",
+          "reminderOff": "memento dezactivat"
+        }
+      },
+      "fromSource": "<from>din <i>{source}</i></from>",
+      "fromSourceAt": "<from>din <i>{source}</i>, {time}</from>"
+    },
+    "composer": {
+      "modeLabel": "Tipul mesajului",
+      "modes": {
+        "reply": "Răspunde clientului",
+        "note": "Notă internă"
+      },
+      "messageLabel": "Mesaj",
+      "replyPlaceholder": "Scrie un răspuns pe care îl va vedea {name}…",
+      "notePlaceholder": "Scrie o notă pe care o va vedea doar echipa ta…",
+      "sendReply": "Trimite răspunsul",
+      "addNote": "Adaugă nota",
+      "send": "Trimite"
+    },
+    "properties": {
+      "label": "Proprietăți",
+      "groups": {
+        "details": "Detalii",
+        "fields": "Câmpuri {type}",
+        "sla": "SLA · {priority}",
+        "access": "Cine o poate vedea"
+      },
+      "status": "Status",
+      "priority": "Prioritate",
+      "assignee": "Responsabil",
+      "requester": "Solicitant",
+      "due": "Termen",
+      "project": "Proiect",
+      "department": "Departament",
+      "labels": "Etichete",
+      "unassigned": "Neasignată",
+      "none": "Niciunul",
+      "empty": "Gol",
+      "required": "obligatoriu",
+      "fixed": "Fix",
+      "homeDepartment": "{department} (de origine)",
+      "projectMembers": "{count, plural, one {# membru} few {# membri} other {# de membri}} din {project}",
+      "sharedWith": "Partajată cu",
+      "people": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
+      "always": "Întotdeauna",
+      "admins": "Adminii {department}, adminii organizației",
+      "customer": "Client",
+      "repliesOnly": "Doar răspunsurile",
+      "sla": {
+        "firstResponse": "Primul răspuns",
+        "resolution": "Rezolvare",
+        "target": "Țintă {target}",
+        "met": "Respectat în {duration} (țintă {target})",
+        "left": "{left} rămase din {target}",
+        "breached": "Depășit",
+        "paused": "În pauză {duration} în statusurile de așteptare"
+      },
+      "addLabel": "Adaugă o etichetă"
+    },
+    "share": "Partajează",
+    "moreActions": "Mai multe acțiuni",
+    "opened": {
+      "publicPage": "Deschisă {relative} de {name} prin pagina publică",
+      "email": "Deschisă {relative} de {name} prin email",
+      "internal": "Deschisă {relative} de {name}"
+    },
+    "description": "Descriere",
+    "noDescription": "Nicio descriere.",
+    "drawer": {
+      "openFullPage": "Deschide pagina completă",
+      "openFullPageHint": "Deschide pagina completă într-un tab nou (Ctrl/⌘ + Enter)",
+      "copyLink": "Copiază linkul",
+      "linkCopied": "Link copiat",
+      "allFields": "Toate câmpurile și detaliile SLA"
+    }
+  },
+  "sourceReview": {
+    "title": "Revizuiește modificările din „{source}”",
+    "meta": "{format} · încărcată de {name} · pe <i>{issue}</i>",
+    "metaTimed": "{format} · {duration} · încărcată de {name} · pe <i>{issue}</i>",
+    "sourceLabel": "Sursă",
+    "changesLabel": "Modificări propuse",
+    "play": "Redă",
+    "pause": "Pauză",
+    "jumpTo": "Sari la {time}",
+    "summary": "Rezumat",
+    "transcript": "Transcriere",
+    "proposed": "{count, plural, one {# modificare propusă} few {# modificări propuse} other {# de modificări propuse}}",
+    "acceptAll": "Acceptă tot",
+    "footerSummary": "{accepted} acceptate · {rejected} respinse · fiecare modificare e înregistrată ca „din {source}” cu marcajul de timp",
+    "saveForLater": "Salvează pentru mai târziu",
+    "apply": "{count, plural, =0 {Nu aplica nicio modificare} one {Aplică # modificare} few {Aplică # modificări} other {Aplică # de modificări}}",
+    "changes": {
+      "kinds": {
+        "note": "Notă internă",
+        "field": "Câmp",
+        "checklistItem": "Element de checklist",
+        "status": "Status",
+        "assignee": "Responsabil",
+        "priority": "Prioritate",
+        "otherIssue": "Altă problemă · actualizare",
+        "newIssue": "Problemă nouă"
+      },
+      "states": {
+        "editing": "în editare",
+        "rejected": "respinsă"
+      },
+      "kindWithState": "{kind} · {state}",
+      "accept": "Acceptă",
+      "edit": "Editează",
+      "reject": "Respinge",
+      "undo": "Anulează",
+      "cancel": "Renunță",
+      "done": "Gata",
+      "fromTime": "din {time}",
+      "empty": "gol",
+      "unassigned": "Neasignată",
+      "noOwner": "Fără responsabil",
+      "reminder": "Memento",
+      "slaPauses": "(SLA intră în pauză)",
+      "fieldBody": "{name}: <old>{from}</old> → <b>{to}</b>",
+      "fromTo": "<old>{from}</old> → <b>{to}</b>",
+      "otherIssueBody": "Adaugă o notă la <issue>{title}</issue> ({department}): „{note}”",
+      "newIssueBody": "Creează <b>{type}</b> în {department}: „{title}”",
+      "fields": {
+        "text": "Text",
+        "note": "Notă",
+        "title": "Titlu",
+        "owner": "Responsabil",
+        "due": "Termen",
+        "reminder": "Amintește responsabilului în dimineața termenului",
+        "status": "Status",
+        "assignee": "Responsabil",
+        "priority": "Prioritate"
+      }
+    },
+    "appliedLabel": "Modificări aplicate",
+    "applied": "{count, plural, one {# modificare aplicată} few {# modificări aplicate} other {# de modificări aplicate}}",
+    "noneApplied": "Nicio modificare aplicată: toate modificările propuse au fost respinse."
   }
 }

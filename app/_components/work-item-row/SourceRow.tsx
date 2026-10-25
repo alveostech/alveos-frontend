@@ -13,10 +13,12 @@ const KIND_ICONS: Record<SourceKind, LucideIcon> = {
 type SourceRowProps = {
   source: Source
   onReview?: () => void
+  /** Opens the issue the source is on, e.g. in the drawer. */
+  onOpen?: () => void
 }
 
 /** A source waiting for its change set to be reviewed, with the issue it was uploaded to. */
-export const SourceRow = ({ source, onReview }: SourceRowProps) => {
+export const SourceRow = ({ source, onReview, onOpen }: SourceRowProps) => {
   const t = useTranslations("workItemRow")
   const Icon = KIND_ICONS[source.kind]
   return (
@@ -30,6 +32,7 @@ export const SourceRow = ({ source, onReview }: SourceRowProps) => {
         />
       }
       title={source.title}
+      onOpen={onOpen}
       meta={
         <>
           <WorkItemMeta>{t("proposedChanges", { count: source.proposedChanges })}</WorkItemMeta>

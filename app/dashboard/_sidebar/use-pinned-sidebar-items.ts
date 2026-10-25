@@ -6,7 +6,7 @@ import { ALL_ISSUES_VIEW } from "@/app/_hooks/use-issues-view-query-state"
 import { findMockProject } from "@/app/_lib/issues/projects-mock"
 import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
 import { departmentPinScope, usePinnedViews } from "@/app/_providers/pinned-views-provider"
-import { ISSUES_TABS } from "../issues/_tabs/tab-items"
+import { ISSUES_TABS } from "../issues/(list)/_tabs/tab-items"
 
 export type SidebarSubItem = {
   id: string

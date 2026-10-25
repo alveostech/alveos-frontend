@@ -9,15 +9,18 @@ type IssueRowProps = {
   issue: Issue
   /** Extra `WorkItemMeta` that depends on where the row is shown, e.g. its due date. */
   extraMeta?: ReactNode
+  /** Opens the issue, e.g. in the drawer. */
+  onOpen?: () => void
 }
 
 /** An issue in a work list: priority, title, type, department and status, project or sharing. */
-export const IssueRow = ({ issue, extraMeta }: IssueRowProps) => {
+export const IssueRow = ({ issue, extraMeta, onOpen }: IssueRowProps) => {
   const t = useTranslations("workItemRow")
   return (
     <WorkItemRow
       leading={<PriorityBar priority={issue.priority} />}
       title={issue.title}
+      onOpen={onOpen}
       badge={<IssueTypeBadge color={issue.type.color}>{issue.type.name}</IssueTypeBadge>}
       meta={
         <>

@@ -39,6 +39,8 @@ type IssueTableProps = {
   showDepartment?: boolean
   /** Off where every row would name the same project (e.g. a project's own list). */
   showProject?: boolean
+  /** Opens an issue (e.g. in a drawer) on a click anywhere on its row, except its checkbox; the title is the keyboard's way in. */
+  onOpenIssue?: (issueId: number) => void
 }
 
 type IssueTableColumn = "title" | "type" | "status" | "department" | "priority" | "assignee" | "due" | "sla" | "project" | "updated"
@@ -59,6 +61,7 @@ export const IssueTable = ({
   emptyMessage,
   showDepartment = false,
   showProject = true,
+  onOpenIssue,
 }: IssueTableProps) => {
   const t = useTranslations("issueTable")
   const tPriority = useTranslations("issuePriority")
@@ -118,7 +121,17 @@ export const IssueTable = ({
   const cell = (column: IssueTableColumn, issue: BoardIssue) => {
     switch (column) {
       case "title":
-        return <span className="text-black dark:text-zinc-50">{issue.title}</span>
+        return onOpenIssue ? (
+          // Without its own handler: the click bubbles up to the row's.
+          <button
+            type="button"
+            className="cursor-pointer rounded-sm text-left text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-50 dark:focus-visible:outline-zinc-50"
+          >
+            {issue.title}
+          </button>
+        ) : (
+          <span className="text-black dark:text-zinc-50">{issue.title}</span>
+        )
       case "type":
         return <IssueTypeBadge color={issue.type.color}>{issue.type.name}</IssueTypeBadge>
       case "status":
@@ -201,8 +214,17 @@ export const IssueTable = ({
               return (
                 <tr
                   key={issue.id}
-                  className={`border-b border-black/8 text-zinc-600 transition-colors dark:border-white/[.145] dark:text-zinc-400 ${
-                    selected ? "bg-blue-50/70 dark:bg-blue-950/20" : ""
+                  onClick={
+                    onOpenIssue &&
+                    ((event) => {
+                      // Ticking the row's checkbox selects it rather than opening it.
+                      if (!(event.target as HTMLElement).closest("label, input")) {
+                        onOpenIssue(issue.id)
+                      }
+                    })
+                  }
+                  className={`border-b border-black/8 text-zinc-600 transition-colors dark:border-white/[.145] dark:text-zinc-400 ${onOpenIssue ? "cursor-pointer" : ""} ${
+                    selected ? "bg-blue-50/70 dark:bg-blue-950/20" : onOpenIssue ? "hover:bg-black/[.02] dark:hover:bg-white/[.03]" : ""
                   }`}
                 >
                   {selection && (

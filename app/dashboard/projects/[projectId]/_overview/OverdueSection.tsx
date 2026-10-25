@@ -16,10 +16,12 @@ type OverdueSectionProps = {
   items: ProjectOverdueItem[]
   /** YYYY-MM-DD key of the current day. */
   today: string
+  /** Opens an overdue issue, e.g. in the drawer. */
+  onOpenIssue: (issueId: number) => void
 }
 
 /** The project's late issues and checklist items, with how many days late each is. */
-export const OverdueSection = ({ items, today }: OverdueSectionProps) => {
+export const OverdueSection = ({ items, today, onOpenIssue }: OverdueSectionProps) => {
   const t = useTranslations("project.overdue")
   // Ticked locally only, until checklist items can be saved.
   const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())
@@ -67,6 +69,7 @@ export const OverdueSection = ({ items, today }: OverdueSectionProps) => {
                 title={item.kind === "issue" ? item.title : item.text}
                 badge={<Chip>{item.department.name}</Chip>}
                 meta={<WorkItemMeta tone="danger">{t("daysLate", { count: daysLate(item.due) })}</WorkItemMeta>}
+                onOpen={item.kind === "issue" ? () => onOpenIssue(item.id) : undefined}
               />
             </li>
           ))}

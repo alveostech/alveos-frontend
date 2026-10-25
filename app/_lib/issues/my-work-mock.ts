@@ -142,7 +142,7 @@ export const MOCK_MY_CHECKLIST_ITEMS: ChecklistItem[] = [
 export const MOCK_MY_SOURCES: Source[] = [
   {
     id: 301,
-    title: "Call with the customer, 18 min",
+    title: "Call with the customer",
     kind: "video",
     proposedChanges: 6,
     issue: COFFEE_MACHINE_LEAKS,
@@ -151,7 +151,7 @@ export const MOCK_MY_SOURCES: Source[] = [
     id: 302,
     title: "Email thread from the distributor",
     kind: "document",
-    proposedChanges: 2,
+    proposedChanges: 3,
     issue: REPLACEMENT_GASKETS,
   },
 ]

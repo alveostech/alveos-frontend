@@ -9,6 +9,7 @@ import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { useBoardOrder } from "@/app/_lib/issues/use-board-order"
 import { useDepartmentIssues } from "@/app/_lib/issues/use-department-issues"
 import type { BoardIssue } from "@/app/_lib/issues/types"
@@ -23,6 +24,7 @@ export const DepartmentBoard = () => {
   // Moved and reordered locally only, until changes can be saved: issue id → status id.
   const [movedTo, setMovedTo] = useState<Record<number, number>>({})
   const order = useBoardOrder()
+  const { openIssue } = useIssueDrawerQueryState()
 
   if (!data) {
     return showLoadingSkeleton ? <Skeleton count={4} /> : null
@@ -59,7 +61,7 @@ export const DepartmentBoard = () => {
             .filter((issue) => statusIdOf(issue) === status.id)
             .map((issue) => ({
               id: issue.id,
-              content: <IssueCard issue={issue} now={data.now} draggable />,
+              content: <IssueCard issue={issue} now={data.now} draggable onOpen={() => openIssue(issue.id)} />,
             })),
         }))}
         // Its own column reorders the card; another one also moves it to that status.

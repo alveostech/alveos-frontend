@@ -29,6 +29,11 @@ export const useDialog = (open: boolean, onClose: () => void) => {
   }, [open])
 
   const onCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
+    // A `cancel` from inside (e.g. a file input whose picker was dismissed)
+    // bubbles up here too: only the dialog's own, from Esc, closes it.
+    if (event.target !== event.currentTarget) {
+      return
+    }
     event.preventDefault()
     onClose()
   }
