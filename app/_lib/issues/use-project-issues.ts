@@ -4,23 +4,10 @@ import { useEffect, useState } from "react"
 import { DEPARTMENT_STATUSES } from "./mock-config"
 import { toDateKey } from "./my-work"
 import { MOCK_PROJECT_ISSUES } from "./project-issues-mock"
-import type { BoardIssue, IssueStatus, ProjectSummary } from "./types"
+import type { MultiDepartmentIssues, ProjectSummary } from "./types"
 
-export type ProjectDepartmentStatuses = {
-  department: { id: number, name: string }
-  /** The department's own statuses, in board order. */
-  statuses: IssueStatus[]
-}
-
-export type ProjectIssuesData = {
-  /** The project's departments, lead first, each with its statuses. */
-  departments: ProjectDepartmentStatuses[]
-  issues: BoardIssue[]
-  /** When the data was read, for SLA countdowns and "updated" times; ms since the epoch. */
-  now: number
-  /** The YYYY-MM-DD key of that day, for due dates. */
-  today: string
-}
+/** A project's issues; its departments come lead first. */
+export type ProjectIssuesData = MultiDepartmentIssues
 
 /**
  * A project's issues, from every department they come from. Reads mock data

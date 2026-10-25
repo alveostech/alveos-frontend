@@ -73,6 +73,27 @@
         "today": "Oggi",
         "upcoming": "Prossime"
       }
+    },
+    "all": {
+      "boardLabel": "Board di tutte le segnalazioni",
+      "listLabel": "Tutte le segnalazioni"
+    },
+    "triage": {
+      "label": "Da smistare",
+      "explanation": "Richieste dei clienti inviate dalla pagina pubblica con campi obbligatori mancanti. Restano fuori dal board finché non vengono compilati.",
+      "empty": "Niente da smistare.",
+      "allDepartments": "Tutti i reparti",
+      "completed": "“{title}” è completa ed è ora nel board di {department}."
+    },
+    "mentions": {
+      "label": "Menzioni e condivise",
+      "filtersLabel": "Mostra",
+      "filters": {
+        "all": "Tutte",
+        "mentions": "Menzioni",
+        "shared": "Condivise con me"
+      },
+      "pickOne": "Scegli una menzione o una segnalazione condivisa per vederla qui."
     }
   },
   "insights": {
@@ -1187,7 +1208,10 @@
       "video": "Video",
       "audio": "Audio",
       "document": "Documento"
-    }
+    },
+    "submitted": "{name} dalla pagina pubblica · {relative}",
+    "missing": "Mancano: {fields}",
+    "complete": "Completa"
   },
   "issueFilterBar": {
     "add": "Filtro",
@@ -1201,7 +1225,8 @@
     "typeAll": "Tipo: tutti",
     "columns": "Colonne",
     "groupStatus": "Raggruppa: Stato",
-    "sortDue": "Ordina: Scadenza"
+    "sortDue": "Ordina: Scadenza",
+    "department": "Reparto: {department}"
   },
   "statusKind": {
     "open": "Aperto",
@@ -1357,9 +1382,6 @@
     "issues": {
       "boardLabel": "Bacheca di {project}",
       "listLabel": "Segnalazioni di {project}",
-      "laneBoardLabel": "Bacheca di {department}",
-      "laneCount": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
-      "lead": "Guida",
       "groupLabel": "Raggruppa",
       "groups": {
         "kind": "Per tipo di stato",
@@ -1626,5 +1648,16 @@
     "appliedLabel": "Modifiche applicate",
     "applied": "{count, plural, one {# modifica applicata} other {# modifiche applicate}}",
     "noneApplied": "Nessuna modifica applicata: tutte le modifiche proposte sono state rifiutate."
+  },
+  "multiDepartmentIssues": {
+    "laneBoardLabel": "Bacheca di {department}",
+    "laneCount": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
+    "lead": "Guida"
+  },
+  "inboxList": {
+    "mentioned": "<b>{actor}</b> ti ha menzionato",
+    "shared": "<b>{actor}</b> ha condiviso una segnalazione con te",
+    "unread": "Non letta",
+    "empty": "Ancora niente qui."
   }
 }

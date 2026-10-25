@@ -4,15 +4,16 @@ import { useTranslations } from "next-intl"
 import { IssueColumnsMenu } from "@/app/_components/issue-columns-menu/IssueColumnsMenu"
 import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
 import { IssueWorkspace } from "@/app/_components/issue-workspace/IssueWorkspace"
+import { MultiDepartmentBoard } from "@/app/_components/multi-department-issues/MultiDepartmentBoard"
+import { MultiDepartmentList } from "@/app/_components/multi-department-issues/MultiDepartmentList"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
-import { useProjectIssuesQueryState, type ProjectIssueGroup } from "@/app/_hooks/use-project-issues-query-state"
+import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
+import type { IssueGrouping } from "@/app/_lib/issues/types"
 import { useProjectIssues } from "@/app/_lib/issues/use-project-issues"
 import { useProject } from "../project-context"
-import { ProjectBoard } from "./ProjectBoard"
-import { ProjectList } from "./ProjectList"
 
 // A project's issues: the department view, scoped to the project. Projects have
 // no saved views. The chips and the columns menu have no options yet.
@@ -34,7 +35,7 @@ const ProjectIssuesPage = () => {
       layoutExtra={
         // Issues from several departments have no shared statuses: pick how to group them.
         !single && (
-          <SegmentedControl<ProjectIssueGroup>
+          <SegmentedControl<IssueGrouping>
             label={t("groupLabel")}
             value={group}
             onChange={(nextGroup) => setQueryState({ group: nextGroup })}
@@ -59,9 +60,23 @@ const ProjectIssuesPage = () => {
       {!data ? (
         showLoadingSkeleton && <Skeleton count={4} />
       ) : layout === "board" ? (
-        <ProjectBoard data={data} projectName={project.name} group={group} onOpenIssue={openIssue} />
+        <MultiDepartmentBoard
+          data={data}
+          label={t("boardLabel", { project: project.name })}
+          group={group}
+          onOpenIssue={openIssue}
+          firstIsLead
+          showProject={false}
+        />
       ) : (
-        <ProjectList data={data} projectName={project.name} group={group} onOpenIssue={openIssue} />
+        <MultiDepartmentList
+          id="project-issues-table"
+          data={data}
+          label={t("listLabel", { project: project.name })}
+          group={group}
+          onOpenIssue={openIssue}
+          showProject={false}
+        />
       )}
       <UrlIssueDrawer />
     </IssueWorkspace>

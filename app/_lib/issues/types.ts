@@ -141,6 +141,27 @@ export type ProjectOverview = {
   articles: LinkedArticle[]
 }
 
+/** How issues from several departments are grouped: by status kind, or one row per department. */
+export const ISSUE_GROUPINGS = ["kind", "department"] as const
+export type IssueGrouping = (typeof ISSUE_GROUPINGS)[number]
+
+/** A department with its own statuses, in board order. */
+export type DepartmentStatuses = {
+  department: { id: number, name: string }
+  statuses: IssueStatus[]
+}
+
+/** Issues from one or more departments, each with its own statuses (e.g. a project's, or every issue I can access). */
+export type MultiDepartmentIssues = {
+  /** The departments the issues come from, each with its statuses. */
+  departments: DepartmentStatuses[]
+  issues: BoardIssue[]
+  /** When the data was read, for SLA countdowns and "updated" times; ms since the epoch. */
+  now: number
+  /** The YYYY-MM-DD key of that day, for due dates. */
+  today: string
+}
+
 export const ISSUE_LAYOUTS = ["board", "list"] as const
 export type IssueLayout = (typeof ISSUE_LAYOUTS)[number]
 
@@ -347,3 +368,29 @@ export type ChecklistEdit =
   | { kind: "toggle", itemId: number, done: boolean }
   /** Saves the item's details at once. A reminder needs a due date: it's sent the morning the item is due. */
   | { kind: "update", itemId: number, details: ChecklistItemDetails }
+
+/** A customer issue submitted with required fields missing: kept off the board until they're filled in. */
+export type TriageIssue = IssueRef & {
+  department: { id: number, name: string }
+  type: IssueType
+  requester: string
+  /** ISO date-time. */
+  submittedAt: string
+  /** The required fields left empty, by name. */
+  missingFields: string[]
+}
+
+/** Something in Mentions and shared: a message that mentioned the user, or an issue shared with them. */
+export type InboxItem = {
+  id: number
+  issue: IssueRef & { department: { id: number, name: string } }
+  /** Who mentioned the user, or shared the issue with them. */
+  actor: string
+  /** ISO date-time. */
+  at: string
+  read: boolean
+} & (
+  /** `entryId` is the message in the issue's conversation; `excerpt`, its text. */
+  | { kind: "mention", entryId: number, excerpt: string }
+  | { kind: "shared" }
+)

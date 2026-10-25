@@ -73,6 +73,27 @@
         "today": "Today",
         "upcoming": "Upcoming"
       }
+    },
+    "all": {
+      "boardLabel": "All issues board",
+      "listLabel": "All issues"
+    },
+    "triage": {
+      "label": "Needs triage",
+      "explanation": "Customer requests submitted from the public page with required fields missing. They stay off the board until the missing fields are filled in.",
+      "empty": "Nothing needs triage.",
+      "allDepartments": "All departments",
+      "completed": "“{title}” is complete and now on the {department} board."
+    },
+    "mentions": {
+      "label": "Mentions and shared",
+      "filtersLabel": "Show",
+      "filters": {
+        "all": "All",
+        "mentions": "Mentions",
+        "shared": "Shared with me"
+      },
+      "pickOne": "Pick a mention or a shared issue to see it here."
     }
   },
   "insights": {
@@ -1187,7 +1208,10 @@
       "video": "Video",
       "audio": "Audio",
       "document": "Document"
-    }
+    },
+    "submitted": "{name} via the public page · {relative}",
+    "missing": "Missing: {fields}",
+    "complete": "Complete"
   },
   "issueFilterBar": {
     "add": "Filter",
@@ -1201,7 +1225,8 @@
     "typeAll": "Type: all",
     "columns": "Columns",
     "groupStatus": "Group: Status",
-    "sortDue": "Sort: Due date"
+    "sortDue": "Sort: Due date",
+    "department": "Department: {department}"
   },
   "statusKind": {
     "open": "Open",
@@ -1357,9 +1382,6 @@
     "issues": {
       "boardLabel": "{project} board",
       "listLabel": "{project} issues",
-      "laneBoardLabel": "{department} board",
-      "laneCount": "{count, plural, one {# issue} other {# issues}}",
-      "lead": "Lead",
       "groupLabel": "Group",
       "groups": {
         "kind": "By kind",
@@ -1626,5 +1648,16 @@
     "appliedLabel": "Applied changes",
     "applied": "{count, plural, one {# applied change} other {# applied changes}}",
     "noneApplied": "No changes were applied: every proposed change was rejected."
+  },
+  "multiDepartmentIssues": {
+    "laneBoardLabel": "{department} board",
+    "laneCount": "{count, plural, one {# issue} other {# issues}}",
+    "lead": "Lead"
+  },
+  "inboxList": {
+    "mentioned": "<b>{actor}</b> mentioned you",
+    "shared": "<b>{actor}</b> shared an issue with you",
+    "unread": "Unread",
+    "empty": "Nothing here yet."
   }
 }

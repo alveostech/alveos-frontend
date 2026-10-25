@@ -4,8 +4,10 @@
 import { ANA, JANE, MARCO, minutesFromNow, MOCK_BOARD_ISSUES } from "./department-board-mock"
 import { CUSTOMER_REQUEST, DEPARTMENT_STATUSES, X200_ROLLOUT } from "./mock-config"
 import { toDateKey } from "./my-work"
+import { MOCK_MENTION_NOTES } from "./mentions-mock"
 import { MOCK_MY_SOURCES } from "./my-work-mock"
 import { MOCK_PROJECT_ISSUES } from "./project-issues-mock"
+import { MOCK_TRIAGE_ISSUES } from "./triage-mock"
 import type { BoardIssue, IssueDetail, IssueEditOptions, IssueFieldValue, IssueSlaDetail } from "./types"
 
 const HOUR = 60
@@ -23,7 +25,9 @@ const CUSTOMERS = ["Bar Centrale", "Hotel Miramare", "Caffè Roma", "Pasticceria
 
 // The project's version first: it knows which project an issue is in.
 const findBoardIssue = (issueId: number): BoardIssue | undefined =>
-  [...Object.values(MOCK_PROJECT_ISSUES).flat(), ...MOCK_BOARD_ISSUES].find((issue) => issue.id === issueId)
+  [...Object.values(MOCK_PROJECT_ISSUES).flat(), ...MOCK_BOARD_ISSUES, ...MOCK_TRIAGE_ISSUES.map((entry) => entry.issue)].find(
+    (issue) => issue.id === issueId,
+  )
 
 const customerRequestFields = (issueId: number): IssueFieldValue[] => [
   { id: 1, name: "Machine model", required: true, value: "X200" },
@@ -101,10 +105,14 @@ export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
   }
 
   const fromCustomer = issue.type.id === CUSTOMER_REQUEST.id
-  const requester = fromCustomer
-    ? { name: CUSTOMERS[issueId % CUSTOMERS.length], customer: true, channel: issueId % 2 ? "email" : "publicPage" } as const
-    : { name: issue.assignee?.name ?? JANE.name, customer: false, channel: "internal" } as const
-  const openedAt = new Date(new Date(issue.updatedAt).getTime() - DAY * 60 * 1000).toISOString()
+  // Waiting in Needs triage: submitted from the public page with required fields left empty.
+  const triage = MOCK_TRIAGE_ISSUES.find((entry) => entry.issue.id === issueId)
+  const requester = triage
+    ? ({ name: triage.requester, customer: true, channel: "publicPage" } as const)
+    : fromCustomer
+      ? ({ name: CUSTOMERS[issueId % CUSTOMERS.length], customer: true, channel: issueId % 2 ? "email" : "publicPage" } as const)
+      : ({ name: issue.assignee?.name ?? JANE.name, customer: false, channel: "internal" } as const)
+  const openedAt = triage ? issue.updatedAt : new Date(new Date(issue.updatedAt).getTime() - DAY * 60 * 1000).toISOString()
 
   return {
     ...issue,
@@ -112,7 +120,9 @@ export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
     requester,
     openedAt,
     labels: [],
-    fields: fromCustomer ? customerRequestFields(issueId) : [],
+    fields: fromCustomer
+      ? customerRequestFields(issueId).map((field) => (triage?.missingFieldIds.includes(field.id) ? { ...field, value: null } : field))
+      : [],
     checklistItems: Array.from({ length: issue.checklist.total }, (_, index) => ({
       id: index + 1,
       text: `Follow-up ${index + 1}`,
@@ -130,9 +140,13 @@ export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
       state: "toReview",
       proposedChanges: source.proposedChanges,
     })),
-    conversation: fromCustomer
-      ? [{ id: 1, at: openedAt, kind: "message", author: requester.name, fromCustomer: true, internal: false, body: issue.title }]
-      : [],
+    conversation: [
+      ...(fromCustomer
+        ? [{ id: 1, at: openedAt, kind: "message", author: requester.name, fromCustomer: true, internal: false, body: issue.title } as const]
+        : []),
+      // Notes that mentioned the user, for Mentions and shared.
+      ...MOCK_MENTION_NOTES.filter((note) => note.issueId === issueId).map((note) => note.entry),
+    ],
     slaDetail: slaDetailOf(issue),
     visibility: {
       projectMembers: issue.project ? 8 : 0,

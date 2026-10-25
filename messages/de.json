@@ -73,6 +73,27 @@
         "today": "Heute",
         "upcoming": "Demnächst"
       }
+    },
+    "all": {
+      "boardLabel": "Board aller Probleme",
+      "listLabel": "Alle Probleme"
+    },
+    "triage": {
+      "label": "Zu sichten",
+      "explanation": "Kundenanfragen von der öffentlichen Seite, bei denen Pflichtfelder fehlen. Sie bleiben vom Board fern, bis die fehlenden Felder ausgefüllt sind.",
+      "empty": "Nichts zu sichten.",
+      "allDepartments": "Alle Abteilungen",
+      "completed": "„{title}“ ist vollständig und jetzt im Board von {department}."
+    },
+    "mentions": {
+      "label": "Erwähnungen und geteilt",
+      "filtersLabel": "Anzeigen",
+      "filters": {
+        "all": "Alle",
+        "mentions": "Erwähnungen",
+        "shared": "Mit mir geteilt"
+      },
+      "pickOne": "Wähle eine Erwähnung oder ein geteiltes Problem, um es hier zu sehen."
     }
   },
   "insights": {
@@ -1187,7 +1208,10 @@
       "video": "Video",
       "audio": "Audio",
       "document": "Dokument"
-    }
+    },
+    "submitted": "{name} über die öffentliche Seite · {relative}",
+    "missing": "Fehlt: {fields}",
+    "complete": "Vervollständigen"
   },
   "issueFilterBar": {
     "add": "Filter",
@@ -1201,7 +1225,8 @@
     "typeAll": "Typ: alle",
     "columns": "Spalten",
     "groupStatus": "Gruppieren: Status",
-    "sortDue": "Sortieren: Fälligkeit"
+    "sortDue": "Sortieren: Fälligkeit",
+    "department": "Abteilung: {department}"
   },
   "statusKind": {
     "open": "Offen",
@@ -1357,9 +1382,6 @@
     "issues": {
       "boardLabel": "Board von {project}",
       "listLabel": "Probleme von {project}",
-      "laneBoardLabel": "Board von {department}",
-      "laneCount": "{count, plural, one {# Problem} other {# Probleme}}",
-      "lead": "Leitung",
       "groupLabel": "Gruppieren",
       "groups": {
         "kind": "Nach Art",
@@ -1626,5 +1648,16 @@
     "appliedLabel": "Angewendete Änderungen",
     "applied": "{count, plural, one {# angewendete Änderung} other {# angewendete Änderungen}}",
     "noneApplied": "Keine Änderungen angewendet: Alle vorgeschlagenen Änderungen wurden abgelehnt."
+  },
+  "multiDepartmentIssues": {
+    "laneBoardLabel": "Board von {department}",
+    "laneCount": "{count, plural, one {# Problem} other {# Probleme}}",
+    "lead": "Leitung"
+  },
+  "inboxList": {
+    "mentioned": "<b>{actor}</b> hat dich erwähnt",
+    "shared": "<b>{actor}</b> hat ein Problem mit dir geteilt",
+    "unread": "Ungelesen",
+    "empty": "Hier ist noch nichts."
   }
 }

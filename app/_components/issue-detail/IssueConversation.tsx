@@ -66,21 +66,23 @@ const BUBBLE_CLASSES = {
 type IssueMessageProps = {
   entry: MessageEntry
   now: number
+  /** Pointed out with a ring, e.g. the message that mentioned the user; the conversation scrolls to it. */
+  highlighted?: boolean
 }
 
 /** A message on an issue: from the customer, a reply to them, or an internal note. */
-const IssueMessage = ({ entry, now }: IssueMessageProps) => {
+const IssueMessage = ({ entry, now, highlighted = false }: IssueMessageProps) => {
   const t = useTranslations("issueDetail.conversation")
   const format = useFormatter()
   const role = entry.fromCustomer ? "customer" : entry.internal ? "internalNote" : "reply"
 
   return (
-    <div className="flex gap-2.5 text-sm">
+    <div data-highlighted={highlighted || undefined} className="flex gap-2.5 text-sm">
       <Avatar name={entry.author} size="md" decorative />
       <div
         className={`min-w-0 flex-1 rounded-lg border px-3 py-2 leading-relaxed text-zinc-700 dark:text-zinc-300 ${
           BUBBLE_CLASSES[entry.internal ? "internal" : "default"]
-        }`}
+        } ${highlighted ? "ring-2 ring-blue-500 dark:ring-blue-400" : ""}`}
       >
         <p className="mb-1 text-xs text-zinc-500 dark:text-zinc-400">
           {t.rich("byline", {
@@ -197,12 +199,14 @@ type IssueConversationProps = {
    * starting at (and following) the newest, e.g. in the issue drawer.
    */
   scrollable?: boolean
+  /** A message to point out, e.g. the one that mentioned the user. */
+  highlightEntryId?: number
   /** E.g. the composer, below the entries. */
   children?: ReactNode
 }
 
 /** An issue's messages and activity log, oldest first, filtered by tabs. */
-export const IssueConversation = ({ id, entries, now, scrollable = false, children }: IssueConversationProps) => {
+export const IssueConversation = ({ id, entries, now, scrollable = false, highlightEntryId, children }: IssueConversationProps) => {
   const t = useTranslations("issueDetail.conversation")
   const [filter, setFilter] = useState<ConversationFilter>("all")
   const panelRef = useRef<HTMLDivElement>(null)
@@ -221,13 +225,19 @@ export const IssueConversation = ({ id, entries, now, scrollable = false, childr
   }
   const shown = entries.filter(MATCHES[filter])
 
-  // Opening a tab starts the box at the newest entry, without moving the page around it.
+  // Opening a tab starts the box at the highlighted message if it shows, else at
+  // the newest entry, without moving the page around it.
   useEffect(() => {
     const panel = panelRef.current
-    if (scrollable && panel) {
-      panel.scrollTop = panel.scrollHeight
+    if (!scrollable || !panel) {
+      return
     }
-  }, [scrollable, filter])
+    const highlighted = panel.querySelector<HTMLElement>("[data-highlighted]")
+    // A little room above the highlighted message, so it doesn't sit flush with the box's edge.
+    panel.scrollTop = highlighted
+      ? panel.scrollTop + highlighted.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12
+      : panel.scrollHeight
+  }, [scrollable, filter, highlightEntryId])
 
   // A message just sent scrolls every container it's in, the box and the page
   // or drawer around it, until it's in view.
@@ -267,7 +277,7 @@ export const IssueConversation = ({ id, entries, now, scrollable = false, childr
         {shown.length === 0 && <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("empty")}</p>}
         {shown.map((entry) =>
           entry.kind === "message" ? (
-            <IssueMessage key={entry.id} entry={entry} now={now} />
+            <IssueMessage key={entry.id} entry={entry} now={now} highlighted={entry.id === highlightEntryId} />
           ) : (
             <IssueLogLine key={entry.id} entry={entry} now={now} />
           ),

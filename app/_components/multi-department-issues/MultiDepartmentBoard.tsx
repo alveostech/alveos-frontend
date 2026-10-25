@@ -6,30 +6,47 @@ import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { IssueSwimlanes } from "@/app/_components/issue-swimlanes/IssueSwimlanes"
 import { MoveStatusModal } from "@/app/_components/move-status-modal/MoveStatusModal"
-import type { ProjectIssueGroup } from "@/app/_hooks/use-project-issues-query-state"
-import { ISSUE_STATUS_KINDS, type BoardIssue, type IssueStatusKind } from "@/app/_lib/issues/types"
+import {
+  ISSUE_STATUS_KINDS,
+  type BoardIssue,
+  type IssueGrouping,
+  type IssueStatusKind,
+  type MultiDepartmentIssues,
+} from "@/app/_lib/issues/types"
 import { useBoardOrder } from "@/app/_lib/issues/use-board-order"
-import type { ProjectIssuesData } from "@/app/_lib/issues/use-project-issues"
 
-type ProjectBoardProps = {
-  data: ProjectIssuesData
-  projectName: string
-  /** Ignored for a single-department project, whose board is that department's statuses. */
-  group: ProjectIssueGroup
+type MultiDepartmentBoardProps = {
+  data: MultiDepartmentIssues
+  /** Names the board for screen readers, e.g. "X200 rollout board". */
+  label: string
+  /** Ignored when the issues come from one department: the board is then its statuses. */
+  group: IssueGrouping
   /** Opens a card's issue, e.g. in the drawer. */
   onOpenIssue: (issueId: number) => void
+  /** Marks the first department's row as the lead one, e.g. on a project's board. */
+  firstIsLead?: boolean
+  /** Off where every card would name the same project (e.g. a project's own board). */
+  showProject?: boolean
 }
 
 /** A drop on a kind column that still needs a status picked, and where the card lands. */
 type PendingMove = { issue: BoardIssue, kind: IssueStatusKind, index: number }
 
 /**
- * A project's board. One department: its status columns. Several: grouped by
- * status kind, or one row per department with its own status columns.
- * Moves and reordering are local only, until changes can be saved.
+ * A board of issues from one or more departments (a project's, every issue I
+ * can access). One department: its status columns. Several: grouped by status
+ * kind, or one row per department with its own status columns. Moves and
+ * reordering are local only, until changes can be saved.
  */
-export const ProjectBoard = ({ data, projectName, group, onOpenIssue }: ProjectBoardProps) => {
-  const t = useTranslations("project.issues")
+export const MultiDepartmentBoard = ({
+  data,
+  label,
+  group,
+  onOpenIssue,
+  firstIsLead = false,
+  showProject = true,
+}: MultiDepartmentBoardProps) => {
+  const t = useTranslations("multiDepartmentIssues")
   const tKind = useTranslations("statusKind")
   // Issue id → the status it was moved to.
   const [movedTo, setMovedTo] = useState<Record<number, number>>({})
@@ -78,7 +95,7 @@ export const ProjectBoard = ({ data, projectName, group, onOpenIssue }: ProjectB
         .filter((issue) => issue.status.id === status.id)
         .map((issue) => ({
           id: issue.id,
-          content: <IssueCard issue={issue} now={data.now} draggable compact={compact} showProject={false} onOpen={() => onOpenIssue(issue.id)} />,
+          content: <IssueCard issue={issue} now={data.now} draggable compact={compact} showProject={showProject} onOpen={() => onOpenIssue(issue.id)} />,
         })),
     }))
 
@@ -86,7 +103,7 @@ export const ProjectBoard = ({ data, projectName, group, onOpenIssue }: ProjectB
     const departmentId = data.departments[0]?.department.id ?? 0
     return (
       <IssueBoard
-        label={t("boardLabel", { project: projectName })}
+        label={label}
         columns={statusColumns(issues, departmentId)}
         onDropIssue={(columnId, issueId, index) => dropOnStatus(Number(columnId), issueId, index)}
       />
@@ -102,8 +119,7 @@ export const ProjectBoard = ({ data, projectName, group, onOpenIssue }: ProjectB
             id: String(department.id),
             title: department.name,
             meta: t("laneCount", { count: ofDepartment.length }),
-            // The project's departments come lead first.
-            badge: index === 0 ? t("lead") : undefined,
+            badge: firstIsLead && index === 0 ? t("lead") : undefined,
             content: (
               <IssueBoard
                 label={t("laneBoardLabel", { department: department.name })}
@@ -126,7 +142,7 @@ export const ProjectBoard = ({ data, projectName, group, onOpenIssue }: ProjectB
   return (
     <>
       <IssueBoard
-        label={t("boardLabel", { project: projectName })}
+        label={label}
         columns={ISSUE_STATUS_KINDS.map((kind) => ({
           id: kind,
           title: tKind(kind),
@@ -134,7 +150,7 @@ export const ProjectBoard = ({ data, projectName, group, onOpenIssue }: ProjectB
             .filter((issue) => issue.status.kind === kind)
             .map((issue) => ({
               id: issue.id,
-              content: <IssueCard issue={issue} now={data.now} draggable showContext showProject={false} onOpen={() => onOpenIssue(issue.id)} />,
+              content: <IssueCard issue={issue} now={data.now} draggable showContext showProject={showProject} onOpen={() => onOpenIssue(issue.id)} />,
             })),
         }))}
         onDropIssue={(columnId, issueId, index) => {

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Inbox } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Banner } from "@/app/_components/banner/Banner"
@@ -15,10 +16,11 @@ import { useDepartmentIssues } from "@/app/_lib/issues/use-department-issues"
 import type { BoardIssue } from "@/app/_lib/issues/types"
 import { useDepartment } from "../department-context"
 
-// One column per department status. The triage banner's Review button doesn't open anything yet.
+// One column per department status, under a banner leading to the issues waiting in Needs triage.
 export const DepartmentBoard = () => {
   const t = useTranslations("department.issues")
   const { department } = useDepartment()
+  const router = useRouter()
   const { data, loading } = useDepartmentIssues(department.id)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   // Moved and reordered locally only, until changes can be saved: issue id → status id.
@@ -39,7 +41,7 @@ export const DepartmentBoard = () => {
         <Banner
           icon={Inbox}
           action={
-            <Button variant="secondary" size="sm">
+            <Button variant="secondary" size="sm" onClick={() => router.push(`/dashboard/issues/triage?department=${department.id}`)}>
               {t("triage.review")}
             </Button>
           }

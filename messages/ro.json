@@ -73,6 +73,27 @@
         "today": "Azi",
         "upcoming": "Urmează"
       }
+    },
+    "all": {
+      "boardLabel": "Board cu toate problemele",
+      "listLabel": "Toate problemele"
+    },
+    "triage": {
+      "label": "De triat",
+      "explanation": "Cereri ale clienților trimise din pagina publică cu câmpuri obligatorii lipsă. Rămân în afara board-ului până când câmpurile lipsă sunt completate.",
+      "empty": "Nimic de triat.",
+      "allDepartments": "Toate departamentele",
+      "completed": "„{title}” este completă și acum e în board-ul {department}."
+    },
+    "mentions": {
+      "label": "Mențiuni și partajate",
+      "filtersLabel": "Arată",
+      "filters": {
+        "all": "Toate",
+        "mentions": "Mențiuni",
+        "shared": "Partajate cu mine"
+      },
+      "pickOne": "Alege o mențiune sau o problemă partajată ca să o vezi aici."
     }
   },
   "insights": {
@@ -1187,7 +1208,10 @@
       "video": "Video",
       "audio": "Audio",
       "document": "Document"
-    }
+    },
+    "submitted": "{name} prin pagina publică · {relative}",
+    "missing": "Lipsesc: {fields}",
+    "complete": "Completează"
   },
   "issueFilterBar": {
     "add": "Filtru",
@@ -1201,7 +1225,8 @@
     "typeAll": "Tip: toate",
     "columns": "Coloane",
     "groupStatus": "Grupare: Status",
-    "sortDue": "Sortare: Termen"
+    "sortDue": "Sortare: Termen",
+    "department": "Departament: {department}"
   },
   "statusKind": {
     "open": "Deschis",
@@ -1357,9 +1382,6 @@
     "issues": {
       "boardLabel": "Board-ul {project}",
       "listLabel": "Problemele {project}",
-      "laneBoardLabel": "Board-ul {department}",
-      "laneCount": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
-      "lead": "Coordonator",
       "groupLabel": "Grupare",
       "groups": {
         "kind": "După tip de status",
@@ -1626,5 +1648,16 @@
     "appliedLabel": "Modificări aplicate",
     "applied": "{count, plural, one {# modificare aplicată} few {# modificări aplicate} other {# de modificări aplicate}}",
     "noneApplied": "Nicio modificare aplicată: toate modificările propuse au fost respinse."
+  },
+  "multiDepartmentIssues": {
+    "laneBoardLabel": "Board-ul {department}",
+    "laneCount": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+    "lead": "Coordonator"
+  },
+  "inboxList": {
+    "mentioned": "<b>{actor}</b> te-a menționat",
+    "shared": "<b>{actor}</b> a partajat o problemă cu tine",
+    "unread": "Necitită",
+    "empty": "Încă nimic aici."
   }
 }

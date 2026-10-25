@@ -1,21 +1,23 @@
 import { useTranslations } from "next-intl"
 import { IssueTable, type IssueTableGroup } from "@/app/_components/issue-table/IssueTable"
-import type { ProjectIssueGroup } from "@/app/_hooks/use-project-issues-query-state"
-import { ISSUE_STATUS_KINDS } from "@/app/_lib/issues/types"
-import type { ProjectIssuesData } from "@/app/_lib/issues/use-project-issues"
+import { ISSUE_STATUS_KINDS, type IssueGrouping, type MultiDepartmentIssues } from "@/app/_lib/issues/types"
 
-type ProjectListProps = {
-  data: ProjectIssuesData
-  projectName: string
-  /** Ignored for a single-department project, grouped by that department's statuses. */
-  group: ProjectIssueGroup
+type MultiDepartmentListProps = {
+  /** Prefixes the table's ids. */
+  id: string
+  data: MultiDepartmentIssues
+  /** Names the table for screen readers, e.g. "X200 rollout issues". */
+  label: string
+  /** Ignored when the issues come from one department: they're then grouped by its statuses. */
+  group: IssueGrouping
   /** Opens a row's issue, e.g. in the drawer. */
   onOpenIssue: (issueId: number) => void
+  /** Off where every row would name the same project (e.g. a project's own list). */
+  showProject?: boolean
 }
 
-/** A project's issues as a table, grouped the same way as its board. */
-export const ProjectList = ({ data, projectName, group, onOpenIssue }: ProjectListProps) => {
-  const t = useTranslations("project.issues")
+/** Issues from one or more departments as a table, grouped the same way as `MultiDepartmentBoard`. */
+export const MultiDepartmentList = ({ id, data, label, group, onOpenIssue, showProject = true }: MultiDepartmentListProps) => {
   const tKind = useTranslations("statusKind")
   const single = data.departments.length <= 1
 
@@ -41,13 +43,13 @@ export const ProjectList = ({ data, projectName, group, onOpenIssue }: ProjectLi
 
   return (
     <IssueTable
-      id="project-issues-table"
-      label={t("listLabel", { project: projectName })}
+      id={id}
+      label={label}
       now={data.now}
       today={data.today}
       groups={groups}
       showDepartment={!single}
-      showProject={false}
+      showProject={showProject}
       onOpenIssue={onOpenIssue}
     />
   )

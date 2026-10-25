@@ -1,0 +1,79 @@
+"use client"
+
+import type { KeyboardEvent } from "react"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
+import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useIssueDetail } from "@/app/_lib/issues/use-issue-detail"
+import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
+import { IssueComposer } from "./IssueComposer"
+import { CopyLinkButton, IssueQuickViewBody, OpenFullPageButton, openIssuePage } from "./IssueQuickView"
+import { useSourceReviewDrawer } from "./use-source-review-drawer"
+
+type IssueQuickViewPanelProps = {
+  issueId: number
+  /** A message to point out in the conversation, e.g. the one that mentioned the user. */
+  highlightEntryId?: number
+}
+
+/**
+ * The issue drawer's content as a panel in the page, e.g. the right side of a
+ * split view: header with the issue's actions, scrolling body, composer at the
+ * bottom. Its changes stay local. ⌘/Ctrl + Enter opens the full page in a new tab.
+ */
+export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickViewPanelProps) => {
+  const { data, loading } = useIssueDetail(issueId)
+  const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  const local = useLocalIssue(data?.issue ?? null)
+  const { issue } = local
+  const sourceReview = useSourceReviewDrawer(local)
+
+  if (!data || !issue) {
+    return showLoadingSkeleton ? (
+      <div className="p-5">
+        <Skeleton count={6} />
+      </div>
+    ) : null
+  }
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault()
+      openIssuePage(issue.id)
+    }
+  }
+
+  return (
+    <div className="flex h-full min-h-0 flex-col" onKeyDown={handleKeyDown}>
+      <header className="flex shrink-0 flex-wrap items-start gap-2.5 border-b border-black/8 px-5 py-3.5 dark:border-white/[.145]">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-base font-semibold break-words">{issue.title}</h2>
+          <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+            {[issue.department.name, issue.project?.name].filter(Boolean).join(" · ")}
+          </p>
+        </div>
+        <OpenFullPageButton issueId={issue.id} />
+        <CopyLinkButton issueId={issue.id} />
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <IssueQuickViewBody
+          key={issue.id}
+          idPrefix="issue-panel"
+          issue={issue}
+          options={data.options}
+          now={data.now}
+          today={data.today}
+          onEdit={local.edit}
+          onChecklistEdit={local.editChecklist}
+          onAttach={local.attach}
+          onOpenSource={sourceReview.openReview}
+          highlightEntryId={highlightEntryId}
+        />
+      </div>
+      <footer className="shrink-0 border-t border-black/8 px-5 py-3 dark:border-white/[.145]">
+        <IssueComposer key={issue.id} id="issue-panel-composer" requester={issue.requester.name} variant="compact" onSend={local.send} />
+      </footer>
+      <SourceReviewDrawer {...sourceReview.drawerProps} />
+    </div>
+  )
+}
