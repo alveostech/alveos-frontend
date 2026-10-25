@@ -364,9 +364,9 @@
   "organization": {
     "title": "Organizzazione",
     "tabs": {
-      "users": "Utenti",
       "departments": "Reparti",
-      "settings": "Impostazioni"
+      "projects": "Progetti",
+      "users": "Utenti"
     },
     "contextLink": {
       "label": "Contesto dell'organizzazione",
@@ -471,6 +471,11 @@
         "confirm": "Elimina",
         "error": "Impossibile eliminare il reparto. Riprova."
       }
+    },
+    "projects": {
+      "subtitle": "Gruppi di segnalazioni tra più reparti.",
+      "anyDepartment": "Qualsiasi reparto",
+      "empty": "Nessun progetto corrisponde a questi filtri."
     }
   },
   "department": {
@@ -497,12 +502,20 @@
     "actionError": "Qualcosa è andato storto. Riprova.",
     "tabs": {
       "issues": "Segnalazioni",
-      "members": "Membri",
+      "members": "Team",
       "knowledge": "Conoscenza",
       "publicPage": "Pagina pubblica",
       "settings": "Impostazioni"
     },
     "settings": {
+      "nav": {
+        "label": "Sezioni delle impostazioni",
+        "general": "Generali",
+        "members": "Membri",
+        "statuses": "Stati",
+        "issueTypes": "Tipi di segnalazione",
+        "customFields": "Campi personalizzati"
+      },
       "general": {
         "title": "Generali",
         "description": "Come appare questo reparto nella tua organizzazione.",
@@ -513,11 +526,143 @@
         "save": "Salva modifiche",
         "saved": "Salvato"
       },
+      "logo": {
+        "title": "Logo",
+        "description": "Mostrato nella pagina pubblica di questo reparto."
+      },
+      "closing": {
+        "title": "Chiusura",
+        "description": "Cosa succede alle segnalazioni quando il lavoro è finito.",
+        "autoClose": "Chiudi automaticamente le segnalazioni",
+        "reopenHint": "Le segnalazioni si chiudono dopo i giorni indicati sotto in uno stato Chiuso senza risposta. Se il cliente risponde prima, la segnalazione si riapre nel suo stato Aperto precedente.",
+        "days": "Giorni senza risposta",
+        "daysUnit": "giorni",
+        "daysInvalid": "Inserisci un numero intero di giorni tra 1 e {max}."
+      },
       "danger": {
         "title": "Zona pericolosa",
         "delete": "Elimina reparto",
         "deleteDescription": "Rimuove il reparto e tutte le appartenenze. L'operazione non si può annullare.",
         "deleteAction": "Elimina"
+      },
+      "statuses": {
+        "title": "Stati",
+        "description": "Un'unica lista per tutte le segnalazioni di {department}, nell'ordine della board. Le segnalazioni possono passare da uno stato qualsiasi a un altro. Il tipo dice ad Alveos cosa significa uno stato.",
+        "addStatus": "Aggiungi stato",
+        "columns": {
+          "name": "Nome",
+          "kind": "Tipo",
+          "issues": "Segnalazioni"
+        },
+        "nameLabel": "Nome dello stato",
+        "reorder": "Trascina per riordinare {name}",
+        "kindLocked": "Il tipo si può cambiare solo quando lo stato è vuoto",
+        "newStatus": "Nuovo",
+        "add": "Aggiungi",
+        "delete": "Elimina",
+        "deleteRequired": "Serve almeno uno stato Aperto e uno Chiuso.",
+        "legend": {
+          "open": "<b>Aperto</b> · conta come lavoro aperto in Il mio lavoro, nella panoramica e per l'AI",
+          "waiting": "<b>In attesa</b> · mette in pausa il timer dello SLA",
+          "done": "<b>Chiuso</b> · chiude la segnalazione: ferma promemoria e SLA, propone un articolo della KB"
+        },
+        "rules": "Rinominare è sempre sicuro. Il tipo di uno stato si può cambiare solo se nessuna segnalazione lo usa. Serve almeno uno stato Aperto e uno Chiuso."
+      },
+      "issueTypes": {
+        "newType": "Nuovo tipo",
+        "defaultName": "Nuovo tipo",
+        "archivedNone": "Tipi archiviati: nessuno",
+        "archived": "Tipi archiviati:",
+        "archivedNotice": "Questo tipo è archiviato: non si può usare per nuove segnalazioni. Quelle esistenti lo mantengono.",
+        "name": "Nome",
+        "nameRequired": "Inserisci un nome.",
+        "behaviour": "Comportamento",
+        "requester": "Richiedente",
+        "requesterOwn": "Questo è il tipo per i clienti di {department}: lo crea la pagina pubblica. Solo un tipo per reparto può avere un richiedente.",
+        "requesterTaken": "{type} ha già il richiedente. Solo un tipo per reparto può averlo.",
+        "requesterOff": "Le segnalazioni di questo tipo hanno un cliente che scrive dalla pagina pubblica. Solo un tipo per reparto può avere un richiedente.",
+        "publicReplies": "Risposte pubbliche",
+        "publicRepliesDescription": "Il team può rispondere al richiedente dalla segnalazione",
+        "sla": "SLA",
+        "slaDescription": "Conteggiato 24/7, in pausa negli stati In attesa",
+        "slaColumns": {
+          "priority": "Priorità",
+          "firstResponse": "Prima risposta",
+          "resolution": "Risoluzione"
+        },
+        "firstResponseHours": "Prima risposta per priorità {priority}, in ore",
+        "resolutionHours": "Risoluzione per priorità {priority}, in ore",
+        "hours": "h",
+        "slaInvalid": "Ogni obiettivo SLA deve essere almeno di 1 ora.",
+        "fields": "Campi",
+        "manageFields": "Gestisci i campi di {department}",
+        "fieldColumns": {
+          "field": "Campo",
+          "kind": "Tipo",
+          "used": "Usato",
+          "required": "Obbligatorio"
+        },
+        "usedLabel": "Usa {field}",
+        "requiredLabel": "Rendi obbligatorio {field}",
+        "reorder": "Trascina per riordinare {name}",
+        "noFields": "Questo reparto non ha ancora campi.",
+        "fieldsNote": "Rendere obbligatorio un campo vale solo per le nuove segnalazioni; quelle esistenti mostrano un avviso “mancante”.",
+        "archive": "Archivia tipo",
+        "archiveHint": "I tipi archiviati non si possono usare per nuove segnalazioni; quelle esistenti li mantengono",
+        "archiveLast": "Serve almeno un tipo attivo.",
+        "archiveRequester": "La pagina pubblica crea questo tipo, quindi non si può archiviare.",
+        "restore": "Ripristina tipo",
+        "discard": "Annulla modifiche",
+        "save": "Salva tipo",
+        "saved": "Salvato",
+        "discardModal": {
+          "title": "Annullare le modifiche?",
+          "body": "Le modifiche a {name} non sono ancora salvate.",
+          "confirm": "Annulla modifiche"
+        }
+      },
+      "customFields": {
+        "title": "Campi personalizzati",
+        "description": "Condivisi dai tipi di {department}; ogni tipo sceglie quelli che usa. Campi e opzioni in uso si archiviano, non si eliminano mai.",
+        "addField": "Aggiungi campo",
+        "columns": {
+          "field": "Campo",
+          "kind": "Tipo",
+          "usedBy": "Usato da",
+          "issues": "Segnalazioni con un valore"
+        },
+        "nameLabel": "Nome del campo",
+        "showOptions": "Mostra le opzioni di {name}",
+        "hideOptions": "Nascondi le opzioni di {name}",
+        "noType": "Nessun tipo",
+        "noFields": "Ancora nessun campo personalizzato.",
+        "archive": "Archivia",
+        "archiveHint": "Viene tolto da tutti i tipi; le segnalazioni mantengono il valore, in sola lettura",
+        "delete": "Elimina",
+        "restore": "Ripristina",
+        "deletableNote": "{name} non è mai stato compilato, quindi si può eliminare definitivamente.",
+        "optionsTitle": "Opzioni, nell'ordine in cui le vedono le persone",
+        "optionName": "Nome dell'opzione",
+        "reorderOption": "Trascina per riordinare {name}",
+        "optionIssues": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
+        "optionKeep": "{count, plural, one {# segnalazione la mantiene} other {# segnalazioni la mantengono}}",
+        "archivedTag": "Archiviata",
+        "addOption": "Aggiungi opzione",
+        "add": "Aggiungi",
+        "lastOption": "Un campo a selezione ha bisogno di almeno un'opzione attiva.",
+        "kindLocked": "Il tipo non si può cambiare. Crea un nuovo campo e archivia questo.",
+        "renameNote": "Rinominare un campo o un'opzione aggiorna ogni segnalazione e la sua cronologia.",
+        "archivedTitle": "Campi archiviati · {count}",
+        "archivedRow": "<b>{name}</b> · {kind} · archiviato il {date} · {count, plural, one {# segnalazione mantiene il valore} other {# segnalazioni mantengono il valore}}, in sola lettura",
+        "deleteModal": {
+          "title": "Eliminare “{name}”?",
+          "body": "Non è mai stato compilato, quindi nessun valore va perso. Viene tolto da tutti i tipi.",
+          "confirm": "Elimina"
+        }
+      },
+      "members": {
+        "title": "Membri",
+        "description": "Chi lavora in {department} e cosa può fare."
       }
     },
     "organizationKnowledge": "Conoscenza dell’organizzazione",
@@ -708,6 +853,14 @@
     "addCount": "{count, plural, one {Aggiungi # membro} other {Aggiungi # membri}}",
     "saveError": "Impossibile aggiungere i membri. Riprova."
   },
+  "departmentMembersManager": {
+    "admins": "Amministratori del reparto",
+    "adminCount": "{count, plural, one {# amministratore} other {# amministratori}}",
+    "noAdmins": "Ancora nessun amministratore.",
+    "you": "{name} (tu)",
+    "roles": "Gli <b>amministratori</b> gestiscono le impostazioni e i membri del reparto. I <b>membri</b> lavorano sulle sue segnalazioni.",
+    "lastAdmin": "Un reparto ha sempre bisogno di almeno un amministratore: l'ultimo non può diventare membro né essere rimosso."
+  },
   "publicPagePreview": {
     "headingPlaceholder": "Il tuo titolo",
     "subject": "Oggetto",
@@ -850,6 +1003,42 @@
       "SKY": "Azzurro",
       "PURPLE": "Porpora"
     }
+  },
+  "issueTypeColorPicker": {
+    "label": "Colore del badge",
+    "colors": {
+      "zinc": "Grigio",
+      "red": "Rosso",
+      "orange": "Arancione",
+      "amber": "Ambra",
+      "green": "Verde",
+      "cyan": "Ciano",
+      "blue": "Blu",
+      "violet": "Viola"
+    }
+  },
+  "logoPicker": {
+    "upload": "Carica logo",
+    "replace": "Sostituisci logo",
+    "remove": "Rimuovi",
+    "previewAlt": "Logo di {name}",
+    "hint": "PNG, SVG, JPEG o WebP, fino a {size} MB.",
+    "tooLarge": "Il file supera i {size} MB. Scegline uno più piccolo."
+  },
+  "addCustomFieldModal": {
+    "title": "Aggiungi campo",
+    "description": "Poi ogni tipo sceglie se usare il campo.",
+    "name": "Nome",
+    "nameRequired": "Inserisci un nome.",
+    "kind": "Tipo",
+    "kindHint": "Il tipo non si può cambiare in seguito.",
+    "confirm": "Aggiungi campo"
+  },
+  "customFieldKinds": {
+    "text": "Testo",
+    "singleSelect": "Selezione singola",
+    "multiSelect": "Selezione multipla",
+    "date": "Data"
   },
   "authLayout": {
     "tagline": "Supporto assistito dall’AI per tutto il tuo team.",
@@ -1072,13 +1261,40 @@
       "all": "Tutti quelli visibili"
     },
     "leadAny": "Reparto guida: qualsiasi",
+    "leadIs": "Reparto guida: {department}",
     "searchPlaceholder": "Cerca progetti"
   },
   "projectCard": {
     "lead": "Guida: {department}",
     "leadUntil": "Guida: {department} · fino al {date}",
     "empty": "Ancora nessuna segnalazione. Spostane qui o creane una dal progetto.",
-    "issues": "{count, plural, one {# segnalazione} other {# segnalazioni}}"
+    "issues": "{count, plural, one {# segnalazione} other {# segnalazioni}}",
+    "health": {
+      "atRisk": "A rischio",
+      "onTrack": "In linea",
+      "quiet": "Fermo",
+      "empty": "Vuoto"
+    }
+  },
+  "departmentCard": {
+    "members": "Reparto · {count, plural, one {# membro} other {# membri}}",
+    "open": "{count} aperte",
+    "health": {
+      "atRisk": "A rischio",
+      "onTrack": "In linea"
+    },
+    "slaOnTime": "SLA rispettato",
+    "percent": "{value}%",
+    "noSla": "—",
+    "breached": "SLA superato",
+    "needsTriage": "Da smistare",
+    "admins": "Amministratori",
+    "noAdmins": "Nessun amministratore",
+    "types": "Tipi",
+    "noTypes": "Nessun tipo",
+    "publicPage": "Pagina pubblica",
+    "publicPageNotSetUp": "Non configurata",
+    "created": "Creato"
   },
   "statusKindProgress": {
     "summary": "{open} aperte, {waiting} in attesa, {done} chiuse",
@@ -1162,5 +1378,19 @@
     "description": "{department} ha i suoi stati: scegli dove va “{issue}”.",
     "status": "Stato",
     "confirm": "Sposta"
+  },
+  "deleteStatusModal": {
+    "title": "Eliminare “{name}”?",
+    "inUse": "{count, plural, one {<b># segnalazione</b> usa} other {<b># segnalazioni</b> usano}} questo stato. Scegli dove {count, plural, one {spostarla} other {spostarle}}; poi lo stato viene tolto dalla board.",
+    "empty": "Nessuna segnalazione usa questo stato. Viene tolto dalla board.",
+    "moveTo": "{count, plural, one {Spostala in} other {Spostale in}}",
+    "slaResumes": "{count, plural, one {La segnalazione passa} other {Le # segnalazioni passano}} da <b>{from}</b> a <b>{to}</b>: il timer dello SLA riparte.",
+    "slaPauses": "{count, plural, one {La segnalazione passa} other {Le # segnalazioni passano}} da <b>{from}</b> a <b>{to}</b>: il timer dello SLA va in pausa.",
+    "closes": "{count, plural, one {La segnalazione passa} other {Le # segnalazioni passano}} da <b>{from}</b> a <b>{to}</b>: {count, plural, one {viene chiusa} other {vengono chiuse}}, senza proposte di articoli KB.",
+    "reopens": "{count, plural, one {La segnalazione passa} other {Le # segnalazioni passano}} da <b>{from}</b> a <b>{to}</b>: {count, plural, one {viene riaperta} other {vengono riaperte}}.",
+    "closeHint": "Scegliendo {status} {count, plural, one {verrebbe chiusa} other {verrebbero chiuse}}, senza proposte di articoli KB.",
+    "activity": "Lo spostamento resta nell'attività di ogni segnalazione. Le viste salvate che nascondevano questa colonna semplicemente la perdono.",
+    "confirmMove": "{count, plural, one {Sposta # segnalazione ed elimina} other {Sposta # segnalazioni ed elimina}}",
+    "confirmDelete": "Elimina"
   }
 }

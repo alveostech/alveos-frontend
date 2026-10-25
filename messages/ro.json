@@ -364,9 +364,9 @@
   "organization": {
     "title": "Organizație",
     "tabs": {
-      "users": "Utilizatori",
       "departments": "Departamente",
-      "settings": "Setări"
+      "projects": "Proiecte",
+      "users": "Utilizatori"
     },
     "contextLink": {
       "label": "Contextul organizației",
@@ -471,6 +471,11 @@
         "confirm": "Șterge",
         "error": "Departamentul nu a putut fi șters. Încearcă din nou."
       }
+    },
+    "projects": {
+      "subtitle": "Grupuri de probleme din mai multe departamente.",
+      "anyDepartment": "Orice departament",
+      "empty": "Niciun proiect nu se potrivește acestor filtre."
     }
   },
   "department": {
@@ -497,12 +502,20 @@
     "actionError": "Ceva n-a mers. Încearcă din nou.",
     "tabs": {
       "issues": "Probleme",
-      "members": "Membri",
+      "members": "Echipă",
       "knowledge": "Cunoștințe",
       "publicPage": "Pagina publică",
       "settings": "Setări"
     },
     "settings": {
+      "nav": {
+        "label": "Secțiunile setărilor",
+        "general": "General",
+        "members": "Membri",
+        "statuses": "Statusuri",
+        "issueTypes": "Tipuri de probleme",
+        "customFields": "Câmpuri personalizate"
+      },
       "general": {
         "title": "General",
         "description": "Cum apare acest departament în organizația ta.",
@@ -513,11 +526,143 @@
         "save": "Salvează modificările",
         "saved": "Salvat"
       },
+      "logo": {
+        "title": "Logo",
+        "description": "Afișat pe pagina publică a acestui departament."
+      },
+      "closing": {
+        "title": "Închidere",
+        "description": "Ce se întâmplă cu problemele după ce munca e gata.",
+        "autoClose": "Închide automat problemele",
+        "reopenHint": "Problemele se închid după zilele de mai jos într-un status Închis fără răspuns. Dacă clientul răspunde înainte, problema se redeschide în statusul Deschis anterior.",
+        "days": "Zile fără răspuns",
+        "daysUnit": "zile",
+        "daysInvalid": "Introdu un număr întreg de zile între 1 și {max}."
+      },
       "danger": {
         "title": "Zonă periculoasă",
         "delete": "Șterge departamentul",
         "deleteDescription": "Elimină departamentul și toate apartenențele din el. Acțiunea nu poate fi anulată.",
         "deleteAction": "Șterge"
+      },
+      "statuses": {
+        "title": "Statusuri",
+        "description": "O singură listă pentru toate problemele din {department}, în ordinea de pe board. Problemele pot trece între orice statusuri. Tipul îi spune lui Alveos ce înseamnă un status.",
+        "addStatus": "Adaugă status",
+        "columns": {
+          "name": "Nume",
+          "kind": "Tip",
+          "issues": "Probleme"
+        },
+        "nameLabel": "Numele statusului",
+        "reorder": "Trage pentru a reordona {name}",
+        "kindLocked": "Tipul se poate schimba doar cât timp statusul e gol",
+        "newStatus": "Nou",
+        "add": "Adaugă",
+        "delete": "Șterge",
+        "deleteRequired": "E nevoie de cel puțin un status Deschis și unul Închis.",
+        "legend": {
+          "open": "<b>Deschis</b> · contează ca muncă deschisă în Munca mea, în prezentarea generală și pentru AI",
+          "waiting": "<b>În așteptare</b> · pune pe pauză cronometrul SLA",
+          "done": "<b>Închis</b> · închide problema: oprește mementourile și SLA-ul, propune un articol în KB"
+        },
+        "rules": "Redenumirea e mereu sigură. Tipul unui status se poate schimba doar cât timp nicio problemă nu-l folosește. E nevoie de cel puțin un status Deschis și unul Închis."
+      },
+      "issueTypes": {
+        "newType": "Tip nou",
+        "defaultName": "Tip nou",
+        "archivedNone": "Tipuri arhivate: niciunul",
+        "archived": "Tipuri arhivate:",
+        "archivedNotice": "Acest tip e arhivat: nu poate fi folosit pentru probleme noi. Problemele existente îl păstrează.",
+        "name": "Nume",
+        "nameRequired": "Introdu un nume.",
+        "behaviour": "Comportament",
+        "requester": "Solicitant",
+        "requesterOwn": "Acesta e tipul pentru clienți din {department}: îl creează pagina publică. Doar un tip pe departament poate avea un solicitant.",
+        "requesterTaken": "{type} are deja solicitantul. Doar un tip pe departament îl poate avea.",
+        "requesterOff": "Problemele de acest tip au un client care scrie de pe pagina publică. Doar un tip pe departament poate avea un solicitant.",
+        "publicReplies": "Răspunsuri publice",
+        "publicRepliesDescription": "Echipa poate răspunde solicitantului din problemă",
+        "sla": "SLA",
+        "slaDescription": "Calculat 24/7, pe pauză în statusurile În așteptare",
+        "slaColumns": {
+          "priority": "Prioritate",
+          "firstResponse": "Primul răspuns",
+          "resolution": "Rezolvare"
+        },
+        "firstResponseHours": "Primul răspuns pentru prioritatea {priority}, în ore",
+        "resolutionHours": "Rezolvare pentru prioritatea {priority}, în ore",
+        "hours": "h",
+        "slaInvalid": "Fiecare țintă SLA trebuie să fie de cel puțin 1 oră.",
+        "fields": "Câmpuri",
+        "manageFields": "Gestionează câmpurile din {department}",
+        "fieldColumns": {
+          "field": "Câmp",
+          "kind": "Tip",
+          "used": "Folosit",
+          "required": "Obligatoriu"
+        },
+        "usedLabel": "Folosește {field}",
+        "requiredLabel": "Fă {field} obligatoriu",
+        "reorder": "Trage pentru a reordona {name}",
+        "noFields": "Acest departament nu are încă câmpuri.",
+        "fieldsNote": "Un câmp obligatoriu se aplică doar problemelor noi; cele existente arată un indiciu „lipsă”.",
+        "archive": "Arhivează tipul",
+        "archiveHint": "Tipurile arhivate nu pot fi folosite pentru probleme noi; problemele existente le păstrează",
+        "archiveLast": "E nevoie de cel puțin un tip activ.",
+        "archiveRequester": "Pagina publică creează acest tip, așa că nu poate fi arhivat.",
+        "restore": "Restaurează tipul",
+        "discard": "Renunță",
+        "save": "Salvează tipul",
+        "saved": "Salvat",
+        "discardModal": {
+          "title": "Renunți la modificări?",
+          "body": "Modificările la {name} nu sunt încă salvate.",
+          "confirm": "Renunță"
+        }
+      },
+      "customFields": {
+        "title": "Câmpuri personalizate",
+        "description": "Comune tipurilor din {department}; fiecare tip le alege pe cele pe care le folosește. Câmpurile și opțiunile folosite se arhivează, nu se șterg niciodată.",
+        "addField": "Adaugă câmp",
+        "columns": {
+          "field": "Câmp",
+          "kind": "Tip",
+          "usedBy": "Folosit de",
+          "issues": "Probleme cu o valoare"
+        },
+        "nameLabel": "Numele câmpului",
+        "showOptions": "Arată opțiunile pentru {name}",
+        "hideOptions": "Ascunde opțiunile pentru {name}",
+        "noType": "Niciun tip",
+        "noFields": "Încă nu există câmpuri personalizate.",
+        "archive": "Arhivează",
+        "archiveHint": "Dispare din toate tipurile; problemele își păstrează valoarea, doar pentru citire",
+        "delete": "Șterge",
+        "restore": "Restaurează",
+        "deletableNote": "{name} nu a fost completat niciodată, așa că poate fi șters definitiv.",
+        "optionsTitle": "Opțiuni, în ordinea în care le văd oamenii",
+        "optionName": "Numele opțiunii",
+        "reorderOption": "Trage pentru a reordona {name}",
+        "optionIssues": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+        "optionKeep": "{count, plural, one {# problemă o păstrează} few {# probleme o păstrează} other {# de probleme o păstrează}}",
+        "archivedTag": "Arhivată",
+        "addOption": "Adaugă opțiune",
+        "add": "Adaugă",
+        "lastOption": "Un câmp de selecție are nevoie de cel puțin o opțiune activă.",
+        "kindLocked": "Tipul nu se poate schimba. Creează un câmp nou și arhivează-l pe acesta.",
+        "renameNote": "Redenumirea unui câmp sau a unei opțiuni actualizează fiecare problemă și istoricul ei.",
+        "archivedTitle": "Câmpuri arhivate · {count}",
+        "archivedRow": "<b>{name}</b> · {kind} · arhivat pe {date} · {count, plural, one {# problemă își păstrează valoarea} few {# probleme își păstrează valoarea} other {# de probleme își păstrează valoarea}}, doar pentru citire",
+        "deleteModal": {
+          "title": "Ștergi „{name}”?",
+          "body": "Nu a fost completat niciodată, așa că nu se pierde nicio valoare. E scos din toate tipurile.",
+          "confirm": "Șterge"
+        }
+      },
+      "members": {
+        "title": "Membri",
+        "description": "Cine lucrează în {department} și ce poate face."
       }
     },
     "organizationKnowledge": "Cunoștințele organizației",
@@ -708,6 +853,14 @@
     "addCount": "{count, plural, one {Adaugă # membru} few {Adaugă # membri} other {Adaugă # de membri}}",
     "saveError": "Membrii nu au putut fi adăugați. Încearcă din nou."
   },
+  "departmentMembersManager": {
+    "admins": "Administratorii departamentului",
+    "adminCount": "{count, plural, one {# administrator} few {# administratori} other {# de administratori}}",
+    "noAdmins": "Încă nu există administratori.",
+    "you": "{name} (tu)",
+    "roles": "<b>Administratorii</b> gestionează setările și membrii departamentului. <b>Membrii</b> lucrează la problemele lui.",
+    "lastAdmin": "Un departament are mereu nevoie de cel puțin un administrator: ultimul nu poate deveni membru și nici nu poate fi eliminat."
+  },
   "publicPagePreview": {
     "headingPlaceholder": "Titlul tău",
     "subject": "Subiect",
@@ -850,6 +1003,42 @@
       "SKY": "Bleu",
       "PURPLE": "Mov"
     }
+  },
+  "issueTypeColorPicker": {
+    "label": "Culoarea insignei",
+    "colors": {
+      "zinc": "Gri",
+      "red": "Roșu",
+      "orange": "Portocaliu",
+      "amber": "Chihlimbar",
+      "green": "Verde",
+      "cyan": "Turcoaz",
+      "blue": "Albastru",
+      "violet": "Violet"
+    }
+  },
+  "logoPicker": {
+    "upload": "Încarcă logo",
+    "replace": "Înlocuiește logoul",
+    "remove": "Elimină",
+    "previewAlt": "Logoul {name}",
+    "hint": "PNG, SVG, JPEG sau WebP, până la {size} MB.",
+    "tooLarge": "Fișierul depășește {size} MB. Alege unul mai mic."
+  },
+  "addCustomFieldModal": {
+    "title": "Adaugă câmp",
+    "description": "Apoi fiecare tip alege dacă folosește câmpul.",
+    "name": "Nume",
+    "nameRequired": "Introdu un nume.",
+    "kind": "Tip",
+    "kindHint": "Tipul nu se poate schimba ulterior.",
+    "confirm": "Adaugă câmp"
+  },
+  "customFieldKinds": {
+    "text": "Text",
+    "singleSelect": "Selecție simplă",
+    "multiSelect": "Selecție multiplă",
+    "date": "Dată"
   },
   "authLayout": {
     "tagline": "Suport asistat de AI pentru toată echipa ta.",
@@ -1072,13 +1261,40 @@
       "all": "Toate cele vizibile"
     },
     "leadAny": "Departament coordonator: oricare",
+    "leadIs": "Departament coordonator: {department}",
     "searchPlaceholder": "Caută proiecte"
   },
   "projectCard": {
     "lead": "Coordonator: {department}",
     "leadUntil": "Coordonator: {department} · până pe {date}",
     "empty": "Încă nicio problemă. Mută aici probleme sau creează una din proiect.",
-    "issues": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}"
+    "issues": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+    "health": {
+      "atRisk": "În risc",
+      "onTrack": "În grafic",
+      "quiet": "Inactiv",
+      "empty": "Gol"
+    }
+  },
+  "departmentCard": {
+    "members": "Departament · {count, plural, one {# membru} few {# membri} other {# de membri}}",
+    "open": "{count} deschise",
+    "health": {
+      "atRisk": "În pericol",
+      "onTrack": "Pe drumul bun"
+    },
+    "slaOnTime": "SLA respectat",
+    "percent": "{value}%",
+    "noSla": "—",
+    "breached": "Depășite",
+    "needsTriage": "De triat",
+    "admins": "Administratori",
+    "noAdmins": "Niciun administrator",
+    "types": "Tipuri",
+    "noTypes": "Niciun tip",
+    "publicPage": "Pagina publică",
+    "publicPageNotSetUp": "Neconfigurată",
+    "created": "Creat"
   },
   "statusKindProgress": {
     "summary": "{open} deschise, {waiting} în așteptare, {done} închise",
@@ -1162,5 +1378,19 @@
     "description": "{department} are propriile statusuri: alege unde merge „{issue}”.",
     "status": "Status",
     "confirm": "Mută"
+  },
+  "deleteStatusModal": {
+    "title": "Ștergi „{name}”?",
+    "inUse": "{count, plural, one {<b># problemă</b> folosește} few {<b># probleme</b> folosesc} other {<b># de probleme</b> folosesc}} acest status. Alege unde {count, plural, one {merge} other {merg}}; apoi statusul e scos de pe board.",
+    "empty": "Nicio problemă nu folosește acest status. E scos de pe board.",
+    "moveTo": "{count, plural, one {Mut-o în} other {Mută-le în}}",
+    "slaResumes": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: cronometrul SLA pornește din nou.",
+    "slaPauses": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: cronometrul SLA intră în pauză.",
+    "closes": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: {count, plural, one {se închide} other {se închid}}, fără propuneri de articole KB.",
+    "reopens": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: {count, plural, one {se redeschide} other {se redeschid}}.",
+    "closeHint": "Alegând {status}, {count, plural, one {s-ar închide} other {s-ar închide}} în schimb, fără propuneri de articole KB.",
+    "activity": "Mutarea apare în activitatea fiecărei probleme. Vizualizările salvate care ascundeau această coloană pur și simplu o pierd.",
+    "confirmMove": "{count, plural, one {Mută # problemă și șterge} few {Mută # probleme și șterge} other {Mută # de probleme și șterge}}",
+    "confirmDelete": "Șterge"
   }
 }
