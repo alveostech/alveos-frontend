@@ -387,30 +387,160 @@
     "tabs": {
       "departments": "Departments",
       "projects": "Projects",
-      "users": "Users"
+      "users": "Users",
+      "settings": "Settings"
     },
     "contextLink": {
       "label": "Organization context",
       "hint": "Documents every department's AI assistant draws on — managed in the Knowledge base."
     },
     "settings": {
-      "general": {
-        "title": "General",
-        "description": "How your organization appears across Alveos.",
-        "name": "Organization name",
-        "language": "Default language",
-        "languageCaption": "The language your organization uses by default."
+      "nav": {
+        "label": "Settings sections",
+        "general": "General",
+        "accessRoles": "Access and roles"
       },
-      "logo": {
-        "title": "Logo",
-        "description": "Shown on your departments' public pages.",
-        "upload": "Upload logo",
-        "replace": "Replace",
-        "remove": "Remove",
-        "previewAlt": "Logo preview"
+      "general": {
+        "description": "How {name} looks and works for everyone.",
+        "organization": {
+          "title": "Organization",
+          "name": {
+            "label": "Name",
+            "description": "Shown in the sidebar, emails and public pages."
+          },
+          "logo": {
+            "label": "Logo",
+            "description": "Square image, at least 128 px.",
+            "change": "Change",
+            "remove": "Remove",
+            "previewAlt": "Logo preview"
+          },
+          "address": {
+            "label": "Address",
+            "description": "Where people sign in. Public pages of departments live under it."
+          }
+        },
+        "region": {
+          "title": "Language and region",
+          "meta": "Defaults · each person can change them",
+          "language": {
+            "label": "Language",
+            "description": "Interface, emails and Alveos answers. Alveos still replies to customers in their language."
+          },
+          "timeZone": {
+            "label": "Time zone",
+            "description": "Used for due dates, reports and the weekly summary."
+          },
+          "dateFormat": {
+            "label": "Date format and week start",
+            "description": "How dates are written and which day the week starts on."
+          },
+          "weekStart": {
+            "monday": "Monday",
+            "sunday": "Sunday",
+            "saturday": "Saturday"
+          }
+        },
+        "issues": {
+          "title": "Issues",
+          "meta": "Same in every department",
+          "idPrefix": {
+            "label": "Issue ID prefix",
+            "description": "Every issue gets a number: {example}. Changing it keeps old links working."
+          },
+          "sla": {
+            "label": "SLA clock",
+            "description": "How time counts towards SLA targets, which are set per department.",
+            "options": {
+              "always": "24/7 · pauses in Waiting",
+              "business": "Business hours · pauses in Waiting",
+              "alwaysRunning": "24/7 · never pauses"
+            }
+          }
+        }
       },
       "comingSoon": "Saving organization settings is coming soon.",
-      "save": "Save changes"
+      "save": "Save changes",
+      "access": {
+        "description": "Rules for the whole organization · every change goes to the audit log.",
+        "projects": {
+          "title": "Projects",
+          "meta": "Apply to every project",
+          "creator": {
+            "label": "Who can create projects",
+            "description": "The lead department is the creator's department and can't change later.",
+            "options": {
+              "departmentAdmins": "Department admins and org admins",
+              "orgAdmins": "Org admins only",
+              "everyone": "Everyone"
+            }
+          },
+          "defaultRole": {
+            "label": "Default role for new members",
+            "description": "Lead manages members · Member edits issues · Viewer reads and comments.",
+            "options": {
+              "lead": "Lead",
+              "member": "Member",
+              "viewer": "Viewer"
+            }
+          },
+          "wholeDepartment": {
+            "label": "Allow \"Add whole department\"",
+            "description": "Adds the people in that department today, one by one. People who join later are not added."
+          },
+          "otherAdmins": {
+            "label": "Admins of other departments see the project",
+            "description": "When their people are members. Off: only lead-department admins and org admins see it."
+          }
+        },
+        "people": {
+          "title": "People and departments",
+          "meta": "One department per person",
+          "departmentChange": {
+            "label": "When someone changes department",
+            "description": "They stop seeing the old department's issues.",
+            "options": {
+              "keepNotify": "Keep them in projects, tell the Leads",
+              "remove": "Remove them from projects"
+            }
+          },
+          "deactivation": {
+            "label": "When someone is deactivated",
+            "description": "Their issues keep their history. Archive, never delete.",
+            "options": {
+              "reassign": "Reassign open issues to the department admin",
+              "unassigned": "Leave open issues unassigned"
+            }
+          },
+          "noDepartment": {
+            "label": "People without a department",
+            "description": "Invited people before an admin places them.",
+            "options": {
+              "sharedOnly": "See only issues shared with them",
+              "nothing": "See nothing"
+            }
+          }
+        },
+        "sharing": {
+          "title": "Sharing",
+          "meta": "No approvals",
+          "scope": {
+            "label": "Share an issue outside its department",
+            "description": "The person sees that issue only, not the department or project.",
+            "options": {
+              "anyone": "Anyone who can see the issue",
+              "departmentAdmins": "Department admins only",
+              "nobody": "Nobody"
+            }
+          },
+          "guests": {
+            "label": "Share with people outside {name}",
+            "description": "Guests by email, read and comment only."
+          }
+        },
+        "comingSoon": "Saving access rules is coming soon.",
+        "save": "Save changes"
+      }
     },
     "users": {
       "empty": "No users yet.",
@@ -419,17 +549,14 @@
       "addUser": "Add user",
       "toolbar": {
         "searchPlaceholder": "Search by name or email…",
-        "roleFilterLabel": "Filter by role",
-        "roleFilters": {
-          "all": "All",
-          "admins": "Admins",
-          "members": "Members",
-          "blocked": "Blocked"
-        },
-        "allDepartments": "All departments"
+        "departmentPrefix": "Department:",
+        "rolePrefix": "Role:",
+        "any": "any"
       },
       "columns": {
-        "departments": "Departments"
+        "person": "Person",
+        "departments": "Departments",
+        "organizationRole": "Organization role"
       },
       "allDepartments": "All (organization admin)",
       "noDepartments": "No department",
@@ -785,6 +912,22 @@
     "confirm": "Confirm"
   },
   "manageUserDrawer": {
+    "contact": {
+      "email": "Email",
+      "phone": "Mobile number",
+      "phoneMissing": "No mobile number"
+    },
+    "summary": "{hasDepartments, select, yes {{departments} · {role} · since {date}} other {{role} · since {date}}}",
+    "sees": {
+      "title": "What {name} sees",
+      "admin": "<b>Everything</b> · organization admin",
+      "department": "<b>{name}</b> issues · their department",
+      "openIssues": "{open} of {total} open",
+      "issues": "{count, plural, one {# issue} other {# issues}}",
+      "project": "<b>{name}</b> · {role}",
+      "shared": "<b>{count, plural, one {# issue} other {# issues}}</b> shared with them from {department}",
+      "notMember": "<b>{names}</b> · not a member"
+    },
     "organizationRole": "Organization role",
     "selfRoleHint": "You can't change your own organization role.",
     "departments": "Departments",

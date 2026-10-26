@@ -387,30 +387,160 @@
     "tabs": {
       "departments": "Reparti",
       "projects": "Progetti",
-      "users": "Utenti"
+      "users": "Utenti",
+      "settings": "Impostazioni"
     },
     "contextLink": {
       "label": "Contesto dell'organizzazione",
       "hint": "Documenti a cui attinge l'assistente AI di ogni reparto, gestiti nella knowledge base."
     },
     "settings": {
-      "general": {
-        "title": "Generali",
-        "description": "Come appare la tua organizzazione in Alveos.",
-        "name": "Nome dell'organizzazione",
-        "language": "Lingua predefinita",
-        "languageCaption": "La lingua che la tua organizzazione usa per impostazione predefinita."
+      "nav": {
+        "label": "Sezioni delle impostazioni",
+        "general": "Generale",
+        "accessRoles": "Accessi e ruoli"
       },
-      "logo": {
-        "title": "Logo",
-        "description": "Compare sulle pagine pubbliche dei tuoi reparti.",
-        "upload": "Carica logo",
-        "replace": "Sostituisci",
-        "remove": "Rimuovi",
-        "previewAlt": "Anteprima del logo"
+      "general": {
+        "description": "Come appare e funziona {name} per tutti.",
+        "organization": {
+          "title": "Organizzazione",
+          "name": {
+            "label": "Nome",
+            "description": "Mostrato nella barra laterale, nelle email e nelle pagine pubbliche."
+          },
+          "logo": {
+            "label": "Logo",
+            "description": "Immagine quadrata, di almeno 128 px.",
+            "change": "Cambia",
+            "remove": "Rimuovi",
+            "previewAlt": "Anteprima del logo"
+          },
+          "address": {
+            "label": "Indirizzo",
+            "description": "Dove si accede. Le pagine pubbliche dei reparti stanno sotto questo indirizzo."
+          }
+        },
+        "region": {
+          "title": "Lingua e area geografica",
+          "meta": "Valori predefiniti · ognuno può cambiarli",
+          "language": {
+            "label": "Lingua",
+            "description": "Interfaccia, email e risposte di Alveos. Alveos risponde comunque ai clienti nella loro lingua."
+          },
+          "timeZone": {
+            "label": "Fuso orario",
+            "description": "Usato per scadenze, report e riepilogo settimanale."
+          },
+          "dateFormat": {
+            "label": "Formato data e inizio settimana",
+            "description": "Come si scrivono le date e quale giorno inizia la settimana."
+          },
+          "weekStart": {
+            "monday": "Lunedì",
+            "sunday": "Domenica",
+            "saturday": "Sabato"
+          }
+        },
+        "issues": {
+          "title": "Ticket",
+          "meta": "Uguale in ogni reparto",
+          "idPrefix": {
+            "label": "Prefisso ID ticket",
+            "description": "Ogni ticket riceve un numero: {example}. Cambiarlo mantiene validi i vecchi link."
+          },
+          "sla": {
+            "label": "Orologio SLA",
+            "description": "Come il tempo conta per gli obiettivi SLA, che si impostano per reparto.",
+            "options": {
+              "always": "24/7 · in pausa in Attesa",
+              "business": "Orario lavorativo · in pausa in Attesa",
+              "alwaysRunning": "24/7 · mai in pausa"
+            }
+          }
+        }
       },
       "comingSoon": "Il salvataggio delle impostazioni dell'organizzazione arriverà presto.",
-      "save": "Salva modifiche"
+      "save": "Salva modifiche",
+      "access": {
+        "description": "Regole per tutta l'organizzazione · ogni modifica finisce nel registro di audit.",
+        "projects": {
+          "title": "Progetti",
+          "meta": "Valgono per ogni progetto",
+          "creator": {
+            "label": "Chi può creare progetti",
+            "description": "Il reparto responsabile è quello di chi crea il progetto e non si può cambiare dopo.",
+            "options": {
+              "departmentAdmins": "Admin di reparto e admin dell'organizzazione",
+              "orgAdmins": "Solo admin dell'organizzazione",
+              "everyone": "Tutti"
+            }
+          },
+          "defaultRole": {
+            "label": "Ruolo predefinito dei nuovi membri",
+            "description": "Responsabile gestisce i membri · Membro modifica i ticket · Osservatore legge e commenta.",
+            "options": {
+              "lead": "Responsabile",
+              "member": "Membro",
+              "viewer": "Osservatore"
+            }
+          },
+          "wholeDepartment": {
+            "label": "Consenti \"Aggiungi un intero reparto\"",
+            "description": "Aggiunge una per una le persone che oggi sono in quel reparto. Chi entra dopo non viene aggiunto."
+          },
+          "otherAdmins": {
+            "label": "Gli admin di altri reparti vedono il progetto",
+            "description": "Quando le loro persone ne sono membri. Se disattivato: lo vedono solo gli admin del reparto responsabile e gli admin dell'organizzazione."
+          }
+        },
+        "people": {
+          "title": "Persone e reparti",
+          "meta": "Un reparto per persona",
+          "departmentChange": {
+            "label": "Quando qualcuno cambia reparto",
+            "description": "Smette di vedere i ticket del vecchio reparto.",
+            "options": {
+              "keepNotify": "Resta nei progetti e avvisa i responsabili",
+              "remove": "Rimuovilo dai progetti"
+            }
+          },
+          "deactivation": {
+            "label": "Quando qualcuno viene disattivato",
+            "description": "I suoi ticket mantengono la cronologia. Si archivia, non si elimina.",
+            "options": {
+              "reassign": "Riassegna i ticket aperti all'admin del reparto",
+              "unassigned": "Lascia i ticket aperti senza assegnatario"
+            }
+          },
+          "noDepartment": {
+            "label": "Persone senza reparto",
+            "description": "Persone invitate prima che un admin le assegni.",
+            "options": {
+              "sharedOnly": "Vedono solo i ticket condivisi con loro",
+              "nothing": "Non vedono nulla"
+            }
+          }
+        },
+        "sharing": {
+          "title": "Condivisione",
+          "meta": "Nessuna approvazione",
+          "scope": {
+            "label": "Condividere un ticket fuori dal suo reparto",
+            "description": "La persona vede solo quel ticket, non il reparto o il progetto.",
+            "options": {
+              "anyone": "Chiunque possa vedere il ticket",
+              "departmentAdmins": "Solo admin di reparto",
+              "nobody": "Nessuno"
+            }
+          },
+          "guests": {
+            "label": "Condividi con persone esterne a {name}",
+            "description": "Ospiti via email, solo lettura e commenti."
+          }
+        },
+        "comingSoon": "Il salvataggio delle regole di accesso arriverà presto.",
+        "save": "Salva modifiche"
+      }
     },
     "users": {
       "empty": "Ancora nessun utente.",
@@ -419,17 +549,14 @@
       "addUser": "Aggiungi utente",
       "toolbar": {
         "searchPlaceholder": "Cerca per nome o email…",
-        "roleFilterLabel": "Filtra per ruolo",
-        "roleFilters": {
-          "all": "Tutti",
-          "admins": "Admin",
-          "members": "Membri",
-          "blocked": "Bloccati"
-        },
-        "allDepartments": "Tutti i reparti"
+        "departmentPrefix": "Reparto:",
+        "rolePrefix": "Ruolo:",
+        "any": "qualsiasi"
       },
       "columns": {
-        "departments": "Reparti"
+        "person": "Persona",
+        "departments": "Reparti",
+        "organizationRole": "Ruolo nell'organizzazione"
       },
       "allDepartments": "Tutti (admin dell'organizzazione)",
       "noDepartments": "Nessun reparto",
@@ -785,6 +912,22 @@
     "confirm": "Conferma"
   },
   "manageUserDrawer": {
+    "contact": {
+      "email": "Email",
+      "phone": "Numero di cellulare",
+      "phoneMissing": "Nessun numero di cellulare"
+    },
+    "summary": "{hasDepartments, select, yes {{departments} · {role} · dal {date}} other {{role} · dal {date}}}",
+    "sees": {
+      "title": "Cosa vede {name}",
+      "admin": "<b>Tutto</b> · admin dell'organizzazione",
+      "department": "Ticket di <b>{name}</b> · il suo reparto",
+      "openIssues": "{open} aperti su {total}",
+      "issues": "{count, plural, one {# ticket} other {# ticket}}",
+      "project": "<b>{name}</b> · {role}",
+      "shared": "<b>{count, plural, one {# ticket condiviso} other {# ticket condivisi}}</b> con questa persona da {department}",
+      "notMember": "<b>{names}</b> · non è membro"
+    },
     "organizationRole": "Ruolo nell'organizzazione",
     "selfRoleHint": "Non puoi cambiare il tuo ruolo nell'organizzazione.",
     "departments": "Reparti",

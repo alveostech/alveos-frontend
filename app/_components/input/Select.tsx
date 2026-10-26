@@ -24,6 +24,8 @@ type SelectProps = {
   caption?: ReactNode
   error?: boolean | ReactNode
   placeholder?: string
+  /** Muted text shown before the selected value inside the trigger, e.g. "Department:" for a filter. */
+  prefix?: ReactNode
   disabled?: boolean
   required?: boolean
   omitRequiredStar?: boolean
@@ -51,6 +53,7 @@ export const Select = ({
   caption,
   error,
   placeholder,
+  prefix,
   disabled,
   required,
   omitRequiredStar,
@@ -155,6 +158,7 @@ export const Select = ({
           }`}
         >
           <span className={`truncate ${selected ? "text-black dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-600"}`}>
+            {prefix && <span className="mr-1.5 text-zinc-500 dark:text-zinc-400">{prefix}</span>}
             {selected?.label ?? placeholder ?? t("placeholder")}
             {selected?.subtitle && showSelectedSubtitle && (
               <span className="ml-1.5 text-zinc-400 italic dark:text-zinc-600">{selected.subtitle}</span>

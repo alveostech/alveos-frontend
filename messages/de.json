@@ -387,30 +387,160 @@
     "tabs": {
       "departments": "Abteilungen",
       "projects": "Projekte",
-      "users": "Benutzer"
+      "users": "Benutzer",
+      "settings": "Einstellungen"
     },
     "contextLink": {
       "label": "Organisationskontext",
       "hint": "Dokumente, auf die der KI-Assistent jeder Abteilung zugreift – verwaltet in der Wissensdatenbank."
     },
     "settings": {
-      "general": {
-        "title": "Allgemein",
-        "description": "Wie deine Organisation in Alveos erscheint.",
-        "name": "Name der Organisation",
-        "language": "Standardsprache",
-        "languageCaption": "Die Sprache, die deine Organisation standardmäßig verwendet."
+      "nav": {
+        "label": "Einstellungsbereiche",
+        "general": "Allgemein",
+        "accessRoles": "Zugriff und Rollen"
       },
-      "logo": {
-        "title": "Logo",
-        "description": "Wird auf den öffentlichen Seiten deiner Abteilungen angezeigt.",
-        "upload": "Logo hochladen",
-        "replace": "Ersetzen",
-        "remove": "Entfernen",
-        "previewAlt": "Logo-Vorschau"
+      "general": {
+        "description": "Wie {name} für alle aussieht und funktioniert.",
+        "organization": {
+          "title": "Organisation",
+          "name": {
+            "label": "Name",
+            "description": "Wird in der Seitenleiste, in E-Mails und auf öffentlichen Seiten angezeigt."
+          },
+          "logo": {
+            "label": "Logo",
+            "description": "Quadratisches Bild, mindestens 128 px.",
+            "change": "Ändern",
+            "remove": "Entfernen",
+            "previewAlt": "Logo-Vorschau"
+          },
+          "address": {
+            "label": "Adresse",
+            "description": "Hier melden sich Personen an. Die öffentlichen Seiten der Abteilungen liegen darunter."
+          }
+        },
+        "region": {
+          "title": "Sprache und Region",
+          "meta": "Standardwerte · jede Person kann sie ändern",
+          "language": {
+            "label": "Sprache",
+            "description": "Oberfläche, E-Mails und Alveos-Antworten. Alveos antwortet Kunden weiterhin in deren Sprache."
+          },
+          "timeZone": {
+            "label": "Zeitzone",
+            "description": "Für Fälligkeitsdaten, Berichte und die Wochenübersicht."
+          },
+          "dateFormat": {
+            "label": "Datumsformat und Wochenbeginn",
+            "description": "Wie Datumsangaben geschrieben werden und an welchem Tag die Woche beginnt."
+          },
+          "weekStart": {
+            "monday": "Montag",
+            "sunday": "Sonntag",
+            "saturday": "Samstag"
+          }
+        },
+        "issues": {
+          "title": "Tickets",
+          "meta": "In jeder Abteilung gleich",
+          "idPrefix": {
+            "label": "Ticket-ID-Präfix",
+            "description": "Jedes Ticket bekommt eine Nummer: {example}. Alte Links funktionieren nach einer Änderung weiter."
+          },
+          "sla": {
+            "label": "SLA-Uhr",
+            "description": "Wie die Zeit auf SLA-Ziele angerechnet wird, die pro Abteilung festgelegt werden.",
+            "options": {
+              "always": "24/7 · pausiert in Wartend",
+              "business": "Geschäftszeiten · pausiert in Wartend",
+              "alwaysRunning": "24/7 · pausiert nie"
+            }
+          }
+        }
       },
       "comingSoon": "Das Speichern der Organisationseinstellungen kommt bald.",
-      "save": "Änderungen speichern"
+      "save": "Änderungen speichern",
+      "access": {
+        "description": "Regeln für die gesamte Organisation · jede Änderung landet im Audit-Log.",
+        "projects": {
+          "title": "Projekte",
+          "meta": "Gelten für jedes Projekt",
+          "creator": {
+            "label": "Wer Projekte erstellen darf",
+            "description": "Die federführende Abteilung ist die Abteilung der erstellenden Person und lässt sich später nicht ändern.",
+            "options": {
+              "departmentAdmins": "Abteilungs-Admins und Organisations-Admins",
+              "orgAdmins": "Nur Organisations-Admins",
+              "everyone": "Alle"
+            }
+          },
+          "defaultRole": {
+            "label": "Standardrolle für neue Mitglieder",
+            "description": "Leitung verwaltet Mitglieder · Mitglied bearbeitet Tickets · Betrachter liest und kommentiert.",
+            "options": {
+              "lead": "Leitung",
+              "member": "Mitglied",
+              "viewer": "Betrachter"
+            }
+          },
+          "wholeDepartment": {
+            "label": "\"Ganze Abteilung hinzufügen\" erlauben",
+            "description": "Fügt die Personen hinzu, die heute in dieser Abteilung sind, einzeln. Wer später beitritt, wird nicht hinzugefügt."
+          },
+          "otherAdmins": {
+            "label": "Admins anderer Abteilungen sehen das Projekt",
+            "description": "Wenn ihre Leute Mitglieder sind. Aus: nur Admins der federführenden Abteilung und Organisations-Admins sehen es."
+          }
+        },
+        "people": {
+          "title": "Personen und Abteilungen",
+          "meta": "Eine Abteilung pro Person",
+          "departmentChange": {
+            "label": "Wenn jemand die Abteilung wechselt",
+            "description": "Die Tickets der alten Abteilung sind dann nicht mehr sichtbar.",
+            "options": {
+              "keepNotify": "In Projekten lassen und die Leitungen informieren",
+              "remove": "Aus den Projekten entfernen"
+            }
+          },
+          "deactivation": {
+            "label": "Wenn jemand deaktiviert wird",
+            "description": "Die Tickets behalten ihren Verlauf. Archivieren, nie löschen.",
+            "options": {
+              "reassign": "Offene Tickets dem Abteilungs-Admin zuweisen",
+              "unassigned": "Offene Tickets nicht zugewiesen lassen"
+            }
+          },
+          "noDepartment": {
+            "label": "Personen ohne Abteilung",
+            "description": "Eingeladene Personen, bevor ein Admin sie einer Abteilung zuordnet.",
+            "options": {
+              "sharedOnly": "Sehen nur mit ihnen geteilte Tickets",
+              "nothing": "Sehen nichts"
+            }
+          }
+        },
+        "sharing": {
+          "title": "Teilen",
+          "meta": "Keine Freigaben",
+          "scope": {
+            "label": "Ticket außerhalb der Abteilung teilen",
+            "description": "Die Person sieht nur dieses Ticket, nicht die Abteilung oder das Projekt.",
+            "options": {
+              "anyone": "Alle, die das Ticket sehen können",
+              "departmentAdmins": "Nur Abteilungs-Admins",
+              "nobody": "Niemand"
+            }
+          },
+          "guests": {
+            "label": "Mit Personen außerhalb von {name} teilen",
+            "description": "Gäste per E-Mail, nur lesen und kommentieren."
+          }
+        },
+        "comingSoon": "Das Speichern der Zugriffsregeln kommt bald.",
+        "save": "Änderungen speichern"
+      }
     },
     "users": {
       "empty": "Noch keine Benutzer.",
@@ -419,17 +549,14 @@
       "addUser": "Benutzer hinzufügen",
       "toolbar": {
         "searchPlaceholder": "Nach Name oder E-Mail suchen…",
-        "roleFilterLabel": "Nach Rolle filtern",
-        "roleFilters": {
-          "all": "Alle",
-          "admins": "Admins",
-          "members": "Mitglieder",
-          "blocked": "Gesperrt"
-        },
-        "allDepartments": "Alle Abteilungen"
+        "departmentPrefix": "Abteilung:",
+        "rolePrefix": "Rolle:",
+        "any": "beliebig"
       },
       "columns": {
-        "departments": "Abteilungen"
+        "person": "Person",
+        "departments": "Abteilungen",
+        "organizationRole": "Organisationsrolle"
       },
       "allDepartments": "Alle (Organisations-Admin)",
       "noDepartments": "Keine Abteilung",
@@ -785,6 +912,22 @@
     "confirm": "Bestätigen"
   },
   "manageUserDrawer": {
+    "contact": {
+      "email": "E-Mail",
+      "phone": "Handynummer",
+      "phoneMissing": "Keine Handynummer"
+    },
+    "summary": "{hasDepartments, select, yes {{departments} · {role} · seit {date}} other {{role} · seit {date}}}",
+    "sees": {
+      "title": "Was {name} sieht",
+      "admin": "<b>Alles</b> · Organisations-Admin",
+      "department": "Tickets von <b>{name}</b> · die eigene Abteilung",
+      "openIssues": "{open} von {total} offen",
+      "issues": "{count, plural, one {# Ticket} other {# Tickets}}",
+      "project": "<b>{name}</b> · {role}",
+      "shared": "<b>{count, plural, one {# Ticket} other {# Tickets}}</b> von {department} geteilt",
+      "notMember": "<b>{names}</b> · kein Mitglied"
+    },
     "organizationRole": "Rolle in der Organisation",
     "selfRoleHint": "Du kannst deine eigene Rolle in der Organisation nicht ändern.",
     "departments": "Abteilungen",

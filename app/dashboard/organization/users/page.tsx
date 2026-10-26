@@ -20,7 +20,6 @@ import { AddUserModal } from "@/app/_components/add-user-modal/AddUserModal"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
-import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { Select } from "@/app/_components/input/Select"
 import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
 import { useOrganizationSummary } from "../_summary/summary-context"
@@ -33,9 +32,8 @@ type ListOrganizationUsersSorter = Parameters<
 // "revoke" removes someone who never completed their invite (the API then deletes their pending account)
 type UserDialog = { kind: "block" | "remove" | "revoke", user: OrganizationUserPublicSchema }
 
-const ROLE_FILTERS = ["all", "admins", "members", "blocked"] as const
-type RoleFilter = (typeof ROLE_FILTERS)[number]
-const ALL_DEPARTMENTS = "all"
+const ROLES = ["ADMIN", "MEMBER"] as const
+const ANY = "any"
 
 const OrganizationUsersPage = () => {
   const t = useTranslations("organization.users")
@@ -43,14 +41,7 @@ const OrganizationUsersPage = () => {
   const tRoles = useTranslations("common.roles")
   const format = useFormatter()
   const { user: currentUser, activeOrganizationId } = useSession()
-  const { summary, refreshSummary } = useOrganizationSummary()
-  // active members = users − active admins − blocked (see OrganizationSummary)
-  const roleFilterCounts: Record<RoleFilter, number> | null = summary && {
-    all: summary.users,
-    admins: summary.admins,
-    members: summary.users - summary.admins - summary.blocked,
-    blocked: summary.blocked,
-  }
+  const { refreshSummary } = useOrganizationSummary()
   const [{ page, sorter }, setQueryState] = useTableQueryState()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -71,8 +62,8 @@ const OrganizationUsersPage = () => {
 
   // Toolbar state — UI only for now, not applied to the listing (see the toolbar below).
   const [search, setSearch] = useState("")
-  const [roleFilter, setRoleFilter] = useState<RoleFilter>("all")
-  const [departmentFilter, setDepartmentFilter] = useState(ALL_DEPARTMENTS)
+  const [roleFilter, setRoleFilter] = useState(ANY)
+  const [departmentFilter, setDepartmentFilter] = useState(ANY)
   // Also feeds the Add user modal, so it opens with its department list already there.
   const { departments: departmentOptions, error: departmentOptionsError } = useOrganizationDepartments(
     activeOrganizationId !== null,
@@ -194,7 +185,7 @@ const OrganizationUsersPage = () => {
   const columns: TableColumn<OrganizationUserPublicSchema>[] = [
     {
       key: "name",
-      header: tMembers("columns.name"),
+      header: t("columns.person"),
       sortable: true,
       accessor: (user) => (
         <UserIdentity
@@ -203,13 +194,6 @@ const OrganizationUsersPage = () => {
           avatarColor={user.avatarColor}
           badge={user.id === currentUser?.id && <Chip>{t("you")}</Chip>}
         />
-      ),
-    },
-    {
-      key: "role",
-      header: tMembers("columns.role"),
-      accessor: (user) => (
-        <Chip tone={user.role === "ADMIN" ? "accent" : "default"}>{tRoles(user.role)}</Chip>
       ),
     },
     {
@@ -235,6 +219,13 @@ const OrganizationUsersPage = () => {
           </div>
         )
       },
+    },
+    {
+      key: "role",
+      header: t("columns.organizationRole"),
+      accessor: (user) => (
+        <Chip tone={user.role === "ADMIN" ? "accent" : "default"}>{tRoles(user.role)}</Chip>
+      ),
     },
     {
       key: "blocked",
@@ -312,26 +303,29 @@ const OrganizationUsersPage = () => {
           onChange={setSearch}
           className="w-72"
         />
-        <FilterTabs
-          label={t("toolbar.roleFilterLabel")}
-          size="sm"
-          value={roleFilter}
-          onChange={setRoleFilter}
-          items={ROLE_FILTERS.map((value) => ({
-            value,
-            label: t(`toolbar.roleFilters.${value}`),
-            count: roleFilterCounts?.[value],
-          }))}
-        />
-        <div className="w-52">
+        <div className="w-56">
           <Select
             id="organization-users-department-filter"
             size="sm"
+            prefix={t("toolbar.departmentPrefix")}
             value={departmentFilter}
             onChange={setDepartmentFilter}
             options={[
-              { value: ALL_DEPARTMENTS, label: t("toolbar.allDepartments") },
+              { value: ANY, label: t("toolbar.any") },
               ...(departmentOptions ?? []).map(({ id, name }) => ({ value: String(id), label: name })),
+            ]}
+          />
+        </div>
+        <div className="w-44">
+          <Select
+            id="organization-users-role-filter"
+            size="sm"
+            prefix={t("toolbar.rolePrefix")}
+            value={roleFilter}
+            onChange={setRoleFilter}
+            options={[
+              { value: ANY, label: t("toolbar.any") },
+              ...ROLES.map((role) => ({ value: role, label: tRoles(role) })),
             ]}
           />
         </div>

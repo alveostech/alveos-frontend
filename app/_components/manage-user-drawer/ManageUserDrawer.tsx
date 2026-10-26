@@ -1,13 +1,16 @@
 "use client"
 
 import { useState } from "react"
-import { Ban, CircleCheck, UserMinus, X } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { Ban, CircleCheck, Mail, Phone, UserMinus, X } from "lucide-react"
+import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
+import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
 import { Drawer } from "@/app/_components/dialog/Drawer"
 import { Select } from "@/app/_components/input/Select"
+import { UserAccessSummary, type UserAccessItem } from "@/app/_components/user-access-summary/UserAccessSummary"
+import { MOCK_SHARED_ISSUES_COUNT, mockDepartmentIssues, mockUserProjects } from "@/app/_lib/issues/user-access-mock"
 import type { OrganizationUserPublicSchema } from "@/sdk/api"
 
 type Membership = OrganizationUserPublicSchema["departments"][number]
@@ -52,6 +55,7 @@ export const ManageUserDrawer = ({
 }: ManageUserDrawerProps) => {
   const t = useTranslations("manageUserDrawer")
   const tRoles = useTranslations("common.roles")
+  const format = useFormatter()
   const [role, setRole] = useState<Role>("MEMBER")
   const [memberships, setMemberships] = useState<Membership[]>([])
   const [saving, setSaving] = useState(false)
@@ -86,6 +90,49 @@ export const ManageUserDrawer = ({
     const department = departments.find(({ id }) => String(id) === departmentId)
     if (department) {
       setMemberships((current) => [...current, { ...department, role: "MEMBER" }])
+    }
+  }
+
+  // Follows the form, so it previews the access the saved changes would give.
+  const accessItems: UserAccessItem[] = []
+  if (user) {
+    const bold = (chunks: React.ReactNode) => <b className="font-semibold">{chunks}</b>
+    if (role === "ADMIN") {
+      accessItems.push({ id: "admin", access: "granted", content: t.rich("sees.admin", { b: bold }) })
+    } else {
+      for (const { id, name } of memberships) {
+        const { open, total } = mockDepartmentIssues(id)
+        accessItems.push({
+          id: `department-${id}`,
+          access: "granted",
+          content: t.rich("sees.department", { b: bold, name }),
+          detail: t("sees.openIssues", { open, total }),
+        })
+      }
+      const projects = mockUserProjects(user.id)
+      for (const { id, name, issues } of projects.member) {
+        accessItems.push({
+          id: `project-${id}`,
+          access: "granted",
+          content: t.rich("sees.project", { b: bold, name, role: tRoles("MEMBER") }),
+          detail: t("sees.issues", { count: issues }),
+        })
+      }
+      const sharingDepartment = departments.find(({ id }) => !memberships.some((membership) => membership.id === id))
+      if (sharingDepartment) {
+        accessItems.push({
+          id: "shared",
+          access: "granted",
+          content: t.rich("sees.shared", { b: bold, count: MOCK_SHARED_ISSUES_COUNT, department: sharingDepartment.name }),
+        })
+      }
+      if (projects.other.length > 0) {
+        accessItems.push({
+          id: "no-access",
+          access: "denied",
+          content: t.rich("sees.notMember", { b: bold, names: format.list(projects.other.map(({ name }) => name)) }),
+        })
+      }
     }
   }
 
@@ -134,8 +181,22 @@ export const ManageUserDrawer = ({
     <Drawer
       open={open}
       onClose={onClose}
-      title={user?.name ?? ""}
-      description={user?.email}
+      title={user && (
+        <span className="flex items-center gap-3">
+          <Avatar name={user.name} color={user.avatarColor} size="xl" decorative />
+          <span className="flex min-w-0 flex-col">
+            <span>{user.name}</span>
+            <span className="text-sm font-normal text-zinc-500 dark:text-zinc-400">
+              {t("summary", {
+                hasDepartments: memberships.length > 0 ? "yes" : "no",
+                departments: format.list(memberships.map(({ name }) => name)),
+                role: tRoles(role),
+                date: format.dateTime(new Date(user.creationTimestamp), { month: "short", year: "numeric" }),
+              })}
+            </span>
+          </span>
+        </span>
+      )}
       footer={
         <>
           {saveError && (
@@ -152,6 +213,22 @@ export const ManageUserDrawer = ({
     >
       {user && (
         <div className="flex flex-col gap-8">
+          <ul className="flex flex-col gap-2 text-sm">
+            <li className="flex items-center gap-2.5">
+              <Mail size={16} aria-hidden="true" className="shrink-0 text-zinc-400 dark:text-zinc-500" />
+              <span className="sr-only">{t("contact.email")}</span>
+              <a href={`mailto:${user.email}`} className="truncate text-black hover:underline dark:text-zinc-50">
+                {user.email}
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Phone size={16} aria-hidden="true" className="shrink-0 text-zinc-400 dark:text-zinc-500" />
+              <span className="sr-only">{t("contact.phone")}</span>
+              {/* the API doesn't return a mobile number yet */}
+              <span className="text-zinc-500 dark:text-zinc-400">{t("contact.phoneMissing")}</span>
+            </li>
+          </ul>
+
           <section className="flex flex-col gap-3">
             <h3 className="text-sm font-semibold text-black dark:text-zinc-50">{t("organizationRole")}</h3>
             <Select
@@ -214,6 +291,8 @@ export const ManageUserDrawer = ({
               />
             )}
           </section>
+
+          <UserAccessSummary title={t("sees.title", { name: user.name })} items={accessItems} />
 
           {!isSelf && (
             <section className="flex flex-col gap-3">
