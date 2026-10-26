@@ -2,24 +2,31 @@
 
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { CalendarDays, Globe, Layers, Users, type LucideIcon } from "lucide-react"
+import { CalendarDays, Users } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { NUMERIC_DATE } from "@/i18n/config"
-import { useDepartmentHealth, type DepartmentHealth } from "@/app/_lib/issues/use-department-health"
+import { useDepartmentHealth } from "@/app/_lib/issues/use-department-health"
+import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
+import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
+import { AvatarStack } from "@/app/_components/avatar/Avatar"
+import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
+import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/StatusKindBadge"
 
 // Below this share of SLA clocks on time, the figure turns amber.
 const SLA_TARGET = 95
 
-const HEALTH_CLASSES: Record<DepartmentHealth, string> = {
-  atRisk: "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
-  onTrack: "bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300",
+type Tone = "warning" | "danger" | "success"
+
+const TONE_CLASSES: Record<Tone, string> = {
+  danger: "text-red-600 dark:text-red-400",
+  warning: "text-amber-600 dark:text-amber-400",
+  success: "text-green-600 dark:text-green-400",
 }
 
 type DepartmentCardProps = {
   departmentId: number
   name: string
   href: string
-  memberCount: number
   adminNames: string[]
   /** ISO date-time the department was created. */
   createdAt: string
@@ -27,92 +34,102 @@ type DepartmentCardProps = {
   action?: ReactNode
 }
 
-const Metric = ({ label, value, tone }: { label: string, value: ReactNode, tone?: "warning" | "danger" | "success" }) => (
-  <div className="flex items-center justify-between gap-3">
-    <span className="text-sm text-zinc-700 dark:text-zinc-300">{label}</span>
-    <span
-      className={`text-2xl font-light tabular-nums ${
-        tone === "danger"
-          ? "text-red-600 dark:text-red-400"
-          : tone === "warning"
-            ? "text-amber-600 dark:text-amber-400"
-            : tone === "success"
-              ? "text-green-600 dark:text-green-400"
-              : "text-black dark:text-zinc-50"
-      }`}
-    >
+const Stat = ({ label, value, tone }: { label: string, value: ReactNode, tone?: Tone }) => (
+  <div className="flex min-w-0 flex-col gap-1 rounded-lg bg-black/[.03] px-3 py-2.5 dark:bg-white/[.05]">
+    <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">{label}</span>
+    <span className={`text-xl font-medium tabular-nums ${tone ? TONE_CLASSES[tone] : "text-black dark:text-zinc-50"}`}>
       {value}
     </span>
   </div>
 )
 
-const Fact = ({ icon: Icon, label, children }: { icon: LucideIcon, label: string, children: ReactNode }) => (
-  <div className="flex items-start gap-2.5 text-sm">
-    <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
-    <span className="w-24 shrink-0 text-zinc-500 dark:text-zinc-400">{label}</span>
-    <span className="min-w-0 text-zinc-800 dark:text-zinc-200">{children}</span>
+const Row = ({ label, children }: { label: string, children: ReactNode }) => (
+  <div className="flex items-start gap-3 text-sm">
+    <span className="w-24 shrink-0 pt-0.5 text-zinc-500 dark:text-zinc-400">{label}</span>
+    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-zinc-800 dark:text-zinc-200">{children}</div>
   </div>
 )
 
 /**
- * A department in the organization's overview: its health (SLA, breaches,
- * triage) and who runs it. The whole card links to the department.
+ * A department in the organization's overview: its numbers (open, SLA, breaches),
+ * its statuses and types, and who runs it. The whole card links to the department.
  */
-export const DepartmentCard = ({ departmentId, name, href, memberCount, adminNames, createdAt, action }: DepartmentCardProps) => {
+export const DepartmentCard = ({ departmentId, name, href, adminNames, createdAt, action }: DepartmentCardProps) => {
   const t = useTranslations("departmentCard")
   const format = useFormatter()
   const health = useDepartmentHealth(departmentId)
+  const { statuses } = useDepartmentStatuses(departmentId)
+  const { issueTypes } = useDepartmentIssueTypes(departmentId)
+  const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
 
   return (
-    <article className="relative flex h-full flex-col rounded-xl border border-black/8 bg-white transition-colors focus-within:border-black/25 hover:border-black/25 dark:border-white/[.145] dark:bg-black dark:focus-within:border-white/30 dark:hover:border-white/30">
-      <div className="flex items-center gap-2 border-b border-black/8 px-4 py-3 dark:border-white/[.145]">
+    <article className="relative flex h-full flex-col gap-4 rounded-xl border border-black/8 bg-white p-4 transition-colors focus-within:border-black/25 hover:border-black/25 dark:border-white/[.145] dark:bg-black dark:focus-within:border-white/30 dark:hover:border-white/30">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden
+          className="grid size-10 shrink-0 place-items-center rounded-lg bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300"
+        >
+          <Users className="size-5" />
+        </span>
         {/* Stretched over the whole card, so the card is one big link. */}
         <Link
           href={href}
-          className="min-w-0 flex-1 truncate font-semibold text-black outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-black dark:text-zinc-50 dark:focus-visible:after:outline-zinc-50"
+          className="min-w-0 flex-1 truncate text-base font-semibold text-black outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-black dark:text-zinc-50 dark:focus-visible:after:outline-zinc-50"
         >
           {name}
         </Link>
-        {health && (
-          <span className={`rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap ${HEALTH_CLASSES[health.health]}`}>
-            {t(`health.${health.health}`)}
-          </span>
-        )}
+        <AvatarStack names={adminNames} size="md" max={4} />
         {action && <span className="relative z-10 -my-1 -mr-2 flex">{action}</span>}
       </div>
 
-      <div className="flex flex-col gap-3 border-b border-black/8 px-4 py-3 dark:border-white/[.145]">
-        <div className="flex items-center justify-between gap-3 text-xs">
-          <span className="text-zinc-500 dark:text-zinc-400">{t("members", { count: memberCount })}</span>
-          {health && <span className="font-medium text-black dark:text-zinc-50">{t("open", { count: health.open })}</span>}
-        </div>
-        {health && (
-          <>
-            <Metric
-              label={t("slaOnTime")}
-              value={health.slaOnTime === null ? t("noSla") : t("percent", { value: health.slaOnTime })}
-              tone={health.slaOnTime === null ? undefined : health.slaOnTime < SLA_TARGET ? "warning" : "success"}
-            />
-            <Metric label={t("breached")} value={format.number(health.breached)} tone={health.breached > 0 ? "danger" : undefined} />
-            <Metric label={t("needsTriage")} value={format.number(health.needsTriage)} tone={health.needsTriage > 0 ? "warning" : undefined} />
-          </>
-        )}
+      <div className="grid grid-cols-3 gap-2">
+        <Stat label={t("open")} value={health ? format.number(health.open) : t("noSla")} />
+        <Stat
+          label={t("slaOnTime")}
+          value={!health || health.slaOnTime === null ? t("noSla") : t("percent", { value: health.slaOnTime })}
+          tone={!health || health.slaOnTime === null ? undefined : health.slaOnTime < SLA_TARGET ? "warning" : "success"}
+        />
+        <Stat
+          label={t("breached")}
+          value={health ? format.number(health.breached) : t("noSla")}
+          tone={health && health.breached > 0 ? "danger" : undefined}
+        />
       </div>
 
-      <div className="flex flex-col gap-2 px-4 py-3">
-        <Fact icon={Users} label={t("admins")}>
-          {adminNames.length > 0 ? format.list(adminNames) : <span className="text-zinc-400 dark:text-zinc-600">{t("noAdmins")}</span>}
-        </Fact>
-        <Fact icon={Layers} label={t("types")}>
-          {health && health.typeNames.length > 0 ? format.list(health.typeNames) : <span className="text-zinc-400 dark:text-zinc-600">{t("noTypes")}</span>}
-        </Fact>
+      <ul className="flex flex-wrap gap-1.5">
+        {statuses.map((status) => (
+          <li
+            key={status.id}
+            className="inline-flex items-center gap-1.5 rounded-md bg-black/[.04] px-2 py-1 text-xs text-zinc-700 dark:bg-white/[.07] dark:text-zinc-300"
+          >
+            <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${STATUS_KIND_COLOR_CLASSES[status.kind]}`} />
+            {status.name}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-col gap-2.5 border-t border-black/8 pt-3 dark:border-white/[.145]">
+        <Row label={t("types")}>
+          {activeTypes.length > 0
+            ? activeTypes.map((issueType) => (
+              <IssueTypeBadge key={issueType.id} color={issueType.color}>{issueType.name}</IssueTypeBadge>
+            ))
+            : <span className="text-zinc-400 dark:text-zinc-600">{t("noTypes")}</span>}
+        </Row>
+        <Row label={t("admins")}>
+          {adminNames.length > 0
+            ? format.list(adminNames)
+            : <span className="text-zinc-400 dark:text-zinc-600">{t("noAdmins")}</span>}
+        </Row>
+      </div>
+
+      <div className="mt-auto flex items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
         {/* no public pages backend yet, so no department has a published page */}
-        <Fact icon={Globe} label={t("publicPage")}>
-          <span className="text-zinc-400 dark:text-zinc-600">{t("publicPageNotSetUp")}</span>
-        </Fact>
-        <Fact icon={CalendarDays} label={t("created")}>
-          {format.dateTime(new Date(createdAt), NUMERIC_DATE)}
-        </Fact>
+        <span>{t("publicPage")}: {t("publicPageNotSetUp")}</span>
+        <span className="inline-flex items-center gap-1.5">
+          <CalendarDays aria-hidden className="size-3.5" />
+          {t("created")} {format.dateTime(new Date(createdAt), NUMERIC_DATE)}
+        </span>
       </div>
     </article>
   )

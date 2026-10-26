@@ -9,12 +9,13 @@ import {
 } from "./DialogChrome"
 import { useDialog } from "./use-dialog"
 
-export type ModalSize = "sm" | "md" | "lg"
+export type ModalSize = "sm" | "md" | "lg" | "xl"
 
 const SIZE_CLASSES: Record<ModalSize, string> = {
   sm: "max-w-md",
   md: "max-w-lg",
   lg: "max-w-2xl",
+  xl: "max-w-5xl",
 }
 
 type ModalProps = DialogChromeProps & {
@@ -40,7 +41,7 @@ export const Modal = ({
       ref={ref}
       aria-labelledby={titleId}
       {...handlers}
-      className={`fixed inset-0 m-auto h-fit max-h-[85dvh] w-[calc(100%-2rem)] rounded-xl border ${SIZE_CLASSES[size]} ${DIALOG_PANEL_CLASSES} ${DIALOG_BACKDROP_CLASSES} scale-95 opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-200 ease-out open:scale-100 open:opacity-100 starting:open:scale-95 starting:open:opacity-0 ${className ?? ""}`}
+      className={`fixed inset-0 m-auto h-fit max-h-[85dvh] w-[calc(100%-2rem)] rounded-xl border ${SIZE_CLASSES[size]} ${DIALOG_PANEL_CLASSES} ${DIALOG_BACKDROP_CLASSES} scale-95 opacity-0 transition-[opacity,scale,max-width,display,overlay] transition-discrete duration-200 ease-out open:scale-100 open:opacity-100 starting:open:scale-95 starting:open:opacity-0 ${className ?? ""}`}
     >
       <DialogChrome titleId={titleId} onClose={onClose} {...chrome} />
     </dialog>

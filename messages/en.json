@@ -847,19 +847,72 @@
     }
   },
   "departmentModal": {
-    "createTitle": "New department",
-    "createDescription": "You can set up its public customer page afterwards.",
     "renameTitle": "Rename department",
     "name": "Name",
     "nameRequired": "Enter a name.",
     "nameTaken": "A department with this name already exists.",
-    "admins": "Department admins",
-    "adminsPlaceholder": "Search people…",
-    "adminsPreview": "Preview: admins picked here aren't saved yet. Assign them from the user's Manage panel.",
+    "saveError": "Couldn't save the department. Try again.",
+    "cancel": "Cancel",
+    "rename": "Rename"
+  },
+  "departmentCreateModal": {
+    "title": "New department",
+    "description": "You can set up its public customer page afterwards.",
+    "name": "Name",
+    "nameRequired": "Enter a name.",
+    "nameTaken": "A department with this name already exists.",
+    "admin": "Department admin",
+    "adminPlaceholder": "Select a person…",
+    "descriptionLabel": "Description",
+    "descriptionHint": "Optional — helps Alveos route and answer",
+    "startFromTemplate": "Start from a template",
     "saveError": "Couldn't save the department. Try again.",
     "cancel": "Cancel",
     "create": "Create department",
-    "rename": "Rename"
+    "preview": {
+      "title": "What will be created",
+      "hint": "preview · all editable later",
+      "statuses": "Statuses",
+      "types": "Issue types",
+      "fields": "Custom fields",
+      "noFields": "None",
+      "alsoSet": "Also set",
+      "footnote": "The department doesn't keep its template. Statuses and fields can be renamed, archived or added at any time.",
+      "basedOn": "Based on {name}"
+    },
+    "templateCaption": "{count, plural, one {# member} other {# members}}",
+    "mockSetup": {
+      "statuses": [
+        "New",
+        "Working on it",
+        "Waiting for the customer",
+        "Fixed"
+      ],
+      "types": [
+        {
+          "name": "Customer request",
+          "detail": "requester, replies, SLA"
+        },
+        {
+          "name": "Internal question"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Product",
+          "kind": "select"
+        },
+        {
+          "name": "Serial number",
+          "kind": "text"
+        }
+      ],
+      "alsoSet": [
+        "SLA targets per priority",
+        "Auto-close after 7 days",
+        "Public page: off"
+      ]
+    }
   },
   "addDepartmentMembersModal": {
     "title": "Add members",
@@ -1302,17 +1355,11 @@
     }
   },
   "departmentCard": {
-    "members": "Department · {count, plural, one {# member} other {# members}}",
-    "open": "{count} open",
-    "health": {
-      "atRisk": "At risk",
-      "onTrack": "On track"
-    },
+    "open": "Open",
     "slaOnTime": "SLA on time",
     "percent": "{value}%",
     "noSla": "—",
     "breached": "Breached",
-    "needsTriage": "Needs triage",
     "admins": "Admins",
     "noAdmins": "No admins",
     "types": "Types",

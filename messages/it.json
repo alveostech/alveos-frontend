@@ -847,19 +847,72 @@
     }
   },
   "departmentModal": {
-    "createTitle": "Nuovo reparto",
-    "createDescription": "Potrai configurare la sua pagina pubblica per i clienti in seguito.",
     "renameTitle": "Rinomina reparto",
     "name": "Nome",
     "nameRequired": "Inserisci un nome.",
     "nameTaken": "Esiste già un reparto con questo nome.",
-    "admins": "Admin del reparto",
-    "adminsPlaceholder": "Cerca persone…",
-    "adminsPreview": "Anteprima: gli admin scelti qui non vengono ancora salvati. Assegnali da \"Gestisci\" sull'utente.",
+    "saveError": "Impossibile salvare il reparto. Riprova.",
+    "cancel": "Annulla",
+    "rename": "Rinomina"
+  },
+  "departmentCreateModal": {
+    "title": "Nuovo reparto",
+    "description": "Potrai configurare la sua pagina pubblica per i clienti in seguito.",
+    "name": "Nome",
+    "nameRequired": "Inserisci un nome.",
+    "nameTaken": "Esiste già un reparto con questo nome.",
+    "admin": "Admin del reparto",
+    "adminPlaceholder": "Scegli una persona…",
+    "descriptionLabel": "Descrizione",
+    "descriptionHint": "Facoltativa. Aiuta Alveos a smistare e rispondere.",
+    "startFromTemplate": "Parti da un modello",
     "saveError": "Impossibile salvare il reparto. Riprova.",
     "cancel": "Annulla",
     "create": "Crea reparto",
-    "rename": "Rinomina"
+    "preview": {
+      "title": "Cosa verrà creato",
+      "hint": "anteprima · tutto modificabile in seguito",
+      "statuses": "Stati",
+      "types": "Tipi di richiesta",
+      "fields": "Campi personalizzati",
+      "noFields": "Nessuno",
+      "alsoSet": "Impostato anche",
+      "footnote": "Il reparto non conserva il modello. Stati e campi si possono rinominare, archiviare o aggiungere in qualsiasi momento.",
+      "basedOn": "Basato su {name}"
+    },
+    "templateCaption": "{count, plural, one {# membro} other {# membri}}",
+    "mockSetup": {
+      "statuses": [
+        "Nuova",
+        "In lavorazione",
+        "In attesa del cliente",
+        "Risolta"
+      ],
+      "types": [
+        {
+          "name": "Richiesta cliente",
+          "detail": "richiedente, risposte, SLA"
+        },
+        {
+          "name": "Domanda interna"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Prodotto",
+          "kind": "selezione"
+        },
+        {
+          "name": "Numero di serie",
+          "kind": "testo"
+        }
+      ],
+      "alsoSet": [
+        "SLA per priorità",
+        "Chiusura automatica dopo 7 giorni",
+        "Pagina pubblica: disattivata"
+      ]
+    }
   },
   "addDepartmentMembersModal": {
     "title": "Aggiungi membri",
@@ -1302,17 +1355,11 @@
     }
   },
   "departmentCard": {
-    "members": "Reparto · {count, plural, one {# membro} other {# membri}}",
-    "open": "{count} aperte",
-    "health": {
-      "atRisk": "A rischio",
-      "onTrack": "In linea"
-    },
+    "open": "Aperte",
     "slaOnTime": "SLA rispettato",
     "percent": "{value}%",
     "noSla": "—",
     "breached": "SLA superato",
-    "needsTriage": "Da smistare",
     "admins": "Amministratori",
     "noAdmins": "Nessun amministratore",
     "types": "Tipi",

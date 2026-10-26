@@ -16,6 +16,7 @@ import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Menu } from "@/app/_components/menu/Menu"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { DepartmentModal } from "@/app/_components/department-modal/DepartmentModal"
+import { DepartmentCreateModal } from "@/app/_components/department-create-modal/DepartmentCreateModal"
 import type { DepartmentSummarySchema } from "@/sdk/api"
 import { useOrganizationSummary } from "../_summary/summary-context"
 
@@ -36,8 +37,9 @@ const OrganizationDepartmentsPage = () => {
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   // Dialog contents are kept apart from their open flags, so they survive the exit animation.
-  const [editedDepartment, setEditedDepartment] = useState<DepartmentSummarySchema | null>(null)
-  const [departmentModalOpen, setDepartmentModalOpen] = useState(false)
+  const [renamedDepartment, setRenamedDepartment] = useState<DepartmentSummarySchema | null>(null)
+  const [renameModalOpen, setRenameModalOpen] = useState(false)
+  const [createModalOpen, setCreateModalOpen] = useState(false)
   const [deletedDepartment, setDeletedDepartment] = useState<DepartmentSummarySchema | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deleting, setDeleting] = useState(false)
@@ -91,9 +93,9 @@ const OrganizationDepartmentsPage = () => {
     refreshSummary()
   }
 
-  const openDepartmentModal = (department: DepartmentSummarySchema | null) => {
-    setEditedDepartment(department)
-    setDepartmentModalOpen(true)
+  const openRenameModal = (department: DepartmentSummarySchema) => {
+    setRenamedDepartment(department)
+    setRenameModalOpen(true)
   }
 
   const openDelete = (department: DepartmentSummarySchema) => {
@@ -137,7 +139,7 @@ const OrganizationDepartmentsPage = () => {
       }}
       items={[
         { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(departmentHref(department.id)) },
-        { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openDepartmentModal(department) },
+        { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openRenameModal(department) },
         { id: "public-page", label: t("actions.publicPage"), icon: Globe, onSelect: () => router.push(`${departmentHref(department.id)}/public-page`) },
         { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(department) },
       ]}
@@ -167,7 +169,7 @@ const OrganizationDepartmentsPage = () => {
           onChange={setSearch}
           className="w-72"
         />
-        <Button size="sm" icon={Plus} onClick={() => openDepartmentModal(null)} className="ml-auto">
+        <Button size="sm" icon={Plus} onClick={() => setCreateModalOpen(true)} className="ml-auto">
           {t("newDepartment")}
         </Button>
       </div>
@@ -185,7 +187,6 @@ const OrganizationDepartmentsPage = () => {
               departmentId={department.id}
               name={department.name}
               href={departmentHref(department.id)}
-              memberCount={department.memberCount}
               adminNames={department.admins.map(({ name }) => name)}
               createdAt={department.creationTimestamp}
               action={actionsMenu(department)}
@@ -223,16 +224,27 @@ const OrganizationDepartmentsPage = () => {
         </div>
       )}
       {activeOrganizationId !== null && (
-        <DepartmentModal
-          open={departmentModalOpen}
-          onClose={() => setDepartmentModalOpen(false)}
-          organizationId={activeOrganizationId}
-          department={editedDepartment}
-          onSaved={() => {
-            setDepartmentModalOpen(false)
-            reload()
-          }}
-        />
+        <>
+          <DepartmentCreateModal
+            open={createModalOpen}
+            onClose={() => setCreateModalOpen(false)}
+            organizationId={activeOrganizationId}
+            departments={departments}
+            onSaved={() => {
+              setCreateModalOpen(false)
+              reload()
+            }}
+          />
+          <DepartmentModal
+            open={renameModalOpen}
+            onClose={() => setRenameModalOpen(false)}
+            department={renamedDepartment}
+            onSaved={() => {
+              setRenameModalOpen(false)
+              reload()
+            }}
+          />
+        </>
       )}
       <ConfirmModal
         open={deleteOpen}
