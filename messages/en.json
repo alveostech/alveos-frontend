@@ -1354,6 +1354,44 @@
       "empty": "Empty"
     }
   },
+  "projectCreateModal": {
+    "title": "New project",
+    "name": "Name",
+    "nameRequired": "Enter a name.",
+    "descriptionOptional": "Description · optional",
+    "leadDepartment": "Lead department",
+    "leadPlaceholder": "Select a department…",
+    "leadRequired": "Pick the lead department.",
+    "leadLocked": "The lead department can't change later.",
+    "start": "Start",
+    "endOptional": "End · optional",
+    "endBeforeStart": "The end can't be before the start.",
+    "members": "Members · from any department, one by one",
+    "addPeople": "Add people…",
+    "addDepartment": "Add whole department",
+    "you": "you",
+    "wholeDepartment": "Whole department · {count, plural, one {# person} other {# people}}",
+    "removeMember": "Remove {name}",
+    "roles": {
+      "LEAD": {
+        "name": "Lead",
+        "description": "manages members and settings"
+      },
+      "MEMBER": {
+        "name": "Member",
+        "description": "creates and edits issues"
+      },
+      "VIEWER": {
+        "name": "Viewer",
+        "description": "reads and comments"
+      }
+    },
+    "visibility": "Issues in this project are visible only to its <strong>{members, plural, one {# member} other {# members}}</strong>, plus {department} admins and org admins. Being in {department} isn't enough: other {department} members won't see them.",
+    "leadFallback": "the lead department",
+    "startsEmpty": "Starts empty · move issues in or create them from the project",
+    "cancel": "Cancel",
+    "create": "Create project"
+  },
   "departmentCard": {
     "open": "Open",
     "slaOnTime": "SLA on time",

@@ -1354,6 +1354,44 @@
       "empty": "Gol"
     }
   },
+  "projectCreateModal": {
+    "title": "Proiect nou",
+    "name": "Nume",
+    "nameRequired": "Introdu un nume.",
+    "descriptionOptional": "Descriere · opțională",
+    "leadDepartment": "Departament coordonator",
+    "leadPlaceholder": "Alege un departament…",
+    "leadRequired": "Alege departamentul coordonator.",
+    "leadLocked": "Departamentul coordonator nu mai poate fi schimbat ulterior.",
+    "start": "Început",
+    "endOptional": "Sfârșit · opțional",
+    "endBeforeStart": "Sfârșitul nu poate fi înaintea începutului.",
+    "members": "Membri · din orice departament, pe rând",
+    "addPeople": "Adaugă persoane…",
+    "addDepartment": "Adaugă tot departamentul",
+    "you": "tu",
+    "wholeDepartment": "Tot departamentul · {count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
+    "removeMember": "Elimină {name}",
+    "roles": {
+      "LEAD": {
+        "name": "Lead",
+        "description": "gestionează membrii și setările"
+      },
+      "MEMBER": {
+        "name": "Membru",
+        "description": "creează și editează issue-uri"
+      },
+      "VIEWER": {
+        "name": "Observator",
+        "description": "citește și comentează"
+      }
+    },
+    "visibility": "Issue-urile din acest proiect sunt vizibile doar pentru <strong>{members, plural, one {# membru} few {# membri} other {# de membri}}</strong>, plus adminii din {department} și adminii organizației. Să fii în {department} nu e suficient: ceilalți membri din {department} nu le vor vedea.",
+    "leadFallback": "departamentul coordonator",
+    "startsEmpty": "Pornește gol · mută issue-uri aici sau creează-le din proiect",
+    "cancel": "Anulează",
+    "create": "Creează proiectul"
+  },
   "departmentCard": {
     "open": "Deschise",
     "slaOnTime": "SLA respectat",

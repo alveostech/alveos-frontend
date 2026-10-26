@@ -17,6 +17,7 @@ import {
   Plus,
 } from "lucide-react"
 import { Button } from "@/app/_components/button/Button"
+import { DateInput } from "@/app/_components/input/DateInput"
 import { Input } from "@/app/_components/input/Input"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { Checkbox } from "@/app/_components/input/Checkbox"
@@ -153,6 +154,7 @@ export const UIKitGallery = () => {
   const [radioValue, setRadioValue] = useState("a")
   const [organizationId, setOrganizationId] = useState(1)
   const [searchValue, setSearchValue] = useState("")
+  const [dateValue, setDateValue] = useState("2026-11-02")
   const [queueTab, setQueueTab] = useState("open")
   const [recentTab, setRecentTab] = useState("all")
   const [markdownValue, setMarkdownValue] = useState(
@@ -251,6 +253,15 @@ export const UIKitGallery = () => {
           <Input id="input-inline" variant="inline" size="sm" label="Inline" defaultValue="12 laptops for the new support hires" />
           <Input id="input-inline-empty" variant="inline" size="sm" label="Inline, empty" placeholder="Add a task and press Enter" />
           <Input id="input-inline-error" variant="inline" size="sm" label="Inline with error" error="Enter a number." defaultValue="abc" />
+        </div>
+      </Section>
+
+      <Section title="Date input">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <DateInput id="date-default" label="Default" value={dateValue} onChange={setDateValue} />
+          <DateInput id="date-empty" label="Empty" value="" onChange={() => undefined} />
+          <DateInput id="date-error" label="With error" error="The end can't be before the start." value={dateValue} onChange={setDateValue} />
+          <DateInput id="date-disabled" label="Disabled" disabled value={dateValue} onChange={setDateValue} />
         </div>
       </Section>
 
