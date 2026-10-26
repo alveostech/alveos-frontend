@@ -387,30 +387,160 @@
     "tabs": {
       "departments": "Departamente",
       "projects": "Proiecte",
-      "users": "Utilizatori"
+      "users": "Utilizatori",
+      "settings": "Setări"
     },
     "contextLink": {
       "label": "Contextul organizației",
       "hint": "Documente pe care le folosește asistentul AI al fiecărui departament, gestionate în baza de cunoștințe."
     },
     "settings": {
+      "nav": {
+        "label": "Secțiunile setărilor",
+        "general": "General",
+        "accessRoles": "Acces și roluri"
+      },
       "general": {
-        "title": "General",
-        "description": "Cum apare organizația ta în Alveos.",
-        "name": "Numele organizației",
-        "language": "Limba implicită",
-        "languageCaption": "Limba pe care organizația ta o folosește implicit."
+        "description": "Cum arată și cum funcționează {name} pentru toți.",
+        "organization": {
+          "title": "Organizație",
+          "name": {
+            "label": "Nume",
+            "description": "Afișat în bara laterală, în emailuri și pe paginile publice."
+          },
+          "logo": {
+            "label": "Logo",
+            "description": "Imagine pătrată, de cel puțin 128 px.",
+            "change": "Schimbă",
+            "remove": "Elimină",
+            "previewAlt": "Previzualizare logo"
+          },
+          "address": {
+            "label": "Adresă",
+            "description": "Unde se autentifică oamenii. Paginile publice ale departamentelor se află sub ea."
+          }
+        },
+        "region": {
+          "title": "Limbă și regiune",
+          "meta": "Valori implicite · fiecare persoană le poate schimba",
+          "language": {
+            "label": "Limbă",
+            "description": "Interfață, emailuri și răspunsurile Alveos. Alveos răspunde în continuare clienților în limba lor."
+          },
+          "timeZone": {
+            "label": "Fus orar",
+            "description": "Folosit pentru termene, rapoarte și rezumatul săptămânal."
+          },
+          "dateFormat": {
+            "label": "Format dată și începutul săptămânii",
+            "description": "Cum se scriu datele și în ce zi începe săptămâna."
+          },
+          "weekStart": {
+            "monday": "Luni",
+            "sunday": "Duminică",
+            "saturday": "Sâmbătă"
+          }
+        },
+        "issues": {
+          "title": "Tichete",
+          "meta": "La fel în fiecare departament",
+          "idPrefix": {
+            "label": "Prefix ID tichet",
+            "description": "Fiecare tichet primește un număr: {example}. Schimbarea lui păstrează valabile linkurile vechi."
+          },
+          "sla": {
+            "label": "Ceas SLA",
+            "description": "Cum se numără timpul pentru țintele SLA, care se stabilesc pe departament.",
+            "options": {
+              "always": "24/7 · în pauză în Așteptare",
+              "business": "Program de lucru · în pauză în Așteptare",
+              "alwaysRunning": "24/7 · fără pauză"
+            }
+          }
+        }
       },
-      "logo": {
-        "title": "Logo",
-        "description": "Apare pe paginile publice ale departamentelor tale.",
-        "upload": "Încarcă logo",
-        "replace": "Înlocuiește",
-        "remove": "Elimină",
-        "previewAlt": "Previzualizarea logoului"
-      },
-      "comingSoon": "Salvarea setărilor organizației vine în curând.",
-      "save": "Salvează modificările"
+      "comingSoon": "Salvarea setărilor organizației va fi disponibilă în curând.",
+      "save": "Salvează modificările",
+      "access": {
+        "description": "Reguli pentru întreaga organizație · fiecare modificare ajunge în jurnalul de audit.",
+        "projects": {
+          "title": "Proiecte",
+          "meta": "Se aplică fiecărui proiect",
+          "creator": {
+            "label": "Cine poate crea proiecte",
+            "description": "Departamentul coordonator este departamentul celui care creează proiectul și nu mai poate fi schimbat.",
+            "options": {
+              "departmentAdmins": "Admini de departament și admini ai organizației",
+              "orgAdmins": "Doar adminii organizației",
+              "everyone": "Toată lumea"
+            }
+          },
+          "defaultRole": {
+            "label": "Rolul implicit al membrilor noi",
+            "description": "Coordonatorul gestionează membrii · Membrul editează tichete · Observatorul citește și comentează.",
+            "options": {
+              "lead": "Coordonator",
+              "member": "Membru",
+              "viewer": "Observator"
+            }
+          },
+          "wholeDepartment": {
+            "label": "Permite „Adaugă tot departamentul”",
+            "description": "Adaugă, pe rând, persoanele care sunt azi în acel departament. Cei care se alătură mai târziu nu sunt adăugați."
+          },
+          "otherAdmins": {
+            "label": "Adminii altor departamente văd proiectul",
+            "description": "Când oamenii lor sunt membri. Dezactivat: îl văd doar adminii departamentului coordonator și adminii organizației."
+          }
+        },
+        "people": {
+          "title": "Persoane și departamente",
+          "meta": "Un departament pe persoană",
+          "departmentChange": {
+            "label": "Când cineva schimbă departamentul",
+            "description": "Nu mai vede tichetele vechiului departament.",
+            "options": {
+              "keepNotify": "Rămâne în proiecte și se anunță coordonatorii",
+              "remove": "Este scos din proiecte"
+            }
+          },
+          "deactivation": {
+            "label": "Când cineva este dezactivat",
+            "description": "Tichetele sale își păstrează istoricul. Se arhivează, nu se șterg.",
+            "options": {
+              "reassign": "Realocă tichetele deschise adminului departamentului",
+              "unassigned": "Lasă tichetele deschise nealocate"
+            }
+          },
+          "noDepartment": {
+            "label": "Persoane fără departament",
+            "description": "Persoane invitate înainte ca un admin să le plaseze.",
+            "options": {
+              "sharedOnly": "Văd doar tichetele partajate cu ele",
+              "nothing": "Nu văd nimic"
+            }
+          }
+        },
+        "sharing": {
+          "title": "Partajare",
+          "meta": "Fără aprobări",
+          "scope": {
+            "label": "Partajarea unui tichet în afara departamentului",
+            "description": "Persoana vede doar acel tichet, nu departamentul sau proiectul.",
+            "options": {
+              "anyone": "Oricine poate vedea tichetul",
+              "departmentAdmins": "Doar adminii de departament",
+              "nobody": "Nimeni"
+            }
+          },
+          "guests": {
+            "label": "Partajează cu persoane din afara {name}",
+            "description": "Invitați prin email, doar citire și comentarii."
+          }
+        },
+        "comingSoon": "Salvarea regulilor de acces va fi disponibilă în curând.",
+        "save": "Salvează modificările"
+      }
     },
     "users": {
       "empty": "Niciun utilizator deocamdată.",
@@ -419,17 +549,14 @@
       "addUser": "Adaugă utilizator",
       "toolbar": {
         "searchPlaceholder": "Caută după nume sau email…",
-        "roleFilterLabel": "Filtrează după rol",
-        "roleFilters": {
-          "all": "Toți",
-          "admins": "Admini",
-          "members": "Membri",
-          "blocked": "Blocați"
-        },
-        "allDepartments": "Toate departamentele"
+        "departmentPrefix": "Departament:",
+        "rolePrefix": "Rol:",
+        "any": "oricare"
       },
       "columns": {
-        "departments": "Departamente"
+        "person": "Persoană",
+        "departments": "Departamente",
+        "organizationRole": "Rol în organizație"
       },
       "allDepartments": "Toate (admin al organizației)",
       "noDepartments": "Niciun departament",
@@ -785,6 +912,22 @@
     "confirm": "Confirmă"
   },
   "manageUserDrawer": {
+    "contact": {
+      "email": "Email",
+      "phone": "Număr de mobil",
+      "phoneMissing": "Fără număr de mobil"
+    },
+    "summary": "{hasDepartments, select, yes {{departments} · {role} · din {date}} other {{role} · din {date}}}",
+    "sees": {
+      "title": "Ce vede {name}",
+      "admin": "<b>Tot</b> · admin al organizației",
+      "department": "Tichetele din <b>{name}</b> · departamentul propriu",
+      "openIssues": "{open} deschise din {total}",
+      "issues": "{count, plural, one {# tichet} few {# tichete} other {# de tichete}}",
+      "project": "<b>{name}</b> · {role}",
+      "shared": "<b>{count, plural, one {# tichet} few {# tichete} other {# de tichete}}</b> partajate din {department}",
+      "notMember": "<b>{names}</b> · nu este membru"
+    },
     "organizationRole": "Rol în organizație",
     "selfRoleHint": "Nu îți poți schimba propriul rol în organizație.",
     "departments": "Departamente",
