@@ -13,6 +13,10 @@ type RadioCardGroupProps<Value extends string> = {
   value?: Value
   onChange?: (value: Value) => void
   label?: ReactNode
+  /** Cards per row; omitted, they all sit in a single row. */
+  columns?: 2
+  /** Makes the group optional: clicking the checked card again calls this to clear the choice. */
+  onDeselect?: () => void
 }
 
 /**
@@ -25,10 +29,12 @@ export const RadioCardGroup = <Value extends string>({
   value,
   onChange,
   label,
+  columns,
+  onDeselect,
 }: RadioCardGroupProps<Value>) => (
   <fieldset className="flex flex-col gap-2">
     {label && <legend className="mb-2 text-sm font-medium text-black dark:text-zinc-50">{label}</legend>}
-    <div className="grid gap-2 sm:auto-cols-fr sm:grid-flow-col">
+    <div className={`grid gap-2 ${columns === 2 ? "sm:grid-cols-2" : "sm:auto-cols-fr sm:grid-flow-col"}`}>
       {items.map((item) => {
         const id = `${name}-${item.value}`
         return (
@@ -48,6 +54,12 @@ export const RadioCardGroup = <Value extends string>({
               value={item.value}
               checked={value === item.value}
               onChange={() => onChange?.(item.value)}
+              // a checked radio doesn't fire `change` when clicked again
+              onClick={() => {
+                if (value === item.value) {
+                  onDeselect?.()
+                }
+              }}
               disabled={item.disabled}
               className="mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-black/20 bg-white transition-[border-width,border-color] checked:border-[5px] checked:border-black focus-visible:outline-none disabled:cursor-not-allowed dark:border-white/30 dark:bg-black dark:checked:border-zinc-50"
             />

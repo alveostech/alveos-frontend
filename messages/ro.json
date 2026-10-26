@@ -847,19 +847,72 @@
     }
   },
   "departmentModal": {
-    "createTitle": "Departament nou",
-    "createDescription": "Poți configura pagina publică pentru clienți după aceea.",
     "renameTitle": "Redenumește departamentul",
     "name": "Nume",
     "nameRequired": "Introdu un nume.",
     "nameTaken": "Există deja un departament cu acest nume.",
-    "admins": "Admini de departament",
-    "adminsPlaceholder": "Caută persoane…",
-    "adminsPreview": "Previzualizare: adminii aleși aici nu sunt încă salvați. Atribuie-i din „Gestionează” la utilizator.",
+    "saveError": "Departamentul nu a putut fi salvat. Încearcă din nou.",
+    "cancel": "Anulează",
+    "rename": "Redenumește"
+  },
+  "departmentCreateModal": {
+    "title": "Departament nou",
+    "description": "Poți configura pagina publică pentru clienți după aceea.",
+    "name": "Nume",
+    "nameRequired": "Introdu un nume.",
+    "nameTaken": "Există deja un departament cu acest nume.",
+    "admin": "Admin de departament",
+    "adminPlaceholder": "Alege o persoană…",
+    "descriptionLabel": "Descriere",
+    "descriptionHint": "Opțional. Ajută Alveos să direcționeze și să răspundă.",
+    "startFromTemplate": "Pornește de la un șablon",
     "saveError": "Departamentul nu a putut fi salvat. Încearcă din nou.",
     "cancel": "Anulează",
     "create": "Creează departamentul",
-    "rename": "Redenumește"
+    "preview": {
+      "title": "Ce se va crea",
+      "hint": "previzualizare · totul poate fi modificat ulterior",
+      "statuses": "Statusuri",
+      "types": "Tipuri de solicitări",
+      "fields": "Câmpuri personalizate",
+      "noFields": "Niciunul",
+      "alsoSet": "Setat și",
+      "footnote": "Departamentul nu păstrează șablonul. Statusurile și câmpurile pot fi redenumite, arhivate sau adăugate oricând.",
+      "basedOn": "Pe baza departamentului {name}"
+    },
+    "templateCaption": "{count, plural, one {# membru} few {# membri} other {# de membri}}",
+    "mockSetup": {
+      "statuses": [
+        "Nou",
+        "În lucru",
+        "Așteaptă clientul",
+        "Rezolvat"
+      ],
+      "types": [
+        {
+          "name": "Solicitare client",
+          "detail": "solicitant, răspunsuri, SLA"
+        },
+        {
+          "name": "Întrebare internă"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Produs",
+          "kind": "selecție"
+        },
+        {
+          "name": "Număr de serie",
+          "kind": "text"
+        }
+      ],
+      "alsoSet": [
+        "Ținte SLA pe prioritate",
+        "Închidere automată după 7 zile",
+        "Pagină publică: dezactivată"
+      ]
+    }
   },
   "addDepartmentMembersModal": {
     "title": "Adaugă membri",
@@ -1302,17 +1355,11 @@
     }
   },
   "departmentCard": {
-    "members": "Departament · {count, plural, one {# membru} few {# membri} other {# de membri}}",
-    "open": "{count} deschise",
-    "health": {
-      "atRisk": "În pericol",
-      "onTrack": "Pe drumul bun"
-    },
+    "open": "Deschise",
     "slaOnTime": "SLA respectat",
     "percent": "{value}%",
     "noSla": "—",
     "breached": "Depășite",
-    "needsTriage": "De triat",
     "admins": "Administratori",
     "noAdmins": "Niciun administrator",
     "types": "Tipuri",

@@ -847,19 +847,72 @@
     }
   },
   "departmentModal": {
-    "createTitle": "Neue Abteilung",
-    "createDescription": "Die öffentliche Kundenseite kannst du danach einrichten.",
     "renameTitle": "Abteilung umbenennen",
     "name": "Name",
     "nameRequired": "Gib einen Namen ein.",
     "nameTaken": "Es gibt bereits eine Abteilung mit diesem Namen.",
-    "admins": "Abteilungs-Admins",
-    "adminsPlaceholder": "Personen suchen…",
-    "adminsPreview": "Vorschau: Die hier gewählten Admins werden noch nicht gespeichert. Weise sie über „Verwalten“ beim Benutzer zu.",
     "saveError": "Die Abteilung konnte nicht gespeichert werden. Versuch es noch einmal.",
     "cancel": "Abbrechen",
-    "create": "Abteilung erstellen",
     "rename": "Umbenennen"
+  },
+  "departmentCreateModal": {
+    "title": "Neue Abteilung",
+    "description": "Die öffentliche Kundenseite kannst du danach einrichten.",
+    "name": "Name",
+    "nameRequired": "Gib einen Namen ein.",
+    "nameTaken": "Eine Abteilung mit diesem Namen existiert bereits.",
+    "admin": "Abteilungs-Admin",
+    "adminPlaceholder": "Person auswählen…",
+    "descriptionLabel": "Beschreibung",
+    "descriptionHint": "Optional. Hilft Alveos beim Zuweisen und Antworten.",
+    "startFromTemplate": "Mit einer Vorlage starten",
+    "saveError": "Die Abteilung konnte nicht gespeichert werden. Versuche es erneut.",
+    "cancel": "Abbrechen",
+    "create": "Abteilung erstellen",
+    "preview": {
+      "title": "Was erstellt wird",
+      "hint": "Vorschau · später alles änderbar",
+      "statuses": "Status",
+      "types": "Anfragetypen",
+      "fields": "Benutzerdefinierte Felder",
+      "noFields": "Keine",
+      "alsoSet": "Außerdem festgelegt",
+      "footnote": "Die Abteilung behält ihre Vorlage nicht. Status und Felder lassen sich jederzeit umbenennen, archivieren oder hinzufügen.",
+      "basedOn": "Basierend auf {name}"
+    },
+    "templateCaption": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+    "mockSetup": {
+      "statuses": [
+        "Neu",
+        "In Bearbeitung",
+        "Wartet auf den Kunden",
+        "Behoben"
+      ],
+      "types": [
+        {
+          "name": "Kundenanfrage",
+          "detail": "Anfragender, Antworten, SLA"
+        },
+        {
+          "name": "Interne Frage"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Produkt",
+          "kind": "Auswahl"
+        },
+        {
+          "name": "Seriennummer",
+          "kind": "Text"
+        }
+      ],
+      "alsoSet": [
+        "SLA-Ziele je Priorität",
+        "Automatisch schließen nach 7 Tagen",
+        "Öffentliche Seite: aus"
+      ]
+    }
   },
   "addDepartmentMembersModal": {
     "title": "Mitglieder hinzufügen",
@@ -1302,17 +1355,11 @@
     }
   },
   "departmentCard": {
-    "members": "Abteilung · {count, plural, one {# Mitglied} other {# Mitglieder}}",
-    "open": "{count} offen",
-    "health": {
-      "atRisk": "Gefährdet",
-      "onTrack": "Im Plan"
-    },
+    "open": "Offen",
     "slaOnTime": "SLA eingehalten",
     "percent": "{value} %",
     "noSla": "—",
     "breached": "Überschritten",
-    "needsTriage": "Zu sichten",
     "admins": "Admins",
     "noAdmins": "Keine Admins",
     "types": "Typen",
