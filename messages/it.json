@@ -1354,6 +1354,44 @@
       "empty": "Vuoto"
     }
   },
+  "projectCreateModal": {
+    "title": "Nuovo progetto",
+    "name": "Nome",
+    "nameRequired": "Inserisci un nome.",
+    "descriptionOptional": "Descrizione · facoltativa",
+    "leadDepartment": "Department capofila",
+    "leadPlaceholder": "Scegli un department…",
+    "leadRequired": "Scegli il department capofila.",
+    "leadLocked": "Il department capofila non potrà cambiare in seguito.",
+    "start": "Inizio",
+    "endOptional": "Fine · facoltativa",
+    "endBeforeStart": "La fine non può essere prima dell'inizio.",
+    "members": "Membri · di qualsiasi department, uno alla volta",
+    "addPeople": "Aggiungi persone…",
+    "addDepartment": "Aggiungi un intero department",
+    "you": "tu",
+    "wholeDepartment": "Intero department · {count, plural, one {# persona} other {# persone}}",
+    "removeMember": "Rimuovi {name}",
+    "roles": {
+      "LEAD": {
+        "name": "Lead",
+        "description": "gestisce membri e impostazioni"
+      },
+      "MEMBER": {
+        "name": "Membro",
+        "description": "crea e modifica le issue"
+      },
+      "VIEWER": {
+        "name": "Osservatore",
+        "description": "legge e commenta"
+      }
+    },
+    "visibility": "Le issue di questo progetto sono visibili solo ai suoi <strong>{members, plural, one {# membro} other {# membri}}</strong>, più gli admin di {department} e gli admin dell'organizzazione. Far parte di {department} non basta: gli altri membri di {department} non le vedranno.",
+    "leadFallback": "il department capofila",
+    "startsEmpty": "Parte vuoto · sposta le issue qui o creale dal progetto",
+    "cancel": "Annulla",
+    "create": "Crea progetto"
+  },
   "departmentCard": {
     "open": "Aperte",
     "slaOnTime": "SLA rispettato",

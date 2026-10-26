@@ -1,0 +1,305 @@
+"use client"
+
+import { useState, type FormEvent } from "react"
+import { Lock, Users, X } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { Avatar } from "@/app/_components/avatar/Avatar"
+import { Button } from "@/app/_components/button/Button"
+import { Callout } from "@/app/_components/callout/Callout"
+import { Chip } from "@/app/_components/chip/Chip"
+import { Modal } from "@/app/_components/dialog/Modal"
+import { DateInput } from "@/app/_components/input/DateInput"
+import { Input } from "@/app/_components/input/Input"
+import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
+import { Select } from "@/app/_components/input/Select"
+import { Textarea } from "@/app/_components/input/Textarea"
+import { Menu } from "@/app/_components/menu/Menu"
+import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
+import type { OrganizationPerson } from "@/app/_hooks/use-organization-people"
+
+const FORM_ID = "project-create-form"
+
+const PROJECT_ROLES = ["LEAD", "MEMBER", "VIEWER"] as const
+type ProjectRole = (typeof PROJECT_ROLES)[number]
+
+type ProjectMember = { id: number, role: ProjectRole }
+
+// A whole department can't have a lead: that's one person.
+const DEPARTMENT_ROLES = ["MEMBER", "VIEWER"] as const
+type DepartmentRole = (typeof DEPARTMENT_ROLES)[number]
+
+/** A department added as a whole: whoever belongs to it (now or later) is notified and gets the role. */
+type ProjectDepartment = { id: number, role: DepartmentRole }
+
+/** Today as a local YYYY-MM-DD date. */
+const todayKey = () => {
+  const now = new Date()
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
+}
+
+type ProjectCreateModalProps = {
+  open: boolean
+  onClose: () => void
+  /** The organization's departments: the lead is picked among them. Loaded by the parent before the modal opens. */
+  departments: DepartmentOption[]
+  /** The organization's members, offered as project members. Loaded by the parent before the modal opens. */
+  people: OrganizationPerson[]
+  /** The person creating the project: added as its lead. */
+  currentUserId: number | null
+}
+
+/**
+ * Creates a project: name, lead department (fixed once created), dates and members with a
+ * role each. UI-only for now — the API has no projects yet, so submitting just closes it.
+ */
+export const ProjectCreateModal = ({ open, onClose, departments, people, currentUserId }: ProjectCreateModalProps) => {
+  const t = useTranslations("projectCreateModal")
+  const [name, setName] = useState("")
+  const [description, setDescription] = useState("")
+  const [leadId, setLeadId] = useState<string | undefined>(undefined)
+  const [start, setStart] = useState(todayKey)
+  const [end, setEnd] = useState("")
+  const [members, setMembers] = useState<ProjectMember[]>([])
+  const [addedDepartments, setAddedDepartments] = useState<ProjectDepartment[]>([])
+  const [showErrors, setShowErrors] = useState(false)
+
+  // Reset the form on each opening (the modal stays mounted between openings).
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) {
+      setName("")
+      setDescription("")
+      setLeadId(undefined)
+      setStart(todayKey())
+      setEnd("")
+      setMembers(people.some(({ id }) => id === currentUserId) && currentUserId !== null ? [{ id: currentUserId, role: "LEAD" }] : [])
+      setAddedDepartments([])
+      setShowErrors(false)
+    }
+  }
+
+  const leadDepartment = departments.find(({ id }) => String(id) === leadId)
+  const nameError = name.trim() === "" ? t("nameRequired") : null
+  const leadError = leadId === undefined ? t("leadRequired") : null
+  const endError = end !== "" && end < start ? t("endBeforeStart") : null
+
+  const addMembers = (ids: number[]) =>
+    setMembers((current) => [
+      ...current,
+      ...ids.filter((id) => !current.some((member) => member.id === id)).map((id) => ({ id, role: "MEMBER" as const })),
+    ])
+
+  const setRole = (id: number, role: ProjectRole) =>
+    setMembers((current) => current.map((member) => (member.id === id ? { ...member, role } : member)))
+
+  const removeMember = (id: number) => setMembers((current) => current.filter((member) => member.id !== id))
+
+  const addDepartment = (id: number) =>
+    setAddedDepartments((current) => (current.some((department) => department.id === id) ? current : [...current, { id, role: "MEMBER" }]))
+
+  const setDepartmentRole = (id: number, role: DepartmentRole) =>
+    setAddedDepartments((current) => current.map((department) => (department.id === id ? { ...department, role } : department)))
+
+  const removeDepartment = (id: number) => setAddedDepartments((current) => current.filter((department) => department.id !== id))
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    if (nameError || leadError || endError) {
+      setShowErrors(true)
+      return
+    }
+    onClose()
+  }
+
+  const memberRows = members.flatMap((member) => {
+    const person = people.find(({ id }) => id === member.id)
+    return person ? [{ ...member, person }] : []
+  })
+
+  const departmentRows = addedDepartments.flatMap((added) => {
+    const department = departments.find(({ id }) => id === added.id)
+    return department
+      ? [{ ...added, department, size: people.filter(({ departments: own }) => own.some(({ id }) => id === added.id)).length }]
+      : []
+  })
+
+  // Everyone who'll see the project's issues: the people picked one by one, plus each added department's.
+  const visibleCount = new Set([
+    ...memberRows.map(({ id }) => id),
+    ...people
+      .filter(({ departments: own }) => own.some(({ id }) => addedDepartments.some((added) => added.id === id)))
+      .map(({ id }) => id),
+  ]).size
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      size="lg"
+      title={t("title")}
+      footer={
+        <>
+          <span className="mr-auto self-center text-xs text-zinc-500 dark:text-zinc-400">{t("startsEmpty")}</span>
+          <Button variant="secondary" onClick={onClose}>
+            {t("cancel")}
+          </Button>
+          <Button type="submit" form={FORM_ID}>
+            {t("create")}
+          </Button>
+        </>
+      }
+    >
+      <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <Input
+          id="project-create-name"
+          label={t("name")}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          error={showErrors && nameError}
+          autoComplete="off"
+        />
+
+        <Textarea
+          id="project-create-description"
+          label={t("descriptionOptional")}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+          rows={3}
+        />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <Select
+            id="project-create-lead"
+            label={t("leadDepartment")}
+            placeholder={t("leadPlaceholder")}
+            options={departments.map(({ id, name: departmentName }) => ({ value: String(id), label: departmentName }))}
+            value={leadId}
+            onChange={setLeadId}
+            error={showErrors && leadError}
+          />
+          <DateInput id="project-create-start" label={t("start")} value={start} onChange={setStart} />
+          <DateInput
+            id="project-create-end"
+            label={t("endOptional")}
+            value={end}
+            min={start}
+            onChange={setEnd}
+            error={showErrors && endError}
+          />
+        </div>
+        <p className="-mt-3 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <Lock aria-hidden size={12} />
+          {t("leadLocked")}
+        </p>
+
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-medium text-black dark:text-zinc-50">{t("members")}</p>
+          <div className="flex items-start gap-2">
+            <div className="flex-1">
+              {/* each pick is added to the list below, so the field itself stays empty */}
+              <MultiSelectSearchable
+                id="project-create-people"
+                placeholder={t("addPeople")}
+                options={people
+                  .filter(({ id }) => !members.some((member) => member.id === id))
+                  .map(({ id, name: personName, email }) => ({ value: String(id), label: personName, subtitle: email }))}
+                values={[]}
+                onChange={(values) => addMembers(values.map(Number))}
+              />
+            </div>
+            <Menu
+              id="project-create-add-department"
+              align="end"
+              items={departments.map((department) => ({
+                id: String(department.id),
+                label: department.name,
+                disabled: addedDepartments.some(({ id }) => id === department.id),
+                onSelect: () => addDepartment(department.id),
+              }))}
+              trigger={{ variant: "secondary", icon: Users, children: t("addDepartment") }}
+            />
+          </div>
+
+          <ul className="flex flex-col gap-2">
+            {departmentRows.map(({ id, role, department, size }) => (
+              <li
+                key={`department-${id}`}
+                className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
+              >
+                <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                  <Users size={14} />
+                </span>
+                <span className="text-sm font-medium text-black dark:text-zinc-50">{department.name}</span>
+                <span className="text-xs text-zinc-500">{t("wholeDepartment", { count: size })}</span>
+                <div className="ml-auto w-32">
+                  <Select
+                    id={`project-create-department-role-${id}`}
+                    size="sm"
+                    value={role}
+                    onChange={(value) => setDepartmentRole(id, value as DepartmentRole)}
+                    options={DEPARTMENT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
+                  />
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  square
+                  icon={X}
+                  aria-label={t("removeMember", { name: department.name })}
+                  onClick={() => removeDepartment(id)}
+                />
+              </li>
+            ))}
+            {memberRows.map(({ id, role, person }) => (
+              <li
+                key={id}
+                className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
+              >
+                <Avatar name={person.name} color={person.avatarColor} size="md" decorative />
+                <span className="text-sm font-medium text-black dark:text-zinc-50">{person.name}</span>
+                {id === currentUserId && <span className="text-xs text-zinc-500">{t("you")}</span>}
+                {person.departments[0] && <Chip>{person.departments[0].name}</Chip>}
+                <div className="ml-auto w-32">
+                  <Select
+                    id={`project-create-role-${id}`}
+                    size="sm"
+                    value={role}
+                    onChange={(value) => setRole(id, value as ProjectRole)}
+                    options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
+                  />
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  square
+                  icon={X}
+                  disabled={id === currentUserId}
+                  aria-label={t("removeMember", { name: person.name })}
+                  onClick={() => removeMember(id)}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {PROJECT_ROLES.map((value) => (
+            <div key={value} className="rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]">
+              <dt className="text-sm font-semibold text-black dark:text-zinc-50">{t(`roles.${value}.name`)}</dt>
+              <dd className="text-xs text-zinc-500 dark:text-zinc-400">{t(`roles.${value}.description`)}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <Callout tone="accent">
+          {t.rich("visibility", {
+            members: visibleCount,
+            department: leadDepartment?.name ?? t("leadFallback"),
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
+        </Callout>
+      </form>
+    </Modal>
+  )
+}

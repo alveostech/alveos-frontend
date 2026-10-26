@@ -1354,6 +1354,44 @@
       "empty": "Leer"
     }
   },
+  "projectCreateModal": {
+    "title": "Neues Projekt",
+    "name": "Name",
+    "nameRequired": "Gib einen Namen ein.",
+    "descriptionOptional": "Beschreibung · optional",
+    "leadDepartment": "Federführende Abteilung",
+    "leadPlaceholder": "Abteilung auswählen…",
+    "leadRequired": "Wähle die federführende Abteilung.",
+    "leadLocked": "Die federführende Abteilung lässt sich später nicht ändern.",
+    "start": "Start",
+    "endOptional": "Ende · optional",
+    "endBeforeStart": "Das Ende darf nicht vor dem Start liegen.",
+    "members": "Mitglieder · aus jeder Abteilung, einzeln",
+    "addPeople": "Personen hinzufügen…",
+    "addDepartment": "Ganze Abteilung hinzufügen",
+    "you": "du",
+    "wholeDepartment": "Ganze Abteilung · {count, plural, one {# Person} other {# Personen}}",
+    "removeMember": "{name} entfernen",
+    "roles": {
+      "LEAD": {
+        "name": "Lead",
+        "description": "verwaltet Mitglieder und Einstellungen"
+      },
+      "MEMBER": {
+        "name": "Mitglied",
+        "description": "erstellt und bearbeitet Issues"
+      },
+      "VIEWER": {
+        "name": "Betrachter",
+        "description": "liest und kommentiert"
+      }
+    },
+    "visibility": "Issues in diesem Projekt sind nur für seine <strong>{members, plural, one {# Mitglied} other {# Mitglieder}}</strong> sichtbar, plus die Admins von {department} und die Organisations-Admins. Zu {department} zu gehören reicht nicht: Andere Mitglieder von {department} sehen sie nicht.",
+    "leadFallback": "die federführende Abteilung",
+    "startsEmpty": "Startet leer · Issues verschieben oder im Projekt erstellen",
+    "cancel": "Abbrechen",
+    "create": "Projekt erstellen"
+  },
   "departmentCard": {
     "open": "Offen",
     "slaOnTime": "SLA eingehalten",
