@@ -7,8 +7,12 @@ import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useIssuesViewQueryState } from "@/app/_hooks/use-issues-view-query-state"
+import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
+import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import type { DepartmentSchema } from "@/sdk/api"
 import type { OrganizationMembership } from "@/app/_types/session"
 import { DepartmentProvider } from "./department-context"
@@ -48,6 +52,8 @@ const DepartmentLayout = ({
   const router = useRouter()
   const pathname = usePathname()
   const { loading: sessionLoading, memberships } = useSession()
+  const [{ layout: issuesLayout }] = useIssuesViewQueryState()
+  const { statuses } = useDepartmentStatuses(targetDepartmentId)
 
   const [loadingDepartment, setLoadingDepartment] = useState(true)
   const [denied, setDenied] = useState(false)
@@ -155,50 +161,65 @@ const DepartmentLayout = ({
   const onIssuesTab = tabs.some((tab) => tab.labelKey === "issues" && tab.href === pathname)
 
   return (
-    <DashboardPage
-      title={department.name}
-      breadcrumbItems={breadcrumbItems}
-      fillViewport={onIssuesTab}
-      headerBottom={
-        <nav className="mt-4 -mb-px flex gap-1">
-          {tabs.map((tab) => {
-            const active = pathname === tab.href
-            const count = tab.labelKey === "members" ? memberCount : null
-            return (
-              <Link
-                key={tab.href}
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2 border-b-2 px-3 py-2 text-sm ${
-                  active
-                    ? "border-black font-medium text-black dark:border-white dark:text-zinc-50"
-                    : "border-transparent text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-                }`}
-              >
-                {t(`tabs.${tab.labelKey}`)}
-                {count !== null && (
-                  <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
-                    {format.number(count)}
-                  </span>
-                )}
-              </Link>
-            )
-          })}
-        </nav>
-      }
-    >
-      <DepartmentProvider
-        value={{
-          department,
-          membership,
-          memberCount,
-          refreshMemberCount: () => setMemberCountKey((key) => key + 1),
-          renameDepartment: (name) => setDepartment((current) => (current ? { ...current, name } : current)),
-        }}
+    // Shares "+ Filter"'s filters between the Issues tab and "Save view" in the header.
+    <IssueFiltersProvider>
+      <DashboardPage
+        title={department.name}
+        breadcrumbItems={breadcrumbItems}
+        fillViewport={onIssuesTab}
+        headerBottom={
+          <div className="mt-4 -mb-px flex items-center gap-4">
+            <nav className="flex min-w-0 gap-1 overflow-x-auto">
+              {tabs.map((tab) => {
+                const active = pathname === tab.href
+                const count = tab.labelKey === "members" ? memberCount : null
+                return (
+                  <Link
+                    key={tab.href}
+                    href={tab.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex shrink-0 items-center gap-2 border-b-2 px-3 py-2 text-sm ${
+                      active
+                        ? "border-black font-medium text-black dark:border-white dark:text-zinc-50"
+                        : "border-transparent text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+                    }`}
+                  >
+                    {t(`tabs.${tab.labelKey}`)}
+                    {count !== null && (
+                      <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                        {format.number(count)}
+                      </span>
+                    )}
+                  </Link>
+                )
+              })}
+            </nav>
+            {/* "Save view" for the Issues tab, on the right of the tabs. */}
+            {onIssuesTab && (
+              <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">
+                <SaveViewButton
+                  layout={issuesLayout}
+                  columns={statuses.map((status) => ({ id: String(status.id), label: status.name }))}
+                  audience={{ kind: "department", name: department.name }}
+                />
+              </div>
+            )}
+          </div>
+        }
       >
-        {children}
-      </DepartmentProvider>
-    </DashboardPage>
+        <DepartmentProvider
+          value={{
+            department,
+            membership,
+            memberCount,
+            refreshMemberCount: () => setMemberCountKey((key) => key + 1),
+            renameDepartment: (name) => setDepartment((current) => (current ? { ...current, name } : current)),
+          }}
+        >
+          {children}
+        </DepartmentProvider>
+      </DashboardPage>
+    </IssueFiltersProvider>
   )
 }
 

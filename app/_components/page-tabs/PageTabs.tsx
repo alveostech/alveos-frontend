@@ -31,6 +31,8 @@ type PageTabsProps = {
   items: PageTabItem[]
   /** Labels the nav for screen readers, e.g. "Issue views". */
   label: string
+  /** Controls on the right of the tabs, e.g. a tab's layout switch. */
+  trailing?: ReactNode
   className?: string
 }
 
@@ -38,12 +40,12 @@ type PageTabsProps = {
  * Route-based tabs for a page header (`DashboardPage`'s `headerBottom`): each
  * tab is a link, active when the current path is its href or below it.
  */
-export const PageTabs = ({ items, label, className }: PageTabsProps) => {
+export const PageTabs = ({ items, label, trailing, className }: PageTabsProps) => {
   const pathname = usePathname()
   const format = useFormatter()
 
-  return (
-    <nav aria-label={label} className={`mt-4 -mb-px flex gap-1 overflow-x-auto ${className ?? ""}`}>
+  const nav = (
+    <nav aria-label={label} className={`flex gap-1 overflow-x-auto ${trailing ? "min-w-0" : `mt-4 -mb-px ${className ?? ""}`}`}>
       {items.map((item) => {
         const active = pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`))
         return (
@@ -78,5 +80,16 @@ export const PageTabs = ({ items, label, className }: PageTabsProps) => {
         )
       })}
     </nav>
+  )
+
+  if (!trailing) {
+    return nav
+  }
+
+  return (
+    <div className={`mt-4 -mb-px flex items-center gap-4 ${className ?? ""}`}>
+      {nav}
+      <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">{trailing}</div>
+    </div>
   )
 }

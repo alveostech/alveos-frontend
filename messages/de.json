@@ -662,17 +662,22 @@
         "members": "Mitglieder",
         "statuses": "Status",
         "issueTypes": "Problemtypen",
-        "customFields": "Benutzerdefinierte Felder"
+        "customFields": "Benutzerdefinierte Felder",
+        "note": "Nur Admins von {department} und Organisations-Admins sehen diese Einstellungen."
       },
       "general": {
         "title": "Allgemein",
-        "description": "Wie diese Abteilung in deiner Organisation erscheint.",
         "name": "Name der Abteilung",
+        "descriptionLabel": "Beschreibung",
+        "descriptionPlaceholder": "Was diese Abteilung macht, in ein oder zwei Sätzen",
+        "admins": "Abteilungs-Admins",
+        "changeAdmins": "In Mitglieder ändern",
         "nameRequired": "Gib einen Namen ein.",
         "nameTaken": "Es gibt bereits eine Abteilung mit diesem Namen.",
         "saveError": "Speichern fehlgeschlagen. Versuch es noch einmal.",
         "save": "Änderungen speichern",
-        "saved": "Gespeichert"
+        "saved": "Gespeichert",
+        "discard": "Verwerfen"
       },
       "logo": {
         "title": "Logo",
@@ -680,12 +685,28 @@
       },
       "closing": {
         "title": "Schließen",
-        "description": "Was mit Problemen passiert, wenn die Arbeit erledigt ist.",
         "autoClose": "Probleme automatisch schließen",
-        "reopenHint": "Probleme werden nach den unten angegebenen Tagen in einem Erledigt-Status ohne Antwort geschlossen. Antwortet der Kunde vorher, wird das Problem in seinem vorherigen Offen-Status wieder geöffnet.",
+        "rule": "Issues automatisch schließen nach <days></days> Tagen in einem Done-Status ohne Antwort",
         "days": "Tage ohne Antwort",
-        "daysUnit": "Tage",
-        "daysInvalid": "Gib eine ganze Zahl von Tagen zwischen 1 und {max} ein."
+        "daysInvalid": "Gib eine ganze Zahl von Tagen zwischen 1 und {max} ein.",
+        "reopenHint": "Antwortet die Kundschaft vorher, öffnet sich das Issue wieder in seinem vorherigen Open-Status."
+      },
+      "setup": {
+        "title": "Issue-Einrichtung",
+        "statuses": "Status",
+        "kindCount": {
+          "open": "{count} Open",
+          "waiting": "{count} Waiting",
+          "done": "{count} Done"
+        },
+        "issueTypes": "Issue-Typen",
+        "sla": "{count, plural, =0 {Noch kein SLA} one {SLA bei # Typ} other {SLA bei # Typen}}",
+        "customFields": "Benutzerdefinierte Felder",
+        "noFields": "Noch keine benutzerdefinierten Felder",
+        "archivedOptions": "{count, plural, one {# archivierte Option} other {# archivierte Optionen}}",
+        "publicPage": "Öffentliche Seite",
+        "notPublished": "Noch nicht veröffentlicht",
+        "publicPageHint": "Richte das Formular ein, mit dem Kund:innen Anfragen senden"
       },
       "danger": {
         "title": "Gefahrenbereich",
@@ -817,7 +838,9 @@
     "organizationKnowledgeHint": "Mit allen Abteilungen geteilt",
     "publicPage": {
       "status": {
-        "notPublished": "Nicht veröffentlicht"
+        "notPublished": "Nicht veröffentlicht",
+        "live": "Live",
+        "address": "{address} · Kund:innen melden sich an, um ihre Anfragen zu verfolgen"
       },
       "availability": {
         "title": "Verfügbarkeit",
@@ -847,6 +870,27 @@
         "attachments": "Anhänge erlauben",
         "attachmentsDescription": "Kunden können Dateien an ihr Ticket anhängen."
       },
+      "fields": {
+        "title": "Formularfelder",
+        "creates": "Erstellt ein <type></type>",
+        "noRequesterType": "Noch kein Issue-Typ hat eine Kundschaft: Aktiviere es für einen unter <link>Issue-Typen</link>.",
+        "triageNote": "{count, plural, one {{fields} ist für das Team Pflicht, hier aber optional oder nicht abgefragt: Anfragen ohne dieses Feld landen in Needs triage.} other {{fields} sind für das Team Pflicht, hier aber optional oder nicht abgefragt: Anfragen ohne diese Felder landen in Needs triage.}}"
+      },
+      "routing": {
+        "title": "Wohin neue Anfragen gehen",
+        "label": "Projekt",
+        "none": "Nur {department} (kein Projekt)",
+        "warning": "Neue Kundenanfragen sehen nur die <b>{count, plural, one {# Mitglied} other {# Mitglieder}} von {project}</b> sowie Admins von {department} und der Organisation.",
+        "warningMissing": "Neue Kundenanfragen sehen nur die <b>{count, plural, one {# Mitglied} other {# Mitglieder}} von {project}</b> sowie Admins von {department} und der Organisation. <b>{missing, plural, one {# Mitglied von {department} ist} other {# Mitglieder von {department} sind}}</b> nicht in diesem Projekt und sehen sie nicht.",
+        "addToProject": "Zum Projekt hinzufügen",
+        "projectHint": "Anfragen kommen beim Absenden ins Projekt, auch die in Needs triage. Das Team kann sie trotzdem herausnehmen.",
+        "departmentHint": "Anfragen bleiben in {department}, außerhalb jedes Projekts. Das Team kann sie in eines verschieben."
+      },
+      "articles": {
+        "title": "Vorgeschlagene Artikel",
+        "suggest": "Artikel vorschlagen, während Kund:innen schreiben",
+        "suggestDescription": "Bis zu 3 öffentliche Artikel aus der ganzen Organisation. Kund:innen können ihre Anfrage immer absenden."
+      },
       "priorities": {
         "LOW": "Niedrig",
         "MEDIUM": "Mittel",
@@ -854,12 +898,13 @@
         "URGENT": "Dringend"
       },
       "preview": {
-        "label": "Vorschau der öffentlichen Seite",
         "title": "Vorschau",
-        "hint": "Als angemeldeter Kunde · {language}"
+        "hint": "Als angemeldeter Kunde · {language}",
+        "open": "Vorschau"
       },
       "comingSoon": "Das Veröffentlichen öffentlicher Seiten kommt bald.",
-      "save": "Änderungen speichern"
+      "save": "Änderungen speichern",
+      "discard": "Verwerfen"
     },
     "issues": {
       "viewsLabel": "Gespeicherte Ansichten",
@@ -1410,9 +1455,82 @@
     "complete": "Vervollständigen"
   },
   "issueFilterBar": {
-    "add": "Filter",
-    "addTitle": "Filter hinzufügen",
     "saveView": "Ansicht speichern"
+  },
+  "addFilterPopover": {
+    "trigger": "Filter",
+    "title": "Filter hinzufügen",
+    "search": "Filtern nach…",
+    "noFields": "Kein Feld passt.",
+    "pickField": "Wähle ein Feld zum Filtern.",
+    "noOptions": "Noch keine Optionen.",
+    "archived": "Archiviert",
+    "textPlaceholder": "Text eingeben",
+    "from": "Von",
+    "to": "Bis",
+    "clear": "Zurücksetzen",
+    "apply": "Anwenden",
+    "operators": {
+      "isAnyOf": "ist eines von",
+      "isNoneOf": "ist keines von",
+      "contains": "enthält",
+      "before": "ist vor dem",
+      "after": "ist nach dem",
+      "between": "liegt zwischen"
+    },
+    "applied": {
+      "isAnyOf": "{field}: {values}",
+      "isNoneOf": "{field}: nicht {values}",
+      "contains": "{field} enthält „{value}“",
+      "before": "{field} vor dem {date}",
+      "after": "{field} nach dem {date}",
+      "between": "{field}: {from} – {to}"
+    }
+  },
+  "saveView": {
+    "trigger": "Ansicht speichern",
+    "title": "Ansicht speichern",
+    "name": "Name",
+    "namePlaceholder": "z. B. Offene X200-Issues",
+    "layout": "Layout",
+    "filters": "Filter",
+    "noFilters": "Keine Filter: Die Ansicht zeigt alle Issues.",
+    "columns": "Angezeigte Spalten",
+    "audience": "Wer sie nutzen kann",
+    "onlyMe": "Nur ich",
+    "onlyMeCaption": "Erscheint unter deinen Ansichten",
+    "everyone": "Alle in {name}",
+    "everyoneDepartmentCaption": "Mitglieder können sie nutzen; nur Admins von {name} können sie bearbeiten oder löschen",
+    "everyoneProjectCaption": "Projektmitglieder können sie nutzen; nur Projekt-Admins können sie bearbeiten oder löschen",
+    "cancel": "Abbrechen",
+    "save": "Ansicht speichern"
+  },
+  "issueFilterFields": {
+    "allIssues": "Alle Issues",
+    "departmentFields": "Felder von {department}",
+    "assignee": "Zuständig",
+    "type": "Typ",
+    "priority": "Priorität",
+    "status": "Status",
+    "label": "Label",
+    "dueDate": "Fälligkeitsdatum",
+    "project": "Projekt"
+  },
+  "publicFormFields": {
+    "order": "Reihenfolge",
+    "field": "Feld",
+    "required": "Pflicht für die Kundschaft",
+    "wording": "Formulierung für die Kundschaft",
+    "actions": "Aktionen",
+    "reorder": "Ziehen, um {name} neu anzuordnen",
+    "requiredLabel": "{name} Pflicht für die Kundschaft",
+    "wordingLabel": "Formulierung von {name} für die Kundschaft",
+    "remove": "{name} entfernen",
+    "add": "Formularfeld hinzufügen",
+    "newField": "Neues Feld",
+    "namePlaceholder": "Feldname",
+    "nameLabel": "Name des neuen Felds",
+    "wordingPlaceholder": "Was die Kundschaft liest"
   },
   "issueFilters": {
     "departmentAll": "Abteilung: alle",

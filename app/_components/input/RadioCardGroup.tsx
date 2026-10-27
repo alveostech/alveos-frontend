@@ -13,8 +13,8 @@ type RadioCardGroupProps<Value extends string> = {
   value?: Value
   onChange?: (value: Value) => void
   label?: ReactNode
-  /** Cards per row; omitted, they all sit in a single row. */
-  columns?: 2
+  /** Cards per row (1 stacks them); omitted, they all sit in a single row. */
+  columns?: 1 | 2
   /** Makes the group optional: clicking the checked card again calls this to clear the choice. */
   onDeselect?: () => void
 }
@@ -34,7 +34,11 @@ export const RadioCardGroup = <Value extends string>({
 }: RadioCardGroupProps<Value>) => (
   <fieldset className="flex flex-col gap-2">
     {label && <legend className="mb-2 text-sm font-medium text-black dark:text-zinc-50">{label}</legend>}
-    <div className={`grid gap-2 ${columns === 2 ? "sm:grid-cols-2" : "sm:auto-cols-fr sm:grid-flow-col"}`}>
+    <div
+      className={`grid gap-2 ${
+        columns === 1 ? "" : columns === 2 ? "sm:grid-cols-2" : "sm:auto-cols-fr sm:grid-flow-col"
+      }`}
+    >
       {items.map((item) => {
         const id = `${name}-${item.value}`
         return (

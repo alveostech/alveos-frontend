@@ -3,7 +3,6 @@
 import { Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { FilterChip } from "@/app/_components/filter-chip/FilterChip"
-import { IssueColumnsMenu } from "@/app/_components/issue-columns-menu/IssueColumnsMenu"
 import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
 import { IssueWorkspace } from "@/app/_components/issue-workspace/IssueWorkspace"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
@@ -15,7 +14,7 @@ import { DepartmentList } from "./_issues/DepartmentList"
 import { useDepartment } from "./department-context"
 
 // The layout has already loaded the department and checked access.
-// The chips and the columns menu have no options yet, and picking a saved
+// The chips have no options yet, and picking a saved
 // view doesn't filter anything: nothing is wired up.
 const DepartmentIssuesPage = () => {
   const t = useTranslations("department.issues")
@@ -49,6 +48,7 @@ const DepartmentIssuesPage = () => {
           })),
         ],
       }}
+      department={department}
       layout={layout}
       onLayoutChange={(nextLayout) => setQueryState({ layout: nextLayout })}
       filters={[
@@ -65,9 +65,10 @@ const DepartmentIssuesPage = () => {
               <FilterChip id="department-issues-sort" label={tFilters("sortDue")} items={[]} />
             </>
           )}
-          <IssueColumnsMenu id="department-issues-columns" />
         </>
       }
+      // "Save view" sits on the tabs row (see the department layout).
+      canSaveView={false}
     >
       {layout === "board" ? <DepartmentBoard /> : <DepartmentList />}
       <UrlIssueDrawer />

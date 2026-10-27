@@ -1,12 +1,14 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { AddFilterPopover } from "@/app/_components/add-filter-popover/AddFilterPopover"
 import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
 import { FilterChip } from "@/app/_components/filter-chip/FilterChip"
 import type { MenuItem } from "@/app/_components/menu/Menu"
+import { useIssueFilterFields } from "@/app/_lib/issues/use-issue-filter-fields"
+import { useIssueFilters } from "@/app/_providers/issue-filters-provider"
 
 export type IssueFilter = {
   id: string
@@ -23,17 +25,22 @@ type IssueFilterBarProps = {
   leading?: ReactNode
   /** Extra controls on the right, before "Save view" — e.g. a columns menu. */
   actions?: ReactNode
-  /** Off where views can't be saved (e.g. a project's issues): no "Save view" button. */
+  /** Off where views can't be saved (e.g. triage): no "Save view" button. */
   canSaveView?: boolean
+  /** Adds the department's custom fields to "+ Filter". */
+  department?: { id: number, name: string }
 }
 
 /**
  * The filter row above an issue list or board: one chip per filter, "+ Filter"
- * to add one, and "Save view" on the far right. Both dialogs are still empty.
+ * (which remembers what was applied, shared through `IssueFiltersProvider` when
+ * the page has one), and "Save view" on the far right.
+ * Nothing filters the issues yet, and the "Save view" dialog is still empty.
  */
-export const IssueFilterBar = ({ id, filters, leading, actions, canSaveView = true }: IssueFilterBarProps) => {
+export const IssueFilterBar = ({ id, filters, leading, actions, canSaveView = true, department }: IssueFilterBarProps) => {
   const t = useTranslations("issueFilterBar")
-  const [addOpen, setAddOpen] = useState(false)
+  const fieldGroups = useIssueFilterFields(department)
+  const { applied, apply } = useIssueFilters()
   const [saveOpen, setSaveOpen] = useState(false)
 
   return (
@@ -47,9 +54,7 @@ export const IssueFilterBar = ({ id, filters, leading, actions, canSaveView = tr
       {filters.map((filter) => (
         <FilterChip key={filter.id} id={`${id}-${filter.id}`} label={filter.label} items={filter.items} />
       ))}
-      <Button variant="secondary" size="sm" icon={Plus} className="border-dashed" onClick={() => setAddOpen(true)}>
-        {t("add")}
-      </Button>
+      <AddFilterPopover id={`${id}-add`} groups={fieldGroups} applied={applied} onApply={apply} />
 
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {actions}
@@ -60,9 +65,6 @@ export const IssueFilterBar = ({ id, filters, leading, actions, canSaveView = tr
         )}
       </div>
 
-      <Modal open={addOpen} onClose={() => setAddOpen(false)} title={t("addTitle")}>
-        {null}
-      </Modal>
       <Modal open={saveOpen} onClose={() => setSaveOpen(false)} title={t("saveView")}>
         {null}
       </Modal>

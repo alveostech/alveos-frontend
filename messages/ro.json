@@ -662,17 +662,22 @@
         "members": "Membri",
         "statuses": "Statusuri",
         "issueTypes": "Tipuri de probleme",
-        "customFields": "Câmpuri personalizate"
+        "customFields": "Câmpuri personalizate",
+        "note": "Doar adminii {department} și adminii organizației văd aceste setări."
       },
       "general": {
         "title": "General",
-        "description": "Cum apare acest departament în organizația ta.",
         "name": "Numele departamentului",
+        "descriptionLabel": "Descriere",
+        "descriptionPlaceholder": "Cu ce se ocupă departamentul, în una sau două fraze",
+        "admins": "Admini ai departamentului",
+        "changeAdmins": "Modifică în Membri",
         "nameRequired": "Introdu un nume.",
         "nameTaken": "Există deja un departament cu acest nume.",
         "saveError": "Salvarea a eșuat. Încearcă din nou.",
         "save": "Salvează modificările",
-        "saved": "Salvat"
+        "saved": "Salvat",
+        "discard": "Renunță"
       },
       "logo": {
         "title": "Logo",
@@ -680,12 +685,28 @@
       },
       "closing": {
         "title": "Închidere",
-        "description": "Ce se întâmplă cu problemele după ce munca e gata.",
         "autoClose": "Închide automat problemele",
-        "reopenHint": "Problemele se închid după zilele de mai jos într-un status Închis fără răspuns. Dacă clientul răspunde înainte, problema se redeschide în statusul Deschis anterior.",
+        "rule": "Închide automat problemele după <days></days> zile într-o stare Done fără răspuns",
         "days": "Zile fără răspuns",
-        "daysUnit": "zile",
-        "daysInvalid": "Introdu un număr întreg de zile între 1 și {max}."
+        "daysInvalid": "Introdu un număr întreg de zile între 1 și {max}.",
+        "reopenHint": "Un răspuns al clientului înainte de atunci redeschide problema în starea Open anterioară."
+      },
+      "setup": {
+        "title": "Configurarea problemelor",
+        "statuses": "Stări",
+        "kindCount": {
+          "open": "{count} Open",
+          "waiting": "{count} Waiting",
+          "done": "{count} Done"
+        },
+        "issueTypes": "Tipuri de probleme",
+        "sla": "{count, plural, =0 {Încă fără SLA} one {SLA pe # tip} few {SLA pe # tipuri} other {SLA pe # de tipuri}}",
+        "customFields": "Câmpuri personalizate",
+        "noFields": "Încă nu există câmpuri personalizate",
+        "archivedOptions": "{count, plural, one {# opțiune arhivată} few {# opțiuni arhivate} other {# de opțiuni arhivate}}",
+        "publicPage": "Pagină publică",
+        "notPublished": "Încă nepublicată",
+        "publicPageHint": "Configurează formularul prin care clienții trimit cereri"
       },
       "danger": {
         "title": "Zonă periculoasă",
@@ -817,7 +838,9 @@
     "organizationKnowledgeHint": "Partajate cu toate departamentele",
     "publicPage": {
       "status": {
-        "notPublished": "Nepublicată"
+        "notPublished": "Nepublicată",
+        "live": "Activă",
+        "address": "{address} · clienții se autentifică pentru a-și urmări cererile"
       },
       "availability": {
         "title": "Disponibilitate",
@@ -847,6 +870,27 @@
         "attachments": "Permite atașamente",
         "attachmentsDescription": "Clienții pot atașa fișiere la tichet."
       },
+      "fields": {
+        "title": "Câmpurile formularului",
+        "creates": "Creează o <type></type>",
+        "noRequesterType": "Niciun tip de problemă nu are încă un client: activează-l pentru unul în <link>Tipuri de probleme</link>.",
+        "triageNote": "{count, plural, one {{fields} este obligatoriu pentru echipă, dar opțional sau necerut aici: cererile fără el ajung în Needs triage.} other {{fields} sunt obligatorii pentru echipă, dar opționale sau necerute aici: cererile fără ele ajung în Needs triage.}}"
+      },
+      "routing": {
+        "title": "Unde ajung cererile noi",
+        "label": "Proiect",
+        "none": "Doar {department} (fără proiect)",
+        "warning": "Cererile noi ale clienților vor fi vizibile doar pentru <b>{count, plural, one {# membru} few {# membri} other {# de membri}} din {project}</b>, plus adminii {department} și ai organizației.",
+        "warningMissing": "Cererile noi ale clienților vor fi vizibile doar pentru <b>{count, plural, one {# membru} few {# membri} other {# de membri}} din {project}</b>, plus adminii {department} și ai organizației. <b>{missing, plural, one {# membru din {department} nu este} few {# membri din {department} nu sunt} other {# de membri din {department} nu sunt}}</b> în acest proiect și nu le vor vedea.",
+        "addToProject": "Adaugă-i în proiect",
+        "projectHint": "Cererile sunt adăugate în proiect când sunt trimise, inclusiv cele care ajung în Needs triage. Echipa le poate scoate oricând.",
+        "departmentHint": "Cererile rămân în {department}, în afara oricărui proiect. Echipa le poate muta într-unul."
+      },
+      "articles": {
+        "title": "Articole sugerate",
+        "suggest": "Sugerează articole în timp ce clienții scriu",
+        "suggestDescription": "Până la 3 articole publice din toată organizația. Clienții își pot trimite oricând cererea."
+      },
       "priorities": {
         "LOW": "Scăzută",
         "MEDIUM": "Medie",
@@ -854,12 +898,13 @@
         "URGENT": "Urgentă"
       },
       "preview": {
-        "label": "Previzualizarea paginii publice",
         "title": "Previzualizare",
-        "hint": "Ca client autentificat · {language}"
+        "hint": "Ca client autentificat · {language}",
+        "open": "Previzualizare"
       },
       "comingSoon": "Publicarea paginilor publice vine în curând.",
-      "save": "Salvează modificările"
+      "save": "Salvează modificările",
+      "discard": "Renunță"
     },
     "issues": {
       "viewsLabel": "Vizualizări salvate",
@@ -1410,9 +1455,82 @@
     "complete": "Completează"
   },
   "issueFilterBar": {
-    "add": "Filtru",
-    "addTitle": "Adaugă un filtru",
     "saveView": "Salvează vizualizarea"
+  },
+  "addFilterPopover": {
+    "trigger": "Filtru",
+    "title": "Adaugă un filtru",
+    "search": "Filtrează după…",
+    "noFields": "Niciun câmp nu se potrivește.",
+    "pickField": "Alege un câmp după care să filtrezi.",
+    "noOptions": "Încă nu există opțiuni.",
+    "archived": "Arhivat",
+    "textPlaceholder": "Scrie un text",
+    "from": "De la",
+    "to": "Până la",
+    "clear": "Șterge",
+    "apply": "Aplică",
+    "operators": {
+      "isAnyOf": "este unul dintre",
+      "isNoneOf": "nu este niciunul dintre",
+      "contains": "conține",
+      "before": "este înainte de",
+      "after": "este după",
+      "between": "este între"
+    },
+    "applied": {
+      "isAnyOf": "{field}: {values}",
+      "isNoneOf": "{field}: nu {values}",
+      "contains": "{field} conține „{value}”",
+      "before": "{field} înainte de {date}",
+      "after": "{field} după {date}",
+      "between": "{field}: {from} – {to}"
+    }
+  },
+  "saveView": {
+    "trigger": "Salvează vizualizarea",
+    "title": "Salvează vizualizarea",
+    "name": "Nume",
+    "namePlaceholder": "ex. Probleme deschise X200",
+    "layout": "Aspect",
+    "filters": "Filtre",
+    "noFilters": "Fără filtre: vizualizarea arată toate problemele.",
+    "columns": "Coloane afișate",
+    "audience": "Cine o poate folosi",
+    "onlyMe": "Doar eu",
+    "onlyMeCaption": "Apare printre vizualizările tale",
+    "everyone": "Toți din {name}",
+    "everyoneDepartmentCaption": "Membrii o pot folosi; doar adminii {name} o pot edita sau șterge",
+    "everyoneProjectCaption": "Membrii proiectului o pot folosi; doar adminii proiectului o pot edita sau șterge",
+    "cancel": "Anulează",
+    "save": "Salvează vizualizarea"
+  },
+  "issueFilterFields": {
+    "allIssues": "Toate problemele",
+    "departmentFields": "Câmpuri {department}",
+    "assignee": "Responsabil",
+    "type": "Tip",
+    "priority": "Prioritate",
+    "status": "Stare",
+    "label": "Etichetă",
+    "dueDate": "Termen",
+    "project": "Proiect"
+  },
+  "publicFormFields": {
+    "order": "Ordine",
+    "field": "Câmp",
+    "required": "Obligatoriu pentru client",
+    "wording": "Formulare pentru client",
+    "actions": "Acțiuni",
+    "reorder": "Trage pentru a reordona {name}",
+    "requiredLabel": "{name} obligatoriu pentru client",
+    "wordingLabel": "Formularea pentru {name} pentru client",
+    "remove": "Elimină {name}",
+    "add": "Adaugă câmp",
+    "newField": "Câmp nou",
+    "namePlaceholder": "Numele câmpului",
+    "nameLabel": "Numele câmpului nou",
+    "wordingPlaceholder": "Ce citește clientul"
   },
   "issueFilters": {
     "departmentAll": "Departament: toate",

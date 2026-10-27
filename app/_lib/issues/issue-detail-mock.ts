@@ -156,7 +156,7 @@ export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
   }
 }
 
-const DEPARTMENT_LABELS = ["warranty", "firmware", "installation", "spare parts", "refund"]
+export const DEPARTMENT_LABELS =["warranty", "firmware", "installation", "spare parts", "refund"]
 
 /** What the issue's properties can be set to: its department's statuses, the people, the labels in use. */
 export const mockIssueEditOptions = (issue: IssueDetail): IssueEditOptions => ({
