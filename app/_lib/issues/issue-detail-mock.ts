@@ -2,12 +2,13 @@
 // endpoints. "Coffee machine leaks after descaling" has the wireframe's data;
 // every other issue gets a plainer detail built from its board fields.
 import { ANA, JANE, MARCO, minutesFromNow, MOCK_BOARD_ISSUES } from "./department-board-mock"
-import { CUSTOMER_REQUEST, DEPARTMENT_STATUSES, X200_ROLLOUT } from "./mock-config"
+import { CUSTOMER_REQUEST, DEPARTMENT_STATUSES, MOCK_CUSTOMERS, X200_ROLLOUT } from "./mock-config"
 import { toDateKey } from "./my-work"
 import { MOCK_MENTION_NOTES } from "./mentions-mock"
 import { MOCK_MY_SOURCES } from "./my-work-mock"
 import { MOCK_PROJECT_ISSUES } from "./project-issues-mock"
 import { MOCK_TRIAGE_ISSUES } from "./triage-mock"
+import { findCreatedIssue } from "./use-created-issues"
 import type { BoardIssue, IssueDetail, IssueEditOptions, IssueFieldValue, IssueSlaDetail } from "./types"
 
 const HOUR = 60
@@ -20,8 +21,6 @@ const dayFromToday = (offset: number) => {
   date.setDate(date.getDate() + offset)
   return toDateKey(date)
 }
-
-const CUSTOMERS = ["Bar Centrale", "Hotel Miramare", "Caffè Roma", "Pasticceria Dolce"]
 
 // The project's version first: it knows which project an issue is in.
 const findBoardIssue = (issueId: number): BoardIssue | undefined =>
@@ -95,6 +94,12 @@ const COFFEE_MACHINE_LEAKS: Omit<IssueDetail, keyof BoardIssue> & Partial<BoardI
 
 /** The issue's detail, or `undefined` for an unknown id. */
 export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
+  // Created from the New issue dialog: the store has its whole detail.
+  const created = findCreatedIssue(issueId)
+  if (created) {
+    return created
+  }
+
   const issue = findBoardIssue(issueId)
   if (!issue) {
     return undefined
@@ -110,7 +115,7 @@ export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
   const requester = triage
     ? ({ name: triage.requester, customer: true, channel: "publicPage" } as const)
     : fromCustomer
-      ? ({ name: CUSTOMERS[issueId % CUSTOMERS.length], customer: true, channel: issueId % 2 ? "email" : "publicPage" } as const)
+      ? ({ name: MOCK_CUSTOMERS[issueId % MOCK_CUSTOMERS.length], customer: true, channel: issueId % 2 ? "email" : "publicPage" } as const)
       : ({ name: issue.assignee?.name ?? JANE.name, customer: false, channel: "internal" } as const)
   const openedAt = triage ? issue.updatedAt : new Date(new Date(issue.updatedAt).getTime() - DAY * 60 * 1000).toISOString()
 
@@ -158,9 +163,12 @@ export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
 
 export const DEPARTMENT_LABELS =["warranty", "firmware", "installation", "spare parts", "refund"]
 
+/** Who an issue can be assigned to. */
+export const MOCK_ISSUE_PEOPLE = [JANE, MARCO, ANA, TOM]
+
 /** What the issue's properties can be set to: its department's statuses, the people, the labels in use. */
 export const mockIssueEditOptions = (issue: IssueDetail): IssueEditOptions => ({
   statuses: DEPARTMENT_STATUSES[issue.department.id] ?? [issue.status],
-  people: [JANE, MARCO, ANA, TOM],
+  people: MOCK_ISSUE_PEOPLE,
   labels: [...new Set([...DEPARTMENT_LABELS, ...issue.labels])],
 })

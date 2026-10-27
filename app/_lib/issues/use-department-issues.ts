@@ -1,9 +1,10 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { MOCK_BOARD_ISSUES, MOCK_BOARD_STATUSES, MOCK_NEEDS_TRIAGE_COUNT } from "./department-board-mock"
 import { toDateKey } from "./my-work"
 import type { BoardIssue, IssueStatus } from "./types"
+import { useCreatedIssues } from "./use-created-issues"
 
 export type DepartmentIssuesData = {
   /** The department's statuses, in board order: one column (or list group) each. */
@@ -41,5 +42,11 @@ export const useDepartmentIssues = (departmentId: number) => {
     }
   }, [departmentId])
 
-  return { data, loading: data === null }
+  const created = useCreatedIssues()
+  const withCreated = useMemo(
+    () => data && { ...data, issues: [...created.filter((issue) => issue.department.id === departmentId), ...data.issues] },
+    [data, created, departmentId],
+  )
+
+  return { data: withCreated, loading: data === null }
 }

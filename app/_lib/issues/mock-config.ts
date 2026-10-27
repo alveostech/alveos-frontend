@@ -8,6 +8,9 @@ export const OPERATIONS = { id: 3, name: "Operations" }
 
 export const X200_ROLLOUT = { id: 1, name: "X200 rollout" }
 
+/** The organisation's customers, until the API has customer accounts. */
+export const MOCK_CUSTOMERS = ["Bar Centrale", "Hotel Miramare", "Caffè Roma", "Pasticceria Dolce"]
+
 export const CUSTOMER_REQUEST: IssueType = { id: 1, name: "Customer request", color: "cyan" }
 export const INTERNAL_QUESTION: IssueType = { id: 2, name: "Internal question", color: "violet" }
 export const BUG: IssueType = { id: 3, name: "Bug", color: "red" }

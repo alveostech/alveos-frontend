@@ -2,10 +2,10 @@
 
 import { use } from "react"
 import { notFound, usePathname } from "next/navigation"
-import { Lock, Plus } from "lucide-react"
+import { Lock } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { Button } from "@/app/_components/button/Button"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
 import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
@@ -17,7 +17,7 @@ import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import { ProjectProvider } from "./project-context"
 
-// Reads the mock projects until the API has them. "New issue" doesn't open anything yet.
+// Reads the mock projects until the API has them.
 const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[projectId]">) => {
   const t = useTranslations("project")
   const tProjects = useTranslations("projects")
@@ -60,9 +60,7 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
               onToggle={() => togglePin("projects", pinId)}
               revealOnHover={false}
             />
-            <Button size="sm" icon={Plus}>
-              {t("newIssue")}
-            </Button>
+            <NewIssueButton departmentId={project.leadDepartment.id} project={project} />
           </>
         }
         headerBottom={

@@ -1001,7 +1001,8 @@
     "placeholder": "Search…"
   },
   "select": {
-    "placeholder": "Select…"
+    "placeholder": "Select…",
+    "noResults": "No matches."
   },
   "dialog": {
     "close": "Close",
@@ -1730,6 +1731,46 @@
     "cancel": "Cancel",
     "create": "Create project"
   },
+  "newIssueModal": {
+    "title": "New issue",
+    "typeStepDescription": "Step 1 of 2",
+    "formStep": "{department} · Step 2 of 2",
+    "continue": "Continue",
+    "back": "Back",
+    "create": "Create issue",
+    "createAnother": "Create another",
+    "created": "Issue created: “{title}”",
+    "open": "Open",
+    "missing": "{count, plural, one {# required field missing} other {# required fields missing}}",
+    "noDepartments": "Join a department to create issues",
+    "typeStep": {
+      "department": "Department",
+      "departmentHint": "The issue will belong to this department for good. Statuses, fields and types come from it.",
+      "type": "Type",
+      "noTypes": "This department has no issue types yet: its admins can add them in the department settings.",
+      "tags": {
+        "requester": "Requester",
+        "publicReplies": "Public replies",
+        "sla": "SLA",
+        "requiredFields": "{count, plural, =0 {No required fields} one {# required field} other {# required fields}}"
+      }
+    },
+    "form": {
+      "fillFromSource": "Fill from a call, email or file",
+      "fillFromSourceHint": "The AI drafts the fields for you to check. The file becomes the issue's first source.",
+      "title": "Title",
+      "description": "Description",
+      "chooseCustomer": "Choose a customer",
+      "slaHint": "SLA for {priority}: first reply in {firstResponse} h, resolution in {resolution} h",
+      "noSla": "No SLA for this type",
+      "projectVisibility": "Only the project's {count, plural, one {# member} other {# members}} will see it, plus admins",
+      "departmentVisibility": "Without a project, all {department} members can see it",
+      "addLabels": "Add labels",
+      "requiredError": "Required",
+      "choose": "Choose…",
+      "internalNote": "This type has no requester and no public replies: everything written on its issues stays inside Alveos."
+    }
+  },
   "departmentCard": {
     "open": "Open",
     "slaOnTime": "SLA on time",
@@ -1754,7 +1795,6 @@
     "done": "{count} done"
   },
   "project": {
-    "newIssue": "New issue",
     "visibility": "Lead: {department} · visible to its {count, plural, one {# member} other {# members}}, {department} admins and org admins",
     "tabsLabel": "Project sections",
     "tabs": {

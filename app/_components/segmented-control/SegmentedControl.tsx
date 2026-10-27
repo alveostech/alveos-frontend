@@ -1,9 +1,15 @@
 "use client"
 
-import { useRef, type KeyboardEvent } from "react"
+import { useRef, type KeyboardEvent, type ReactNode } from "react"
 import type { LucideIcon } from "lucide-react"
 
-export type SegmentedControlItem<Value extends string> = { value: Value, label: string, icon?: LucideIcon }
+export type SegmentedControlItem<Value extends string> = {
+  value: Value
+  label: string
+  icon?: LucideIcon
+  /** Decorative content before the label when an icon doesn't fit, e.g. a priority's coloured bar. */
+  leading?: ReactNode
+}
 
 type SegmentedControlSize = "sm" | "md" | "lg"
 
@@ -87,6 +93,7 @@ export const SegmentedControl = <Value extends string>({
             className={`flex cursor-pointer items-center whitespace-nowrap transition-colors select-none focus-visible:outline-2 ${OPTION_CLASSES[size]}`}
           >
             {Icon && <Icon aria-hidden strokeWidth={2} className={size === "lg" ? "size-4" : "size-3.5"} />}
+            {item.leading}
             {!iconOnly && item.label}
           </button>
         )

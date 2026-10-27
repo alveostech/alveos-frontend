@@ -294,6 +294,15 @@ export type IssueDetail = BoardIssue & {
   }
 }
 
+/** What the New issue dialog collects. The issue starts in its department's first Open status. */
+export type NewIssue = Pick<
+  IssueDetail,
+  "title" | "description" | "priority" | "type" | "status" | "department" | "project" | "due" | "assignee" | "labels" | "fields"
+> & {
+  /** The customer it's for; only the type with a requester has one. */
+  requester: string | null
+}
+
 /** A change a source's review proposes, at a moment of the source (seconds). Nothing happens until it's accepted. */
 export type ProposedChange = {
   id: number

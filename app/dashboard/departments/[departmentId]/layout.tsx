@@ -12,6 +12,7 @@ import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import type { DepartmentSchema } from "@/sdk/api"
 import type { OrganizationMembership } from "@/app/_types/session"
@@ -167,6 +168,7 @@ const DepartmentLayout = ({
         title={department.name}
         breadcrumbItems={breadcrumbItems}
         fillViewport={onIssuesTab}
+        headerActions={<NewIssueButton departmentId={department.id} />}
         headerBottom={
           <div className="mt-4 -mb-px flex items-center gap-4">
             <nav className="flex min-w-0 gap-1 overflow-x-auto">

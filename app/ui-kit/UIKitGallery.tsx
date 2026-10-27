@@ -473,6 +473,18 @@ export const UIKitGallery = () => {
             ]}
           />
           <Select
+            id="select-searchable"
+            label="Searchable"
+            searchable
+            placeholder="Search a department…"
+            options={[
+              { value: "support", label: "Support" },
+              { value: "development", label: "Development" },
+              { value: "operations", label: "Operations" },
+              { value: "sales", label: "Sales" },
+            ]}
+          />
+          <Select
             id="select-error"
             label="With error"
             error="Please select an option."

@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { MOCK_BOARD_ISSUES } from "./department-board-mock"
 import { DEPARTMENT_STATUSES, DEVELOPMENT, OPERATIONS, SUPPORT } from "./mock-config"
 import { toDateKey } from "./my-work"
 import { MOCK_PROJECT_ISSUES } from "./project-issues-mock"
 import type { BoardIssue, MultiDepartmentIssues } from "./types"
+import { useCreatedIssues, withCreatedIssues } from "./use-created-issues"
 
 const DEPARTMENTS = [SUPPORT, DEVELOPMENT, OPERATIONS]
 
@@ -49,5 +50,8 @@ export const useAllIssues = () => {
     }
   }, [])
 
-  return { data, loading: data === null }
+  const created = useCreatedIssues()
+  const withCreated = useMemo(() => data && withCreatedIssues(data, created), [data, created])
+
+  return { data: withCreated, loading: data === null }
 }

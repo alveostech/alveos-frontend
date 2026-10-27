@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { IssuesTabs } from "./_tabs/IssuesTabs"
 
@@ -25,6 +26,7 @@ const IssuesLayout = ({ children }: LayoutProps<"/dashboard/issues">) => {
           placeholder={t("searchPlaceholder")}
         />
       }
+      headerActions={<NewIssueButton />}
       headerBottom={<IssuesTabs />}
     >
       {children}

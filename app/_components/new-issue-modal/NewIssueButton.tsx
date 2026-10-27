@@ -1,0 +1,53 @@
+"use client"
+
+import { useState } from "react"
+import { Plus } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { Button } from "@/app/_components/button/Button"
+import { useSession } from "@/app/_providers/session-provider"
+import { NewIssueModal } from "./NewIssueModal"
+
+type NewIssueButtonProps = {
+  /** Pre-fills the department, e.g. on its page. */
+  departmentId?: number
+  /** Pre-fills the project, e.g. on its page. */
+  project?: { id: number, name: string } | null
+}
+
+/**
+ * "New issue" in a page header, opening the New issue dialog. Issues are
+ * created in the departments the user belongs to, in the active organization.
+ */
+export const NewIssueButton = ({ departmentId, project = null }: NewIssueButtonProps) => {
+  const t = useTranslations("newIssueModal")
+  const { memberships, activeOrganizationId } = useSession()
+  const [open, setOpen] = useState(false)
+
+  const membership = memberships.find((candidate) => candidate.organizationId === activeOrganizationId)
+  const departments = (membership?.departmentUsers ?? [])
+    .map(({ department }) => ({ id: department.id, name: department.name }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+  if (departments.length === 0) {
+    return (
+      <Button size="sm" icon={Plus} disabled title={t("noDepartments")}>
+        {t("title")}
+      </Button>
+    )
+  }
+
+  return (
+    <>
+      <Button size="sm" icon={Plus} onClick={() => setOpen(true)}>
+        {t("title")}
+      </Button>
+      <NewIssueModal
+        open={open}
+        onClose={() => setOpen(false)}
+        departments={departments}
+        departmentId={departmentId}
+        project={project}
+      />
+    </>
+  )
+}

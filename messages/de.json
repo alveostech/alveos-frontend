@@ -1001,7 +1001,8 @@
     "placeholder": "Suchen…"
   },
   "select": {
-    "placeholder": "Auswählen…"
+    "placeholder": "Auswählen…",
+    "noResults": "Keine Treffer."
   },
   "dialog": {
     "close": "Schließen",
@@ -1730,6 +1731,46 @@
     "cancel": "Abbrechen",
     "create": "Projekt erstellen"
   },
+  "newIssueModal": {
+    "title": "Neues Problem",
+    "typeStepDescription": "Schritt 1 von 2",
+    "formStep": "{department} · Schritt 2 von 2",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "create": "Problem erstellen",
+    "createAnother": "Weiteres erstellen",
+    "created": "Problem erstellt: „{title}“",
+    "open": "Öffnen",
+    "missing": "{count, plural, one {# Pflichtfeld fehlt} other {# Pflichtfelder fehlen}}",
+    "noDepartments": "Tritt einer Abteilung bei, um Probleme zu erstellen",
+    "typeStep": {
+      "department": "Abteilung",
+      "departmentHint": "Das Problem gehört dauerhaft zu dieser Abteilung. Status, Felder und Typen kommen von ihr.",
+      "type": "Typ",
+      "noTypes": "Diese Abteilung hat noch keine Problemtypen: Ihre Admins können sie in den Abteilungseinstellungen hinzufügen.",
+      "tags": {
+        "requester": "Anfragende Person",
+        "publicReplies": "Öffentliche Antworten",
+        "sla": "SLA",
+        "requiredFields": "{count, plural, =0 {Keine Pflichtfelder} one {# Pflichtfeld} other {# Pflichtfelder}}"
+      }
+    },
+    "form": {
+      "fillFromSource": "Aus einem Anruf, einer E-Mail oder einer Datei ausfüllen",
+      "fillFromSourceHint": "Die KI entwirft die Felder, du prüfst sie. Die Datei wird die erste Quelle des Problems.",
+      "title": "Titel",
+      "description": "Beschreibung",
+      "chooseCustomer": "Kunden wählen",
+      "slaHint": "SLA für {priority}: erste Antwort in {firstResponse} h, Lösung in {resolution} h",
+      "noSla": "Kein SLA für diesen Typ",
+      "projectVisibility": "Nur {count, plural, one {das # Mitglied} other {die # Mitglieder}} des Projekts sehen es, dazu die Admins",
+      "departmentVisibility": "Ohne Projekt sehen es alle Mitglieder von {department}",
+      "addLabels": "Labels hinzufügen",
+      "requiredError": "Pflichtfeld",
+      "choose": "Wählen…",
+      "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Problemen schreibst, bleibt in Alveos."
+    }
+  },
   "departmentCard": {
     "open": "Offen",
     "slaOnTime": "SLA eingehalten",
@@ -1754,7 +1795,6 @@
     "done": "{count} erledigt"
   },
   "project": {
-    "newIssue": "Neues Problem",
     "visibility": "Leitung: {department} · sichtbar für {count, plural, one {# Mitglied} other {# Mitglieder}}, {department}-Admins und Organisations-Admins",
     "tabsLabel": "Projektbereiche",
     "tabs": {

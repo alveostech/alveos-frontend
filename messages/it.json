@@ -1001,7 +1001,8 @@
     "placeholder": "Cerca…"
   },
   "select": {
-    "placeholder": "Seleziona…"
+    "placeholder": "Seleziona…",
+    "noResults": "Nessun risultato."
   },
   "dialog": {
     "close": "Chiudi",
@@ -1730,6 +1731,46 @@
     "cancel": "Annulla",
     "create": "Crea progetto"
   },
+  "newIssueModal": {
+    "title": "Nuova segnalazione",
+    "typeStepDescription": "Passo 1 di 2",
+    "formStep": "{department} · Passo 2 di 2",
+    "continue": "Continua",
+    "back": "Indietro",
+    "create": "Crea segnalazione",
+    "createAnother": "Creane un'altra",
+    "created": "Segnalazione creata: “{title}”",
+    "open": "Apri",
+    "missing": "{count, plural, one {Manca # campo obbligatorio} other {Mancano # campi obbligatori}}",
+    "noDepartments": "Entra in un reparto per creare segnalazioni",
+    "typeStep": {
+      "department": "Reparto",
+      "departmentHint": "La segnalazione apparterrà per sempre a questo reparto: stati, campi e tipi vengono da lì.",
+      "type": "Tipo",
+      "noTypes": "Questo reparto non ha ancora tipi di segnalazione: i suoi admin possono aggiungerli nelle impostazioni del reparto.",
+      "tags": {
+        "requester": "Richiedente",
+        "publicReplies": "Risposte pubbliche",
+        "sla": "SLA",
+        "requiredFields": "{count, plural, =0 {Nessun campo obbligatorio} one {# campo obbligatorio} other {# campi obbligatori}}"
+      }
+    },
+    "form": {
+      "fillFromSource": "Compila da una chiamata, un'email o un file",
+      "fillFromSourceHint": "L'AI prepara una bozza dei campi da controllare. Il file diventa la prima fonte della segnalazione.",
+      "title": "Titolo",
+      "description": "Descrizione",
+      "chooseCustomer": "Scegli un cliente",
+      "slaHint": "SLA per {priority}: prima risposta entro {firstResponse} h, risoluzione entro {resolution} h",
+      "noSla": "Nessuno SLA per questo tipo",
+      "projectVisibility": "La vedranno solo {count, plural, one {il # membro} other {i # membri}} del progetto, oltre agli admin",
+      "departmentVisibility": "Senza progetto, la possono vedere tutti i membri di {department}",
+      "addLabels": "Aggiungi etichette",
+      "requiredError": "Obbligatorio",
+      "choose": "Scegli…",
+      "internalNote": "Questo tipo non ha richiedente né risposte pubbliche: tutto ciò che scrivi sulle sue segnalazioni resta dentro Alveos."
+    }
+  },
   "departmentCard": {
     "open": "Aperte",
     "slaOnTime": "SLA rispettato",
@@ -1754,7 +1795,6 @@
     "done": "{count} chiuse"
   },
   "project": {
-    "newIssue": "Nuova segnalazione",
     "visibility": "Guida: {department} · visibile ai suoi {count, plural, one {# membro} other {# membri}}, agli admin di {department} e agli admin dell’organizzazione",
     "tabsLabel": "Sezioni del progetto",
     "tabs": {

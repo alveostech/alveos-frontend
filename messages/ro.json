@@ -1001,7 +1001,8 @@
     "placeholder": "Caută…"
   },
   "select": {
-    "placeholder": "Selectează…"
+    "placeholder": "Selectează…",
+    "noResults": "Niciun rezultat."
   },
   "dialog": {
     "close": "Închide",
@@ -1730,6 +1731,46 @@
     "cancel": "Anulează",
     "create": "Creează proiectul"
   },
+  "newIssueModal": {
+    "title": "Problemă nouă",
+    "typeStepDescription": "Pasul 1 din 2",
+    "formStep": "{department} · Pasul 2 din 2",
+    "continue": "Continuă",
+    "back": "Înapoi",
+    "create": "Creează problema",
+    "createAnother": "Creează încă una",
+    "created": "Problemă creată: „{title}”",
+    "open": "Deschide",
+    "missing": "{count, plural, one {Lipsește # câmp obligatoriu} few {Lipsesc # câmpuri obligatorii} other {Lipsesc # de câmpuri obligatorii}}",
+    "noDepartments": "Intră într-un departament ca să creezi probleme",
+    "typeStep": {
+      "department": "Departament",
+      "departmentHint": "Problema va aparține definitiv acestui departament. Statusurile, câmpurile și tipurile vin de la el.",
+      "type": "Tip",
+      "noTypes": "Acest departament nu are încă tipuri de probleme: adminii lui le pot adăuga în setările departamentului.",
+      "tags": {
+        "requester": "Solicitant",
+        "publicReplies": "Răspunsuri publice",
+        "sla": "SLA",
+        "requiredFields": "{count, plural, =0 {Niciun câmp obligatoriu} one {# câmp obligatoriu} few {# câmpuri obligatorii} other {# de câmpuri obligatorii}}"
+      }
+    },
+    "form": {
+      "fillFromSource": "Completează dintr-un apel, un email sau un fișier",
+      "fillFromSourceHint": "AI-ul pregătește câmpurile, tu le verifici. Fișierul devine prima sursă a problemei.",
+      "title": "Titlu",
+      "description": "Descriere",
+      "chooseCustomer": "Alege un client",
+      "slaHint": "SLA pentru {priority}: primul răspuns în {firstResponse} h, rezolvare în {resolution} h",
+      "noSla": "Fără SLA pentru acest tip",
+      "projectVisibility": "O vor vedea doar {count, plural, one {# membru} few {# membri} other {# de membri}} ai proiectului, plus adminii",
+      "departmentVisibility": "Fără proiect, o pot vedea toți membrii {department}",
+      "addLabels": "Adaugă etichete",
+      "requiredError": "Obligatoriu",
+      "choose": "Alege…",
+      "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe problemele lui rămâne în Alveos."
+    }
+  },
   "departmentCard": {
     "open": "Deschise",
     "slaOnTime": "SLA respectat",
@@ -1754,7 +1795,6 @@
     "done": "{count} închise"
   },
   "project": {
-    "newIssue": "Problemă nouă",
     "visibility": "Coordonator: {department} · vizibil pentru {count, plural, one {# membru} few {# membri} other {# de membri}} ai săi, adminii {department} și adminii organizației",
     "tabsLabel": "Secțiunile proiectului",
     "tabs": {
