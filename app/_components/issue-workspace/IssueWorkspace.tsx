@@ -28,6 +28,8 @@ type IssueWorkspaceProps = {
   /** Extra controls on the right of the filters, e.g. a columns menu. */
   actions?: ReactNode
   canSaveView?: boolean
+  /** Adds the department's custom fields to "+ Filter". */
+  department?: { id: number, name: string }
   /** A short line under the filters, e.g. why the board uses a department's statuses. */
   note?: ReactNode
   /** The board or list. */
@@ -49,6 +51,7 @@ export const IssueWorkspace = ({
   filters,
   actions,
   canSaveView,
+  department,
   note,
   children,
 }: IssueWorkspaceProps) => {
@@ -79,6 +82,7 @@ export const IssueWorkspace = ({
         filters={filters}
         actions={actions}
         canSaveView={canSaveView}
+        department={department}
       />
 
       {note && (

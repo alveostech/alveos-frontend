@@ -662,17 +662,22 @@
         "members": "Membri",
         "statuses": "Stati",
         "issueTypes": "Tipi di segnalazione",
-        "customFields": "Campi personalizzati"
+        "customFields": "Campi personalizzati",
+        "note": "Solo gli admin di {department} e gli admin dell’organizzazione vedono queste impostazioni."
       },
       "general": {
         "title": "Generali",
-        "description": "Come appare questo reparto nella tua organizzazione.",
         "name": "Nome del reparto",
+        "descriptionLabel": "Descrizione",
+        "descriptionPlaceholder": "Di cosa si occupa il reparto, in una o due frasi",
+        "admins": "Admin del reparto",
+        "changeAdmins": "Modifica in Membri",
         "nameRequired": "Inserisci un nome.",
         "nameTaken": "Esiste già un reparto con questo nome.",
         "saveError": "Salvataggio non riuscito. Riprova.",
         "save": "Salva modifiche",
-        "saved": "Salvato"
+        "saved": "Salvato",
+        "discard": "Annulla modifiche"
       },
       "logo": {
         "title": "Logo",
@@ -680,12 +685,28 @@
       },
       "closing": {
         "title": "Chiusura",
-        "description": "Cosa succede alle segnalazioni quando il lavoro è finito.",
         "autoClose": "Chiudi automaticamente le segnalazioni",
-        "reopenHint": "Le segnalazioni si chiudono dopo i giorni indicati sotto in uno stato Chiuso senza risposta. Se il cliente risponde prima, la segnalazione si riapre nel suo stato Aperto precedente.",
+        "rule": "Chiudi le issue automaticamente dopo <days></days> giorni in uno stato Done senza risposta",
         "days": "Giorni senza risposta",
-        "daysUnit": "giorni",
-        "daysInvalid": "Inserisci un numero intero di giorni tra 1 e {max}."
+        "daysInvalid": "Inserisci un numero intero di giorni tra 1 e {max}.",
+        "reopenHint": "Se il cliente risponde prima, la issue si riapre nel suo stato Open precedente."
+      },
+      "setup": {
+        "title": "Configurazione delle issue",
+        "statuses": "Stati",
+        "kindCount": {
+          "open": "{count} Open",
+          "waiting": "{count} Waiting",
+          "done": "{count} Done"
+        },
+        "issueTypes": "Tipi di issue",
+        "sla": "{count, plural, =0 {Ancora nessuno SLA} one {SLA su # tipo} other {SLA su # tipi}}",
+        "customFields": "Campi personalizzati",
+        "noFields": "Ancora nessun campo personalizzato",
+        "archivedOptions": "{count, plural, one {# opzione archiviata} other {# opzioni archiviate}}",
+        "publicPage": "Pagina pubblica",
+        "notPublished": "Non ancora pubblicata",
+        "publicPageHint": "Configura il modulo con cui i clienti inviano le richieste"
       },
       "danger": {
         "title": "Zona pericolosa",
@@ -817,7 +838,9 @@
     "organizationKnowledgeHint": "Condivisa con tutti i reparti",
     "publicPage": {
       "status": {
-        "notPublished": "Non pubblicata"
+        "notPublished": "Non pubblicata",
+        "live": "Online",
+        "address": "{address} · i clienti accedono per seguire le loro richieste"
       },
       "availability": {
         "title": "Disponibilità",
@@ -847,6 +870,27 @@
         "attachments": "Consenti allegati",
         "attachmentsDescription": "I clienti possono allegare file al ticket."
       },
+      "fields": {
+        "title": "Campi del modulo",
+        "creates": "Crea una <type></type>",
+        "noRequesterType": "Nessun tipo di issue ha ancora un cliente: attivalo per uno in <link>Tipi di issue</link>.",
+        "triageNote": "{count, plural, one {{fields} è obbligatorio per lo staff ma facoltativo o non chiesto qui: le richieste senza finiscono in Needs triage.} other {{fields} sono obbligatori per lo staff ma facoltativi o non chiesti qui: le richieste senza finiscono in Needs triage.}}"
+      },
+      "routing": {
+        "title": "Dove vanno le nuove richieste",
+        "label": "Progetto",
+        "none": "Solo {department} (nessun progetto)",
+        "warning": "Le nuove richieste dei clienti saranno visibili solo ai <b>{count, plural, one {# membro} other {# membri}} di {project}</b>, più gli admin di {department} e dell’organizzazione.",
+        "warningMissing": "Le nuove richieste dei clienti saranno visibili solo ai <b>{count, plural, one {# membro} other {# membri}} di {project}</b>, più gli admin di {department} e dell’organizzazione. <b>{missing, plural, one {# membro di {department} non è} other {# membri di {department} non sono}}</b> in questo progetto e non le vedranno.",
+        "addToProject": "Aggiungili al progetto",
+        "projectHint": "Le richieste vengono aggiunte al progetto quando sono inviate, anche quelle che finiscono in Needs triage. Lo staff può comunque spostarle fuori.",
+        "departmentHint": "Le richieste restano in {department}, fuori da qualsiasi progetto. Lo staff può spostarle in uno."
+      },
+      "articles": {
+        "title": "Articoli suggeriti",
+        "suggest": "Suggerisci articoli mentre i clienti scrivono",
+        "suggestDescription": "Fino a 3 articoli pubblici di tutta l’organizzazione. I clienti possono sempre inviare la richiesta."
+      },
       "priorities": {
         "LOW": "Bassa",
         "MEDIUM": "Media",
@@ -854,12 +898,13 @@
         "URGENT": "Urgente"
       },
       "preview": {
-        "label": "Anteprima della pagina pubblica",
         "title": "Anteprima",
-        "hint": "Come cliente con accesso · {language}"
+        "hint": "Come cliente con accesso · {language}",
+        "open": "Anteprima"
       },
       "comingSoon": "La pubblicazione delle pagine pubbliche arriverà presto.",
-      "save": "Salva modifiche"
+      "save": "Salva modifiche",
+      "discard": "Annulla modifiche"
     },
     "issues": {
       "viewsLabel": "Viste salvate",
@@ -1410,9 +1455,82 @@
     "complete": "Completa"
   },
   "issueFilterBar": {
-    "add": "Filtro",
-    "addTitle": "Aggiungi un filtro",
     "saveView": "Salva vista"
+  },
+  "addFilterPopover": {
+    "trigger": "Filtro",
+    "title": "Aggiungi un filtro",
+    "search": "Filtra per…",
+    "noFields": "Nessun campo corrisponde.",
+    "pickField": "Scegli un campo da filtrare.",
+    "noOptions": "Ancora nessuna opzione.",
+    "archived": "Archiviato",
+    "textPlaceholder": "Scrivi del testo",
+    "from": "Dal",
+    "to": "Al",
+    "clear": "Cancella",
+    "apply": "Applica",
+    "operators": {
+      "isAnyOf": "è uno tra",
+      "isNoneOf": "non è nessuno tra",
+      "contains": "contiene",
+      "before": "è prima del",
+      "after": "è dopo il",
+      "between": "è tra"
+    },
+    "applied": {
+      "isAnyOf": "{field}: {values}",
+      "isNoneOf": "{field}: non {values}",
+      "contains": "{field} contiene “{value}”",
+      "before": "{field} prima del {date}",
+      "after": "{field} dopo il {date}",
+      "between": "{field}: {from} – {to}"
+    }
+  },
+  "saveView": {
+    "trigger": "Salva vista",
+    "title": "Salva vista",
+    "name": "Nome",
+    "namePlaceholder": "es. Issue aperte X200",
+    "layout": "Layout",
+    "filters": "Filtri",
+    "noFilters": "Nessun filtro: la vista mostra tutte le issue.",
+    "columns": "Colonne visibili",
+    "audience": "Chi può usarla",
+    "onlyMe": "Solo io",
+    "onlyMeCaption": "Compare tra le tue viste",
+    "everyone": "Tutti in {name}",
+    "everyoneDepartmentCaption": "I membri possono usarla; solo gli admin di {name} possono modificarla o eliminarla",
+    "everyoneProjectCaption": "I membri del progetto possono usarla; solo gli admin del progetto possono modificarla o eliminarla",
+    "cancel": "Annulla",
+    "save": "Salva vista"
+  },
+  "issueFilterFields": {
+    "allIssues": "Tutte le issue",
+    "departmentFields": "Campi di {department}",
+    "assignee": "Assegnatario",
+    "type": "Tipo",
+    "priority": "Priorità",
+    "status": "Stato",
+    "label": "Etichetta",
+    "dueDate": "Scadenza",
+    "project": "Progetto"
+  },
+  "publicFormFields": {
+    "order": "Ordine",
+    "field": "Campo",
+    "required": "Obbligatorio per il cliente",
+    "wording": "Testo per il cliente",
+    "actions": "Azioni",
+    "reorder": "Trascina per riordinare {name}",
+    "requiredLabel": "{name} obbligatorio per il cliente",
+    "wordingLabel": "Testo di {name} per il cliente",
+    "remove": "Rimuovi {name}",
+    "add": "Aggiungi campo",
+    "newField": "Nuovo campo",
+    "namePlaceholder": "Nome del campo",
+    "nameLabel": "Nome del nuovo campo",
+    "wordingPlaceholder": "Cosa legge il cliente"
   },
   "issueFilters": {
     "departmentAll": "Reparto: tutti",

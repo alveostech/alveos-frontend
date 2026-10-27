@@ -662,17 +662,22 @@
         "members": "Members",
         "statuses": "Statuses",
         "issueTypes": "Issue types",
-        "customFields": "Custom fields"
+        "customFields": "Custom fields",
+        "note": "Only {department} admins and org admins see these settings."
       },
       "general": {
         "title": "General",
-        "description": "How this department appears across your organization.",
         "name": "Department name",
+        "descriptionLabel": "Description",
+        "descriptionPlaceholder": "What this department does, in a sentence or two",
+        "admins": "Department admins",
+        "changeAdmins": "Change in Members",
         "nameRequired": "Enter a name.",
         "nameTaken": "A department with this name already exists.",
         "saveError": "Couldn't save. Try again.",
         "save": "Save changes",
-        "saved": "Saved"
+        "saved": "Saved",
+        "discard": "Discard"
       },
       "logo": {
         "title": "Logo",
@@ -680,12 +685,28 @@
       },
       "closing": {
         "title": "Closing",
-        "description": "What happens to issues once their work is done.",
         "autoClose": "Close issues automatically",
-        "reopenHint": "Issues close after the days below in a Done status without a reply. A customer reply before then reopens the issue in its previous Open status.",
+        "rule": "Close issues automatically after <days></days> days in a Done status without a reply",
         "days": "Days without a reply",
-        "daysUnit": "days",
-        "daysInvalid": "Enter a whole number of days between 1 and {max}."
+        "daysInvalid": "Enter a whole number of days between 1 and {max}.",
+        "reopenHint": "A customer reply before then reopens the issue in its previous Open status."
+      },
+      "setup": {
+        "title": "Issue setup",
+        "statuses": "Statuses",
+        "kindCount": {
+          "open": "{count} Open",
+          "waiting": "{count} Waiting",
+          "done": "{count} Done"
+        },
+        "issueTypes": "Issue types",
+        "sla": "{count, plural, =0 {No SLA yet} one {SLA on # type} other {SLA on # types}}",
+        "customFields": "Custom fields",
+        "noFields": "No custom fields yet",
+        "archivedOptions": "{count, plural, one {# archived option} other {# archived options}}",
+        "publicPage": "Public page",
+        "notPublished": "Not published yet",
+        "publicPageHint": "Set up the form customers use to send requests"
       },
       "danger": {
         "title": "Danger zone",
@@ -817,7 +838,9 @@
     "organizationKnowledgeHint": "Shared with every department",
     "publicPage": {
       "status": {
-        "notPublished": "Not published"
+        "notPublished": "Not published",
+        "live": "Live",
+        "address": "{address} · customers sign in to follow their requests"
       },
       "availability": {
         "title": "Availability",
@@ -847,6 +870,27 @@
         "attachments": "Allow attachments",
         "attachmentsDescription": "Customers can attach files to their ticket."
       },
+      "fields": {
+        "title": "Form fields",
+        "creates": "Creates a <type></type>",
+        "noRequesterType": "No issue type has a customer yet: turn it on for one in <link>Issue types</link>.",
+        "triageNote": "{count, plural, one {{fields} is required for staff but optional or not asked here: requests without it go to Needs triage.} other {{fields} are required for staff but optional or not asked here: requests without them go to Needs triage.}}"
+      },
+      "routing": {
+        "title": "Where new requests go",
+        "label": "Project",
+        "none": "{department} only (no project)",
+        "warning": "New customer requests will be visible only to the <b>{count, plural, one {# member} other {# members}} of {project}</b>, plus {department} and org admins.",
+        "warningMissing": "New customer requests will be visible only to the <b>{count, plural, one {# member} other {# members}} of {project}</b>, plus {department} and org admins. <b>{missing, plural, one {# {department} member is} other {# {department} members are}}</b> not in this project and won't see them.",
+        "addToProject": "Add them to the project",
+        "projectHint": "Requests are added to the project when they are submitted, including those that go to Needs triage. Staff can still move them out.",
+        "departmentHint": "Requests stay in {department}, outside any project. Staff can move them into one."
+      },
+      "articles": {
+        "title": "Suggested articles",
+        "suggest": "Suggest articles while customers type",
+        "suggestDescription": "Up to 3 public articles from the whole organisation. Customers can always send their request."
+      },
       "priorities": {
         "LOW": "Low",
         "MEDIUM": "Medium",
@@ -854,12 +898,13 @@
         "URGENT": "Urgent"
       },
       "preview": {
-        "label": "Preview of the public page",
         "title": "Preview",
-        "hint": "As a signed-in customer · {language}"
+        "hint": "As a signed-in customer · {language}",
+        "open": "Preview"
       },
       "comingSoon": "Publishing public pages is coming soon.",
-      "save": "Save changes"
+      "save": "Save changes",
+      "discard": "Discard"
     },
     "issues": {
       "viewsLabel": "Saved views",
@@ -1410,9 +1455,82 @@
     "complete": "Complete"
   },
   "issueFilterBar": {
-    "add": "Filter",
-    "addTitle": "Add a filter",
     "saveView": "Save view"
+  },
+  "addFilterPopover": {
+    "trigger": "Filter",
+    "title": "Add a filter",
+    "search": "Filter by…",
+    "noFields": "No field matches.",
+    "pickField": "Pick a field to filter by.",
+    "noOptions": "No options yet.",
+    "archived": "Archived",
+    "textPlaceholder": "Type some text",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear",
+    "apply": "Apply",
+    "operators": {
+      "isAnyOf": "is any of",
+      "isNoneOf": "is none of",
+      "contains": "contains",
+      "before": "is before",
+      "after": "is after",
+      "between": "is between"
+    },
+    "applied": {
+      "isAnyOf": "{field}: {values}",
+      "isNoneOf": "{field}: not {values}",
+      "contains": "{field} contains “{value}”",
+      "before": "{field} before {date}",
+      "after": "{field} after {date}",
+      "between": "{field}: {from} – {to}"
+    }
+  },
+  "saveView": {
+    "trigger": "Save view",
+    "title": "Save view",
+    "name": "Name",
+    "namePlaceholder": "e.g. X200 open issues",
+    "layout": "Layout",
+    "filters": "Filters",
+    "noFilters": "No filters: the view shows every issue.",
+    "columns": "Columns shown",
+    "audience": "Who can use it",
+    "onlyMe": "Only me",
+    "onlyMeCaption": "Appears under your views",
+    "everyone": "Everyone in {name}",
+    "everyoneDepartmentCaption": "Members can use it; only {name} admins can edit or delete it",
+    "everyoneProjectCaption": "Project members can use it; only project admins can edit or delete it",
+    "cancel": "Cancel",
+    "save": "Save view"
+  },
+  "issueFilterFields": {
+    "allIssues": "All issues",
+    "departmentFields": "{department} fields",
+    "assignee": "Assignee",
+    "type": "Type",
+    "priority": "Priority",
+    "status": "Status",
+    "label": "Label",
+    "dueDate": "Due date",
+    "project": "Project"
+  },
+  "publicFormFields": {
+    "order": "Order",
+    "field": "Field",
+    "required": "Required for the customer",
+    "wording": "Wording for the customer",
+    "actions": "Actions",
+    "reorder": "Drag to reorder {name}",
+    "requiredLabel": "{name} required for the customer",
+    "wordingLabel": "Wording of {name} for the customer",
+    "remove": "Remove {name}",
+    "add": "Add form field",
+    "newField": "New field",
+    "namePlaceholder": "Field name",
+    "nameLabel": "Name of the new field",
+    "wordingPlaceholder": "What the customer reads"
   },
   "issueFilters": {
     "departmentAll": "Department: all",

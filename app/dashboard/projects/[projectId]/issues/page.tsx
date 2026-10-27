@@ -1,7 +1,6 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { IssueColumnsMenu } from "@/app/_components/issue-columns-menu/IssueColumnsMenu"
 import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
 import { IssueWorkspace } from "@/app/_components/issue-workspace/IssueWorkspace"
 import { MultiDepartmentBoard } from "@/app/_components/multi-department-issues/MultiDepartmentBoard"
@@ -15,8 +14,8 @@ import type { IssueGrouping } from "@/app/_lib/issues/types"
 import { useProjectIssues } from "@/app/_lib/issues/use-project-issues"
 import { useProject } from "../project-context"
 
-// A project's issues: the department view, scoped to the project. Projects have
-// no saved views. The chips and the columns menu have no options yet.
+// A project's issues: the department view, scoped to the project. The chips have
+// no options yet.
 const ProjectIssuesPage = () => {
   const t = useTranslations("project.issues")
   const tFilters = useTranslations("issueFilters")
@@ -53,8 +52,9 @@ const ProjectIssuesPage = () => {
         { id: "assignee", label: tFilters("assigneeAnyone"), items: [] },
         { id: "priority", label: tFilters("priorityAny"), items: [] },
       ]}
-      actions={layout === "board" && <IssueColumnsMenu id="project-issues-columns" />}
       canSaveView={false}
+      // One department: its custom fields can be filtered on too.
+      department={single ? project.leadDepartment : undefined}
       note={single && t("singleDepartmentNote", { department: project.leadDepartment.name })}
     >
       {!data ? (
