@@ -387,7 +387,8 @@
     "tabs": {
       "departments": "Abteilungen",
       "projects": "Projekte",
-      "users": "Benutzer",
+      "users": "Personen",
+      "roles": "Rollen",
       "settings": "Einstellungen"
     },
     "contextLink": {
@@ -402,43 +403,54 @@
       },
       "general": {
         "description": "Wie {name} für alle aussieht und funktioniert.",
-        "organization": {
-          "title": "Organisation",
-          "name": {
-            "label": "Name",
-            "description": "Wird in der Seitenleiste, in E-Mails und auf öffentlichen Seiten angezeigt."
-          },
-          "logo": {
-            "label": "Logo",
-            "description": "Quadratisches Bild, mindestens 128 px.",
-            "change": "Ändern",
-            "remove": "Entfernen",
-            "previewAlt": "Logo-Vorschau"
-          },
-          "address": {
-            "label": "Adresse",
-            "description": "Hier melden sich Personen an. Die öffentlichen Seiten der Abteilungen liegen darunter."
-          }
-        },
-        "region": {
-          "title": "Sprache und Region",
-          "meta": "Standardwerte · jede Person kann sie ändern",
-          "language": {
-            "label": "Sprache",
-            "description": "Oberfläche, E-Mails und Alveos-Antworten. Alveos antwortet Kunden weiterhin in deren Sprache."
-          },
-          "timeZone": {
-            "label": "Zeitzone",
-            "description": "Für Fälligkeitsdaten, Berichte und die Wochenübersicht."
-          },
-          "dateFormat": {
-            "label": "Datumsformat und Wochenbeginn",
-            "description": "Wie Datumsangaben geschrieben werden und an welchem Tag die Woche beginnt."
-          },
+        "profile": {
+          "title": "Profil",
+          "logoHint": "PNG oder SVG, quadratisch, mindestens 256 px. Wird in der App und auf öffentlichen Seiten angezeigt.",
+          "name": "Name der Organisation",
+          "address": "Adresse",
+          "language": "Standardsprache",
+          "timeZone": "Zeitzone",
+          "dateFormat": "Datumsformat",
           "weekStart": {
+            "label": "Woche beginnt am",
             "monday": "Montag",
             "sunday": "Sonntag",
             "saturday": "Samstag"
+          },
+          "note": "Jede Person kann ihre eigene Sprache wählen. KI-Zusammenfassungen und Übergabenotizen verwenden die Sprache des Tickets."
+        },
+        "hours": {
+          "title": "Arbeitszeiten",
+          "description": "SLA-Timer zählen nur Arbeitszeiten. Eine Abteilung kann in ihren Einstellungen eigene Zeiten festlegen.",
+          "start": "Beginn",
+          "end": "Ende",
+          "to": "bis",
+          "holidays": "Feiertage · {region}"
+        },
+        "ownership": {
+          "title": "Daten und Eigentum",
+          "region": {
+            "label": "Datenregion",
+            "description": "Alle Tickets, Aufnahmen und Wissen werden in der EU gespeichert und verarbeitet.",
+            "value": "EU · Frankfurt"
+          },
+          "owner": {
+            "label": "{name} · Inhaber",
+            "description": "Der Inhaber verwaltet die Abrechnung und kann die Organisation löschen.",
+            "transfer": "Eigentum übertragen"
+          }
+        },
+        "danger": {
+          "title": "Gefahrenbereich",
+          "export": {
+            "label": "Alle Daten exportieren",
+            "description": "Tickets, Kommentare, Quellen, Wissen und das Audit-Log als JSON und CSV. Wir senden dem Inhaber einen Link per E-Mail.",
+            "action": "Export anfordern"
+          },
+          "delete": {
+            "label": "Organisation löschen",
+            "description": "Nur der Inhaber. Die Daten bleiben 30 Tage erhalten und werden dann endgültig gelöscht.",
+            "action": "Organisation löschen"
           }
         },
         "issues": {
@@ -460,6 +472,7 @@
         }
       },
       "comingSoon": "Das Speichern der Organisationseinstellungen kommt bald.",
+      "discard": "Verwerfen",
       "save": "Änderungen speichern",
       "access": {
         "description": "Regeln für die gesamte Organisation · jede Änderung landet im Audit-Log.",
@@ -546,7 +559,7 @@
       "empty": "Noch keine Benutzer.",
       "loadError": "Benutzer konnten nicht geladen werden.",
       "you": "Du",
-      "addUser": "Benutzer hinzufügen",
+      "addUser": "Personen einladen",
       "toolbar": {
         "searchPlaceholder": "Nach Name oder E-Mail suchen…",
         "departmentPrefix": "Abteilung:",
@@ -575,11 +588,6 @@
         "body": "Die Person verliert den Zugriff auf diese Organisation, bis du sie entsperrst. Tickets und Verlauf bleiben erhalten.",
         "confirm": "Sperren"
       },
-      "removeModal": {
-        "title": "{name} aus der Organisation entfernen?",
-        "body": "Die Person verliert alle Abteilungsmitgliedschaften in dieser Organisation. Ihr Konto bleibt bestehen.",
-        "confirm": "Entfernen"
-      },
       "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
       "revokeModal": {
         "title": "Einladung für {name} zurückziehen?",
@@ -588,7 +596,51 @@
       },
       "inviteSent": "Einladung an {email} gesendet.",
       "memberAdded": "{email} hatte schon ein Konto und wurde hinzugefügt.",
+      "invitesSent": "{count} Einladungen gesendet.",
       "inviteResent": "Neue Einladung an {email} gesendet."
+    },
+    "roles": {
+      "description": "Vier feste Rollen. Jede Person hat eine Org-Rolle und pro Abteilung Mitglied oder Admin. Eigene Rollen sind nicht im MVP.",
+      "footnote": "MCP-Clients handeln als die Person, die sie verbunden hat, mit derselben Rolle. Ein Kunde auf einer öffentlichen Seite ist hier keine Person: Kunden haben nur auf der öffentlichen Seite ein Konto.",
+      "people": "{count, plural, one {# Person} other {# Personen}}",
+      "perDepartment": "pro Abteilung",
+      "notAvailable": "Noch nicht verfügbar",
+      "columns": {
+        "permission": "Was sie tun können",
+        "orgAdmin": "Org-Admin",
+        "departmentAdmin": "Abteilungsadmin",
+        "member": "Mitglied",
+        "guest": "Gast"
+      },
+      "areas": {
+        "issues": "Tickets",
+        "knowledge": "Wissen",
+        "configuration": "Konfiguration",
+        "organization": "Organisation"
+      },
+      "permissions": {
+        "workOnIssues": "Tickets sehen und bearbeiten",
+        "acceptAiProposals": "KI-Vorschläge aus einer Quelle annehmen",
+        "shareIssues": "Ein Ticket teilen oder Personen zu einem Projekt hinzufügen",
+        "deleteIssues": "Ein Ticket löschen",
+        "writeDrafts": "Entwürfe schreiben",
+        "publishArticles": "Einen Artikel veröffentlichen oder öffentlich machen",
+        "configureDepartments": "Status, Tickettypen, Felder, öffentliche Seite",
+        "addDepartmentMembers": "Personen zu einer Abteilung hinzufügen",
+        "manageDepartments": "Abteilungen erstellen und archivieren",
+        "invitePeople": "Personen einladen und Org-Rollen ändern",
+        "manageSettings": "Sicherheit, KI und Daten, Kanäle",
+        "seeAuditLog": "Das Audit-Log sehen",
+        "billing": "Abrechnung und Organisation löschen"
+      },
+      "access": {
+        "all": "Alle",
+        "yes": "Ja",
+        "no": "Nein",
+        "ownDepartment": "Eigene Abteilung",
+        "ownDepartments": "Eigene Abteilungen",
+        "sharedOnly": "Nur geteilte"
+      }
     },
     "departments": {
       "columns": {
@@ -1007,9 +1059,9 @@
   "addUserModal": {
     "title": "Benutzer hinzufügen",
     "description": "Neue Personen erhalten eine E-Mail, um ihr Passwort festzulegen und beizutreten. Wer schon ein Alveos-Konto hat, wird sofort hinzugefügt.",
-    "name": "Vollständiger Name",
-    "email": "E-Mail",
-    "emailPlaceholder": "name@firma.de",
+    "emails": "E-Mail-Adressen",
+    "emailsPlaceholder": "E-Mail-Adressen einfügen oder eingeben",
+    "outsideDomain": "{count, plural, one {{email} liegt außerhalb von {domain}. Prüfe die Adresse vor dem Senden.} other {# Adressen liegen außerhalb von {domain}. Prüfe sie vor dem Senden.}}",
     "organizationRole": "Rolle in der Organisation",
     "roles": {
       "MEMBER": {
@@ -1022,17 +1074,34 @@
       }
     },
     "departments": "Abteilungen",
-    "departmentsHint": "Wähle die Abteilungen, in denen die Person arbeitet, und ihre Rolle darin.",
     "noDepartments": "Diese Organisation hat noch keine Abteilungen.",
     "roleIn": "Rolle in {name}",
+    "message": "Nachricht",
+    "optional": "(optional)",
+    "expiry": "Einladungen laufen nach 7 Tagen ab.",
     "cancel": "Abbrechen",
-    "send": "Einladung senden",
+    "send": "{count, plural, =0 {Einladung senden} one {Einladung senden} other {# Einladungen senden}}",
     "errors": {
-      "nameRequired": "Gib den Namen ein.",
-      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
-      "alreadyMember": "Diese Person ist bereits in der Organisation.",
-      "failed": "Einladung konnte nicht gesendet werden. Versuch es noch einmal."
+      "emailRequired": "Gib mindestens eine E-Mail-Adresse ein.",
+      "invalidEmails": "Korrigiere oder entferne die roten Adressen.",
+      "alreadyMember": "Bereits in der Organisation: {emails}.",
+      "failed": "Die Einladung an {emails} konnte nicht gesendet werden. Versuche es erneut."
     }
+  },
+  "removePersonModal": {
+    "title": "{name} aus {organization} entfernen?",
+    "body": "{name} kann sich nicht mehr anmelden, und von {name} verbundene MCP-Clients funktionieren nicht mehr. Kommentare, angenommene KI-Änderungen und Audit-Einträge bleiben mit Namen erhalten.",
+    "moveTo": "Offene Arbeit übertragen an",
+    "issues": "{count, plural, one {# offenes Ticket in {department}} other {# offene Tickets in {department}}}",
+    "pastSla": "{count, plural, one {# über dem SLA} other {# über dem SLA}}",
+    "procedures": "{count, plural, one {# eigene Prozedur} other {# eigene Prozeduren}}",
+    "sources": "{count, plural, one {# Quelle wartet auf Prüfung} other {# Quellen warten auf Prüfung}}",
+    "triage": "Zu sichten, niemand zugewiesen",
+    "notify": "Neue Zuständige per E-Mail informieren",
+    "cancel": "Abbrechen",
+    "confirm": "Entfernen",
+    "confirmAndMove": "{count, plural, one {Entfernen und # Element übertragen} other {Entfernen und # Elemente übertragen}}",
+    "error": "Entfernen fehlgeschlagen. Versuche es erneut."
   },
   "departmentModal": {
     "renameTitle": "Abteilung umbenennen",
@@ -1136,6 +1205,11 @@
     "placeholder": "Suchen…",
     "noResults": "Keine Treffer.",
     "remove": "{label} entfernen"
+  },
+  "emailListInput": {
+    "placeholder": "E-Mail-Adressen hinzufügen",
+    "addMore": "Weitere hinzufügen oder Liste einfügen",
+    "remove": "{email} entfernen"
   },
   "markdownEditor": {
     "modeLabel": "Editor-Modus",
@@ -1286,6 +1360,9 @@
     "previewAlt": "Logo von {name}",
     "hint": "PNG, SVG, JPEG oder WebP, bis {size} MB.",
     "tooLarge": "Die Datei ist größer als {size} MB. Wähle eine kleinere."
+  },
+  "weekdayPicker": {
+    "label": "Arbeitstage"
   },
   "addCustomFieldModal": {
     "title": "Feld hinzufügen",
@@ -1661,6 +1738,9 @@
     "breached": "Überschritten",
     "admins": "Admins",
     "noAdmins": "Keine Admins",
+    "members": "Mitglieder",
+    "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+    "noMembers": "Keine Mitglieder",
     "types": "Typen",
     "noTypes": "Keine Typen",
     "publicPage": "Öffentliche Seite",

@@ -188,6 +188,7 @@ const OrganizationDepartmentsPage = () => {
               name={department.name}
               href={departmentHref(department.id)}
               adminNames={department.admins.map(({ name }) => name)}
+              memberCount={department.memberCount}
               createdAt={department.creationTimestamp}
               action={actionsMenu(department)}
             />

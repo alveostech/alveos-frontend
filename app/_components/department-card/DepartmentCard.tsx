@@ -28,6 +28,8 @@ type DepartmentCardProps = {
   name: string
   href: string
   adminNames: string[]
+  /** Everyone in the department, admins included. */
+  memberCount: number
   /** ISO date-time the department was created. */
   createdAt: string
   /** A control in the top-right corner, above the card's link — e.g. an actions `Menu`. */
@@ -54,7 +56,7 @@ const Row = ({ label, children }: { label: string, children: ReactNode }) => (
  * A department in the organization's overview: its numbers (open, SLA, breaches),
  * its statuses and types, and who runs it. The whole card links to the department.
  */
-export const DepartmentCard = ({ departmentId, name, href, adminNames, createdAt, action }: DepartmentCardProps) => {
+export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCount, createdAt, action }: DepartmentCardProps) => {
   const t = useTranslations("departmentCard")
   const format = useFormatter()
   const health = useDepartmentHealth(departmentId)
@@ -120,6 +122,11 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, createdAt
           {adminNames.length > 0
             ? format.list(adminNames)
             : <span className="text-zinc-400 dark:text-zinc-600">{t("noAdmins")}</span>}
+        </Row>
+        <Row label={t("members")}>
+          {memberCount > 0
+            ? t("memberCount", { count: memberCount })
+            : <span className="text-zinc-400 dark:text-zinc-600">{t("noMembers")}</span>}
         </Row>
       </div>
 

@@ -387,7 +387,8 @@
     "tabs": {
       "departments": "Reparti",
       "projects": "Progetti",
-      "users": "Utenti",
+      "users": "Persone",
+      "roles": "Ruoli",
       "settings": "Impostazioni"
     },
     "contextLink": {
@@ -402,43 +403,54 @@
       },
       "general": {
         "description": "Come appare e funziona {name} per tutti.",
-        "organization": {
-          "title": "Organizzazione",
-          "name": {
-            "label": "Nome",
-            "description": "Mostrato nella barra laterale, nelle email e nelle pagine pubbliche."
-          },
-          "logo": {
-            "label": "Logo",
-            "description": "Immagine quadrata, di almeno 128 px.",
-            "change": "Cambia",
-            "remove": "Rimuovi",
-            "previewAlt": "Anteprima del logo"
-          },
-          "address": {
-            "label": "Indirizzo",
-            "description": "Dove si accede. Le pagine pubbliche dei reparti stanno sotto questo indirizzo."
-          }
-        },
-        "region": {
-          "title": "Lingua e area geografica",
-          "meta": "Valori predefiniti · ognuno può cambiarli",
-          "language": {
-            "label": "Lingua",
-            "description": "Interfaccia, email e risposte di Alveos. Alveos risponde comunque ai clienti nella loro lingua."
-          },
-          "timeZone": {
-            "label": "Fuso orario",
-            "description": "Usato per scadenze, report e riepilogo settimanale."
-          },
-          "dateFormat": {
-            "label": "Formato data e inizio settimana",
-            "description": "Come si scrivono le date e quale giorno inizia la settimana."
-          },
+        "profile": {
+          "title": "Profilo",
+          "logoHint": "PNG o SVG, quadrato, di almeno 256 px. Mostrato nell'app e nelle pagine pubbliche.",
+          "name": "Nome dell'organizzazione",
+          "address": "Indirizzo",
+          "language": "Lingua predefinita",
+          "timeZone": "Fuso orario",
+          "dateFormat": "Formato data",
           "weekStart": {
+            "label": "La settimana inizia di",
             "monday": "Lunedì",
             "sunday": "Domenica",
             "saturday": "Sabato"
+          },
+          "note": "Ognuno può scegliere la propria lingua. Riepiloghi AI e note di passaggio usano la lingua del ticket."
+        },
+        "hours": {
+          "title": "Orario lavorativo",
+          "description": "I timer SLA contano solo l'orario lavorativo. Un reparto può impostare il proprio orario nelle sue impostazioni.",
+          "start": "Ora di inizio",
+          "end": "Ora di fine",
+          "to": "alle",
+          "holidays": "Festività · {region}"
+        },
+        "ownership": {
+          "title": "Dati e proprietà",
+          "region": {
+            "label": "Regione dei dati",
+            "description": "Tutti i ticket, le registrazioni e la conoscenza sono archiviati ed elaborati nell'UE.",
+            "value": "UE · Francoforte"
+          },
+          "owner": {
+            "label": "{name} · Proprietario",
+            "description": "Il proprietario gestisce la fatturazione e può eliminare l'organizzazione.",
+            "transfer": "Trasferisci la proprietà"
+          }
+        },
+        "danger": {
+          "title": "Zona pericolosa",
+          "export": {
+            "label": "Esporta tutti i dati",
+            "description": "Ticket, commenti, fonti, conoscenza e registro attività in JSON e CSV. Inviamo un link via email al proprietario.",
+            "action": "Richiedi esportazione"
+          },
+          "delete": {
+            "label": "Elimina organizzazione",
+            "description": "Solo il proprietario. I dati restano 30 giorni, poi vengono eliminati per sempre.",
+            "action": "Elimina organizzazione"
           }
         },
         "issues": {
@@ -460,6 +472,7 @@
         }
       },
       "comingSoon": "Il salvataggio delle impostazioni dell'organizzazione arriverà presto.",
+      "discard": "Annulla",
       "save": "Salva modifiche",
       "access": {
         "description": "Regole per tutta l'organizzazione · ogni modifica finisce nel registro di audit.",
@@ -546,7 +559,7 @@
       "empty": "Ancora nessun utente.",
       "loadError": "Impossibile caricare gli utenti.",
       "you": "Tu",
-      "addUser": "Aggiungi utente",
+      "addUser": "Invita persone",
       "toolbar": {
         "searchPlaceholder": "Cerca per nome o email…",
         "departmentPrefix": "Reparto:",
@@ -575,11 +588,6 @@
         "body": "Perde l'accesso a questa organizzazione finché non lo sblocchi. Ticket e cronologia restano.",
         "confirm": "Blocca"
       },
-      "removeModal": {
-        "title": "Rimuovere {name} dall'organizzazione?",
-        "body": "Perde tutte le appartenenze ai reparti di questa organizzazione. L'account resta.",
-        "confirm": "Rimuovi"
-      },
       "actionError": "Qualcosa è andato storto. Riprova.",
       "revokeModal": {
         "title": "Revocare l’invito per {name}?",
@@ -588,7 +596,51 @@
       },
       "inviteSent": "Invito inviato a {email}.",
       "memberAdded": "{email} aveva già un account: ora fa parte dell’organizzazione.",
+      "invitesSent": "{count} inviti inviati.",
       "inviteResent": "Nuovo invito inviato a {email}."
+    },
+    "roles": {
+      "description": "Quattro ruoli fissi. Una persona ha un ruolo nell'organizzazione e, per ogni reparto, membro o admin. I ruoli personalizzati non sono nell'MVP.",
+      "footnote": "I client MCP agiscono come la persona che li ha collegati, con lo stesso ruolo. Un cliente su una pagina pubblica non è una persona qui: i clienti hanno un account solo sul lato pubblico.",
+      "people": "{count, plural, one {# persona} other {# persone}}",
+      "perDepartment": "per reparto",
+      "notAvailable": "Non ancora disponibile",
+      "columns": {
+        "permission": "Cosa possono fare",
+        "orgAdmin": "Admin org",
+        "departmentAdmin": "Admin di reparto",
+        "member": "Membro",
+        "guest": "Ospite"
+      },
+      "areas": {
+        "issues": "Ticket",
+        "knowledge": "Conoscenza",
+        "configuration": "Configurazione",
+        "organization": "Organizzazione"
+      },
+      "permissions": {
+        "workOnIssues": "Vedere e lavorare sui ticket",
+        "acceptAiProposals": "Accettare le proposte AI da una fonte",
+        "shareIssues": "Condividere un ticket o aggiungere persone a un progetto",
+        "deleteIssues": "Eliminare un ticket",
+        "writeDrafts": "Scrivere bozze",
+        "publishArticles": "Pubblicare un articolo o renderlo pubblico",
+        "configureDepartments": "Stati, tipi di ticket, campi, pagina pubblica",
+        "addDepartmentMembers": "Aggiungere persone a un reparto",
+        "manageDepartments": "Creare e archiviare reparti",
+        "invitePeople": "Invitare persone e cambiare i ruoli org",
+        "manageSettings": "Sicurezza, AI e dati, canali",
+        "seeAuditLog": "Vedere il registro attività",
+        "billing": "Fatturazione ed eliminazione dell'organizzazione"
+      },
+      "access": {
+        "all": "Tutti",
+        "yes": "Sì",
+        "no": "No",
+        "ownDepartment": "Proprio reparto",
+        "ownDepartments": "Propri reparti",
+        "sharedOnly": "Solo condivisi"
+      }
     },
     "departments": {
       "columns": {
@@ -1007,9 +1059,9 @@
   "addUserModal": {
     "title": "Aggiungi utente",
     "description": "Chi è nuovo riceve un’email per impostare la password e unirsi. Chi ha già un account Alveos viene aggiunto subito.",
-    "name": "Nome e cognome",
-    "email": "Email",
-    "emailPlaceholder": "nome@azienda.it",
+    "emails": "Indirizzi email",
+    "emailsPlaceholder": "Incolla o scrivi gli indirizzi email",
+    "outsideDomain": "{count, plural, one {{email} è fuori da {domain}. Controlla l'indirizzo prima di inviare.} other {# indirizzi sono fuori da {domain}. Controllali prima di inviare.}}",
     "organizationRole": "Ruolo nell'organizzazione",
     "roles": {
       "MEMBER": {
@@ -1022,17 +1074,34 @@
       }
     },
     "departments": "Reparti",
-    "departmentsHint": "Scegli i reparti in cui lavorerà e il suo ruolo in ciascuno.",
     "noDepartments": "Questa organizzazione non ha ancora reparti.",
     "roleIn": "Ruolo in {name}",
+    "message": "Messaggio",
+    "optional": "(facoltativo)",
+    "expiry": "Gli inviti scadono dopo 7 giorni.",
     "cancel": "Annulla",
-    "send": "Invia invito",
+    "send": "{count, plural, =0 {Invia invito} one {Invia invito} other {Invia # inviti}}",
     "errors": {
-      "nameRequired": "Inserisci il nome.",
-      "invalidEmail": "Inserisci un indirizzo email valido.",
-      "alreadyMember": "Questa persona fa già parte dell’organizzazione.",
-      "failed": "Impossibile inviare l’invito. Riprova."
+      "emailRequired": "Inserisci almeno un indirizzo email.",
+      "invalidEmails": "Correggi o rimuovi gli indirizzi in rosso.",
+      "alreadyMember": "Già nell'organizzazione: {emails}.",
+      "failed": "Non è stato possibile inviare l'invito a {emails}. Riprova."
     }
+  },
+  "removePersonModal": {
+    "title": "Rimuovere {name} da {organization}?",
+    "body": "{name} non potrà più accedere e i client MCP collegati da {name} smetteranno di funzionare. Commenti, modifiche AI accettate e voci del registro restano, con il nome.",
+    "moveTo": "Sposta il lavoro aperto a",
+    "issues": "{count, plural, one {# ticket aperto in {department}} other {# ticket aperti in {department}}}",
+    "pastSla": "{count, plural, one {# oltre lo SLA} other {# oltre lo SLA}}",
+    "procedures": "{count, plural, one {# procedura di cui è responsabile} other {# procedure di cui è responsabile}}",
+    "sources": "{count, plural, one {# fonte in attesa di revisione} other {# fonti in attesa di revisione}}",
+    "triage": "Da smistare, nessun assegnatario",
+    "notify": "Avvisa i nuovi assegnatari via email",
+    "cancel": "Annulla",
+    "confirm": "Rimuovi",
+    "confirmAndMove": "{count, plural, one {Rimuovi e sposta # elemento} other {Rimuovi e sposta # elementi}}",
+    "error": "Non è stato possibile rimuovere questa persona. Riprova."
   },
   "departmentModal": {
     "renameTitle": "Rinomina reparto",
@@ -1136,6 +1205,11 @@
     "placeholder": "Cerca…",
     "noResults": "Nessun risultato.",
     "remove": "Rimuovi {label}"
+  },
+  "emailListInput": {
+    "placeholder": "Aggiungi indirizzi email",
+    "addMore": "Aggiungine altri o incolla una lista",
+    "remove": "Rimuovi {email}"
   },
   "markdownEditor": {
     "modeLabel": "Modalità editor",
@@ -1286,6 +1360,9 @@
     "previewAlt": "Logo di {name}",
     "hint": "PNG, SVG, JPEG o WebP, fino a {size} MB.",
     "tooLarge": "Il file supera i {size} MB. Scegline uno più piccolo."
+  },
+  "weekdayPicker": {
+    "label": "Giorni lavorativi"
   },
   "addCustomFieldModal": {
     "title": "Aggiungi campo",
@@ -1661,6 +1738,9 @@
     "breached": "SLA superato",
     "admins": "Amministratori",
     "noAdmins": "Nessun amministratore",
+    "members": "Membri",
+    "memberCount": "{count, plural, one {# membro} other {# membri}}",
+    "noMembers": "Nessun membro",
     "types": "Tipi",
     "noTypes": "Nessun tipo",
     "publicPage": "Pagina pubblica",

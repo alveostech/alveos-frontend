@@ -26,7 +26,9 @@ import { RadioCardGroup } from "@/app/_components/input/RadioCardGroup"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
+import { EmailListInput } from "@/app/_components/input/EmailListInput"
 import { Switch } from "@/app/_components/input/Switch"
+import { WeekdayPicker, type Weekday } from "@/app/_components/weekday-picker/WeekdayPicker"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
@@ -167,6 +169,8 @@ export const UIKitGallery = () => {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
   const [switchOn, setSwitchOn] = useState(true)
+  const [galleryEmails, setGalleryEmails] = useState(["ada@example.com", "grace@other.example", "not-an-email"])
+  const [weekdays, setWeekdays] = useState<Weekday[]>([1, 2, 3, 4, 5])
   const [inlineGroup, setInlineGroup] = useState<string | undefined>("desk")
   const [audience, setAudience] = useState<"internal" | "public">("internal")
   const [ticketAudience, setTicketAudience] = useState<"internal" | "external">("internal")
@@ -582,6 +586,26 @@ export const UIKitGallery = () => {
           />
           <Switch checked={false} onChange={() => {}} label="Disabled" disabled />
         </div>
+      </Section>
+
+      <Section title="Email list">
+        <div className="max-w-lg">
+          <EmailListInput
+            id="email-list-default"
+            label="Email addresses"
+            values={galleryEmails}
+            onChange={setGalleryEmails}
+            isWarning={(email) => !email.endsWith("@example.com")}
+            caption="Outside example.com in orange, invalid in red."
+          />
+        </div>
+      </Section>
+
+      <Section title="Weekday picker">
+        <WeekdayPicker value={weekdays} onChange={setWeekdays} />
+
+        <SubHeading>Week starting on Sunday</SubHeading>
+        <WeekdayPicker value={weekdays} onChange={setWeekdays} firstDay={7} />
       </Section>
 
       <Section title="Multi-select (searchable)">
