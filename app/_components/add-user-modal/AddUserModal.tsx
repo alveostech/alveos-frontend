@@ -2,14 +2,16 @@
 
 import { useState, type FormEvent } from "react"
 import { Send } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
+import { useSession } from "@/app/_providers/session-provider"
 import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
-import { Input } from "@/app/_components/input/Input"
+import { EMAIL_PATTERN, EmailListInput } from "@/app/_components/input/EmailListInput"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Select } from "@/app/_components/input/Select"
+import { Textarea } from "@/app/_components/input/Textarea"
 import client from "@/sdk/client"
 import type { OrganizationUserPublicSchema } from "@/sdk/api"
 
@@ -19,10 +21,11 @@ const ROLES: Role[] = ["MEMBER", "ADMIN"]
 
 const FORM_ID = "add-user-form"
 
-// Same check the browser does for type="email", enough to catch typos before the API's own check
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const domainOf = (email: string) => email.slice(email.lastIndexOf("@") + 1).toLowerCase()
 
 export type InviteResult = { status: "INVITED" | "ADDED", email: string }
+
+type InviteOutcome = { email: string, result: InviteResult } | { email: string, error: "alreadyMember" | "failed" }
 
 type AddUserModalProps = {
   open: boolean
@@ -33,68 +36,98 @@ type AddUserModalProps = {
    * fetching them on open would render a placeholder first and resize the modal mid-animation.
    */
   departments: DepartmentOption[]
-  /** After a successful invite; the modal closes itself. */
-  onInvited: (result: InviteResult) => void
+  /** After at least one invite went through; the modal closes itself when they all did. */
+  onInvited: (results: InviteResult[]) => void
 }
 
 /**
- * Invites someone to the organization by email: someone new gets a link to finish their
- * account, someone who already has one is added right away (the API decides).
+ * Invites people to the organization by email, all with the same roles: someone new gets a
+ * link to finish their account, someone who already has one is added right away (the API decides).
  */
 export const AddUserModal = ({ open, onClose, organizationId, departments, onInvited }: AddUserModalProps) => {
   const t = useTranslations("addUserModal")
   const tManage = useTranslations("manageUserDrawer")
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
+  const format = useFormatter()
+  const { user } = useSession()
+  const [emails, setEmails] = useState<string[]>([])
   const [role, setRole] = useState<Role>("MEMBER")
   // department id → role in it, for the checked departments
   const [departmentRoles, setDepartmentRoles] = useState<Map<number, Role>>(new Map())
+  // UI only: the invite API has no message yet, so it isn't sent
+  const [message, setMessage] = useState("")
   const [showErrors, setShowErrors] = useState(false)
   const [sending, setSending] = useState(false)
-  const [sendError, setSendError] = useState<"alreadyMember" | "failed" | null>(null)
+  const [sendErrors, setSendErrors] = useState<{ alreadyMember: string[], failed: string[] } | null>(null)
 
   // Reset the form on each opening (the modal stays mounted between openings).
   const [wasOpen, setWasOpen] = useState(open)
   if (open !== wasOpen) {
     setWasOpen(open)
     if (open) {
-      setName("")
-      setEmail("")
+      setEmails([])
       setRole("MEMBER")
       setDepartmentRoles(new Map())
+      setMessage("")
       setShowErrors(false)
-      setSendError(null)
+      setSendErrors(null)
     }
   }
 
-  const nameError = showErrors && !name.trim() && t("errors.nameRequired")
-  const emailError = showErrors && !EMAIL_PATTERN.test(email.trim()) && t("errors.invalidEmail")
+  // The organisation has no domain of its own yet: the inviter's email domain stands in.
+  const organizationDomain = user ? domainOf(user.email) : null
+  const isOutside = (email: string) => organizationDomain !== null && domainOf(email) !== organizationDomain
+  const outsideEmails = emails.filter((email) => EMAIL_PATTERN.test(email) && isOutside(email))
+  const hasInvalid = emails.some((email) => !EMAIL_PATTERN.test(email))
+
+  const emailsError = showErrors && (emails.length === 0 ? t("errors.emailRequired") : hasInvalid && t("errors.invalidEmails"))
+  const outsideWarning = outsideEmails.length > 0 && organizationDomain && (
+    <span className="text-orange-700 dark:text-orange-400">
+      {t("outsideDomain", { count: outsideEmails.length, email: outsideEmails[0], domain: organizationDomain })}
+    </span>
+  )
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!name.trim() || !EMAIL_PATTERN.test(email.trim())) {
+    if (emails.length === 0 || hasInvalid) {
       setShowErrors(true)
       return
     }
     setSending(true)
-    setSendError(null)
-    void client.organizations
-      .inviteOrganizationUser({
-        handler: { targetOrganizationId: organizationId },
-        name: name.trim(),
-        email: email.trim(),
-        role,
-        departments: [...departmentRoles].map(([departmentId, departmentRole]) => ({ departmentId, role: departmentRole })),
-      })
-      .then(({ status, data }) => {
-        if (status !== 200) {
-          setSendError(status === 409 ? "alreadyMember" : "failed")
+    setSendErrors(null)
+    const departmentsBody = [...departmentRoles].map(([departmentId, departmentRole]) => ({ departmentId, role: departmentRole }))
+    void Promise.all(
+      emails.map((email) =>
+        client.organizations
+          .inviteOrganizationUser({
+            handler: { targetOrganizationId: organizationId },
+            // one field for many addresses, so no names: the part before the @ stands in until they set theirs
+            name: email.slice(0, email.indexOf("@")).slice(0, 255),
+            email,
+            role,
+            departments: departmentsBody,
+          })
+          .then(({ status, data }): InviteOutcome =>
+            status === 200
+              ? { email, result: { status: data.status, email } }
+              : { email, error: status === 409 ? "alreadyMember" : "failed" })
+          .catch((): InviteOutcome => ({ email, error: "failed" })),
+      ),
+    )
+      .then((outcomes) => {
+        const results = outcomes.flatMap((outcome) => ("result" in outcome ? [outcome.result] : []))
+        const alreadyMember = outcomes.flatMap((outcome) => ("error" in outcome && outcome.error === "alreadyMember" ? [outcome.email] : []))
+        const failed = outcomes.flatMap((outcome) => ("error" in outcome && outcome.error === "failed" ? [outcome.email] : []))
+        if (results.length > 0) {
+          onInvited(results)
+        }
+        if (alreadyMember.length === 0 && failed.length === 0) {
+          onClose()
           return
         }
-        onInvited({ status: data.status, email: email.trim() })
-        onClose()
+        // keep only the addresses that didn't go through, so the admin can fix them and resend
+        setEmails([...alreadyMember, ...failed])
+        setSendErrors({ alreadyMember, failed })
       })
-      .catch(() => setSendError("failed"))
       .finally(() => setSending(false))
   }
 
@@ -122,43 +155,31 @@ export const AddUserModal = ({ open, onClose, organizationId, departments, onInv
       description={t("description")}
       footer={
         <>
+          <p className="mr-auto self-center text-xs text-zinc-500 dark:text-zinc-400">{t("expiry")}</p>
           <Button variant="secondary" onClick={onClose} disabled={sending}>
             {t("cancel")}
           </Button>
           <Button type="submit" form={FORM_ID} icon={Send} loading={sending}>
-            {t("send")}
+            {t("send", { count: emails.length })}
           </Button>
         </>
       }
     >
       <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Input
-            id="add-user-name"
-            label={t("name")}
-            required
-            maxLength={255}
-            autoComplete="off"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            error={nameError}
-          />
-          <Input
-            id="add-user-email"
-            type="email"
-            label={t("email")}
-            required
-            maxLength={255}
-            autoComplete="off"
-            placeholder={t("emailPlaceholder")}
-            value={email}
-            onChange={(event) => {
-              setEmail(event.target.value)
-              setSendError(null)
-            }}
-            error={emailError || (sendError === "alreadyMember" && t("errors.alreadyMember"))}
-          />
-        </div>
+        <EmailListInput
+          id="add-user-emails"
+          label={t("emails")}
+          required
+          values={emails}
+          onChange={(values) => {
+            setEmails(values)
+            setSendErrors(null)
+          }}
+          isWarning={isOutside}
+          placeholder={t("emailsPlaceholder")}
+          error={emailsError}
+          caption={outsideWarning}
+        />
 
         <RadioGroup
           name="add-user-role"
@@ -172,20 +193,19 @@ export const AddUserModal = ({ open, onClose, organizationId, departments, onInv
           }))}
         />
 
-        <fieldset className="flex flex-col gap-2">
+        <fieldset className="flex flex-col">
           <legend className="mb-1 text-sm font-medium text-black dark:text-zinc-50">{t("departments")}</legend>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("departmentsHint")}</p>
           {departments.length === 0 && (
             <p className="text-sm text-zinc-500">{t("noDepartments")}</p>
           )}
           {departments.length > 0 && (
-            <ul className="flex flex-col rounded-lg border border-black/8 dark:border-white/[.145]">
+            <ul className="flex flex-col">
               {departments.map((department) => {
                 const departmentRole = departmentRoles.get(department.id)
                 return (
                   <li
                     key={department.id}
-                    className="flex min-h-12 items-center justify-between gap-3 border-b border-black/8 px-3 py-2 last:border-0 dark:border-white/[.145]"
+                    className="flex min-h-12 items-center justify-between gap-3 border-b border-black/8 py-2 last:border-0 dark:border-white/[.145]"
                   >
                     <Checkbox
                       id={`add-user-department-${department.id}`}
@@ -193,20 +213,19 @@ export const AddUserModal = ({ open, onClose, organizationId, departments, onInv
                       checked={departmentRole !== undefined}
                       onChange={(event) => toggleDepartment(department.id, event.target.checked)}
                     />
-                    {departmentRole !== undefined && (
-                      <div className="w-44">
-                        <label htmlFor={`add-user-department-role-${department.id}`} className="sr-only">
-                          {t("roleIn", { name: department.name })}
-                        </label>
-                        <Select
-                          id={`add-user-department-role-${department.id}`}
-                          size="sm"
-                          options={departmentRoleOptions}
-                          value={departmentRole}
-                          onChange={(value) => setDepartmentRole(department.id, value as Role)}
-                        />
-                      </div>
-                    )}
+                    <div className="w-32">
+                      <label htmlFor={`add-user-department-role-${department.id}`} className="sr-only">
+                        {t("roleIn", { name: department.name })}
+                      </label>
+                      <Select
+                        id={`add-user-department-role-${department.id}`}
+                        size="sm"
+                        options={departmentRoleOptions}
+                        value={departmentRole ?? "MEMBER"}
+                        disabled={departmentRole === undefined}
+                        onChange={(value) => setDepartmentRole(department.id, value as Role)}
+                      />
+                    </div>
                   </li>
                 )
               })}
@@ -214,10 +233,23 @@ export const AddUserModal = ({ open, onClose, organizationId, departments, onInv
           )}
         </fieldset>
 
-        {sendError === "failed" && (
-          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-            {t("errors.failed")}
-          </p>
+        <Textarea
+          id="add-user-message"
+          label={<>{t("message")} <span className="font-normal text-zinc-500 dark:text-zinc-400">{t("optional")}</span></>}
+          rows={2}
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+        />
+
+        {sendErrors && (
+          <div role="alert" className="flex flex-col gap-1 text-sm text-red-600 dark:text-red-400">
+            {sendErrors.alreadyMember.length > 0 && (
+              <p>{t("errors.alreadyMember", { emails: format.list(sendErrors.alreadyMember) })}</p>
+            )}
+            {sendErrors.failed.length > 0 && (
+              <p>{t("errors.failed", { emails: format.list(sendErrors.failed) })}</p>
+            )}
+          </div>
         )}
       </form>
     </Modal>

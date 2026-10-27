@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Ban, CircleCheck, MoreHorizontal, Plus, Send, UserCog, UserMinus } from "lucide-react"
+import { Ban, CircleCheck, MoreHorizontal, Plus, Send, User, UserCog, UserMinus } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { NUMERIC_DATE } from "@/i18n/config"
@@ -15,6 +15,7 @@ import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
 import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
 import { Menu } from "@/app/_components/menu/Menu"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
+import { RemovePersonModal } from "@/app/_components/remove-person-modal/RemovePersonModal"
 import { ManageUserDrawer } from "@/app/_components/manage-user-drawer/ManageUserDrawer"
 import { AddUserModal } from "@/app/_components/add-user-modal/AddUserModal"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
@@ -40,7 +41,7 @@ const OrganizationUsersPage = () => {
   const tMembers = useTranslations("members")
   const tRoles = useTranslations("common.roles")
   const format = useFormatter()
-  const { user: currentUser, activeOrganizationId } = useSession()
+  const { user: currentUser, memberships, activeOrganizationId } = useSession()
   const { refreshSummary } = useOrganizationSummary()
   const [{ page, sorter }, setQueryState] = useTableQueryState()
   const [loading, setLoading] = useState(true)
@@ -116,6 +117,12 @@ const OrganizationUsersPage = () => {
   }
 
   const closeDialog = () => setDialogOpen(false)
+
+  // Remove has its own modal; block and revoke share the confirm one.
+  const confirmKind = dialog && dialog.kind !== "remove" ? dialog.kind : null
+  const organizationName = memberships.find((membership) => membership.organizationId === activeOrganizationId)?.organization.name ?? ""
+  // whoever can take over a removed person's work: the active people on this page
+  const assignees = users.filter((user) => user.id !== dialog?.user.id && user.accountCompleted && !user.blocked)
 
   // After a change: reload the list and the layout's summary counts.
   const reload = () => {
@@ -264,7 +271,7 @@ const OrganizationUsersPage = () => {
                       user.blocked
                         ? { id: "unblock", label: t("actions.unblock"), icon: CircleCheck, disabled: isSelf, onSelect: () => unblock(user) }
                         : { id: "block", label: t("actions.block"), icon: Ban, disabled: isSelf, onSelect: () => openDialog("block", user) },
-                      { id: "remove", label: t("actions.remove"), icon: UserMinus, danger: true, disabled: isSelf, onSelect: () => openDialog("remove", user) },
+                      { id: "remove", label: t("actions.remove"), icon: User, danger: true, disabled: isSelf, onSelect: () => openDialog("remove", user) },
                     ]
                   : [
                       { id: "manage", label: t("actions.manage"), icon: UserCog, onSelect: () => openDrawer(user) },
@@ -355,26 +362,41 @@ const OrganizationUsersPage = () => {
         onRowClick={openDrawer}
       />
       <ConfirmModal
-        open={dialogOpen}
+        open={dialogOpen && confirmKind !== null}
         onClose={closeDialog}
         onConfirm={confirmDialog}
-        title={dialog ? t(`${dialog.kind}Modal.title`, { name: dialog.user.name }) : ""}
-        confirmLabel={dialog ? t(`${dialog.kind}Modal.confirm`) : undefined}
+        title={confirmKind && dialog ? t(`${confirmKind}Modal.title`, { name: dialog.user.name }) : ""}
+        confirmLabel={confirmKind ? t(`${confirmKind}Modal.confirm`) : undefined}
         confirmIcon={dialog?.kind === "block" ? Ban : UserMinus}
         variant="danger"
         loading={actionLoading}
         error={actionError ? t("actionError") : undefined}
       >
-        {dialog && <p>{t(`${dialog.kind}Modal.body`)}</p>}
+        {confirmKind && <p>{t(`${confirmKind}Modal.body`)}</p>}
       </ConfirmModal>
+      <RemovePersonModal
+        open={dialogOpen && dialog?.kind === "remove"}
+        onClose={closeDialog}
+        onConfirm={confirmDialog}
+        person={dialog?.kind === "remove" ? dialog.user : null}
+        organizationName={organizationName}
+        assignees={assignees}
+        loading={actionLoading}
+        error={actionError}
+      />
       {activeOrganizationId !== null && (
         <AddUserModal
           open={addOpen}
           onClose={() => setAddOpen(false)}
           organizationId={activeOrganizationId}
           departments={departmentOptions ?? []}
-          onInvited={({ status, email }) => {
+          onInvited={(results) => {
             reload()
+            if (results.length > 1) {
+              showToast(t("invitesSent", { count: results.length }))
+              return
+            }
+            const [{ status, email }] = results
             showToast(status === "INVITED" ? t("inviteSent", { email }) : t("memberAdded", { email }))
           }}
         />

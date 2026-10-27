@@ -1,16 +1,19 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
+import { useState } from "react"
 import { Save } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { defaultLocale, localeNames, locales, type Locale } from "@/i18n/config"
 import { useSession } from "@/app/_providers/session-provider"
+import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
+import { Chip } from "@/app/_components/chip/Chip"
 import { Input } from "@/app/_components/input/Input"
 import { Select } from "@/app/_components/input/Select"
+import { LogoPicker } from "@/app/_components/logo-picker/LogoPicker"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SettingRow } from "@/app/_components/setting-row/SettingRow"
+import { WeekdayPicker, type Weekday } from "@/app/_components/weekday-picker/WeekdayPicker"
 
 const ADDRESS_DOMAIN = ".alveos.ai"
 const TIME_ZONES = [
@@ -23,7 +26,14 @@ const TIME_ZONES = [
 ]
 const DATE_FORMATS = ["DMY", "MDY", "YMD"] as const
 const WEEK_STARTS = ["monday", "sunday", "saturday"] as const
+const WEEK_START_DAYS: Record<(typeof WEEK_STARTS)[number], Weekday> = { monday: 1, sunday: 7, saturday: 6 }
 const SLA_CLOCKS = ["always", "business", "alwaysRunning"] as const
+const WORKING_DAYS: Weekday[] = [1, 2, 3, 4, 5]
+const HOURS_START = "08:30"
+const HOURS_END = "17:30"
+// mock fixtures until the API exposes the organisation's holiday calendar and owner
+const HOLIDAY_REGION = "IT"
+const MOCK_OWNER = "Elena V."
 
 // "Acme Services" → "acme-services"
 const slugify = (value: string) =>
@@ -39,13 +49,14 @@ const exampleDate = (format: (typeof DATE_FORMATS)[number]) => {
 }
 
 /**
- * Organization-wide settings, General section.
- * UI only for now: the API can't update an organization yet (and has no logo storage, address,
- * language, time zone, date format, issue prefix or SLA clock), so nothing here is saved — Save
- * stays disabled until it can.
+ * Organisation-wide settings, General section.
+ * UI only for now: the API can't update an organisation yet (and has no logo storage, address,
+ * language, time zone, date format, working hours, issue prefix or SLA clock), so nothing here is
+ * saved — Save stays disabled until it can, and the ownership and danger-zone buttons do nothing.
  */
 const OrganizationSettingsPage = () => {
   const t = useTranslations("organization.settings")
+  const locale = useLocale()
   const { memberships, activeOrganizationId } = useSession()
   const organization = memberships.find(
     (membership) => membership.organizationId === activeOrganizationId,
@@ -57,35 +68,37 @@ const OrganizationSettingsPage = () => {
   const [timeZone, setTimeZone] = useState(TIME_ZONES[0])
   const [dateFormat, setDateFormat] = useState<(typeof DATE_FORMATS)[number]>("DMY")
   const [weekStart, setWeekStart] = useState<(typeof WEEK_STARTS)[number]>("monday")
+  const [workingDays, setWorkingDays] = useState(WORKING_DAYS)
+  const [hoursStart, setHoursStart] = useState(HOURS_START)
+  const [hoursEnd, setHoursEnd] = useState(HOURS_END)
   const [issuePrefix, setIssuePrefix] = useState("ACM")
   const [slaClock, setSlaClock] = useState<(typeof SLA_CLOCKS)[number]>("always")
   // a local preview of the picked file; nothing is uploaded
   const [logoUrl, setLogoUrl] = useState<string | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
 
-  // Refill the form when the admin switches organization while on this page.
-  const [shownOrganizationId, setShownOrganizationId] = useState(activeOrganizationId)
-  if (activeOrganizationId !== shownOrganizationId) {
-    setShownOrganizationId(activeOrganizationId)
+  const reset = () => {
     setName(organization?.name ?? "")
     setAddress(slugify(organization?.name ?? ""))
+    setLanguage(defaultLocale)
+    setTimeZone(TIME_ZONES[0])
+    setDateFormat("DMY")
+    setWeekStart("monday")
+    setWorkingDays(WORKING_DAYS)
+    setHoursStart(HOURS_START)
+    setHoursEnd(HOURS_END)
+    setIssuePrefix("ACM")
+    setSlaClock("always")
     setLogoUrl(null)
   }
 
-  // Release the previous preview's object URL whenever it's replaced or the page unmounts.
-  useEffect(() => {
-    return () => {
-      if (logoUrl) {
-        URL.revokeObjectURL(logoUrl)
-      }
-    }
-  }, [logoUrl])
-
-  const pickLogo = (file: File | undefined) => {
-    if (file) {
-      setLogoUrl(URL.createObjectURL(file))
-    }
+  // Refill the form when the admin switches organisation while on this page.
+  const [shownOrganizationId, setShownOrganizationId] = useState(activeOrganizationId)
+  if (activeOrganizationId !== shownOrganizationId) {
+    setShownOrganizationId(activeOrganizationId)
+    reset()
   }
+
+  const holidayRegion = new Intl.DisplayNames([locale], { type: "region" }).of(HOLIDAY_REGION) ?? HOLIDAY_REGION
 
   return (
     <div className="flex max-w-3xl flex-col gap-4">
@@ -93,129 +106,118 @@ const OrganizationSettingsPage = () => {
         {t("general.description", { name: name.trim() || (organization?.name ?? "") })}
       </p>
 
-      <SectionCard title={t("general.organization.title")}>
-        <SettingRow
-          htmlFor="organization-name"
-          label={t("general.organization.name.label")}
-          description={t("general.organization.name.description")}
-        >
-          <div className="w-full sm:w-64">
-            <Input
-              id="organization-name"
-              size="sm"
-              required
-              maxLength={255}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </div>
-        </SettingRow>
-        <SettingRow
-          htmlFor="organization-logo"
-          label={t("general.organization.logo.label")}
-          description={t("general.organization.logo.description")}
-        >
-          <div className="flex items-center gap-3">
-            <div className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-md bg-amber-500/20 text-xs font-semibold text-amber-700 dark:text-amber-400">
-              {logoUrl
-                ? <Image src={logoUrl} alt={t("general.organization.logo.previewAlt")} width={32} height={32} unoptimized className="size-full object-contain" />
-                : name.trim().slice(0, 2).toUpperCase()}
-            </div>
-            <Button id="organization-logo" variant="secondary" size="sm" onClick={() => fileInputRef.current?.click()}>
-              {t("general.organization.logo.change")}
-            </Button>
-            {logoUrl && (
-              <Button variant="ghost" size="sm" onClick={() => setLogoUrl(null)}>
-                {t("general.organization.logo.remove")}
-              </Button>
-            )}
-            {/* no shared file field yet (FileInput is deferred in the KB): a hidden native input behind the button */}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/svg+xml,image/jpeg,image/webp"
-              hidden
-              onChange={(event) => {
-                pickLogo(event.target.files?.[0])
-                event.target.value = ""
-              }}
-            />
-          </div>
-        </SettingRow>
-        <SettingRow
-          htmlFor="organization-address"
-          label={t("general.organization.address.label")}
-          description={t("general.organization.address.description")}
-        >
-          <div className="w-full sm:w-64">
-            <Input
-              id="organization-address"
-              size="sm"
-              value={address}
-              onChange={(event) => setAddress(slugify(event.target.value))}
-              append={<span className="text-zinc-500">{ADDRESS_DOMAIN}</span>}
-            />
-          </div>
-        </SettingRow>
+      <SectionCard title={t("general.profile.title")}>
+        <LogoPicker value={logoUrl} onChange={setLogoUrl} name={name} hint={t("general.profile.logoHint")} />
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+          <Input
+            id="organization-name"
+            size="sm"
+            label={t("general.profile.name")}
+            required
+            omitRequiredStar
+            maxLength={255}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+          />
+          <Input
+            id="organization-address"
+            size="sm"
+            label={t("general.profile.address")}
+            value={address}
+            onChange={(event) => setAddress(slugify(event.target.value))}
+            append={<span className="text-zinc-500">{ADDRESS_DOMAIN}</span>}
+          />
+          <Select
+            id="organization-language"
+            size="sm"
+            label={t("general.profile.language")}
+            value={language}
+            onChange={(value) => setLanguage(value as Locale)}
+            options={locales.map((value) => ({ value, label: localeNames[value] }))}
+          />
+          <Select
+            id="organization-time-zone"
+            size="sm"
+            label={t("general.profile.timeZone")}
+            value={timeZone}
+            onChange={setTimeZone}
+            options={TIME_ZONES.map((value) => ({ value, label: value }))}
+          />
+          <Select
+            id="organization-date-format"
+            size="sm"
+            label={t("general.profile.dateFormat")}
+            value={dateFormat}
+            onChange={(value) => setDateFormat(value as (typeof DATE_FORMATS)[number])}
+            options={DATE_FORMATS.map((value) => ({ value, label: exampleDate(value) }))}
+          />
+          <Select
+            id="organization-week-start"
+            size="sm"
+            label={t("general.profile.weekStart.label")}
+            value={weekStart}
+            onChange={(value) => setWeekStart(value as (typeof WEEK_STARTS)[number])}
+            options={WEEK_STARTS.map((value) => ({ value, label: t(`general.profile.weekStart.${value}`) }))}
+          />
+        </div>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("general.profile.note")}</p>
       </SectionCard>
 
-      <SectionCard title={t("general.region.title")} meta={t("general.region.meta")}>
-        <SettingRow
-          htmlFor="organization-language"
-          label={t("general.region.language.label")}
-          description={t("general.region.language.description")}
-        >
-          <div className="w-full sm:w-40">
-            <Select
-              id="organization-language"
-              size="sm"
-              value={language}
-              onChange={(value) => setLanguage(value as Locale)}
-              options={locales.map((locale) => ({ value: locale, label: localeNames[locale] }))}
-            />
-          </div>
-        </SettingRow>
-        <SettingRow
-          htmlFor="organization-time-zone"
-          label={t("general.region.timeZone.label")}
-          description={t("general.region.timeZone.description")}
-        >
-          <div className="w-full sm:w-56">
-            <Select
-              id="organization-time-zone"
-              size="sm"
-              value={timeZone}
-              onChange={setTimeZone}
-              options={TIME_ZONES.map((value) => ({ value, label: value }))}
-            />
-          </div>
-        </SettingRow>
-        <SettingRow
-          htmlFor="organization-date-format"
-          label={t("general.region.dateFormat.label")}
-          description={t("general.region.dateFormat.description")}
-        >
-          <div className="flex gap-2">
-            <div className="w-36">
-              <Select
-                id="organization-date-format"
+      <SectionCard title={t("general.hours.title")}>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("general.hours.description")}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <WeekdayPicker value={workingDays} onChange={setWorkingDays} firstDay={WEEK_START_DAYS[weekStart]} />
+          <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
+            <div className="w-28">
+              <Input
+                type="time"
                 size="sm"
-                value={dateFormat}
-                onChange={(value) => setDateFormat(value as (typeof DATE_FORMATS)[number])}
-                options={DATE_FORMATS.map((value) => ({ value, label: exampleDate(value) }))}
+                aria-label={t("general.hours.start")}
+                value={hoursStart}
+                onChange={(event) => setHoursStart(event.target.value)}
               />
             </div>
-            <div className="w-32">
-              <Select
-                id="organization-week-start"
+            {t("general.hours.to")}
+            <div className="w-28">
+              <Input
+                type="time"
                 size="sm"
-                value={weekStart}
-                onChange={(value) => setWeekStart(value as (typeof WEEK_STARTS)[number])}
-                options={WEEK_STARTS.map((value) => ({ value, label: t(`general.region.weekStart.${value}`) }))}
+                aria-label={t("general.hours.end")}
+                value={hoursEnd}
+                onChange={(event) => setHoursEnd(event.target.value)}
               />
             </div>
           </div>
-        </SettingRow>
+          <Button variant="secondary" size="sm">
+            {t("general.hours.holidays", { region: holidayRegion })}
+          </Button>
+        </div>
+      </SectionCard>
+
+      <SectionCard title={t("general.ownership.title")}>
+        <div>
+          <SettingRow label={t("general.ownership.region.label")} description={t("general.ownership.region.description")}>
+            <Chip>{t("general.ownership.region.value")}</Chip>
+          </SettingRow>
+          <SettingRow
+            leading={<Avatar name={MOCK_OWNER} size="md" decorative />}
+            label={t("general.ownership.owner.label", { name: MOCK_OWNER })}
+            description={t("general.ownership.owner.description")}
+          >
+            <Button variant="secondary" size="sm">{t("general.ownership.owner.transfer")}</Button>
+          </SettingRow>
+        </div>
+      </SectionCard>
+
+      <SectionCard title={t("general.danger.title")} tone="danger">
+        <div>
+          <SettingRow label={t("general.danger.export.label")} description={t("general.danger.export.description")}>
+            <Button variant="secondary" size="sm">{t("general.danger.export.action")}</Button>
+          </SettingRow>
+          <SettingRow label={t("general.danger.delete.label")} description={t("general.danger.delete.description")}>
+            <Button variant="danger" size="sm">{t("general.danger.delete.action")}</Button>
+          </SettingRow>
+        </div>
       </SectionCard>
 
       <SectionCard title={t("general.issues.title")} meta={t("general.issues.meta")}>
@@ -253,6 +255,9 @@ const OrganizationSettingsPage = () => {
 
       <div className="flex items-center justify-end gap-3 pt-2">
         <p className="mr-auto text-sm text-zinc-500">{t("comingSoon")}</p>
+        <Button variant="secondary" onClick={reset}>
+          {t("discard")}
+        </Button>
         <Button icon={Save} disabled>
           {t("save")}
         </Button>

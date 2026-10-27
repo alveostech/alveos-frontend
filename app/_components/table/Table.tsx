@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl"
 export type TableColumn<Row> = {
   key: string
   header: string
+  /** A short line under the header, e.g. how many people have that role. */
+  caption?: string
   accessor: (row: Row) => React.ReactNode
   sortable?: boolean
 }
@@ -39,6 +41,8 @@ type TableProps<Row> = {
   onRowClick?: (row: Row) => void
   /** Matched against `rowKey(row)`; the matching row is highlighted. */
   selectedRowKey?: string | number
+  /** Groups consecutive rows under a full-width label row, e.g. the area a permission belongs to. */
+  rowGroup?: (row: Row) => string
 }
 
 const ROW_TONE_CLASSES: Record<TableRowTone, string> = {
@@ -100,6 +104,7 @@ export const Table = <Row,>({
   rowAppearance,
   onRowClick,
   selectedRowKey,
+  rowGroup,
 }: TableProps<Row>) => {
   const t = useTranslations("table")
 
@@ -128,7 +133,7 @@ export const Table = <Row,>({
                 sorter === column.key || sorter === `-${column.key}`
               const descending = sorter === `-${column.key}`
               return (
-                <th key={column.key} className="px-4 py-2.5 font-medium">
+                <th key={column.key} className="px-4 py-2.5 align-bottom font-medium">
                   {column.sortable ? (
                     <button
                       type="button"
@@ -145,20 +150,30 @@ export const Table = <Row,>({
                   ) : (
                     column.header
                   )}
+                  {column.caption && <span className="block text-xs font-normal text-zinc-500 dark:text-zinc-400">{column.caption}</span>}
                 </th>
               )
             })}
           </tr>
         </thead>
         <tbody>
-          {data.map((row) => {
+          {data.map((row, index) => {
             const key = rowKey(row)
+            const group = rowGroup?.(row)
+            const startsGroup = group !== undefined && (index === 0 || rowGroup?.(data[index - 1]) !== group)
             const { tone = "default", marker = "none" } = rowAppearance?.(row) ?? {}
             const selected = selectedRowKey !== undefined && selectedRowKey === key
             const detail = rowDetail?.(row)
 
             return (
               <Fragment key={key}>
+                {startsGroup && (
+                  <tr className="border-b border-black/8 bg-black/[.02] dark:border-white/[.145] dark:bg-white/[.03]">
+                    <th colSpan={columns.length} scope="colgroup" className="px-4 py-1.5 text-xs font-medium tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+                      {group}
+                    </th>
+                  </tr>
+                )}
                 <tr
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                   onKeyDown={

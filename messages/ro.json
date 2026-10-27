@@ -387,7 +387,8 @@
     "tabs": {
       "departments": "Departamente",
       "projects": "Proiecte",
-      "users": "Utilizatori",
+      "users": "Persoane",
+      "roles": "Roluri",
       "settings": "Setări"
     },
     "contextLink": {
@@ -402,43 +403,54 @@
       },
       "general": {
         "description": "Cum arată și cum funcționează {name} pentru toți.",
-        "organization": {
-          "title": "Organizație",
-          "name": {
-            "label": "Nume",
-            "description": "Afișat în bara laterală, în emailuri și pe paginile publice."
-          },
-          "logo": {
-            "label": "Logo",
-            "description": "Imagine pătrată, de cel puțin 128 px.",
-            "change": "Schimbă",
-            "remove": "Elimină",
-            "previewAlt": "Previzualizare logo"
-          },
-          "address": {
-            "label": "Adresă",
-            "description": "Unde se autentifică oamenii. Paginile publice ale departamentelor se află sub ea."
-          }
-        },
-        "region": {
-          "title": "Limbă și regiune",
-          "meta": "Valori implicite · fiecare persoană le poate schimba",
-          "language": {
-            "label": "Limbă",
-            "description": "Interfață, emailuri și răspunsurile Alveos. Alveos răspunde în continuare clienților în limba lor."
-          },
-          "timeZone": {
-            "label": "Fus orar",
-            "description": "Folosit pentru termene, rapoarte și rezumatul săptămânal."
-          },
-          "dateFormat": {
-            "label": "Format dată și începutul săptămânii",
-            "description": "Cum se scriu datele și în ce zi începe săptămâna."
-          },
+        "profile": {
+          "title": "Profil",
+          "logoHint": "PNG sau SVG, pătrat, de cel puțin 256 px. Afișat în aplicație și pe paginile publice.",
+          "name": "Numele organizației",
+          "address": "Adresă",
+          "language": "Limba implicită",
+          "timeZone": "Fus orar",
+          "dateFormat": "Format dată",
           "weekStart": {
+            "label": "Săptămâna începe",
             "monday": "Luni",
             "sunday": "Duminică",
             "saturday": "Sâmbătă"
+          },
+          "note": "Fiecare persoană își poate alege limba. Rezumatele AI și notele de predare folosesc limba tichetului."
+        },
+        "hours": {
+          "title": "Program de lucru",
+          "description": "Cronometrele SLA numără doar orele de lucru. Un departament își poate seta propriul program în setările sale.",
+          "start": "Ora de început",
+          "end": "Ora de sfârșit",
+          "to": "până la",
+          "holidays": "Sărbători · {region}"
+        },
+        "ownership": {
+          "title": "Date și proprietate",
+          "region": {
+            "label": "Regiunea datelor",
+            "description": "Toate tichetele, înregistrările și cunoștințele sunt stocate și procesate în UE.",
+            "value": "UE · Frankfurt"
+          },
+          "owner": {
+            "label": "{name} · Proprietar",
+            "description": "Proprietarul gestionează facturarea și poate șterge organizația.",
+            "transfer": "Transferă proprietatea"
+          }
+        },
+        "danger": {
+          "title": "Zonă periculoasă",
+          "export": {
+            "label": "Exportă toate datele",
+            "description": "Tichete, comentarii, surse, cunoștințe și jurnalul de audit în JSON și CSV. Trimitem proprietarului un link pe email.",
+            "action": "Solicită exportul"
+          },
+          "delete": {
+            "label": "Șterge organizația",
+            "description": "Doar proprietarul. Datele se păstrează 30 de zile, apoi se șterg definitiv.",
+            "action": "Șterge organizația"
           }
         },
         "issues": {
@@ -460,6 +472,7 @@
         }
       },
       "comingSoon": "Salvarea setărilor organizației va fi disponibilă în curând.",
+      "discard": "Renunță",
       "save": "Salvează modificările",
       "access": {
         "description": "Reguli pentru întreaga organizație · fiecare modificare ajunge în jurnalul de audit.",
@@ -546,7 +559,7 @@
       "empty": "Niciun utilizator deocamdată.",
       "loadError": "Utilizatorii nu au putut fi încărcați.",
       "you": "Tu",
-      "addUser": "Adaugă utilizator",
+      "addUser": "Invită persoane",
       "toolbar": {
         "searchPlaceholder": "Caută după nume sau email…",
         "departmentPrefix": "Departament:",
@@ -575,11 +588,6 @@
         "body": "Pierde accesul la această organizație până când îl deblochezi. Tichetele și istoricul rămân.",
         "confirm": "Blochează"
       },
-      "removeModal": {
-        "title": "Elimini pe {name} din organizație?",
-        "body": "Pierde toate apartenențele la departamentele din această organizație. Contul rămâne.",
-        "confirm": "Elimină"
-      },
       "actionError": "Ceva n-a mers. Încearcă din nou.",
       "revokeModal": {
         "title": "Revoci invitația pentru {name}?",
@@ -588,7 +596,51 @@
       },
       "inviteSent": "Invitație trimisă către {email}.",
       "memberAdded": "{email} avea deja un cont și acum face parte din organizație.",
+      "invitesSent": "{count, plural, one {# invitație trimisă.} few {# invitații trimise.} other {# de invitații trimise.}}",
       "inviteResent": "Invitație nouă trimisă către {email}."
+    },
+    "roles": {
+      "description": "Patru roluri fixe. O persoană are un rol în organizație și, pentru fiecare departament, membru sau admin. Rolurile personalizate nu sunt în MVP.",
+      "footnote": "Clienții MCP acționează ca persoana care i-a conectat, cu același rol. Un client pe o pagină publică nu este o persoană aici: clienții au conturi doar pe partea publică.",
+      "people": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
+      "perDepartment": "pe departament",
+      "notAvailable": "Încă indisponibil",
+      "columns": {
+        "permission": "Ce pot face",
+        "orgAdmin": "Admin org",
+        "departmentAdmin": "Admin de departament",
+        "member": "Membru",
+        "guest": "Invitat"
+      },
+      "areas": {
+        "issues": "Tichete",
+        "knowledge": "Cunoștințe",
+        "configuration": "Configurare",
+        "organization": "Organizație"
+      },
+      "permissions": {
+        "workOnIssues": "Vede și lucrează pe tichete",
+        "acceptAiProposals": "Acceptă propunerile AI dintr-o sursă",
+        "shareIssues": "Partajează un tichet sau adaugă persoane într-un proiect",
+        "deleteIssues": "Șterge un tichet",
+        "writeDrafts": "Scrie ciorne",
+        "publishArticles": "Publică un articol sau îl face public",
+        "configureDepartments": "Stări, tipuri de tichete, câmpuri, pagină publică",
+        "addDepartmentMembers": "Adaugă persoane într-un departament",
+        "manageDepartments": "Creează și arhivează departamente",
+        "invitePeople": "Invită persoane și schimbă rolurile org",
+        "manageSettings": "Securitate, AI și date, canale",
+        "seeAuditLog": "Vede jurnalul de audit",
+        "billing": "Facturare și ștergerea organizației"
+      },
+      "access": {
+        "all": "Toate",
+        "yes": "Da",
+        "no": "Nu",
+        "ownDepartment": "Propriul departament",
+        "ownDepartments": "Propriile departamente",
+        "sharedOnly": "Doar partajate"
+      }
     },
     "departments": {
       "columns": {
@@ -1007,9 +1059,9 @@
   "addUserModal": {
     "title": "Adaugă utilizator",
     "description": "Cine e nou primește un email ca să-și seteze parola și să se alăture. Cine are deja un cont Alveos este adăugat imediat.",
-    "name": "Nume complet",
-    "email": "Email",
-    "emailPlaceholder": "nume@companie.ro",
+    "emails": "Adrese de email",
+    "emailsPlaceholder": "Lipește sau scrie adresele de email",
+    "outsideDomain": "{count, plural, one {{email} este în afara {domain}. Verifică adresa înainte de trimitere.} few {# adrese sunt în afara {domain}. Verifică-le înainte de trimitere.} other {# de adrese sunt în afara {domain}. Verifică-le înainte de trimitere.}}",
     "organizationRole": "Rol în organizație",
     "roles": {
       "MEMBER": {
@@ -1022,17 +1074,34 @@
       }
     },
     "departments": "Departamente",
-    "departmentsHint": "Alege departamentele în care va lucra și rolul în fiecare.",
     "noDepartments": "Această organizație nu are încă departamente.",
     "roleIn": "Rol în {name}",
+    "message": "Mesaj",
+    "optional": "(opțional)",
+    "expiry": "Invitațiile expiră după 7 zile.",
     "cancel": "Anulează",
-    "send": "Trimite invitația",
+    "send": "{count, plural, =0 {Trimite invitația} one {Trimite invitația} few {Trimite # invitații} other {Trimite # de invitații}}",
     "errors": {
-      "nameRequired": "Introdu numele.",
-      "invalidEmail": "Introdu o adresă de email validă.",
-      "alreadyMember": "Această persoană face deja parte din organizație.",
-      "failed": "Invitația nu a putut fi trimisă. Încearcă din nou."
+      "emailRequired": "Introdu cel puțin o adresă de email.",
+      "invalidEmails": "Corectează sau elimină adresele marcate cu roșu.",
+      "alreadyMember": "Deja în organizație: {emails}.",
+      "failed": "Nu am putut trimite invitația către {emails}. Încearcă din nou."
     }
+  },
+  "removePersonModal": {
+    "title": "Elimini {name} din {organization}?",
+    "body": "{name} nu se mai poate autentifica, iar clienții MCP conectați de {name} nu mai funcționează. Comentariile, modificările AI acceptate și intrările din jurnal rămân, cu numele păstrat.",
+    "moveTo": "Mută munca deschisă la",
+    "issues": "{count, plural, one {# tichet deschis în {department}} few {# tichete deschise în {department}} other {# de tichete deschise în {department}}}",
+    "pastSla": "{count, plural, one {# peste SLA} few {# peste SLA} other {# peste SLA}}",
+    "procedures": "{count, plural, one {# procedură deținută} few {# proceduri deținute} other {# de proceduri deținute}}",
+    "sources": "{count, plural, one {# sursă așteaptă revizuirea} few {# surse așteaptă revizuirea} other {# de surse așteaptă revizuirea}}",
+    "triage": "De triat, fără responsabil",
+    "notify": "Anunță noii responsabili pe email",
+    "cancel": "Anulează",
+    "confirm": "Elimină",
+    "confirmAndMove": "{count, plural, one {Elimină și mută # element} few {Elimină și mută # elemente} other {Elimină și mută # de elemente}}",
+    "error": "Nu am putut elimina persoana. Încearcă din nou."
   },
   "departmentModal": {
     "renameTitle": "Redenumește departamentul",
@@ -1136,6 +1205,11 @@
     "placeholder": "Caută…",
     "noResults": "Niciun rezultat.",
     "remove": "Elimină {label}"
+  },
+  "emailListInput": {
+    "placeholder": "Adaugă adrese de email",
+    "addMore": "Adaugă altele sau lipește o listă",
+    "remove": "Elimină {email}"
   },
   "markdownEditor": {
     "modeLabel": "Mod editor",
@@ -1286,6 +1360,9 @@
     "previewAlt": "Logoul {name}",
     "hint": "PNG, SVG, JPEG sau WebP, până la {size} MB.",
     "tooLarge": "Fișierul depășește {size} MB. Alege unul mai mic."
+  },
+  "weekdayPicker": {
+    "label": "Zile lucrătoare"
   },
   "addCustomFieldModal": {
     "title": "Adaugă câmp",
@@ -1661,6 +1738,9 @@
     "breached": "Depășite",
     "admins": "Administratori",
     "noAdmins": "Niciun administrator",
+    "members": "Membri",
+    "memberCount": "{count, plural, one {# membru} few {# membri} other {# de membri}}",
+    "noMembers": "Niciun membru",
     "types": "Tipuri",
     "noTypes": "Niciun tip",
     "publicPage": "Pagina publică",

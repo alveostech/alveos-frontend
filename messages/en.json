@@ -387,7 +387,8 @@
     "tabs": {
       "departments": "Departments",
       "projects": "Projects",
-      "users": "Users",
+      "users": "People",
+      "roles": "Roles",
       "settings": "Settings"
     },
     "contextLink": {
@@ -402,43 +403,54 @@
       },
       "general": {
         "description": "How {name} looks and works for everyone.",
-        "organization": {
-          "title": "Organization",
-          "name": {
-            "label": "Name",
-            "description": "Shown in the sidebar, emails and public pages."
-          },
-          "logo": {
-            "label": "Logo",
-            "description": "Square image, at least 128 px.",
-            "change": "Change",
-            "remove": "Remove",
-            "previewAlt": "Logo preview"
-          },
-          "address": {
-            "label": "Address",
-            "description": "Where people sign in. Public pages of departments live under it."
-          }
-        },
-        "region": {
-          "title": "Language and region",
-          "meta": "Defaults · each person can change them",
-          "language": {
-            "label": "Language",
-            "description": "Interface, emails and Alveos answers. Alveos still replies to customers in their language."
-          },
-          "timeZone": {
-            "label": "Time zone",
-            "description": "Used for due dates, reports and the weekly summary."
-          },
-          "dateFormat": {
-            "label": "Date format and week start",
-            "description": "How dates are written and which day the week starts on."
-          },
+        "profile": {
+          "title": "Profile",
+          "logoHint": "PNG or SVG, square, at least 256 px. Shown in the app and on public pages.",
+          "name": "Organisation name",
+          "address": "Address",
+          "language": "Default language",
+          "timeZone": "Time zone",
+          "dateFormat": "Date format",
           "weekStart": {
+            "label": "Week starts on",
             "monday": "Monday",
             "sunday": "Sunday",
             "saturday": "Saturday"
+          },
+          "note": "People can pick their own language. AI summaries and handover notes use the language of the issue."
+        },
+        "hours": {
+          "title": "Working hours",
+          "description": "SLA timers only count working hours. A department can set its own hours in its settings.",
+          "start": "Start time",
+          "end": "End time",
+          "to": "to",
+          "holidays": "Holidays · {region}"
+        },
+        "ownership": {
+          "title": "Data and ownership",
+          "region": {
+            "label": "Data region",
+            "description": "All issues, recordings and knowledge are stored and processed in the EU.",
+            "value": "EU · Frankfurt"
+          },
+          "owner": {
+            "label": "{name} · Owner",
+            "description": "The owner manages billing and can delete the organisation.",
+            "transfer": "Transfer ownership"
+          }
+        },
+        "danger": {
+          "title": "Danger zone",
+          "export": {
+            "label": "Export all data",
+            "description": "Issues, comments, sources, knowledge and the audit log as JSON and CSV. We email the owner a link.",
+            "action": "Request export"
+          },
+          "delete": {
+            "label": "Delete organisation",
+            "description": "Only the owner. Data is kept 30 days, then deleted for good.",
+            "action": "Delete organisation"
           }
         },
         "issues": {
@@ -459,7 +471,8 @@
           }
         }
       },
-      "comingSoon": "Saving organization settings is coming soon.",
+      "comingSoon": "Saving organisation settings is coming soon.",
+      "discard": "Discard",
       "save": "Save changes",
       "access": {
         "description": "Rules for the whole organization · every change goes to the audit log.",
@@ -546,7 +559,7 @@
       "empty": "No users yet.",
       "loadError": "Failed to load users.",
       "you": "You",
-      "addUser": "Add user",
+      "addUser": "Invite people",
       "toolbar": {
         "searchPlaceholder": "Search by name or email…",
         "departmentPrefix": "Department:",
@@ -575,11 +588,6 @@
         "body": "They lose access to this organization until you unblock them. Their tickets and history stay.",
         "confirm": "Block"
       },
-      "removeModal": {
-        "title": "Remove {name} from the organization?",
-        "body": "They lose every department membership in this organization. Their account stays.",
-        "confirm": "Remove"
-      },
       "actionError": "Something went wrong. Try again.",
       "revokeModal": {
         "title": "Revoke the invite for {name}?",
@@ -588,7 +596,51 @@
       },
       "inviteSent": "Invite sent to {email}.",
       "memberAdded": "{email} already had an account and was added.",
+      "invitesSent": "{count} invites sent.",
       "inviteResent": "New invite sent to {email}."
+    },
+    "roles": {
+      "description": "Four fixed roles. A person has one org role and, for each department, member or admin. Custom roles are not in the MVP.",
+      "footnote": "MCP clients act as the person who connected them, with the same role. A customer on a public page is not a person here: customers have accounts on the public side only.",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "perDepartment": "per department",
+      "notAvailable": "Not available yet",
+      "columns": {
+        "permission": "What they can do",
+        "orgAdmin": "Org admin",
+        "departmentAdmin": "Department admin",
+        "member": "Member",
+        "guest": "Guest"
+      },
+      "areas": {
+        "issues": "Issues",
+        "knowledge": "Knowledge",
+        "configuration": "Configuration",
+        "organization": "Organisation"
+      },
+      "permissions": {
+        "workOnIssues": "See and work on issues",
+        "acceptAiProposals": "Accept AI proposals from a source",
+        "shareIssues": "Share an issue or add people to a project",
+        "deleteIssues": "Delete an issue",
+        "writeDrafts": "Write drafts",
+        "publishArticles": "Publish an article or make it public",
+        "configureDepartments": "Statuses, issue types, fields, public page",
+        "addDepartmentMembers": "Add people to a department",
+        "manageDepartments": "Create and archive departments",
+        "invitePeople": "Invite people and change org roles",
+        "manageSettings": "Security, AI and data, channels",
+        "seeAuditLog": "See the audit log",
+        "billing": "Billing and delete organisation"
+      },
+      "access": {
+        "all": "All",
+        "yes": "Yes",
+        "no": "No",
+        "ownDepartment": "Own department",
+        "ownDepartments": "Own departments",
+        "sharedOnly": "Shared only"
+      }
     },
     "departments": {
       "columns": {
@@ -1007,9 +1059,9 @@
   "addUserModal": {
     "title": "Add user",
     "description": "Someone new gets an email to set their password and join. Someone who already has an Alveos account is added right away.",
-    "name": "Full name",
-    "email": "Email",
-    "emailPlaceholder": "name@company.com",
+    "emails": "Email addresses",
+    "emailsPlaceholder": "Paste or type email addresses",
+    "outsideDomain": "{count, plural, one {{email} is outside {domain}. Check the address before sending.} other {# addresses are outside {domain}. Check them before sending.}}",
     "organizationRole": "Organization role",
     "roles": {
       "MEMBER": {
@@ -1022,17 +1074,34 @@
       }
     },
     "departments": "Departments",
-    "departmentsHint": "Pick the departments they'll work in, and their role in each.",
     "noDepartments": "This organization has no departments yet.",
     "roleIn": "Role in {name}",
+    "message": "Message",
+    "optional": "(optional)",
+    "expiry": "Invites expire after 7 days.",
     "cancel": "Cancel",
-    "send": "Send invite",
+    "send": "{count, plural, =0 {Send invite} one {Send invite} other {Send # invites}}",
     "errors": {
-      "nameRequired": "Enter their name.",
-      "invalidEmail": "Enter a valid email address.",
-      "alreadyMember": "This person is already in the organization.",
-      "failed": "Couldn’t send the invite. Try again."
+      "emailRequired": "Enter at least one email address.",
+      "invalidEmails": "Fix or remove the addresses in red.",
+      "alreadyMember": "Already in the organisation: {emails}.",
+      "failed": "Couldn’t send the invite to {emails}. Try again."
     }
+  },
+  "removePersonModal": {
+    "title": "Remove {name} from {organization}?",
+    "body": "{name} can no longer sign in, and MCP clients connected by {name} stop working. Comments, accepted AI changes and audit entries stay, with the name kept.",
+    "moveTo": "Move open work to",
+    "issues": "{count, plural, one {# open issue in {department}} other {# open issues in {department}}}",
+    "pastSla": "{count, plural, one {# past its SLA} other {# past their SLA}}",
+    "procedures": "{count, plural, one {# procedure owned} other {# procedures owned}}",
+    "sources": "{count, plural, one {# source waiting for review} other {# sources waiting for review}}",
+    "triage": "Needs triage, no assignee",
+    "notify": "Tell the new assignees by email",
+    "cancel": "Cancel",
+    "confirm": "Remove",
+    "confirmAndMove": "{count, plural, one {Remove and move # item} other {Remove and move # items}}",
+    "error": "Couldn’t remove them. Try again."
   },
   "departmentModal": {
     "renameTitle": "Rename department",
@@ -1136,6 +1205,11 @@
     "placeholder": "Search…",
     "noResults": "No matches.",
     "remove": "Remove {label}"
+  },
+  "emailListInput": {
+    "placeholder": "Add email addresses",
+    "addMore": "Add more, or paste a list",
+    "remove": "Remove {email}"
   },
   "markdownEditor": {
     "modeLabel": "Editor mode",
@@ -1286,6 +1360,9 @@
     "previewAlt": "{name} logo",
     "hint": "PNG, SVG, JPEG or WebP, up to {size} MB.",
     "tooLarge": "The file is larger than {size} MB. Pick a smaller one."
+  },
+  "weekdayPicker": {
+    "label": "Working days"
   },
   "addCustomFieldModal": {
     "title": "Add field",
@@ -1661,6 +1738,9 @@
     "breached": "Breached",
     "admins": "Admins",
     "noAdmins": "No admins",
+    "members": "Members",
+    "memberCount": "{count, plural, one {# member} other {# members}}",
+    "noMembers": "No members",
     "types": "Types",
     "noTypes": "No types",
     "publicPage": "Public page",
