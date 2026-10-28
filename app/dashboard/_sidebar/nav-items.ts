@@ -1,7 +1,6 @@
 import {
   House,
   Building2,
-  CreditCard,
   Wrench,
   CircleAlert,
   BookOpen,
@@ -51,12 +50,6 @@ export const NAV_ITEMS: NavItem[] = [
     labelKey: "organization",
     href: "/dashboard/organization",
     icon: Building2,
-    allowedOrgRoles: ["ADMIN"],
-  },
-  {
-    labelKey: "billing",
-    href: "/dashboard/billing",
-    icon: CreditCard,
     allowedOrgRoles: ["ADMIN"],
   },
   {

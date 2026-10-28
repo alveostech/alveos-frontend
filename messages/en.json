@@ -16,7 +16,6 @@
       "insights": "Insights",
       "plugins": "Plugins",
       "organization": "Organisation",
-      "billing": "Billing",
       "staffTools": "Staff tools"
     },
     "showViews": "Show the views pinned under {name}",
@@ -385,11 +384,40 @@
   "organization": {
     "title": "Organization",
     "tabs": {
+      "overview": "Overview",
+      "billing": "Billing",
       "departments": "Departments",
       "projects": "Projects",
       "users": "People",
       "roles": "Roles",
       "settings": "Settings"
+    },
+    "overview": {
+      "stats": {
+        "departments": "Departments",
+        "projects": "Projects",
+        "people": "People",
+        "closedLastMonth": "Issues closed last month",
+        "vsMonthBefore": "{change} vs the month before"
+      },
+      "departments": {
+        "title": "Departments",
+        "name": "Department",
+        "all": "All departments"
+      },
+      "projects": {
+        "title": "Projects",
+        "name": "Project",
+        "all": "All projects"
+      },
+      "footnote": "Most efficient = shortest average time to close. Most issues = most open issues right now.",
+      "monthly": {
+        "title": "Issues created and closed per month",
+        "created": "Created",
+        "closed": "Closed",
+        "chartLabel": "Issues created and closed each month this year, up to the current month",
+        "trend": "{count, plural, =0 {Closing keeps up with incoming issues.} one {More issues came in than went out last month.} other {More issues come in than go out for # months in a row.}}"
+      }
     },
     "contextLink": {
       "label": "Organization context",
@@ -427,19 +455,6 @@
           "to": "to",
           "holidays": "Holidays · {region}"
         },
-        "ownership": {
-          "title": "Data and ownership",
-          "region": {
-            "label": "Data region",
-            "description": "All issues, recordings and knowledge are stored and processed in the EU.",
-            "value": "EU · Frankfurt"
-          },
-          "owner": {
-            "label": "{name} · Owner",
-            "description": "The owner manages billing and can delete the organisation.",
-            "transfer": "Transfer ownership"
-          }
-        },
         "danger": {
           "title": "Danger zone",
           "export": {
@@ -451,23 +466,6 @@
             "label": "Delete organisation",
             "description": "Only the owner. Data is kept 30 days, then deleted for good.",
             "action": "Delete organisation"
-          }
-        },
-        "issues": {
-          "title": "Issues",
-          "meta": "Same in every department",
-          "idPrefix": {
-            "label": "Issue ID prefix",
-            "description": "Every issue gets a number: {example}. Changing it keeps old links working."
-          },
-          "sla": {
-            "label": "SLA clock",
-            "description": "How time counts towards SLA targets, which are set per department.",
-            "options": {
-              "always": "24/7 · pauses in Waiting",
-              "business": "Business hours · pauses in Waiting",
-              "alwaysRunning": "24/7 · never pauses"
-            }
           }
         }
       },
@@ -600,17 +598,15 @@
       "inviteResent": "New invite sent to {email}."
     },
     "roles": {
-      "description": "Four fixed roles. A person has one org role and, for each department, member or admin. Custom roles are not in the MVP.",
+      "description": "Three fixed roles. A person has one org role and, for each department, member or admin. Custom roles are not in the MVP.",
       "footnote": "MCP clients act as the person who connected them, with the same role. A customer on a public page is not a person here: customers have accounts on the public side only.",
       "people": "{count, plural, one {# person} other {# people}}",
       "perDepartment": "per department",
-      "notAvailable": "Not available yet",
       "columns": {
         "permission": "What they can do",
         "orgAdmin": "Org admin",
         "departmentAdmin": "Department admin",
-        "member": "Member",
-        "guest": "Guest"
+        "member": "Member"
       },
       "areas": {
         "issues": "Issues",
@@ -638,8 +634,7 @@
         "yes": "Yes",
         "no": "No",
         "ownDepartment": "Own department",
-        "ownDepartments": "Own departments",
-        "sharedOnly": "Shared only"
+        "ownDepartments": "Own departments"
       }
     },
     "departments": {
@@ -742,6 +737,22 @@
         "days": "Days without a reply",
         "daysInvalid": "Enter a whole number of days between 1 and {max}.",
         "reopenHint": "A customer reply before then reopens the issue in its previous Open status."
+      },
+      "issues": {
+        "title": "Issues",
+        "idPrefix": {
+          "label": "Issue ID prefix",
+          "description": "Every issue gets a number: {example}. Changing it keeps old links working."
+        },
+        "sla": {
+          "label": "SLA clock",
+          "description": "How time counts towards SLA targets, which are set per department.",
+          "options": {
+            "always": "24/7 · pauses in Waiting",
+            "business": "Business hours · pauses in Waiting",
+            "alwaysRunning": "24/7 · never pauses"
+          }
+        }
       },
       "setup": {
         "title": "Issue setup",
@@ -2125,5 +2136,23 @@
     "shared": "<b>{actor}</b> shared an issue with you",
     "unread": "Unread",
     "empty": "Nothing here yet."
+  },
+  "issueFlowCard": {
+    "open": "Open",
+    "openHint": "Open right now",
+    "closed": "Closed",
+    "closedHint": "Closed in the last 30 days",
+    "people": "People",
+    "toClose": "To close",
+    "days": "{days} d",
+    "mostIssues": "Most issues",
+    "mostEfficient": "Most efficient",
+    "openIssues": "{count, plural, one {open issue} other {open issues}}",
+    "segment": "{name} · {share}",
+    "other": "Other",
+    "viewLabel": "Show open or closed issues",
+    "closedIssues": "closed in 30 days",
+    "openChartLabel": "{title}: {count, plural, one {# open issue} other {# open issues}}, split by share",
+    "closedChartLabel": "{title}: {count, plural, one {# issue} other {# issues}} closed in the last 30 days, split by share"
   }
 }

@@ -5,9 +5,7 @@ import { Save } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { defaultLocale, localeNames, locales, type Locale } from "@/i18n/config"
 import { useSession } from "@/app/_providers/session-provider"
-import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
-import { Chip } from "@/app/_components/chip/Chip"
 import { Input } from "@/app/_components/input/Input"
 import { Select } from "@/app/_components/input/Select"
 import { LogoPicker } from "@/app/_components/logo-picker/LogoPicker"
@@ -27,13 +25,11 @@ const TIME_ZONES = [
 const DATE_FORMATS = ["DMY", "MDY", "YMD"] as const
 const WEEK_STARTS = ["monday", "sunday", "saturday"] as const
 const WEEK_START_DAYS: Record<(typeof WEEK_STARTS)[number], Weekday> = { monday: 1, sunday: 7, saturday: 6 }
-const SLA_CLOCKS = ["always", "business", "alwaysRunning"] as const
 const WORKING_DAYS: Weekday[] = [1, 2, 3, 4, 5]
 const HOURS_START = "08:30"
 const HOURS_END = "17:30"
-// mock fixtures until the API exposes the organisation's holiday calendar and owner
+// mock fixture until the API exposes the organisation's holiday calendar
 const HOLIDAY_REGION = "IT"
-const MOCK_OWNER = "Elena V."
 
 // "Acme Services" → "acme-services"
 const slugify = (value: string) =>
@@ -51,8 +47,8 @@ const exampleDate = (format: (typeof DATE_FORMATS)[number]) => {
 /**
  * Organisation-wide settings, General section.
  * UI only for now: the API can't update an organisation yet (and has no logo storage, address,
- * language, time zone, date format, working hours, issue prefix or SLA clock), so nothing here is
- * saved — Save stays disabled until it can, and the ownership and danger-zone buttons do nothing.
+ * language, time zone, date format or working hours), so nothing here is
+ * saved — Save stays disabled until it can, and the danger-zone buttons do nothing.
  */
 const OrganizationSettingsPage = () => {
   const t = useTranslations("organization.settings")
@@ -71,8 +67,6 @@ const OrganizationSettingsPage = () => {
   const [workingDays, setWorkingDays] = useState(WORKING_DAYS)
   const [hoursStart, setHoursStart] = useState(HOURS_START)
   const [hoursEnd, setHoursEnd] = useState(HOURS_END)
-  const [issuePrefix, setIssuePrefix] = useState("ACM")
-  const [slaClock, setSlaClock] = useState<(typeof SLA_CLOCKS)[number]>("always")
   // a local preview of the picked file; nothing is uploaded
   const [logoUrl, setLogoUrl] = useState<string | null>(null)
 
@@ -86,8 +80,6 @@ const OrganizationSettingsPage = () => {
     setWorkingDays(WORKING_DAYS)
     setHoursStart(HOURS_START)
     setHoursEnd(HOURS_END)
-    setIssuePrefix("ACM")
-    setSlaClock("always")
     setLogoUrl(null)
   }
 
@@ -194,21 +186,6 @@ const OrganizationSettingsPage = () => {
         </div>
       </SectionCard>
 
-      <SectionCard title={t("general.ownership.title")}>
-        <div>
-          <SettingRow label={t("general.ownership.region.label")} description={t("general.ownership.region.description")}>
-            <Chip>{t("general.ownership.region.value")}</Chip>
-          </SettingRow>
-          <SettingRow
-            leading={<Avatar name={MOCK_OWNER} size="md" decorative />}
-            label={t("general.ownership.owner.label", { name: MOCK_OWNER })}
-            description={t("general.ownership.owner.description")}
-          >
-            <Button variant="secondary" size="sm">{t("general.ownership.owner.transfer")}</Button>
-          </SettingRow>
-        </div>
-      </SectionCard>
-
       <SectionCard title={t("general.danger.title")} tone="danger">
         <div>
           <SettingRow label={t("general.danger.export.label")} description={t("general.danger.export.description")}>
@@ -218,39 +195,6 @@ const OrganizationSettingsPage = () => {
             <Button variant="danger" size="sm">{t("general.danger.delete.action")}</Button>
           </SettingRow>
         </div>
-      </SectionCard>
-
-      <SectionCard title={t("general.issues.title")} meta={t("general.issues.meta")}>
-        <SettingRow
-          htmlFor="organization-issue-prefix"
-          label={t("general.issues.idPrefix.label")}
-          description={t("general.issues.idPrefix.description", { example: `${issuePrefix || "ACM"}-1042` })}
-        >
-          <div className="w-full sm:w-28">
-            <Input
-              id="organization-issue-prefix"
-              size="sm"
-              maxLength={6}
-              value={issuePrefix}
-              onChange={(event) => setIssuePrefix(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
-            />
-          </div>
-        </SettingRow>
-        <SettingRow
-          htmlFor="organization-sla-clock"
-          label={t("general.issues.sla.label")}
-          description={t("general.issues.sla.description")}
-        >
-          <div className="w-full sm:w-64">
-            <Select
-              id="organization-sla-clock"
-              size="sm"
-              value={slaClock}
-              onChange={(value) => setSlaClock(value as (typeof SLA_CLOCKS)[number])}
-              options={SLA_CLOCKS.map((value) => ({ value, label: t(`general.issues.sla.options.${value}`) }))}
-            />
-          </div>
-        </SettingRow>
       </SectionCard>
 
       <div className="flex items-center justify-end gap-3 pt-2">
