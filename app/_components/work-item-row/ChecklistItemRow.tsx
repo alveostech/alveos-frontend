@@ -30,7 +30,7 @@ export const ChecklistItemRow = ({ item, checked, onCheckedChange, extraMeta, on
         />
       }
       title={<span className={checked ? "text-zinc-500 line-through dark:text-zinc-400" : undefined}>{item.text}</span>}
-      badge={<IssueTypeBadge color="zinc">{t("checklistItem")}</IssueTypeBadge>}
+      badge={<IssueTypeBadge color="ZINC">{t("checklistItem")}</IssueTypeBadge>}
       onOpen={onOpen}
       meta={
         <>

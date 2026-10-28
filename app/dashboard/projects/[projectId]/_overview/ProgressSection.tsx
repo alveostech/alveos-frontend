@@ -7,8 +7,8 @@ import type { ProjectOverview } from "@/app/_lib/issues/types"
 export const ProgressSection = ({ progress }: { progress: ProjectOverview["progress"] }) => {
   const t = useTranslations("project.progress")
   const format = useFormatter()
-  const total = progress.reduce((sum, row) => sum + row.counts.open + row.counts.waiting + row.counts.done, 0)
-  const done = progress.reduce((sum, row) => sum + row.counts.done, 0)
+  const total = progress.reduce((sum, row) => sum + row.counts.OPEN + row.counts.WAITING + row.counts.DONE, 0)
+  const done = progress.reduce((sum, row) => sum + row.counts.DONE, 0)
 
   return (
     <SectionCard

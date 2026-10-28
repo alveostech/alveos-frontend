@@ -19,13 +19,13 @@ const timeAgo = (ms: number) => new Date(Date.now() - ms).toISOString()
 const x200Overview = (): ProjectOverview => ({
   startDate: "2026-09-01",
   progress: [
-    { department: SUPPORT, counts: { open: 4, waiting: 1, done: 9 } },
-    { department: DEVELOPMENT, counts: { open: 4, waiting: 1, done: 8 } },
-    { department: OPERATIONS, counts: { open: 4, waiting: 1, done: 4 } },
+    { department: SUPPORT, counts: { OPEN: 4, WAITING: 1, DONE: 9 } },
+    { department: DEVELOPMENT, counts: { OPEN: 4, WAITING: 1, DONE: 8 } },
+    { department: OPERATIONS, counts: { OPEN: 4, WAITING: 1, DONE: 4 } },
   ],
   overdue: [
-    { kind: "issue", id: 101, title: "Coffee machine leaks after descaling", priority: "urgent", department: SUPPORT, due: dayFromToday(-1) },
-    { kind: "issue", id: 111, title: "Bluetooth module certification", priority: "low", department: DEVELOPMENT, due: dayFromToday(-4) },
+    { kind: "issue", id: 101, title: "Coffee machine leaks after descaling", priority: "URGENT", department: SUPPORT, due: dayFromToday(-1) },
+    { kind: "issue", id: 111, title: "Bluetooth module certification", priority: "LOW", department: DEVELOPMENT, due: dayFromToday(-4) },
     { kind: "checklist", id: 204, text: "Send spare-part prices to distributors", department: OPERATIONS, due: dayFromToday(-2) },
   ],
   activity: [
@@ -48,7 +48,7 @@ const splitCounts = (project: ProjectSummary) =>
       const each = Math.floor(total / project.departments.length)
       return index === 0 ? total - each * (project.departments.length - 1) : each
     }
-    return { department, counts: { open: share("open"), waiting: share("waiting"), done: share("done") } }
+    return { department, counts: { OPEN: share("OPEN"), WAITING: share("WAITING"), DONE: share("DONE") } }
   })
 
 export const mockProjectOverview = (project: ProjectSummary): ProjectOverview =>

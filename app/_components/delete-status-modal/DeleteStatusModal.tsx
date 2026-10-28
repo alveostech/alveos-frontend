@@ -28,13 +28,13 @@ const moveEffect = (from: IssueStatusKind, to: IssueStatusKind): MoveEffect | nu
   if (from === to) {
     return null
   }
-  if (to === "done") {
+  if (to === "DONE") {
     return "closes"
   }
-  if (from === "done") {
+  if (from === "DONE") {
     return "reopens"
   }
-  return to === "open" ? "slaResumes" : "slaPauses"
+  return to === "OPEN" ? "slaResumes" : "slaPauses"
 }
 
 const bold = (chunks: ReactNode) => <b className="font-semibold">{chunks}</b>
@@ -62,8 +62,8 @@ export const DeleteStatusModal = ({
   const target = otherStatuses.find((other) => other.id === moveToId)
   const effect = target ? moveEffect(status.kind, target.kind) : null
   // Points out the closing alternative, unless the pick already closes them.
-  const doneStatus = otherStatuses.find((other) => other.kind === "done")
-  const showCloseHint = target !== undefined && target.kind !== "done" && status.kind !== "done" && doneStatus
+  const doneStatus = otherStatuses.find((other) => other.kind === "DONE")
+  const showCloseHint = target !== undefined && target.kind !== "DONE" && status.kind !== "DONE" && doneStatus
 
   return (
     <ConfirmModal

@@ -8,7 +8,7 @@ import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssuesViewQueryState } from "@/app/_hooks/use-issues-view-query-state"
-import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
+import { MOCK_BOARD_STATUSES } from "@/app/_lib/issues/department-board-mock"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
@@ -54,7 +54,6 @@ const DepartmentLayout = ({
   const pathname = usePathname()
   const { loading: sessionLoading, memberships } = useSession()
   const [{ layout: issuesLayout }] = useIssuesViewQueryState()
-  const { statuses } = useDepartmentStatuses(targetDepartmentId)
 
   const [loadingDepartment, setLoadingDepartment] = useState(true)
   const [denied, setDenied] = useState(false)
@@ -201,7 +200,8 @@ const DepartmentLayout = ({
               <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">
                 <SaveViewButton
                   layout={issuesLayout}
-                  columns={statuses.map((status) => ({ id: String(status.id), label: status.name }))}
+                  // TODO(phase 2): the department's real statuses, once the board shows real issues
+                  columns={MOCK_BOARD_STATUSES.map((status) => ({ id: String(status.id), label: status.name }))}
                   audience={{ kind: "department", name: department.name }}
                 />
               </div>
@@ -215,7 +215,7 @@ const DepartmentLayout = ({
             membership,
             memberCount,
             refreshMemberCount: () => setMemberCountKey((key) => key + 1),
-            renameDepartment: (name) => setDepartment((current) => (current ? { ...current, name } : current)),
+            updateDepartment: setDepartment,
           }}
         >
           {children}

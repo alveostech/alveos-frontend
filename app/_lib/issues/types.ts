@@ -1,13 +1,14 @@
-// Issue domain types, modelled on the design decisions document. The API has
-// no issue endpoints yet: these stand in for the generated SDK types until then.
+// Issue domain types, modelled on the design decisions document. Enums come from the
+// generated SDK; the API has no issue endpoints yet, so the rest stands in for them until then.
+import type { IssueStatusSchema, IssueTypeSchema } from "@/sdk/api"
 
 /** Fixed system field, never customised: SLA and sorting depend on it. */
-export const ISSUE_PRIORITIES = ["urgent", "high", "medium", "low"] as const
+export const ISSUE_PRIORITIES = ["URGENT", "HIGH", "MEDIUM", "LOW"] as const satisfies (keyof IssueTypeSchema["slaTargets"])[]
 export type IssuePriority = (typeof ISSUE_PRIORITIES)[number]
 
 /** What a department's status means to the platform, whatever its name. */
-export const ISSUE_STATUS_KINDS = ["open", "waiting", "done"] as const
-export type IssueStatusKind = (typeof ISSUE_STATUS_KINDS)[number]
+export const ISSUE_STATUS_KINDS = ["OPEN", "WAITING", "DONE"] as const satisfies IssueStatusSchema["kind"][]
+export type IssueStatusKind = IssueStatusSchema["kind"]
 
 export type IssueStatus = {
   id: number
@@ -15,7 +16,7 @@ export type IssueStatus = {
   kind: IssueStatusKind
 }
 
-export type IssueTypeColor = "zinc" | "red" | "orange" | "amber" | "green" | "cyan" | "blue" | "violet"
+export type IssueTypeColor = IssueTypeSchema["color"]
 
 /** Defined per department by its admins; shown as a coloured badge. */
 export type IssueType = {

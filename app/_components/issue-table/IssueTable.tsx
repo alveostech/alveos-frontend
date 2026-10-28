@@ -93,7 +93,7 @@ export const IssueTable = ({
       return <span className="text-zinc-400 dark:text-zinc-500">—</span>
     }
     const dueDate = fromDateKey(issue.due)
-    if (issue.due < today && issue.status.kind !== "done") {
+    if (issue.due < today && issue.status.kind !== "DONE") {
       return (
         <span className="text-red-700 dark:text-red-400">
           {format.relativeTime(dueDate, { now: fromDateKey(today), unit: "day" })}

@@ -230,7 +230,6 @@ const OrganizationDepartmentsPage = () => {
             open={createModalOpen}
             onClose={() => setCreateModalOpen(false)}
             organizationId={activeOrganizationId}
-            departments={departments}
             onSaved={() => {
               setCreateModalOpen(false)
               reload()

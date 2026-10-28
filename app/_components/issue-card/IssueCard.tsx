@@ -7,10 +7,10 @@ import { SlaLabel } from "@/app/_components/issue-fields/SlaLabel"
 import type { BoardIssue, IssuePriority } from "@/app/_lib/issues/types"
 
 const PRIORITY_BORDER_CLASSES: Record<IssuePriority, string> = {
-  urgent: "border-l-orange-500",
-  high: "border-l-yellow-500 dark:border-l-yellow-400",
-  medium: "border-l-blue-500 dark:border-l-blue-400",
-  low: "border-l-zinc-500",
+  URGENT: "border-l-orange-500",
+  HIGH: "border-l-yellow-500 dark:border-l-yellow-400",
+  MEDIUM: "border-l-blue-500 dark:border-l-blue-400",
+  LOW: "border-l-zinc-500",
 }
 
 type IssueCardProps = {

@@ -14,7 +14,10 @@ import {
   ISSUE_TYPE_SWATCH_CLASSES,
   IssueTypeColorPicker,
 } from "@/app/_components/issue-type-color-picker/IssueTypeColorPicker"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import {
   useDepartmentIssueTypes,
   type CustomField,
@@ -37,7 +40,9 @@ const DepartmentIssueTypesPage = () => {
   const tFieldKind = useTranslations("customFieldKinds")
   const format = useFormatter()
   const { department } = useDepartment()
-  const { issueTypes, fields, addIssueType, saveIssueType, setArchived } = useDepartmentIssueTypes(department.id)
+  const { issueTypes, loading, error, fields, addIssueType, saveIssueType, setArchived } = useDepartmentIssueTypes(department.id)
+  const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
 
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const archivedTypes = issueTypes.filter((issueType) => issueType.archived)
@@ -51,7 +56,14 @@ const DepartmentIssueTypesPage = () => {
   const [saved, setSaved] = useState(false)
   const [draggingFieldId, setDraggingFieldId] = useState<number | null>(null)
 
-  const selected = issueTypes.find((issueType) => issueType.id === selectedId) ?? activeTypes[0] ?? issueTypes[0]
+  const selected: IssueTypeConfig | undefined =
+    issueTypes.find((issueType) => issueType.id === selectedId) ?? activeTypes[0] ?? issueTypes[0]
+  if (error) {
+    return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+  }
+  if (!selected) {
+    return showLoadingSkeleton ? <Skeleton count={4} /> : null
+  }
   const current = draft ?? selected
   const dirty = draft !== null && JSON.stringify(draft) !== JSON.stringify(selected)
 
@@ -81,10 +93,26 @@ const DepartmentIssueTypesPage = () => {
     })
   }
 
+  // Type names are unique in a department: "New type", then "New type 2", ...
+  const freeTypeName = () => {
+    const taken = new Set(issueTypes.map((issueType) => issueType.name))
+    let name = t("defaultName")
+    for (let number = 2; taken.has(name); number++) {
+      name = t("defaultNameNumbered", { number })
+    }
+    return name
+  }
+
   const createType = () =>
     guard(() => {
-      setSelectedId(addIssueType(t("defaultName")))
-      resetEditor()
+      void addIssueType(freeTypeName()).then((id) => {
+        if (id === null) {
+          showToast(t("saveError"))
+          return
+        }
+        setSelectedId(id)
+        resetEditor()
+      })
     })
 
   const trimmedName = current.name.trim()
@@ -97,16 +125,26 @@ const DepartmentIssueTypesPage = () => {
       setShowErrors(true)
       return
     }
-    saveIssueType({ ...current, name: trimmedName })
-    setDraft(null)
-    setShowErrors(false)
-    setSaved(true)
-    window.setTimeout(() => setSaved(false), 2000)
+    // a refused save keeps the draft, so nothing typed is lost
+    void saveIssueType({ ...current, name: trimmedName }).then((ok) => {
+      if (!ok) {
+        showToast(t("saveError"))
+        return
+      }
+      setDraft(null)
+      setShowErrors(false)
+      setSaved(true)
+      window.setTimeout(() => setSaved(false), 2000)
+    })
   }
 
   const toggleArchived = () => {
     const archived = !selected.archived
-    setArchived(selected.id, archived)
+    void setArchived(selected.id, archived).then((ok) => {
+      if (!ok) {
+        showToast(t("saveError"))
+      }
+    })
     setDraft((currentDraft) => currentDraft && { ...currentDraft, archived })
   }
 
@@ -428,6 +466,7 @@ const DepartmentIssueTypesPage = () => {
       >
         <p>{t("discardModal.body", { name: selected.name })}</p>
       </ConfirmModal>
+      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

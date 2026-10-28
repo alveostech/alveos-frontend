@@ -10,7 +10,6 @@ import type { DepartmentUserPublicSchema } from "@/sdk/api"
 import { Button } from "@/app/_components/button/Button"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Input } from "@/app/_components/input/Input"
-import { Select } from "@/app/_components/input/Select"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
@@ -21,9 +20,7 @@ import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SettingRow } from "@/app/_components/setting-row/SettingRow"
 import { SetupSummaryCard } from "@/app/_components/setup-summary-card/SetupSummaryCard"
 import { ISSUE_STATUS_KINDS } from "@/app/_lib/issues/types"
-import { useDepartmentClosing } from "@/app/_lib/issues/use-department-closing"
 import { useDepartmentDescription } from "@/app/_lib/issues/use-department-description"
-import { SLA_CLOCKS, useDepartmentIssueSettings, type SlaClock } from "@/app/_lib/issues/use-department-issue-settings"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import { useDepartmentLogo } from "@/app/_lib/issues/use-department-logo"
 import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
@@ -31,11 +28,13 @@ import { useDepartment } from "../department-context"
 
 const FORM_ID = "department-settings-form"
 const MAX_CLOSING_DAYS = 365
+// Same rule as the API: a letter, then letters or digits
+const ISSUE_PREFIX_PATTERN = /^[A-Z][A-Z0-9]{1,9}$/
 const MAX_DESCRIPTION = 500
 // Read to find the department's admins: one page — enough at MVP sizes.
 const ADMINS_PAGE_SIZE = 100
 
-type SaveError = "nameTaken" | "saveError"
+type SaveError = "nameTaken" | "prefixTaken" | "nameOrPrefixTaken" | "saveError"
 
 /**
  * The department's own settings — open to its admins and to org admins: name,
@@ -46,11 +45,9 @@ const DepartmentSettingsPage = () => {
   const t = useTranslations("department.settings")
   const tDelete = useTranslations("organization.departments.deleteModal")
   const router = useRouter()
-  const { department, membership, memberCount, renameDepartment } = useDepartment()
+  const { department, membership, memberCount, updateDepartment } = useDepartment()
   const isOrganizationAdmin = membership.role === "ADMIN"
   const base = `/dashboard/departments/${department.id}`
-  const { closing, saveClosing } = useDepartmentClosing(department.id)
-  const { issueSettings, saveIssueSettings } = useDepartmentIssueSettings(department.id)
   const { logo: savedLogo, saveLogo } = useDepartmentLogo(department.id)
   const { description: savedDescription, saveDescription } = useDepartmentDescription(department.id)
   const { statuses } = useDepartmentStatuses(department.id)
@@ -59,10 +56,9 @@ const DepartmentSettingsPage = () => {
   const [name, setName] = useState(department.name)
   const [description, setDescription] = useState(savedDescription)
   const [logo, setLogo] = useState(savedLogo)
-  const [autoClose, setAutoClose] = useState(closing.autoClose)
-  const [days, setDays] = useState(String(closing.days))
-  const [idPrefix, setIdPrefix] = useState(issueSettings.idPrefix)
-  const [slaClock, setSlaClock] = useState(issueSettings.slaClock)
+  const [autoClose, setAutoClose] = useState(department.autoCloseEnabled)
+  const [days, setDays] = useState(String(department.autoCloseDays))
+  const [idPrefix, setIdPrefix] = useState(department.issuePrefix)
   const [showErrors, setShowErrors] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -103,12 +99,17 @@ const DepartmentSettingsPage = () => {
   const daysError = autoClose && !(Number.isInteger(daysNumber) && daysNumber >= 1 && daysNumber <= MAX_CLOSING_DAYS)
     ? t("closing.daysInvalid", { max: MAX_CLOSING_DAYS })
     : null
+  // an empty prefix keeps the saved one
+  const nextPrefix = idPrefix || department.issuePrefix
+  const prefixError = ISSUE_PREFIX_PATTERN.test(nextPrefix) ? null : t("issues.idPrefix.invalid")
   const nameUnchanged = trimmedName === department.name
   const descriptionUnchanged = trimmedDescription === savedDescription
-  const closingUnchanged = autoClose === closing.autoClose && daysNumber === closing.days
+  const closingUnchanged = autoClose === department.autoCloseEnabled && (!autoClose || daysNumber === department.autoCloseDays)
   const logoUnchanged = logo === savedLogo
-  const issueSettingsUnchanged = idPrefix === issueSettings.idPrefix && slaClock === issueSettings.slaClock
-  const unchanged = nameUnchanged && descriptionUnchanged && closingUnchanged && logoUnchanged && issueSettingsUnchanged
+  const prefixUnchanged = nextPrefix === department.issuePrefix
+  // what the API saves; description and logo are kept locally until it has them
+  const savedRemotely = nameUnchanged && closingUnchanged && prefixUnchanged
+  const unchanged = savedRemotely && descriptionUnchanged && logoUnchanged
 
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const activeFields = fields.filter((field) => field.archivedAt === null)
@@ -123,40 +124,30 @@ const DepartmentSettingsPage = () => {
     setName(department.name)
     setDescription(savedDescription)
     setLogo(savedLogo)
-    setAutoClose(closing.autoClose)
-    setDays(String(closing.days))
-    setIdPrefix(issueSettings.idPrefix)
-    setSlaClock(issueSettings.slaClock)
+    setAutoClose(department.autoCloseEnabled)
+    setDays(String(department.autoCloseDays))
+    setIdPrefix(department.issuePrefix)
     setShowErrors(false)
     setSaveError(null)
   }
 
   const handleSubmit = async(event: FormEvent) => {
     event.preventDefault()
-    if (nameError || daysError) {
+    if (nameError || daysError || prefixError) {
       setShowErrors(true)
       return
     }
     if (unchanged) {
       return
     }
-    if (!closingUnchanged) {
-      saveClosing({ autoClose, days: daysNumber })
-    }
     if (!logoUnchanged) {
       saveLogo(logo)
-    }
-    if (!issueSettingsUnchanged) {
-      // an empty prefix keeps the saved one
-      const nextPrefix = idPrefix || issueSettings.idPrefix
-      saveIssueSettings({ idPrefix: nextPrefix, slaClock })
-      setIdPrefix(nextPrefix)
     }
     if (!descriptionUnchanged) {
       saveDescription(trimmedDescription)
       setDescription(trimmedDescription)
     }
-    if (nameUnchanged) {
+    if (savedRemotely) {
       flashSaved()
       return
     }
@@ -164,20 +155,25 @@ const DepartmentSettingsPage = () => {
     setSaving(true)
     setSaveError(null)
     try {
+      // only what changed: the API leaves out what isn't sent
       const { status, data } = await client.departments.updateDepartment({
         handler: { targetDepartmentId: department.id },
-        name: trimmedName,
+        ...(!nameUnchanged && { name: trimmedName }),
+        ...(!prefixUnchanged && { issuePrefix: nextPrefix }),
+        ...(!closingUnchanged && { autoCloseEnabled: autoClose, ...(autoClose && { autoCloseDays: daysNumber }) }),
       })
       if (status === 409) {
-        setSaveError("nameTaken")
+        // the API refuses a name or a prefix already in use: blame the one that changed
+        setSaveError(prefixUnchanged ? "nameTaken" : nameUnchanged ? "prefixTaken" : "nameOrPrefixTaken")
         return
       }
       if (status !== 200) {
         setSaveError("saveError")
         return
       }
-      renameDepartment(data.name)
+      updateDepartment(data)
       setName(data.name)
+      setIdPrefix(data.issuePrefix)
       flashSaved()
     } catch {
       setSaveError("saveError")
@@ -298,30 +294,22 @@ const DepartmentSettingsPage = () => {
           <SettingRow
             htmlFor="department-settings-issue-prefix"
             label={t("issues.idPrefix.label")}
-            description={t("issues.idPrefix.description", { example: `${idPrefix || issueSettings.idPrefix}-1042` })}
+            description={t("issues.idPrefix.description", { example: `${nextPrefix}-1042` })}
           >
             <div className="w-full sm:w-28">
               <Input
                 id="department-settings-issue-prefix"
                 size="sm"
-                maxLength={6}
+                maxLength={10}
                 value={idPrefix}
-                onChange={(event) => setIdPrefix(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
-              />
-            </div>
-          </SettingRow>
-          <SettingRow
-            htmlFor="department-settings-sla-clock"
-            label={t("issues.sla.label")}
-            description={t("issues.sla.description")}
-          >
-            <div className="w-full sm:w-64">
-              <Select
-                id="department-settings-sla-clock"
-                size="sm"
-                value={slaClock}
-                onChange={(value) => setSlaClock(value as SlaClock)}
-                options={SLA_CLOCKS.map((value) => ({ value, label: t(`issues.sla.options.${value}`) }))}
+                onChange={(event) => {
+                  setIdPrefix(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))
+                  setSaveError(null)
+                }}
+                error={
+                  (showErrors && prefixError)
+                  || (saveError === "prefixTaken" ? t("issues.idPrefix.taken") : undefined)
+                }
               />
             </div>
           </SettingRow>
@@ -378,8 +366,8 @@ const DepartmentSettingsPage = () => {
         </section>
 
         <div className="flex items-center justify-end gap-2">
-          {saveError === "saveError" && (
-            <p className="mr-auto text-sm text-red-600 dark:text-red-400">{t("general.saveError")}</p>
+          {(saveError === "saveError" || saveError === "nameOrPrefixTaken") && (
+            <p className="mr-auto text-sm text-red-600 dark:text-red-400">{t(`general.${saveError}`)}</p>
           )}
           <Button variant="secondary" disabled={unchanged || saving} onClick={discard}>
             {t("general.discard")}

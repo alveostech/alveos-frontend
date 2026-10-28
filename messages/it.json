@@ -724,7 +724,8 @@
         "saveError": "Salvataggio non riuscito. Riprova.",
         "save": "Salva modifiche",
         "saved": "Salvato",
-        "discard": "Annulla modifiche"
+        "discard": "Annulla modifiche",
+        "nameOrPrefixTaken": "Il nome o il prefisso è già usato da un altro reparto."
       },
       "logo": {
         "title": "Logo",
@@ -742,25 +743,18 @@
         "title": "Ticket",
         "idPrefix": {
           "label": "Prefisso ID ticket",
-          "description": "Ogni ticket riceve un numero: {example}. Cambiarlo mantiene validi i vecchi link."
-        },
-        "sla": {
-          "label": "Orologio SLA",
-          "description": "Come il tempo conta per gli obiettivi SLA, che si impostano per reparto.",
-          "options": {
-            "always": "24/7 · in pausa in Attesa",
-            "business": "Orario lavorativo · in pausa in Attesa",
-            "alwaysRunning": "24/7 · mai in pausa"
-          }
+          "description": "Ogni ticket riceve un numero: {example}. Cambiarlo mantiene validi i vecchi link.",
+          "invalid": "Usa da 2 a 10 lettere o cifre, iniziando con una lettera.",
+          "taken": "Un altro reparto usa già questo prefisso."
         }
       },
       "setup": {
         "title": "Configurazione delle issue",
         "statuses": "Stati",
         "kindCount": {
-          "open": "{count} Open",
-          "waiting": "{count} Waiting",
-          "done": "{count} Done"
+          "OPEN": "{count} Open",
+          "WAITING": "{count} Waiting",
+          "DONE": "{count} Done"
         },
         "issueTypes": "Tipi di issue",
         "sla": "{count, plural, =0 {Ancora nessuno SLA} one {SLA su # tipo} other {SLA su # tipi}}",
@@ -794,11 +788,13 @@
         "delete": "Elimina",
         "deleteRequired": "Serve almeno uno stato Aperto e uno Chiuso.",
         "legend": {
-          "open": "<b>Aperto</b> · conta come lavoro aperto in Il mio lavoro, nella panoramica e per l'AI",
-          "waiting": "<b>In attesa</b> · mette in pausa il timer dello SLA",
-          "done": "<b>Chiuso</b> · chiude la segnalazione: ferma promemoria e SLA, propone un articolo della KB"
+          "OPEN": "<b>Aperto</b> · conta come lavoro aperto in Il mio lavoro, nella panoramica e per l'AI",
+          "WAITING": "<b>In attesa</b> · mette in pausa il timer dello SLA",
+          "DONE": "<b>Chiuso</b> · chiude la segnalazione: ferma promemoria e SLA, propone un articolo della KB"
         },
-        "rules": "Rinominare è sempre sicuro. Il tipo di uno stato si può cambiare solo se nessuna segnalazione lo usa. Serve almeno uno stato Aperto e uno Chiuso."
+        "rules": "Rinominare è sempre sicuro. Il tipo di uno stato si può cambiare solo se nessuna segnalazione lo usa. Serve almeno uno stato Aperto e uno Chiuso.",
+        "loadError": "Non è stato possibile caricare gli stati. Riprova.",
+        "saveError": "Non è stato possibile salvare la modifica. Gli stati sono tornati a quelli salvati."
       },
       "issueTypes": {
         "newType": "Nuovo tipo",
@@ -851,7 +847,10 @@
           "title": "Annullare le modifiche?",
           "body": "Le modifiche a {name} non sono ancora salvate.",
           "confirm": "Annulla modifiche"
-        }
+        },
+        "loadError": "Non è stato possibile caricare i tipi di segnalazione. Riprova.",
+        "saveError": "Non è stato possibile salvare la modifica. Riprova.",
+        "defaultNameNumbered": "Nuovo tipo {number}"
       },
       "customFields": {
         "title": "Campi personalizzati",
@@ -1147,40 +1146,19 @@
       "noFields": "Nessuno",
       "alsoSet": "Impostato anche",
       "footnote": "Il reparto non conserva il modello. Stati e campi si possono rinominare, archiviare o aggiungere in qualsiasi momento.",
-      "basedOn": "Basato su {name}"
-    },
-    "templateCaption": "{count, plural, one {# membro} other {# membri}}",
-    "mockSetup": {
-      "statuses": [
-        "Nuova",
-        "In lavorazione",
-        "In attesa del cliente",
-        "Risolta"
-      ],
-      "types": [
-        {
-          "name": "Richiesta cliente",
-          "detail": "richiedente, risposte, SLA"
-        },
-        {
-          "name": "Domanda interna"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Prodotto",
-          "kind": "selezione"
-        },
-        {
-          "name": "Numero di serie",
-          "kind": "testo"
-        }
-      ],
-      "alsoSet": [
-        "SLA per priorità",
+      "basedOn": "Basato su {name}",
+      "customerType": "richiedente, risposte pubbliche, SLA",
+      "alsoSetItems": [
         "Chiusura automatica dopo 7 giorni",
         "Pagina pubblica: disattivata"
       ]
+    },
+    "templateCaption": "{statuses, plural, one {# stato} other {# stati}} · {types, plural, one {# tipo} other {# tipi}}",
+    "templates": {
+      "SUPPORT": "Assistenza",
+      "DEVELOPMENT": "Sviluppo",
+      "OPERATIONS": "Operazioni",
+      "BLANK": "Vuoto"
     }
   },
   "addDepartmentMembersModal": {
@@ -1355,14 +1333,14 @@
   "issueTypeColorPicker": {
     "label": "Colore del badge",
     "colors": {
-      "zinc": "Grigio",
-      "red": "Rosso",
-      "orange": "Arancione",
-      "amber": "Ambra",
-      "green": "Verde",
-      "cyan": "Ciano",
-      "blue": "Blu",
-      "violet": "Viola"
+      "ZINC": "Grigio",
+      "RED": "Rosso",
+      "ORANGE": "Arancione",
+      "AMBER": "Ambra",
+      "GREEN": "Verde",
+      "CYAN": "Ciano",
+      "BLUE": "Blu",
+      "VIOLET": "Viola"
     }
   },
   "logoPicker": {
@@ -1490,8 +1468,11 @@
     "scopesLabel": "Consenti l’accesso a:",
     "scopes": {
       "users:read": "Vedere i profili degli altri utenti",
+      "users:write": "Aggiornare il tuo profilo",
       "organizations:read": "Vedere le tue organizzazioni",
+      "organizations:write": "Gestire i membri delle tue organizzazioni",
       "departments:read": "Vedere i tuoi dipartimenti",
+      "departments:write": "Creare e gestire i reparti e i loro membri",
       "knowledge:read": "Leggere la knowledge base",
       "knowledge:write": "Creare e modificare i contenuti della knowledge base"
     },
@@ -1518,10 +1499,10 @@
   "issuePriority": {
     "label": "Priorità {priority}",
     "values": {
-      "urgent": "urgente",
-      "high": "alta",
-      "medium": "media",
-      "low": "bassa"
+      "URGENT": "urgente",
+      "HIGH": "alta",
+      "MEDIUM": "media",
+      "LOW": "bassa"
     }
   },
   "workItemRow": {
@@ -1632,9 +1613,9 @@
     "department": "Reparto: {department}"
   },
   "statusKind": {
-    "open": "Aperto",
-    "waiting": "In attesa",
-    "done": "Chiuso"
+    "OPEN": "Aperto",
+    "WAITING": "In attesa",
+    "DONE": "Chiuso"
   },
   "sla": {
     "reply": "Rispondi entro {duration}",
@@ -1808,9 +1789,9 @@
   },
   "statusKindProgress": {
     "summary": "{open} aperte, {waiting} in attesa, {done} chiuse",
-    "open": "{count} aperte",
-    "waiting": "{count} in attesa",
-    "done": "{count} chiuse"
+    "OPEN": "{count} aperte",
+    "WAITING": "{count} in attesa",
+    "DONE": "{count} chiuse"
   },
   "project": {
     "visibility": "Guida: {department} · visibile ai suoi {count, plural, one {# membro} other {# membri}}, agli admin di {department} e agli admin dell’organizzazione",
@@ -2161,5 +2142,30 @@
     "closedIssues": "chiusi in 30 giorni",
     "openChartLabel": "{title}: {count, plural, one {# ticket aperto} other {# ticket aperti}}, divisi per quota",
     "closedChartLabel": "{title}: {count, plural, one {# ticket chiuso} other {# ticket chiusi}} negli ultimi 30 giorni, divisi per quota"
+  },
+  "departmentTemplates": {
+    "statuses": {
+      "new": "Nuovo",
+      "workingOnIt": "In lavorazione",
+      "waitingForCustomer": "In attesa del cliente",
+      "fixed": "Risolto",
+      "backlog": "Backlog",
+      "inProgress": "In corso",
+      "inReview": "In revisione",
+      "blocked": "Bloccato",
+      "released": "Rilasciato",
+      "toDo": "Da fare",
+      "onHold": "In sospeso",
+      "completed": "Completato",
+      "done": "Fatto"
+    },
+    "types": {
+      "customerRequest": "Richiesta cliente",
+      "internalQuestion": "Domanda interna",
+      "bug": "Bug",
+      "feature": "Funzionalità",
+      "task": "Attività",
+      "request": "Richiesta"
+    }
   }
 }

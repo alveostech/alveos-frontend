@@ -66,7 +66,7 @@ const ChangeBody = ({ change }: ChangeBodyProps) => {
       return (
         <>
           {t.rich("fromTo", { ...tags, from: change.from.name, to: change.to.name })}
-          {change.to.kind === "waiting" && <span className="text-xs text-zinc-500 dark:text-zinc-400"> {t("slaPauses")}</span>}
+          {change.to.kind === "WAITING" && <span className="text-xs text-zinc-500 dark:text-zinc-400"> {t("slaPauses")}</span>}
         </>
       )
     case "assignee":

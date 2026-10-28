@@ -2,10 +2,10 @@ import { useTranslations } from "next-intl"
 import type { IssuePriority } from "@/app/_lib/issues/types"
 
 const PRIORITY_BAR_CLASSES: Record<IssuePriority, string> = {
-  urgent: "bg-orange-500",
-  high: "bg-yellow-500 dark:bg-yellow-400",
-  medium: "bg-blue-500 dark:bg-blue-400",
-  low: "bg-zinc-500",
+  URGENT: "bg-orange-500",
+  HIGH: "bg-yellow-500 dark:bg-yellow-400",
+  MEDIUM: "bg-blue-500 dark:bg-blue-400",
+  LOW: "bg-zinc-500",
 }
 
 /** `md` starts a row; `sm` sits inline before text, e.g. in a table cell. */

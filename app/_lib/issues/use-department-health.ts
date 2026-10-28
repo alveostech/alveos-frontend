@@ -31,7 +31,7 @@ export const useDepartmentHealth = (departmentId: number): DepartmentHealthData 
     return null
   }
 
-  const open = data.issues.filter((issue) => issue.status.kind !== "done")
+  const open = data.issues.filter((issue) => issue.status.kind !== "DONE")
   const clocks = open.flatMap((issue) => (issue.sla ? [issue.sla] : []))
   const breached = clocks.filter((sla) => !sla.paused && new Date(sla.dueAt).getTime() < data.now).length
 

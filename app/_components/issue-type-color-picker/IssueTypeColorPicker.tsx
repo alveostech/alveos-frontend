@@ -6,14 +6,14 @@ import type { IssueTypeColor } from "@/app/_lib/issues/types"
 
 /** An issue type's colour as a solid swatch, e.g. beside its name in a list. */
 export const ISSUE_TYPE_SWATCH_CLASSES: Record<IssueTypeColor, string> = {
-  zinc: "bg-zinc-400",
-  red: "bg-red-400",
-  orange: "bg-orange-400",
-  amber: "bg-amber-400",
-  green: "bg-green-400",
-  cyan: "bg-cyan-400",
-  blue: "bg-blue-400",
-  violet: "bg-violet-400",
+  ZINC: "bg-zinc-400",
+  RED: "bg-red-400",
+  ORANGE: "bg-orange-400",
+  AMBER: "bg-amber-400",
+  GREEN: "bg-green-400",
+  CYAN: "bg-cyan-400",
+  BLUE: "bg-blue-400",
+  VIOLET: "bg-violet-400",
 }
 
 type IssueTypeColorPickerProps = {

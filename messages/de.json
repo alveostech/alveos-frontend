@@ -724,7 +724,8 @@
         "saveError": "Speichern fehlgeschlagen. Versuch es noch einmal.",
         "save": "Änderungen speichern",
         "saved": "Gespeichert",
-        "discard": "Verwerfen"
+        "discard": "Verwerfen",
+        "nameOrPrefixTaken": "Der Name oder das Präfix wird bereits von einer anderen Abteilung verwendet."
       },
       "logo": {
         "title": "Logo",
@@ -742,25 +743,18 @@
         "title": "Tickets",
         "idPrefix": {
           "label": "Ticket-ID-Präfix",
-          "description": "Jedes Ticket bekommt eine Nummer: {example}. Alte Links funktionieren nach einer Änderung weiter."
-        },
-        "sla": {
-          "label": "SLA-Uhr",
-          "description": "Wie die Zeit auf SLA-Ziele angerechnet wird, die pro Abteilung festgelegt werden.",
-          "options": {
-            "always": "24/7 · pausiert in Wartend",
-            "business": "Geschäftszeiten · pausiert in Wartend",
-            "alwaysRunning": "24/7 · pausiert nie"
-          }
+          "description": "Jedes Ticket bekommt eine Nummer: {example}. Alte Links funktionieren nach einer Änderung weiter.",
+          "invalid": "Verwende 2 bis 10 Buchstaben oder Ziffern, beginnend mit einem Buchstaben.",
+          "taken": "Eine andere Abteilung verwendet dieses Präfix bereits."
         }
       },
       "setup": {
         "title": "Issue-Einrichtung",
         "statuses": "Status",
         "kindCount": {
-          "open": "{count} Open",
-          "waiting": "{count} Waiting",
-          "done": "{count} Done"
+          "OPEN": "{count} Open",
+          "WAITING": "{count} Waiting",
+          "DONE": "{count} Done"
         },
         "issueTypes": "Issue-Typen",
         "sla": "{count, plural, =0 {Noch kein SLA} one {SLA bei # Typ} other {SLA bei # Typen}}",
@@ -794,11 +788,13 @@
         "delete": "Löschen",
         "deleteRequired": "Es braucht mindestens einen Status „Offen“ und einen „Erledigt“.",
         "legend": {
-          "open": "<b>Offen</b> · zählt als offene Arbeit in Meine Arbeit, in der Übersicht und für die KI",
-          "waiting": "<b>Wartend</b> · pausiert die SLA-Uhr",
-          "done": "<b>Erledigt</b> · schließt das Problem: stoppt Erinnerungen und SLA, schlägt einen KB-Artikel vor"
+          "OPEN": "<b>Offen</b> · zählt als offene Arbeit in Meine Arbeit, in der Übersicht und für die KI",
+          "WAITING": "<b>Wartend</b> · pausiert die SLA-Uhr",
+          "DONE": "<b>Erledigt</b> · schließt das Problem: stoppt Erinnerungen und SLA, schlägt einen KB-Artikel vor"
         },
-        "rules": "Umbenennen ist immer sicher. Die Art eines Status lässt sich nur ändern, solange kein Problem ihn nutzt. Es braucht mindestens einen Status „Offen“ und einen „Erledigt“."
+        "rules": "Umbenennen ist immer sicher. Die Art eines Status lässt sich nur ändern, solange kein Problem ihn nutzt. Es braucht mindestens einen Status „Offen“ und einen „Erledigt“.",
+        "loadError": "Die Status konnten nicht geladen werden. Versuch es noch einmal.",
+        "saveError": "Die Änderung konnte nicht gespeichert werden. Die Status sind wieder wie gespeichert."
       },
       "issueTypes": {
         "newType": "Neuer Typ",
@@ -851,7 +847,10 @@
           "title": "Änderungen verwerfen?",
           "body": "Deine Änderungen an {name} sind noch nicht gespeichert.",
           "confirm": "Verwerfen"
-        }
+        },
+        "loadError": "Die Problemtypen konnten nicht geladen werden. Versuch es noch einmal.",
+        "saveError": "Die Änderung konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "defaultNameNumbered": "Neuer Typ {number}"
       },
       "customFields": {
         "title": "Benutzerdefinierte Felder",
@@ -1147,40 +1146,19 @@
       "noFields": "Keine",
       "alsoSet": "Außerdem festgelegt",
       "footnote": "Die Abteilung behält ihre Vorlage nicht. Status und Felder lassen sich jederzeit umbenennen, archivieren oder hinzufügen.",
-      "basedOn": "Basierend auf {name}"
-    },
-    "templateCaption": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
-    "mockSetup": {
-      "statuses": [
-        "Neu",
-        "In Bearbeitung",
-        "Wartet auf den Kunden",
-        "Behoben"
-      ],
-      "types": [
-        {
-          "name": "Kundenanfrage",
-          "detail": "Anfragender, Antworten, SLA"
-        },
-        {
-          "name": "Interne Frage"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Produkt",
-          "kind": "Auswahl"
-        },
-        {
-          "name": "Seriennummer",
-          "kind": "Text"
-        }
-      ],
-      "alsoSet": [
-        "SLA-Ziele je Priorität",
+      "basedOn": "Basierend auf {name}",
+      "customerType": "Anfragende Person, öffentliche Antworten, SLA",
+      "alsoSetItems": [
         "Automatisch schließen nach 7 Tagen",
         "Öffentliche Seite: aus"
       ]
+    },
+    "templateCaption": "{statuses, plural, one {# Status} other {# Status}} · {types, plural, one {# Typ} other {# Typen}}",
+    "templates": {
+      "SUPPORT": "Support",
+      "DEVELOPMENT": "Entwicklung",
+      "OPERATIONS": "Betrieb",
+      "BLANK": "Leer"
     }
   },
   "addDepartmentMembersModal": {
@@ -1355,14 +1333,14 @@
   "issueTypeColorPicker": {
     "label": "Badge-Farbe",
     "colors": {
-      "zinc": "Grau",
-      "red": "Rot",
-      "orange": "Orange",
-      "amber": "Bernstein",
-      "green": "Grün",
-      "cyan": "Cyan",
-      "blue": "Blau",
-      "violet": "Violett"
+      "ZINC": "Grau",
+      "RED": "Rot",
+      "ORANGE": "Orange",
+      "AMBER": "Bernstein",
+      "GREEN": "Grün",
+      "CYAN": "Cyan",
+      "BLUE": "Blau",
+      "VIOLET": "Violett"
     }
   },
   "logoPicker": {
@@ -1490,8 +1468,11 @@
     "scopesLabel": "Zugriff erlauben auf:",
     "scopes": {
       "users:read": "Profile anderer Nutzer:innen sehen",
+      "users:write": "Dein Profil aktualisieren",
       "organizations:read": "Deine Organisationen sehen",
+      "organizations:write": "Die Mitglieder deiner Organisationen verwalten",
       "departments:read": "Deine Abteilungen sehen",
+      "departments:write": "Abteilungen und ihre Mitglieder erstellen und verwalten",
       "knowledge:read": "Die Wissensdatenbank lesen",
       "knowledge:write": "Inhalte der Wissensdatenbank erstellen und bearbeiten"
     },
@@ -1518,10 +1499,10 @@
   "issuePriority": {
     "label": "Priorität: {priority}",
     "values": {
-      "urgent": "Dringend",
-      "high": "Hoch",
-      "medium": "Mittel",
-      "low": "Niedrig"
+      "URGENT": "Dringend",
+      "HIGH": "Hoch",
+      "MEDIUM": "Mittel",
+      "LOW": "Niedrig"
     }
   },
   "workItemRow": {
@@ -1632,9 +1613,9 @@
     "department": "Abteilung: {department}"
   },
   "statusKind": {
-    "open": "Offen",
-    "waiting": "Wartend",
-    "done": "Erledigt"
+    "OPEN": "Offen",
+    "WAITING": "Wartend",
+    "DONE": "Erledigt"
   },
   "sla": {
     "reply": "Antwort in {duration}",
@@ -1808,9 +1789,9 @@
   },
   "statusKindProgress": {
     "summary": "{open} offen, {waiting} wartend, {done} erledigt",
-    "open": "{count} offen",
-    "waiting": "{count} wartend",
-    "done": "{count} erledigt"
+    "OPEN": "{count} offen",
+    "WAITING": "{count} wartend",
+    "DONE": "{count} erledigt"
   },
   "project": {
     "visibility": "Leitung: {department} · sichtbar für {count, plural, one {# Mitglied} other {# Mitglieder}}, {department}-Admins und Organisations-Admins",
@@ -2161,5 +2142,30 @@
     "closedIssues": "in 30 Tagen geschlossen",
     "openChartLabel": "{title}: {count, plural, one {# offenes Ticket} other {# offene Tickets}}, nach Anteil aufgeteilt",
     "closedChartLabel": "{title}: {count, plural, one {# Ticket} other {# Tickets}} in den letzten 30 Tagen geschlossen, nach Anteil aufgeteilt"
+  },
+  "departmentTemplates": {
+    "statuses": {
+      "new": "Neu",
+      "workingOnIt": "In Bearbeitung",
+      "waitingForCustomer": "Warten auf Kunden",
+      "fixed": "Behoben",
+      "backlog": "Backlog",
+      "inProgress": "In Arbeit",
+      "inReview": "In Prüfung",
+      "blocked": "Blockiert",
+      "released": "Veröffentlicht",
+      "toDo": "Zu erledigen",
+      "onHold": "Pausiert",
+      "completed": "Abgeschlossen",
+      "done": "Erledigt"
+    },
+    "types": {
+      "customerRequest": "Kundenanfrage",
+      "internalQuestion": "Interne Frage",
+      "bug": "Bug",
+      "feature": "Feature",
+      "task": "Aufgabe",
+      "request": "Anfrage"
+    }
   }
 }

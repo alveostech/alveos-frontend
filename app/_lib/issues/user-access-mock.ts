@@ -12,7 +12,7 @@ export const mockUserProjects = (userId: number) => {
   const projects = MOCK_PROJECTS.map((project) => ({
     id: project.id,
     name: project.name,
-    issues: project.issueCounts.open + project.issueCounts.waiting + project.issueCounts.done,
+    issues: project.issueCounts.OPEN + project.issueCounts.WAITING + project.issueCounts.DONE,
     member: (project.id + userId) % 2 === 0,
   }))
   return {
