@@ -16,7 +16,6 @@
       "insights": "Analisi",
       "plugins": "Plugin",
       "organization": "Organizzazione",
-      "billing": "Fatturazione",
       "staffTools": "Strumenti staff"
     },
     "showViews": "Mostra le viste fissate in {name}",
@@ -385,11 +384,40 @@
   "organization": {
     "title": "Organizzazione",
     "tabs": {
+      "overview": "Panoramica",
+      "billing": "Fatturazione",
       "departments": "Reparti",
       "projects": "Progetti",
       "users": "Persone",
       "roles": "Ruoli",
       "settings": "Impostazioni"
+    },
+    "overview": {
+      "stats": {
+        "departments": "Reparti",
+        "projects": "Progetti",
+        "people": "Persone",
+        "closedLastMonth": "Ticket chiusi il mese scorso",
+        "vsMonthBefore": "{change} rispetto al mese prima"
+      },
+      "departments": {
+        "title": "Reparti",
+        "name": "Reparto",
+        "all": "Tutti i reparti"
+      },
+      "projects": {
+        "title": "Progetti",
+        "name": "Progetto",
+        "all": "Tutti i progetti"
+      },
+      "footnote": "Più efficiente = tempo medio di chiusura più breve. Più ticket = più ticket aperti in questo momento.",
+      "monthly": {
+        "title": "Ticket creati e chiusi per mese",
+        "created": "Creati",
+        "closed": "Chiusi",
+        "chartLabel": "Ticket creati e chiusi ogni mese quest'anno, fino al mese in corso",
+        "trend": "{count, plural, =0 {Le chiusure tengono il passo con i nuovi ticket.} one {Il mese scorso sono entrati più ticket di quanti ne siano usciti.} other {Entrano più ticket di quanti ne escano da # mesi di fila.}}"
+      }
     },
     "contextLink": {
       "label": "Contesto dell'organizzazione",
@@ -427,19 +455,6 @@
           "to": "alle",
           "holidays": "Festività · {region}"
         },
-        "ownership": {
-          "title": "Dati e proprietà",
-          "region": {
-            "label": "Regione dei dati",
-            "description": "Tutti i ticket, le registrazioni e la conoscenza sono archiviati ed elaborati nell'UE.",
-            "value": "UE · Francoforte"
-          },
-          "owner": {
-            "label": "{name} · Proprietario",
-            "description": "Il proprietario gestisce la fatturazione e può eliminare l'organizzazione.",
-            "transfer": "Trasferisci la proprietà"
-          }
-        },
         "danger": {
           "title": "Zona pericolosa",
           "export": {
@@ -451,23 +466,6 @@
             "label": "Elimina organizzazione",
             "description": "Solo il proprietario. I dati restano 30 giorni, poi vengono eliminati per sempre.",
             "action": "Elimina organizzazione"
-          }
-        },
-        "issues": {
-          "title": "Ticket",
-          "meta": "Uguale in ogni reparto",
-          "idPrefix": {
-            "label": "Prefisso ID ticket",
-            "description": "Ogni ticket riceve un numero: {example}. Cambiarlo mantiene validi i vecchi link."
-          },
-          "sla": {
-            "label": "Orologio SLA",
-            "description": "Come il tempo conta per gli obiettivi SLA, che si impostano per reparto.",
-            "options": {
-              "always": "24/7 · in pausa in Attesa",
-              "business": "Orario lavorativo · in pausa in Attesa",
-              "alwaysRunning": "24/7 · mai in pausa"
-            }
           }
         }
       },
@@ -600,17 +598,15 @@
       "inviteResent": "Nuovo invito inviato a {email}."
     },
     "roles": {
-      "description": "Quattro ruoli fissi. Una persona ha un ruolo nell'organizzazione e, per ogni reparto, membro o admin. I ruoli personalizzati non sono nell'MVP.",
+      "description": "Tre ruoli fissi. Una persona ha un ruolo nell'organizzazione e, per ogni reparto, membro o admin. I ruoli personalizzati non sono nell'MVP.",
       "footnote": "I client MCP agiscono come la persona che li ha collegati, con lo stesso ruolo. Un cliente su una pagina pubblica non è una persona qui: i clienti hanno un account solo sul lato pubblico.",
       "people": "{count, plural, one {# persona} other {# persone}}",
       "perDepartment": "per reparto",
-      "notAvailable": "Non ancora disponibile",
       "columns": {
         "permission": "Cosa possono fare",
         "orgAdmin": "Admin org",
         "departmentAdmin": "Admin di reparto",
-        "member": "Membro",
-        "guest": "Ospite"
+        "member": "Membro"
       },
       "areas": {
         "issues": "Ticket",
@@ -638,8 +634,7 @@
         "yes": "Sì",
         "no": "No",
         "ownDepartment": "Proprio reparto",
-        "ownDepartments": "Propri reparti",
-        "sharedOnly": "Solo condivisi"
+        "ownDepartments": "Propri reparti"
       }
     },
     "departments": {
@@ -742,6 +737,22 @@
         "days": "Giorni senza risposta",
         "daysInvalid": "Inserisci un numero intero di giorni tra 1 e {max}.",
         "reopenHint": "Se il cliente risponde prima, la issue si riapre nel suo stato Open precedente."
+      },
+      "issues": {
+        "title": "Ticket",
+        "idPrefix": {
+          "label": "Prefisso ID ticket",
+          "description": "Ogni ticket riceve un numero: {example}. Cambiarlo mantiene validi i vecchi link."
+        },
+        "sla": {
+          "label": "Orologio SLA",
+          "description": "Come il tempo conta per gli obiettivi SLA, che si impostano per reparto.",
+          "options": {
+            "always": "24/7 · in pausa in Attesa",
+            "business": "Orario lavorativo · in pausa in Attesa",
+            "alwaysRunning": "24/7 · mai in pausa"
+          }
+        }
       },
       "setup": {
         "title": "Configurazione delle issue",
@@ -2125,5 +2136,23 @@
     "shared": "<b>{actor}</b> ha condiviso una segnalazione con te",
     "unread": "Non letta",
     "empty": "Ancora niente qui."
+  },
+  "issueFlowCard": {
+    "open": "Aperti",
+    "openHint": "Aperti in questo momento",
+    "closed": "Chiusi",
+    "closedHint": "Chiusi negli ultimi 30 giorni",
+    "people": "Persone",
+    "toClose": "Per chiudere",
+    "days": "{days} g",
+    "mostIssues": "Più ticket",
+    "mostEfficient": "Più efficiente",
+    "openIssues": "{count, plural, one {ticket aperto} other {ticket aperti}}",
+    "segment": "{name} · {share}",
+    "other": "Altri",
+    "viewLabel": "Mostra ticket aperti o chiusi",
+    "closedIssues": "chiusi in 30 giorni",
+    "openChartLabel": "{title}: {count, plural, one {# ticket aperto} other {# ticket aperti}}, divisi per quota",
+    "closedChartLabel": "{title}: {count, plural, one {# ticket chiuso} other {# ticket chiusi}} negli ultimi 30 giorni, divisi per quota"
   }
 }

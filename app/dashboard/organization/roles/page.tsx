@@ -8,31 +8,31 @@ import { useOrganizationSummary } from "../_summary/summary-context"
 type Area = keyof Messages["organization"]["roles"]["areas"]
 type Permission = keyof Messages["organization"]["roles"]["permissions"]
 type Access = keyof Messages["organization"]["roles"]["access"]
-type Role = "orgAdmin" | "departmentAdmin" | "member" | "guest"
+type Role = "orgAdmin" | "departmentAdmin" | "member"
 
 type PermissionRow = { area: Area, permission: Permission, access: Record<Role, Access> }
 
-// What each fixed role can do. Guests aren't in the API yet: the column shows the planned rules.
+// What each fixed role can do.
 const PERMISSIONS: PermissionRow[] = [
-  { area: "issues", permission: "workOnIssues", access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "ownDepartments", guest: "sharedOnly" } },
-  { area: "issues", permission: "acceptAiProposals", access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes", guest: "no" } },
-  { area: "issues", permission: "shareIssues", access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes", guest: "no" } },
-  { area: "issues", permission: "deleteIssues", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no", guest: "no" } },
-  { area: "knowledge", permission: "writeDrafts", access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes", guest: "no" } },
-  { area: "knowledge", permission: "publishArticles", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no", guest: "no" } },
-  { area: "configuration", permission: "configureDepartments", access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "no", guest: "no" } },
-  { area: "configuration", permission: "addDepartmentMembers", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no", guest: "no" } },
-  { area: "configuration", permission: "manageDepartments", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no", guest: "no" } },
-  { area: "organization", permission: "invitePeople", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no", guest: "no" } },
-  { area: "organization", permission: "manageSettings", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no", guest: "no" } },
-  { area: "organization", permission: "seeAuditLog", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no", guest: "no" } },
-  { area: "organization", permission: "billing", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no", guest: "no" } },
+  { area: "issues", permission: "workOnIssues", access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "ownDepartments" } },
+  { area: "issues", permission: "acceptAiProposals", access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes" } },
+  { area: "issues", permission: "shareIssues", access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes" } },
+  { area: "issues", permission: "deleteIssues", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "knowledge", permission: "writeDrafts", access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes" } },
+  { area: "knowledge", permission: "publishArticles", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "configuration", permission: "configureDepartments", access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "configuration", permission: "addDepartmentMembers", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "configuration", permission: "manageDepartments", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
+  { area: "organization", permission: "invitePeople", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
+  { area: "organization", permission: "manageSettings", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
+  { area: "organization", permission: "seeAuditLog", access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "organization", permission: "billing", access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
 ]
 
-const ROLES: Role[] = ["orgAdmin", "departmentAdmin", "member", "guest"]
+const ROLES: Role[] = ["orgAdmin", "departmentAdmin", "member"]
 
-// Every value but "no" and "sharedOnly" grants the permission, at least in part.
-const GRANTS: Record<Access, boolean> = { all: true, yes: true, ownDepartment: true, ownDepartments: true, sharedOnly: false, no: false }
+// Every value but "no" grants the permission, at least in part.
+const GRANTS: Record<Access, boolean> = { all: true, yes: true, ownDepartment: true, ownDepartments: true, no: false }
 
 /** The fixed roles and what each can do, read only: custom roles are not in the MVP. */
 const OrganizationRolesPage = () => {
@@ -44,7 +44,6 @@ const OrganizationRolesPage = () => {
     orgAdmin: summary ? t("people", { count: summary.admins }) : undefined,
     departmentAdmin: t("perDepartment"),
     member: summary ? t("people", { count: summary.users - summary.admins - summary.blocked }) : undefined,
-    guest: t("notAvailable"),
   }
 
   const columns: TableColumn<PermissionRow>[] = [

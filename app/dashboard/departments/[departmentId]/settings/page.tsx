@@ -10,6 +10,7 @@ import type { DepartmentUserPublicSchema } from "@/sdk/api"
 import { Button } from "@/app/_components/button/Button"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { Input } from "@/app/_components/input/Input"
+import { Select } from "@/app/_components/input/Select"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
@@ -17,10 +18,12 @@ import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/Status
 import { LogoPicker } from "@/app/_components/logo-picker/LogoPicker"
 import { PersonChip } from "@/app/_components/person-chip/PersonChip"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
+import { SettingRow } from "@/app/_components/setting-row/SettingRow"
 import { SetupSummaryCard } from "@/app/_components/setup-summary-card/SetupSummaryCard"
 import { ISSUE_STATUS_KINDS } from "@/app/_lib/issues/types"
 import { useDepartmentClosing } from "@/app/_lib/issues/use-department-closing"
 import { useDepartmentDescription } from "@/app/_lib/issues/use-department-description"
+import { SLA_CLOCKS, useDepartmentIssueSettings, type SlaClock } from "@/app/_lib/issues/use-department-issue-settings"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import { useDepartmentLogo } from "@/app/_lib/issues/use-department-logo"
 import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
@@ -36,7 +39,7 @@ type SaveError = "nameTaken" | "saveError"
 
 /**
  * The department's own settings — open to its admins and to org admins: name,
- * description, logo and closing rule, then the issue setup at a glance.
+ * description, logo, closing rule and issue settings, then the issue setup at a glance.
  * Deleting the department is an organization-level decision: only org admins see that part.
  */
 const DepartmentSettingsPage = () => {
@@ -47,6 +50,7 @@ const DepartmentSettingsPage = () => {
   const isOrganizationAdmin = membership.role === "ADMIN"
   const base = `/dashboard/departments/${department.id}`
   const { closing, saveClosing } = useDepartmentClosing(department.id)
+  const { issueSettings, saveIssueSettings } = useDepartmentIssueSettings(department.id)
   const { logo: savedLogo, saveLogo } = useDepartmentLogo(department.id)
   const { description: savedDescription, saveDescription } = useDepartmentDescription(department.id)
   const { statuses } = useDepartmentStatuses(department.id)
@@ -57,6 +61,8 @@ const DepartmentSettingsPage = () => {
   const [logo, setLogo] = useState(savedLogo)
   const [autoClose, setAutoClose] = useState(closing.autoClose)
   const [days, setDays] = useState(String(closing.days))
+  const [idPrefix, setIdPrefix] = useState(issueSettings.idPrefix)
+  const [slaClock, setSlaClock] = useState(issueSettings.slaClock)
   const [showErrors, setShowErrors] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -101,7 +107,8 @@ const DepartmentSettingsPage = () => {
   const descriptionUnchanged = trimmedDescription === savedDescription
   const closingUnchanged = autoClose === closing.autoClose && daysNumber === closing.days
   const logoUnchanged = logo === savedLogo
-  const unchanged = nameUnchanged && descriptionUnchanged && closingUnchanged && logoUnchanged
+  const issueSettingsUnchanged = idPrefix === issueSettings.idPrefix && slaClock === issueSettings.slaClock
+  const unchanged = nameUnchanged && descriptionUnchanged && closingUnchanged && logoUnchanged && issueSettingsUnchanged
 
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const activeFields = fields.filter((field) => field.archivedAt === null)
@@ -118,6 +125,8 @@ const DepartmentSettingsPage = () => {
     setLogo(savedLogo)
     setAutoClose(closing.autoClose)
     setDays(String(closing.days))
+    setIdPrefix(issueSettings.idPrefix)
+    setSlaClock(issueSettings.slaClock)
     setShowErrors(false)
     setSaveError(null)
   }
@@ -136,6 +145,12 @@ const DepartmentSettingsPage = () => {
     }
     if (!logoUnchanged) {
       saveLogo(logo)
+    }
+    if (!issueSettingsUnchanged) {
+      // an empty prefix keeps the saved one
+      const nextPrefix = idPrefix || issueSettings.idPrefix
+      saveIssueSettings({ idPrefix: nextPrefix, slaClock })
+      setIdPrefix(nextPrefix)
     }
     if (!descriptionUnchanged) {
       saveDescription(trimmedDescription)
@@ -277,6 +292,39 @@ const DepartmentSettingsPage = () => {
             {showErrors && daysError && <p className="text-xs text-red-600 dark:text-red-400">{daysError}</p>}
             <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("closing.reopenHint")}</p>
           </div>
+        </SectionCard>
+
+        <SectionCard title={t("issues.title")}>
+          <SettingRow
+            htmlFor="department-settings-issue-prefix"
+            label={t("issues.idPrefix.label")}
+            description={t("issues.idPrefix.description", { example: `${idPrefix || issueSettings.idPrefix}-1042` })}
+          >
+            <div className="w-full sm:w-28">
+              <Input
+                id="department-settings-issue-prefix"
+                size="sm"
+                maxLength={6}
+                value={idPrefix}
+                onChange={(event) => setIdPrefix(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
+              />
+            </div>
+          </SettingRow>
+          <SettingRow
+            htmlFor="department-settings-sla-clock"
+            label={t("issues.sla.label")}
+            description={t("issues.sla.description")}
+          >
+            <div className="w-full sm:w-64">
+              <Select
+                id="department-settings-sla-clock"
+                size="sm"
+                value={slaClock}
+                onChange={(value) => setSlaClock(value as SlaClock)}
+                options={SLA_CLOCKS.map((value) => ({ value, label: t(`issues.sla.options.${value}`) }))}
+              />
+            </div>
+          </SettingRow>
         </SectionCard>
 
         <section className="mt-2 flex flex-col gap-3">

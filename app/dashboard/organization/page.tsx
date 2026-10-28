@@ -8,7 +8,7 @@ const OrganizationPage = () => {
 
   useEffect(() => {
     // the first tab
-    router.replace("/dashboard/organization/departments")
+    router.replace("/dashboard/organization/overview")
   }, [router])
 
   return null

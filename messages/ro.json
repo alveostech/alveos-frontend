@@ -16,7 +16,6 @@
       "insights": "Analize",
       "plugins": "Pluginuri",
       "organization": "Organizație",
-      "billing": "Facturare",
       "staffTools": "Instrumente staff"
     },
     "showViews": "Arată vizualizările fixate la {name}",
@@ -385,11 +384,40 @@
   "organization": {
     "title": "Organizație",
     "tabs": {
+      "overview": "Prezentare generală",
+      "billing": "Facturare",
       "departments": "Departamente",
       "projects": "Proiecte",
       "users": "Persoane",
       "roles": "Roluri",
       "settings": "Setări"
+    },
+    "overview": {
+      "stats": {
+        "departments": "Departamente",
+        "projects": "Proiecte",
+        "people": "Persoane",
+        "closedLastMonth": "Tichete închise luna trecută",
+        "vsMonthBefore": "{change} față de luna dinainte"
+      },
+      "departments": {
+        "title": "Departamente",
+        "name": "Departament",
+        "all": "Toate departamentele"
+      },
+      "projects": {
+        "title": "Proiecte",
+        "name": "Proiect",
+        "all": "Toate proiectele"
+      },
+      "footnote": "Cel mai eficient = cel mai scurt timp mediu de închidere. Cele mai multe tichete = cele mai multe tichete deschise acum.",
+      "monthly": {
+        "title": "Tichete create și închise pe lună",
+        "created": "Create",
+        "closed": "Închise",
+        "chartLabel": "Tichete create și închise în fiecare lună anul acesta, până în luna curentă",
+        "trend": "{count, plural, =0 {Închiderile țin pasul cu tichetele noi.} one {Luna trecută au intrat mai multe tichete decât au ieșit.} few {Intră mai multe tichete decât ies de # luni la rând.} other {Intră mai multe tichete decât ies de # de luni la rând.}}"
+      }
     },
     "contextLink": {
       "label": "Contextul organizației",
@@ -427,19 +455,6 @@
           "to": "până la",
           "holidays": "Sărbători · {region}"
         },
-        "ownership": {
-          "title": "Date și proprietate",
-          "region": {
-            "label": "Regiunea datelor",
-            "description": "Toate tichetele, înregistrările și cunoștințele sunt stocate și procesate în UE.",
-            "value": "UE · Frankfurt"
-          },
-          "owner": {
-            "label": "{name} · Proprietar",
-            "description": "Proprietarul gestionează facturarea și poate șterge organizația.",
-            "transfer": "Transferă proprietatea"
-          }
-        },
         "danger": {
           "title": "Zonă periculoasă",
           "export": {
@@ -451,23 +466,6 @@
             "label": "Șterge organizația",
             "description": "Doar proprietarul. Datele se păstrează 30 de zile, apoi se șterg definitiv.",
             "action": "Șterge organizația"
-          }
-        },
-        "issues": {
-          "title": "Tichete",
-          "meta": "La fel în fiecare departament",
-          "idPrefix": {
-            "label": "Prefix ID tichet",
-            "description": "Fiecare tichet primește un număr: {example}. Schimbarea lui păstrează valabile linkurile vechi."
-          },
-          "sla": {
-            "label": "Ceas SLA",
-            "description": "Cum se numără timpul pentru țintele SLA, care se stabilesc pe departament.",
-            "options": {
-              "always": "24/7 · în pauză în Așteptare",
-              "business": "Program de lucru · în pauză în Așteptare",
-              "alwaysRunning": "24/7 · fără pauză"
-            }
           }
         }
       },
@@ -600,17 +598,15 @@
       "inviteResent": "Invitație nouă trimisă către {email}."
     },
     "roles": {
-      "description": "Patru roluri fixe. O persoană are un rol în organizație și, pentru fiecare departament, membru sau admin. Rolurile personalizate nu sunt în MVP.",
+      "description": "Trei roluri fixe. O persoană are un rol în organizație și, pentru fiecare departament, membru sau admin. Rolurile personalizate nu sunt în MVP.",
       "footnote": "Clienții MCP acționează ca persoana care i-a conectat, cu același rol. Un client pe o pagină publică nu este o persoană aici: clienții au conturi doar pe partea publică.",
       "people": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
       "perDepartment": "pe departament",
-      "notAvailable": "Încă indisponibil",
       "columns": {
         "permission": "Ce pot face",
         "orgAdmin": "Admin org",
         "departmentAdmin": "Admin de departament",
-        "member": "Membru",
-        "guest": "Invitat"
+        "member": "Membru"
       },
       "areas": {
         "issues": "Tichete",
@@ -638,8 +634,7 @@
         "yes": "Da",
         "no": "Nu",
         "ownDepartment": "Propriul departament",
-        "ownDepartments": "Propriile departamente",
-        "sharedOnly": "Doar partajate"
+        "ownDepartments": "Propriile departamente"
       }
     },
     "departments": {
@@ -742,6 +737,22 @@
         "days": "Zile fără răspuns",
         "daysInvalid": "Introdu un număr întreg de zile între 1 și {max}.",
         "reopenHint": "Un răspuns al clientului înainte de atunci redeschide problema în starea Open anterioară."
+      },
+      "issues": {
+        "title": "Tichete",
+        "idPrefix": {
+          "label": "Prefix ID tichet",
+          "description": "Fiecare tichet primește un număr: {example}. Schimbarea lui păstrează valabile linkurile vechi."
+        },
+        "sla": {
+          "label": "Ceas SLA",
+          "description": "Cum se numără timpul pentru țintele SLA, care se stabilesc pe departament.",
+          "options": {
+            "always": "24/7 · în pauză în Așteptare",
+            "business": "Program de lucru · în pauză în Așteptare",
+            "alwaysRunning": "24/7 · fără pauză"
+          }
+        }
       },
       "setup": {
         "title": "Configurarea problemelor",
@@ -2125,5 +2136,23 @@
     "shared": "<b>{actor}</b> a partajat o problemă cu tine",
     "unread": "Necitită",
     "empty": "Încă nimic aici."
+  },
+  "issueFlowCard": {
+    "open": "Deschise",
+    "openHint": "Deschise acum",
+    "closed": "Închise",
+    "closedHint": "Închise în ultimele 30 de zile",
+    "people": "Persoane",
+    "toClose": "Până la închidere",
+    "days": "{days} z",
+    "mostIssues": "Cele mai multe tichete",
+    "mostEfficient": "Cel mai eficient",
+    "openIssues": "{count, plural, one {tichet deschis} few {tichete deschise} other {de tichete deschise}}",
+    "segment": "{name} · {share}",
+    "other": "Altele",
+    "viewLabel": "Arată tichetele deschise sau închise",
+    "closedIssues": "închise în 30 de zile",
+    "openChartLabel": "{title}: {count, plural, one {# tichet deschis} few {# tichete deschise} other {# de tichete deschise}}, împărțite pe cote",
+    "closedChartLabel": "{title}: {count, plural, one {# tichet închis} few {# tichete închise} other {# de tichete închise}} în ultimele 30 de zile, împărțite pe cote"
   }
 }
