@@ -47,8 +47,8 @@ export const SidebarExpandable = ({ id, name, link, subItems }: SidebarExpandabl
       </div>
       {open && (
         <ul id={listId} className="ml-5 flex flex-col gap-0.5 border-l border-black/8 pl-2 dark:border-white/[.145]">
-          {subItems.map((item) => (
-            <li key={item.id}>
+          {subItems.map((item) => {
+            const subLink = (
               <Link
                 href={item.href}
                 aria-current={item.active ? "page" : undefined}
@@ -60,8 +60,19 @@ export const SidebarExpandable = ({ id, name, link, subItems }: SidebarExpandabl
               >
                 <span className="truncate">{item.label}</span>
               </Link>
-            </li>
-          ))}
+            )
+            return (
+              <li key={item.id}>
+                {/* A sub-item with pinned views of its own (e.g. a department) nests a dropdown. */}
+                <SidebarExpandable
+                  id={`${id}-${item.id}`}
+                  name={item.label}
+                  link={subLink}
+                  subItems={item.subItems ?? []}
+                />
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>

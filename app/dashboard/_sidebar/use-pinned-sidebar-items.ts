@@ -2,6 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
+import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
 import { ALL_ISSUES_VIEW } from "@/app/_hooks/use-issues-view-query-state"
 import { findMockProject } from "@/app/_lib/issues/projects-mock"
 import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
@@ -13,6 +14,8 @@ export type SidebarSubItem = {
   label: string
   href: string
   active: boolean
+  /** Its own pinned views, in a nested dropdown. */
+  subItems?: SidebarSubItem[]
 }
 
 /**
@@ -56,11 +59,41 @@ export const usePinnedSidebarItems = () => {
     })
   }
 
-  const projects = () =>
+  const projects = (): SidebarSubItem[] =>
     pinnedIn("projects").flatMap((projectId) => {
       const found = findMockProject(Number(projectId))
-      return found ? [{ id: found.id, name: found.name }] : []
+      if (!found) {
+        return []
+      }
+      const href = `/dashboard/projects/${found.id}`
+      return [
+        {
+          id: String(found.id),
+          label: found.name,
+          href,
+          active: pathname === href || pathname.startsWith(`${href}/`),
+        },
+      ]
     })
 
-  return { issues, department, projects }
+  // Pinned departments among `openable` (those whose page the user can open), each with its own pinned views.
+  const departments = (openable: DepartmentOption[]): SidebarSubItem[] =>
+    pinnedIn("departments").flatMap((departmentId) => {
+      const found = openable.find((candidate) => candidate.id === Number(departmentId))
+      if (!found) {
+        return []
+      }
+      const href = `/dashboard/departments/${found.id}`
+      return [
+        {
+          id: String(found.id),
+          label: found.name,
+          href,
+          active: pathname === href || pathname.startsWith(`${href}/`),
+          subItems: department(found.id),
+        },
+      ]
+    })
+
+  return { issues, department, projects, departments }
 }

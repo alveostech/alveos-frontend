@@ -1692,6 +1692,13 @@
     "leadIs": "Leitende Abteilung: {department}",
     "searchPlaceholder": "Projekte suchen"
   },
+  "departments": {
+    "title": "Abteilungen",
+    "searchPlaceholder": "Abteilungen suchen",
+    "empty": "Du bist noch in keiner Abteilung.",
+    "noResults": "Keine Abteilung passt zu deiner Suche.",
+    "loadError": "Die Abteilungen konnten nicht geladen werden."
+  },
   "projectCard": {
     "lead": "Leitung: {department}",
     "leadUntil": "Leitung: {department} · bis {date}",

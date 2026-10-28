@@ -1692,6 +1692,13 @@
     "leadIs": "Reparto guida: {department}",
     "searchPlaceholder": "Cerca progetti"
   },
+  "departments": {
+    "title": "Reparti",
+    "searchPlaceholder": "Cerca reparti",
+    "empty": "Non fai ancora parte di nessun reparto.",
+    "noResults": "Nessun reparto corrisponde alla ricerca.",
+    "loadError": "Impossibile caricare i reparti."
+  },
   "projectCard": {
     "lead": "Guida: {department}",
     "leadUntil": "Guida: {department} · fino al {date}",
