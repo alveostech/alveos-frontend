@@ -27,7 +27,7 @@ export const emptyDraft = (project: Ref | null): IssueDraft => ({
   description: "",
   requester: "",
   assignee: null,
-  priority: "medium",
+  priority: "MEDIUM",
   due: "",
   projectId: project ? String(project.id) : "",
   labels: [],

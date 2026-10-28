@@ -5,10 +5,10 @@ import { StatusKindDot } from "@/app/_components/issue-fields/StatusKindBadge"
 import type { BoardIssue, IssuePriority } from "@/app/_lib/issues/types"
 
 const PRIORITY_CHIP_CLASSES: Record<IssuePriority, string> = {
-  urgent: "bg-orange-50 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300",
-  high: "bg-yellow-50 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300",
-  medium: "bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
-  low: "bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300",
+  URGENT: "bg-orange-50 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300",
+  HIGH: "bg-yellow-50 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300",
+  MEDIUM: "bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
+  LOW: "bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300",
 }
 
 const PILL_CLASSES = "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"

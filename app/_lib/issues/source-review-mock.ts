@@ -18,7 +18,7 @@ const dayFromToday = (offset: number) => {
 
 const optionsFor = (issue: IssueDetail): SourceReview["options"] => ({
   people: PEOPLE,
-  statuses: (DEPARTMENT_STATUSES[issue.department.id] ?? []).filter((status) => status.kind !== "done"),
+  statuses: (DEPARTMENT_STATUSES[issue.department.id] ?? []).filter((status) => status.kind !== "DONE"),
 })
 
 /** "Call with the customer", on "Coffee machine leaks after descaling". */
@@ -63,7 +63,7 @@ const genericReview = (issue: IssueDetail, source: IssueSource): SourceReview =>
   const timed = source.kind === "video" || source.kind === "audio"
   const emptyField = issue.fields.find((field) => field.value === null)
   const options = optionsFor(issue)
-  const waiting = options.statuses.find((status) => status.kind === "waiting")
+  const waiting = options.statuses.find((status) => status.kind === "WAITING")
 
   const changes: ProposedChange[] = [
     { id: 1, at: timed ? 30 : 0, kind: "note", body: `Summary of “${source.title}”: the requester describes the problem and agrees on next steps.` },
@@ -72,7 +72,7 @@ const genericReview = (issue: IssueDetail, source: IssueSource): SourceReview =>
   if (emptyField) {
     changes.push({ id: 3, at: timed ? 140 : 0, kind: "field", fieldId: emptyField.id, name: emptyField.name, from: null, to: "To confirm" })
   }
-  if (waiting && issue.status.kind === "open") {
+  if (waiting && issue.status.kind === "OPEN") {
     changes.push({ id: 4, at: timed ? 210 : 0, kind: "status", from: issue.status, to: waiting })
   }
 

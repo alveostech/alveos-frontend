@@ -7,10 +7,14 @@ import { DEPARTMENT_LABELS } from "./issue-detail-mock"
 import { BUG, CUSTOMER_REQUEST, DEPARTMENT_STATUSES, FEATURE, INTERNAL_QUESTION, TASK } from "./mock-config"
 import { MOCK_PROJECTS } from "./projects-mock"
 import { ISSUE_PRIORITIES } from "./types"
-import { useDepartmentIssueTypes, type CustomField } from "./use-department-issue-types"
+import { useDepartmentCustomFields, type CustomField } from "./use-department-issue-types"
 
-// The issue-types store is keyed by department: without one, its answer is ignored.
+// The custom-fields store is keyed by department: without one, its answer is ignored.
 const NO_DEPARTMENT = 0
+
+// TODO(phase 2): the department's real types, once the board shows real issues: filters match
+// the mock issues' types for now
+const MOCK_BOARD_TYPES = [CUSTOMER_REQUEST, INTERNAL_QUESTION]
 
 const customFieldToFilter = (field: CustomField): FilterField =>
   field.kind === "text" || field.kind === "date"
@@ -32,11 +36,9 @@ const uniqueByName = <T extends { name: string }>(items: T[]) =>
 export const useIssueFilterFields = (department?: { id: number, name: string }): FilterFieldGroup[] => {
   const t = useTranslations("issueFilterFields")
   const tPriority = useTranslations("issuePriority.values")
-  const { issueTypes, fields } = useDepartmentIssueTypes(department?.id ?? NO_DEPARTMENT)
+  const fields = useDepartmentCustomFields(department?.id ?? NO_DEPARTMENT)
 
-  const types = department
-    ? issueTypes.filter((issueType) => !issueType.archived)
-    : [CUSTOMER_REQUEST, INTERNAL_QUESTION, BUG, TASK, FEATURE]
+  const types = department ? MOCK_BOARD_TYPES : [CUSTOMER_REQUEST, INTERNAL_QUESTION, BUG, TASK, FEATURE]
   const statuses = department
     ? (DEPARTMENT_STATUSES[department.id] ?? [])
     : uniqueByName(Object.values(DEPARTMENT_STATUSES).flat())

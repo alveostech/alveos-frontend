@@ -10,15 +10,15 @@ import { useDepartment } from "../department-context"
 const DepartmentSettingsLayout = ({ children }: { children: ReactNode }) => {
   const t = useTranslations("department.settings.nav")
   const { department, memberCount } = useDepartment()
-  const { statuses } = useDepartmentStatuses(department.id)
-  const { issueTypes, fields } = useDepartmentIssueTypes(department.id)
+  const { statuses, loading: loadingStatuses } = useDepartmentStatuses(department.id)
+  const { issueTypes, loading: loadingTypes, fields } = useDepartmentIssueTypes(department.id)
   const base = `/dashboard/departments/${department.id}/settings`
 
   const items: SettingsNavItem[] = [
     { label: t("general"), href: base },
     { label: t("members"), href: `${base}/members`, count: memberCount ?? undefined },
-    { label: t("statuses"), href: `${base}/statuses`, count: statuses.length },
-    { label: t("issueTypes"), href: `${base}/issue-types`, count: issueTypes.filter((issueType) => !issueType.archived).length },
+    { label: t("statuses"), href: `${base}/statuses`, count: loadingStatuses ? undefined : statuses.length },
+    { label: t("issueTypes"), href: `${base}/issue-types`, count: loadingTypes ? undefined : issueTypes.filter((issueType) => !issueType.archived).length },
     { label: t("customFields"), href: `${base}/custom-fields`, count: fields.filter((field) => field.archivedAt === null).length },
   ]
 

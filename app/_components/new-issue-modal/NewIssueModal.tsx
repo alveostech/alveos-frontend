@@ -14,7 +14,7 @@ import { MOCK_CUSTOMERS } from "@/app/_lib/issues/mock-config"
 import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
 import { createMockIssue } from "@/app/_lib/issues/use-created-issues"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
-import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
+import { MOCK_BOARD_STATUSES } from "@/app/_lib/issues/department-board-mock"
 import { useSession } from "@/app/_providers/session-provider"
 import { emptyDraft, missingValuesOf, toNewIssue, typeFieldsOf, type IssueDraft } from "./issue-draft"
 import { IssueFormStep, type IssueFormOptions } from "./IssueFormStep"
@@ -79,7 +79,9 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
 
   const department = departments.find((candidate) => candidate.id === departmentId) ?? departments[0]
   const { issueTypes, fields } = useDepartmentIssueTypes(department.id)
-  const { statuses } = useDepartmentStatuses(department.id)
+  // TODO(phase 2): the department's real statuses, once issues are saved to the API: a mock issue
+  // has to start in a mock status to show on the mock board
+  const statuses = MOCK_BOARD_STATUSES
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const type = activeTypes.find((candidate) => candidate.id === typeId) ?? activeTypes[0]
   // Nothing to choose in step 1: the department came pre-filled (or is the only one) and has a single type.
@@ -101,7 +103,7 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
       return
     }
     // Every department keeps at least one Open status: new issues start in the first.
-    const { id, name, kind } = statuses.find((status) => status.kind === "open") ?? statuses[0]
+    const { id, name, kind } = statuses.find((status) => status.kind === "OPEN") ?? statuses[0]
     const issue = createMockIssue(
       toNewIssue(draft, { department, type, typeFields, status: { id, name, kind }, projects: FORM_OPTIONS.projects }),
       user?.name ?? "",

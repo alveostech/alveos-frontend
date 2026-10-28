@@ -59,7 +59,7 @@ export const groupMyWork = (
 ): MyWorkGroups => {
   const items: MyWorkItem[] = [
     ...data.issues
-      .filter((issue) => issue.status.kind !== "done")
+      .filter((issue) => issue.status.kind !== "DONE")
       .map((issue): MyWorkItem => ({ kind: "issue", issue })),
     ...data.checklistItems
       .filter((item) => !item.done)

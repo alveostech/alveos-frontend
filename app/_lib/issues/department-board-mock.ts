@@ -68,7 +68,7 @@ const MORE_NEW_ISSUES = MORE_NEW_TITLES.map((title, index) =>
   boardIssue({
     id: 200 + index,
     title,
-    priority: (["medium", "low", "high", "medium"] as const)[index % 4],
+    priority: (["MEDIUM", "LOW", "HIGH", "MEDIUM"] as const)[index % 4],
     type: index % 3 === 2 ? INTERNAL_QUESTION : CUSTOMER_REQUEST,
     status: NEW,
     assignee: [null, MARCO, ANA, JANE][index % 4],
@@ -83,7 +83,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 108,
     title: "Grinder makes a loud noise at start-up",
-    priority: "high",
+    priority: "HIGH",
     type: CUSTOMER_REQUEST,
     status: NEW,
     sla: sla("firstResponse", 25),
@@ -92,7 +92,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 103,
     title: "Descaling light stays on after the cycle",
-    priority: "low",
+    priority: "LOW",
     type: CUSTOMER_REQUEST,
     status: NEW,
     assignee: MARCO,
@@ -103,7 +103,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 106,
     title: "Which warranty applies to refurbished units?",
-    priority: "medium",
+    priority: "MEDIUM",
     type: INTERNAL_QUESTION,
     status: NEW,
     assignee: ANA,
@@ -113,7 +113,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 101,
     title: "Coffee machine leaks after descaling",
-    priority: "urgent",
+    priority: "URGENT",
     type: CUSTOMER_REQUEST,
     status: WORKING_ON_IT,
     assignee: JANE,
@@ -126,7 +126,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 105,
     title: "Update the descaling guide for X200",
-    priority: "medium",
+    priority: "MEDIUM",
     type: INTERNAL_QUESTION,
     status: WORKING_ON_IT,
     project: X200_ROLLOUT,
@@ -137,7 +137,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 109,
     title: "Milk frother pressure is low",
-    priority: "high",
+    priority: "HIGH",
     type: CUSTOMER_REQUEST,
     status: WAITING_FOR_CUSTOMER,
     assignee: MARCO,
@@ -147,7 +147,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 110,
     title: "Replacement water filter request",
-    priority: "low",
+    priority: "LOW",
     type: CUSTOMER_REQUEST,
     status: WAITING_FOR_CUSTOMER,
     assignee: ANA,
@@ -157,7 +157,7 @@ export const MOCK_BOARD_ISSUES: BoardIssue[] = [
   boardIssue({
     id: 107,
     title: "App won't pair with the machine",
-    priority: "medium",
+    priority: "MEDIUM",
     type: CUSTOMER_REQUEST,
     status: FIXED,
     assignee: JANE,

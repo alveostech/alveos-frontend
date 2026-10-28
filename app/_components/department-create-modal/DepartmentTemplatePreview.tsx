@@ -2,13 +2,14 @@ import type { ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { Chip } from "@/app/_components/chip/Chip"
 import { StatusDot, type StatusDotTone } from "@/app/_components/status-dot/StatusDot"
+import type { DepartmentTemplatePreset } from "@/app/_lib/issues/department-templates"
+import type { IssueStatusKind } from "@/app/_lib/issues/types"
 
-type SetupType = { name: string, detail?: string }
-type SetupField = { name: string, kind: string }
-
-// MOCK: the API doesn't expose a department's statuses, types or fields yet, so every template
-// previews the same placeholder setup (the `mockSetup` messages), with a tone per status.
-const MOCK_STATUS_TONES: StatusDotTone[] = ["accent", "accent", "warning", "success"]
+const KIND_TONES: Record<IssueStatusKind, StatusDotTone> = {
+  OPEN: "accent",
+  WAITING: "warning",
+  DONE: "success",
+}
 
 const PreviewSection = ({ title, children }: { title: string, children: ReactNode }) => (
   <section className="flex flex-col gap-2">
@@ -17,13 +18,11 @@ const PreviewSection = ({ title, children }: { title: string, children: ReactNod
   </section>
 )
 
-/** The right-hand column of the create-department modal: what starting from `departmentName` sets up. */
-export const DepartmentTemplatePreview = ({ departmentName }: { departmentName: string }) => {
+/** The right-hand column of the create-department modal: what starting from the `templateName` preset sets up. */
+export const DepartmentTemplatePreview = ({ templateName, preset }: { templateName: string, preset: DepartmentTemplatePreset }) => {
   const t = useTranslations("departmentCreateModal")
-  const statuses = t.raw("mockSetup.statuses") as string[]
-  const types = t.raw("mockSetup.types") as SetupType[]
-  const fields = t.raw("mockSetup.fields") as SetupField[]
-  const alsoSet = t.raw("mockSetup.alsoSet") as string[]
+  const tTemplates = useTranslations("departmentTemplates")
+  const alsoSet = t.raw("preview.alsoSetItems") as string[]
 
   return (
     <aside
@@ -35,17 +34,17 @@ export const DepartmentTemplatePreview = ({ departmentName }: { departmentName: 
           <h2 className="text-sm font-semibold text-black dark:text-zinc-50">{t("preview.title")}</h2>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("preview.hint")}</span>
         </div>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("preview.basedOn", { name: departmentName })}</p>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("preview.basedOn", { name: templateName })}</p>
       </div>
 
       <PreviewSection title={t("preview.statuses")}>
         <div className="flex flex-wrap gap-1.5">
-          {statuses.map((status, index) => (
+          {preset.statuses.map((status) => (
             <span
-              key={status}
+              key={status.key}
               className="rounded-full border border-black/8 px-2 py-0.5 dark:border-white/[.145]"
             >
-              <StatusDot tone={MOCK_STATUS_TONES[index]}>{status}</StatusDot>
+              <StatusDot tone={KIND_TONES[status.kind]}>{tTemplates(`statuses.${status.key}`)}</StatusDot>
             </span>
           ))}
         </div>
@@ -53,30 +52,21 @@ export const DepartmentTemplatePreview = ({ departmentName }: { departmentName: 
 
       <PreviewSection title={t("preview.types")}>
         <ul className="flex flex-col gap-1.5">
-          {types.map((type) => (
+          {preset.types.map((type) => (
             <li
-              key={type.name}
+              key={type.key}
               className="flex items-center gap-2 rounded-lg border border-black/8 px-2.5 py-2 dark:border-white/[.145]"
             >
-              <Chip>{type.name}</Chip>
-              {type.detail && <span className="text-xs text-zinc-500 dark:text-zinc-400">{type.detail}</span>}
+              <Chip>{tTemplates(`types.${type.key}`)}</Chip>
+              {type.customer && <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("preview.customerType")}</span>}
             </li>
           ))}
         </ul>
       </PreviewSection>
 
+      {/* templates seed no custom fields: they're added from the department's settings */}
       <PreviewSection title={t("preview.fields")}>
-        <ul className="flex flex-col gap-1.5">
-          {fields.map((field) => (
-            <li
-              key={field.name}
-              className="flex items-center justify-between gap-3 rounded-lg border border-black/8 px-2.5 py-2 text-sm dark:border-white/[.145]"
-            >
-              <span className="text-black dark:text-zinc-50">{field.name}</span>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">{field.kind}</span>
-            </li>
-          ))}
-        </ul>
+        <span className="text-sm text-zinc-500 dark:text-zinc-400">{t("preview.noFields")}</span>
       </PreviewSection>
 
       <PreviewSection title={t("preview.alsoSet")}>

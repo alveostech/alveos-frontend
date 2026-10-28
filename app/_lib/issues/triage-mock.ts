@@ -15,17 +15,17 @@ type MockTriageIssue = {
 
 export const MOCK_TRIAGE_ISSUES: MockTriageIssue[] = [
   {
-    issue: boardIssue({ id: 140, title: "Machine leaks from the bottom", priority: "high", type: CUSTOMER_REQUEST, status: NEW, updatedAt: minutesFromNow(-2 * HOUR) }),
+    issue: boardIssue({ id: 140, title: "Machine leaks from the bottom", priority: "HIGH", type: CUSTOMER_REQUEST, status: NEW, updatedAt: minutesFromNow(-2 * HOUR) }),
     requester: "Hotel Miramare",
     missingFieldIds: [2],
   },
   {
-    issue: boardIssue({ id: 141, title: "Coffee tastes burnt after cleaning", priority: "medium", type: CUSTOMER_REQUEST, status: NEW, updatedAt: minutesFromNow(-5 * HOUR) }),
+    issue: boardIssue({ id: 141, title: "Coffee tastes burnt after cleaning", priority: "MEDIUM", type: CUSTOMER_REQUEST, status: NEW, updatedAt: minutesFromNow(-5 * HOUR) }),
     requester: "Caffè Roma",
     missingFieldIds: [1, 2],
   },
   {
-    issue: boardIssue({ id: 142, title: "Grinder blocked with beans inside", priority: "medium", type: CUSTOMER_REQUEST, status: NEW, updatedAt: minutesFromNow(-26 * HOUR) }),
+    issue: boardIssue({ id: 142, title: "Grinder blocked with beans inside", priority: "MEDIUM", type: CUSTOMER_REQUEST, status: NEW, updatedAt: minutesFromNow(-26 * HOUR) }),
     requester: "Pasticceria Dolce",
     missingFieldIds: [2],
   },

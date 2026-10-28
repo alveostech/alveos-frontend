@@ -7,7 +7,9 @@ import { Button } from "@/app/_components/button/Button"
 import { DeleteStatusModal } from "@/app/_components/delete-status-modal/DeleteStatusModal"
 import { Input } from "@/app/_components/input/Input"
 import { Select } from "@/app/_components/input/Select"
+import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/StatusKindBadge"
 import {
   canChangeKind,
@@ -16,6 +18,7 @@ import {
   type DepartmentStatus,
 } from "@/app/_lib/issues/use-department-statuses"
 import { ISSUE_STATUS_KINDS, type IssueStatusKind } from "@/app/_lib/issues/types"
+import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useDepartment } from "../../department-context"
 
 const NEW_STATUS_FORM_ID = "new-status-form"
@@ -24,9 +27,9 @@ const NEW_STATUS_FORM_ID = "new-status-form"
 type Row = { type: "status", status: DepartmentStatus } | { type: "draft" }
 
 const LEGEND_CLASSES: Record<IssueStatusKind, string> = {
-  open: "bg-blue-50 text-blue-900 dark:bg-blue-500/10 dark:text-blue-200",
-  waiting: "bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200",
-  done: "bg-green-50 text-green-900 dark:bg-green-500/10 dark:text-green-200",
+  OPEN: "bg-blue-50 text-blue-900 dark:bg-blue-500/10 dark:text-blue-200",
+  WAITING: "bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200",
+  DONE: "bg-green-50 text-green-900 dark:bg-green-500/10 dark:text-green-200",
 }
 
 /** A department's statuses, in board order: rename, reorder, add and delete them. */
@@ -35,14 +38,23 @@ const DepartmentStatusesPage = () => {
   const tKind = useTranslations("statusKind")
   const format = useFormatter()
   const { department } = useDepartment()
-  const { statuses, addStatus, renameStatus, changeKind, deleteStatus, moveStatus } =
+  const { statuses, loading, error, addStatus, previewName, saveName, changeKind, previewMove, saveMove, deleteStatus } =
     useDepartmentStatuses(department.id)
+  const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
 
   const [draft, setDraft] = useState<{ name: string, kind: IssueStatusKind } | null>(null)
   const [draggingId, setDraggingId] = useState<number | null>(null)
   const [deleting, setDeleting] = useState<DepartmentStatus | null>(null)
   // The name a status had when its input got focus, restored if it's left empty.
   const nameBeforeEdit = useRef("")
+
+  /** Tells the admin when the API refused a change; the list is already back to what's saved. */
+  const notify = async(save: Promise<boolean>) => {
+    if (!(await save)) {
+      showToast(t("saveError"))
+    }
+  }
 
   const kindLabel = (kind: IssueStatusKind) => (
     <span className="flex items-center gap-2">
@@ -57,11 +69,12 @@ const DepartmentStatusesPage = () => {
     if (!draft || !name) {
       return
     }
-    addStatus(name, draft.kind)
+    void notify(addStatus(name, draft.kind))
     setDraft(null)
   }
 
-  // Rows reorder live while a status is dragged over them; the new status always stays last.
+  // Rows reorder live while a status is dragged over them, and the order is saved when it's dropped;
+  // the new status always stays last.
   const handleDragOver = (event: DragEvent) => {
     if (draggingId === null) {
       return
@@ -73,7 +86,7 @@ const DepartmentStatusesPage = () => {
     }
     const index = Math.min(Array.from(row.parentElement.children).indexOf(row), statuses.length - 1)
     if (index >= 0 && statuses[index]?.id !== draggingId) {
-      moveStatus(draggingId, index)
+      previewMove(draggingId, index)
     }
   }
 
@@ -97,7 +110,10 @@ const DepartmentStatusesPage = () => {
               }
               setDraggingId(row.status.id)
             }}
-            onDragEnd={() => setDraggingId(null)}
+            onDragEnd={() => {
+              setDraggingId(null)
+              void notify(saveMove(row.status.id))
+            }}
             className="flex cursor-grab text-zinc-400 active:cursor-grabbing dark:text-zinc-600"
           >
             <GripVertical size={16} aria-hidden="true" />
@@ -120,10 +136,14 @@ const DepartmentStatusesPage = () => {
             onFocus={() => {
               nameBeforeEdit.current = row.status.name
             }}
-            onChange={(event) => renameStatus(row.status.id, event.target.value)}
+            onChange={(event) => previewName(row.status.id, event.target.value)}
             onBlur={(event) => {
-              const name = event.target.value.trim()
-              renameStatus(row.status.id, name || nameBeforeEdit.current)
+              const name = event.target.value.trim() || nameBeforeEdit.current
+              if (name === nameBeforeEdit.current) {
+                previewName(row.status.id, name)
+                return
+              }
+              void notify(saveName(row.status.id, name))
             }}
           />
         ) : (
@@ -179,7 +199,7 @@ const DepartmentStatusesPage = () => {
               id={`status-kind-${status.id}`}
               size="sm"
               value={status.kind}
-              onChange={(value) => changeKind(status.id, value as IssueStatusKind)}
+              onChange={(value) => void notify(changeKind(status.id, value as IssueStatusKind))}
               options={ISSUE_STATUS_KINDS.map((kind) => ({
                 value: kind,
                 label: kindLabel(kind),
@@ -251,20 +271,26 @@ const DepartmentStatusesPage = () => {
           size="sm"
           icon={Plus}
           disabled={draft !== null}
-          onClick={() => setDraft({ name: "", kind: "open" })}
+          onClick={() => setDraft({ name: "", kind: "OPEN" })}
         >
           {t("addStatus")}
         </Button>
       </div>
 
       <form id={NEW_STATUS_FORM_ID} noValidate onSubmit={submitDraft} className="hidden" />
-      <div onDragOver={handleDragOver} onDrop={(event) => event.preventDefault()}>
-        <Table
-          columns={columns}
-          data={rows}
-          rowKey={(row) => (row.type === "status" ? row.status.id : "draft")}
-        />
-      </div>
+      {loading ? (
+        showLoadingSkeleton && <Skeleton count={4} />
+      ) : error ? (
+        <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+      ) : (
+        <div onDragOver={handleDragOver} onDrop={(event) => event.preventDefault()}>
+          <Table
+            columns={columns}
+            data={rows}
+            rowKey={(row) => (row.type === "status" ? row.status.id : "draft")}
+          />
+        </div>
+      )}
 
       <div className="grid gap-2.5 sm:grid-cols-3">
         {ISSUE_STATUS_KINDS.map((kind) => (
@@ -283,12 +309,13 @@ const DepartmentStatusesPage = () => {
           status={deleting}
           issueCount={deleting.issueCount}
           otherStatuses={statuses.filter((status) => status.id !== deleting.id)}
-          onConfirm={(moveToId) => {
-            deleteStatus(deleting.id, moveToId)
+          onConfirm={() => {
+            void notify(deleteStatus(deleting.id))
             setDeleting(null)
           }}
         />
       )}
+      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

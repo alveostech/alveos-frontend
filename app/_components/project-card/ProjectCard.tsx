@@ -27,7 +27,7 @@ type ProjectCardProps = {
 export const ProjectCard = ({ project, href, action }: ProjectCardProps) => {
   const t = useTranslations("projectCard")
   const format = useFormatter()
-  const { open, waiting, done } = project.issueCounts
+  const { OPEN: open, WAITING: waiting, DONE: done } = project.issueCounts
   const total = open + waiting + done
   const empty = total === 0
   const lead = project.endDate

@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl"
 import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/StatusKindBadge"
 import type { IssueStatusKind } from "@/app/_lib/issues/types"
 
-const KINDS: IssueStatusKind[] = ["open", "waiting", "done"]
+const KINDS: IssueStatusKind[] = ["OPEN", "WAITING", "DONE"]
 
 type StatusKindCounts = Record<IssueStatusKind, number>
 
@@ -12,7 +12,7 @@ type StatusKindCounts = Record<IssueStatusKind, number>
  */
 export const StatusKindProgress = ({ counts }: { counts: StatusKindCounts }) => {
   const t = useTranslations("statusKindProgress")
-  const total = counts.open + counts.waiting + counts.done
+  const total = counts.OPEN + counts.WAITING + counts.DONE
 
   if (total === 0) {
     return <span aria-hidden="true" className="block h-1.5 rounded-full bg-zinc-100 dark:bg-white/10" />

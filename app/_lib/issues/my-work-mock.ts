@@ -36,7 +36,7 @@ const REPLACEMENT_GASKETS = { id: 104, title: "Order replacement gaskets for Q4"
 export const MOCK_MY_ISSUES: Issue[] = [
   {
     ...COFFEE_MACHINE_LEAKS,
-    priority: "urgent",
+    priority: "URGENT",
     type: CUSTOMER_REQUEST,
     status: WORKING_ON_IT,
     department: SUPPORT,
@@ -47,7 +47,7 @@ export const MOCK_MY_ISSUES: Issue[] = [
   {
     id: 102,
     title: "Firmware 2.4 breaks the milk frother",
-    priority: "high",
+    priority: "HIGH",
     type: BUG,
     status: IN_REVIEW,
     department: DEVELOPMENT,
@@ -58,7 +58,7 @@ export const MOCK_MY_ISSUES: Issue[] = [
   {
     id: 103,
     title: "Descaling light stays on after the cycle",
-    priority: "low",
+    priority: "LOW",
     type: CUSTOMER_REQUEST,
     status: WAITING_FOR_CUSTOMER,
     department: SUPPORT,
@@ -68,7 +68,7 @@ export const MOCK_MY_ISSUES: Issue[] = [
   },
   {
     ...REPLACEMENT_GASKETS,
-    priority: "medium",
+    priority: "MEDIUM",
     type: TASK,
     status: NEW,
     department: OPERATIONS,
@@ -79,7 +79,7 @@ export const MOCK_MY_ISSUES: Issue[] = [
   {
     id: 105,
     title: "Update the descaling guide for X200",
-    priority: "medium",
+    priority: "MEDIUM",
     type: INTERNAL_QUESTION,
     status: WORKING_ON_IT,
     department: SUPPORT,
@@ -90,7 +90,7 @@ export const MOCK_MY_ISSUES: Issue[] = [
   {
     id: 106,
     title: "Which warranty applies to refurbished units?",
-    priority: "low",
+    priority: "LOW",
     type: INTERNAL_QUESTION,
     status: NEW,
     department: SUPPORT,
@@ -101,7 +101,7 @@ export const MOCK_MY_ISSUES: Issue[] = [
   {
     id: 107,
     title: "App won't pair with the machine",
-    priority: "medium",
+    priority: "MEDIUM",
     type: CUSTOMER_REQUEST,
     status: FIXED,
     department: SUPPORT,

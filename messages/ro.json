@@ -724,7 +724,8 @@
         "saveError": "Salvarea a eșuat. Încearcă din nou.",
         "save": "Salvează modificările",
         "saved": "Salvat",
-        "discard": "Renunță"
+        "discard": "Renunță",
+        "nameOrPrefixTaken": "Numele sau prefixul este deja folosit de alt departament."
       },
       "logo": {
         "title": "Logo",
@@ -742,25 +743,18 @@
         "title": "Tichete",
         "idPrefix": {
           "label": "Prefix ID tichet",
-          "description": "Fiecare tichet primește un număr: {example}. Schimbarea lui păstrează valabile linkurile vechi."
-        },
-        "sla": {
-          "label": "Ceas SLA",
-          "description": "Cum se numără timpul pentru țintele SLA, care se stabilesc pe departament.",
-          "options": {
-            "always": "24/7 · în pauză în Așteptare",
-            "business": "Program de lucru · în pauză în Așteptare",
-            "alwaysRunning": "24/7 · fără pauză"
-          }
+          "description": "Fiecare tichet primește un număr: {example}. Schimbarea lui păstrează valabile linkurile vechi.",
+          "invalid": "Folosește între 2 și 10 litere sau cifre, începând cu o literă.",
+          "taken": "Alt departament folosește deja acest prefix."
         }
       },
       "setup": {
         "title": "Configurarea problemelor",
         "statuses": "Stări",
         "kindCount": {
-          "open": "{count} Open",
-          "waiting": "{count} Waiting",
-          "done": "{count} Done"
+          "OPEN": "{count} Open",
+          "WAITING": "{count} Waiting",
+          "DONE": "{count} Done"
         },
         "issueTypes": "Tipuri de probleme",
         "sla": "{count, plural, =0 {Încă fără SLA} one {SLA pe # tip} few {SLA pe # tipuri} other {SLA pe # de tipuri}}",
@@ -794,11 +788,13 @@
         "delete": "Șterge",
         "deleteRequired": "E nevoie de cel puțin un status Deschis și unul Închis.",
         "legend": {
-          "open": "<b>Deschis</b> · contează ca muncă deschisă în Munca mea, în prezentarea generală și pentru AI",
-          "waiting": "<b>În așteptare</b> · pune pe pauză cronometrul SLA",
-          "done": "<b>Închis</b> · închide problema: oprește mementourile și SLA-ul, propune un articol în KB"
+          "OPEN": "<b>Deschis</b> · contează ca muncă deschisă în Munca mea, în prezentarea generală și pentru AI",
+          "WAITING": "<b>În așteptare</b> · pune pe pauză cronometrul SLA",
+          "DONE": "<b>Închis</b> · închide problema: oprește mementourile și SLA-ul, propune un articol în KB"
         },
-        "rules": "Redenumirea e mereu sigură. Tipul unui status se poate schimba doar cât timp nicio problemă nu-l folosește. E nevoie de cel puțin un status Deschis și unul Închis."
+        "rules": "Redenumirea e mereu sigură. Tipul unui status se poate schimba doar cât timp nicio problemă nu-l folosește. E nevoie de cel puțin un status Deschis și unul Închis.",
+        "loadError": "Nu am putut încărca statusurile. Încearcă din nou.",
+        "saveError": "Nu am putut salva modificarea. Statusurile au revenit la cele salvate."
       },
       "issueTypes": {
         "newType": "Tip nou",
@@ -851,7 +847,10 @@
           "title": "Renunți la modificări?",
           "body": "Modificările la {name} nu sunt încă salvate.",
           "confirm": "Renunță"
-        }
+        },
+        "loadError": "Nu am putut încărca tipurile de probleme. Încearcă din nou.",
+        "saveError": "Nu am putut salva modificarea. Încearcă din nou.",
+        "defaultNameNumbered": "Tip nou {number}"
       },
       "customFields": {
         "title": "Câmpuri personalizate",
@@ -1147,40 +1146,19 @@
       "noFields": "Niciunul",
       "alsoSet": "Setat și",
       "footnote": "Departamentul nu păstrează șablonul. Statusurile și câmpurile pot fi redenumite, arhivate sau adăugate oricând.",
-      "basedOn": "Pe baza departamentului {name}"
-    },
-    "templateCaption": "{count, plural, one {# membru} few {# membri} other {# de membri}}",
-    "mockSetup": {
-      "statuses": [
-        "Nou",
-        "În lucru",
-        "Așteaptă clientul",
-        "Rezolvat"
-      ],
-      "types": [
-        {
-          "name": "Solicitare client",
-          "detail": "solicitant, răspunsuri, SLA"
-        },
-        {
-          "name": "Întrebare internă"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Produs",
-          "kind": "selecție"
-        },
-        {
-          "name": "Număr de serie",
-          "kind": "text"
-        }
-      ],
-      "alsoSet": [
-        "Ținte SLA pe prioritate",
+      "basedOn": "Pe baza șablonului {name}",
+      "customerType": "solicitant, răspunsuri publice, SLA",
+      "alsoSetItems": [
         "Închidere automată după 7 zile",
         "Pagină publică: dezactivată"
       ]
+    },
+    "templateCaption": "{statuses, plural, one {# status} few {# statusuri} other {# de statusuri}} · {types, plural, one {# tip} few {# tipuri} other {# de tipuri}}",
+    "templates": {
+      "SUPPORT": "Suport",
+      "DEVELOPMENT": "Dezvoltare",
+      "OPERATIONS": "Operațiuni",
+      "BLANK": "Gol"
     }
   },
   "addDepartmentMembersModal": {
@@ -1355,14 +1333,14 @@
   "issueTypeColorPicker": {
     "label": "Culoarea insignei",
     "colors": {
-      "zinc": "Gri",
-      "red": "Roșu",
-      "orange": "Portocaliu",
-      "amber": "Chihlimbar",
-      "green": "Verde",
-      "cyan": "Turcoaz",
-      "blue": "Albastru",
-      "violet": "Violet"
+      "ZINC": "Gri",
+      "RED": "Roșu",
+      "ORANGE": "Portocaliu",
+      "AMBER": "Chihlimbar",
+      "GREEN": "Verde",
+      "CYAN": "Turcoaz",
+      "BLUE": "Albastru",
+      "VIOLET": "Violet"
     }
   },
   "logoPicker": {
@@ -1490,8 +1468,11 @@
     "scopesLabel": "Permite accesul la:",
     "scopes": {
       "users:read": "Vizualizarea profilurilor altor utilizatori",
+      "users:write": "Actualizarea profilului tău",
       "organizations:read": "Vizualizarea organizațiilor tale",
+      "organizations:write": "Gestionarea membrilor organizațiilor tale",
       "departments:read": "Vizualizarea departamentelor tale",
+      "departments:write": "Crearea și gestionarea departamentelor și a membrilor lor",
       "knowledge:read": "Citirea bazei de cunoștințe",
       "knowledge:write": "Crearea și editarea conținutului din baza de cunoștințe"
     },
@@ -1518,10 +1499,10 @@
   "issuePriority": {
     "label": "Prioritate {priority}",
     "values": {
-      "urgent": "urgentă",
-      "high": "ridicată",
-      "medium": "medie",
-      "low": "scăzută"
+      "URGENT": "urgentă",
+      "HIGH": "ridicată",
+      "MEDIUM": "medie",
+      "LOW": "scăzută"
     }
   },
   "workItemRow": {
@@ -1632,9 +1613,9 @@
     "department": "Departament: {department}"
   },
   "statusKind": {
-    "open": "Deschis",
-    "waiting": "În așteptare",
-    "done": "Închis"
+    "OPEN": "Deschis",
+    "WAITING": "În așteptare",
+    "DONE": "Închis"
   },
   "sla": {
     "reply": "Răspuns în {duration}",
@@ -1808,9 +1789,9 @@
   },
   "statusKindProgress": {
     "summary": "{open} deschise, {waiting} în așteptare, {done} închise",
-    "open": "{count} deschise",
-    "waiting": "{count} în așteptare",
-    "done": "{count} închise"
+    "OPEN": "{count} deschise",
+    "WAITING": "{count} în așteptare",
+    "DONE": "{count} închise"
   },
   "project": {
     "visibility": "Coordonator: {department} · vizibil pentru {count, plural, one {# membru} few {# membri} other {# de membri}} ai săi, adminii {department} și adminii organizației",
@@ -2161,5 +2142,30 @@
     "closedIssues": "închise în 30 de zile",
     "openChartLabel": "{title}: {count, plural, one {# tichet deschis} few {# tichete deschise} other {# de tichete deschise}}, împărțite pe cote",
     "closedChartLabel": "{title}: {count, plural, one {# tichet închis} few {# tichete închise} other {# de tichete închise}} în ultimele 30 de zile, împărțite pe cote"
+  },
+  "departmentTemplates": {
+    "statuses": {
+      "new": "Nou",
+      "workingOnIt": "În lucru",
+      "waitingForCustomer": "În așteptarea clientului",
+      "fixed": "Rezolvat",
+      "backlog": "Backlog",
+      "inProgress": "În desfășurare",
+      "inReview": "În revizuire",
+      "blocked": "Blocat",
+      "released": "Lansat",
+      "toDo": "De făcut",
+      "onHold": "În așteptare",
+      "completed": "Finalizat",
+      "done": "Gata"
+    },
+    "types": {
+      "customerRequest": "Cerere client",
+      "internalQuestion": "Întrebare internă",
+      "bug": "Bug",
+      "feature": "Funcționalitate",
+      "task": "Sarcină",
+      "request": "Cerere"
+    }
   }
 }

@@ -12,8 +12,8 @@ type DepartmentContextValue = {
   memberCount: number | null
   /** Reloads the member count shown on the Members tab — call it after adding or removing members. */
   refreshMemberCount: () => void
-  /** Updates the name shown by the layout (title, breadcrumb) after a successful rename. */
-  renameDepartment: (name: string) => void
+  /** Replaces the department shown by the layout (title, breadcrumb, settings) with the one the API saved. */
+  updateDepartment: (department: DepartmentSchema) => void
 }
 
 const DepartmentContext = createContext<DepartmentContextValue | null>(null)

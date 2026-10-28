@@ -724,7 +724,8 @@
         "saveError": "Couldn't save. Try again.",
         "save": "Save changes",
         "saved": "Saved",
-        "discard": "Discard"
+        "discard": "Discard",
+        "nameOrPrefixTaken": "The name or the prefix is already used by another department."
       },
       "logo": {
         "title": "Logo",
@@ -742,25 +743,18 @@
         "title": "Issues",
         "idPrefix": {
           "label": "Issue ID prefix",
-          "description": "Every issue gets a number: {example}. Changing it keeps old links working."
-        },
-        "sla": {
-          "label": "SLA clock",
-          "description": "How time counts towards SLA targets, which are set per department.",
-          "options": {
-            "always": "24/7 · pauses in Waiting",
-            "business": "Business hours · pauses in Waiting",
-            "alwaysRunning": "24/7 · never pauses"
-          }
+          "description": "Every issue gets a number: {example}. Changing it keeps old links working.",
+          "invalid": "Use 2 to 10 letters or digits, starting with a letter.",
+          "taken": "Another department already uses this prefix."
         }
       },
       "setup": {
         "title": "Issue setup",
         "statuses": "Statuses",
         "kindCount": {
-          "open": "{count} Open",
-          "waiting": "{count} Waiting",
-          "done": "{count} Done"
+          "OPEN": "{count} Open",
+          "WAITING": "{count} Waiting",
+          "DONE": "{count} Done"
         },
         "issueTypes": "Issue types",
         "sla": "{count, plural, =0 {No SLA yet} one {SLA on # type} other {SLA on # types}}",
@@ -794,11 +788,13 @@
         "delete": "Delete",
         "deleteRequired": "At least one Open and one Done status are needed.",
         "legend": {
-          "open": "<b>Open</b> · counted as open work in My work, the overview and the AI",
-          "waiting": "<b>Waiting</b> · pauses the SLA clock",
-          "done": "<b>Done</b> · closes the issue: stops reminders and SLA, proposes a KB article"
+          "OPEN": "<b>Open</b> · counted as open work in My work, the overview and the AI",
+          "WAITING": "<b>Waiting</b> · pauses the SLA clock",
+          "DONE": "<b>Done</b> · closes the issue: stops reminders and SLA, proposes a KB article"
         },
-        "rules": "Renaming is always safe. A status's kind can change only while no issue uses it. At least one Open and one Done status are needed."
+        "rules": "Renaming is always safe. A status's kind can change only while no issue uses it. At least one Open and one Done status are needed.",
+        "loadError": "Couldn’t load the statuses. Try again.",
+        "saveError": "Couldn’t save the change. The statuses are back to what’s saved."
       },
       "issueTypes": {
         "newType": "New type",
@@ -851,7 +847,10 @@
           "title": "Discard changes?",
           "body": "Your changes to {name} aren't saved yet.",
           "confirm": "Discard"
-        }
+        },
+        "loadError": "Couldn’t load the issue types. Try again.",
+        "saveError": "Couldn’t save the change. Try again.",
+        "defaultNameNumbered": "New type {number}"
       },
       "customFields": {
         "title": "Custom fields",
@@ -1147,40 +1146,19 @@
       "noFields": "None",
       "alsoSet": "Also set",
       "footnote": "The department doesn't keep its template. Statuses and fields can be renamed, archived or added at any time.",
-      "basedOn": "Based on {name}"
-    },
-    "templateCaption": "{count, plural, one {# member} other {# members}}",
-    "mockSetup": {
-      "statuses": [
-        "New",
-        "Working on it",
-        "Waiting for the customer",
-        "Fixed"
-      ],
-      "types": [
-        {
-          "name": "Customer request",
-          "detail": "requester, replies, SLA"
-        },
-        {
-          "name": "Internal question"
-        }
-      ],
-      "fields": [
-        {
-          "name": "Product",
-          "kind": "select"
-        },
-        {
-          "name": "Serial number",
-          "kind": "text"
-        }
-      ],
-      "alsoSet": [
-        "SLA targets per priority",
+      "basedOn": "Based on {name}",
+      "customerType": "requester, public replies, SLA",
+      "alsoSetItems": [
         "Auto-close after 7 days",
         "Public page: off"
       ]
+    },
+    "templateCaption": "{statuses, plural, one {# status} other {# statuses}} · {types, plural, one {# type} other {# types}}",
+    "templates": {
+      "SUPPORT": "Support",
+      "DEVELOPMENT": "Development",
+      "OPERATIONS": "Operations",
+      "BLANK": "Blank"
     }
   },
   "addDepartmentMembersModal": {
@@ -1355,14 +1333,14 @@
   "issueTypeColorPicker": {
     "label": "Badge colour",
     "colors": {
-      "zinc": "Grey",
-      "red": "Red",
-      "orange": "Orange",
-      "amber": "Amber",
-      "green": "Green",
-      "cyan": "Cyan",
-      "blue": "Blue",
-      "violet": "Violet"
+      "ZINC": "Grey",
+      "RED": "Red",
+      "ORANGE": "Orange",
+      "AMBER": "Amber",
+      "GREEN": "Green",
+      "CYAN": "Cyan",
+      "BLUE": "Blue",
+      "VIOLET": "Violet"
     }
   },
   "logoPicker": {
@@ -1490,8 +1468,11 @@
     "scopesLabel": "Allow access to:",
     "scopes": {
       "users:read": "See other users’ profiles",
+      "users:write": "Update your profile",
       "organizations:read": "See your organizations",
+      "organizations:write": "Manage your organizations’ members",
       "departments:read": "See your departments",
+      "departments:write": "Create and manage departments and their members",
       "knowledge:read": "Read the knowledge base",
       "knowledge:write": "Create and edit knowledge base content"
     },
@@ -1518,10 +1499,10 @@
   "issuePriority": {
     "label": "{priority} priority",
     "values": {
-      "urgent": "Urgent",
-      "high": "High",
-      "medium": "Medium",
-      "low": "Low"
+      "URGENT": "Urgent",
+      "HIGH": "High",
+      "MEDIUM": "Medium",
+      "LOW": "Low"
     }
   },
   "workItemRow": {
@@ -1632,9 +1613,9 @@
     "department": "Department: {department}"
   },
   "statusKind": {
-    "open": "Open",
-    "waiting": "Waiting",
-    "done": "Done"
+    "OPEN": "Open",
+    "WAITING": "Waiting",
+    "DONE": "Done"
   },
   "sla": {
     "reply": "Reply in {duration}",
@@ -1808,9 +1789,9 @@
   },
   "statusKindProgress": {
     "summary": "{open} open, {waiting} waiting, {done} done",
-    "open": "{count} open",
-    "waiting": "{count} waiting",
-    "done": "{count} done"
+    "OPEN": "{count} open",
+    "WAITING": "{count} waiting",
+    "DONE": "{count} done"
   },
   "project": {
     "visibility": "Lead: {department} · visible to its {count, plural, one {# member} other {# members}}, {department} admins and org admins",
@@ -2161,5 +2142,30 @@
     "closedIssues": "closed in 30 days",
     "openChartLabel": "{title}: {count, plural, one {# open issue} other {# open issues}}, split by share",
     "closedChartLabel": "{title}: {count, plural, one {# issue} other {# issues}} closed in the last 30 days, split by share"
+  },
+  "departmentTemplates": {
+    "statuses": {
+      "new": "New",
+      "workingOnIt": "Working on it",
+      "waitingForCustomer": "Waiting for the customer",
+      "fixed": "Fixed",
+      "backlog": "Backlog",
+      "inProgress": "In progress",
+      "inReview": "In review",
+      "blocked": "Blocked",
+      "released": "Released",
+      "toDo": "To do",
+      "onHold": "On hold",
+      "completed": "Completed",
+      "done": "Done"
+    },
+    "types": {
+      "customerRequest": "Customer request",
+      "internalQuestion": "Internal question",
+      "bug": "Bug",
+      "feature": "Feature",
+      "task": "Task",
+      "request": "Request"
+    }
   }
 }

@@ -2,16 +2,16 @@ import { useTranslations } from "next-intl"
 import type { IssueStatusKind } from "@/app/_lib/issues/types"
 
 const KIND_CLASSES: Record<IssueStatusKind, string> = {
-  open: "bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
-  waiting: "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
-  done: "bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300",
+  OPEN: "bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300",
+  WAITING: "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
+  DONE: "bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300",
 }
 
 /** A status kind's solid colour: its dot, its share of a progress bar. */
 export const STATUS_KIND_COLOR_CLASSES: Record<IssueStatusKind, string> = {
-  open: "bg-blue-500",
-  waiting: "bg-amber-500",
-  done: "bg-green-600",
+  OPEN: "bg-blue-500",
+  WAITING: "bg-amber-500",
+  DONE: "bg-green-600",
 }
 
 /** A status's kind as a coloured dot, before its name (e.g. a list group's header). */

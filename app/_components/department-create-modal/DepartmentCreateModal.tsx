@@ -10,8 +10,10 @@ import { Input } from "@/app/_components/input/Input"
 import { RadioCardGroup } from "@/app/_components/input/RadioCardGroup"
 import { Select } from "@/app/_components/input/Select"
 import { Textarea } from "@/app/_components/input/Textarea"
+import { DEPARTMENT_TEMPLATE_PRESETS, type DepartmentTemplate } from "@/app/_lib/issues/department-templates"
 import { DepartmentTemplatePreview } from "./DepartmentTemplatePreview"
-import type { DepartmentSummarySchema } from "@/sdk/api"
+
+const TEMPLATES = Object.keys(DEPARTMENT_TEMPLATE_PRESETS) as DepartmentTemplate[]
 
 const FORM_ID = "department-create-form"
 
@@ -31,34 +33,24 @@ type DepartmentCreateModalProps = {
   open: boolean
   onClose: () => void
   organizationId: number
-  /** The organization's existing departments: each one is offered as a template to start from. */
-  departments: DepartmentSummarySchema[]
   onSaved: () => void
 }
 
 /**
- * Creates a department. UI-only beyond the name: the description, admin and template are
- * collected and previewed, but the API only takes the name for now.
+ * Creates a department, its statuses and types seeded from the picked template (Blank by default).
+ * UI-only for the description and admin: the API doesn't take them yet.
  */
 export const DepartmentCreateModal = ({
   open,
   onClose,
   organizationId,
-  departments,
   onSaved,
 }: DepartmentCreateModalProps) => {
   const t = useTranslations("departmentCreateModal")
   const [name, setName] = useState("")
   const [adminId, setAdminId] = useState<string | undefined>(undefined)
   const [description, setDescription] = useState("")
-  // The template is optional: with none picked, the preview column isn't shown.
-  const [templateId, setTemplateId] = useState<string | null>(null)
-  const template = departments.find((department) => String(department.id) === templateId) ?? null
-  // kept after deselecting, so the preview doesn't empty out while its column closes
-  const [shownTemplate, setShownTemplate] = useState<DepartmentSummarySchema | null>(null)
-  if (template && template !== shownTemplate) {
-    setShownTemplate(template)
-  }
+  const [template, setTemplate] = useState<DepartmentTemplate>("BLANK")
   const [showErrors, setShowErrors] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<SaveError | null>(null)
@@ -71,7 +63,7 @@ export const DepartmentCreateModal = ({
       setName("")
       setAdminId(undefined)
       setDescription("")
-      setTemplateId(null)
+      setTemplate("BLANK")
       setShowErrors(false)
       setSaveError(null)
     }
@@ -93,6 +85,7 @@ export const DepartmentCreateModal = ({
       const { status } = await client.departments.createDepartment({
         handler: { targetOrganizationId: organizationId },
         name: trimmedName,
+        template,
       })
       if (status === 409) {
         setSaveError("nameTaken")
@@ -114,7 +107,7 @@ export const DepartmentCreateModal = ({
     <Modal
       open={open}
       onClose={onClose}
-      size={templateId ? "xl" : "lg"}
+      size="xl"
       title={t("title")}
       description={t("description")}
       footer={
@@ -132,10 +125,7 @@ export const DepartmentCreateModal = ({
         id={FORM_ID}
         noValidate
         onSubmit={(event) => void handleSubmit(event)}
-        // the preview column opens by growing from 0fr, while the modal widens to make room
-        className={`grid grid-cols-1 transition-[grid-template-columns] duration-200 ease-out ${
-          templateId ? "md:grid-cols-[1fr_1fr]" : "md:grid-cols-[1fr_0fr]"
-        }`}
+        className="grid grid-cols-1 md:grid-cols-[1fr_1fr]"
       >
         {/* stays put while the modal body scrolls the preview (top-5 = the body's top padding) */}
         <div className="flex flex-col gap-4 md:sticky md:top-5 md:self-start">
@@ -170,38 +160,30 @@ export const DepartmentCreateModal = ({
             value={description}
             onChange={(event) => setDescription(event.target.value)}
           />
-          {/* only when the organization already has departments to start from */}
-          {departments.length > 0 && (
-            <RadioCardGroup
-              name="department-template"
-              label={t("startFromTemplate")}
-              columns={2}
-              value={templateId ?? undefined}
-              onChange={setTemplateId}
-              onDeselect={() => setTemplateId(null)}
-              items={departments.map((department) => ({
-                value: String(department.id),
-                label: department.name,
-                caption: t("templateCaption", { count: department.memberCount }),
-              }))}
-            />
-          )}
+          <RadioCardGroup
+            name="department-template"
+            label={t("startFromTemplate")}
+            columns={2}
+            value={template}
+            onChange={setTemplate}
+            items={TEMPLATES.map((preset) => ({
+              value: preset,
+              label: t(`templates.${preset}`),
+              caption: t("templateCaption", {
+                statuses: DEPARTMENT_TEMPLATE_PRESETS[preset].statuses.length,
+                types: DEPARTMENT_TEMPLATE_PRESETS[preset].types.length,
+              }),
+            }))}
+          />
           {saveError === "saveError" && (
             <p className="text-sm text-red-600 dark:text-red-400">{t("saveError")}</p>
           )}
         </div>
-        {/* the last template stays rendered while the column closes, so it doesn't empty out mid-animation */}
-        <div
-          aria-hidden={!templateId}
-          className={`min-w-0 overflow-hidden transition-opacity duration-200 ${
-            templateId ? "mt-6 opacity-100 md:mt-0" : "max-md:hidden opacity-0"
-          }`}
-        >
-          {shownTemplate && (
-            <div className="md:min-w-80 md:pl-6">
-              <DepartmentTemplatePreview departmentName={shownTemplate.name} />
-            </div>
-          )}
+        <div className="mt-6 min-w-0 md:mt-0 md:min-w-80 md:pl-6">
+          <DepartmentTemplatePreview
+            templateName={t(`templates.${template}`)}
+            preset={DEPARTMENT_TEMPLATE_PRESETS[template]}
+          />
         </div>
       </form>
     </Modal>

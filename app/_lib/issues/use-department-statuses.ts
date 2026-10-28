@@ -1,35 +1,26 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
-import { MOCK_BOARD_ISSUES, MOCK_BOARD_STATUSES } from "./department-board-mock"
+import { useEffect, useSyncExternalStore } from "react"
+import client from "@/sdk/client"
 import type { IssueStatus, IssueStatusKind } from "./types"
 
 /** A status as the department's settings show it: with how many issues use it. */
 export type DepartmentStatus = IssueStatus & { issueCount: number }
 
-// Mock store until the API has status endpoints: shared by every component that
-// reads a department's statuses, and kept while moving between settings sections.
-const statusesByDepartment = new Map<number, DepartmentStatus[]>()
-const listeners = new Set<() => void>()
-let nextStatusId = 1000
-
-const initialStatuses = (): DepartmentStatus[] =>
-  MOCK_BOARD_STATUSES.map((status) => ({
-    ...status,
-    issueCount: MOCK_BOARD_ISSUES.filter((issue) => issue.status.id === status.id).length,
-  }))
-
-const readStatuses = (departmentId: number) => {
-  let statuses = statusesByDepartment.get(departmentId)
-  if (!statuses) {
-    statuses = initialStatuses()
-    statusesByDepartment.set(departmentId, statuses)
-  }
-  return statuses
+type Entry = {
+  /** `null` while loading. */
+  statuses: DepartmentStatus[] | null
+  error: boolean
 }
 
-const writeStatuses = (departmentId: number, statuses: DepartmentStatus[]) => {
-  statusesByDepartment.set(departmentId, statuses)
+// Shared by every component that reads a department's statuses (the settings nav count, the
+// statuses page, the department card), so an edit on one shows on the others without a refetch.
+const entries = new Map<number, Entry>()
+const listeners = new Set<() => void>()
+const LOADING: Entry = { statuses: null, error: false }
+
+const write = (departmentId: number, entry: Entry) => {
+  entries.set(departmentId, entry)
   listeners.forEach((listener) => listener())
 }
 
@@ -40,9 +31,22 @@ const subscribe = (listener: () => void) => {
   }
 }
 
+// TODO(phase 2): the API has no issues yet, so no status is in use
+const withIssueCount = (statuses: IssueStatus[]): DepartmentStatus[] =>
+  statuses.map(({ id, name, kind }) => ({ id, name, kind, issueCount: 0 }))
+
+const load = async(departmentId: number) => {
+  try {
+    const { status, data } = await client.issueStatuses.listIssueStatuses({ handler: { targetDepartmentId: departmentId } })
+    write(departmentId, status === 200 ? { statuses: withIssueCount(data), error: false } : { statuses: null, error: true })
+  } catch {
+    write(departmentId, { statuses: null, error: true })
+  }
+}
+
 /** A department always needs at least one Open and one Done status. */
 export const hasRequiredKinds = (statuses: Pick<IssueStatus, "kind">[]) =>
-  statuses.some((status) => status.kind === "open") && statuses.some((status) => status.kind === "done")
+  statuses.some((status) => status.kind === "OPEN") && statuses.some((status) => status.kind === "DONE")
 
 /** A status's kind can change only while no issue uses it, and never away from the last Open or Done. */
 export const canChangeKind = (statuses: DepartmentStatus[], status: DepartmentStatus, kind: IssueStatusKind) =>
@@ -53,42 +57,85 @@ export const canChangeKind = (statuses: DepartmentStatus[], status: DepartmentSt
 export const canDeleteStatus = (statuses: DepartmentStatus[], status: DepartmentStatus) =>
   hasRequiredKinds(statuses.filter((current) => current.id !== status.id))
 
-/** A department's statuses, in board order, and the edits its admins can make to them. */
+/**
+ * A department's statuses, in board order, and the edits its admins can make to them.
+ * Every save resolves to whether it worked; a refused one reloads the list from the API.
+ */
 export const useDepartmentStatuses = (departmentId: number) => {
-  const statuses = useSyncExternalStore(
+  const entry = useSyncExternalStore(
     subscribe,
-    () => readStatuses(departmentId),
-    () => readStatuses(departmentId),
+    () => entries.get(departmentId) ?? LOADING,
+    () => LOADING,
   )
 
-  const update = (change: (current: DepartmentStatus[]) => DepartmentStatus[]) =>
-    writeStatuses(departmentId, change(readStatuses(departmentId)))
+  useEffect(() => {
+    if (!entries.has(departmentId)) {
+      void load(departmentId)
+    }
+  }, [departmentId])
+
+  const handler = { targetDepartmentId: departmentId }
+  const current = () => entries.get(departmentId)?.statuses ?? []
+  const setLocal = (statuses: DepartmentStatus[]) => write(departmentId, { statuses, error: false })
+
+  /** Keeps the local list when the API accepted the change, reloads it otherwise. */
+  const settle = async(request: Promise<{ status: number }>) => {
+    try {
+      if ((await request).status === 200) {
+        return true
+      }
+    } catch {
+      // handled below, like a refusal
+    }
+    await load(departmentId)
+    return false
+  }
 
   return {
-    statuses,
-    addStatus: (name: string, kind: IssueStatusKind) =>
-      update((current) => [...current, { id: nextStatusId++, name, kind, issueCount: 0 }]),
-    renameStatus: (id: number, name: string) =>
-      update((current) => current.map((status) => (status.id === id ? { ...status, name } : status))),
-    changeKind: (id: number, kind: IssueStatusKind) =>
-      update((current) => current.map((status) => (status.id === id ? { ...status, kind } : status))),
-    /** Removes a status; its issues, if any, move to `moveToId`. */
-    deleteStatus: (id: number, moveToId?: number) =>
-      update((current) => {
-        const moving = current.find((status) => status.id === id)?.issueCount ?? 0
-        return current
-          .filter((status) => status.id !== id)
-          .map((status) => (status.id === moveToId ? { ...status, issueCount: status.issueCount + moving } : status))
-      }),
-    /** Moves a status to `index` in board order. */
-    moveStatus: (id: number, index: number) =>
-      update((current) => {
-        const moving = current.find((status) => status.id === id)
-        if (!moving) {
-          return current
+    /** Empty while loading or after an error. */
+    statuses: entry.statuses ?? [],
+    loading: entry.statuses === null && !entry.error,
+    error: entry.error,
+    addStatus: async(name: string, kind: IssueStatusKind) => {
+      try {
+        const { status, data } = await client.issueStatuses.createIssueStatus({ handler, name, kind })
+        if (status === 200) {
+          setLocal([...current(), ...withIssueCount([data])])
+          return true
         }
-        const rest = current.filter((status) => status.id !== id)
-        return [...rest.slice(0, index), moving, ...rest.slice(index)]
-      }),
+      } catch {
+        // handled below, like a refusal
+      }
+      await load(departmentId)
+      return false
+    },
+    /** Shows a new name while it's typed; `saveName` sends it. */
+    previewName: (id: number, name: string) =>
+      setLocal(current().map((status) => (status.id === id ? { ...status, name } : status))),
+    saveName: (id: number, name: string) => {
+      setLocal(current().map((status) => (status.id === id ? { ...status, name } : status)))
+      return settle(client.issueStatuses.updateIssueStatus({ handler, statusId: id, name }))
+    },
+    changeKind: (id: number, kind: IssueStatusKind) => {
+      setLocal(current().map((status) => (status.id === id ? { ...status, kind } : status)))
+      return settle(client.issueStatuses.updateIssueStatus({ handler, statusId: id, kind }))
+    },
+    /** Moves a status to `index` on screen while it's dragged; `saveMove` sends where it ended up. */
+    previewMove: (id: number, index: number) => {
+      const statuses = current()
+      const moving = statuses.find((status) => status.id === id)
+      if (!moving) {
+        return
+      }
+      const rest = statuses.filter((status) => status.id !== id)
+      setLocal([...rest.slice(0, index), moving, ...rest.slice(index)])
+    },
+    saveMove: (id: number) =>
+      settle(client.issueStatuses.moveIssueStatus({ handler, statusId: id, position: current().findIndex((status) => status.id === id) })),
+    // TODO(phase 2): send the status its issues move to
+    deleteStatus: (id: number) => {
+      setLocal(current().filter((status) => status.id !== id))
+      return settle(client.issueStatuses.deleteIssueStatus({ handler, statusId: id }))
+    },
   }
 }
