@@ -1692,6 +1692,13 @@
     "leadIs": "Departament coordonator: {department}",
     "searchPlaceholder": "Caută proiecte"
   },
+  "departments": {
+    "title": "Departamente",
+    "searchPlaceholder": "Caută departamente",
+    "empty": "Încă nu faci parte din niciun departament.",
+    "noResults": "Niciun departament nu corespunde căutării.",
+    "loadError": "Departamentele nu au putut fi încărcate."
+  },
   "projectCard": {
     "lead": "Coordonator: {department}",
     "leadUntil": "Coordonator: {department} · până pe {date}",

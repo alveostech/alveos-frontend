@@ -26,10 +26,12 @@ const TONE_CLASSES: Record<Tone, string> = {
 type DepartmentCardProps = {
   departmentId: number
   name: string
-  href: string
-  adminNames: string[]
+  /** Left out when the user can't open the department: the card is then not a link. */
+  href?: string
+  /** Left out when the user can't read the department's members: the admins and members rows are hidden. */
+  adminNames?: string[]
   /** Everyone in the department, admins included. */
-  memberCount: number
+  memberCount?: number
   /** ISO date-time the department was created. */
   createdAt: string
   /** A control in the top-right corner, above the card's link — e.g. an actions `Menu`. */
@@ -54,7 +56,8 @@ const Row = ({ label, children }: { label: string, children: ReactNode }) => (
 
 /**
  * A department in the organization's overview: its numbers (open, SLA, breaches),
- * its statuses and types, and who runs it. The whole card links to the department.
+ * its statuses and types, and who runs it. The whole card links to the department
+ * when given an `href`.
  */
 export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCount, createdAt, action }: DepartmentCardProps) => {
   const t = useTranslations("departmentCard")
@@ -73,14 +76,18 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
         >
           <Users className="size-5" />
         </span>
-        {/* Stretched over the whole card, so the card is one big link. */}
-        <Link
-          href={href}
-          className="min-w-0 flex-1 truncate text-base font-semibold text-black outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-black dark:text-zinc-50 dark:focus-visible:after:outline-zinc-50"
-        >
-          {name}
-        </Link>
-        <AvatarStack names={adminNames} size="md" max={4} />
+        {href ? (
+          // Stretched over the whole card, so the card is one big link.
+          <Link
+            href={href}
+            className="min-w-0 flex-1 truncate text-base font-semibold text-black outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-black dark:text-zinc-50 dark:focus-visible:after:outline-zinc-50"
+          >
+            {name}
+          </Link>
+        ) : (
+          <span className="min-w-0 flex-1 truncate text-base font-semibold text-black dark:text-zinc-50">{name}</span>
+        )}
+        {adminNames && <AvatarStack names={adminNames} size="md" max={4} />}
         {action && <span className="relative z-10 -my-1 -mr-2 flex">{action}</span>}
       </div>
 
@@ -118,16 +125,20 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
             ))
             : <span className="text-zinc-400 dark:text-zinc-600">{t("noTypes")}</span>}
         </Row>
-        <Row label={t("admins")}>
-          {adminNames.length > 0
-            ? format.list(adminNames)
-            : <span className="text-zinc-400 dark:text-zinc-600">{t("noAdmins")}</span>}
-        </Row>
-        <Row label={t("members")}>
-          {memberCount > 0
-            ? t("memberCount", { count: memberCount })
-            : <span className="text-zinc-400 dark:text-zinc-600">{t("noMembers")}</span>}
-        </Row>
+        {adminNames && (
+          <Row label={t("admins")}>
+            {adminNames.length > 0
+              ? format.list(adminNames)
+              : <span className="text-zinc-400 dark:text-zinc-600">{t("noAdmins")}</span>}
+          </Row>
+        )}
+        {memberCount !== undefined && (
+          <Row label={t("members")}>
+            {memberCount > 0
+              ? t("memberCount", { count: memberCount })
+              : <span className="text-zinc-400 dark:text-zinc-600">{t("noMembers")}</span>}
+          </Row>
+        )}
       </div>
 
       <div className="mt-auto flex items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">

@@ -4,9 +4,9 @@ import { createContext, useContext, useState, type ReactNode } from "react"
 
 /**
  * What a pin belongs to: views of the Issues page or of a department, or
- * (`projects`) the projects themselves — projects have no saved views.
+ * (`projects`, `departments`) the projects and departments themselves.
  */
-export type PinScope = "issues" | "projects" | `department-${number}`
+export type PinScope = "issues" | "projects" | "departments" | `department-${number}`
 
 export const departmentPinScope = (departmentId: number): PinScope => `department-${departmentId}`
 

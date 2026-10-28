@@ -1692,6 +1692,13 @@
     "leadIs": "Lead department: {department}",
     "searchPlaceholder": "Search projects"
   },
+  "departments": {
+    "title": "Departments",
+    "searchPlaceholder": "Search departments",
+    "empty": "You're not in any department yet.",
+    "noResults": "No departments match your search.",
+    "loadError": "Couldn't load the departments."
+  },
   "projectCard": {
     "lead": "Lead: {department}",
     "leadUntil": "Lead: {department} · until {date}",
