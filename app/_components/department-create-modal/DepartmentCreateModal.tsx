@@ -11,6 +11,9 @@ import { RadioCardGroup } from "@/app/_components/input/RadioCardGroup"
 import { Select } from "@/app/_components/input/Select"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { DEPARTMENT_TEMPLATE_PRESETS, type DepartmentTemplate } from "@/app/_lib/issues/department-templates"
+import { saveDepartmentCreator } from "@/app/_lib/issues/use-department-creator"
+import { saveDepartmentDescription } from "@/app/_lib/issues/use-department-description"
+import { useSession } from "@/app/_providers/session-provider"
 import { DepartmentTemplatePreview } from "./DepartmentTemplatePreview"
 
 const TEMPLATES = Object.keys(DEPARTMENT_TEMPLATE_PRESETS) as DepartmentTemplate[]
@@ -39,7 +42,8 @@ type DepartmentCreateModalProps = {
 /**
  * Creates a department, its statuses and types seeded from the picked template (Blank when none is
  * picked). The modal widens to show the template's preview only once a template is picked.
- * UI-only for the description and admin (required here, but not sent): the API doesn't take them yet.
+ * The description and admin (required here) aren't sent: the API doesn't take them yet. The description
+ * goes to the local mock store instead, like who created it; the admin pick is UI-only.
  */
 export const DepartmentCreateModal = ({
   open,
@@ -48,6 +52,7 @@ export const DepartmentCreateModal = ({
   onSaved,
 }: DepartmentCreateModalProps) => {
   const t = useTranslations("departmentCreateModal")
+  const { user } = useSession()
   const [name, setName] = useState("")
   const [adminId, setAdminId] = useState<string | undefined>(undefined)
   const [description, setDescription] = useState("")
@@ -87,7 +92,7 @@ export const DepartmentCreateModal = ({
     setSaving(true)
     setSaveError(null)
     try {
-      const { status } = await client.departments.createDepartment({
+      const { status, data } = await client.departments.createDepartment({
         handler: { targetOrganizationId: organizationId },
         name: trimmedName,
         template: template ?? "BLANK",
@@ -99,6 +104,13 @@ export const DepartmentCreateModal = ({
       if (status !== 200) {
         setSaveError("saveError")
         return
+      }
+      const trimmedDescription = description.trim()
+      if (trimmedDescription) {
+        saveDepartmentDescription(data.id, trimmedDescription)
+      }
+      if (user) {
+        saveDepartmentCreator(data.id, { name: user.name, avatarColor: user.avatarColor })
       }
       onSaved()
     } catch {

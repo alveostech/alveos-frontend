@@ -2,13 +2,16 @@
 
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { CalendarDays, Users } from "lucide-react"
+import { Users } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
-import { NUMERIC_DATE } from "@/i18n/config"
+import { useDepartmentCreator } from "@/app/_lib/issues/use-department-creator"
+import { useDepartmentDescription } from "@/app/_lib/issues/use-department-description"
 import { useDepartmentHealth } from "@/app/_lib/issues/use-department-health"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
+import { CreatedFooter } from "@/app/_components/created-footer/CreatedFooter"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
+import { useMyDepartments } from "@/app/_hooks/use-my-departments"
 import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/StatusKindBadge"
 
 // Below this share of SLA clocks on time, the figure turns amber.
@@ -54,13 +57,18 @@ const Row = ({ label, children }: { label: string, children: ReactNode }) => (
 )
 
 /**
- * A department in the organization's overview: its numbers (open, SLA, breaches),
+ * A department in the organization's overview: the user's role in it, its numbers (open, SLA, breaches),
  * its statuses and types, and who runs it. The whole card links to the department
  * when given an `href`.
  */
 export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCount, createdAt, action }: DepartmentCardProps) => {
   const t = useTranslations("departmentCard")
+  const tRoles = useTranslations("common.roles")
+  // None when the user sees the department without being in it, e.g. as an org admin.
+  const myRole = useMyDepartments().find(({ id }) => id === departmentId)?.role
   const format = useFormatter()
+  const { description } = useDepartmentDescription(departmentId)
+  const creator = useDepartmentCreator(departmentId)
   const health = useDepartmentHealth(departmentId)
   const { statuses } = useDepartmentStatuses(departmentId)
   const { issueTypes } = useDepartmentIssueTypes(departmentId)
@@ -76,17 +84,25 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
         >
           <Users className="size-5" />
         </span>
-        {href ? (
-          // Stretched over the whole card, so the card is one big link.
-          <Link
-            href={href}
-            className="min-w-0 flex-1 truncate text-base font-semibold text-black outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-black dark:text-zinc-50 dark:focus-visible:after:outline-zinc-50"
-          >
-            {name}
-          </Link>
-        ) : (
-          <span className="min-w-0 flex-1 truncate text-base font-semibold text-black dark:text-zinc-50">{name}</span>
-        )}
+        {/* The user's role follows the name; a long name truncates before it. */}
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          {href ? (
+            // Stretched over the whole card, so the card is one big link.
+            <Link
+              href={href}
+              className="min-w-0 truncate text-base font-semibold text-black outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-black dark:text-zinc-50 dark:focus-visible:after:outline-zinc-50"
+            >
+              {name}
+            </Link>
+          ) : (
+            <span className="min-w-0 truncate text-base font-semibold text-black dark:text-zinc-50">{name}</span>
+          )}
+          {myRole && (
+            <span className="shrink-0">
+              <IssueTypeBadge color={myRole === "ADMIN" ? "BLUE" : "ZINC"}>{tRoles(myRole)}</IssueTypeBadge>
+            </span>
+          )}
+        </div>
         {action && <span className="relative z-10 -my-1 -mr-2 flex">{action}</span>}
       </div>
 
@@ -103,6 +119,10 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
           tone={health && health.breached > 0 ? "danger" : undefined}
         />
       </div>
+
+      {description && (
+        <p className="line-clamp-2 text-sm text-zinc-500 dark:text-zinc-400">{description}</p>
+      )}
 
       <ul className="flex flex-wrap gap-1.5">
         {statuses.map((status) => (
@@ -140,14 +160,7 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
         )}
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
-        {/* no public pages backend yet, so no department has a published page */}
-        <span>{t("publicPage")}: {t("publicPageNotSetUp")}</span>
-        <span className="inline-flex items-center gap-1.5">
-          <CalendarDays aria-hidden className="size-3.5" />
-          {t("created")} {format.dateTime(new Date(createdAt), NUMERIC_DATE)}
-        </span>
-      </div>
+      <CreatedFooter createdAt={new Date(createdAt)} creator={creator} />
     </article>
   )
 }

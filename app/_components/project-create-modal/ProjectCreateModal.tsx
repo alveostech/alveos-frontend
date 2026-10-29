@@ -14,22 +14,16 @@ import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearch
 import { Select } from "@/app/_components/input/Select"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { Menu } from "@/app/_components/menu/Menu"
-import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
+import type { DepartmentWithAdmins } from "@/app/_hooks/use-organization-departments"
 import type { OrganizationPerson } from "@/app/_hooks/use-organization-people"
+import { PROJECT_ROLES, type ProjectRole } from "@/app/_lib/issues/types"
 
 const FORM_ID = "project-create-form"
 
-const PROJECT_ROLES = ["LEAD", "MEMBER", "VIEWER"] as const
-type ProjectRole = (typeof PROJECT_ROLES)[number]
-
 type ProjectMember = { id: number, role: ProjectRole }
 
-// A whole department can't have a lead: that's one person.
-const DEPARTMENT_ROLES = ["MEMBER", "VIEWER"] as const
-type DepartmentRole = (typeof DEPARTMENT_ROLES)[number]
-
 /** A department added as a whole: whoever belongs to it (now or later) is notified and gets the role. */
-type ProjectDepartment = { id: number, role: DepartmentRole }
+type ProjectDepartment = { id: number, role: ProjectRole }
 
 /** Today as a local YYYY-MM-DD date. */
 const todayKey = () => {
@@ -40,17 +34,20 @@ const todayKey = () => {
 type ProjectCreateModalProps = {
   open: boolean
   onClose: () => void
-  /** The organization's departments: the lead is picked among them. Loaded by the parent before the modal opens. */
-  departments: DepartmentOption[]
+  /** The organization's departments: the lead is picked among them, and its admins become the project's.
+   * Loaded by the parent before the modal opens. */
+  departments: DepartmentWithAdmins[]
   /** The organization's members, offered as project members. Loaded by the parent before the modal opens. */
   people: OrganizationPerson[]
-  /** The person creating the project: added as its lead. */
+  /** The person creating the project: added as an admin, like any member they can change it. */
   currentUserId: number | null
 }
 
 /**
  * Creates a project: name, lead department (fixed once created), dates and members with a
- * role each. UI-only for now — the API has no projects yet, so submitting just closes it.
+ * role each. The lead department's admins are always the project's admins, locked in the list; a
+ * project needs at least one admin. UI-only for now — the API has no projects yet, so submitting
+ * just closes it.
  */
 export const ProjectCreateModal = ({ open, onClose, departments, people, currentUserId }: ProjectCreateModalProps) => {
   const t = useTranslations("projectCreateModal")
@@ -73,16 +70,15 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       setLeadId(undefined)
       setStart(todayKey())
       setEnd("")
-      setMembers(people.some(({ id }) => id === currentUserId) && currentUserId !== null ? [{ id: currentUserId, role: "LEAD" }] : [])
+      setMembers(people.some(({ id }) => id === currentUserId) && currentUserId !== null ? [{ id: currentUserId, role: "ADMIN" }] : [])
       setAddedDepartments([])
       setShowErrors(false)
     }
   }
 
   const leadDepartment = departments.find(({ id }) => String(id) === leadId)
-  const nameError = name.trim() === "" ? t("nameRequired") : null
-  const leadError = leadId === undefined ? t("leadRequired") : null
-  const endError = end !== "" && end < start ? t("endBeforeStart") : null
+  const leadAdmins = leadDepartment?.admins ?? []
+  const isLeadAdmin = (id: number) => leadAdmins.some((admin) => admin.id === id)
 
   const addMembers = (ids: number[]) =>
     setMembers((current) => [
@@ -98,23 +94,17 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   const addDepartment = (id: number) =>
     setAddedDepartments((current) => (current.some((department) => department.id === id) ? current : [...current, { id, role: "MEMBER" }]))
 
-  const setDepartmentRole = (id: number, role: DepartmentRole) =>
+  const setDepartmentRole = (id: number, role: ProjectRole) =>
     setAddedDepartments((current) => current.map((department) => (department.id === id ? { ...department, role } : department)))
 
   const removeDepartment = (id: number) => setAddedDepartments((current) => current.filter((department) => department.id !== id))
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    if (nameError || leadError || endError) {
-      setShowErrors(true)
-      return
-    }
-    onClose()
-  }
+  // The lead department's admins, shown first and locked; also left out of the rows picked one by one.
+  const leadAdminRows = leadAdmins.map((admin) => ({ ...admin, person: people.find(({ id }) => id === admin.id) }))
 
   const memberRows = members.flatMap((member) => {
     const person = people.find(({ id }) => id === member.id)
-    return person ? [{ ...member, person }] : []
+    return person && !isLeadAdmin(member.id) ? [{ ...member, person }] : []
   })
 
   const departmentRows = addedDepartments.flatMap((added) => {
@@ -124,13 +114,24 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       : []
   })
 
-  // Everyone who'll see the project's issues: the people picked one by one, plus each added department's.
-  const visibleCount = new Set([
-    ...memberRows.map(({ id }) => id),
-    ...people
-      .filter(({ departments: own }) => own.some(({ id }) => addedDepartments.some((added) => added.id === id)))
-      .map(({ id }) => id),
-  ]).size
+  const adminCount =
+    leadAdminRows.length
+    + memberRows.filter(({ role }) => role === "ADMIN").length
+    + departmentRows.filter(({ role, size }) => role === "ADMIN" && size > 0).length
+
+  const nameError = name.trim() === "" ? t("nameRequired") : null
+  const leadError = leadId === undefined ? t("leadRequired") : null
+  const endError = end !== "" && end < start ? t("endBeforeStart") : null
+  const adminError = adminCount === 0 ? t("adminRequired") : null
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    if (nameError || leadError || endError || adminError) {
+      setShowErrors(true)
+      return
+    }
+    onClose()
+  }
 
   return (
     <Modal
@@ -138,6 +139,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       onClose={onClose}
       size="lg"
       title={t("title")}
+      scrollFooter
       footer={
         <>
           <span className="mr-auto self-center text-xs text-zinc-500 dark:text-zinc-400">{t("startsEmpty")}</span>
@@ -154,6 +156,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
         <Input
           id="project-create-name"
           label={t("name")}
+          required
           value={name}
           onChange={(event) => setName(event.target.value)}
           error={showErrors && nameError}
@@ -202,7 +205,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
                 id="project-create-people"
                 placeholder={t("addPeople")}
                 options={people
-                  .filter(({ id }) => !members.some((member) => member.id === id))
+                  .filter(({ id }) => !isLeadAdmin(id) && !members.some((member) => member.id === id))
                   .map(({ id, name: personName, email }) => ({ value: String(id), label: personName, subtitle: email }))}
                 values={[]}
                 onChange={(values) => addMembers(values.map(Number))}
@@ -222,6 +225,34 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
           </div>
 
           <ul className="flex flex-col gap-2">
+            {leadAdminRows.map(({ id, name: adminName, person }) => (
+              <li
+                key={`lead-admin-${id}`}
+                className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
+              >
+                <Avatar name={adminName} color={person?.avatarColor} size="md" decorative />
+                <span className="text-sm font-medium text-black dark:text-zinc-50">{adminName}</span>
+                {id === currentUserId && <span className="text-xs text-zinc-500">{t("you")}</span>}
+                <Chip>{t("leadAdmin", { department: leadDepartment?.name ?? "" })}</Chip>
+                <div className="ml-auto w-28">
+                  <Select
+                    id={`project-create-lead-admin-${id}`}
+                    size="sm"
+                    disabled
+                    value="ADMIN"
+                    options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
+                  />
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  square
+                  icon={X}
+                  disabled
+                  aria-label={t("removeMember", { name: adminName })}
+                />
+              </li>
+            ))}
             {departmentRows.map(({ id, role, department, size }) => (
               <li
                 key={`department-${id}`}
@@ -232,13 +263,13 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
                 </span>
                 <span className="text-sm font-medium text-black dark:text-zinc-50">{department.name}</span>
                 <span className="text-xs text-zinc-500">{t("wholeDepartment", { count: size })}</span>
-                <div className="ml-auto w-32">
+                <div className="ml-auto w-28">
                   <Select
                     id={`project-create-department-role-${id}`}
                     size="sm"
                     value={role}
-                    onChange={(value) => setDepartmentRole(id, value as DepartmentRole)}
-                    options={DEPARTMENT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
+                    onChange={(value) => setDepartmentRole(id, value as ProjectRole)}
+                    options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
                   />
                 </div>
                 <Button
@@ -260,7 +291,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
                 <span className="text-sm font-medium text-black dark:text-zinc-50">{person.name}</span>
                 {id === currentUserId && <span className="text-xs text-zinc-500">{t("you")}</span>}
                 {person.departments[0] && <Chip>{person.departments[0].name}</Chip>}
-                <div className="ml-auto w-32">
+                <div className="ml-auto w-28">
                   <Select
                     id={`project-create-role-${id}`}
                     size="sm"
@@ -274,16 +305,16 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
                   size="sm"
                   square
                   icon={X}
-                  disabled={id === currentUserId}
                   aria-label={t("removeMember", { name: person.name })}
                   onClick={() => removeMember(id)}
                 />
               </li>
             ))}
           </ul>
+          {showErrors && adminError && <p className="text-xs text-red-600 dark:text-red-400">{adminError}</p>}
         </div>
 
-        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {PROJECT_ROLES.map((value) => (
             <div key={value} className="rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]">
               <dt className="text-sm font-semibold text-black dark:text-zinc-50">{t(`roles.${value}.name`)}</dt>
@@ -292,13 +323,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
           ))}
         </dl>
 
-        <Callout tone="accent">
-          {t.rich("visibility", {
-            members: visibleCount,
-            department: leadDepartment?.name ?? t("leadFallback"),
-            strong: (chunks) => <strong>{chunks}</strong>,
-          })}
-        </Callout>
+        <Callout tone="accent">{t("visibility")}</Callout>
       </form>
     </Modal>
   )

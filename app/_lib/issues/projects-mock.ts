@@ -1,7 +1,7 @@
 // Mock fixtures for the organisation's projects, until the API has them.
 import { EMPTY_KNOWLEDGE, X200_KNOWLEDGE } from "./knowledge-mock"
 import { DEVELOPMENT, OPERATIONS, SUPPORT, X200_ROLLOUT } from "./mock-config"
-import { mockMember } from "./people-mock"
+import { mockMember, mockPerson } from "./people-mock"
 import type { ProjectSummary } from "./types"
 
 export const MOCK_PROJECTS: ProjectSummary[] = [
@@ -11,6 +11,7 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
     leadDepartment: SUPPORT,
     description: "Support guides, firmware fixes and spare parts for the X200 launch.",
     createdAt: "2026-08-20",
+    createdBy: mockPerson("Jane Cooper"),
     startDate: "2026-09-01",
     endDate: "2026-12-15",
     departments: [SUPPORT, DEVELOPMENT, OPERATIONS],
@@ -26,6 +27,7 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
       mockMember("Eva Novak", "MEMBER", "2026-10-01"),
     ],
     health: "atRisk",
+    myRole: "ADMIN",
     insight: "2 overdue · gasket supplier late",
     access: {
       manageMembers: "admins",
@@ -43,6 +45,7 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
     leadDepartment: DEVELOPMENT,
     description: "Self-service portal where customers follow their requests.",
     createdAt: "2026-07-14",
+    createdBy: mockPerson("Marco Rossi"),
     startDate: null,
     endDate: null,
     departments: [DEVELOPMENT],
@@ -54,6 +57,7 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
       mockMember("Ines Moreau", "MEMBER", "2026-08-03"),
     ],
     health: "onTrack",
+    myRole: "MEMBER",
     insight: null,
     access: {
       manageMembers: "admins",
@@ -71,12 +75,14 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
     leadDepartment: OPERATIONS,
     description: "Moving the service centre to the new building.",
     createdAt: "2026-10-05",
+    createdBy: mockPerson("Tom Keller"),
     startDate: null,
     endDate: "2026-11-30",
     departments: [OPERATIONS, SUPPORT],
     issueCounts: { OPEN: 7, WAITING: 0, DONE: 4 },
     members: [mockMember("Tom Keller", "ADMIN", "2026-10-05"), mockMember("Ana Lungu", "MEMBER", "2026-10-05")],
     health: "quiet",
+    myRole: "MEMBER",
     insight: "no activity for 6 days",
     access: {
       manageMembers: "admins",
@@ -94,12 +100,14 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
     leadDepartment: SUPPORT,
     description: "Recorded procedures for onboarding new support staff.",
     createdAt: "2026-10-21",
+    createdBy: mockPerson("Jane Cooper"),
     startDate: null,
     endDate: null,
     departments: [SUPPORT],
     issueCounts: { OPEN: 0, WAITING: 0, DONE: 0 },
     members: [mockMember("Jane Cooper", "ADMIN", "2026-10-21")],
     health: "empty",
+    myRole: "ADMIN",
     insight: null,
     access: {
       manageMembers: "admins",

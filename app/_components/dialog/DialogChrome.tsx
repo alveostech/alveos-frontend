@@ -24,6 +24,8 @@ export type DialogChromeProps = {
   /** Controls on the title's row, before the close button; the description then
    * moves under that row, full width. */
   headerActions?: ReactNode
+  /** The footer scrolls with the body instead of staying fixed; the header stays fixed. */
+  scrollFooter?: boolean
   children: ReactNode
 }
 
@@ -34,6 +36,7 @@ export const DialogChrome = ({
   description,
   footer,
   headerActions,
+  scrollFooter = false,
   children,
   onClose,
 }: DialogChromeProps & { titleId: string, onClose: () => void }) => {
@@ -48,6 +51,12 @@ export const DialogChrome = ({
       aria-label={t("close")}
       onClick={onClose}
     />
+  )
+
+  const footerElement = footer && (
+    <footer className="flex shrink-0 justify-end gap-2 border-t border-black/8 px-6 py-4 dark:border-white/[.145]">
+      {footer}
+    </footer>
   )
 
   return (
@@ -82,11 +91,16 @@ export const DialogChrome = ({
           {closeButton}
         </header>
       )}
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
-      {footer && (
-        <footer className="flex shrink-0 justify-end gap-2 border-t border-black/8 px-6 py-4 dark:border-white/[.145]">
-          {footer}
-        </footer>
+      {scrollFooter ? (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="px-6 py-5">{children}</div>
+          {footerElement}
+        </div>
+      ) : (
+        <>
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
+          {footerElement}
+        </>
       )}
     </div>
   )

@@ -819,9 +819,19 @@
       }
     },
     "projects": {
-      "subtitle": "Groups of issues across departments.",
       "anyDepartment": "Any department",
-      "empty": "No projects match these filters."
+      "empty": "No projects match these filters.",
+      "actions": {
+        "label": "Actions for {name}",
+        "open": "Open project",
+        "rename": "Rename",
+        "delete": "Delete project"
+      },
+      "deleteModal": {
+        "title": "Delete {name}?",
+        "body": "Its issues go back to their departments, and its members lose access to it. This can't be undone.",
+        "confirm": "Delete"
+      }
     }
   },
   "department": {
@@ -1271,6 +1281,13 @@
     "nameRequired": "Enter a name.",
     "nameTaken": "A department with this name already exists.",
     "saveError": "Couldn't save the department. Try again.",
+    "cancel": "Cancel",
+    "rename": "Rename"
+  },
+  "projectRenameModal": {
+    "title": "Rename project",
+    "name": "Name",
+    "nameRequired": "Enter a name.",
     "cancel": "Cancel",
     "rename": "Rename"
   },
@@ -1886,6 +1903,7 @@
     "leadPlaceholder": "Select a department…",
     "leadRequired": "Pick the lead department.",
     "leadLocked": "The lead department can't change later.",
+    "adminRequired": "A project needs at least one admin.",
     "start": "Start",
     "endOptional": "End · optional",
     "endBeforeStart": "The end can't be before the start.",
@@ -1895,22 +1913,18 @@
     "you": "you",
     "wholeDepartment": "Whole department · {count, plural, one {# person} other {# people}}",
     "removeMember": "Remove {name}",
+    "leadAdmin": "{department} admin",
     "roles": {
-      "LEAD": {
-        "name": "Lead",
+      "ADMIN": {
+        "name": "Admin",
         "description": "manages members and settings"
       },
       "MEMBER": {
         "name": "Member",
         "description": "creates and edits issues"
-      },
-      "VIEWER": {
-        "name": "Viewer",
-        "description": "reads and comments"
       }
     },
-    "visibility": "Issues in this project are visible only to its <strong>{members, plural, one {# member} other {# members}}</strong>, plus {department} admins and org admins. Being in {department} isn't enough: other {department} members won't see them.",
-    "leadFallback": "the lead department",
+    "visibility": "Issues in this project are visible to department admins and org admins.",
     "startsEmpty": "Starts empty · move issues in or create them from the project",
     "cancel": "Cancel",
     "create": "Create project"
@@ -1967,10 +1981,10 @@
     "memberCount": "{count, plural, one {# member} other {# members}}",
     "noMembers": "No members",
     "types": "Types",
-    "noTypes": "No types",
-    "publicPage": "Public page",
-    "publicPageNotSetUp": "Not set up",
-    "created": "Created"
+    "noTypes": "No types"
+  },
+  "createdFooter": {
+    "created": "Created {date}"
   },
   "statusKindProgress": {
     "summary": "{open} open, {waiting} waiting, {done} done",
