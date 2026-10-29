@@ -1145,7 +1145,9 @@
         "priority": "Priority",
         "moveToProject": "Move to project",
         "addLabel": "Add label"
-      }
+      },
+      "loadError": "Couldn’t load the issues. Try again.",
+      "moveError": "Couldn’t move the issue. The board is back to what’s saved."
     },
     "overview": {
       "stats": {

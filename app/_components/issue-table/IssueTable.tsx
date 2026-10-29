@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Checkbox } from "@/app/_components/input/Checkbox"
@@ -14,6 +15,10 @@ export type IssueTableGroup = {
   /** Draws the kind's dot before the title, for a group of statuses or one kind; omit for e.g. a department. */
   kind?: IssueStatusKind
   issues: BoardIssue[]
+  /** How many issues the group has in all, when `issues` is only the part loaded so far. */
+  total?: number
+  /** A row after the group's last issue: e.g. a scroll-to-load sentinel. */
+  end?: ReactNode
 }
 
 type IssueTableSelection = {
@@ -203,7 +208,7 @@ export const IssueTable = ({
                   {group.kind && <StatusKindDot kind={group.kind} />}
                   {group.title}
                   <span className="font-mono font-normal text-zinc-500 dark:text-zinc-400">
-                    {format.number(group.issues.length)}
+                    {format.number(group.total ?? group.issues.length)}
                   </span>
                 </span>
               </th>
@@ -245,6 +250,11 @@ export const IssueTable = ({
                 </tr>
               )
             })}
+            {group.end && (
+              <tr aria-hidden="true">
+                <td colSpan={columnCount}>{group.end}</td>
+              </tr>
+            )}
           </tbody>
         ))}
       </table>

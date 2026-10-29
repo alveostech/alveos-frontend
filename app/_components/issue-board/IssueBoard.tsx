@@ -14,6 +14,10 @@ export type IssueBoardColumn = {
   /** The status's kind, as a badge in the header; omit where the title already is a kind. */
   kind?: IssueStatusKind
   cards: { id: number, content: ReactNode }[]
+  /** How many cards the column has in all, when `cards` is only the part loaded so far. */
+  total?: number
+  /** After the last card, inside the column's scroll: e.g. a scroll-to-load sentinel. */
+  end?: ReactNode
 }
 
 type IssueBoardProps = {
@@ -119,7 +123,7 @@ export const IssueBoard = ({ label, columns, onDropIssue }: IssueBoardProps) => 
               <h3 id={titleId} className="flex shrink-0 items-center gap-2 px-1 pt-0.5 pb-1 text-sm font-semibold text-black dark:text-zinc-50">
                 {column.title}
                 <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
-                  {format.number(column.cards.length)}
+                  {format.number(column.total ?? column.cards.length)}
                 </span>
                 {column.kind && (
                   <span className="ml-auto">
@@ -151,6 +155,7 @@ export const IssueBoard = ({ label, columns, onDropIssue }: IssueBoardProps) => 
                       </li>
                     )
                   })}
+                  {column.end && <li aria-hidden="true">{column.end}</li>}
                 </ul>
               )}
             </section>

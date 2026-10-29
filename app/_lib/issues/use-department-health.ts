@@ -1,7 +1,8 @@
 "use client"
 
+import { useEffect, useState } from "react"
+import client from "@/sdk/client"
 import { useDepartmentIssueTypes } from "./use-department-issue-types"
-import { useDepartmentIssues } from "./use-department-issues"
 
 export type DepartmentHealth = "atRisk" | "onTrack"
 
@@ -19,28 +20,51 @@ export type DepartmentHealthData = {
 }
 
 /**
- * A department's health at a glance, for its overview card. Reads the mock
- * issues until the API has issue endpoints — every department shows the same
- * numbers for now. `null` while loading.
+ * A department's health at a glance, for its overview card. `null` while loading, or if
+ * loading failed. The API has no SLA clocks or triage yet: those read as none.
  */
 export const useDepartmentHealth = (departmentId: number): DepartmentHealthData | null => {
-  const { data } = useDepartmentIssues(departmentId)
   const { issueTypes } = useDepartmentIssueTypes(departmentId)
+  const [open, setOpen] = useState<number | null>(null)
 
-  if (!data) {
+  useEffect(() => {
+    let cancelled = false
+
+    // the count is all that's needed: one item per page keeps the answer small
+    void client.issues
+      .listDepartmentIssues({
+        handler: { targetDepartmentId: departmentId },
+        nItems: 1,
+        filters: [{ field: "statusKind", operator: "IS_NONE_OF", values: ["DONE"] }],
+      })
+      .then(({ status, data }) => {
+        if (!cancelled) {
+          setOpen(status === 200 ? data.pagination.totalItems : null)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setOpen(null)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [departmentId])
+
+  if (open === null) {
     return null
   }
 
-  const open = data.issues.filter((issue) => issue.status.kind !== "DONE")
-  const clocks = open.flatMap((issue) => (issue.sla ? [issue.sla] : []))
-  const breached = clocks.filter((sla) => !sla.paused && new Date(sla.dueAt).getTime() < data.now).length
-
   return {
-    health: breached > 0 ? "atRisk" : "onTrack",
-    open: open.length,
-    slaOnTime: clocks.length === 0 ? null : Math.round(((clocks.length - breached) / clocks.length) * 100),
-    breached,
-    needsTriage: data.needsTriage,
+    // TODO: from the SLA clocks, once the API computes them
+    health: "onTrack",
+    open,
+    slaOnTime: null,
+    breached: 0,
+    // TODO(phase 5): customer issues missing required fields
+    needsTriage: 0,
     typeNames: issueTypes.filter((issueType) => !issueType.archived).map((issueType) => issueType.name),
   }
 }
