@@ -1282,6 +1282,7 @@
     "nameTaken": "Eine Abteilung mit diesem Namen existiert bereits.",
     "admin": "Abteilungs-Admin",
     "adminPlaceholder": "Person auswählen…",
+    "adminRequired": "Wähle einen Abteilungs-Admin aus.",
     "descriptionLabel": "Beschreibung",
     "descriptionHint": "Optional. Hilft Alveos beim Zuweisen und Antworten.",
     "startFromTemplate": "Mit einer Vorlage starten",
