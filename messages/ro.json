@@ -549,6 +549,19 @@
       "save": "Salvează modificările",
       "access": {
         "description": "Reguli pentru întreaga organizație · fiecare modificare ajunge în jurnalul de audit.",
+        "departments": {
+          "title": "Departamente",
+          "meta": "Se aplică fiecărui departament",
+          "creator": {
+            "label": "Cine poate crea departamente",
+            "description": "Adminii organizației pot crea oricând departamente.",
+            "options": {
+              "departmentAdmins": "Admini de departament și admini ai organizației",
+              "orgAdmins": "Doar adminii organizației",
+              "everyone": "Toată lumea"
+            }
+          }
+        },
         "projects": {
           "title": "Proiecte",
           "meta": "Se aplică fiecărui proiect",
@@ -642,11 +655,13 @@
       "columns": {
         "person": "Persoană",
         "departments": "Departamente",
-        "organizationRole": "Rol în organizație"
+        "organizationRole": "Rol org",
+        "projects": "Proiecte",
+        "openIssues": "Tichete deschise"
       },
       "allDepartments": "Toate (admin al organizației)",
       "noDepartments": "Niciun departament",
-      "departmentAdmin": "admin",
+      "departmentAdmin": "Admin",
       "actions": {
         "label": "Acțiuni pentru {name}",
         "manage": "Gestionează",
@@ -670,46 +685,107 @@
       "inviteSent": "Invitație trimisă către {email}.",
       "memberAdded": "{email} avea deja un cont și acum face parte din organizație.",
       "invitesSent": "{count, plural, one {# invitație trimisă.} few {# invitații trimise.} other {# de invitații trimise.}}",
-      "inviteResent": "Invitație nouă trimisă către {email}."
+      "inviteResent": "Invitație nouă trimisă către {email}.",
+      "orgRoles": {
+        "ADMIN": "Admin org",
+        "MEMBER": "Membru"
+      }
     },
     "roles": {
-      "description": "Trei roluri fixe. O persoană are un rol în organizație și, pentru fiecare departament, membru sau admin. Rolurile personalizate nu sunt în MVP.",
-      "footnote": "Clienții MCP acționează ca persoana care i-a conectat, cu același rol. Un client pe o pagină publică nu este o persoană aici: clienții au conturi doar pe partea publică.",
+      "description": "Rolurile sunt fixe. Tu alegi cine le deține. O persoană are un rol în organizație și, în fiecare departament, este membru sau admin.",
+      "footnote": "Organizația are mereu cel puțin un admin org, iar fiecare departament cel puțin un admin de departament. Fiecare schimbare de rol ajunge în jurnalul de audit, iar persoana este notificată. Aceleași reguli se aplică pentru API, căutare, AI și instrumentele MCP.",
       "people": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
-      "perDepartment": "pe departament",
-      "columns": {
-        "permission": "Ce pot face",
-        "orgAdmin": "Admin org",
-        "departmentAdmin": "Admin de departament",
-        "member": "Membru"
+      "loadError": "Persoanele și departamentele nu au putut fi încărcate.",
+      "history": {
+        "label": "Istoricul rolurilor",
+        "comingSoon": "Istoricul rolurilor vine în curând."
+      },
+      "cards": {
+        "orgAdmin": {
+          "title": "Admin org",
+          "description": "Control complet asupra organizației, a fiecărui departament și a facturării.",
+          "add": "Adaugă admin org"
+        },
+        "departmentAdmin": {
+          "title": "Admin de departament",
+          "description": "Configurează și supraveghează propriul departament. Se setează pe departament.",
+          "meta": "{people, plural, one {# persoană} few {# persoane} other {# de persoane}} · {departments, plural, one {# departament} few {# departamente} other {# de departamente}}",
+          "link": "Editează mai jos"
+        },
+        "member": {
+          "title": "Membru",
+          "description": "Lucrează la tichetele din departamentele sale și din proiectele din care face parte.",
+          "link": "Vezi în Persoane"
+        }
+      },
+      "departmentAdmins": {
+        "title": "Admini de departament",
+        "note": "Fiecare departament are nevoie de cel puțin un admin",
+        "columns": {
+          "department": "Departament",
+          "admins": "Admini",
+          "members": "Membri"
+        },
+        "noAdmins": "Niciun admin încă",
+        "edit": "Editează",
+        "editNamed": "Editează adminii din {name}"
+      },
+      "matrix": {
+        "title": "Ce poate face fiecare rol",
+        "note": "Fixe în MVP · roluri personalizate mai târziu",
+        "columns": {
+          "permission": "Permisiune",
+          "orgAdmin": "Admin org",
+          "departmentAdmin": "Admin de departament",
+          "member": "Membru"
+        }
       },
       "areas": {
         "issues": "Tichete",
+        "projects": "Proiecte",
         "knowledge": "Cunoștințe",
-        "configuration": "Configurare",
+        "configuration": "Configurarea departamentului",
         "organization": "Organizație"
       },
       "permissions": {
-        "workOnIssues": "Vede și lucrează pe tichete",
-        "acceptAiProposals": "Acceptă propunerile AI dintr-o sursă",
-        "shareIssues": "Partajează un tichet sau adaugă persoane într-un proiect",
+        "workOnIssues": "Vede și lucrează la tichete",
+        "seeProjectIssues": "Vede tichetele proiectelor",
+        "shareIssues": "Partajează un tichet cu oricine din organizație",
+        "closeIssues": "Închide sau oprește partajarea unui tichet",
         "deleteIssues": "Șterge un tichet",
+        "acceptAiProposals": "Acceptă propunerile AI dintr-o sursă",
+        "createProjects": "Creează un proiect",
+        "manageProjectMembers": "Adaugă sau elimină membri ai proiectului",
         "writeDrafts": "Scrie ciorne",
         "publishArticles": "Publică un articol sau îl face public",
         "configureDepartments": "Stări, tipuri de tichete, câmpuri, pagină publică",
+        "sharedViews": "Vizualizări salvate partajate",
         "addDepartmentMembers": "Adaugă persoane într-un departament",
-        "manageDepartments": "Creează și arhivează departamente",
-        "invitePeople": "Invită persoane și schimbă rolurile org",
-        "manageSettings": "Securitate, AI și date, canale",
-        "seeAuditLog": "Vede jurnalul de audit",
-        "billing": "Facturare și ștergerea organizației"
+        "manageDepartments": "Creează sau arhivează departamente",
+        "invitePeople": "Invită persoane și schimbă roluri"
       },
       "access": {
         "all": "Toate",
         "yes": "Da",
         "no": "Nu",
         "ownDepartment": "Propriul departament",
-        "ownDepartments": "Propriile departamente"
+        "ownDepartments": "Propriile departamente",
+        "projectsTheyAreIn": "Proiectele din care face parte",
+        "yesAsLeadDepartment": "Da, ca departament coordonator",
+        "leadDepartment": "Departamentul coordonator"
+      },
+      "cellLabel": "{permission}: {role}",
+      "comingSoon": "Salvarea permisiunilor rolurilor vine în curând.",
+      "save": "Salvează modificările",
+      "addOrgAdmin": {
+        "title": "Adaugă admin org",
+        "description": "Persoana primește control complet asupra organizației, a fiecărui departament și a facturării.",
+        "person": "Persoană",
+        "placeholder": "Alege o persoană",
+        "noCandidates": "Toate persoanele active sunt deja admini org.",
+        "confirm": "Fă admin org",
+        "error": "Rolul nu a putut fi schimbat. Încearcă din nou.",
+        "success": "{name} este acum admin org."
       }
     },
     "departments": {
@@ -2474,6 +2550,21 @@
     "status": {
       "published": "Publicat",
       "draft": "Ciornă"
+    }
+  },
+  "roleChanges": {
+    "title": "Ce se schimbă",
+    "nothingChanges": "Încă nicio schimbare.",
+    "changes": {
+      "becomesOrgAdmin": "Primește control complet asupra organizației, a fiecărui departament și a facturării",
+      "losesOrgAdmin": "Pierde controlul complet asupra organizației: drepturile vin din departamentele sale",
+      "configures": "Configurează stări, tipuri, câmpuri și pagina publică în {name}",
+      "deletesPublishes": "Poate șterge tichete și publica articole în {name}",
+      "managesPeople": "Adaugă persoane în {name} și îi gestionează proiectele",
+      "losesAdmin": "Nu mai configurează și nu mai gestionează {name}",
+      "joins": "Vede și lucrează la tichetele din {name}",
+      "noChange": "Nicio schimbare în {name}",
+      "leaves": "Părăsește {name}"
     }
   }
 }

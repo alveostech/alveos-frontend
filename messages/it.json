@@ -549,6 +549,19 @@
       "save": "Salva modifiche",
       "access": {
         "description": "Regole per tutta l'organizzazione · ogni modifica finisce nel registro di audit.",
+        "departments": {
+          "title": "Reparti",
+          "meta": "Valgono per ogni reparto",
+          "creator": {
+            "label": "Chi può creare reparti",
+            "description": "Gli admin dell'organizzazione possono sempre creare reparti.",
+            "options": {
+              "departmentAdmins": "Admin di reparto e admin dell'organizzazione",
+              "orgAdmins": "Solo admin dell'organizzazione",
+              "everyone": "Tutti"
+            }
+          }
+        },
         "projects": {
           "title": "Progetti",
           "meta": "Valgono per ogni progetto",
@@ -642,11 +655,13 @@
       "columns": {
         "person": "Persona",
         "departments": "Reparti",
-        "organizationRole": "Ruolo nell'organizzazione"
+        "organizationRole": "Ruolo org",
+        "projects": "Progetti",
+        "openIssues": "Ticket aperti"
       },
       "allDepartments": "Tutti (admin dell'organizzazione)",
       "noDepartments": "Nessun reparto",
-      "departmentAdmin": "admin",
+      "departmentAdmin": "Admin",
       "actions": {
         "label": "Azioni per {name}",
         "manage": "Gestisci",
@@ -670,46 +685,107 @@
       "inviteSent": "Invito inviato a {email}.",
       "memberAdded": "{email} aveva già un account: ora fa parte dell’organizzazione.",
       "invitesSent": "{count} inviti inviati.",
-      "inviteResent": "Nuovo invito inviato a {email}."
+      "inviteResent": "Nuovo invito inviato a {email}.",
+      "orgRoles": {
+        "ADMIN": "Admin org",
+        "MEMBER": "Membro"
+      }
     },
     "roles": {
-      "description": "Tre ruoli fissi. Una persona ha un ruolo nell'organizzazione e, per ogni reparto, membro o admin. I ruoli personalizzati non sono nell'MVP.",
-      "footnote": "I client MCP agiscono come la persona che li ha collegati, con lo stesso ruolo. Un cliente su una pagina pubblica non è una persona qui: i clienti hanno un account solo sul lato pubblico.",
+      "description": "I ruoli sono fissi. Scegli tu chi li ricopre. Una persona ha un ruolo nell'organizzazione e, in ogni reparto, è membro o admin.",
+      "footnote": "L'organizzazione ha sempre almeno un admin org, e ogni reparto almeno un admin di reparto. Ogni cambio di ruolo finisce nel registro di audit e la persona riceve una notifica. Le stesse regole valgono per l'API, la ricerca, l'AI e gli strumenti MCP.",
       "people": "{count, plural, one {# persona} other {# persone}}",
-      "perDepartment": "per reparto",
-      "columns": {
-        "permission": "Cosa possono fare",
-        "orgAdmin": "Admin org",
-        "departmentAdmin": "Admin di reparto",
-        "member": "Membro"
+      "loadError": "Impossibile caricare persone e reparti.",
+      "history": {
+        "label": "Storico dei ruoli",
+        "comingSoon": "Lo storico dei ruoli arriverà presto."
+      },
+      "cards": {
+        "orgAdmin": {
+          "title": "Admin org",
+          "description": "Controllo completo dell'organizzazione, di ogni reparto e della fatturazione.",
+          "add": "Aggiungi admin org"
+        },
+        "departmentAdmin": {
+          "title": "Admin di reparto",
+          "description": "Configura e supervisiona il proprio reparto. Si imposta per reparto.",
+          "meta": "{people, plural, one {# persona} other {# persone}} · {departments, plural, one {# reparto} other {# reparti}}",
+          "link": "Modifica sotto"
+        },
+        "member": {
+          "title": "Membro",
+          "description": "Lavora sui ticket dei propri reparti e dei progetti di cui fa parte.",
+          "link": "Vedi in Persone"
+        }
+      },
+      "departmentAdmins": {
+        "title": "Admin di reparto",
+        "note": "Ogni reparto ha bisogno di almeno un admin",
+        "columns": {
+          "department": "Reparto",
+          "admins": "Admin",
+          "members": "Membri"
+        },
+        "noAdmins": "Ancora nessun admin",
+        "edit": "Modifica",
+        "editNamed": "Modifica gli admin di {name}"
+      },
+      "matrix": {
+        "title": "Cosa può fare ogni ruolo",
+        "note": "Fissi nell'MVP · ruoli personalizzati in seguito",
+        "columns": {
+          "permission": "Permesso",
+          "orgAdmin": "Admin org",
+          "departmentAdmin": "Admin di reparto",
+          "member": "Membro"
+        }
       },
       "areas": {
         "issues": "Ticket",
-        "knowledge": "Conoscenza",
-        "configuration": "Configurazione",
+        "projects": "Progetti",
+        "knowledge": "Knowledge",
+        "configuration": "Configurazione del reparto",
         "organization": "Organizzazione"
       },
       "permissions": {
         "workOnIssues": "Vedere e lavorare sui ticket",
-        "acceptAiProposals": "Accettare le proposte AI da una fonte",
-        "shareIssues": "Condividere un ticket o aggiungere persone a un progetto",
+        "seeProjectIssues": "Vedere i ticket dei progetti",
+        "shareIssues": "Condividere un ticket con chiunque nell'organizzazione",
+        "closeIssues": "Chiudere o smettere di condividere un ticket",
         "deleteIssues": "Eliminare un ticket",
+        "acceptAiProposals": "Accettare le proposte dell'AI da una fonte",
+        "createProjects": "Creare un progetto",
+        "manageProjectMembers": "Aggiungere o rimuovere membri del progetto",
         "writeDrafts": "Scrivere bozze",
         "publishArticles": "Pubblicare un articolo o renderlo pubblico",
         "configureDepartments": "Stati, tipi di ticket, campi, pagina pubblica",
+        "sharedViews": "Viste salvate condivise",
         "addDepartmentMembers": "Aggiungere persone a un reparto",
-        "manageDepartments": "Creare e archiviare reparti",
-        "invitePeople": "Invitare persone e cambiare i ruoli org",
-        "manageSettings": "Sicurezza, AI e dati, canali",
-        "seeAuditLog": "Vedere il registro attività",
-        "billing": "Fatturazione ed eliminazione dell'organizzazione"
+        "manageDepartments": "Creare o archiviare reparti",
+        "invitePeople": "Invitare persone e cambiare ruoli"
       },
       "access": {
-        "all": "Tutti",
+        "all": "Tutto",
         "yes": "Sì",
         "no": "No",
         "ownDepartment": "Proprio reparto",
-        "ownDepartments": "Propri reparti"
+        "ownDepartments": "Propri reparti",
+        "projectsTheyAreIn": "Progetti di cui fa parte",
+        "yesAsLeadDepartment": "Sì, come reparto responsabile",
+        "leadDepartment": "Reparto responsabile"
+      },
+      "cellLabel": "{permission}: {role}",
+      "comingSoon": "Il salvataggio dei permessi dei ruoli arriverà presto.",
+      "save": "Salva modifiche",
+      "addOrgAdmin": {
+        "title": "Aggiungi admin org",
+        "description": "Avrà il controllo completo dell'organizzazione, di ogni reparto e della fatturazione.",
+        "person": "Persona",
+        "placeholder": "Scegli una persona",
+        "noCandidates": "Tutte le persone attive sono già admin org.",
+        "confirm": "Rendi admin org",
+        "error": "Impossibile cambiare il ruolo. Riprova.",
+        "success": "{name} ora è admin org."
       }
     },
     "departments": {
@@ -2474,6 +2550,21 @@
     "status": {
       "published": "Pubblicato",
       "draft": "Bozza"
+    }
+  },
+  "roleChanges": {
+    "title": "Cosa cambia",
+    "nothingChanges": "Ancora nessuna modifica.",
+    "changes": {
+      "becomesOrgAdmin": "Ottiene il controllo completo dell'organizzazione, di ogni reparto e della fatturazione",
+      "losesOrgAdmin": "Perde il controllo completo dell'organizzazione: i permessi vengono dai suoi reparti",
+      "configures": "Configura stati, tipi, campi e pagina pubblica in {name}",
+      "deletesPublishes": "Può eliminare ticket e pubblicare articoli in {name}",
+      "managesPeople": "Aggiunge persone a {name} e ne gestisce i progetti",
+      "losesAdmin": "Non configura né gestisce più {name}",
+      "joins": "Vede e lavora sui ticket di {name}",
+      "noChange": "Nessuna modifica in {name}",
+      "leaves": "Esce da {name}"
     }
   }
 }

@@ -21,5 +21,8 @@ export const mockUserProjects = (userId: number) => {
   }
 }
 
+/** Open issues assigned to a user. Stands in for real assignment counts. */
+export const mockUserOpenIssues = (userId: number) => (userId * 5) % 9
+
 /** Issues other departments share with a user. */
 export const MOCK_SHARED_ISSUES_COUNT = 2

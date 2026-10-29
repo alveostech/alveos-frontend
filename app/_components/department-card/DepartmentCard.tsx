@@ -8,7 +8,6 @@ import { NUMERIC_DATE } from "@/i18n/config"
 import { useDepartmentHealth } from "@/app/_lib/issues/use-department-health"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
-import { AvatarStack } from "@/app/_components/avatar/Avatar"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
 import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/StatusKindBadge"
 
@@ -68,7 +67,8 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
 
   return (
-    <article className="relative flex h-full flex-col gap-4 rounded-xl border border-black/8 bg-white p-4 transition-colors focus-within:border-black/25 hover:border-black/25 dark:border-white/[.145] dark:bg-black dark:focus-within:border-white/30 dark:hover:border-white/30">
+    // The green top edge stays put on hover and focus; only the other sides darken.
+    <article className="relative flex h-full flex-col gap-4 rounded-xl border border-t-4 border-black/8 border-t-emerald-500 bg-white p-4 transition-colors focus-within:border-black/25 focus-within:border-t-emerald-500 hover:border-black/25 hover:border-t-emerald-500 dark:border-white/[.145] dark:border-t-emerald-500 dark:bg-black dark:focus-within:border-white/30 dark:focus-within:border-t-emerald-500 dark:hover:border-white/30 dark:hover:border-t-emerald-500">
       <div className="flex items-center gap-3">
         <span
           aria-hidden
@@ -87,7 +87,6 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
         ) : (
           <span className="min-w-0 flex-1 truncate text-base font-semibold text-black dark:text-zinc-50">{name}</span>
         )}
-        {adminNames && <AvatarStack names={adminNames} size="md" max={4} />}
         {action && <span className="relative z-10 -my-1 -mr-2 flex">{action}</span>}
       </div>
 

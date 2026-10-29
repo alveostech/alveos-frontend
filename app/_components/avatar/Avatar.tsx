@@ -68,13 +68,15 @@ export const Avatar = ({ name, color, size = "sm", decorative = false }: AvatarP
 
 type AvatarStackProps = {
   names: string[]
+  /** Saved avatar colours, in the same order as `names`; a missing one is derived from the name. */
+  colors?: (AvatarColor | undefined)[]
   size?: AvatarSize
   /** Avatars shown at most; the rest fold into a "+N" bubble naming them on hover. */
   max?: number
 }
 
 /** Overlapping avatars, e.g. an issue's assignees. */
-export const AvatarStack = ({ names, size = "sm", max }: AvatarStackProps) => {
+export const AvatarStack = ({ names, colors, size = "sm", max }: AvatarStackProps) => {
   if (names.length === 0) {
     return null
   }
@@ -82,8 +84,8 @@ export const AvatarStack = ({ names, size = "sm", max }: AvatarStackProps) => {
   const hidden = names.slice(shown.length)
   return (
     <span className="flex -space-x-1.5">
-      {shown.map((name) => (
-        <Avatar key={name} name={name} size={size} />
+      {shown.map((name, index) => (
+        <Avatar key={name} name={name} color={colors?.[index]} size={size} />
       ))}
       {hidden.length > 0 && (
         <span

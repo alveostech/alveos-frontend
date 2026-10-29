@@ -549,6 +549,19 @@
       "save": "Save changes",
       "access": {
         "description": "Rules for the whole organization · every change goes to the audit log.",
+        "departments": {
+          "title": "Departments",
+          "meta": "Apply to every department",
+          "creator": {
+            "label": "Who can create departments",
+            "description": "Org admins can always create departments.",
+            "options": {
+              "departmentAdmins": "Department admins and org admins",
+              "orgAdmins": "Org admins only",
+              "everyone": "Everyone"
+            }
+          }
+        },
         "projects": {
           "title": "Projects",
           "meta": "Apply to every project",
@@ -642,11 +655,13 @@
       "columns": {
         "person": "Person",
         "departments": "Departments",
-        "organizationRole": "Organization role"
+        "organizationRole": "Org role",
+        "projects": "Projects",
+        "openIssues": "Open issues"
       },
       "allDepartments": "All (organization admin)",
       "noDepartments": "No department",
-      "departmentAdmin": "admin",
+      "departmentAdmin": "Admin",
       "actions": {
         "label": "Actions for {name}",
         "manage": "Manage",
@@ -670,46 +685,107 @@
       "inviteSent": "Invite sent to {email}.",
       "memberAdded": "{email} already had an account and was added.",
       "invitesSent": "{count} invites sent.",
-      "inviteResent": "New invite sent to {email}."
+      "inviteResent": "New invite sent to {email}.",
+      "orgRoles": {
+        "ADMIN": "Org admin",
+        "MEMBER": "Member"
+      }
     },
     "roles": {
-      "description": "Three fixed roles. A person has one org role and, for each department, member or admin. Custom roles are not in the MVP.",
-      "footnote": "MCP clients act as the person who connected them, with the same role. A customer on a public page is not a person here: customers have accounts on the public side only.",
+      "description": "Roles are fixed. You choose who holds them. A person has one org role and, in each department, is a member or an admin.",
+      "footnote": "The organisation always keeps at least one org admin, and each department at least one department admin. Every role change is written to the audit log and the person is notified. The same rules apply to the API, search, the AI and MCP tools.",
       "people": "{count, plural, one {# person} other {# people}}",
-      "perDepartment": "per department",
-      "columns": {
-        "permission": "What they can do",
-        "orgAdmin": "Org admin",
-        "departmentAdmin": "Department admin",
-        "member": "Member"
+      "loadError": "Failed to load people and departments.",
+      "history": {
+        "label": "View role history",
+        "comingSoon": "Role history is coming soon."
+      },
+      "cards": {
+        "orgAdmin": {
+          "title": "Org admin",
+          "description": "Full control of the organisation, every department and billing.",
+          "add": "Add org admin"
+        },
+        "departmentAdmin": {
+          "title": "Department admin",
+          "description": "Configures and oversees their own department. Set per department.",
+          "meta": "{people, plural, one {# person} other {# people}} · {departments, plural, one {# department} other {# departments}}",
+          "link": "Edit below"
+        },
+        "member": {
+          "title": "Member",
+          "description": "Works on issues in their departments and the projects they belong to.",
+          "link": "See in People"
+        }
+      },
+      "departmentAdmins": {
+        "title": "Department admins",
+        "note": "Every department needs at least one admin",
+        "columns": {
+          "department": "Department",
+          "admins": "Admins",
+          "members": "Members"
+        },
+        "noAdmins": "No admin yet",
+        "edit": "Edit",
+        "editNamed": "Edit admins of {name}"
+      },
+      "matrix": {
+        "title": "What each role can do",
+        "note": "Fixed in the MVP · custom roles later",
+        "columns": {
+          "permission": "Permission",
+          "orgAdmin": "Org admin",
+          "departmentAdmin": "Department admin",
+          "member": "Member"
+        }
       },
       "areas": {
         "issues": "Issues",
+        "projects": "Projects",
         "knowledge": "Knowledge",
-        "configuration": "Configuration",
+        "configuration": "Department configuration",
         "organization": "Organisation"
       },
       "permissions": {
         "workOnIssues": "See and work on issues",
-        "acceptAiProposals": "Accept AI proposals from a source",
-        "shareIssues": "Share an issue or add people to a project",
+        "seeProjectIssues": "See project issues",
+        "shareIssues": "Share an issue with anyone in the organisation",
+        "closeIssues": "Close or unshare an issue",
         "deleteIssues": "Delete an issue",
+        "acceptAiProposals": "Accept AI proposals from a source",
+        "createProjects": "Create a project",
+        "manageProjectMembers": "Add or remove project members",
         "writeDrafts": "Write drafts",
         "publishArticles": "Publish an article or make it public",
         "configureDepartments": "Statuses, issue types, fields, public page",
+        "sharedViews": "Shared saved views",
         "addDepartmentMembers": "Add people to a department",
-        "manageDepartments": "Create and archive departments",
-        "invitePeople": "Invite people and change org roles",
-        "manageSettings": "Security, AI and data, channels",
-        "seeAuditLog": "See the audit log",
-        "billing": "Billing and delete organisation"
+        "manageDepartments": "Create or archive departments",
+        "invitePeople": "Invite people and change roles"
       },
       "access": {
         "all": "All",
         "yes": "Yes",
         "no": "No",
         "ownDepartment": "Own department",
-        "ownDepartments": "Own departments"
+        "ownDepartments": "Own departments",
+        "projectsTheyAreIn": "Projects they are in",
+        "yesAsLeadDepartment": "Yes, as lead department",
+        "leadDepartment": "Lead department"
+      },
+      "cellLabel": "{permission}: {role}",
+      "comingSoon": "Saving role permissions is coming soon.",
+      "save": "Save changes",
+      "addOrgAdmin": {
+        "title": "Add org admin",
+        "description": "They get full control of the organisation, every department and billing.",
+        "person": "Person",
+        "placeholder": "Choose a person",
+        "noCandidates": "Everyone active is already an org admin.",
+        "confirm": "Make org admin",
+        "error": "Couldn't change the role. Try again.",
+        "success": "{name} is now an org admin."
       }
     },
     "departments": {
@@ -2474,6 +2550,21 @@
     "status": {
       "published": "Published",
       "draft": "Draft"
+    }
+  },
+  "roleChanges": {
+    "title": "What changes",
+    "nothingChanges": "Nothing changes yet.",
+    "changes": {
+      "becomesOrgAdmin": "Gets full control of the organisation, every department and billing",
+      "losesOrgAdmin": "Loses full control of the organisation: rights come from their departments",
+      "configures": "Configures statuses, types, fields and public page in {name}",
+      "deletesPublishes": "Can delete issues and publish articles in {name}",
+      "managesPeople": "Adds people to {name} and manages its projects",
+      "losesAdmin": "No longer configures or manages {name}",
+      "joins": "Sees and works on issues in {name}",
+      "noChange": "No change in {name}",
+      "leaves": "Leaves {name}"
     }
   }
 }

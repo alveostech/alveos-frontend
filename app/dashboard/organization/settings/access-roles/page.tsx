@@ -9,6 +9,7 @@ import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SettingSelectRow } from "@/app/_components/setting-row/SettingSelectRow"
 import { SettingSwitchRow } from "@/app/_components/setting-row/SettingSwitchRow"
 
+const DEPARTMENT_CREATORS = ["departmentAdmins", "orgAdmins", "everyone"] as const
 const PROJECT_CREATORS = ["departmentAdmins", "orgAdmins", "everyone"] as const
 const DEFAULT_ROLES = ["lead", "member", "viewer"] as const
 const DEPARTMENT_CHANGES = ["keepNotify", "remove"] as const
@@ -28,6 +29,7 @@ const OrganizationAccessRolesPage = () => {
     (membership) => membership.organizationId === activeOrganizationId,
   )?.organization.name ?? ""
 
+  const [departmentCreator, setDepartmentCreator] = useState<(typeof DEPARTMENT_CREATORS)[number]>("orgAdmins")
   const [projectCreator, setProjectCreator] = useState<(typeof PROJECT_CREATORS)[number]>("departmentAdmins")
   const [defaultRole, setDefaultRole] = useState<(typeof DEFAULT_ROLES)[number]>("member")
   const [wholeDepartment, setWholeDepartment] = useState(true)
@@ -41,6 +43,17 @@ const OrganizationAccessRolesPage = () => {
   return (
     <div className="flex max-w-3xl flex-col gap-4">
       <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("description")}</p>
+
+      <SectionCard title={t("departments.title")} meta={t("departments.meta")}>
+        <SettingSelectRow
+          id="access-department-creator"
+          label={t("departments.creator.label")}
+          description={t("departments.creator.description")}
+          value={departmentCreator}
+          onChange={setDepartmentCreator}
+          options={DEPARTMENT_CREATORS.map((value) => ({ value, label: t(`departments.creator.options.${value}`) }))}
+        />
+      </SectionCard>
 
       <SectionCard title={t("projects.title")} meta={t("projects.meta")}>
         <SettingSelectRow
