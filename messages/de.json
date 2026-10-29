@@ -819,9 +819,19 @@
       }
     },
     "projects": {
-      "subtitle": "Gruppen von Problemen über Abteilungen hinweg.",
       "anyDepartment": "Alle Abteilungen",
-      "empty": "Keine Projekte passen zu diesen Filtern."
+      "empty": "Keine Projekte passen zu diesen Filtern.",
+      "actions": {
+        "label": "Aktionen für {name}",
+        "open": "Projekt öffnen",
+        "rename": "Umbenennen",
+        "delete": "Projekt löschen"
+      },
+      "deleteModal": {
+        "title": "{name} löschen?",
+        "body": "Seine Issues gehen an ihre Abteilungen zurück, und seine Mitglieder verlieren den Zugriff. Das kann nicht rückgängig gemacht werden.",
+        "confirm": "Löschen"
+      }
     }
   },
   "department": {
@@ -1271,6 +1281,13 @@
     "nameRequired": "Gib einen Namen ein.",
     "nameTaken": "Es gibt bereits eine Abteilung mit diesem Namen.",
     "saveError": "Die Abteilung konnte nicht gespeichert werden. Versuch es noch einmal.",
+    "cancel": "Abbrechen",
+    "rename": "Umbenennen"
+  },
+  "projectRenameModal": {
+    "title": "Projekt umbenennen",
+    "name": "Name",
+    "nameRequired": "Gib einen Namen ein.",
     "cancel": "Abbrechen",
     "rename": "Umbenennen"
   },
@@ -1886,6 +1903,7 @@
     "leadPlaceholder": "Abteilung auswählen…",
     "leadRequired": "Wähle die federführende Abteilung.",
     "leadLocked": "Die federführende Abteilung lässt sich später nicht ändern.",
+    "adminRequired": "Ein Projekt braucht mindestens einen Admin.",
     "start": "Start",
     "endOptional": "Ende · optional",
     "endBeforeStart": "Das Ende darf nicht vor dem Start liegen.",
@@ -1895,22 +1913,18 @@
     "you": "du",
     "wholeDepartment": "Ganze Abteilung · {count, plural, one {# Person} other {# Personen}}",
     "removeMember": "{name} entfernen",
+    "leadAdmin": "Admin von {department}",
     "roles": {
-      "LEAD": {
-        "name": "Lead",
+      "ADMIN": {
+        "name": "Admin",
         "description": "verwaltet Mitglieder und Einstellungen"
       },
       "MEMBER": {
         "name": "Mitglied",
         "description": "erstellt und bearbeitet Issues"
-      },
-      "VIEWER": {
-        "name": "Betrachter",
-        "description": "liest und kommentiert"
       }
     },
-    "visibility": "Issues in diesem Projekt sind nur für seine <strong>{members, plural, one {# Mitglied} other {# Mitglieder}}</strong> sichtbar, plus die Admins von {department} und die Organisations-Admins. Zu {department} zu gehören reicht nicht: Andere Mitglieder von {department} sehen sie nicht.",
-    "leadFallback": "die federführende Abteilung",
+    "visibility": "Issues in diesem Projekt sind für Abteilungs-Admins und Organisations-Admins sichtbar.",
     "startsEmpty": "Startet leer · Issues verschieben oder im Projekt erstellen",
     "cancel": "Abbrechen",
     "create": "Projekt erstellen"
@@ -1967,10 +1981,10 @@
     "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
     "noMembers": "Keine Mitglieder",
     "types": "Typen",
-    "noTypes": "Keine Typen",
-    "publicPage": "Öffentliche Seite",
-    "publicPageNotSetUp": "Nicht eingerichtet",
-    "created": "Erstellt"
+    "noTypes": "Keine Typen"
+  },
+  "createdFooter": {
+    "created": "Erstellt am {date}"
   },
   "statusKindProgress": {
     "summary": "{open} offen, {waiting} wartend, {done} erledigt",

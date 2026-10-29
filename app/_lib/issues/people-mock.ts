@@ -31,6 +31,15 @@ export const MOCK_PEOPLE: MockPerson[] = [
 
 const NO_ISSUES: Record<IssueStatusKind, number> = { OPEN: 0, WAITING: 0, DONE: 0 }
 
+/** A person from `MOCK_PEOPLE`, by name. */
+export const mockPerson = (name: string): MockPerson => {
+  const person = MOCK_PEOPLE.find((candidate) => candidate.name === name)
+  if (!person) {
+    throw new Error(`No mock person named ${name}`)
+  }
+  return person
+}
+
 /** A person from `MOCK_PEOPLE`, by name, as a project member with the project's issues assigned to them. */
 export const mockMember = (
   name: string,
@@ -38,13 +47,7 @@ export const mockMember = (
   joinedAt: string,
   issues: Record<IssueStatusKind, number> = NO_ISSUES,
   late = 0,
-): ProjectMember => {
-  const person = MOCK_PEOPLE.find((candidate) => candidate.name === name)
-  if (!person) {
-    throw new Error(`No mock person named ${name}`)
-  }
-  return { ...person, role, joinedAt, issues, late }
-}
+): ProjectMember => ({ ...mockPerson(name), role, joinedAt, issues, late })
 
 /** Who sees a project without being a member, and who in each department doesn't see it at all. */
 export type ProjectAudience = {

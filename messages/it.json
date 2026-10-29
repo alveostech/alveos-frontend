@@ -819,9 +819,19 @@
       }
     },
     "projects": {
-      "subtitle": "Gruppi di segnalazioni tra più reparti.",
       "anyDepartment": "Qualsiasi reparto",
-      "empty": "Nessun progetto corrisponde a questi filtri."
+      "empty": "Nessun progetto corrisponde a questi filtri.",
+      "actions": {
+        "label": "Azioni per {name}",
+        "open": "Apri progetto",
+        "rename": "Rinomina",
+        "delete": "Elimina progetto"
+      },
+      "deleteModal": {
+        "title": "Eliminare {name}?",
+        "body": "Le sue issue tornano ai loro reparti e i suoi membri perdono l'accesso. Non si può annullare.",
+        "confirm": "Elimina"
+      }
     }
   },
   "department": {
@@ -1271,6 +1281,13 @@
     "nameRequired": "Inserisci un nome.",
     "nameTaken": "Esiste già un reparto con questo nome.",
     "saveError": "Impossibile salvare il reparto. Riprova.",
+    "cancel": "Annulla",
+    "rename": "Rinomina"
+  },
+  "projectRenameModal": {
+    "title": "Rinomina progetto",
+    "name": "Nome",
+    "nameRequired": "Inserisci un nome.",
     "cancel": "Annulla",
     "rename": "Rinomina"
   },
@@ -1886,6 +1903,7 @@
     "leadPlaceholder": "Scegli un department…",
     "leadRequired": "Scegli il department capofila.",
     "leadLocked": "Il department capofila non potrà cambiare in seguito.",
+    "adminRequired": "Un progetto deve avere almeno un admin.",
     "start": "Inizio",
     "endOptional": "Fine · facoltativa",
     "endBeforeStart": "La fine non può essere prima dell'inizio.",
@@ -1895,22 +1913,18 @@
     "you": "tu",
     "wholeDepartment": "Intero department · {count, plural, one {# persona} other {# persone}}",
     "removeMember": "Rimuovi {name}",
+    "leadAdmin": "Admin di {department}",
     "roles": {
-      "LEAD": {
-        "name": "Lead",
+      "ADMIN": {
+        "name": "Admin",
         "description": "gestisce membri e impostazioni"
       },
       "MEMBER": {
         "name": "Membro",
         "description": "crea e modifica le issue"
-      },
-      "VIEWER": {
-        "name": "Osservatore",
-        "description": "legge e commenta"
       }
     },
-    "visibility": "Le issue di questo progetto sono visibili solo ai suoi <strong>{members, plural, one {# membro} other {# membri}}</strong>, più gli admin di {department} e gli admin dell'organizzazione. Far parte di {department} non basta: gli altri membri di {department} non le vedranno.",
-    "leadFallback": "il department capofila",
+    "visibility": "Le issue di questo progetto sono visibili agli admin dei reparti e agli admin dell'organizzazione.",
     "startsEmpty": "Parte vuoto · sposta le issue qui o creale dal progetto",
     "cancel": "Annulla",
     "create": "Crea progetto"
@@ -1967,10 +1981,10 @@
     "memberCount": "{count, plural, one {# membro} other {# membri}}",
     "noMembers": "Nessun membro",
     "types": "Tipi",
-    "noTypes": "Nessun tipo",
-    "publicPage": "Pagina pubblica",
-    "publicPageNotSetUp": "Non configurata",
-    "created": "Creato"
+    "noTypes": "Nessun tipo"
+  },
+  "createdFooter": {
+    "created": "Creato il {date}"
   },
   "statusKindProgress": {
     "summary": "{open} aperte, {waiting} in attesa, {done} chiuse",

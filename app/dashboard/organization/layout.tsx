@@ -7,7 +7,6 @@ import { ArrowUpRight, Globe, History } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useSession } from "@/app/_providers/session-provider"
 import { ORGANIZATION_SPACE_PARAM } from "@/app/_lib/knowledge/spaces"
-import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { ORGANIZATION_TABS } from "./_tabs/tab-items"
@@ -49,16 +48,8 @@ const OrganizationLayout = ({
 
   return (
     <DashboardPage
-      title={
-        <span className="flex items-center gap-2.5">
-          <Avatar name={organizationName} size="lg" decorative />
-          {organizationName}
-        </span>
-      }
-      breadcrumbItems={activeTab && [
-        { href: ORGANIZATION_TABS[0].href, label: t("title") },
-        { href: activeTab.href, label: t(`tabs.${activeTab.labelKey}`) },
-      ]}
+      // Kept for screen readers only: the tabs already say where you are.
+      title={<span className="sr-only">{organizationName}</span>}
       headerActions={activeTab?.labelKey === "roles" ? (
         // no role history in the API yet
         <Button variant="secondary" size="sm" icon={History} disabled title={tRoles("history.comingSoon")}>

@@ -107,6 +107,10 @@ export type ProjectSummary = Project & {
   departments: { id: number, name: string }[]
   issueCounts: Record<IssueStatusKind, number>
   members: ProjectMember[]
+  /** The signed-in user's role in the project; null when they see it without being in it (e.g. as an org admin). */
+  myRole: ProjectRole | null
+  /** Who created the project. */
+  createdBy: MockPerson
   health: ProjectHealth
   /** The assistant's one-line note on what needs attention, if anything. */
   insight: string | null

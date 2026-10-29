@@ -819,9 +819,19 @@
       }
     },
     "projects": {
-      "subtitle": "Grupuri de probleme din mai multe departamente.",
       "anyDepartment": "Orice departament",
-      "empty": "Niciun proiect nu se potrivește acestor filtre."
+      "empty": "Niciun proiect nu se potrivește acestor filtre.",
+      "actions": {
+        "label": "Acțiuni pentru {name}",
+        "open": "Deschide proiectul",
+        "rename": "Redenumește",
+        "delete": "Șterge proiectul"
+      },
+      "deleteModal": {
+        "title": "Ștergi {name}?",
+        "body": "Issue-urile lui revin departamentelor lor, iar membrii lui pierd accesul. Acțiunea nu poate fi anulată.",
+        "confirm": "Șterge"
+      }
     }
   },
   "department": {
@@ -1271,6 +1281,13 @@
     "nameRequired": "Introdu un nume.",
     "nameTaken": "Există deja un departament cu acest nume.",
     "saveError": "Departamentul nu a putut fi salvat. Încearcă din nou.",
+    "cancel": "Anulează",
+    "rename": "Redenumește"
+  },
+  "projectRenameModal": {
+    "title": "Redenumește proiectul",
+    "name": "Nume",
+    "nameRequired": "Introdu un nume.",
     "cancel": "Anulează",
     "rename": "Redenumește"
   },
@@ -1886,6 +1903,7 @@
     "leadPlaceholder": "Alege un departament…",
     "leadRequired": "Alege departamentul coordonator.",
     "leadLocked": "Departamentul coordonator nu mai poate fi schimbat ulterior.",
+    "adminRequired": "Un proiect are nevoie de cel puțin un admin.",
     "start": "Început",
     "endOptional": "Sfârșit · opțional",
     "endBeforeStart": "Sfârșitul nu poate fi înaintea începutului.",
@@ -1895,22 +1913,18 @@
     "you": "tu",
     "wholeDepartment": "Tot departamentul · {count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
     "removeMember": "Elimină {name}",
+    "leadAdmin": "Admin {department}",
     "roles": {
-      "LEAD": {
-        "name": "Lead",
+      "ADMIN": {
+        "name": "Admin",
         "description": "gestionează membrii și setările"
       },
       "MEMBER": {
         "name": "Membru",
         "description": "creează și editează issue-uri"
-      },
-      "VIEWER": {
-        "name": "Observator",
-        "description": "citește și comentează"
       }
     },
-    "visibility": "Issue-urile din acest proiect sunt vizibile doar pentru <strong>{members, plural, one {# membru} few {# membri} other {# de membri}}</strong>, plus adminii din {department} și adminii organizației. Să fii în {department} nu e suficient: ceilalți membri din {department} nu le vor vedea.",
-    "leadFallback": "departamentul coordonator",
+    "visibility": "Issue-urile din acest proiect sunt vizibile pentru adminii departamentelor și adminii organizației.",
     "startsEmpty": "Pornește gol · mută issue-uri aici sau creează-le din proiect",
     "cancel": "Anulează",
     "create": "Creează proiectul"
@@ -1967,10 +1981,10 @@
     "memberCount": "{count, plural, one {# membru} few {# membri} other {# de membri}}",
     "noMembers": "Niciun membru",
     "types": "Tipuri",
-    "noTypes": "Niciun tip",
-    "publicPage": "Pagina publică",
-    "publicPageNotSetUp": "Neconfigurată",
-    "created": "Creat"
+    "noTypes": "Niciun tip"
+  },
+  "createdFooter": {
+    "created": "Creat pe {date}"
   },
   "statusKindProgress": {
     "summary": "{open} deschise, {waiting} în așteptare, {done} închise",
