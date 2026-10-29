@@ -1174,6 +1174,39 @@
     "addCount": "{count, plural, one {# Mitglied hinzufügen} other {# Mitglieder hinzufügen}}",
     "saveError": "Die Mitglieder konnten nicht hinzugefügt werden. Versuch es noch einmal."
   },
+  "addProjectMembersModal": {
+    "title": "Mitglieder hinzufügen",
+    "description": "Wähle Personen aus jeder Abteilung. Sie sehen die Issues dieses Projekts.",
+    "people": "Personen",
+    "peoplePlaceholder": "Nach Name oder E-Mail suchen…",
+    "peopleRequired": "Wähle mindestens eine Person oder eine Abteilung.",
+    "noCandidates": "Alle in der Organisation sind bereits in diesem Projekt.",
+    "wholeDepartment": "Ganze Abteilung hinzufügen",
+    "wholeDepartmentHint": "Eine einmalige Kopie der heutigen Personen. Wer später dazukommt, wird nicht hinzugefügt.",
+    "noDepartment": "Keine",
+    "departmentCount": "{count, plural, one {# Person} other {# Personen}} nicht im Projekt",
+    "role": "Rolle im Projekt",
+    "cancel": "Abbrechen",
+    "add": "Mitglieder hinzufügen",
+    "addCount": "{count, plural, one {# Mitglied hinzufügen} other {# Mitglieder hinzufügen}}"
+  },
+  "projectAudience": {
+    "supervision": {
+      "title": "Aufsicht",
+      "meta": "nicht hier verwaltet",
+      "orgAdmins": "Organisations-Admin",
+      "departmentAdmins": "Abteilungs-Admin",
+      "note": "Sie sehen jedes Issue und können alles, was ein Admin kann, auch wenn du sie aus den Mitgliedern entfernst. Admins änderst du unter <link>Organisation</link>."
+    },
+    "visible": {
+      "title": "Wer es sieht",
+      "meta": "nach Abteilung",
+      "ofTotal": "{visible} von {total}",
+      "all": "alle {total}",
+      "none": "niemand",
+      "note": "Um jemandem von außen ein Issue zu zeigen, teile dieses Issue. Die Person tritt dem Projekt nicht bei."
+    }
+  },
   "departmentMembersManager": {
     "admins": "Admins der Abteilung",
     "adminCount": "{count, plural, one {# Admin} other {# Admins}}",
@@ -1803,16 +1836,43 @@
       "settings": "Einstellungen"
     },
     "adminBadge": "Admin",
-    "placeholders": {
-      "members": "Hier erscheinen die Mitglieder des Projekts.",
-      "settings": "Hier erscheinen die Einstellungen des Projekts."
+    "archived": "Archiviert",
+    "restore": "Wiederherstellen",
+    "archivedBanner": "Dieses Projekt ist archiviert: Es ist in der Seitenleiste und in Listen ausgeblendet. Nichts wurde gelöscht.",
+    "members": {
+      "columns": {
+        "department": "Abteilung",
+        "role": "Rolle",
+        "issues": "Offene Issues",
+        "late": "Verspätet"
+      },
+      "roles": {
+        "ADMIN": "Admin",
+        "MEMBER": "Member"
+      },
+      "searchPlaceholder": "Mitglieder suchen…",
+      "addMembers": "Mitglieder hinzufügen",
+      "empty": "Noch keine Mitglieder.",
+      "noMatch": "Keine Mitglieder passen zu deiner Suche.",
+      "actions": {
+        "label": "Aktionen für {name}",
+        "makeAdmin": "Zum Admin machen",
+        "makeMember": "Zum Member machen",
+        "remove": "Aus dem Projekt entfernen"
+      },
+      "removeModal": {
+        "title": "{name} aus {project} entfernen?",
+        "body": "Die Person bleibt in ihrer Abteilung und behält die ihr zugewiesenen Issues. Du kannst sie jederzeit wieder hinzufügen.",
+        "confirm": "Entfernen"
+      },
+      "noneLate": "Keine verspätet"
     },
     "about": {
       "title": "Über",
       "dates": "Zeitraum",
       "lead": "Leitung",
       "departments": "Abteilungen",
-      "until": "Bis {date}"
+      "from": "Ab {date}"
     },
     "progress": {
       "title": "Fortschritt",
@@ -1853,6 +1913,156 @@
         "department": "Nach Abteilung"
       },
       "singleDepartmentNote": "Alle Probleme sind aus {department}, daher nutzt das Board deren Status"
+    },
+    "settings": {
+      "nav": {
+        "label": "Projekteinstellungen",
+        "general": "Allgemein",
+        "access": "Mitglieder und Zugriff",
+        "knowledge": "Wissen",
+        "archive": "Archiv"
+      },
+      "general": {
+        "title": "Allgemein",
+        "subtitle": "Name, Beschreibung und Daten",
+        "project": "Projekt",
+        "name": "Name",
+        "nameDescription": "Erscheint in der Seitenleiste, bei Issues und in der Suche.",
+        "nameRequired": "Gib einen Namen ein.",
+        "description": "Beschreibung",
+        "descriptionHint": "Ein oder zwei Zeilen. Alveos nutzt sie, um passende Issues zu finden.",
+        "dates": "Daten",
+        "datesDescription": "Das Enddatum ist optional. Überfällige Issues zählen dagegen.",
+        "start": "Startdatum",
+        "end": "Enddatum",
+        "startRequired": "Wähle ein Startdatum.",
+        "endBeforeStart": "Das Ende kann nicht vor dem Start liegen.",
+        "leadDepartment": "Lead-Abteilung",
+        "leadDepartmentDescription": "Bestimmt, welche Abteilungs-Admins das Projekt sehen.",
+        "discard": "Verwerfen",
+        "save": "Änderungen speichern",
+        "saved": "Gespeichert"
+      },
+      "access": {
+        "title": "Mitglieder und Zugriff",
+        "subtitle": "die Personen selbst findest du im Tab Mitglieder",
+        "audience": {
+          "title": "Wer dieses Projekt sieht",
+          "members": "{count, plural, one {Mitglied} other {Mitglieder}} aus {departments, plural, one {# Abteilung} other {# Abteilungen}}",
+          "leadAdmins": "{department}-{count, plural, one {Admin} other {Admins}}, geerbt",
+          "orgAdmins": "Org-{count, plural, one {Admin} other {Admins}}, geerbt",
+          "hiddenInLead": "{count, plural, one {Person} other {Personen}} in {department}, die es nicht sehen"
+        },
+        "manageMembers": {
+          "label": "Mitglieder verwalten",
+          "description": "Wer Personen hinzufügen, entfernen und Rollen ändern kann.",
+          "options": {
+            "admins": "Admin",
+            "members": "Member"
+          }
+        },
+        "defaultRole": {
+          "label": "Standardrolle für neue Mitglieder",
+          "description": "Admin verwaltet, wie ein Abteilungs-Admin · Member bearbeitet Issues.",
+          "options": {
+            "ADMIN": "Admin",
+            "MEMBER": "Member"
+          }
+        },
+        "wholeDepartment": {
+          "label": "„Ganze Abteilung hinzufügen“",
+          "description": "Eine einmalige Kopie der heutigen Personen einer Abteilung. Wer später dazukommt, wird nicht hinzugefügt."
+        },
+        "sharing": {
+          "title": "Issues aus diesem Projekt teilen",
+          "shareIssues": {
+            "label": "Ein einzelnes Issue außerhalb des Projekts teilen",
+            "description": "Die Person sieht nur dieses Issue. Sie wird kein Projektmitglied.",
+            "options": {
+              "admins": "Admin",
+              "members": "Member",
+              "everyone": "Alle"
+            }
+          },
+          "showProjectName": {
+            "label": "Projektnamen bei geteilten Issues anzeigen",
+            "on": "An: Sie sehen, zu welchem Projekt das Issue gehört.",
+            "off": "Aus: Sie sehen das Issue, ohne zu wissen, zu welchem Projekt es gehört."
+          }
+        }
+      },
+      "knowledge": {
+        "title": "Wissen",
+        "subtitle": "Artikel und Anleitungen, die das Team hier nutzt",
+        "linked": {
+          "title": "Verknüpftes Wissen",
+          "link": "Artikel verknüpfen",
+          "empty": "Noch keine verknüpften Artikel.",
+          "unlink": "{title} lösen"
+        },
+        "suggestions": {
+          "title": "Alveos schlägt vor",
+          "period": "aus den letzten 30 Tagen",
+          "draft": "<strong>{topic}</strong> · {count, plural, one {# geschlossenes Issue} other {# geschlossene Issues}} auf dieselbe Weise gelöst, noch kein Artikel",
+          "link": "<strong>{topic}</strong> · Artikel existiert in {department}, nicht verknüpft",
+          "draftAction": "Artikel entwerfen",
+          "linkAction": "Verknüpfen"
+        },
+        "visibility": {
+          "title": "Sichtbarkeit",
+          "archivedArticles": {
+            "label": "Im Projekt geschriebene Artikel",
+            "description": "Wo sie landen, wenn das Projekt archiviert wird.",
+            "options": {
+              "leadDepartment": "In die Lead-Abteilung verschieben ({department})",
+              "keepArchived": "Mit dem Projekt archiviert lassen"
+            }
+          },
+          "otherDepartments": {
+            "label": "Mitglieder sehen verknüpfte Artikel anderer Abteilungen",
+            "description": "Nur die verknüpften, nur lesend."
+          }
+        }
+      },
+      "archive": {
+        "title": "Archiv",
+        "subtitle": "archivieren, nie löschen",
+        "close": {
+          "title": "Projekt abschließen",
+          "complete": {
+            "label": "Als abgeschlossen markieren",
+            "description": "Bleibt mit einem Done-Badge in der Liste. Mitglieder behalten den Zugriff.",
+            "done": "Abgeschlossen: Es steht mit einem Done-Badge in der Liste.",
+            "action": "Abschließen…",
+            "reopen": "Wieder öffnen"
+          },
+          "archive": {
+            "label": "Archivieren",
+            "description": "Blendet es in der Seitenleiste und in Listen aus. Nichts wird gelöscht.",
+            "done": "Archiviert. Org-Admins können es {days} Tage lang wiederherstellen.",
+            "action": "Archivieren…",
+            "restore": "Wiederherstellen"
+          }
+        },
+        "impact": {
+          "title": "Was passiert, wenn du {project} archivierst",
+          "issues": "<strong>{count, plural, one {# Issue geht} other {# Issues gehen}}</strong> zurück in ihre Abteilung: {split}. Ihr Verlauf bleibt.",
+          "departmentCount": "{count} {department}",
+          "open": "<strong>{count, plural, one {# offenes Issue bleibt} other {# offene Issues bleiben}}</strong> offen. Jede Abteilung sieht sie wieder auf ihrem eigenen Board.",
+          "members": "Mitglieder verlieren den Projektzugriff.",
+          "membersOthers": "Mitglieder verlieren den Projektzugriff. Personen aus {departments} behalten die ihnen zugewiesenen Issues.",
+          "articleMoves": "<strong>{title}</strong>{draft, select, true { (Entwurf)} other {}} wandert zu {department}, der Lead-Abteilung.",
+          "articleStays": "<strong>{title}</strong>{draft, select, true { (Entwurf)} other {}} bleibt mit dem Projekt archiviert.",
+          "restore": "Org-Admins können das Projekt {days} Tage lang wiederherstellen, samt Mitgliedern.",
+          "cancel": "Abbrechen",
+          "confirm": "{project} archivieren"
+        },
+        "completeModal": {
+          "title": "{project} als abgeschlossen markieren?",
+          "body": "Es bleibt mit einem Done-Badge in der Liste, und Mitglieder behalten den Zugriff. Du kannst es später wieder öffnen.",
+          "confirm": "Als abgeschlossen markieren"
+        }
+      }
     }
   },
   "issueLayoutSwitch": {
@@ -2166,6 +2376,29 @@
       "feature": "Feature",
       "task": "Aufgabe",
       "request": "Anfrage"
+    }
+  },
+  "shareButton": {
+    "share": "Teilen",
+    "linkCopied": "Link kopiert"
+  },
+  "linkArticleModal": {
+    "title": "Artikel verknüpfen",
+    "description": "Artikel und Anleitungen aus jeder Abteilung. Projektmitglieder können die verknüpften lesen.",
+    "searchLabel": "Artikel suchen",
+    "searchPlaceholder": "Nach Titel suchen…",
+    "link": "Verknüpfen",
+    "empty": "Alle Artikel sind bereits verknüpft.",
+    "noMatch": "Keine Artikel passen zu deiner Suche."
+  },
+  "linkedArticle": {
+    "kinds": {
+      "article": "Artikel",
+      "procedure": "Anleitung"
+    },
+    "status": {
+      "published": "Veröffentlicht",
+      "draft": "Entwurf"
     }
   }
 }

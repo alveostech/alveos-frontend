@@ -1,14 +1,19 @@
 "use client"
 
-import { use } from "react"
+import { use, useState } from "react"
 import { notFound, usePathname } from "next/navigation"
-import { Lock } from "lucide-react"
+import { Archive, ArchiveRestore, Lock } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { Banner } from "@/app/_components/banner/Banner"
+import { Button } from "@/app/_components/button/Button"
+import { Chip } from "@/app/_components/chip/Chip"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { StatusKindBadge } from "@/app/_components/issue-fields/StatusKindBadge"
 import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
 import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
+import { ShareButton } from "@/app/_components/share-button/ShareButton"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
 import { DEPARTMENT_STATUSES } from "@/app/_lib/issues/mock-config"
 import { findMockProject } from "@/app/_lib/issues/projects-mock"
@@ -26,7 +31,8 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
   const { isPinned, togglePin } = usePinnedViews()
   const pathname = usePathname()
   const [{ layout: issuesLayout }] = useProjectIssuesQueryState()
-  const project = findMockProject(Number(projectId))
+  // Kept in state so saved settings show at once; lost on reload until the API has projects.
+  const [project, setProject] = useState(() => findMockProject(Number(projectId)))
 
   if (!project) {
     notFound()
@@ -45,7 +51,13 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
     // Shares "+ Filter"'s filters between the Issues tab and "Save view" in the header.
     <IssueFiltersProvider>
       <DashboardPage
-        title={project.name}
+        title={
+          <span className="flex items-center gap-2.5">
+            {project.name}
+            {project.status === "completed" && <StatusKindBadge kind="DONE" />}
+            {project.status === "archived" && <Chip>{t("archived")}</Chip>}
+          </span>
+        }
         // The issues board scrolls inside its columns, so that tab fills the viewport.
         fillViewport={issuesTab}
         breadcrumbItems={[
@@ -60,6 +72,7 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
               onToggle={() => togglePin("projects", pinId)}
               revealOnHover={false}
             />
+            <ShareButton href={baseHref} />
             <NewIssueButton departmentId={project.leadDepartment.id} project={project} />
           </>
         }
@@ -91,7 +104,21 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
           </>
         }
       >
-        <ProjectProvider value={project}>{children}</ProjectProvider>
+        {project.status === "archived" && (
+          <div className="mb-4">
+            <Banner
+              icon={Archive}
+              action={
+                <Button variant="secondary" size="sm" icon={ArchiveRestore} onClick={() => setProject({ ...project, status: "active" })}>
+                  {t("restore")}
+                </Button>
+              }
+            >
+              {t("archivedBanner")}
+            </Banner>
+          </div>
+        )}
+        <ProjectProvider value={{ project, updateProject: setProject }}>{children}</ProjectProvider>
       </DashboardPage>
     </IssueFiltersProvider>
   )

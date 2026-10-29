@@ -8,19 +8,17 @@ const DATE = { day: "numeric", month: "short", year: "numeric" } as const
 
 type AboutSectionProps = {
   project: ProjectSummary
-  startDate: string | null
 }
 
-export const AboutSection = ({ project, startDate }: AboutSectionProps) => {
+export const AboutSection = ({ project }: AboutSectionProps) => {
   const t = useTranslations("project.about")
   const format = useFormatter()
 
-  const dates =
-    startDate && project.endDate
-      ? format.dateTimeRange(fromDateKey(startDate), fromDateKey(project.endDate), DATE)
-      : project.endDate
-        ? t("until", { date: format.dateTime(fromDateKey(project.endDate), DATE) })
-        : null
+  // No start date saved: the project started the day it was created.
+  const start = fromDateKey(project.startDate ?? project.createdAt)
+  const dates = project.endDate
+    ? format.dateTimeRange(start, fromDateKey(project.endDate), DATE)
+    : t("from", { date: format.dateTime(start, DATE) })
 
   return (
     <SectionCard title={t("title")}>
