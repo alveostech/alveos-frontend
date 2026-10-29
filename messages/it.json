@@ -1282,6 +1282,7 @@
     "nameTaken": "Esiste già un reparto con questo nome.",
     "admin": "Admin del reparto",
     "adminPlaceholder": "Scegli una persona…",
+    "adminRequired": "Scegli un admin del reparto.",
     "descriptionLabel": "Descrizione",
     "descriptionHint": "Facoltativa. Aiuta Alveos a smistare e rispondere.",
     "startFromTemplate": "Parti da un modello",

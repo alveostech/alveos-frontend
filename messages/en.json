@@ -1282,6 +1282,7 @@
     "nameTaken": "A department with this name already exists.",
     "admin": "Department admin",
     "adminPlaceholder": "Select a person…",
+    "adminRequired": "Pick a department admin.",
     "descriptionLabel": "Description",
     "descriptionHint": "Optional — helps Alveos route and answer",
     "startFromTemplate": "Start from a template",

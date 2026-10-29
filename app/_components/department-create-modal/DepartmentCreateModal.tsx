@@ -37,8 +37,9 @@ type DepartmentCreateModalProps = {
 }
 
 /**
- * Creates a department, its statuses and types seeded from the picked template (Blank by default).
- * UI-only for the description and admin: the API doesn't take them yet.
+ * Creates a department, its statuses and types seeded from the picked template (Blank when none is
+ * picked). The modal widens to show the template's preview only once a template is picked.
+ * UI-only for the description and admin (required here, but not sent): the API doesn't take them yet.
  */
 export const DepartmentCreateModal = ({
   open,
@@ -50,7 +51,10 @@ export const DepartmentCreateModal = ({
   const [name, setName] = useState("")
   const [adminId, setAdminId] = useState<string | undefined>(undefined)
   const [description, setDescription] = useState("")
-  const [template, setTemplate] = useState<DepartmentTemplate>("BLANK")
+  const [template, setTemplate] = useState<DepartmentTemplate | null>(null)
+  // What the preview shows: kept after the template is cleared, so it doesn't empty out while
+  // the column collapses.
+  const [previewTemplate, setPreviewTemplate] = useState<DepartmentTemplate>("BLANK")
   const [showErrors, setShowErrors] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<SaveError | null>(null)
@@ -63,7 +67,7 @@ export const DepartmentCreateModal = ({
       setName("")
       setAdminId(undefined)
       setDescription("")
-      setTemplate("BLANK")
+      setTemplate(null)
       setShowErrors(false)
       setSaveError(null)
     }
@@ -71,10 +75,11 @@ export const DepartmentCreateModal = ({
 
   const trimmedName = name.trim()
   const nameError = trimmedName === "" ? t("nameRequired") : null
+  const adminError = adminId === undefined ? t("adminRequired") : null
 
   const handleSubmit = async(event: FormEvent) => {
     event.preventDefault()
-    if (nameError) {
+    if (nameError || adminError) {
       setShowErrors(true)
       return
     }
@@ -85,7 +90,7 @@ export const DepartmentCreateModal = ({
       const { status } = await client.departments.createDepartment({
         handler: { targetOrganizationId: organizationId },
         name: trimmedName,
-        template,
+        template: template ?? "BLANK",
       })
       if (status === 409) {
         setSaveError("nameTaken")
@@ -107,7 +112,10 @@ export const DepartmentCreateModal = ({
     <Modal
       open={open}
       onClose={onClose}
-      size="xl"
+      size={template ? "xl" : "lg"}
+      // Slower, softer widening than the Modal's default — one value per transitioned property,
+      // in the Modal's order: opacity, scale, max-width, display, overlay.
+      className="[transition-duration:200ms,200ms,450ms,200ms,200ms]! [transition-timing-function:ease-out,ease-out,cubic-bezier(0.22,1,0.36,1),ease-out,ease-out]!"
       title={t("title")}
       description={t("description")}
       footer={
@@ -125,7 +133,11 @@ export const DepartmentCreateModal = ({
         id={FORM_ID}
         noValidate
         onSubmit={(event) => void handleSubmit(event)}
-        className="grid grid-cols-1 md:grid-cols-[1fr_1fr]"
+        className={`grid grid-cols-1 transition-[grid-template-columns] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          template
+            ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+            : "md:grid-cols-[minmax(0,1fr)_minmax(0,0fr)]"
+        }`}
       >
         {/* stays put while the modal body scrolls the preview (top-5 = the body's top padding) */}
         <div className="flex flex-col gap-4 md:sticky md:top-5 md:self-start">
@@ -150,6 +162,8 @@ export const DepartmentCreateModal = ({
               value={adminId}
               onChange={setAdminId}
               placeholder={t("adminPlaceholder")}
+              required
+              error={showErrors && adminError}
             />
           </div>
           <Textarea
@@ -164,8 +178,12 @@ export const DepartmentCreateModal = ({
             name="department-template"
             label={t("startFromTemplate")}
             columns={2}
-            value={template}
-            onChange={setTemplate}
+            value={template ?? undefined}
+            onChange={(preset) => {
+              setTemplate(preset)
+              setPreviewTemplate(preset)
+            }}
+            onDeselect={() => setTemplate(null)}
             items={TEMPLATES.map((preset) => ({
               value: preset,
               label: t(`templates.${preset}`),
@@ -179,11 +197,19 @@ export const DepartmentCreateModal = ({
             <p className="text-sm text-red-600 dark:text-red-400">{t("saveError")}</p>
           )}
         </div>
-        <div className="mt-6 min-w-0 md:mt-0 md:min-w-80 md:pl-6">
-          <DepartmentTemplatePreview
-            templateName={t(`templates.${template}`)}
-            preset={DEPARTMENT_TEMPLATE_PRESETS[template]}
-          />
+        <div
+          inert={!template}
+          aria-hidden={!template}
+          className={`min-w-0 overflow-hidden transition-opacity ease-out motion-reduce:transition-none ${
+            template ? "opacity-100 delay-150 duration-300" : "opacity-0 duration-150 max-md:hidden md:h-0"
+          }`}
+        >
+          <div className="mt-6 md:mt-0 md:min-w-80 md:pl-6">
+            <DepartmentTemplatePreview
+              templateName={t(`templates.${previewTemplate}`)}
+              preset={DEPARTMENT_TEMPLATE_PRESETS[previewTemplate]}
+            />
+          </div>
         </div>
       </form>
     </Modal>

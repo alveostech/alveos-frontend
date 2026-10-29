@@ -1282,6 +1282,7 @@
     "nameTaken": "Există deja un departament cu acest nume.",
     "admin": "Admin de departament",
     "adminPlaceholder": "Alege o persoană…",
+    "adminRequired": "Alege un admin de departament.",
     "descriptionLabel": "Descriere",
     "descriptionHint": "Opțional. Ajută Alveos să direcționeze și să răspundă.",
     "startFromTemplate": "Pornește de la un șablon",
