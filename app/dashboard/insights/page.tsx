@@ -1,9 +1,5 @@
-import { useTranslations } from "next-intl"
-import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { Insights } from "./Insights"
 
-const InsightsPage = () => {
-  const t = useTranslations("insights")
-  return <DashboardPage title={t("title")}>{null}</DashboardPage>
-}
+const InsightsPage = () => <Insights />
 
 export default InsightsPage
