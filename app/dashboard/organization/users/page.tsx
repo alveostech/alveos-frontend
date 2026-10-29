@@ -11,6 +11,8 @@ import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
 import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_components/table/Table"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
+import { DepartmentDot } from "@/app/_components/department-chip/DepartmentChip"
+import { mockUserOpenIssues, mockUserProjects } from "@/app/_lib/issues/user-access-mock"
 import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
 import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
 import { Menu } from "@/app/_components/menu/Menu"
@@ -204,6 +206,15 @@ const OrganizationUsersPage = () => {
       ),
     },
     {
+      key: "role",
+      header: t("columns.organizationRole"),
+      accessor: (user) => (
+        <span className={user.role === "ADMIN" ? "font-medium text-black dark:text-zinc-50" : "text-zinc-700 dark:text-zinc-300"}>
+          {t(`orgRoles.${user.role}`)}
+        </span>
+      ),
+    },
+    {
       key: "departments",
       header: t("columns.departments"),
       accessor: (user) => {
@@ -216,23 +227,34 @@ const OrganizationUsersPage = () => {
         return (
           <div className="flex flex-wrap gap-1">
             {user.departments.map((department) => (
-              <Chip
+              // a borderless pill, lighter than a Chip
+              <span
                 key={department.id}
-                meta={department.role === "ADMIN" ? t("departmentAdmin") : undefined}
+                className="inline-flex items-center gap-1.5 rounded-full bg-black/[.05] px-2.5 py-0.5 text-xs whitespace-nowrap text-zinc-700 dark:bg-white/[.08] dark:text-zinc-300"
               >
+                <DepartmentDot departmentId={department.id} />
                 {department.name}
-              </Chip>
+                {department.role === "ADMIN" && (
+                  <span>
+                    · <span className="font-semibold text-black dark:text-zinc-50">{t("departmentAdmin")}</span>
+                  </span>
+                )}
+              </span>
             ))}
           </div>
         )
       },
     },
+    // no project membership or assignment counts in the API yet: mock figures, as in the drawer
     {
-      key: "role",
-      header: t("columns.organizationRole"),
-      accessor: (user) => (
-        <Chip tone={user.role === "ADMIN" ? "accent" : "default"}>{tRoles(user.role)}</Chip>
-      ),
+      key: "projects",
+      header: t("columns.projects"),
+      accessor: (user) => <span className="tabular-nums">{format.number(mockUserProjects(user.id).member.length)}</span>,
+    },
+    {
+      key: "openIssues",
+      header: t("columns.openIssues"),
+      accessor: (user) => <span className="tabular-nums">{format.number(mockUserOpenIssues(user.id))}</span>,
     },
     {
       key: "blocked",

@@ -549,6 +549,19 @@
       "save": "Änderungen speichern",
       "access": {
         "description": "Regeln für die gesamte Organisation · jede Änderung landet im Audit-Log.",
+        "departments": {
+          "title": "Abteilungen",
+          "meta": "Gelten für jede Abteilung",
+          "creator": {
+            "label": "Wer Abteilungen erstellen darf",
+            "description": "Organisations-Admins können immer Abteilungen erstellen.",
+            "options": {
+              "departmentAdmins": "Abteilungs-Admins und Organisations-Admins",
+              "orgAdmins": "Nur Organisations-Admins",
+              "everyone": "Alle"
+            }
+          }
+        },
         "projects": {
           "title": "Projekte",
           "meta": "Gelten für jedes Projekt",
@@ -642,7 +655,9 @@
       "columns": {
         "person": "Person",
         "departments": "Abteilungen",
-        "organizationRole": "Organisationsrolle"
+        "organizationRole": "Org-Rolle",
+        "projects": "Projekte",
+        "openIssues": "Offene Tickets"
       },
       "allDepartments": "Alle (Organisations-Admin)",
       "noDepartments": "Keine Abteilung",
@@ -670,46 +685,107 @@
       "inviteSent": "Einladung an {email} gesendet.",
       "memberAdded": "{email} hatte schon ein Konto und wurde hinzugefügt.",
       "invitesSent": "{count} Einladungen gesendet.",
-      "inviteResent": "Neue Einladung an {email} gesendet."
+      "inviteResent": "Neue Einladung an {email} gesendet.",
+      "orgRoles": {
+        "ADMIN": "Org-Admin",
+        "MEMBER": "Mitglied"
+      }
     },
     "roles": {
-      "description": "Drei feste Rollen. Jede Person hat eine Org-Rolle und pro Abteilung Mitglied oder Admin. Eigene Rollen sind nicht im MVP.",
-      "footnote": "MCP-Clients handeln als die Person, die sie verbunden hat, mit derselben Rolle. Ein Kunde auf einer öffentlichen Seite ist hier keine Person: Kunden haben nur auf der öffentlichen Seite ein Konto.",
+      "description": "Rollen sind fest. Du wählst, wer sie innehat. Jede Person hat eine Org-Rolle und ist in jeder Abteilung Mitglied oder Admin.",
+      "footnote": "Die Organisation hat immer mindestens einen Org-Admin und jede Abteilung mindestens einen Abteilungsadmin. Jede Rollenänderung landet im Audit-Log und die Person wird benachrichtigt. Dieselben Regeln gelten für die API, die Suche, die KI und die MCP-Tools.",
       "people": "{count, plural, one {# Person} other {# Personen}}",
-      "perDepartment": "pro Abteilung",
-      "columns": {
-        "permission": "Was sie tun können",
-        "orgAdmin": "Org-Admin",
-        "departmentAdmin": "Abteilungsadmin",
-        "member": "Mitglied"
+      "loadError": "Personen und Abteilungen konnten nicht geladen werden.",
+      "history": {
+        "label": "Rollenverlauf ansehen",
+        "comingSoon": "Der Rollenverlauf kommt bald."
+      },
+      "cards": {
+        "orgAdmin": {
+          "title": "Org-Admin",
+          "description": "Volle Kontrolle über die Organisation, jede Abteilung und die Abrechnung.",
+          "add": "Org-Admin hinzufügen"
+        },
+        "departmentAdmin": {
+          "title": "Abteilungsadmin",
+          "description": "Konfiguriert und betreut die eigene Abteilung. Wird pro Abteilung festgelegt.",
+          "meta": "{people, plural, one {# Person} other {# Personen}} · {departments, plural, one {# Abteilung} other {# Abteilungen}}",
+          "link": "Unten bearbeiten"
+        },
+        "member": {
+          "title": "Mitglied",
+          "description": "Arbeitet an Tickets in den eigenen Abteilungen und den Projekten, zu denen die Person gehört.",
+          "link": "In Personen ansehen"
+        }
+      },
+      "departmentAdmins": {
+        "title": "Abteilungsadmins",
+        "note": "Jede Abteilung braucht mindestens einen Admin",
+        "columns": {
+          "department": "Abteilung",
+          "admins": "Admins",
+          "members": "Mitglieder"
+        },
+        "noAdmins": "Noch kein Admin",
+        "edit": "Bearbeiten",
+        "editNamed": "Admins von {name} bearbeiten"
+      },
+      "matrix": {
+        "title": "Was jede Rolle tun kann",
+        "note": "Fest im MVP · eigene Rollen später",
+        "columns": {
+          "permission": "Berechtigung",
+          "orgAdmin": "Org-Admin",
+          "departmentAdmin": "Abteilungsadmin",
+          "member": "Mitglied"
+        }
       },
       "areas": {
         "issues": "Tickets",
+        "projects": "Projekte",
         "knowledge": "Wissen",
-        "configuration": "Konfiguration",
+        "configuration": "Abteilungskonfiguration",
         "organization": "Organisation"
       },
       "permissions": {
         "workOnIssues": "Tickets sehen und bearbeiten",
-        "acceptAiProposals": "KI-Vorschläge aus einer Quelle annehmen",
-        "shareIssues": "Ein Ticket teilen oder Personen zu einem Projekt hinzufügen",
+        "seeProjectIssues": "Projekttickets sehen",
+        "shareIssues": "Ein Ticket mit allen in der Organisation teilen",
+        "closeIssues": "Ein Ticket schließen oder nicht mehr teilen",
         "deleteIssues": "Ein Ticket löschen",
+        "acceptAiProposals": "KI-Vorschläge aus einer Quelle annehmen",
+        "createProjects": "Ein Projekt erstellen",
+        "manageProjectMembers": "Projektmitglieder hinzufügen oder entfernen",
         "writeDrafts": "Entwürfe schreiben",
         "publishArticles": "Einen Artikel veröffentlichen oder öffentlich machen",
         "configureDepartments": "Status, Tickettypen, Felder, öffentliche Seite",
+        "sharedViews": "Geteilte gespeicherte Ansichten",
         "addDepartmentMembers": "Personen zu einer Abteilung hinzufügen",
-        "manageDepartments": "Abteilungen erstellen und archivieren",
-        "invitePeople": "Personen einladen und Org-Rollen ändern",
-        "manageSettings": "Sicherheit, KI und Daten, Kanäle",
-        "seeAuditLog": "Das Audit-Log sehen",
-        "billing": "Abrechnung und Organisation löschen"
+        "manageDepartments": "Abteilungen erstellen oder archivieren",
+        "invitePeople": "Personen einladen und Rollen ändern"
       },
       "access": {
         "all": "Alle",
         "yes": "Ja",
         "no": "Nein",
         "ownDepartment": "Eigene Abteilung",
-        "ownDepartments": "Eigene Abteilungen"
+        "ownDepartments": "Eigene Abteilungen",
+        "projectsTheyAreIn": "Eigene Projekte",
+        "yesAsLeadDepartment": "Ja, als federführende Abteilung",
+        "leadDepartment": "Federführende Abteilung"
+      },
+      "cellLabel": "{permission}: {role}",
+      "comingSoon": "Das Speichern der Rollenberechtigungen kommt bald.",
+      "save": "Änderungen speichern",
+      "addOrgAdmin": {
+        "title": "Org-Admin hinzufügen",
+        "description": "Die Person erhält volle Kontrolle über die Organisation, jede Abteilung und die Abrechnung.",
+        "person": "Person",
+        "placeholder": "Person auswählen",
+        "noCandidates": "Alle aktiven Personen sind bereits Org-Admins.",
+        "confirm": "Zum Org-Admin machen",
+        "error": "Die Rolle konnte nicht geändert werden. Versuche es erneut.",
+        "success": "{name} ist jetzt Org-Admin."
       }
     },
     "departments": {
@@ -2474,6 +2550,21 @@
     "status": {
       "published": "Veröffentlicht",
       "draft": "Entwurf"
+    }
+  },
+  "roleChanges": {
+    "title": "Was sich ändert",
+    "nothingChanges": "Noch keine Änderungen.",
+    "changes": {
+      "becomesOrgAdmin": "Erhält volle Kontrolle über die Organisation, jede Abteilung und die Abrechnung",
+      "losesOrgAdmin": "Verliert die volle Kontrolle über die Organisation: Rechte kommen aus den eigenen Abteilungen",
+      "configures": "Konfiguriert Status, Typen, Felder und öffentliche Seite in {name}",
+      "deletesPublishes": "Kann Tickets löschen und Artikel veröffentlichen in {name}",
+      "managesPeople": "Fügt Personen zu {name} hinzu und verwaltet deren Projekte",
+      "losesAdmin": "Konfiguriert und verwaltet {name} nicht mehr",
+      "joins": "Sieht und bearbeitet Tickets in {name}",
+      "noChange": "Keine Änderung in {name}",
+      "leaves": "Verlässt {name}"
     }
   }
 }

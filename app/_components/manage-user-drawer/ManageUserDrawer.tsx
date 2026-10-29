@@ -9,6 +9,7 @@ import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
 import { Drawer } from "@/app/_components/dialog/Drawer"
 import { Select } from "@/app/_components/input/Select"
+import { RoleChanges } from "@/app/_components/role-changes/RoleChanges"
 import { UserAccessSummary, type UserAccessItem } from "@/app/_components/user-access-summary/UserAccessSummary"
 import { MOCK_SHARED_ISSUES_COUNT, mockDepartmentIssues, mockUserProjects } from "@/app/_lib/issues/user-access-mock"
 import type { OrganizationUserPublicSchema } from "@/sdk/api"
@@ -291,6 +292,13 @@ export const ManageUserDrawer = ({
               />
             )}
           </section>
+
+          <RoleChanges
+            savedRole={user.role}
+            role={role}
+            savedMemberships={user.departments}
+            memberships={memberships}
+          />
 
           <UserAccessSummary title={t("sees.title", { name: user.name })} items={accessItems} />
 

@@ -48,7 +48,7 @@ const ROW_COLORS = [
   { dot: "bg-amber-600", stroke: "stroke-amber-600" },
 ]
 const OTHER_COLOR = { dot: "bg-zinc-400 dark:bg-zinc-500", stroke: "stroke-zinc-400 dark:stroke-zinc-500" }
-const rowColor = (index: number) => ROW_COLORS[index] ?? OTHER_COLOR
+export const rowColor = (index: number) => ROW_COLORS[index] ?? OTHER_COLOR
 // name · open or closed · people · to close
 const GRID = "grid grid-cols-[minmax(0,1fr)_5rem_3.5rem_4rem] items-center gap-x-3"
 const NUMBER = "text-right text-sm tabular-nums"

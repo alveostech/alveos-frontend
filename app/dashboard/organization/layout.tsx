@@ -3,12 +3,14 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ArrowUpRight, Globe } from "lucide-react"
-import { useFormatter, useTranslations } from "next-intl"
+import { ArrowUpRight, Globe, History } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useSession } from "@/app/_providers/session-provider"
 import { ORGANIZATION_SPACE_PARAM } from "@/app/_lib/knowledge/spaces"
+import { Avatar } from "@/app/_components/avatar/Avatar"
+import { Button } from "@/app/_components/button/Button"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
-import { ORGANIZATION_TABS, type OrganizationTab } from "./_tabs/tab-items"
+import { ORGANIZATION_TABS } from "./_tabs/tab-items"
 import { OrganizationSummaryProvider } from "./_summary/summary-context"
 import { useSummaryCounts } from "./_summary/use-summary-counts"
 
@@ -16,7 +18,7 @@ const OrganizationLayout = ({
   children,
 }: LayoutProps<"/dashboard/organization">) => {
   const t = useTranslations("organization")
-  const format = useFormatter()
+  const tRoles = useTranslations("organization.roles")
   const { loading, memberships, activeOrganizationId } = useSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -41,15 +43,28 @@ const OrganizationLayout = ({
     return null
   }
 
-  // Each tab shows the count of what it lists; no count until the summary has loaded.
-  const tabCounts: Partial<Record<OrganizationTab["labelKey"], number>> = summary
-    ? { users: summary.users, departments: summary.departments }
-    : {}
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  const activeTab = ORGANIZATION_TABS.find((tab) => isActive(tab.href))
+  const organizationName = activeMembership?.organization.name ?? ""
 
   return (
     <DashboardPage
-      title={t("title")}
-      headerActions={
+      title={
+        <span className="flex items-center gap-2.5">
+          <Avatar name={organizationName} size="lg" decorative />
+          {organizationName}
+        </span>
+      }
+      breadcrumbItems={activeTab && [
+        { href: ORGANIZATION_TABS[0].href, label: t("title") },
+        { href: activeTab.href, label: t(`tabs.${activeTab.labelKey}`) },
+      ]}
+      headerActions={activeTab?.labelKey === "roles" ? (
+        // no role history in the API yet
+        <Button variant="secondary" size="sm" icon={History} disabled title={tRoles("history.comingSoon")}>
+          {tRoles("history.label")}
+        </Button>
+      ) : (
         <Link
           href={`/dashboard/knowledge-base?space=${ORGANIZATION_SPACE_PARAM}`}
           title={t("contextLink.hint")}
@@ -59,13 +74,11 @@ const OrganizationLayout = ({
           {t("contextLink.label")}
           <ArrowUpRight size={14} className="text-zinc-400" aria-hidden="true" />
         </Link>
-      }
+      )}
       headerBottom={
         <nav className="mt-4 -mb-px flex gap-1">
           {ORGANIZATION_TABS.map((tab) => {
-            const active =
-              pathname === tab.href || pathname.startsWith(`${tab.href}/`)
-            const count = tabCounts[tab.labelKey]
+            const active = tab === activeTab
             return (
               <Link
                 key={tab.href}
@@ -78,11 +91,6 @@ const OrganizationLayout = ({
                 }`}
               >
                 {t(`tabs.${tab.labelKey}`)}
-                {count !== undefined && (
-                  <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
-                    {format.number(count)}
-                  </span>
-                )}
               </Link>
             )
           })}
