@@ -191,13 +191,6 @@ const load = async(departmentId: number) => {
 }
 
 /**
- * A department's custom fields, without loading its types — for the issue side, which still
- * runs on mock data. Mock until the API has custom field endpoints.
- */
-export const useDepartmentCustomFields = (departmentId: number) =>
-  useSyncExternalStore(subscribe, () => read(departmentId).fields, () => LOADING.fields)
-
-/**
  * A department's issue types (archived ones too, from the API) and custom fields (mock), with
  * the edits its admins can make. Type saves resolve to whether they worked; a refused one
  * reloads the types from the API.
@@ -206,7 +199,8 @@ export const useDepartmentIssueTypes = (departmentId: number) => {
   const entry = useSyncExternalStore(subscribe, () => read(departmentId), () => LOADING)
 
   useEffect(() => {
-    if (!entries.has(departmentId)) {
+    // 0 stands for "no department" (e.g. issues across departments): nothing to load
+    if (departmentId > 0 && !entries.has(departmentId)) {
       void load(departmentId)
     }
   }, [departmentId])

@@ -69,7 +69,8 @@ export const useDepartmentStatuses = (departmentId: number) => {
   )
 
   useEffect(() => {
-    if (!entries.has(departmentId)) {
+    // 0 stands for "no department" (e.g. issues across departments): nothing to load
+    if (departmentId > 0 && !entries.has(departmentId)) {
       void load(departmentId)
     }
   }, [departmentId])

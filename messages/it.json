@@ -983,7 +983,9 @@
         "priority": "Priorità",
         "moveToProject": "Sposta nel progetto",
         "addLabel": "Aggiungi etichetta"
-      }
+      },
+      "loadError": "Non è stato possibile caricare le segnalazioni. Riprova.",
+      "moveError": "Non è stato possibile spostare la segnalazione. La bacheca è tornata a com’era salvata."
     }
   },
   "assistantPanel": {

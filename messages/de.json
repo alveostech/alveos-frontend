@@ -983,7 +983,9 @@
         "priority": "Priorität",
         "moveToProject": "In Projekt verschieben",
         "addLabel": "Label hinzufügen"
-      }
+      },
+      "loadError": "Die Probleme konnten nicht geladen werden. Versuch es noch einmal.",
+      "moveError": "Das Problem konnte nicht verschoben werden. Das Board ist wieder wie gespeichert."
     }
   },
   "assistantPanel": {

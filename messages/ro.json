@@ -983,7 +983,9 @@
         "priority": "Prioritate",
         "moveToProject": "Mută în proiect",
         "addLabel": "Adaugă etichetă"
-      }
+      },
+      "loadError": "Nu am putut încărca problemele. Încearcă din nou.",
+      "moveError": "Nu am putut muta problema. Board-ul a revenit la starea salvată."
     }
   },
   "assistantPanel": {
