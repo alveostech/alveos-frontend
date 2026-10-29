@@ -1174,6 +1174,39 @@
     "addCount": "{count, plural, one {Adaugă # membru} few {Adaugă # membri} other {Adaugă # de membri}}",
     "saveError": "Membrii nu au putut fi adăugați. Încearcă din nou."
   },
+  "addProjectMembersModal": {
+    "title": "Adaugă membri",
+    "description": "Alege persoane din orice departament. Vor vedea issue-urile acestui proiect.",
+    "people": "Persoane",
+    "peoplePlaceholder": "Caută după nume sau email…",
+    "peopleRequired": "Alege cel puțin o persoană sau un departament.",
+    "noCandidates": "Toată lumea din organizație este deja în acest proiect.",
+    "wholeDepartment": "Adaugă tot departamentul",
+    "wholeDepartmentHint": "O copie unică a persoanelor de azi. Cei care intră mai târziu nu sunt adăugați.",
+    "noDepartment": "Niciunul",
+    "departmentCount": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}} în afara proiectului",
+    "role": "Rol în proiect",
+    "cancel": "Anulează",
+    "add": "Adaugă membri",
+    "addCount": "{count, plural, one {Adaugă # membru} few {Adaugă # membri} other {Adaugă # de membri}}"
+  },
+  "projectAudience": {
+    "supervision": {
+      "title": "Supervizare",
+      "meta": "nu se gestionează aici",
+      "orgAdmins": "Admin organizație",
+      "departmentAdmins": "Admin departamente",
+      "note": "Văd fiecare issue și pot face ce face un Admin, chiar dacă îi elimini din membri. Schimbă adminii în <link>Organizație</link>."
+    },
+    "visible": {
+      "title": "Cine îl vede",
+      "meta": "pe departament",
+      "ofTotal": "{visible} din {total}",
+      "all": "toți {total}",
+      "none": "nimeni",
+      "note": "Ca să arăți un issue cuiva din afară, partajează acel issue. Persoana nu intră în proiect."
+    }
+  },
   "departmentMembersManager": {
     "admins": "Administratorii departamentului",
     "adminCount": "{count, plural, one {# administrator} few {# administratori} other {# de administratori}}",
@@ -1803,16 +1836,43 @@
       "settings": "Setări"
     },
     "adminBadge": "Admin",
-    "placeholders": {
-      "members": "Aici vor apărea membrii proiectului.",
-      "settings": "Aici vor apărea setările proiectului."
+    "archived": "Arhivat",
+    "restore": "Restaurează",
+    "archivedBanner": "Acest proiect este arhivat: e ascuns din bara laterală și din liste. Nu s-a șters nimic.",
+    "members": {
+      "columns": {
+        "department": "Departament",
+        "role": "Rol",
+        "issues": "Issue-uri deschise",
+        "late": "Întârziate"
+      },
+      "roles": {
+        "ADMIN": "Admin",
+        "MEMBER": "Member"
+      },
+      "searchPlaceholder": "Caută membri…",
+      "addMembers": "Adaugă membri",
+      "empty": "Încă niciun membru.",
+      "noMatch": "Niciun membru nu se potrivește căutării.",
+      "actions": {
+        "label": "Acțiuni pentru {name}",
+        "makeAdmin": "Fă admin",
+        "makeMember": "Fă member",
+        "remove": "Elimină din proiect"
+      },
+      "removeModal": {
+        "title": "Elimini pe {name} din {project}?",
+        "body": "Rămâne în departamentul său și păstrează issue-urile atribuite. Îl poți adăuga din nou oricând.",
+        "confirm": "Elimină"
+      },
+      "noneLate": "Niciunul întârziat"
     },
     "about": {
       "title": "Despre",
       "dates": "Perioadă",
       "lead": "Coordonator",
       "departments": "Departamente",
-      "until": "Până pe {date}"
+      "from": "Din {date}"
     },
     "progress": {
       "title": "Progres",
@@ -1853,6 +1913,156 @@
         "department": "După departament"
       },
       "singleDepartmentNote": "Toate problemele sunt din {department}, așa că board-ul folosește statusurile lui"
+    },
+    "settings": {
+      "nav": {
+        "label": "Setările proiectului",
+        "general": "General",
+        "access": "Membri și acces",
+        "knowledge": "Cunoștințe",
+        "archive": "Arhivă"
+      },
+      "general": {
+        "title": "General",
+        "subtitle": "nume, descriere și date",
+        "project": "Proiect",
+        "name": "Nume",
+        "nameDescription": "Apare în bara laterală, pe issue-uri și în căutare.",
+        "nameRequired": "Introdu un nume.",
+        "description": "Descriere",
+        "descriptionHint": "Unul sau două rânduri. Alveos o folosește ca să găsească issue-urile care țin de aici.",
+        "dates": "Date",
+        "datesDescription": "Data de final e opțională. Issue-urile întârziate se raportează la ea.",
+        "start": "Data de început",
+        "end": "Data de final",
+        "startRequired": "Alege o dată de început.",
+        "endBeforeStart": "Finalul nu poate fi înainte de început.",
+        "leadDepartment": "Departament lead",
+        "leadDepartmentDescription": "Decide ce admini de departament văd proiectul.",
+        "discard": "Renunță",
+        "save": "Salvează modificările",
+        "saved": "Salvat"
+      },
+      "access": {
+        "title": "Membri și acces",
+        "subtitle": "persoanele sunt în fila Membri",
+        "audience": {
+          "title": "Cine vede acest proiect",
+          "members": "{count, plural, one {membru} few {membri} other {de membri}} din {departments, plural, one {# departament} few {# departamente} other {# de departamente}}",
+          "leadAdmins": "{count, plural, one {admin} few {admini} other {de admini}} {department}, moșteniți",
+          "orgAdmins": "{count, plural, one {admin} few {admini} other {de admini}} ai organizației, moșteniți",
+          "hiddenInLead": "{count, plural, one {persoană} few {persoane} other {de persoane}} din {department} care nu îl văd"
+        },
+        "manageMembers": {
+          "label": "Gestionarea membrilor",
+          "description": "Cine poate adăuga și elimina persoane și schimba roluri.",
+          "options": {
+            "admins": "Admin",
+            "members": "Member"
+          }
+        },
+        "defaultRole": {
+          "label": "Rolul implicit pentru membrii noi",
+          "description": "Admin gestionează, ca un admin de departament · Member editează issue-uri.",
+          "options": {
+            "ADMIN": "Admin",
+            "MEMBER": "Member"
+          }
+        },
+        "wholeDepartment": {
+          "label": "„Adaugă tot departamentul”",
+          "description": "O copie unică a persoanelor dintr-un departament de azi. Cei care intră mai târziu nu sunt adăugați."
+        },
+        "sharing": {
+          "title": "Partajarea issue-urilor din acest proiect",
+          "shareIssues": {
+            "label": "Partajează un singur issue în afara proiectului",
+            "description": "Persoana vede doar acel issue. Nu intră în proiect.",
+            "options": {
+              "admins": "Admin",
+              "members": "Member",
+              "everyone": "Toți"
+            }
+          },
+          "showProjectName": {
+            "label": "Arată numele proiectului celor cu un issue partajat",
+            "on": "Activat: văd în ce proiect este issue-ul.",
+            "off": "Dezactivat: văd issue-ul fără să știe în ce proiect este."
+          }
+        }
+      },
+      "knowledge": {
+        "title": "Cunoștințe",
+        "subtitle": "articole și proceduri pe care echipa le folosește aici",
+        "linked": {
+          "title": "Cunoștințe legate",
+          "link": "Leagă un articol",
+          "empty": "Încă niciun articol legat.",
+          "unlink": "Dezleagă {title}"
+        },
+        "suggestions": {
+          "title": "Alveos sugerează",
+          "period": "din ultimele 30 de zile",
+          "draft": "<strong>{topic}</strong> · {count, plural, one {# issue închis} few {# issue-uri închise} other {# de issue-uri închise}} la fel, încă niciun articol",
+          "link": "<strong>{topic}</strong> · articolul există în {department}, nelegat",
+          "draftAction": "Scrie o ciornă",
+          "linkAction": "Leagă"
+        },
+        "visibility": {
+          "title": "Vizibilitate",
+          "archivedArticles": {
+            "label": "Articole scrise în proiect",
+            "description": "Unde ajung când proiectul este arhivat.",
+            "options": {
+              "leadDepartment": "Mută în departamentul lead ({department})",
+              "keepArchived": "Rămân arhivate cu proiectul"
+            }
+          },
+          "otherDepartments": {
+            "label": "Membrii văd articolele legate din alte departamente",
+            "description": "Doar cele legate, doar în citire."
+          }
+        }
+      },
+      "archive": {
+        "title": "Arhivă",
+        "subtitle": "arhivează, nu șterge niciodată",
+        "close": {
+          "title": "Închide proiectul",
+          "complete": {
+            "label": "Marchează ca finalizat",
+            "description": "Rămâne în listă cu un badge Done. Membrii își păstrează accesul.",
+            "done": "Finalizat: e în listă cu un badge Done.",
+            "action": "Finalizează…",
+            "reopen": "Redeschide"
+          },
+          "archive": {
+            "label": "Arhivează",
+            "description": "Îl ascunde din bara laterală și din liste. Nu se șterge nimic.",
+            "done": "Arhivat. Adminii organizației îl pot restaura timp de {days} de zile.",
+            "action": "Arhivează…",
+            "restore": "Restaurează"
+          }
+        },
+        "impact": {
+          "title": "Ce se întâmplă când arhivezi {project}",
+          "issues": "<strong>{count, plural, one {# issue se întoarce} few {# issue-uri se întorc} other {# de issue-uri se întorc}}</strong> în departamentul lor: {split}. Istoricul rămâne.",
+          "departmentCount": "{count} {department}",
+          "open": "<strong>{count, plural, one {# issue deschis rămâne deschis} few {# issue-uri deschise rămân deschise} other {# de issue-uri deschise rămân deschise}}</strong>. Fiecare departament le vede din nou pe propriul board.",
+          "members": "Membrii pierd accesul la proiect.",
+          "membersOthers": "Membrii pierd accesul la proiect. Persoanele din {departments} păstrează issue-urile atribuite lor.",
+          "articleMoves": "<strong>{title}</strong>{draft, select, true { (ciornă)} other {}} se mută în {department}, departamentul lead.",
+          "articleStays": "<strong>{title}</strong>{draft, select, true { (ciornă)} other {}} rămâne arhivat cu proiectul.",
+          "restore": "Adminii organizației pot restaura proiectul timp de {days} de zile, inclusiv membrii.",
+          "cancel": "Anulează",
+          "confirm": "Arhivează {project}"
+        },
+        "completeModal": {
+          "title": "Marchezi {project} ca finalizat?",
+          "body": "Rămâne în listă cu un badge Done, iar membrii își păstrează accesul. Îl poți redeschide mai târziu.",
+          "confirm": "Marchează ca finalizat"
+        }
+      }
     }
   },
   "issueLayoutSwitch": {
@@ -2166,6 +2376,29 @@
       "feature": "Funcționalitate",
       "task": "Sarcină",
       "request": "Cerere"
+    }
+  },
+  "shareButton": {
+    "share": "Distribuie",
+    "linkCopied": "Link copiat"
+  },
+  "linkArticleModal": {
+    "title": "Leagă un articol",
+    "description": "Articole și proceduri din orice departament. Membrii proiectului le pot citi pe cele pe care le legi.",
+    "searchLabel": "Caută articole",
+    "searchPlaceholder": "Caută după titlu…",
+    "link": "Leagă",
+    "empty": "Toate articolele sunt deja legate.",
+    "noMatch": "Niciun articol nu se potrivește căutării."
+  },
+  "linkedArticle": {
+    "kinds": {
+      "article": "Articol",
+      "procedure": "Procedură"
+    },
+    "status": {
+      "published": "Publicat",
+      "draft": "Ciornă"
     }
   }
 }

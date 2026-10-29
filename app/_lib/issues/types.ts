@@ -1,6 +1,6 @@
 // Issue domain types, modelled on the design decisions document. Enums come from the
 // generated SDK; the API has no issue endpoints yet, so the rest stands in for them until then.
-import type { IssueStatusSchema, IssueTypeSchema } from "@/sdk/api"
+import type { IssueStatusSchema, IssueTypeSchema, UserPublicSchema } from "@/sdk/api"
 
 /** Fixed system field, never customised: SLA and sorting depend on it. */
 export const ISSUE_PRIORITIES = ["URGENT", "HIGH", "MEDIUM", "LOW"] as const satisfies (keyof IssueTypeSchema["slaTargets"])[]
@@ -87,24 +87,85 @@ export type Project = {
   leadDepartment: { id: number, name: string }
 }
 
+/** Whether a project is going on, done (still listed, members keep access) or archived (hidden, restorable). */
+export type ProjectStatus = "active" | "completed" | "archived"
+
 /** How a project is doing: late work, steady progress, no recent activity, or no issues yet. */
 export type ProjectHealth = "atRisk" | "onTrack" | "quiet" | "empty"
 
 /** A project as the projects list shows it: what it is, who is in it, how far along it is. */
 export type ProjectSummary = Project & {
+  status: ProjectStatus
   description: string
+  /** Local calendar date the project was created, YYYY-MM-DD. */
+  createdAt: string
+  /** Local calendar date, YYYY-MM-DD; none means it starts on the day it was created. */
+  startDate: string | null
   /** Local calendar date, YYYY-MM-DD. */
   endDate: string | null
   /** The departments its issues come from, lead first. */
   departments: { id: number, name: string }[]
   issueCounts: Record<IssueStatusKind, number>
-  members: { id: number, name: string }[]
+  members: ProjectMember[]
   health: ProjectHealth
   /** The assistant's one-line note on what needs attention, if anything. */
   insight: string | null
+  access: ProjectAccess
+  knowledge: ProjectKnowledge
 }
 
-type DepartmentRef = { id: number, name: string }
+/** Someone in the organisation, as the project mocks know them, until the API has projects. */
+export type MockPerson = {
+  id: number
+  name: string
+  email: string
+  avatarColor: UserPublicSchema["avatarColor"]
+  /** The department they belong to. */
+  department: DepartmentRef
+  blocked: boolean
+  /** False while they haven't finished their account from the invite link. */
+  accountCompleted: boolean
+  /** Admin of the organisation: sees every project. */
+  orgAdmin?: boolean
+  /** Admin of their department: sees the projects their department leads. */
+  departmentAdmin?: boolean
+}
+
+/** Someone in a project, with their role in it. */
+export type ProjectMember = MockPerson & {
+  role: ProjectRole
+  /** Local calendar date they joined the project, YYYY-MM-DD. */
+  joinedAt: string
+  /** The project's issues assigned to them, by status kind. */
+  issues: Record<IssueStatusKind, number>
+  /** How many of those are past due. */
+  late: number
+}
+
+/** Who can manage a project's members: its admins only, or every member. */
+export const PROJECT_MEMBER_MANAGERS = ["admins", "members"] as const
+export type ProjectMemberManagers = (typeof PROJECT_MEMBER_MANAGERS)[number]
+
+/** Admin manages the project, like a department admin; Member edits issues. */
+export const PROJECT_ROLES = ["ADMIN", "MEMBER"] as const
+export type ProjectRole = (typeof PROJECT_ROLES)[number]
+
+/** Who can share a single issue of the project with someone outside it. */
+export const PROJECT_ISSUE_SHARERS = ["admins", "members", "everyone"] as const
+export type ProjectIssueSharers = (typeof PROJECT_ISSUE_SHARERS)[number]
+
+/** Who sees a project and how its members and issues are shared. */
+export type ProjectAccess = {
+  manageMembers: ProjectMemberManagers
+  defaultRole: ProjectRole
+  /** Whether "Add whole department" is offered when adding members. */
+  wholeDepartment: boolean
+  shareIssues: ProjectIssueSharers
+  /** Whether someone with a shared issue sees which project it's in. */
+  showProjectName: boolean
+}
+
+export type DepartmentRef = { id: number, name: string }
 
 /** Something late in a project: one of its issues, or a checklist item inside one. */
 export type ProjectOverdueItem =
@@ -124,22 +185,47 @@ export type ProjectActivity = {
   | { kind: "memberAdded", member: string, department: string }
 )
 
-/** A knowledge article linked to a project. */
+/** A knowledge article, as a project links it. */
 export type LinkedArticle = {
   id: number
   title: string
   status: "published" | "draft"
+  kind: "article" | "procedure"
+  /** The department whose knowledge base holds it. */
+  department: DepartmentRef
+  /** A short note after the department, e.g. who it's for. */
+  note: string | null
+  /** Written inside the project: where it goes when the project is archived is a project setting. */
+  writtenInProject?: boolean
+}
+
+/** Something the assistant noticed about the project's knowledge, from recent issues. */
+export type KnowledgeSuggestion = { id: number, topic: string } & (
+  /** Issues closed the same way with no article about it. */
+  | { kind: "draft", closedIssues: number }
+  /** An article that exists in another department but isn't linked. */
+  | { kind: "link", article: LinkedArticle }
+)
+
+/** Where articles written inside the project go when it's archived. */
+export const PROJECT_ARTICLE_DESTINATIONS = ["leadDepartment", "keepArchived"] as const
+export type ProjectArticleDestination = (typeof PROJECT_ARTICLE_DESTINATIONS)[number]
+
+/** The knowledge a project uses: linked articles, the assistant's suggestions and who sees them. */
+export type ProjectKnowledge = {
+  articles: LinkedArticle[]
+  suggestions: KnowledgeSuggestion[]
+  archivedArticles: ProjectArticleDestination
+  /** Whether members can read linked articles from departments they aren't in. */
+  membersSeeOtherDepartments: boolean
 }
 
 /** What a project's Overview tab shows beyond its summary. */
 export type ProjectOverview = {
-  /** Local calendar date, YYYY-MM-DD. */
-  startDate: string | null
   /** Issue counts per department the project's issues come from. */
   progress: { department: DepartmentRef, counts: Record<IssueStatusKind, number> }[]
   overdue: ProjectOverdueItem[]
   activity: ProjectActivity[]
-  articles: LinkedArticle[]
 }
 
 /** How issues from several departments are grouped: by status kind, or one row per department. */

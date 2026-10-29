@@ -15,6 +15,7 @@ import {
   MoreHorizontal,
   Pencil,
   Plus,
+  X,
 } from "lucide-react"
 import { Button } from "@/app/_components/button/Button"
 import { DateInput } from "@/app/_components/input/DateInput"
@@ -41,6 +42,15 @@ import { RichTextInput } from "@/app/_components/rich-text-input/RichTextInput"
 import { OrganizationSwitcher } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { WelcomeBanner } from "@/app/_components/welcome-banner/WelcomeBanner"
+import { CountTile } from "@/app/_components/count-tile/CountTile"
+import { LinkArticleModal } from "@/app/_components/link-article-modal/LinkArticleModal"
+import { LinkedArticleRow } from "@/app/_components/linked-article-row/LinkedArticleRow"
+import { MOCK_ARTICLES } from "@/app/_lib/issues/knowledge-mock"
+import { ConsequenceCard } from "@/app/_components/consequence-card/ConsequenceCard"
+import { AddProjectMembersModal } from "@/app/_components/add-project-members-modal/AddProjectMembersModal"
+import { MOCK_PEOPLE, mockProjectAudience } from "@/app/_lib/issues/people-mock"
+import { SupervisionCard, WhoSeesItCard } from "@/app/_components/project-audience/ProjectAudienceCards"
+import { DepartmentChip } from "@/app/_components/department-chip/DepartmentChip"
 import { StatCard } from "@/app/_components/stat-card/StatCard"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { Chip } from "@/app/_components/chip/Chip"
@@ -54,6 +64,7 @@ import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor
 import { TreeView } from "@/app/_components/tree-view/TreeView"
 import { Menu } from "@/app/_components/menu/Menu"
 import { Avatar, AvatarStack } from "@/app/_components/avatar/Avatar"
+import { ShareButton } from "@/app/_components/share-button/ShareButton"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
 
 const GALLERY_ORGANIZATIONS = [
@@ -167,6 +178,8 @@ export const UIKitGallery = () => {
   const [modal, setModal] = useState<{ open: boolean, size: ModalSize }>({ open: false, size: "md" })
   const [drawer, setDrawer] = useState<{ open: boolean, size: DrawerSize }>({ open: false, size: "md" })
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [linkArticleOpen, setLinkArticleOpen] = useState(false)
+  const [addProjectMembersOpen, setAddProjectMembersOpen] = useState(false)
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
   const [switchOn, setSwitchOn] = useState(true)
   const [galleryEmails, setGalleryEmails] = useState(["ada@example.com", "grace@other.example", "not-an-email"])
@@ -225,6 +238,11 @@ export const UIKitGallery = () => {
           <Button variant="primary" square icon={Check} size="sm" />
           <Button variant="secondary" square icon={Check} size="md" />
           <Button variant="ghost" square icon={Trash2} size="lg" />
+        </div>
+
+        <SubHeading>Share (copies the page link)</SubHeading>
+        <div className="flex flex-wrap items-end gap-4">
+          <ShareButton href="/ui-kit" />
         </div>
       </Section>
 
@@ -711,6 +729,12 @@ export const UIKitGallery = () => {
           <Chip tone="accent">Enterprise</Chip>
           <Chip tone="solid">New</Chip>
         </div>
+        <SubHeading>Department chip</SubHeading>
+        <div className="flex flex-wrap items-center gap-3">
+          <DepartmentChip department={{ id: 1, name: "Support" }} />
+          <DepartmentChip department={{ id: 2, name: "Development" }} />
+          <DepartmentChip department={{ id: 3, name: "Operations" }} />
+        </div>
       </Section>
 
       <Section title="Status dot">
@@ -738,6 +762,73 @@ export const UIKitGallery = () => {
           />
           <StatCard label="Awaiting reply" value={0} loading />
         </div>
+      </Section>
+
+      <Section title="Count tile">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <CountTile value={8} label="members from 3 departments" />
+          <CountTile value={2} label="Support admins, inherited" />
+          <CountTile value={2} label="org admins, inherited" />
+          <CountTile value={12} label="Support people who can't see it" />
+        </div>
+      </Section>
+
+      <Section title="Linked article row">
+        <ul className="divide-y divide-black/8 dark:divide-white/[.145]">
+          {MOCK_ARTICLES.slice(0, 3).map((article) => (
+            <li key={article.id}>
+              <LinkedArticleRow article={article} action={<Button variant="ghost" size="sm" square icon={X} aria-label="Unlink" />} />
+            </li>
+          ))}
+        </ul>
+        <SubHeading>Link article modal</SubHeading>
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="secondary" icon={Plus} onClick={() => setLinkArticleOpen(true)}>Link article</Button>
+        </div>
+        <LinkArticleModal
+          open={linkArticleOpen}
+          onClose={() => setLinkArticleOpen(false)}
+          articles={MOCK_ARTICLES}
+          onLink={() => setLinkArticleOpen(false)}
+        />
+      </Section>
+
+      <Section title="Add project members modal">
+        <div className="flex flex-wrap items-end gap-4">
+          <Button variant="secondary" icon={Plus} onClick={() => setAddProjectMembersOpen(true)}>Add members</Button>
+        </div>
+        <AddProjectMembersModal
+          open={addProjectMembersOpen}
+          onClose={() => setAddProjectMembersOpen(false)}
+          candidates={MOCK_PEOPLE}
+          departments={[...new Map(MOCK_PEOPLE.map(({ department }) => [department.id, department])).values()]}
+          defaultRole="MEMBER"
+          onAdd={() => setAddProjectMembersOpen(false)}
+        />
+      </Section>
+
+      <Section title="Project audience cards">
+        <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+          <SupervisionCard audience={mockProjectAudience([], 1)} />
+          <WhoSeesItCard audience={mockProjectAudience([], 1)} />
+        </div>
+      </Section>
+
+      <Section title="Consequence card">
+        <ConsequenceCard
+          title="What happens when you archive X200 rollout"
+          items={[
+            { id: "issues", tone: "kept", content: "36 issues go back to their home department. Their history stays." },
+            { id: "open", tone: "lost", content: "12 open issues stay open." },
+            { id: "restore", tone: "kept", content: "Org admins can restore the project for 90 days." },
+          ]}
+          footer={
+            <>
+              <Button variant="secondary" size="sm">Cancel</Button>
+              <Button variant="danger" size="sm">Archive X200 rollout</Button>
+            </>
+          }
+        />
       </Section>
 
       <Section title="Record panel">

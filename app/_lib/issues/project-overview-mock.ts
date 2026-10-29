@@ -17,7 +17,6 @@ const dayFromToday = (offset: number) => {
 const timeAgo = (ms: number) => new Date(Date.now() - ms).toISOString()
 
 const x200Overview = (): ProjectOverview => ({
-  startDate: "2026-09-01",
   progress: [
     { department: SUPPORT, counts: { OPEN: 4, WAITING: 1, DONE: 9 } },
     { department: DEVELOPMENT, counts: { OPEN: 4, WAITING: 1, DONE: 8 } },
@@ -33,10 +32,6 @@ const x200Overview = (): ProjectOverview => ({
     { id: 2, actor: "Jane Cooper", at: timeAgo(3 * HOUR), kind: "changesAccepted", count: 4, sourceTitle: "Call with the customer" },
     { id: 3, actor: "Tom Keller", at: timeAgo(DAY), kind: "movedIntoProject", issueTitle: "Order replacement gaskets for Q4" },
     { id: 4, actor: "Jane Cooper", at: timeAgo(2 * DAY), kind: "memberAdded", member: "Andrea Pozzi", department: "Operations" },
-  ],
-  articles: [
-    { id: 1, title: "X200 descaling procedure", status: "published" },
-    { id: 2, title: "Firmware update guide", status: "draft" },
   ],
 })
 
@@ -55,7 +50,6 @@ export const mockProjectOverview = (project: ProjectSummary): ProjectOverview =>
   project.id === X200_ROLLOUT.id
     ? x200Overview()
     : {
-        startDate: null,
         progress: splitCounts(project),
         overdue: [],
         activity: [
@@ -68,5 +62,4 @@ export const mockProjectOverview = (project: ProjectSummary): ProjectOverview =>
             department: project.leadDepartment.name,
           },
         ],
-        articles: [],
       }

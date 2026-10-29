@@ -1174,6 +1174,39 @@
     "addCount": "{count, plural, one {Add # member} other {Add # members}}",
     "saveError": "Couldn't add the members. Try again."
   },
+  "addProjectMembersModal": {
+    "title": "Add members",
+    "description": "Pick people from any department. They'll see this project's issues.",
+    "people": "People",
+    "peoplePlaceholder": "Search by name or email…",
+    "peopleRequired": "Pick at least one person or a department.",
+    "noCandidates": "Everyone in the organization is already in this project.",
+    "wholeDepartment": "Add whole department",
+    "wholeDepartmentHint": "A one-time copy of the people in it today. People who join later are not added.",
+    "noDepartment": "None",
+    "departmentCount": "{count, plural, one {# person} other {# people}} not in the project",
+    "role": "Role in the project",
+    "cancel": "Cancel",
+    "add": "Add members",
+    "addCount": "{count, plural, one {Add # member} other {Add # members}}"
+  },
+  "projectAudience": {
+    "supervision": {
+      "title": "Supervision",
+      "meta": "not managed here",
+      "orgAdmins": "Organisation Admin",
+      "departmentAdmins": "Departments Admin",
+      "note": "They see every issue and can do what an Admin does, even if you remove them from members. Change admins in <link>Organisation</link>."
+    },
+    "visible": {
+      "title": "Who can see it",
+      "meta": "by department",
+      "ofTotal": "{visible} of {total}",
+      "all": "all {total}",
+      "none": "none",
+      "note": "To show one issue to someone outside, share that issue. They don't join the project."
+    }
+  },
   "departmentMembersManager": {
     "admins": "Department admins",
     "adminCount": "{count, plural, one {# admin} other {# admins}}",
@@ -1803,16 +1836,43 @@
       "settings": "Settings"
     },
     "adminBadge": "Admin",
-    "placeholders": {
-      "members": "The project's members will show here.",
-      "settings": "The project's settings will show here."
+    "archived": "Archived",
+    "restore": "Restore",
+    "archivedBanner": "This project is archived: it's hidden from the sidebar and lists. Nothing was deleted.",
+    "members": {
+      "columns": {
+        "department": "Department",
+        "role": "Role",
+        "issues": "Open issues",
+        "late": "Late"
+      },
+      "roles": {
+        "ADMIN": "Admin",
+        "MEMBER": "Member"
+      },
+      "searchPlaceholder": "Search members…",
+      "addMembers": "Add members",
+      "empty": "No members yet.",
+      "noMatch": "No members match your search.",
+      "actions": {
+        "label": "Actions for {name}",
+        "makeAdmin": "Make admin",
+        "makeMember": "Make member",
+        "remove": "Remove from project"
+      },
+      "removeModal": {
+        "title": "Remove {name} from {project}?",
+        "body": "They stay in their department and keep the issues assigned to them. You can add them back at any time.",
+        "confirm": "Remove"
+      },
+      "noneLate": "None late"
     },
     "about": {
       "title": "About",
       "dates": "Dates",
       "lead": "Lead",
       "departments": "Departments",
-      "until": "Until {date}"
+      "from": "From {date}"
     },
     "progress": {
       "title": "Progress",
@@ -1853,6 +1913,156 @@
         "department": "By department"
       },
       "singleDepartmentNote": "All issues are from {department}, so the board uses its statuses"
+    },
+    "settings": {
+      "nav": {
+        "label": "Project settings",
+        "general": "General",
+        "access": "Members and access",
+        "knowledge": "Knowledge",
+        "archive": "Archive"
+      },
+      "general": {
+        "title": "General",
+        "subtitle": "name, description and dates",
+        "project": "Project",
+        "name": "Name",
+        "nameDescription": "Shown in the sidebar, on issues and in search.",
+        "nameRequired": "Enter a name.",
+        "description": "Description",
+        "descriptionHint": "One or two lines. Alveos uses it to find issues that belong here.",
+        "dates": "Dates",
+        "datesDescription": "End date is optional. Overdue issues count against it.",
+        "start": "Start date",
+        "end": "End date",
+        "startRequired": "Pick a start date.",
+        "endBeforeStart": "The end can't be before the start.",
+        "leadDepartment": "Lead department",
+        "leadDepartmentDescription": "Decides which department admins see the project.",
+        "discard": "Discard",
+        "save": "Save changes",
+        "saved": "Saved"
+      },
+      "access": {
+        "title": "Members and access",
+        "subtitle": "the people themselves are in the Members tab",
+        "audience": {
+          "title": "Who sees this project",
+          "members": "{count, plural, one {member} other {members}} from {departments, plural, one {# department} other {# departments}}",
+          "leadAdmins": "{department} {count, plural, one {admin} other {admins}}, inherited",
+          "orgAdmins": "org {count, plural, one {admin} other {admins}}, inherited",
+          "hiddenInLead": "{department} {count, plural, one {person who can't see it} other {people who can't see it}}"
+        },
+        "manageMembers": {
+          "label": "Manage members",
+          "description": "Who can add and remove people and change roles.",
+          "options": {
+            "admins": "Admin",
+            "members": "Member"
+          }
+        },
+        "defaultRole": {
+          "label": "Default role for new members",
+          "description": "Admin manages, like a department admin · Member edits issues.",
+          "options": {
+            "ADMIN": "Admin",
+            "MEMBER": "Member"
+          }
+        },
+        "wholeDepartment": {
+          "label": "\"Add whole department\"",
+          "description": "A one-time copy of the people in a department today. People who join later are not added."
+        },
+        "sharing": {
+          "title": "Sharing issues from this project",
+          "shareIssues": {
+            "label": "Share a single issue outside the project",
+            "description": "The person sees only that issue. They don't join the project.",
+            "options": {
+              "admins": "Admin",
+              "members": "Member",
+              "everyone": "All"
+            }
+          },
+          "showProjectName": {
+            "label": "Show the project name to people with a shared issue",
+            "on": "On: they see which project the issue is in.",
+            "off": "Off: they see the issue without knowing which project it's in."
+          }
+        }
+      },
+      "knowledge": {
+        "title": "Knowledge",
+        "subtitle": "articles and procedures the team uses here",
+        "linked": {
+          "title": "Linked knowledge",
+          "link": "Link article",
+          "empty": "No linked articles yet.",
+          "unlink": "Unlink {title}"
+        },
+        "suggestions": {
+          "title": "Alveos suggests",
+          "period": "from the last 30 days",
+          "draft": "<strong>{topic}</strong> · {count, plural, one {# closed issue} other {# closed issues}} solved the same way, no article yet",
+          "link": "<strong>{topic}</strong> · article exists in {department}, not linked",
+          "draftAction": "Draft article",
+          "linkAction": "Link"
+        },
+        "visibility": {
+          "title": "Visibility",
+          "archivedArticles": {
+            "label": "Articles written inside the project",
+            "description": "Where they live when the project is archived.",
+            "options": {
+              "leadDepartment": "Move to the lead department ({department})",
+              "keepArchived": "Keep them archived with the project"
+            }
+          },
+          "otherDepartments": {
+            "label": "Members can see linked articles from other departments",
+            "description": "Only the linked ones, read-only."
+          }
+        }
+      },
+      "archive": {
+        "title": "Archive",
+        "subtitle": "archive, never delete",
+        "close": {
+          "title": "Close the project",
+          "complete": {
+            "label": "Mark as completed",
+            "description": "Keeps it in the list with a Done badge. Members keep access.",
+            "done": "Completed: it's in the list with a Done badge.",
+            "action": "Complete…",
+            "reopen": "Reopen"
+          },
+          "archive": {
+            "label": "Archive",
+            "description": "Hides it from the sidebar and lists. Nothing is deleted.",
+            "done": "Archived. Org admins can restore it for {days} days.",
+            "action": "Archive…",
+            "restore": "Restore"
+          }
+        },
+        "impact": {
+          "title": "What happens when you archive {project}",
+          "issues": "<strong>{count, plural, one {# issue} other {# issues}}</strong> go back to their home department: {split}. Their history stays.",
+          "departmentCount": "{count} {department}",
+          "open": "<strong>{count, plural, one {# open issue} other {# open issues}}</strong> stay open. Each department sees them again in its own board.",
+          "members": "Members lose project access.",
+          "membersOthers": "Members lose project access. People from {departments} keep the issues assigned to them.",
+          "articleMoves": "<strong>{title}</strong>{draft, select, true { (draft)} other {}} moves to {department}, the lead department.",
+          "articleStays": "<strong>{title}</strong>{draft, select, true { (draft)} other {}} stays archived with the project.",
+          "restore": "Org admins can restore the project for {days} days, members included.",
+          "cancel": "Cancel",
+          "confirm": "Archive {project}"
+        },
+        "completeModal": {
+          "title": "Mark {project} as completed?",
+          "body": "It stays in the list with a Done badge, and members keep access. You can reopen it later.",
+          "confirm": "Mark as completed"
+        }
+      }
     }
   },
   "issueLayoutSwitch": {
@@ -2166,6 +2376,29 @@
       "feature": "Feature",
       "task": "Task",
       "request": "Request"
+    }
+  },
+  "shareButton": {
+    "share": "Share",
+    "linkCopied": "Link copied"
+  },
+  "linkArticleModal": {
+    "title": "Link article",
+    "description": "Articles and procedures from any department. Project members can read the ones you link.",
+    "searchLabel": "Search articles",
+    "searchPlaceholder": "Search by title…",
+    "link": "Link",
+    "empty": "Every article is already linked.",
+    "noMatch": "No articles match your search."
+  },
+  "linkedArticle": {
+    "kinds": {
+      "article": "Article",
+      "procedure": "Procedure"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
     }
   }
 }

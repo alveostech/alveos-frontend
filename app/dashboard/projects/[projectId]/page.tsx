@@ -14,7 +14,7 @@ import { useProject } from "./project-context"
 
 // The Overview tab, the project's default page. The layout has already loaded the project.
 const ProjectOverviewPage = () => {
-  const project = useProject()
+  const { project } = useProject()
   const { data, loading } = useProjectOverview(project)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
@@ -26,13 +26,13 @@ const ProjectOverviewPage = () => {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <div className="flex min-w-0 flex-col gap-4">
-        <AboutSection project={project} startDate={data.startDate} />
+        <AboutSection project={project} />
         <ProgressSection progress={data.progress} />
         <OverdueSection items={data.overdue} today={data.today} onOpenIssue={openIssue} />
       </div>
       <div className="flex min-w-0 flex-col gap-4">
         <ActivitySection activity={data.activity} now={data.now} />
-        <KnowledgeSection articles={data.articles} />
+        <KnowledgeSection articles={project.knowledge.articles} />
       </div>
       <UrlIssueDrawer />
     </div>

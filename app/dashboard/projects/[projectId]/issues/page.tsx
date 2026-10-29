@@ -19,7 +19,7 @@ import { useProject } from "../project-context"
 const ProjectIssuesPage = () => {
   const t = useTranslations("project.issues")
   const tFilters = useTranslations("issueFilters")
-  const project = useProject()
+  const { project } = useProject()
   const [{ layout, group }, setQueryState] = useProjectIssuesQueryState()
   const { data, loading } = useProjectIssues(project)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
