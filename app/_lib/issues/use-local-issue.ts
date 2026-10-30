@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
+import client from "@/sdk/client"
+import { notifyIssuesChanged } from "./issue-events"
 import { mockSourceReview } from "./source-review-mock"
 import type {
   ChangeDecision,
@@ -39,18 +41,40 @@ type LocalIssueState = {
   drafts: Record<number, ChangeDecision[]>
 }
 
+/** The `updateIssue` fields for an edit; `null` for what the API doesn't save yet (custom fields, phase 5). */
+const toUpdateBody = (change: IssueEdit) => {
+  switch (change.kind) {
+    case "status":
+      return { statusId: change.status.id }
+    case "priority":
+      return { priority: change.priority }
+    case "assignee":
+      return { assigneeId: change.assignee?.id ?? null }
+    case "due":
+      return { due: change.due }
+    case "labels":
+      return { labels: change.labels }
+    case "field":
+      return null
+  }
+}
+
 /**
  * A local copy of an issue that the page or drawer changes: messages sent,
  * checklist edits, attached sources, and the changes applied from a source's
  * review. Starts over when another issue comes in (e.g. the drawer shows
- * another one). Nothing is saved until the API has issue endpoints.
+ * another one). For a `live` issue (from the API) property edits are saved;
+ * everything else stays local until the API has it.
  */
-export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Issue) => {
+export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Issue, live = false) => {
   const { user } = useSession()
   const actor = user?.name ?? ""
   const [state, setState] = useState<LocalIssueState | null>(initialIssue && { issue: initialIssue, drafts: {} })
+  /** The API refused the last property edit, which was put back. */
+  const [editFailed, setEditFailed] = useState(false)
   if (initialIssue && state?.issue.id !== initialIssue.id) {
     setState({ issue: initialIssue, drafts: {} })
+    setEditFailed(false)
   }
 
   const update = (change: (current: LocalIssueState) => LocalIssueState) =>
@@ -159,9 +183,9 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
       }
     })
 
-  /** Changes one property by hand and logs it; a value that doesn't change does nothing. */
-  const edit = (change: IssueEdit) =>
-    updateIssue((issue) => {
+  /** The issue with one property changed by hand and logged; the same issue when the value doesn't change. */
+  const withEdit = (change: IssueEdit) =>
+    ((issue: IssueDetail): IssueDetail => {
       const base = { id: nextId(issue.conversation), at: new Date().toISOString(), actor }
       let next: IssueDetail
       let entry: IssueConversationEntry
@@ -213,6 +237,42 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
       }
       return { ...next, conversation: [...issue.conversation, entry] }
     })
+
+  /** Saves an edit already shown; if the API refuses it, the issue goes back to `before`. */
+  const save = async(before: IssueDetail, change: IssueEdit) => {
+    const body = toUpdateBody(change)
+    if (!body) {
+      return
+    }
+    try {
+      const { status } = await client.issues.updateIssue({ handler: { targetIssueId: before.id }, issueId: before.id, ...body })
+      if (status === 200) {
+        notifyIssuesChanged()
+        return
+      }
+    } catch {
+      // handled below, like a refusal
+    }
+    update((current) => (current.issue.id === before.id ? { ...current, issue: before } : current))
+    setEditFailed(true)
+  }
+
+  /** Changes one property by hand and logs it, saving it for a live issue; a value that doesn't change does nothing. */
+  const edit = (change: IssueEdit) => {
+    const before = state?.issue
+    if (!before) {
+      return
+    }
+    const next = withEdit(change)(before)
+    if (next === before) {
+      return
+    }
+    setEditFailed(false)
+    updateIssue(() => next)
+    if (live) {
+      void save(before, change)
+    }
+  }
 
   const saveDraft = (sourceId: number, decisions: ChangeDecision[]) =>
     update((current) => ({ ...current, drafts: { ...current.drafts, [sourceId]: decisions } }))
@@ -289,6 +349,7 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     /** `null` until an issue comes in. */
     issue: (state?.issue ?? initialIssue) as Issue,
     drafts: state?.drafts ?? {},
+    editFailed,
     send,
     editChecklist,
     edit,

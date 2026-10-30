@@ -19,12 +19,12 @@ type IssueQuickViewPanelProps = {
 /**
  * The issue drawer's content as a panel in the page, e.g. the right side of a
  * split view: header with the issue's actions, scrolling body, composer at the
- * bottom. Its changes stay local. ⌘/Ctrl + Enter opens the full page in a new tab.
+ * bottom. Property edits are saved, the rest stays local. ⌘/Ctrl + Enter opens the full page in a new tab.
  */
 export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickViewPanelProps) => {
   const { data, loading } = useIssueDetail(issueId)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  const local = useLocalIssue(data?.issue ?? null)
+  const local = useLocalIssue(data?.issue ?? null, data?.live)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
 
@@ -68,6 +68,7 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
           onAttach={local.attach}
           onOpenSource={sourceReview.openReview}
           highlightEntryId={highlightEntryId}
+          editFailed={local.editFailed}
         />
       </div>
       <footer className="shrink-0 border-t border-black/8 px-5 py-3 dark:border-white/[.145]">

@@ -2338,6 +2338,7 @@
     "confirmDelete": "Elimina"
   },
   "issueDetail": {
+    "editError": "Non è stato possibile salvare la modifica. La segnalazione è tornata a quanto salvato.",
     "visibility": {
       "banner": "<b>{count, plural, one {# persona} other {# persone}} fuori da {department}</b> {count, plural, one {può} other {possono}} vedere questa segnalazione: {who}. Possono leggere le note interne.",
       "projectMembers": "{count, plural, one {# membro} other {# membri}} di {project}",

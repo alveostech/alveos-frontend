@@ -24,8 +24,8 @@ type IssueDrawerProps = {
 
 /**
  * An issue at a glance, over the board or list it was opened from. Opens once
- * its data is loaded, and keeps showing it while it slides out. Its changes
- * (messages, checklist, sources and their reviews) stay local.
+ * its data is loaded, and keeps showing it while it slides out. Property edits
+ * are saved; messages, checklist, sources and their reviews stay local.
  * ⌘/Ctrl + Enter opens the full page in a new tab.
  */
 export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled, onIssueChange }: IssueDrawerProps) => {
@@ -38,7 +38,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
 
   const open = issueId !== null && data !== null
   // Lives here rather than in the body: the composer is in the drawer's footer.
-  const local = useLocalIssue(shown?.issue ?? null)
+  const local = useLocalIssue(shown?.issue ?? null, shown?.live)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
 
@@ -104,6 +104,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
               onChecklistEdit={local.editChecklist}
               onAttach={local.attach}
               onOpenSource={sourceReview.openReview}
+              editFailed={local.editFailed}
             />
           )}
         </div>

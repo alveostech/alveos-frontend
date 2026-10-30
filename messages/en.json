@@ -2338,6 +2338,7 @@
     "confirmDelete": "Delete"
   },
   "issueDetail": {
+    "editError": "Couldn’t save that change. The issue is back to what’s saved.",
     "visibility": {
       "banner": "<b>{count, plural, one {# person} other {# people}} outside {department}</b> can see this issue: {who}. They can read internal notes.",
       "projectMembers": "{count} {project} {count, plural, one {member} other {members}}",

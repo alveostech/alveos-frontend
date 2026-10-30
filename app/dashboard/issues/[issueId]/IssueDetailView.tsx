@@ -1,6 +1,7 @@
 "use client"
 
 import { useFormatter, useTranslations } from "next-intl"
+import { Callout } from "@/app/_components/callout/Callout"
 import { IssueChecklist } from "@/app/_components/issue-detail/IssueChecklist"
 import { IssueChips } from "@/app/_components/issue-detail/IssueChips"
 import { IssueComposer } from "@/app/_components/issue-detail/IssueComposer"
@@ -17,12 +18,12 @@ import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 const CARD_CLASSES = "flex min-w-0 flex-col rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
 
 // The body of an issue's page, once loaded: what it is, its work, its
-// conversation, and its properties on the side. Every change stays local.
+// conversation, and its properties on the side. Property edits are saved, the rest stays local.
 export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
   const t = useTranslations("issueDetail")
   const format = useFormatter()
   const { now, today } = data
-  const local = useLocalIssue(data.issue)
+  const local = useLocalIssue(data.issue, data.live)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
   const doneItems = issue.checklistItems.filter((item) => item.doneAt !== null).length
@@ -40,6 +41,7 @@ export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
       </div>
 
       <IssueVisibilityNote issue={issue} />
+      {local.editFailed && <Callout tone="warning">{t("editError")}</Callout>}
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-4">

@@ -2338,6 +2338,7 @@
     "confirmDelete": "Șterge"
   },
   "issueDetail": {
+    "editError": "Modificarea nu a putut fi salvată. Problema a revenit la ce era salvat.",
     "visibility": {
       "banner": "<b>{count, plural, one {# persoană} few {# persoane} other {# de persoane}} din afara {department}</b> {count, plural, one {poate} other {pot}} vedea această problemă: {who}. Pot citi notele interne.",
       "projectMembers": "{count, plural, one {# membru} few {# membri} other {# de membri}} din {project}",

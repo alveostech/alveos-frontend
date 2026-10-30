@@ -2338,6 +2338,7 @@
     "confirmDelete": "Löschen"
   },
   "issueDetail": {
+    "editError": "Die Änderung konnte nicht gespeichert werden. Das Problem zeigt wieder den gespeicherten Stand.",
     "visibility": {
       "banner": "<b>{count, plural, one {# Person} other {# Personen}} außerhalb von {department}</b> {count, plural, one {kann} other {können}} dieses Problem sehen: {who}. Sie können interne Notizen lesen.",
       "projectMembers": "{count, plural, one {# Mitglied} other {# Mitglieder}} von {project}",
