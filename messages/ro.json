@@ -2430,6 +2430,9 @@
         "field": "{name} la {value}",
         "fieldsSet": "{actor} a setat {fields}",
         "shared": "{actor} a partajat această problemă cu {person} ({department})",
+        "sharedWith": "{actor} a partajat acest tichet cu {person}",
+        "unshared": "{actor} a oprit partajarea acestui tichet cu {person}",
+        "departmentChanged": "{actor} a mutat acest tichet din {from} în {to}",
         "movedIntoProject": "{actor} a mutat această problemă în {project}",
         "statusChanged": "{actor} a schimbat statusul în {status}",
         "assigneeChanged": "{actor} a asignat această problemă lui {assignee}",
@@ -2528,7 +2531,8 @@
       "copyLink": "Copiază linkul",
       "linkCopied": "Link copiat",
       "allFields": "Toate câmpurile și detaliile SLA"
-    }
+    },
+    "moveToDepartment": "Mută în alt departament"
   },
   "sourceReview": {
     "title": "Revizuiește modificările din „{source}”",
@@ -2684,6 +2688,32 @@
       "joins": "Vede și lucrează la tichetele din {name}",
       "noChange": "Nicio schimbare în {name}",
       "leaves": "Părăsește {name}"
+    }
+  },
+  "shareIssueModal": {
+    "title": "Partajează acest tichet",
+    "description": "Persoanele din afara departamentului îl pot citi și comenta, inclusiv notele interne. Văd doar acest tichet.",
+    "addPerson": "Adaugă pe cineva",
+    "choosePerson": "Alege o persoană",
+    "nobody": "Nu este partajat cu nimeni.",
+    "remove": "Oprește partajarea cu {name}",
+    "error": "Nu am putut salva. Încearcă din nou."
+  },
+  "moveIssueModal": {
+    "title": "Mută în alt departament",
+    "description": "Alege unde merge acest tichet și ce tip devine acolo.",
+    "department": "Departament",
+    "chooseDepartment": "Alege un departament",
+    "type": "Tip",
+    "chooseType": "Alege un tip",
+    "confirm": "Mută tichetul",
+    "noTargets": "Nu există alt departament în care să-l muți.",
+    "error": "Nu am putut muta tichetul. Încearcă din nou.",
+    "effects": {
+      "access": "Acest departament pierde accesul, dacă nu îl partajează cineva înapoi.",
+      "fields": "Valorile câmpurilor personalizate sunt șterse.",
+      "people": "Persoana alocată și responsabilii din checklist sunt eliminați dacă nu sunt în noul departament.",
+      "key": "Primește un număr nou acolo; linkurile continuă să funcționeze."
     }
   }
 }

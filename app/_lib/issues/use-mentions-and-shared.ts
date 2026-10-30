@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react"
 import client from "@/sdk/client"
-import type { IssueMentionSchema } from "@/sdk/api"
-import { MOCK_INBOX_ITEMS } from "./mentions-mock"
+import type { IssueMentionSchema, MySharedIssueSchema } from "@/sdk/api"
 import type { InboxItem } from "./types"
 
 // TODO: older mentions as the list scrolls; for now, the newest ones
@@ -27,15 +26,19 @@ const toInboxItem = (mention: IssueMentionSchema): InboxItem => ({
   excerpt: mention.message.excerpt,
 })
 
-// TODO(phase 6): issues shared with the user, once the API has sharing. Negative ids keep the
-// mock apart from the API's mentions.
-const MOCK_SHARED: InboxItem[] = MOCK_INBOX_ITEMS
-  .filter((item) => item.kind === "shared")
-  .map((item) => ({ ...item, id: -item.id }))
+// Shares and mentions are numbered apart: a share's id is negative, so it never matches a
+// mention's. There's no "read" for a share yet, so it never shows as unread.
+const toSharedItem = (share: MySharedIssueSchema): InboxItem => ({
+  id: -share.id,
+  kind: "shared",
+  issue: { id: share.issue.id, title: share.issue.title, department: share.issue.department },
+  actor: share.sharedBy?.name ?? "",
+  at: String(share.creationTimestamp),
+  read: true,
+})
 
 /**
- * What mentioned the user (from the API) or was shared with them (mock until phase 6), newest
- * first. `markRead` saves that the user opened some mentions; a failure only loses the save.
+ * What mentioned the user or was shared with them, newest first. `markRead` saves that the user opened some mentions; a failure only loses the save.
  */
 export const useMentionsAndShared = () => {
   const [data, setData] = useState<MentionsAndSharedData | null>(null)
@@ -44,18 +47,24 @@ export const useMentionsAndShared = () => {
   useEffect(() => {
     let cancelled = false
 
-    void client.issues.listMyMentions({ nItems: PAGE_SIZE })
-      .then(({ status, data: page }) => (status === 200 ? page.items.map(toInboxItem) : null))
+    void Promise.all([
+      client.issues.listMyMentions({ nItems: PAGE_SIZE }),
+      client.issues.listMySharedIssues({ nItems: PAGE_SIZE }),
+    ])
+      .then(([mentions, shared]) =>
+        mentions.status === 200 && shared.status === 200
+          ? [...mentions.data.items.map(toInboxItem), ...shared.data.items.map(toSharedItem)]
+          : null)
       .catch(() => null)
-      .then((mentions) => {
+      .then((loaded) => {
         if (cancelled) {
           return
         }
-        if (!mentions) {
+        if (!loaded) {
           setError(true)
           return
         }
-        const items = [...mentions, ...MOCK_SHARED].sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime())
+        const items = loaded.sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime())
         setData({ items, now: Date.now() })
       })
 

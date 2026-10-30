@@ -2429,6 +2429,9 @@
         "field": "{name} to {value}",
         "fieldsSet": "{actor} set {fields}",
         "shared": "{actor} shared this issue with {person} ({department})",
+        "sharedWith": "{actor} shared this issue with {person}",
+        "unshared": "{actor} stopped sharing this issue with {person}",
+        "departmentChanged": "{actor} moved this issue from {from} to {to}",
         "movedIntoProject": "{actor} moved this issue into {project}",
         "statusChanged": "{actor} changed the status to {status}",
         "assigneeChanged": "{actor} assigned this issue to {assignee}",
@@ -2528,7 +2531,8 @@
       "copyLink": "Copy link",
       "linkCopied": "Link copied",
       "allFields": "All fields and SLA details"
-    }
+    },
+    "moveToDepartment": "Move to another department"
   },
   "sourceReview": {
     "title": "Review changes from “{source}”",
@@ -2684,6 +2688,32 @@
       "joins": "Sees and works on issues in {name}",
       "noChange": "No change in {name}",
       "leaves": "Leaves {name}"
+    }
+  },
+  "shareIssueModal": {
+    "title": "Share this issue",
+    "description": "People outside the department can read it and comment, internal notes included. They see this issue only.",
+    "addPerson": "Add someone",
+    "choosePerson": "Choose a person",
+    "nobody": "It isn’t shared with anyone.",
+    "remove": "Stop sharing with {name}",
+    "error": "Couldn’t save that. Try again."
+  },
+  "moveIssueModal": {
+    "title": "Move to another department",
+    "description": "Pick where this issue goes and which type it becomes there.",
+    "department": "Department",
+    "chooseDepartment": "Choose a department",
+    "type": "Type",
+    "chooseType": "Choose a type",
+    "confirm": "Move issue",
+    "noTargets": "There’s no other department to move it to.",
+    "error": "Couldn’t move the issue. Try again.",
+    "effects": {
+      "access": "This department loses access, unless someone shares it back.",
+      "fields": "Its custom field values are deleted.",
+      "people": "The assignee and checklist owners are removed if they aren’t in the new department.",
+      "key": "It gets a new number there; links to it keep working."
     }
   }
 }

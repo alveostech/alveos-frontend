@@ -2430,6 +2430,9 @@
         "field": "{name} a {value}",
         "fieldsSet": "{actor} ha impostato {fields}",
         "shared": "{actor} ha condiviso questa segnalazione con {person} ({department})",
+        "sharedWith": "{actor} ha condiviso questa segnalazione con {person}",
+        "unshared": "{actor} ha smesso di condividere questa segnalazione con {person}",
+        "departmentChanged": "{actor} ha spostato questa segnalazione da {from} a {to}",
         "movedIntoProject": "{actor} ha spostato questa segnalazione in {project}",
         "statusChanged": "{actor} ha cambiato lo stato in {status}",
         "assigneeChanged": "{actor} ha assegnato questa segnalazione a {assignee}",
@@ -2528,7 +2531,8 @@
       "copyLink": "Copia link",
       "linkCopied": "Link copiato",
       "allFields": "Tutti i campi e i dettagli SLA"
-    }
+    },
+    "moveToDepartment": "Sposta in un altro dipartimento"
   },
   "sourceReview": {
     "title": "Rivedi le modifiche da “{source}”",
@@ -2684,6 +2688,32 @@
       "joins": "Vede e lavora sui ticket di {name}",
       "noChange": "Nessuna modifica in {name}",
       "leaves": "Esce da {name}"
+    }
+  },
+  "shareIssueModal": {
+    "title": "Condividi questa segnalazione",
+    "description": "Le persone fuori dal dipartimento possono leggerla e commentare, note interne comprese. Vedono solo questa segnalazione.",
+    "addPerson": "Aggiungi qualcuno",
+    "choosePerson": "Scegli una persona",
+    "nobody": "Non è condivisa con nessuno.",
+    "remove": "Smetti di condividere con {name}",
+    "error": "Non è stato possibile salvare. Riprova."
+  },
+  "moveIssueModal": {
+    "title": "Sposta in un altro dipartimento",
+    "description": "Scegli dove va questa segnalazione e che tipo diventa lì.",
+    "department": "Dipartimento",
+    "chooseDepartment": "Scegli un dipartimento",
+    "type": "Tipo",
+    "chooseType": "Scegli un tipo",
+    "confirm": "Sposta segnalazione",
+    "noTargets": "Non c’è un altro dipartimento in cui spostarla.",
+    "error": "Non è stato possibile spostare la segnalazione. Riprova.",
+    "effects": {
+      "access": "Questo dipartimento perde l’accesso, a meno che qualcuno non gliela ricondivida.",
+      "fields": "I valori dei campi personalizzati vengono eliminati.",
+      "people": "L’assegnatario e i responsabili della checklist vengono rimossi se non fanno parte del nuovo dipartimento.",
+      "key": "Lì riceve un nuovo numero; i link continuano a funzionare."
     }
   }
 }

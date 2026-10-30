@@ -61,7 +61,7 @@ export const missingValuesOf = (draft: IssueDraft, type: IssueTypeConfig, typeFi
 
 /**
  * The `createIssue` body for a draft. With no status the issue starts in the department's first
- * Open one. TODO(phase 6): the project.
+ * Open one. TODO: the project.
  */
 export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, typeFields: TypeField[], departmentId: number): CreateIssueBody => ({
   handler: { targetDepartmentId: departmentId },

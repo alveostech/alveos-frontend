@@ -28,7 +28,7 @@ type NewIssueModalProps = {
   departments: Ref[]
   /** Pre-filled from a department or project page. With a single type to pick, step 1 is skipped. */
   departmentId?: number
-  /** Pre-filled from a project page. TODO(phase 6): not sent until the API has projects. */
+  /** Pre-filled from a project page. TODO: not sent until the API has projects. */
   project?: Ref | null
 }
 

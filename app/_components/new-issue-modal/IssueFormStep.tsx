@@ -136,7 +136,7 @@ export const IssueFormStep = ({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <DateInput id="new-issue-due" label={tProperties("due")} value={draft.due} onChange={(due) => onChange({ due })} />
-        {/* TODO(phase 6): the project picker, with who will see the issue, once the API has projects */}
+        {/* TODO: the project picker, with who will see the issue, once the API has projects */}
         <MultiSelectSearchable
           id="new-issue-labels"
           label={tProperties("labels")}
