@@ -6,7 +6,8 @@ export type DepartmentTab = {
 }
 
 export const getDepartmentTabs = (departmentId: number): DepartmentTab[] => [
-  { labelKey: "issues", href: `/dashboard/departments/${departmentId}` },
+  { labelKey: "overview", href: `/dashboard/departments/${departmentId}` },
+  { labelKey: "issues", href: `/dashboard/departments/${departmentId}/issues` },
   { labelKey: "members", href: `/dashboard/departments/${departmentId}/members` },
   { labelKey: "knowledge", href: `/dashboard/departments/${departmentId}/knowledge` },
   { labelKey: "publicPage", href: `/dashboard/departments/${departmentId}/public-page` },

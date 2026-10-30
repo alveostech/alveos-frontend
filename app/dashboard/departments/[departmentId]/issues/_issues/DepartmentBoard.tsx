@@ -14,7 +14,7 @@ import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-st
 import { useBoardOrder } from "@/app/_lib/issues/use-board-order"
 import { useDepartmentIssues } from "@/app/_lib/issues/use-department-issues"
 import type { BoardIssue } from "@/app/_lib/issues/types"
-import { useDepartment } from "../department-context"
+import { useDepartment } from "../../department-context"
 
 // One column per department status, under a banner leading to the issues waiting in Needs triage.
 export const DepartmentBoard = () => {

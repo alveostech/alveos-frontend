@@ -3,6 +3,10 @@ import { Breadcrumb, BreadcrumbItem } from "@/app/_components/breadcrumb/Breadcr
 
 type DashboardPageProps = {
   title: ReactNode
+  /** Sizes the breadcrumb's first crumb as a page title, e.g. the area the page belongs to. */
+  breadcrumbLeadAsTitle?: boolean
+  /** Keeps the title for screen readers only, e.g. when a title-sized crumb already names the page. */
+  hideTitle?: boolean
   breadcrumbItems?: BreadcrumbItem[]
   /** Renders between the title and the actions, centred in the leftover header space — e.g. a global SearchBar. */
   headerCenter?: ReactNode
@@ -16,6 +20,8 @@ type DashboardPageProps = {
 
 export const DashboardPage = ({
   title,
+  breadcrumbLeadAsTitle = false,
+  hideTitle = false,
   breadcrumbItems,
   headerCenter,
   headerActions,
@@ -31,11 +37,11 @@ export const DashboardPage = ({
         }`}
       >
         <div className="mb-0.5 h-4">
-          {breadcrumbItems && <Breadcrumb items={breadcrumbItems} />}
+          {breadcrumbItems && <Breadcrumb items={breadcrumbItems} leadAsTitle={breadcrumbLeadAsTitle} />}
         </div>
         {/* Always reserves the header controls' height (h-8), so the title sits in the same spot on every page. */}
         <div className="flex min-h-8 items-center justify-between gap-4">
-          <h1 className="text-base font-semibold tracking-tight text-black dark:text-zinc-50">
+          <h1 className={hideTitle ? "sr-only" : "text-base font-semibold tracking-tight text-black dark:text-zinc-50"}>
             {title}
           </h1>
           {headerCenter && (
@@ -43,7 +49,8 @@ export const DashboardPage = ({
               <div className="w-full max-w-2xl">{headerCenter}</div>
             </div>
           )}
-          {headerActions && <div className="flex items-center gap-2">{headerActions}</div>}
+          {/* ml-auto keeps the actions on the right when the title is hidden. */}
+          {headerActions && <div className="ml-auto flex items-center gap-2">{headerActions}</div>}
         </div>
         {headerBottom}
       </header>

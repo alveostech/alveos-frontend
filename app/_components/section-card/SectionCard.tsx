@@ -9,6 +9,8 @@ const TITLE_TONE_CLASSES: Record<SectionCardTone, string> = {
 
 type SectionCardProps = {
   title: string
+  /** A small icon before the title, e.g. for an AI-found section. */
+  icon?: ReactNode
   /** A short fact next to the title, e.g. "36 issues · 58% done". */
   meta?: ReactNode
   /** A control on the right of the title row, e.g. a small secondary button. */
@@ -19,7 +21,7 @@ type SectionCardProps = {
 }
 
 /** A titled, bordered block of an overview page (e.g. About, Progress, Recent activity). */
-export const SectionCard = ({ title, meta, action, tone = "default", children }: SectionCardProps) => {
+export const SectionCard = ({ title, icon, meta, action, tone = "default", children }: SectionCardProps) => {
   const titleId = useId()
   return (
     <section
@@ -27,7 +29,8 @@ export const SectionCard = ({ title, meta, action, tone = "default", children }:
       className="flex min-w-0 flex-col gap-3 rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
     >
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <h2 id={titleId} className={`text-sm font-semibold ${TITLE_TONE_CLASSES[tone]}`}>
+        <h2 id={titleId} className={`flex items-center gap-1.5 text-sm font-semibold ${TITLE_TONE_CLASSES[tone]}`}>
+          {icon}
           {title}
         </h2>
         {meta && <span className="text-xs text-zinc-500 dark:text-zinc-400">{meta}</span>}

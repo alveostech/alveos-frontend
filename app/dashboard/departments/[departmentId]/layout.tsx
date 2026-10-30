@@ -7,13 +7,12 @@ import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
-import { useIssuesViewQueryState } from "@/app/_hooks/use-issues-view-query-state"
-import { MOCK_BOARD_STATUSES } from "@/app/_lib/issues/department-board-mock"
+import { MOCK_DEPARTMENT_OVERVIEW } from "@/app/_lib/issues/department-overview-mock"
+import { useDepartmentHealth } from "@/app/_lib/issues/use-department-health"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
-import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import type { DepartmentSchema } from "@/sdk/api"
 import type { OrganizationMembership } from "@/app/_types/session"
 import { DepartmentProvider } from "./department-context"
@@ -46,14 +45,13 @@ const DepartmentLayout = ({
   params,
 }: LayoutProps<"/dashboard/departments/[departmentId]">) => {
   const t = useTranslations("department")
-  const tTabs = useTranslations("organization.tabs")
+  const tDepartments = useTranslations("departments")
   const format = useFormatter()
   const { departmentId } = use(params)
   const targetDepartmentId = Number(departmentId)
   const router = useRouter()
   const pathname = usePathname()
   const { loading: sessionLoading, memberships } = useSession()
-  const [{ layout: issuesLayout }] = useIssuesViewQueryState()
 
   const [loadingDepartment, setLoadingDepartment] = useState(true)
   const [denied, setDenied] = useState(false)
@@ -62,6 +60,7 @@ const DepartmentLayout = ({
   const [memberCountKey, setMemberCountKey] = useState(0)
 
   const loading = loadingDepartment || sessionLoading
+  const health = useDepartmentHealth(targetDepartmentId)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   useEffect(() => {
@@ -147,33 +146,37 @@ const DepartmentLayout = ({
     return null
   }
 
-  // Department admins who aren't org admins can't open the Organization page, so the trail
-  // back to it only makes sense for org admins (a single crumb would link nowhere useful).
-  const breadcrumbItems = membership.role === "ADMIN"
-    ? [
-        { href: "/dashboard/organization/departments", label: tTabs("departments") },
-        { href: `/dashboard/departments/${department.id}`, label: department.name },
-      ]
-    : undefined
+  // Back to the departments list, which both org and department admins can open.
+  const breadcrumbItems = [
+    { href: "/dashboard/departments", label: tDepartments("title") },
+    { href: `/dashboard/departments/${department.id}`, label: department.name },
+  ]
 
   const tabs = getDepartmentTabs(department.id)
   // The issues board scrolls inside its columns, so that tab fills the viewport.
   const onIssuesTab = tabs.some((tab) => tab.labelKey === "issues" && tab.href === pathname)
+  const onOverviewTab = tabs.some((tab) => tab.labelKey === "overview" && tab.href === pathname)
 
   return (
-    // Shares "+ Filter"'s filters between the Issues tab and "Save view" in the header.
+    // Shares "+ Filter"'s filters between the Issues tab's filter bar and its "Save view".
     <IssueFiltersProvider>
       <DashboardPage
         title={department.name}
+        breadcrumbLeadAsTitle
+        hideTitle
         breadcrumbItems={breadcrumbItems}
         fillViewport={onIssuesTab}
-        headerActions={<NewIssueButton departmentId={department.id} />}
         headerBottom={
           <div className="mt-4 -mb-px flex items-center gap-4">
             <nav className="flex min-w-0 gap-1 overflow-x-auto">
               {tabs.map((tab) => {
                 const active = pathname === tab.href
-                const count = tab.labelKey === "members" ? memberCount : null
+                // Open issues, team members, knowledge articles (mock until the API can count them).
+                const count =
+                  tab.labelKey === "issues" ? health?.open ?? null
+                    : tab.labelKey === "members" ? memberCount
+                      : tab.labelKey === "knowledge" ? MOCK_DEPARTMENT_OVERVIEW.knowledgeArticles
+                        : null
                 return (
                   <Link
                     key={tab.href}
@@ -195,15 +198,10 @@ const DepartmentLayout = ({
                 )
               })}
             </nav>
-            {/* "Save view" for the Issues tab, on the right of the tabs. */}
-            {onIssuesTab && (
+            {/* "New issue" on the right of the tabs, on every tab but the Overview. */}
+            {!onOverviewTab && (
               <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">
-                <SaveViewButton
-                  layout={issuesLayout}
-                  // TODO(phase 2): the department's real statuses, once the board shows real issues
-                  columns={MOCK_BOARD_STATUSES.map((status) => ({ id: String(status.id), label: status.name }))}
-                  audience={{ kind: "department", name: department.name }}
-                />
+                <NewIssueButton departmentId={department.id} />
               </div>
             )}
           </div>

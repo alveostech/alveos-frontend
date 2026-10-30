@@ -1,11 +1,14 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import type { DepartmentSummarySchema } from "@/sdk/api"
+import { Button } from "@/app/_components/button/Button"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { DepartmentCard } from "@/app/_components/department-card/DepartmentCard"
+import { DepartmentCreateModal } from "@/app/_components/department-create-modal/DepartmentCreateModal"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
@@ -37,6 +40,7 @@ const departmentHref = (departmentId: number) => `/dashboard/departments/${depar
  */
 const DepartmentsPage = () => {
   const t = useTranslations("departments")
+  const tOrganization = useTranslations("organization.departments")
   const { isPinned, togglePin } = usePinnedViews()
   const { memberships, activeOrganizationId } = useSession()
   const myDepartments = useMyDepartments()
@@ -45,6 +49,11 @@ const DepartmentsPage = () => {
   const [organizationDepartments, setOrganizationDepartments] = useState<DepartmentSummarySchema[] | null>(null)
   const [error, setError] = useState(false)
   const [search, setSearch] = useState("")
+  const [createModalOpen, setCreateModalOpen] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
+  // Only org admins can create departments for now. TODO: extend to department admins once the
+  // org admin can grant them that right (no such permission exists in the API yet).
+  const canCreateDepartments = isOrganizationAdmin
   const loading = isOrganizationAdmin && organizationDepartments === null && !error
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
@@ -84,7 +93,7 @@ const DepartmentsPage = () => {
     return () => {
       cancelled = true
     }
-  }, [isOrganizationAdmin, activeOrganizationId])
+  }, [isOrganizationAdmin, activeOrganizationId, reloadKey])
 
   const departments: DepartmentItem[] = isOrganizationAdmin
     ? (organizationDepartments ?? []).map((department) => ({
@@ -139,7 +148,6 @@ const DepartmentsPage = () => {
                       name={department.name}
                       pinned={isPinned("departments", id)}
                       onToggle={() => togglePin("departments", id)}
-                      revealOnHover={false}
                     />
                   )
                 }
@@ -152,7 +160,12 @@ const DepartmentsPage = () => {
   }
 
   return (
-    <DashboardPage title={t("title")}>
+    <DashboardPage
+      title={t("title")}
+      breadcrumbLeadAsTitle
+      hideTitle
+      breadcrumbItems={[{ href: "/dashboard/departments", label: t("title") }]}
+    >
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <SearchBar
           id="departments-search"
@@ -163,8 +176,24 @@ const DepartmentsPage = () => {
           onChange={setSearch}
           className="w-72"
         />
+        {canCreateDepartments && (
+          <Button size="sm" icon={Plus} onClick={() => setCreateModalOpen(true)} className="ml-auto">
+            {tOrganization("newDepartment")}
+          </Button>
+        )}
       </div>
       {content()}
+      {canCreateDepartments && activeOrganizationId !== null && (
+        <DepartmentCreateModal
+          open={createModalOpen}
+          onClose={() => setCreateModalOpen(false)}
+          organizationId={activeOrganizationId}
+          onSaved={() => {
+            setCreateModalOpen(false)
+            setReloadKey((key) => key + 1)
+          }}
+        />
+      )}
     </DashboardPage>
   )
 }

@@ -732,7 +732,6 @@
       },
       "matrix": {
         "title": "Ce poate face fiecare rol",
-        "note": "Fixe în MVP · roluri personalizate mai târziu",
         "columns": {
           "permission": "Permisiune",
           "orgAdmin": "Admin org",
@@ -857,6 +856,7 @@
     },
     "actionError": "Ceva n-a mers. Încearcă din nou.",
     "tabs": {
+      "overview": "Prezentare",
       "issues": "Probleme",
       "members": "Echipă",
       "knowledge": "Cunoștințe",
@@ -1144,6 +1144,83 @@
         "priority": "Prioritate",
         "moveToProject": "Mută în proiect",
         "addLabel": "Adaugă etichetă"
+      }
+    },
+    "overview": {
+      "stats": {
+        "open": "Deschise",
+        "openSinceYesterday": "{count, plural, =0 {niciunul de ieri} other {+# de ieri}}",
+        "firstReply": "Primul răspuns la timp",
+        "percent": "{value}%",
+        "firstReplyNote": "țintă {target}% · {count} depășite",
+        "medianFix": "Timp median de rezolvare",
+        "duration": "{hours} h {minutes}",
+        "fixFaster": "−{minutes} min față de săptămâna trecută",
+        "fixSlower": "+{minutes} min față de săptămâna trecută"
+      },
+      "attention": {
+        "title": "De făcut azi",
+        "empty": "Nimic nu te așteaptă azi.",
+        "slaBreached": "SLA depășit {ago} · {name}",
+        "triage": "{count, plural, one {# cerere de triat} few {# cereri de triat} other {# de cereri de triat}}",
+        "drafts": "{count, plural, one {# răspuns în ciornă} few {# răspunsuri în ciornă} other {# de răspunsuri în ciornă}}",
+        "details": "Detalii",
+        "detailsFor": "Detalii: {title}",
+        "more": "+încă {count}"
+      },
+      "recurring": {
+        "title": "Probleme recurente",
+        "period": "săptămâna aceasta",
+        "empty": "Nicio problemă recurentă.",
+        "times": "{count}×",
+        "noArticle": "fără articol"
+      },
+      "status": {
+        "title": "Lucru pe stări",
+        "byType": "Pe tip",
+        "noTypes": "Încă niciun issue.",
+        "issues": "Issue-uri"
+      },
+      "sources": {
+        "title": "De unde vin cererile",
+        "period": "săptămâna aceasta",
+        "channels": {
+          "publicForm": "Formular public",
+          "email": "Email",
+          "calls": "Apeluri"
+        },
+        "inProjects": "În proiecte",
+        "noProjects": "În niciun proiect.",
+        "projectIssues": "{count, plural, =0 {0} one {# issue} few {# issue-uri} other {# de issue-uri}}"
+      },
+      "about": {
+        "title": "Despre",
+        "noDescription": "Încă nicio descriere.",
+        "members": "Membri",
+        "admins": "Admini",
+        "publicPage": "Pagina publică",
+        "noAdmins": "Încă niciunul",
+        "membersSince": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}} · din {date}",
+        "since": "Din {date}",
+        "statuses": "Stări",
+        "issueTypes": "Tipuri de issue",
+        "noTypes": "Încă niciunul",
+        "adminsMore": "{names} <more>+{count}</more>"
+      },
+      "team": {
+        "title": "Încărcarea echipei",
+        "open": "{count} deschise",
+        "late": "{count} întârziate",
+        "empty": "Niciun issue deschis atribuit."
+      },
+      "projects": {
+        "title": "Proiecte",
+        "empty": "Încă în niciun proiect.",
+        "seeAll": "Vezi toate"
+      },
+      "access": {
+        "title": "Acces",
+        "body": "Membrii și adminii organizației văd fiecare issue din {department}. Celelalte departamente văd doar ce partajezi."
       }
     }
   },

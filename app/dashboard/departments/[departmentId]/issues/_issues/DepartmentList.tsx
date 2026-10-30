@@ -8,7 +8,7 @@ import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { useDepartmentIssues } from "@/app/_lib/issues/use-department-issues"
-import { useDepartment } from "../department-context"
+import { useDepartment } from "../../department-context"
 
 // One group per department status, in board order. The bulk actions don't do anything yet.
 export const DepartmentList = () => {

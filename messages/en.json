@@ -732,7 +732,6 @@
       },
       "matrix": {
         "title": "What each role can do",
-        "note": "Fixed in the MVP · custom roles later",
         "columns": {
           "permission": "Permission",
           "orgAdmin": "Org admin",
@@ -857,6 +856,7 @@
     },
     "actionError": "Something went wrong. Try again.",
     "tabs": {
+      "overview": "Overview",
       "issues": "Issues",
       "members": "Team",
       "knowledge": "Knowledge",
@@ -1144,6 +1144,83 @@
         "priority": "Priority",
         "moveToProject": "Move to project",
         "addLabel": "Add label"
+      }
+    },
+    "overview": {
+      "stats": {
+        "open": "Open",
+        "openSinceYesterday": "{count, plural, =0 {none since yesterday} other {+# since yesterday}}",
+        "firstReply": "First reply on time",
+        "percent": "{value}%",
+        "firstReplyNote": "target {target}% · {count} breached",
+        "medianFix": "Median time to fix",
+        "duration": "{hours} h {minutes}",
+        "fixFaster": "−{minutes} min vs last week",
+        "fixSlower": "+{minutes} min vs last week"
+      },
+      "attention": {
+        "title": "Needs you today",
+        "empty": "Nothing needs you today.",
+        "slaBreached": "SLA breached {ago} · {name}",
+        "triage": "{count, plural, one {# request needs triage} other {# requests need triage}}",
+        "drafts": "{count, plural, one {# reply drafted} other {# replies drafted}}",
+        "details": "Details",
+        "detailsFor": "Details: {title}",
+        "more": "+{count} more"
+      },
+      "recurring": {
+        "title": "Recurring problems",
+        "period": "this week",
+        "empty": "No recurring problems.",
+        "times": "{count}×",
+        "noArticle": "no article"
+      },
+      "status": {
+        "title": "Work by status",
+        "byType": "By type",
+        "noTypes": "No issues yet.",
+        "issues": "Issues"
+      },
+      "sources": {
+        "title": "Where requests come from",
+        "period": "this week",
+        "channels": {
+          "publicForm": "Public form",
+          "email": "Email",
+          "calls": "Calls"
+        },
+        "inProjects": "In projects",
+        "noProjects": "Not in any project.",
+        "projectIssues": "{count, plural, =0 {0} one {# issue} other {# issues}}"
+      },
+      "about": {
+        "title": "About",
+        "noDescription": "No description yet.",
+        "members": "Members",
+        "admins": "Admins",
+        "publicPage": "Public page",
+        "noAdmins": "None yet",
+        "membersSince": "{count, plural, one {# person} other {# people}} · since {date}",
+        "since": "Since {date}",
+        "statuses": "Statuses",
+        "issueTypes": "Issue types",
+        "noTypes": "None yet",
+        "adminsMore": "{names} <more>+{count}</more>"
+      },
+      "team": {
+        "title": "Team load",
+        "open": "{count} open",
+        "late": "{count} late",
+        "empty": "No open issues assigned."
+      },
+      "projects": {
+        "title": "Projects",
+        "empty": "Not in any project yet.",
+        "seeAll": "See all"
+      },
+      "access": {
+        "title": "Access",
+        "body": "Members and org admins see every {department} issue. Other departments only see what you share."
       }
     }
   },

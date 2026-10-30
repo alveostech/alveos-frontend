@@ -241,7 +241,6 @@ export const AddFilterPopover = ({ id, groups, applied, onApply }: AddFilterPopo
         variant="secondary"
         size="sm"
         icon={Plus}
-        className="border-dashed"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}

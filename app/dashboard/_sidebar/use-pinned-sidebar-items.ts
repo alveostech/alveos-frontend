@@ -37,7 +37,7 @@ export const usePinnedSidebarItems = () => {
 
   // A department's views: every issue, plus the saved ones.
   const department = (departmentId: number): SidebarSubItem[] => {
-    const baseHref = `/dashboard/departments/${departmentId}`
+    const baseHref = `/dashboard/departments/${departmentId}/issues`
     const activeView = pathname === baseHref ? (searchParams.get("view") ?? ALL_ISSUES_VIEW) : null
 
     return pinnedIn(departmentPinScope(departmentId)).flatMap((viewId) => {
