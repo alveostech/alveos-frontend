@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "All issues board",
-      "listLabel": "All issues"
+      "listLabel": "All issues",
+      "loadError": "Couldn’t load the issues. Try again."
     },
     "triage": {
       "label": "Needs triage",
@@ -1900,7 +1901,10 @@
     "columns": "Columns",
     "groupStatus": "Group: Status",
     "sortDue": "Sort: Due date",
-    "department": "Department: {department}"
+    "department": "Department: {department}",
+    "assignee": "Assignee: {assignee}",
+    "type": "Type: {type}",
+    "priority": "Priority: {priority}"
   },
   "statusKind": {
     "OPEN": "Open",

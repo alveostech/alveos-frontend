@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "Board di tutte le segnalazioni",
-      "listLabel": "Tutte le segnalazioni"
+      "listLabel": "Tutte le segnalazioni",
+      "loadError": "Non è stato possibile caricare le segnalazioni. Riprova."
     },
     "triage": {
       "label": "Da smistare",
@@ -1900,7 +1901,10 @@
     "columns": "Colonne",
     "groupStatus": "Raggruppa: Stato",
     "sortDue": "Ordina: Scadenza",
-    "department": "Reparto: {department}"
+    "department": "Reparto: {department}",
+    "assignee": "Assegnatario: {assignee}",
+    "type": "Tipo: {type}",
+    "priority": "Priorità: {priority}"
   },
   "statusKind": {
     "OPEN": "Aperto",

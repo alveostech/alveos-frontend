@@ -25,6 +25,8 @@ type IssueFilterBarProps = {
   leading?: ReactNode
   /** Extra controls on the right, before "Save view" — e.g. a columns menu. */
   actions?: ReactNode
+  /** Off where the chips are all the page filters by: no "+ Filter" button. */
+  canAddFilter?: boolean
   /** Off where views can't be saved (e.g. triage): no "Save view" button. */
   canSaveView?: boolean
   /** Adds the department's custom fields to "+ Filter". */
@@ -35,9 +37,9 @@ type IssueFilterBarProps = {
  * The filter row above an issue list or board: one chip per filter, "+ Filter"
  * (which remembers what was applied, shared through `IssueFiltersProvider` when
  * the page has one), and "Save view" on the far right.
- * Nothing filters the issues yet, and the "Save view" dialog is still empty.
+ * The page applies the chips; the "Save view" dialog is still empty.
  */
-export const IssueFilterBar = ({ id, filters, leading, actions, canSaveView = true, department }: IssueFilterBarProps) => {
+export const IssueFilterBar = ({ id, filters, leading, actions, canAddFilter = true, canSaveView = true, department }: IssueFilterBarProps) => {
   const t = useTranslations("issueFilterBar")
   const fieldGroups = useIssueFilterFields(department)
   const { applied, apply } = useIssueFilters()
@@ -54,7 +56,7 @@ export const IssueFilterBar = ({ id, filters, leading, actions, canSaveView = tr
       {filters.map((filter) => (
         <FilterChip key={filter.id} id={`${id}-${filter.id}`} label={filter.label} items={filter.items} />
       ))}
-      <AddFilterPopover id={`${id}-add`} groups={fieldGroups} applied={applied} onApply={apply} />
+      {canAddFilter && <AddFilterPopover id={`${id}-add`} groups={fieldGroups} applied={applied} onApply={apply} />}
 
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {actions}

@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "Board aller Probleme",
-      "listLabel": "Alle Probleme"
+      "listLabel": "Alle Probleme",
+      "loadError": "Die Probleme konnten nicht geladen werden. Versuch es noch einmal."
     },
     "triage": {
       "label": "Zu sichten",
@@ -1900,7 +1901,10 @@
     "columns": "Spalten",
     "groupStatus": "Gruppieren: Status",
     "sortDue": "Sortieren: Fälligkeit",
-    "department": "Abteilung: {department}"
+    "department": "Abteilung: {department}",
+    "assignee": "Zuständig: {assignee}",
+    "type": "Typ: {type}",
+    "priority": "Priorität: {priority}"
   },
   "statusKind": {
     "OPEN": "Offen",

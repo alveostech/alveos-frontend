@@ -21,7 +21,7 @@ const uniqueByName = <T extends { name: string }>(items: T[]) =>
 /**
  * The fields "+ Filter" offers. With a department, its issues come from the API: the options are
  * its real people, types, statuses and labels, and only the fields the API filters by show.
- * Without one (issues across departments, still mock), every field with mock options, plus no
+ * Without one (a project's issues, still mock), every field with mock options, plus no
  * custom fields.
  */
 export const useIssueFilterFields = (department?: { id: number, name: string }): FilterFieldGroup[] => {
@@ -100,6 +100,6 @@ export const useIssueFilterFields = (department?: { id: number, name: string }):
     ]
   }
 
-  // Issues across departments are still mock: no custom fields there either
+  // A project's issues are still mock: no custom fields there either
   return groups
 }

@@ -14,11 +14,13 @@ import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-st
 import { fromDateKey, type MyWorkItem } from "@/app/_lib/issues/my-work"
 import type { ChecklistItem } from "@/app/_lib/issues/types"
 import { saveChecklistItemDone, useMyWork } from "@/app/_lib/issues/use-my-work"
+import { useMyWorkChips } from "./use-my-work-chips"
 
 export const MyWorkList = () => {
   const t = useTranslations("issues.myWork")
   const format = useFormatter()
-  const { groups, today, loading, error } = useMyWork()
+  const { workFilters } = useMyWorkChips()
+  const { groups, today, loading, error } = useMyWork(workFilters)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   // A ticked item stays on the list, struck through, until the next load: a misclick can be undone.
   const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())

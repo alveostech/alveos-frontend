@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "Board cu toate problemele",
-      "listLabel": "Toate problemele"
+      "listLabel": "Toate problemele",
+      "loadError": "Nu am putut încărca problemele. Încearcă din nou."
     },
     "triage": {
       "label": "De triat",
@@ -1900,7 +1901,10 @@
     "columns": "Coloane",
     "groupStatus": "Grupare: Status",
     "sortDue": "Sortare: Termen",
-    "department": "Departament: {department}"
+    "department": "Departament: {department}",
+    "assignee": "Responsabil: {assignee}",
+    "type": "Tip: {type}",
+    "priority": "Prioritate: {priority}"
   },
   "statusKind": {
     "OPEN": "Deschis",
