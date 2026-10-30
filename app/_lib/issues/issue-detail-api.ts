@@ -1,5 +1,5 @@
-import type { IssueDetailSchema, IssueMessageSchema } from "@/sdk/api"
-import type { IssueConversationEntry, IssueDetail, IssuePriority, IssueRequester } from "./types"
+import type { IssueChecklistItemSchema, IssueDetailSchema, IssueMessageSchema } from "@/sdk/api"
+import type { ChecklistItemChange, IssueChecklistEntry, IssueConversationEntry, IssueDetail, IssuePriority, IssueRequester } from "./types"
 import { toBoardIssue } from "./use-department-issues"
 
 type IssueEvent = IssueDetailSchema["events"][number]
@@ -22,6 +22,37 @@ export const toMessageEntry = (message: IssueMessageSchema, issueId: number): Is
   body: message.body,
   attachments: message.attachments.map(({ id, fileName, size }) => ({ id, issueId, fileName, size })),
 })
+
+/** An item from the API as an entry of its issue's checklist. */
+export const toChecklistEntry = (item: IssueChecklistItemSchema): IssueChecklistEntry => ({
+  id: item.id,
+  text: item.text,
+  assignee: item.assignee && { id: item.assignee.id, name: item.assignee.name },
+  due: item.due,
+  doneAt: item.doneAt as string | null,
+  reminder: item.reminder,
+})
+
+type ChecklistChangesPayload = { text?: string, assigneeId?: number | null, due?: string | null, reminder?: boolean }
+
+/** What a logged save changed on an item; only the fields it changed are in the payload. */
+const toChecklistChanges = (changes: ChecklistChangesPayload, people: IssueDetailSchema["refs"]["people"]) => {
+  const result: ChecklistItemChange[] = []
+  if (changes.text !== undefined) {
+    result.push({ kind: "text", text: changes.text })
+  }
+  if (changes.assigneeId !== undefined) {
+    const owner = people.find((person) => person.id === changes.assigneeId)
+    result.push({ kind: "owner", owner: owner?.name ?? null })
+  }
+  if (changes.due !== undefined) {
+    result.push({ kind: "due", due: changes.due })
+  }
+  if (changes.reminder !== undefined) {
+    result.push({ kind: "reminder", reminder: changes.reminder })
+  }
+  return result
+}
 
 /** One event of the API's activity log as a line of the conversation; `null` for a kind it doesn't know. */
 const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversationEntry | null => {
@@ -46,6 +77,15 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
       return { ...base, kind: "dueChanged", due: (payload.to as string | null) ?? null }
     case "LABELS_CHANGED":
       return { ...base, kind: "labelsChanged", labels: (payload.to as string[] | undefined) ?? [] }
+    case "CHECKLIST_ITEM_ADDED":
+      return { ...base, kind: "checklistItemAdded", text: payload.text as string }
+    case "CHECKLIST_ITEM_UPDATED":
+      return {
+        ...base,
+        kind: "checklistItemUpdated",
+        text: payload.text as string,
+        changes: toChecklistChanges(payload.changes as ChecklistChangesPayload, refs.people),
+      }
     default:
       return null
   }
@@ -53,8 +93,7 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
 
 /**
  * An API issue as its page and drawer show it, its messages and activity log merged oldest first.
- * What the API doesn't have yet starts empty: checklist (phase 4), custom fields (phase 5), sources,
- * SLA, sharing (phase 6).
+ * What the API doesn't have yet starts empty: custom fields (phase 5), sources, SLA, sharing (phase 6).
  */
 export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   ...toBoardIssue(issue),
@@ -65,7 +104,7 @@ export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   openedAt: String(issue.openedAt),
   labels: issue.labels,
   fields: [],
-  checklistItems: [],
+  checklistItems: issue.checklistItems.map(toChecklistEntry),
   sources: [],
   conversation: [
     ...issue.events.flatMap((event) => toEntry(event, issue) ?? []),

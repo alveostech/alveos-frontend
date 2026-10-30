@@ -41,13 +41,13 @@ export const toBoardIssue = (issue: IssueListItemSchema): BoardIssue => ({
   type: issue.type,
   status: issue.status,
   department: issue.department,
-  // TODO: projects (phase 6), sharing (phase 6), SLA, checklists (phase 4)
+  // TODO: projects (phase 6), sharing (phase 6), SLA
   project: null,
   due: issue.due,
   sharedWithMe: false,
   assignee: issue.assignee && { id: issue.assignee.id, name: issue.assignee.name },
   sla: null,
-  checklist: { done: 0, total: 0 },
+  checklist: issue.checklist,
   sharedWith: 0,
   updatedAt: issue.updateTimestamp,
 })

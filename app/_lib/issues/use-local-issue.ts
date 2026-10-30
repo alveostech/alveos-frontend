@@ -2,14 +2,16 @@
 
 import { useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
+import type { IssueChecklistItemSchema } from "@/sdk/api"
 import client from "@/sdk/client"
-import { toMessageEntry } from "./issue-detail-api"
+import { toChecklistEntry, toMessageEntry } from "./issue-detail-api"
 import { notifyIssuesChanged } from "./issue-events"
 import { mockSourceReview } from "./source-review-mock"
 import type {
   ChangeDecision,
   ChecklistEdit,
   ChecklistItemChange,
+  ChecklistItemDetails,
   IssueConversationEntry,
   IssueChecklistEntry,
   IssueDetail,
@@ -61,12 +63,30 @@ const toUpdateBody = (change: IssueEdit) => {
   }
 }
 
+/** What saving `details` changes on an item, for the activity log. */
+const checklistChanges = (item: IssueChecklistEntry, details: ChecklistItemDetails) => {
+  const changes: ChecklistItemChange[] = []
+  if (details.text !== item.text) {
+    changes.push({ kind: "text", text: details.text })
+  }
+  if (details.assignee?.id !== item.assignee?.id) {
+    changes.push({ kind: "owner", owner: details.assignee?.name ?? null })
+  }
+  if (details.due !== item.due) {
+    changes.push({ kind: "due", due: details.due })
+  }
+  if (details.reminder !== item.reminder) {
+    changes.push({ kind: "reminder", reminder: details.reminder })
+  }
+  return changes
+}
+
 /**
  * A local copy of an issue that the page or drawer changes: messages sent,
  * checklist edits, attached sources, and the changes applied from a source's
  * review. Starts over when another issue comes in (e.g. the drawer shows
- * another one). For a `live` issue (from the API) property edits and messages
- * are saved; everything else stays local until the API has it.
+ * another one). For a `live` issue (from the API) property edits, messages and
+ * checklist edits are saved; everything else stays local until the API has it.
  */
 export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Issue, live = false) => {
   const { user } = useSession()
@@ -147,52 +167,126 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     }
   }
 
-  /** Changes the checklist by hand. Adding an item and saving its details are logged, one line each; ticking it off isn't. */
-  const editChecklist = (change: ChecklistEdit) =>
-    updateIssue((issue) => {
-      const base = { id: nextId(issue.conversation), at: new Date().toISOString(), actor }
-      if (change.kind === "add") {
-        const item: IssueChecklistEntry = { id: nextId(issue.checklistItems), text: change.text, assignee: change.assignee, due: change.due, doneAt: null, reminder: false }
-        return {
-          ...issue,
-          checklistItems: [...issue.checklistItems, item],
-          conversation: [...issue.conversation, { ...base, kind: "checklistItemAdded", text: change.text }],
+  /** Changes the issue, unless another one came in while a save was on its way. */
+  const updateIssueById = (issueId: number, change: (issue: IssueDetail) => IssueDetail) =>
+    update((current) => (current.issue.id === issueId ? { ...current, issue: change(current.issue) } : current))
+
+  const showNewChecklistItem = (issueId: number, item: IssueChecklistEntry) =>
+    updateIssueById(issueId, (issue) => ({
+      ...issue,
+      checklistItems: [...issue.checklistItems, item],
+      conversation: [
+        ...issue.conversation,
+        { id: nextId(issue.conversation), at: new Date().toISOString(), actor, kind: "checklistItemAdded", text: item.text },
+      ],
+    }))
+
+  /** Shows an item's saved details; `text` is its wording before the save. */
+  const showChecklistItemDetails = (issueId: number, item: IssueChecklistEntry, text: string, changes: ChecklistItemChange[]) =>
+    updateIssueById(issueId, (issue) => ({
+      ...issue,
+      checklistItems: issue.checklistItems.map((current) => (current.id === item.id ? item : current)),
+      conversation: [
+        ...issue.conversation,
+        { id: nextId(issue.conversation), at: new Date().toISOString(), actor, kind: "checklistItemUpdated", text, changes },
+      ],
+    }))
+
+  const showChecklistItemDone = (issueId: number, itemId: number, doneAt: string | null) =>
+    updateIssueById(issueId, (issue) => ({
+      ...issue,
+      checklistItems: issue.checklistItems.map((current) => (current.id === itemId ? { ...current, doneAt } : current)),
+    }))
+
+  /** Runs a checklist save; resolves to the saved item, or `null` with the warning shown if the API refuses it. */
+  const saveChecklistItem = async(request: () => Promise<{ status: number, data: IssueChecklistItemSchema }>) => {
+    setEditFailed(false)
+    try {
+      const { status, data } = await request()
+      if (status === 200) {
+        notifyIssuesChanged()
+        return toChecklistEntry(data)
+      }
+    } catch {
+      // handled below, like a refusal
+    }
+    setEditFailed(true)
+    return null
+  }
+
+  /**
+   * Changes the checklist by hand. Adding an item and saving its details are logged, one line
+   * each; ticking it off isn't. For a live issue those two show once saved, so a refusal has
+   * nothing to undo; a tick shows at once, and a refusal puts back only that item.
+   */
+  const editChecklist = (change: ChecklistEdit) => {
+    const issue = state?.issue
+    if (!issue) {
+      return
+    }
+    const handler = { targetIssueId: issue.id }
+
+    if (change.kind === "add") {
+      const { text, assignee, due } = change
+      if (!live) {
+        showNewChecklistItem(issue.id, { id: nextId(issue.checklistItems), text, assignee, due, doneAt: null, reminder: false })
+        return
+      }
+      void saveChecklistItem(() =>
+        client.issues.createIssueChecklistItem({ handler, issueId: issue.id, text, assigneeId: assignee?.id ?? null, due }),
+      ).then((saved) => {
+        if (saved) {
+          showNewChecklistItem(issue.id, saved)
         }
-      }
+      })
+      return
+    }
 
-      const item = issue.checklistItems.find((entry) => entry.id === change.itemId)
-      if (!item) {
-        return issue
-      }
-      if (change.kind === "toggle") {
-        const next = { ...item, doneAt: change.done ? new Date().toISOString() : null }
-        return { ...issue, checklistItems: issue.checklistItems.map((current) => (current.id === item.id ? next : current)) }
-      }
+    const item = issue.checklistItems.find((entry) => entry.id === change.itemId)
+    if (!item) {
+      return
+    }
+    const itemId = item.id
 
-      // A reminder is sent the morning the item is due: without a due date, there's none.
-      const details = { ...change.details, reminder: change.details.due !== null && change.details.reminder }
-      const changes: ChecklistItemChange[] = []
-      if (details.text !== item.text) {
-        changes.push({ kind: "text", text: details.text })
+    if (change.kind === "toggle") {
+      const { done } = change
+      showChecklistItemDone(issue.id, itemId, done ? new Date().toISOString() : null)
+      if (live) {
+        void saveChecklistItem(() => client.issues.setIssueChecklistItemDone({ handler, issueId: issue.id, itemId, done })).then((saved) => {
+          if (!saved) {
+            showChecklistItemDone(issue.id, itemId, item.doneAt)
+          }
+        })
       }
-      if (details.assignee?.id !== item.assignee?.id) {
-        changes.push({ kind: "owner", owner: details.assignee?.name ?? null })
-      }
-      if (details.due !== item.due) {
-        changes.push({ kind: "due", due: details.due })
-      }
-      if (details.reminder !== item.reminder) {
-        changes.push({ kind: "reminder", reminder: details.reminder })
-      }
-      if (changes.length === 0) {
-        return issue
-      }
-      return {
-        ...issue,
-        checklistItems: issue.checklistItems.map((current) => (current.id === item.id ? { ...item, ...details } : current)),
-        conversation: [...issue.conversation, { ...base, kind: "checklistItemUpdated", text: item.text, changes }],
+      return
+    }
+
+    // A reminder is sent the morning the item is due: without a due date, there's none.
+    const details = { ...change.details, reminder: change.details.due !== null && change.details.reminder }
+    const changes = checklistChanges(item, details)
+    if (changes.length === 0) {
+      return
+    }
+    if (!live) {
+      showChecklistItemDetails(issue.id, { ...item, ...details }, item.text, changes)
+      return
+    }
+    void saveChecklistItem(() =>
+      client.issues.updateIssueChecklistItem({
+        handler,
+        issueId: issue.id,
+        itemId,
+        text: details.text,
+        assigneeId: details.assignee?.id ?? null,
+        due: details.due,
+        reminder: details.reminder,
+      }),
+    ).then((saved) => {
+      if (saved) {
+        showChecklistItemDetails(issue.id, saved, item.text, changes)
       }
     })
+  }
 
   const attach = (files: File[]) =>
     updateIssue((issue) => {

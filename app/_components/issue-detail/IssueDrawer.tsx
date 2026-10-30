@@ -26,7 +26,7 @@ type IssueDrawerProps = {
 /**
  * An issue at a glance, over the board or list it was opened from. Opens once
  * its data is loaded, and keeps showing it while it slides out. Property edits
- * are saved; messages, checklist, sources and their reviews stay local.
+ * messages and the checklist are saved; sources and their reviews stay local.
  * ⌘/Ctrl + Enter opens the full page in a new tab.
  */
 export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled, onIssueChange }: IssueDrawerProps) => {
