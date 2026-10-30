@@ -3,12 +3,10 @@
 import type { FormEvent } from "react"
 import { Upload } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Callout } from "@/app/_components/callout/Callout"
 import { DateInput } from "@/app/_components/input/DateInput"
 import { Input } from "@/app/_components/input/Input"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
-import { Select } from "@/app/_components/input/Select"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { PersonField } from "@/app/_components/issue-detail/IssuePropertyFields"
 import { PriorityBar } from "@/app/_components/issue-fields/PriorityBar"
@@ -18,18 +16,16 @@ import type { IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-typ
 import { IssueCustomFieldInput } from "./IssueCustomFieldInput"
 import type { IssueDraft, MissingValue, TypeField } from "./issue-draft"
 
-/** Where the form's options come from; mock lists until the API has them. */
+/** What the form's pickers offer, from the department. */
 export type IssueFormOptions = {
-  customers: string[]
+  /** The department's members, who can be assigned. */
   people: PersonRef[]
-  projects: { id: number, name: string, memberCount: number }[]
   /** Labels already in use in the department. */
   labels: string[]
 }
 
 type IssueFormStepProps = {
   formId: string
-  department: { id: number, name: string }
   type: IssueTypeConfig
   typeFields: TypeField[]
   draft: IssueDraft
@@ -43,7 +39,6 @@ type IssueFormStepProps = {
 /** Step 2 of New issue: the fields every issue has, then the type's own. */
 export const IssueFormStep = ({
   formId,
-  department,
   type,
   typeFields,
   draft,
@@ -57,7 +52,6 @@ export const IssueFormStep = ({
   const tProperties = useTranslations("issueDetail.properties")
   const errorOf = (value: MissingValue) => (missing.includes(value) ? t("requiredError") : undefined)
   const slaTargets = type.slaTargets[draft.priority]
-  const project = options.projects.find((candidate) => String(candidate.id) === draft.projectId)
 
   return (
     <form id={formId} noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
@@ -90,23 +84,15 @@ export const IssueFormStep = ({
       />
 
       <div className="grid gap-4 sm:grid-cols-2">
+        {/* TODO: a customer picker, once the API has customers: it stores the requester's name for now */}
         {type.requester && (
-          <Select
+          <Input
             id="new-issue-requester"
             label={tProperties("requester")}
             required
-            placeholder={t("chooseCustomer")}
-            options={options.customers.map((customer) => ({
-              value: customer,
-              label: (
-                <span className="flex items-center gap-1.5">
-                  <Avatar name={customer} decorative />
-                  {customer}
-                </span>
-              ),
-            }))}
-            value={draft.requester || undefined}
-            onChange={(requester) => onChange({ requester })}
+            placeholder={t("requesterPlaceholder")}
+            value={draft.requester}
+            onChange={(event) => onChange({ requester: event.target.value })}
             error={errorOf("requester")}
           />
         )}
@@ -150,21 +136,7 @@ export const IssueFormStep = ({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <DateInput id="new-issue-due" label={tProperties("due")} value={draft.due} onChange={(due) => onChange({ due })} />
-        <Select
-          id="new-issue-project"
-          label={tProperties("project")}
-          options={[
-            { value: "", label: <span className="text-zinc-500 dark:text-zinc-400">{tProperties("none")}</span> },
-            ...options.projects.map((candidate) => ({ value: String(candidate.id), label: candidate.name })),
-          ]}
-          value={draft.projectId}
-          onChange={(projectId) => onChange({ projectId })}
-          caption={
-            project
-              ? t("projectVisibility", { count: project.memberCount })
-              : t("departmentVisibility", { department: department.name })
-          }
-        />
+        {/* TODO(phase 6): the project picker, with who will see the issue, once the API has projects */}
         <MultiSelectSearchable
           id="new-issue-labels"
           label={tProperties("labels")}

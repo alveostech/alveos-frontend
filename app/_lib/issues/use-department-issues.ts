@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import client from "@/sdk/client"
 import type { IssueListItemSchema } from "@/sdk/api"
 import type { IssueApiFilter } from "./issue-api-filters"
+import { useIssuesVersion } from "./issue-events"
 import { toDateKey } from "./my-work"
 import type { BoardIssue, IssueStatus } from "./types"
 import { useDepartmentStatuses } from "./use-department-statuses"
@@ -62,6 +63,7 @@ export const useDepartmentIssues = (departmentId: number, filters: IssueApiFilte
   const { statuses, loading: loadingStatuses, error: statusesError } = useDepartmentStatuses(departmentId)
   const [byStatus, setByStatus] = useState<Record<number, StatusIssues>>({})
   const [clock, setClock] = useState({ now: 0, today: "" })
+  const issuesVersion = useIssuesVersion()
   // Bumped whenever the listings start over: answers to older requests are ignored.
   const generation = useRef(0)
 
@@ -114,10 +116,10 @@ export const useDepartmentIssues = (departmentId: number, filters: IssueApiFilte
     statusIds.forEach((statusId) => void loadPage(statusId, 1, forGeneration))
   }, [statusIdsKey, loadPage])
 
-  // Start over whenever the statuses or the filters change.
+  // Start over whenever the statuses or the filters change, or issues change elsewhere.
   useEffect(() => {
     void Promise.resolve().then(reload)
-  }, [reload])
+  }, [reload, issuesVersion])
 
   const loadMore = (statusId: number) => {
     const current = byStatus[statusId]

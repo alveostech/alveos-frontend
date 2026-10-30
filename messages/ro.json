@@ -2021,6 +2021,7 @@
     "open": "Deschide",
     "missing": "{count, plural, one {Lipsește # câmp obligatoriu} few {Lipsesc # câmpuri obligatorii} other {Lipsesc # de câmpuri obligatorii}}",
     "noDepartments": "Intră într-un departament ca să creezi probleme",
+    "createError": "Problema nu a putut fi creată. Încearcă din nou.",
     "typeStep": {
       "department": "Departament",
       "departmentHint": "Problema va aparține definitiv acestui departament. Statusurile, câmpurile și tipurile vin de la el.",
@@ -2038,7 +2039,7 @@
       "fillFromSourceHint": "AI-ul pregătește câmpurile, tu le verifici. Fișierul devine prima sursă a problemei.",
       "title": "Titlu",
       "description": "Descriere",
-      "chooseCustomer": "Alege un client",
+      "requesterPlaceholder": "Pentru cine e, de exemplu numele unui client",
       "slaHint": "SLA pentru {priority}: primul răspuns în {firstResponse} h, rezolvare în {resolution} h",
       "noSla": "Fără SLA pentru acest tip",
       "projectVisibility": "O vor vedea doar {count, plural, one {# membru} few {# membri} other {# de membri}} ai proiectului, plus adminii",

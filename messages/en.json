@@ -2021,6 +2021,7 @@
     "open": "Open",
     "missing": "{count, plural, one {# required field missing} other {# required fields missing}}",
     "noDepartments": "Join a department to create issues",
+    "createError": "Couldn't create the issue. Try again.",
     "typeStep": {
       "department": "Department",
       "departmentHint": "The issue will belong to this department for good. Statuses, fields and types come from it.",
@@ -2038,7 +2039,7 @@
       "fillFromSourceHint": "The AI drafts the fields for you to check. The file becomes the issue's first source.",
       "title": "Title",
       "description": "Description",
-      "chooseCustomer": "Choose a customer",
+      "requesterPlaceholder": "Who it's for, e.g. a customer's name",
       "slaHint": "SLA for {priority}: first reply in {firstResponse} h, resolution in {resolution} h",
       "noSla": "No SLA for this type",
       "projectVisibility": "Only the project's {count, plural, one {# member} other {# members}} will see it, plus admins",

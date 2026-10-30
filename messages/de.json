@@ -2021,6 +2021,7 @@
     "open": "Öffnen",
     "missing": "{count, plural, one {# Pflichtfeld fehlt} other {# Pflichtfelder fehlen}}",
     "noDepartments": "Tritt einer Abteilung bei, um Probleme zu erstellen",
+    "createError": "Das Problem konnte nicht erstellt werden. Versuch es noch einmal.",
     "typeStep": {
       "department": "Abteilung",
       "departmentHint": "Das Problem gehört dauerhaft zu dieser Abteilung. Status, Felder und Typen kommen von ihr.",
@@ -2038,7 +2039,7 @@
       "fillFromSourceHint": "Die KI entwirft die Felder, du prüfst sie. Die Datei wird die erste Quelle des Problems.",
       "title": "Titel",
       "description": "Beschreibung",
-      "chooseCustomer": "Kunden wählen",
+      "requesterPlaceholder": "Für wen, z. B. der Name eines Kunden",
       "slaHint": "SLA für {priority}: erste Antwort in {firstResponse} h, Lösung in {resolution} h",
       "noSla": "Kein SLA für diesen Typ",
       "projectVisibility": "Nur {count, plural, one {das # Mitglied} other {die # Mitglieder}} des Projekts sehen es, dazu die Admins",

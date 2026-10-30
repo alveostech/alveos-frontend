@@ -9,26 +9,15 @@ import { Checkbox } from "@/app/_components/input/Checkbox"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
-import { DEPARTMENT_LABELS, MOCK_ISSUE_PEOPLE } from "@/app/_lib/issues/issue-detail-mock"
-import { MOCK_CUSTOMERS } from "@/app/_lib/issues/mock-config"
-import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
-import { createMockIssue } from "@/app/_lib/issues/use-created-issues"
+import { notifyIssuesChanged } from "@/app/_lib/issues/issue-events"
+import { useDepartmentFilterOptions } from "@/app/_lib/issues/use-department-filter-options"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
-import { MOCK_BOARD_STATUSES } from "@/app/_lib/issues/department-board-mock"
-import { useSession } from "@/app/_providers/session-provider"
-import { emptyDraft, missingValuesOf, toNewIssue, typeFieldsOf, type IssueDraft } from "./issue-draft"
-import { IssueFormStep, type IssueFormOptions } from "./IssueFormStep"
+import client from "@/sdk/client"
+import { emptyDraft, missingValuesOf, toCreateIssueBody, type IssueDraft, type TypeField } from "./issue-draft"
+import { IssueFormStep } from "./IssueFormStep"
 import { IssueTypeStep } from "./IssueTypeStep"
 
 const FORM_ID = "new-issue-form"
-
-// MOCK: the API has no customers, people-per-department, projects or labels for issues yet.
-const FORM_OPTIONS: IssueFormOptions = {
-  customers: MOCK_CUSTOMERS,
-  people: MOCK_ISSUE_PEOPLE,
-  projects: MOCK_PROJECTS.map((project) => ({ id: project.id, name: project.name, memberCount: project.members.length })),
-  labels: DEPARTMENT_LABELS,
-}
 
 type Ref = { id: number, name: string }
 
@@ -39,18 +28,17 @@ type NewIssueModalProps = {
   departments: Ref[]
   /** Pre-filled from a department or project page. With a single type to pick, step 1 is skipped. */
   departmentId?: number
-  /** Pre-filled from a project page. */
+  /** Pre-filled from a project page. TODO(phase 6): not sent until the API has projects. */
   project?: Ref | null
 }
 
 /**
- * Creates an issue in two steps: its home department and type, then the type's
- * form. Reads mock configuration and saves to the mock store until the API has issue endpoints.
+ * Creates an issue in two steps: its home department and type, then the type's form.
+ * Listings on the page load again once it's saved.
  */
 export const NewIssueModal = ({ open, onClose, departments, departmentId: initialDepartmentId, project = null }: NewIssueModalProps) => {
   const t = useTranslations("newIssueModal")
   const tDialog = useTranslations("dialog")
-  const { user } = useSession()
   const { openIssue } = useIssueDrawerQueryState()
   const { toast, show, dismiss } = useToast()
 
@@ -62,6 +50,8 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
   const [createAnother, setCreateAnother] = useState(false)
   /** The last issue made with "Create another" on, confirmed in the footer: a toast would sit behind the dialog. */
   const [lastCreated, setLastCreated] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const [wasOpen, setWasOpen] = useState(open)
   if (open !== wasOpen) {
@@ -74,14 +64,13 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
       setShowErrors(false)
       setCreateAnother(false)
       setLastCreated(null)
+      setFailed(false)
     }
   }
 
   const department = departments.find((candidate) => candidate.id === departmentId) ?? departments[0]
-  const { issueTypes, fields } = useDepartmentIssueTypes(department.id)
-  // TODO(phase 2): the department's real statuses, once issues are saved to the API: a mock issue
-  // has to start in a mock status to show on the mock board
-  const statuses = MOCK_BOARD_STATUSES
+  const { issueTypes } = useDepartmentIssueTypes(department.id)
+  const { members, labels } = useDepartmentFilterOptions(department.id)
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const type = activeTypes.find((candidate) => candidate.id === typeId) ?? activeTypes[0]
   // Nothing to choose in step 1: the department came pre-filled (or is the only one) and has a single type.
@@ -89,34 +78,42 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
   const skipTypeStep = prefilled && activeTypes.length === 1
   const onForm = type !== undefined && (continued || skipTypeStep)
 
-  const typeFields = type ? typeFieldsOf(type, fields) : []
+  // TODO(phase 5): the type's custom fields (`typeFieldsOf`), once the API saves their values
+  const typeFields: TypeField[] = []
   const missing = type ? missingValuesOf(draft, type, typeFields) : []
   const blocked = showErrors && missing.length > 0
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async(event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!type) {
+    if (!type || submitting) {
       return
     }
     if (missing.length > 0) {
       setShowErrors(true)
       return
     }
-    // Every department keeps at least one Open status: new issues start in the first.
-    const { id, name, kind } = statuses.find((status) => status.kind === "OPEN") ?? statuses[0]
-    const issue = createMockIssue(
-      toNewIssue(draft, { department, type, typeFields, status: { id, name, kind }, projects: FORM_OPTIONS.projects }),
-      user?.name ?? "",
-      type.sla ? type.slaTargets : null,
-    )
-    if (createAnother) {
-      setDraft({ ...emptyDraft(null), projectId: draft.projectId })
-      setShowErrors(false)
-      setLastCreated(issue.title)
-      return
+    setSubmitting(true)
+    setFailed(false)
+    try {
+      const { status, data: issue } = await client.issues.createIssue(toCreateIssueBody(draft, type, department.id))
+      if (status !== 200) {
+        setFailed(true)
+        return
+      }
+      notifyIssuesChanged()
+      if (createAnother) {
+        setDraft({ ...emptyDraft(null), projectId: draft.projectId })
+        setShowErrors(false)
+        setLastCreated(issue.title)
+        return
+      }
+      onClose()
+      show(t("created", { title: issue.title }), { label: t("open"), onAction: () => openIssue(issue.id) })
+    } catch {
+      setFailed(true)
+    } finally {
+      setSubmitting(false)
     }
-    onClose()
-    show(t("created", { title: issue.title }), { label: t("open"), onAction: () => openIssue(issue.id) })
   }
 
   const typeStepFooter = (
@@ -138,10 +135,10 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
         </Button>
       )}
       <p aria-live="polite" className="mr-auto text-xs">
-        {blocked ? (
+        {blocked || failed ? (
           <span className="flex items-center gap-1.5 text-red-700 dark:text-red-400">
             <CircleAlert aria-hidden className="size-3.5 shrink-0" />
-            {t("missing", { count: missing.length })}
+            {blocked ? t("missing", { count: missing.length }) : t("createError")}
           </span>
         ) : (
           lastCreated && <span className="text-zinc-500 dark:text-zinc-400">{t("created", { title: lastCreated })}</span>
@@ -156,7 +153,7 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
       <Button variant="secondary" onClick={onClose}>
         {tDialog("cancel")}
       </Button>
-      <Button type="submit" form={FORM_ID} icon={Plus} disabled={blocked}>
+      <Button type="submit" form={FORM_ID} icon={Plus} disabled={blocked} loading={submitting}>
         {t("create")}
       </Button>
     </div>
@@ -190,14 +187,13 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
         {onForm ? (
           <IssueFormStep
             formId={FORM_ID}
-            department={department}
             type={type}
             typeFields={typeFields}
             draft={draft}
             onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
-            options={FORM_OPTIONS}
+            options={{ people: members, labels }}
             missing={showErrors ? missing : []}
-            onSubmit={handleSubmit}
+            onSubmit={(event) => void handleSubmit(event)}
           />
         ) : (
           <IssueTypeStep

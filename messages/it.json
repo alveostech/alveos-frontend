@@ -2021,6 +2021,7 @@
     "open": "Apri",
     "missing": "{count, plural, one {Manca # campo obbligatorio} other {Mancano # campi obbligatori}}",
     "noDepartments": "Entra in un reparto per creare segnalazioni",
+    "createError": "Non è stato possibile creare la segnalazione. Riprova.",
     "typeStep": {
       "department": "Reparto",
       "departmentHint": "La segnalazione apparterrà per sempre a questo reparto: stati, campi e tipi vengono da lì.",
@@ -2038,7 +2039,7 @@
       "fillFromSourceHint": "L'AI prepara una bozza dei campi da controllare. Il file diventa la prima fonte della segnalazione.",
       "title": "Titolo",
       "description": "Descrizione",
-      "chooseCustomer": "Scegli un cliente",
+      "requesterPlaceholder": "Per chi è, ad esempio il nome di un cliente",
       "slaHint": "SLA per {priority}: prima risposta entro {firstResponse} h, risoluzione entro {resolution} h",
       "noSla": "Nessuno SLA per questo tipo",
       "projectVisibility": "La vedranno solo {count, plural, one {il # membro} other {i # membri}} del progetto, oltre agli admin",
