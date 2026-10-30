@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Lock, Save } from "lucide-react"
+import { Save } from "lucide-react"
 import type { Messages } from "next-intl"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
@@ -26,21 +26,21 @@ type PermissionRow = {
 
 // What each fixed role can do.
 const PERMISSIONS: PermissionRow[] = [
+  { area: "organization", permission: "manageDepartments", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
+  { area: "organization", permission: "invitePeople", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
+  { area: "knowledge", permission: "writeDrafts", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes" } },
+  { area: "knowledge", permission: "publishArticles", options: ["yes", "ownDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "configuration", permission: "configureDepartments", options: ["all", "ownDepartment", "no"], access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "configuration", permission: "sharedViews", options: ["all", "ownDepartment", "no"], access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "configuration", permission: "addDepartmentMembers", options: ["yes", "ownDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
+  { area: "projects", permission: "createProjects", options: ["yesAsLeadDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "yesAsLeadDepartment", member: "no" } },
+  { area: "projects", permission: "manageProjectMembers", options: ["yes", "leadDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "leadDepartment", member: "no" } },
   { area: "issues", permission: "workOnIssues", options: ["all", "ownDepartment", "no"], access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "ownDepartments" } },
   { area: "issues", permission: "seeProjectIssues", options: ["all", "ownDepartment", "projectsTheyAreIn", "no"], access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "projectsTheyAreIn" } },
   { area: "issues", permission: "shareIssues", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes" } },
   { area: "issues", permission: "closeIssues", options: ["yes", "ownDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "yes" } },
   { area: "issues", permission: "deleteIssues", options: ["yes", "ownDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
   { area: "issues", permission: "acceptAiProposals", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes" } },
-  { area: "projects", permission: "createProjects", options: ["yesAsLeadDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "yesAsLeadDepartment", member: "no" } },
-  { area: "projects", permission: "manageProjectMembers", options: ["yes", "leadDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "leadDepartment", member: "no" } },
-  { area: "knowledge", permission: "writeDrafts", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "yes", member: "yes" } },
-  { area: "knowledge", permission: "publishArticles", options: ["yes", "ownDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
-  { area: "configuration", permission: "configureDepartments", options: ["all", "ownDepartment", "no"], access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "no" } },
-  { area: "configuration", permission: "sharedViews", options: ["all", "ownDepartment", "no"], access: { orgAdmin: "all", departmentAdmin: "ownDepartment", member: "no" } },
-  { area: "configuration", permission: "addDepartmentMembers", options: ["yes", "ownDepartment", "no"], access: { orgAdmin: "yes", departmentAdmin: "ownDepartment", member: "no" } },
-  { area: "organization", permission: "manageDepartments", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
-  { area: "organization", permission: "invitePeople", options: ["yes", "no"], access: { orgAdmin: "yes", departmentAdmin: "no", member: "no" } },
 ]
 
 const ROLES: Role[] = ["orgAdmin", "departmentAdmin", "member"]
@@ -117,13 +117,7 @@ export const PermissionMatrix = () => {
 
   return (
     <section aria-labelledby="role-permissions" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <h2 id="role-permissions" className="text-base font-semibold text-black dark:text-zinc-50">{t("matrix.title")}</h2>
-        <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-          <Lock aria-hidden className="size-3.5" />
-          {t("matrix.note")}
-        </span>
-      </div>
+      <h2 id="role-permissions" className="text-base font-semibold text-black dark:text-zinc-50">{t("matrix.title")}</h2>
       <div className="overflow-x-auto">
         <div className="min-w-3xl">
           <Table

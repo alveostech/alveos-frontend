@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, useSyncExternalStore } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Check, Copy, ExternalLink, Save } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
@@ -20,6 +20,7 @@ import { Textarea } from "@/app/_components/input/Textarea"
 import { PublicFormFields, type PublicFormField } from "@/app/_components/public-form-fields/PublicFormFields"
 import { PublicPagePreview } from "@/app/_components/public-page-preview/PublicPagePreview"
 import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
+import { slugify, useHost } from "@/app/_lib/public-page/address"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import { useDepartment } from "../department-context"
 
@@ -35,20 +36,6 @@ const NO_PROJECT = "none"
 // Read to compare the department's members with the project's: one page — enough at MVP sizes.
 const MEMBERS_PAGE_SIZE = 100
 
-/** "Customer Success" → "customer-success" — a default for the page address. */
-const slugify = (value: string) =>
-  value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-
-// The host only exists in the browser: read it there without a hydration mismatch.
-const subscribeToHost = () => () => {}
-const readHost = () => window.location.host
-const readHostOnServer = () => ""
-
 const emptyContents = () =>
   Object.fromEntries(locales.map((locale) => [locale, EMPTY_CONTENT])) as Record<Locale, Content>
 
@@ -61,7 +48,7 @@ const DepartmentPublicPage = () => {
   const t = useTranslations("department.publicPage")
   const format = useFormatter()
   const { department, membership } = useDepartment()
-  const host = useSyncExternalStore(subscribeToHost, readHost, readHostOnServer)
+  const host = useHost()
   const { issueTypes, fields: customFields } = useDepartmentIssueTypes(department.id)
 
   // The form creates issues of the type with a customer: at most one per department.

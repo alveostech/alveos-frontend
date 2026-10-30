@@ -732,7 +732,6 @@
       },
       "matrix": {
         "title": "Was jede Rolle tun kann",
-        "note": "Fest im MVP · eigene Rollen später",
         "columns": {
           "permission": "Berechtigung",
           "orgAdmin": "Org-Admin",
@@ -857,6 +856,7 @@
     },
     "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
     "tabs": {
+      "overview": "Übersicht",
       "issues": "Probleme",
       "members": "Team",
       "knowledge": "Wissen",
@@ -1144,6 +1144,83 @@
         "priority": "Priorität",
         "moveToProject": "In Projekt verschieben",
         "addLabel": "Label hinzufügen"
+      }
+    },
+    "overview": {
+      "stats": {
+        "open": "Offen",
+        "openSinceYesterday": "{count, plural, =0 {keine seit gestern} other {+# seit gestern}}",
+        "firstReply": "Erste Antwort rechtzeitig",
+        "percent": "{value} %",
+        "firstReplyNote": "Ziel {target} % · {count} überschritten",
+        "medianFix": "Mediane Lösungszeit",
+        "duration": "{hours} h {minutes}",
+        "fixFaster": "−{minutes} Min. ggü. letzter Woche",
+        "fixSlower": "+{minutes} Min. ggü. letzter Woche"
+      },
+      "attention": {
+        "title": "Heute für dich",
+        "empty": "Heute wartet nichts auf dich.",
+        "slaBreached": "SLA überschritten {ago} · {name}",
+        "triage": "{count, plural, one {# Anfrage muss gesichtet werden} other {# Anfragen müssen gesichtet werden}}",
+        "drafts": "{count, plural, one {# Antwort als Entwurf} other {# Antworten als Entwurf}}",
+        "details": "Details",
+        "detailsFor": "Details: {title}",
+        "more": "+{count} weitere"
+      },
+      "recurring": {
+        "title": "Wiederkehrende Probleme",
+        "period": "diese Woche",
+        "empty": "Keine wiederkehrenden Probleme.",
+        "times": "{count}×",
+        "noArticle": "kein Artikel"
+      },
+      "status": {
+        "title": "Arbeit nach Status",
+        "byType": "Nach Typ",
+        "noTypes": "Noch keine Issues.",
+        "issues": "Issues"
+      },
+      "sources": {
+        "title": "Woher Anfragen kommen",
+        "period": "diese Woche",
+        "channels": {
+          "publicForm": "Öffentliches Formular",
+          "email": "E-Mail",
+          "calls": "Anrufe"
+        },
+        "inProjects": "In Projekten",
+        "noProjects": "In keinem Projekt.",
+        "projectIssues": "{count, plural, =0 {0} one {# Issue} other {# Issues}}"
+      },
+      "about": {
+        "title": "Info",
+        "noDescription": "Noch keine Beschreibung.",
+        "members": "Mitglieder",
+        "admins": "Admins",
+        "publicPage": "Öffentliche Seite",
+        "noAdmins": "Noch keine",
+        "membersSince": "{count, plural, one {# Person} other {# Personen}} · seit {date}",
+        "since": "Seit {date}",
+        "statuses": "Status",
+        "issueTypes": "Issue-Typen",
+        "noTypes": "Noch keine",
+        "adminsMore": "{names} <more>+{count}</more>"
+      },
+      "team": {
+        "title": "Team-Auslastung",
+        "open": "{count} offen",
+        "late": "{count} verspätet",
+        "empty": "Keine offenen Issues zugewiesen."
+      },
+      "projects": {
+        "title": "Projekte",
+        "empty": "Noch in keinem Projekt.",
+        "seeAll": "Alle ansehen"
+      },
+      "access": {
+        "title": "Zugriff",
+        "body": "Mitglieder und Org-Admins sehen jedes Issue von {department}. Andere Abteilungen sehen nur, was du teilst."
       }
     }
   },
