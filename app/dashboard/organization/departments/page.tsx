@@ -140,7 +140,7 @@ const OrganizationDepartmentsPage = () => {
       items={[
         { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(departmentHref(department.id)) },
         { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openRenameModal(department) },
-        { id: "public-page", label: t("actions.publicPage"), icon: Globe, onSelect: () => router.push(`${departmentHref(department.id)}/public-page`) },
+        { id: "public-page", label: t("actions.publicPage"), icon: Globe, onSelect: () => router.push(`${departmentHref(department.id)}/settings/public-page`) },
         { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(department) },
       ]}
     />

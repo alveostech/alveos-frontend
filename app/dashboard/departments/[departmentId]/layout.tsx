@@ -7,7 +7,6 @@ import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
-import { MOCK_DEPARTMENT_OVERVIEW } from "@/app/_lib/issues/department-overview-mock"
 import { useDepartmentHealth } from "@/app/_lib/issues/use-department-health"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
@@ -155,8 +154,6 @@ const DepartmentLayout = ({
   const tabs = getDepartmentTabs(department.id)
   // The issues board scrolls inside its columns, so that tab fills the viewport.
   const onIssuesTab = tabs.some((tab) => tab.labelKey === "issues" && tab.href === pathname)
-  const onOverviewTab = tabs.some((tab) => tab.labelKey === "overview" && tab.href === pathname)
-  const onMembersTab = tabs.some((tab) => tab.labelKey === "members" && tab.href === pathname)
 
   return (
     // Shares "+ Filter"'s filters between the Issues tab's filter bar and its "Save view".
@@ -171,13 +168,14 @@ const DepartmentLayout = ({
           <div className="mt-4 -mb-px flex items-center gap-4">
             <nav className="flex min-w-0 gap-1 overflow-x-auto">
               {tabs.map((tab) => {
+                // Settings stays active on its sections too (e.g. /settings/knowledge).
                 const active = pathname === tab.href
-                // Open issues, team members, knowledge articles (mock until the API can count them).
+                  || (tab.labelKey === "settings" && pathname.startsWith(`${tab.href}/`))
+                // Open issues and team members.
                 const count =
                   tab.labelKey === "issues" ? health?.open ?? null
                     : tab.labelKey === "members" ? memberCount
-                      : tab.labelKey === "knowledge" ? MOCK_DEPARTMENT_OVERVIEW.knowledgeArticles
-                        : null
+                      : null
                 return (
                   <Link
                     key={tab.href}
@@ -190,6 +188,12 @@ const DepartmentLayout = ({
                     }`}
                   >
                     {t(`tabs.${tab.labelKey}`)}
+                    {/* Settings is for admins only: "Admin" sits raised next to the label, like an exponent. */}
+                    {tab.labelKey === "settings" && (
+                      <span className="-ml-1 -translate-y-1.5 self-start rounded-full bg-blue-50 px-1.5 text-[10px] leading-4 font-medium text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">
+                        {t("adminBadge")}
+                      </span>
+                    )}
                     {count !== null && (
                       <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
                         {format.number(count)}
@@ -199,8 +203,8 @@ const DepartmentLayout = ({
                 )
               })}
             </nav>
-            {/* "New issue" on the right of the tabs, on every tab but the Overview and the Team. */}
-            {!onOverviewTab && !onMembersTab && (
+            {/* "New issue" on the right of the tabs, on the Issues tab only. */}
+            {onIssuesTab && (
               <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">
                 <NewIssueButton departmentId={department.id} />
               </div>

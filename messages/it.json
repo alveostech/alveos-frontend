@@ -856,6 +856,7 @@
       "confirm": "Rimuovi"
     },
     "actionError": "Qualcosa è andato storto. Riprova.",
+    "adminBadge": "Admin",
     "tabs": {
       "overview": "Panoramica",
       "issues": "Segnalazioni",
@@ -868,10 +869,12 @@
       "nav": {
         "label": "Sezioni delle impostazioni",
         "general": "Generali",
+        "knowledge": "Conoscenza",
         "members": "Membri",
         "statuses": "Stati",
         "issueTypes": "Tipi di segnalazione",
         "customFields": "Campi personalizzati",
+        "publicPage": "Pagina pubblica",
         "note": "Solo gli admin di {department} e gli admin dell’organizzazione vedono queste impostazioni."
       },
       "general": {

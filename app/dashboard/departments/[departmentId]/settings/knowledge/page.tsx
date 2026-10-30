@@ -5,7 +5,7 @@ import { ArrowRight, Globe } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { ORGANIZATION_SPACE_PARAM } from "@/app/_lib/knowledge/spaces"
 import { KnowledgeExplorer } from "@/app/_components/knowledge-explorer/KnowledgeExplorer"
-import { useDepartment } from "../department-context"
+import { useDepartment } from "../../department-context"
 
 // The department's own space only: organization knowledge is managed from the
 // knowledge base, linked under the tree.

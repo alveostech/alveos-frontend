@@ -856,6 +856,7 @@
       "confirm": "Entfernen"
     },
     "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "adminBadge": "Admin",
     "tabs": {
       "overview": "Übersicht",
       "issues": "Probleme",
@@ -868,10 +869,12 @@
       "nav": {
         "label": "Bereiche der Einstellungen",
         "general": "Allgemein",
+        "knowledge": "Wissen",
         "members": "Mitglieder",
         "statuses": "Status",
         "issueTypes": "Problemtypen",
         "customFields": "Benutzerdefinierte Felder",
+        "publicPage": "Öffentliche Seite",
         "note": "Nur Admins von {department} und Organisations-Admins sehen diese Einstellungen."
       },
       "general": {

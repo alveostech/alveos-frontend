@@ -856,6 +856,7 @@
       "confirm": "Remove"
     },
     "actionError": "Something went wrong. Try again.",
+    "adminBadge": "Admin",
     "tabs": {
       "overview": "Overview",
       "issues": "Issues",
@@ -868,11 +869,13 @@
       "nav": {
         "label": "Settings sections",
         "general": "General",
+        "knowledge": "Knowledge",
         "members": "Members",
         "statuses": "Statuses",
         "issueTypes": "Issue types",
         "customFields": "Custom fields",
-        "note": "Only {department} admins and org admins see these settings."
+        "publicPage": "Public page",
+        "note": "Only {department} admins and organisation admins see these settings."
       },
       "general": {
         "title": "General",
