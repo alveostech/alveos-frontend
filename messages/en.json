@@ -858,6 +858,7 @@
       "confirm": "Remove"
     },
     "actionError": "Something went wrong. Try again.",
+    "tabsLabel": "Department sections",
     "adminBadge": "Admin",
     "tabs": {
       "overview": "Overview",
@@ -1167,14 +1168,9 @@
         "fixSlower": "+{minutes} min vs last week"
       },
       "attention": {
-        "title": "Needs you today",
-        "empty": "Nothing needs you today.",
         "slaBreached": "SLA breached {ago} · {name}",
         "triage": "{count, plural, one {# request needs triage} other {# requests need triage}}",
-        "drafts": "{count, plural, one {# reply drafted} other {# replies drafted}}",
-        "details": "Details",
-        "detailsFor": "Details: {title}",
-        "more": "+{count} more"
+        "drafts": "{count, plural, one {# reply drafted} other {# replies drafted}}"
       },
       "recurring": {
         "title": "Recurring problems",
@@ -1420,8 +1416,12 @@
     "description": "Pick people from your organization. They'll see this department's tickets and knowledge.",
     "people": "People",
     "peoplePlaceholder": "Search by name or email…",
-    "peopleRequired": "Pick at least one person.",
+    "peopleRequired": "Pick at least one person or a department.",
     "noCandidates": "Everyone in the organization is already in this department.",
+    "wholeDepartment": "Add whole department",
+    "wholeDepartmentHint": "A one-time copy of the people in it today. People who join later are not added.",
+    "noDepartment": "None",
+    "departmentCount": "{count, plural, one {# person} other {# people}} not in the department",
     "role": "Role in the department",
     "cancel": "Cancel",
     "add": "Add members",
@@ -2071,6 +2071,13 @@
     "types": "Types",
     "noTypes": "No types"
   },
+  "attentionSection": {
+    "title": "Needs you today",
+    "empty": "Nothing needs you today.",
+    "details": "Details",
+    "detailsFor": "Details: {title}",
+    "more": "+{count} more"
+  },
   "createdFooter": {
     "created": "Created {date}"
   },
@@ -2086,7 +2093,7 @@
     "tabs": {
       "overview": "Overview",
       "issues": "Issues",
-      "members": "Members",
+      "members": "Team",
       "settings": "Settings"
     },
     "adminBadge": "Admin",
@@ -2126,19 +2133,29 @@
       "dates": "Dates",
       "lead": "Lead",
       "departments": "Departments",
-      "from": "From {date}"
+      "from": "From {date}",
+      "range": "{start} – {end}",
+      "statuses": "Statuses",
+      "issueTypes": "Issue types",
+      "noTypes": "None yet",
+      "access": "Access"
     },
     "progress": {
-      "title": "Progress",
-      "summary": "{count, plural, one {# issue} other {# issues}} · {percent} done",
+      "title": "Progress issues",
       "empty": "No issues yet."
     },
     "overdue": {
       "title": "Overdue",
-      "summary": "{issues, plural, =0 {} one {# issue} other {# issues}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# checklist item} other {# checklist items}}",
+      "summary": "{issues, plural, one {# issue} other {# issues}}",
       "empty": "Nothing overdue.",
       "daysLate": "{count, plural, one {# day} other {# days}}",
-      "markDone": "Mark “{text}” as done"
+      "seeMore": "+{count} more"
+    },
+    "attention": {
+      "overdue": "{count, plural, one {# day} other {# days}} late · {department}",
+      "mention": "{name} mentioned you · {ago}",
+      "assigned": "Assigned to you by {name} · {ago}",
+      "checklist": "Due today · {department}"
     },
     "activity": {
       "title": "Recent activity",
@@ -2151,12 +2168,7 @@
     },
     "knowledge": {
       "title": "Linked knowledge",
-      "link": "Link article",
-      "empty": "No linked articles.",
-      "status": {
-        "published": "Published",
-        "draft": "Draft"
-      }
+      "empty": "No linked articles."
     },
     "issues": {
       "boardLabel": "{project} board",

@@ -80,7 +80,7 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
       <div className="flex items-center gap-3">
         <span
           aria-hidden
-          className="grid size-10 shrink-0 place-items-center rounded-lg bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300"
+          className="grid size-10 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300"
         >
           <Users className="size-5" />
         </span>

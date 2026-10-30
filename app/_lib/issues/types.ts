@@ -230,7 +230,19 @@ export type ProjectOverview = {
   progress: { department: DepartmentRef, counts: Record<IssueStatusKind, number> }[]
   overdue: ProjectOverdueItem[]
   activity: ProjectActivity[]
+  /** What's waiting on the current user in the project, the most urgent first. */
+  attention: ProjectAttentionItem[]
+  /** Items beyond the ones listed. */
+  moreAttention: number
 }
+
+/** Something in a project waiting on the current user today. Dates are ISO date-times, `due` a YYYY-MM-DD key. */
+export type ProjectAttentionItem = { id: string, issueId: number } & (
+  | { kind: "overdue", title: string, department: DepartmentRef, due: string }
+  | { kind: "mention", title: string, actor: string, at: string }
+  | { kind: "assigned", title: string, actor: string, at: string }
+  | { kind: "checklist", text: string, department: DepartmentRef }
+)
 
 /** How issues from several departments are grouped: by status kind, or one row per department. */
 export const ISSUE_GROUPINGS = ["kind", "department"] as const

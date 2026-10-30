@@ -26,6 +26,8 @@ const x200Overview = (): ProjectOverview => ({
     { kind: "issue", id: 101, title: "Coffee machine leaks after descaling", priority: "URGENT", department: SUPPORT, due: dayFromToday(-1) },
     { kind: "issue", id: 111, title: "Bluetooth module certification", priority: "LOW", department: DEVELOPMENT, due: dayFromToday(-4) },
     { kind: "checklist", id: 204, text: "Send spare-part prices to distributors", department: OPERATIONS, due: dayFromToday(-2) },
+    { kind: "issue", id: 109, title: "Milk frother pressure is low", priority: "HIGH", department: SUPPORT, due: dayFromToday(-3) },
+    { kind: "issue", id: 102, title: "Firmware 2.4 breaks the milk frother", priority: "HIGH", department: DEVELOPMENT, due: dayFromToday(-1) },
   ],
   activity: [
     { id: 1, actor: "Marco Rossi", at: timeAgo(HOUR), kind: "statusChanged", issueTitle: "Firmware 2.4 breaks the milk frother", status: "In review" },
@@ -33,6 +35,13 @@ const x200Overview = (): ProjectOverview => ({
     { id: 3, actor: "Tom Keller", at: timeAgo(DAY), kind: "movedIntoProject", issueTitle: "Order replacement gaskets for Q4" },
     { id: 4, actor: "Jane Cooper", at: timeAgo(2 * DAY), kind: "memberAdded", member: "Andrea Pozzi", department: "Operations" },
   ],
+  attention: [
+    { id: "overdue-101", kind: "overdue", issueId: 101, title: "Coffee machine leaks after descaling", department: SUPPORT, due: dayFromToday(-1) },
+    { id: "mention-102", kind: "mention", issueId: 102, title: "Firmware 2.4 breaks the milk frother", actor: "Marco Rossi", at: timeAgo(HOUR) },
+    { id: "assigned-105", kind: "assigned", issueId: 105, title: "Update the descaling guide for X200", actor: "Jane Cooper", at: timeAgo(DAY) },
+    { id: "checklist-104", kind: "checklist", issueId: 104, text: "Confirm the gasket supplier", department: OPERATIONS },
+  ],
+  moreAttention: 2,
 })
 
 // Splits a project's counts across its departments, the lead taking what doesn't divide evenly.
@@ -62,4 +71,6 @@ export const mockProjectOverview = (project: ProjectSummary): ProjectOverview =>
             department: project.leadDepartment.name,
           },
         ],
+        attention: [],
+        moreAttention: 0,
       }

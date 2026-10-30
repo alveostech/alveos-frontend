@@ -84,7 +84,7 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
               />
             )}
             <ShareButton href={baseHref} />
-            <NewIssueButton departmentId={project.leadDepartment.id} project={project} />
+            {issuesTab && <NewIssueButton departmentId={project.leadDepartment.id} project={project} />}
           </>
         }
         // The tabs sit on the title's row, so the header has no row under it.

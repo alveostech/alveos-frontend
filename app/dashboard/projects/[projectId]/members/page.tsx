@@ -11,12 +11,11 @@ import { DepartmentChip } from "@/app/_components/department-chip/DepartmentChip
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
 import { Menu } from "@/app/_components/menu/Menu"
-import { SupervisionCard, WhoSeesItCard } from "@/app/_components/project-audience/ProjectAudienceCards"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Table, type TableColumn, type TableSorter } from "@/app/_components/table/Table"
 import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
 import { toDateKey } from "@/app/_lib/issues/my-work"
-import { MOCK_PEOPLE, mockProjectAudience } from "@/app/_lib/issues/people-mock"
+import { MOCK_PEOPLE } from "@/app/_lib/issues/people-mock"
 import type { ProjectMember, ProjectRole } from "@/app/_lib/issues/types"
 import { useProject } from "../project-context"
 
@@ -40,7 +39,6 @@ const ProjectMembersPage = () => {
   const [removeOpen, setRemoveOpen] = useState(false)
 
   const { members } = project
-  const audience = mockProjectAudience(members, project.leadDepartment.id)
   const adminCount = members.filter((member) => member.role === "ADMIN").length
   const candidates = MOCK_PEOPLE.filter((person) => !members.some(({ id }) => id === person.id))
   const wholeDepartments = project.access.wholeDepartment
@@ -166,7 +164,7 @@ const ProjectMembersPage = () => {
       </div>
 
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
-        {/* Takes the room left by the cards, which sit at the right edge under "Add members". */}
+        {/* As wide as when the side cards sat at the right edge: their column stays, empty. */}
         <div className="min-w-0 flex-1">
           <Table
             columns={columns}
@@ -179,12 +177,7 @@ const ProjectMembersPage = () => {
             emptyMessage={query ? t("noMatch") : t("empty")}
           />
         </div>
-
-        {/* Who supervises the project through their role, and who sees it in each department. */}
-        <aside className="flex w-full flex-col gap-4 xl:w-96 xl:shrink-0">
-          <SupervisionCard audience={audience} />
-          <WhoSeesItCard audience={audience} />
-        </aside>
+        <div aria-hidden className="hidden xl:block xl:w-96 xl:shrink-0" />
       </div>
 
       <AddProjectMembersModal

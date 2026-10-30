@@ -46,13 +46,15 @@ type DepartmentMembersManagerProps = {
   onMembersChanged?: () => void
   /** Shows who the department's admins are, and what each role can do, above the list. */
   showAdmins?: boolean
+  /** Keeps a project's Team tab width: the table leaves an empty side column on wide screens. */
+  narrowTable?: boolean
 }
 
 /**
  * A department's members: list, add, change roles, remove. The department
  * always keeps at least one admin: the last one can't be demoted or removed.
  */
-export const DepartmentMembersManager = ({ department, onMembersChanged, showAdmins = false }: DepartmentMembersManagerProps) => {
+export const DepartmentMembersManager = ({ department, onMembersChanged, showAdmins = false, narrowTable = false }: DepartmentMembersManagerProps) => {
   const t = useTranslations("department")
   const tMembers = useTranslations("members")
   const tDepartmentRoles = useTranslations("manageUserDrawer.departmentRoles")
@@ -148,7 +150,12 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
         setCandidates(status === 200
           ? data.items
             .filter((user) => !user.departments.some(({ id }) => id === department.id))
-            .map(({ id, name, email }) => ({ id, name, email }))
+            .map(({ id, name, email, departments }) => ({
+              id,
+              name,
+              email,
+              departments: departments.map((other) => ({ id: other.id, name: other.name })),
+            }))
           : [])
       })
       .catch(() => {
@@ -371,21 +378,26 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
         <p className="mb-3 text-sm text-red-600 dark:text-red-400">{t("actionError")}</p>
       )}
 
-      {loadingMembers && pagination === null ? (
-        showTableLoading && <Skeleton count={4} />
-      ) : (
-        <Table
-          columns={columns}
-          data={sortedMembers}
-          rowKey={(member) => member.id}
-          sorter={sorter as TableSorter | undefined}
-          onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
-          pagination={pagination ?? undefined}
-          onPageChange={(nextPage) => setQueryState({ page: nextPage })}
-          emptyMessage={t("empty")}
-          loading={showTableLoading}
-        />
-      )}
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        <div className="min-w-0 flex-1">
+          {loadingMembers && pagination === null ? (
+            showTableLoading && <Skeleton count={4} />
+          ) : (
+            <Table
+              columns={columns}
+              data={sortedMembers}
+              rowKey={(member) => member.id}
+              sorter={sorter as TableSorter | undefined}
+              onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}
+              pagination={pagination ?? undefined}
+              onPageChange={(nextPage) => setQueryState({ page: nextPage })}
+              emptyMessage={t("empty")}
+              loading={showTableLoading}
+            />
+          )}
+        </div>
+        {narrowTable && <div aria-hidden className="hidden xl:block xl:w-96 xl:shrink-0" />}
+      </div>
 
       <AddDepartmentMembersModal
         open={addOpen}

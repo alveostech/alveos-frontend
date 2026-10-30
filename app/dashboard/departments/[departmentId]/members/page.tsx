@@ -6,7 +6,7 @@ import { useDepartment } from "../department-context"
 // The layout has already loaded the department and checked access.
 const DepartmentMembersPage = () => {
   const { department, refreshMemberCount } = useDepartment()
-  return <DepartmentMembersManager department={department} onMembersChanged={refreshMemberCount} />
+  return <DepartmentMembersManager department={department} onMembersChanged={refreshMemberCount} narrowTable />
 }
 
 export default DepartmentMembersPage

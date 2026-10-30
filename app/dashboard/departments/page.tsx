@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Plus } from "lucide-react"
+import { Plus, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import type { DepartmentSummarySchema } from "@/sdk/api"
@@ -161,10 +161,13 @@ const DepartmentsPage = () => {
 
   return (
     <DashboardPage
-      title={t("title")}
-      breadcrumbLeadAsTitle
-      hideTitle
-      breadcrumbItems={[{ href: "/dashboard/departments", label: t("title") }]}
+      title={
+        <span className="flex items-center gap-2.5 text-xl">
+          {/* The sidebar's icon for departments. */}
+          <Users aria-hidden className="size-5 shrink-0" />
+          {t("title")}
+        </span>
+      }
     >
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <SearchBar
