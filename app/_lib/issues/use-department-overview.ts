@@ -3,7 +3,10 @@
 import { MOCK_DEPARTMENT_OVERVIEW, type DepartmentOverviewMock } from "./department-overview-mock"
 import { MOCK_PROJECTS } from "./projects-mock"
 import type { IssueStatus, IssueType } from "./types"
+import type { IssueApiFilter } from "./issue-api-filters"
 import { useDepartmentIssues } from "./use-department-issues"
+
+const NO_FILTERS: IssueApiFilter[] = []
 
 export type DepartmentTeamLoad = {
   person: { id: number, name: string }
@@ -28,23 +31,26 @@ export type DepartmentOverviewData = DepartmentOverviewMock & {
 }
 
 /**
- * A department's Overview data. The counts come from the mock issues behind the
- * board, the rest from `MOCK_DEPARTMENT_OVERVIEW`, until the API has them.
- * `null` while loading.
+ * A department's Overview data. Status and open counts are the API's totals; type counts and
+ * team load come from the issues the board loads first, the rest from `MOCK_DEPARTMENT_OVERVIEW`,
+ * until the API has them. `null` while loading.
  */
 export const useDepartmentOverview = (departmentId: number): DepartmentOverviewData | null => {
-  const { data } = useDepartmentIssues(departmentId)
+  const { data, loading } = useDepartmentIssues(departmentId, NO_FILTERS)
 
-  if (!data) {
+  if (!data || loading) {
     return null
   }
 
-  const openIssues = data.issues.filter((issue) => issue.status.kind !== "DONE")
+  const totalOf = (status: IssueStatus) => data.byStatus[status.id]?.total ?? 0
+  // TODO: type counts and team load from the API: these only see each status's first page
+  const issues = data.statuses.flatMap((status) => data.byStatus[status.id]?.issues ?? [])
+  const openIssues = issues.filter((issue) => issue.status.kind !== "DONE")
   const isLate = (issue: (typeof openIssues)[number]) =>
     issue.sla !== null && !issue.sla.paused && new Date(issue.sla.dueAt).getTime() < data.now
 
   const types = new Map<number, { type: IssueType, count: number }>()
-  for (const issue of data.issues) {
+  for (const issue of issues) {
     const entry = types.get(issue.type.id) ?? { type: issue.type, count: 0 }
     entry.count += 1
     types.set(issue.type.id, entry)
@@ -64,12 +70,9 @@ export const useDepartmentOverview = (departmentId: number): DepartmentOverviewD
   return {
     ...MOCK_DEPARTMENT_OVERVIEW,
     now: data.now,
-    open: openIssues.length,
+    open: data.statuses.filter((status) => status.kind !== "DONE").reduce((sum, status) => sum + totalOf(status), 0),
     breached: openIssues.filter(isLate).length,
-    statuses: data.statuses.map((status) => ({
-      status,
-      count: data.issues.filter((issue) => issue.status.id === status.id).length,
-    })),
+    statuses: data.statuses.map((status) => ({ status, count: totalOf(status) })),
     types: [...types.values()].sort((a, b) => b.count - a.count),
     teamLoad: [...load.values()].sort((a, b) => b.open - a.open),
     projects: MOCK_PROJECTS
