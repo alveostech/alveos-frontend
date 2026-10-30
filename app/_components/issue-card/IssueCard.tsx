@@ -43,9 +43,10 @@ export const IssueCard = ({
   onOpen,
 }: IssueCardProps) => {
   const t = useTranslations("issueCard")
+  const tRow = useTranslations("workItemRow")
   const tPriority = useTranslations("issuePriority")
   const project = showProject ? issue.project : null
-  const hasDetails = issue.checklist.total > 0 || issue.sharedWith > 0 || project !== null
+  const hasDetails = issue.checklist.total > 0 || issue.sharedWith > 0 || issue.sharedWithMe || project !== null
   const title = (
     <>
       {issue.title}
@@ -125,6 +126,7 @@ export const IssueCard = ({
           {issue.sharedWith > 0 && (
             <span>{t("shared", { count: issue.sharedWith })}</span>
           )}
+          {issue.sharedWithMe && <span>{tRow("sharedWithYou")}</span>}
           {project && <Chip>{project.name}</Chip>}
         </div>
       )}

@@ -19,7 +19,7 @@ import { Switch } from "@/app/_components/input/Switch"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { PublicFormFields, type PublicFormField } from "@/app/_components/public-form-fields/PublicFormFields"
 import { PublicPagePreview } from "@/app/_components/public-page-preview/PublicPagePreview"
-import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import { slugify, useHost } from "@/app/_lib/public-page/address"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import { useDepartment } from "../../department-context"
@@ -48,6 +48,8 @@ const DepartmentPublicPage = () => {
   const t = useTranslations("department.publicPage")
   const format = useFormatter()
   const { department, membership } = useDepartment()
+  const { projects } = useProjects("mine")
+  const myProjects = projects ?? []
   const host = useHost()
   const { issueTypes, fields: customFields } = useDepartmentIssueTypes(department.id)
 
@@ -126,8 +128,7 @@ const DepartmentPublicPage = () => {
   const triageFields = typeFields.filter(
     (field) => field.staffRequired && !formFields.some((item) => item.fieldId === field.fieldId && item.required),
   )
-  const routedProject = MOCK_PROJECTS.find((project) => String(project.id) === routing)
-  // Mock projects only know their members by name.
+  const routedProject = myProjects.find((project) => String(project.id) === routing)
   const notInProject = routedProject && memberNames
     ? memberNames.filter((name) => !routedProject.members.some((member) => member.name === name))
     : []
@@ -311,7 +312,7 @@ const DepartmentPublicPage = () => {
               onChange={setRouting}
               options={[
                 { value: NO_PROJECT, label: t("routing.none", { department: department.name }) },
-                ...MOCK_PROJECTS.map((project) => ({ value: String(project.id), label: project.name })),
+                ...myProjects.map((project) => ({ value: String(project.id), label: project.name })),
               ]}
             />
           </div>

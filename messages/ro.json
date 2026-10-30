@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "Board cu toate problemele",
-      "listLabel": "Toate problemele"
+      "listLabel": "Toate problemele",
+      "loadError": "Nu am putut încărca problemele. Încearcă din nou."
     },
     "triage": {
       "label": "De triat",
@@ -1907,7 +1908,10 @@
     "columns": "Coloane",
     "groupStatus": "Grupare: Status",
     "sortDue": "Sortare: Termen",
-    "department": "Departament: {department}"
+    "department": "Departament: {department}",
+    "assignee": "Responsabil: {assignee}",
+    "type": "Tip: {type}",
+    "priority": "Prioritate: {priority}"
   },
   "statusKind": {
     "OPEN": "Deschis",
@@ -1970,7 +1974,8 @@
     "leadIs": "Departament coordonator: {department}",
     "searchPlaceholder": "Caută proiecte",
     "empty": "Încă nu faci parte din niciun proiect.",
-    "noResults": "Niciun proiect nu corespunde căutării."
+    "noResults": "Niciun proiect nu corespunde căutării.",
+    "loadError": "Nu am putut încărca proiectele. Încearcă din nou."
   },
   "departments": {
     "title": "Departamente",
@@ -2024,7 +2029,8 @@
     "visibility": "Issue-urile din acest proiect sunt vizibile pentru adminii departamentelor și adminii organizației.",
     "startsEmpty": "Pornește gol · mută issue-uri aici sau creează-le din proiect",
     "cancel": "Anulează",
-    "create": "Creează proiectul"
+    "create": "Creează proiectul",
+    "saveError": "Nu am putut crea proiectul. Încearcă din nou."
   },
   "newIssueModal": {
     "title": "Problemă nouă",
@@ -2136,7 +2142,8 @@
         "body": "Rămâne în departamentul său și păstrează issue-urile atribuite. Îl poți adăuga din nou oricând.",
         "confirm": "Elimină"
       },
-      "noneLate": "Niciunul întârziat"
+      "noneLate": "Niciunul întârziat",
+      "loadError": "Nu am putut încărca membrii. Încearcă din nou."
     },
     "about": {
       "title": "Despre",
@@ -2233,8 +2240,8 @@
           "label": "Gestionarea membrilor",
           "description": "Cine poate adăuga și elimina persoane și schimba roluri.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2262,9 @@
             "label": "Partajează un singur issue în afara proiectului",
             "description": "Persoana vede doar acel issue. Nu intră în proiect.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "Toți"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "Toți"
             }
           },
           "showProjectName": {
@@ -2339,7 +2346,8 @@
           "confirm": "Marchează ca finalizat"
         }
       }
-    }
+    },
+    "saveError": "Nu am putut salva modificările. Încearcă din nou."
   },
   "issueLayoutSwitch": {
     "label": "Aspect",
@@ -2474,7 +2482,8 @@
           "noDue": "fără termen",
           "reminderOn": "memento activ",
           "reminderOff": "memento dezactivat"
-        }
+        },
+        "movedOutOfProject": "{actor} a scos această problemă din {project}"
       },
       "fromSource": "<from>din <i>{source}</i></from>",
       "fromSourceAt": "<from>din <i>{source}</i>, {time}</from>"

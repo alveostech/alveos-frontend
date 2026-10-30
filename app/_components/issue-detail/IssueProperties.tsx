@@ -1,13 +1,11 @@
 import type { ReactNode } from "react"
-import { Folder, Lock } from "lucide-react"
+import { Lock } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar, AvatarStack } from "@/app/_components/avatar/Avatar"
 import type { IssueDetail, IssueEdit, IssueEditOptions, IssueSlaDetail } from "@/app/_lib/issues/types"
-import { AssigneeField, CustomField, DueField, LabelsField, PriorityField, StatusField } from "./IssuePropertyFields"
+import { AssigneeField, CustomField, DueField, LabelsField, PriorityField, ProjectField, StatusField } from "./IssuePropertyFields"
 
 const MINUTE = 60 * 1000
-
-const MUTED = "text-zinc-400 dark:text-zinc-500"
 
 const LABEL_CLASSES = "text-xs text-zinc-500 dark:text-zinc-400"
 
@@ -113,8 +111,8 @@ type IssuePropertiesProps = {
 
 /**
  * The side panel of an issue's page: its details and its type's fields, edited
- * in place, then its SLA and who can see it. The project, the home department
- * and the requester are read-only.
+ * in place, then its SLA and who can see it. The home department and the
+ * requester are read-only.
  */
 export const IssueProperties = ({ issue, options, onEdit, now }: IssuePropertiesProps) => {
   const t = useTranslations("issueDetail.properties")
@@ -143,17 +141,8 @@ export const IssueProperties = ({ issue, options, onEdit, now }: IssueProperties
         <Property label={t("due")} htmlFor="issue-property-due">
           <DueField id="issue-property-due" {...fieldProps} />
         </Property>
-        <Property label={t("project")}>
-          <span className="flex items-center gap-1.5 px-2">
-            {issue.project ? (
-              <>
-                <Folder aria-hidden className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
-                {issue.project.name}
-              </>
-            ) : (
-              <span className={MUTED}>{t("none")}</span>
-            )}
-          </span>
+        <Property label={t("project")} htmlFor="issue-property-project">
+          <ProjectField id="issue-property-project" issue={issue} onEdit={onEdit} />
         </Property>
         <Property label={t("department")}>
           <span className="flex items-center gap-1.5 px-2 text-zinc-600 dark:text-zinc-300">

@@ -828,7 +828,7 @@ export const UIKitGallery = () => {
         <AddProjectMembersModal
           open={addProjectMembersOpen}
           onClose={() => setAddProjectMembersOpen(false)}
-          candidates={MOCK_PEOPLE}
+          candidates={MOCK_PEOPLE.map((person) => ({ ...person, departments: [person.department] }))}
           departments={[...new Map(MOCK_PEOPLE.map(({ department }) => [department.id, department])).values()]}
           defaultRole="MEMBER"
           onAdd={() => setAddProjectMembersOpen(false)}

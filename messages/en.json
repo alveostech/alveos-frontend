@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "All issues board",
-      "listLabel": "All issues"
+      "listLabel": "All issues",
+      "loadError": "Couldn’t load the issues. Try again."
     },
     "triage": {
       "label": "Needs triage",
@@ -1907,7 +1908,10 @@
     "columns": "Columns",
     "groupStatus": "Group: Status",
     "sortDue": "Sort: Due date",
-    "department": "Department: {department}"
+    "department": "Department: {department}",
+    "assignee": "Assignee: {assignee}",
+    "type": "Type: {type}",
+    "priority": "Priority: {priority}"
   },
   "statusKind": {
     "OPEN": "Open",
@@ -1970,7 +1974,8 @@
     "leadIs": "Lead department: {department}",
     "searchPlaceholder": "Search projects",
     "empty": "You are not in any project yet.",
-    "noResults": "No projects match your search."
+    "noResults": "No projects match your search.",
+    "loadError": "Couldn’t load the projects. Try again."
   },
   "departments": {
     "title": "Departments",
@@ -2024,7 +2029,8 @@
     "visibility": "Issues in this project are visible to department admins and org admins.",
     "startsEmpty": "Starts empty · move issues in or create them from the project",
     "cancel": "Cancel",
-    "create": "Create project"
+    "create": "Create project",
+    "saveError": "Couldn’t create the project. Try again."
   },
   "newIssueModal": {
     "title": "New issue",
@@ -2136,7 +2142,8 @@
         "body": "They stay in their department and keep the issues assigned to them. You can add them back at any time.",
         "confirm": "Remove"
       },
-      "noneLate": "None late"
+      "noneLate": "None late",
+      "loadError": "Couldn’t load the members. Try again."
     },
     "about": {
       "title": "About",
@@ -2233,8 +2240,8 @@
           "label": "Manage members",
           "description": "Who can add and remove people and change roles.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2262,9 @@
             "label": "Share a single issue outside the project",
             "description": "The person sees only that issue. They don't join the project.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "All"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "All"
             }
           },
           "showProjectName": {
@@ -2339,7 +2346,8 @@
           "confirm": "Mark as completed"
         }
       }
-    }
+    },
+    "saveError": "Couldn’t save your changes. Try again."
   },
   "issueLayoutSwitch": {
     "label": "Layout",
@@ -2473,7 +2481,8 @@
           "noDue": "no due date",
           "reminderOn": "reminder on",
           "reminderOff": "reminder off"
-        }
+        },
+        "movedOutOfProject": "{actor} moved this issue out of {project}"
       },
       "label": "Conversation",
       "fromSource": "<from>from <i>{source}</i></from>",

@@ -6,6 +6,7 @@ import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { InboxList } from "@/app/_components/inbox-list/InboxList"
 import { IssueQuickViewPanel } from "@/app/_components/issue-detail/IssueQuickViewPanel"
 import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
+import { ScrollSentinel } from "@/app/_components/scroll-sentinel/ScrollSentinel"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
@@ -21,7 +22,7 @@ const PANEL_ID = "mentions-list"
 // issue opens in the drawer instead. Opening a mention marks it read.
 const MentionsAndSharedPage = () => {
   const t = useTranslations("issues.mentions")
-  const { data, loading, error, markRead } = useMentionsAndShared()
+  const { data, loading, error, markRead, loadMore, hasMore, loadingMore } = useMentionsAndShared()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const [{ show, item: selectedId }, setQueryState] = useMentionsQueryState()
   const { openIssue } = useIssueDrawerQueryState()
@@ -39,8 +40,9 @@ const MentionsAndSharedPage = () => {
 
   const shown = data.items.filter((item) => show === "all" || (show === "mentions" ? item.kind === "mention" : item.kind === "shared"))
   const selected = data.items.find((item) => item.id === selectedId) ?? null
-  const unreadCount = (kind?: InboxItem["kind"]) =>
-    data.items.filter((item) => (!kind || item.kind === kind) && !item.read && !readIds.has(item.id)).length
+  // Shares have no read state, so only mentions count; the API's total covers those not loaded yet.
+  const openedUnread = data.items.filter((item) => item.kind === "mention" && !item.read && readIds.has(item.id)).length
+  const unreadCount = (kind?: InboxItem["kind"]) => (kind === "shared" ? 0 : data.unreadCount - openedUnread)
 
   const select = (item: InboxItem) => {
     if (item.kind === "mention" && !item.read && !readIds.has(item.id)) {
@@ -77,6 +79,7 @@ const MentionsAndSharedPage = () => {
             onSelect={select}
             now={data.now}
           />
+          <ScrollSentinel loading={loadingMore} hasMore={hasMore} onLoadMore={loadMore} />
         </div>
       </div>
 

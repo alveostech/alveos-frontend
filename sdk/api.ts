@@ -520,6 +520,7 @@ export interface IssueListItemSchema {
    * @max 2147483647
    */
   statusId: number;
+  projectId: number | null;
   priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
   assigneeId: number | null;
   creatorId: number | null;
@@ -542,6 +543,15 @@ export interface IssueListItemSchema {
     /** @maxLength 255 */
     name: string;
   };
+  project: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  } | null;
   type: {
     /**
      * @min -2147483648
@@ -613,7 +623,8 @@ export interface IssueEventSchema {
     | "FIELD_VALUE_CHANGED"
     | "SHARED"
     | "UNSHARED"
-    | "DEPARTMENT_CHANGED";
+    | "DEPARTMENT_CHANGED"
+    | "PROJECT_CHANGED";
   payload: Partial<Record<string, any>>;
   creationTimestamp: any;
   actor: {
@@ -858,6 +869,7 @@ export interface TriageIssueSchema {
    * @max 2147483647
    */
   statusId: number;
+  projectId: number | null;
   priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
   assigneeId: number | null;
   creatorId: number | null;
@@ -880,6 +892,15 @@ export interface TriageIssueSchema {
     /** @maxLength 255 */
     name: string;
   };
+  project: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  } | null;
   type: {
     /**
      * @min -2147483648
@@ -1076,6 +1097,7 @@ export interface IssueDetailSchema {
    * @max 2147483647
    */
   statusId: number;
+  projectId: number | null;
   priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
   assigneeId: number | null;
   creatorId: number | null;
@@ -1098,6 +1120,15 @@ export interface IssueDetailSchema {
     /** @maxLength 255 */
     name: string;
   };
+  project: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  } | null;
   type: {
     /**
      * @min -2147483648
@@ -1186,7 +1217,8 @@ export interface IssueDetailSchema {
       | "FIELD_VALUE_CHANGED"
       | "SHARED"
       | "UNSHARED"
-      | "DEPARTMENT_CHANGED";
+      | "DEPARTMENT_CHANGED"
+      | "PROJECT_CHANGED";
     payload: Partial<Record<string, any>>;
     creationTimestamp: any;
     actor: {
@@ -1306,7 +1338,9 @@ export interface IssueDetailSchema {
     value: string | null;
     optionIds: number[];
   }[];
-  access: "DEPARTMENT" | "SHARED";
+  access: "DEPARTMENT" | "PROJECT" | "SHARED";
+  projectMembers: number;
+  projectMembersOutside: number;
   sharedWithPeople: {
     /**
      * @min -2147483648
@@ -1382,7 +1416,281 @@ export interface IssueDetailSchema {
       /** @maxLength 255 */
       name: string;
     }[];
+    projects: {
+      /**
+       * @min -2147483648
+       * @max 2147483647
+       */
+      id: number;
+      /** @maxLength 255 */
+      name: string;
+    }[];
   };
+}
+
+export interface ProjectSummarySchema {
+  /**
+   * @min -2147483648
+   * @max 2147483647
+   */
+  id: number;
+  /**
+   * @min -2147483648
+   * @max 2147483647
+   */
+  organizationId: number;
+  /** @maxLength 255 */
+  name: string;
+  description: string;
+  status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+  startDate: string | null;
+  endDate: string | null;
+  manageMembers: "ADMINS" | "MEMBERS";
+  defaultRole: "ADMIN" | "MEMBER";
+  wholeDepartment: boolean;
+  shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+  showProjectName: boolean;
+  creationTimestamp: any;
+  updateTimestamp: any;
+  leadDepartment: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  };
+  creator: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+    avatarColor:
+      | "BLUE"
+      | "CYAN"
+      | "VIOLET"
+      | "PINK"
+      | "EMERALD"
+      | "ORANGE"
+      | "SKY"
+      | "PURPLE";
+  } | null;
+  members: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+    avatarColor:
+      | "BLUE"
+      | "CYAN"
+      | "VIOLET"
+      | "PINK"
+      | "EMERALD"
+      | "ORANGE"
+      | "SKY"
+      | "PURPLE";
+    role: "ADMIN" | "MEMBER";
+  }[];
+  myRole: "ADMIN" | "MEMBER" | null;
+  departments: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  }[];
+  issueCounts: {
+    OPEN: number;
+    WAITING: number;
+    DONE: number;
+  };
+  health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+}
+
+export interface ProjectMemberSchema {
+  /**
+   * @min -2147483648
+   * @max 2147483647
+   */
+  id: number;
+  /** @maxLength 255 */
+  name: string;
+  /** @maxLength 255 */
+  email: string;
+  avatarColor:
+    | "BLUE"
+    | "CYAN"
+    | "VIOLET"
+    | "PINK"
+    | "EMERALD"
+    | "ORANGE"
+    | "SKY"
+    | "PURPLE";
+  accountCompleted: boolean;
+  role: "ADMIN" | "MEMBER";
+  joinedAt: any;
+  blocked: boolean;
+  departments: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  }[];
+  issues: {
+    OPEN: number;
+    WAITING: number;
+    DONE: number;
+  };
+  late: number;
+}
+
+export interface ProjectDepartmentSchema {
+  department: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+  };
+  statuses: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+    kind: "OPEN" | "WAITING" | "DONE";
+  }[];
+}
+
+export interface ProjectOverviewSchema {
+  progress: {
+    department: {
+      /**
+       * @min -2147483648
+       * @max 2147483647
+       */
+      id: number;
+      /** @maxLength 255 */
+      name: string;
+    };
+    counts: {
+      OPEN: number;
+      WAITING: number;
+      DONE: number;
+    };
+  }[];
+  overdue: {
+    kind: "ISSUE" | "CHECKLIST";
+    id: number;
+    issueId: number;
+    title: string;
+    priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+    department: {
+      /**
+       * @min -2147483648
+       * @max 2147483647
+       */
+      id: number;
+      /** @maxLength 255 */
+      name: string;
+    };
+    due: string;
+  }[];
+  activity: {
+    id: number;
+    kind: "STATUS_CHANGED" | "MOVED_INTO_PROJECT";
+    actor: string;
+    at: string;
+    issueTitle: string;
+    status: string | null;
+  }[];
+  attention: {
+    id: string;
+    kind: "OVERDUE" | "MENTION" | "ASSIGNED" | "CHECKLIST";
+    issueId: number;
+    title: string;
+    department: {
+      /**
+       * @min -2147483648
+       * @max 2147483647
+       */
+      id: number;
+      /** @maxLength 255 */
+      name: string;
+    };
+    actor: string | null;
+    at: string | null;
+    due: string | null;
+  }[];
+  moreAttention: number;
+}
+
+export interface ProjectAudienceSchema {
+  orgAdmins: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+    avatarColor:
+      | "BLUE"
+      | "CYAN"
+      | "VIOLET"
+      | "PINK"
+      | "EMERALD"
+      | "ORANGE"
+      | "SKY"
+      | "PURPLE";
+  }[];
+  leadAdmins: {
+    /**
+     * @min -2147483648
+     * @max 2147483647
+     */
+    id: number;
+    /** @maxLength 255 */
+    name: string;
+    avatarColor:
+      | "BLUE"
+      | "CYAN"
+      | "VIOLET"
+      | "PINK"
+      | "EMERALD"
+      | "ORANGE"
+      | "SKY"
+      | "PURPLE";
+  }[];
+  hidden: {
+    department: {
+      /**
+       * @min -2147483648
+       * @max 2147483647
+       */
+      id: number;
+      /** @maxLength 255 */
+      name: string;
+    };
+    hidden: number;
+    total: number;
+  }[];
 }
 
 export interface KnowledgeFolderSchema {
@@ -4332,7 +4640,7 @@ export class Api<
           | "-updateTimestamp";
         /** @maxItems 20 */
         filters?: {
-          /** @pattern ^(status|statusKind|type|assignee|priority|label|due|title|custom:\d+)$ */
+          /** @pattern ^(department|project|status|statusKind|type|assignee|priority|label|due|title|custom:\d+)$ */
           field: string;
           operator:
             | "IS_ANY_OF"
@@ -4378,6 +4686,7 @@ export class Api<
              * @max 2147483647
              */
             statusId: number;
+            projectId: number | null;
             priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
             assigneeId: number | null;
             creatorId: number | null;
@@ -4400,6 +4709,15 @@ export class Api<
               /** @maxLength 255 */
               name: string;
             };
+            project: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            } | null;
             type: {
               /**
                * @min -2147483648
@@ -4475,12 +4793,15 @@ export class Api<
      * No description
      *
      * @tags issues
-     * @name ListMyIssues
-     * @summary List the issues assigned to me, across my departments
-     * @request POST:/issues/list-mine
+     * @name ListOrganizationIssues
+     * @summary List the issues I can open in an organization, across its departments
+     * @request POST:/issues/list-by-organization
      */
-    listMyIssues: (
+    listOrganizationIssues: (
       data: {
+        handler: {
+          targetOrganizationId: number;
+        };
         page?: number;
         nItems?: number;
         sorter?:
@@ -4497,6 +4818,8 @@ export class Api<
         /** @maxItems 20 */
         filters?: {
           field:
+            | "department"
+            | "project"
             | "status"
             | "statusKind"
             | "type"
@@ -4549,6 +4872,7 @@ export class Api<
              * @max 2147483647
              */
             statusId: number;
+            projectId: number | null;
             priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
             assigneeId: number | null;
             creatorId: number | null;
@@ -4571,6 +4895,427 @@ export class Api<
               /** @maxLength 255 */
               name: string;
             };
+            project: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            } | null;
+            type: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              color:
+                | "ZINC"
+                | "RED"
+                | "ORANGE"
+                | "AMBER"
+                | "GREEN"
+                | "CYAN"
+                | "BLUE"
+                | "VIOLET";
+            };
+            status: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              kind: "OPEN" | "WAITING" | "DONE";
+            };
+            assignee: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              avatarColor:
+                | "BLUE"
+                | "CYAN"
+                | "VIOLET"
+                | "PINK"
+                | "EMERALD"
+                | "ORANGE"
+                | "SKY"
+                | "PURPLE";
+            } | null;
+            checklist: {
+              done: number;
+              total: number;
+            };
+            sharedWith: number;
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/issues/list-by-organization`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags issues
+     * @name ListProjectIssues
+     * @summary List a project's issues, across its departments
+     * @request POST:/issues/list-by-project
+     */
+    listProjectIssues: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        page?: number;
+        nItems?: number;
+        sorter?:
+          | "number"
+          | "-number"
+          | "priority"
+          | "-priority"
+          | "due"
+          | "-due"
+          | "openedAt"
+          | "-openedAt"
+          | "updateTimestamp"
+          | "-updateTimestamp";
+        /** @maxItems 20 */
+        filters?: {
+          field:
+            | "department"
+            | "project"
+            | "status"
+            | "statusKind"
+            | "type"
+            | "assignee"
+            | "priority"
+            | "label"
+            | "due"
+            | "title";
+          operator:
+            | "IS_ANY_OF"
+            | "IS_NONE_OF"
+            | "CONTAINS"
+            | "BEFORE"
+            | "AFTER"
+            | "BETWEEN";
+          /**
+           * @maxItems 100
+           * @minItems 1
+           */
+          values: string[];
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            departmentId: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            number: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            typeId: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            statusId: number;
+            projectId: number | null;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
+            assigneeId: number | null;
+            creatorId: number | null;
+            /** @maxLength 255 */
+            title: string;
+            due: null | string;
+            labels: string[];
+            requesterName: string | null;
+            channel: "INTERNAL" | "PUBLIC_PAGE" | "EMAIL";
+            openedAt: any;
+            updateTimestamp: any;
+            closedAt: null;
+            key: string;
+            department: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            project: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            } | null;
+            type: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              color:
+                | "ZINC"
+                | "RED"
+                | "ORANGE"
+                | "AMBER"
+                | "GREEN"
+                | "CYAN"
+                | "BLUE"
+                | "VIOLET";
+            };
+            status: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              kind: "OPEN" | "WAITING" | "DONE";
+            };
+            assignee: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              avatarColor:
+                | "BLUE"
+                | "CYAN"
+                | "VIOLET"
+                | "PINK"
+                | "EMERALD"
+                | "ORANGE"
+                | "SKY"
+                | "PURPLE";
+            } | null;
+            checklist: {
+              done: number;
+              total: number;
+            };
+            sharedWith: number;
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/issues/list-by-project`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags issues
+     * @name GetIssueEditOptions
+     * @summary Get what an issue's status, assignee and labels can be set to
+     * @request POST:/issues/edit-options
+     */
+    getIssueEditOptions: (
+      data: {
+        handler: {
+          targetDepartmentId?: number;
+          targetIssueId?: number;
+        };
+        issueId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          statuses: {
+            id: number;
+            name: string;
+            kind: "OPEN" | "WAITING" | "DONE";
+          }[];
+          people: {
+            id: number;
+            name: string;
+          }[];
+          labels: string[];
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/issues/edit-options`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags issues
+     * @name ListMyIssues
+     * @summary List the issues assigned to me, across my departments
+     * @request POST:/issues/list-mine
+     */
+    listMyIssues: (
+      data: {
+        page?: number;
+        nItems?: number;
+        sorter?:
+          | "number"
+          | "-number"
+          | "priority"
+          | "-priority"
+          | "due"
+          | "-due"
+          | "openedAt"
+          | "-openedAt"
+          | "updateTimestamp"
+          | "-updateTimestamp";
+        /** @maxItems 20 */
+        filters?: {
+          field:
+            | "department"
+            | "project"
+            | "status"
+            | "statusKind"
+            | "type"
+            | "assignee"
+            | "priority"
+            | "label"
+            | "due"
+            | "title";
+          operator:
+            | "IS_ANY_OF"
+            | "IS_NONE_OF"
+            | "CONTAINS"
+            | "BEFORE"
+            | "AFTER"
+            | "BETWEEN";
+          /**
+           * @maxItems 100
+           * @minItems 1
+           */
+          values: string[];
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            departmentId: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            number: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            typeId: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            statusId: number;
+            projectId: number | null;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
+            assigneeId: number | null;
+            creatorId: number | null;
+            /** @maxLength 255 */
+            title: string;
+            due: null | string;
+            labels: string[];
+            requesterName: string | null;
+            channel: "INTERNAL" | "PUBLIC_PAGE" | "EMAIL";
+            openedAt: any;
+            updateTimestamp: any;
+            closedAt: null;
+            key: string;
+            department: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            project: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            } | null;
             type: {
               /**
                * @min -2147483648
@@ -4712,6 +5457,7 @@ export class Api<
            * @max 2147483647
            */
           statusId: number;
+          projectId: number | null;
           priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
           assigneeId: number | null;
           creatorId: number | null;
@@ -4734,6 +5480,15 @@ export class Api<
             /** @maxLength 255 */
             name: string;
           };
+          project: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          } | null;
           type: {
             /**
              * @min -2147483648
@@ -4822,7 +5577,8 @@ export class Api<
               | "FIELD_VALUE_CHANGED"
               | "SHARED"
               | "UNSHARED"
-              | "DEPARTMENT_CHANGED";
+              | "DEPARTMENT_CHANGED"
+              | "PROJECT_CHANGED";
             payload: Partial<Record<string, any>>;
             creationTimestamp: any;
             actor: {
@@ -4942,7 +5698,9 @@ export class Api<
             value: null | string;
             optionIds: number[];
           }[];
-          access: "DEPARTMENT" | "SHARED";
+          access: "DEPARTMENT" | "PROJECT" | "SHARED";
+          projectMembers: number;
+          projectMembersOutside: number;
           sharedWithPeople: {
             /**
              * @min -2147483648
@@ -5018,6 +5776,15 @@ export class Api<
               /** @maxLength 255 */
               name: string;
             }[];
+            projects: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            }[];
           };
         },
         {
@@ -5060,6 +5827,7 @@ export class Api<
         due?: string | null;
         /** @maxItems 20 */
         labels?: string[];
+        projectId?: number | null;
         /** @maxLength 255 */
         requesterName?: string | null;
         /** @maxItems 100 */
@@ -5100,6 +5868,7 @@ export class Api<
            * @max 2147483647
            */
           statusId: number;
+          projectId: number | null;
           priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
           assigneeId: number | null;
           creatorId: number | null;
@@ -5122,6 +5891,15 @@ export class Api<
             /** @maxLength 255 */
             name: string;
           };
+          project: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          } | null;
           type: {
             /**
              * @min -2147483648
@@ -5191,7 +5969,7 @@ export class Api<
      *
      * @tags issues
      * @name UpdateIssue
-     * @summary Change an issue's status, priority, assignee, due date or labels
+     * @summary Change an issue's status, priority, assignee, due date, labels or project
      * @request POST:/issues/update
      */
     updateIssue: (
@@ -5208,6 +5986,7 @@ export class Api<
         due?: string | null;
         /** @maxItems 20 */
         labels?: string[];
+        projectId?: number | null;
       },
       params: RequestParams = {},
     ) =>
@@ -5238,6 +6017,7 @@ export class Api<
            * @max 2147483647
            */
           statusId: number;
+          projectId: number | null;
           priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
           assigneeId: number | null;
           creatorId: number | null;
@@ -5260,6 +6040,15 @@ export class Api<
             /** @maxLength 255 */
             name: string;
           };
+          project: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          } | null;
           type: {
             /**
              * @min -2147483648
@@ -5895,6 +6684,22 @@ export class Api<
       data: {
         page?: number;
         nItems?: number;
+        /** @maxItems 20 */
+        filters?: {
+          field: "department" | "priority";
+          operator:
+            | "IS_ANY_OF"
+            | "IS_NONE_OF"
+            | "CONTAINS"
+            | "BEFORE"
+            | "AFTER"
+            | "BETWEEN";
+          /**
+           * @maxItems 100
+           * @minItems 1
+           */
+          values: string[];
+        }[];
       },
       params: RequestParams = {},
     ) =>
@@ -5927,7 +6732,9 @@ export class Api<
             nItems: number;
           };
         },
-        any
+        {
+          message: string;
+        }
       >({
         path: `/issues/checklist/list-mine`,
         method: "POST",
@@ -6040,6 +6847,7 @@ export class Api<
              * @max 2147483647
              */
             statusId: number;
+            projectId: number | null;
             priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
             assigneeId: number | null;
             creatorId: number | null;
@@ -6062,6 +6870,15 @@ export class Api<
               /** @maxLength 255 */
               name: string;
             };
+            project: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            } | null;
             type: {
               /**
                * @min -2147483648
@@ -6501,6 +7318,7 @@ export class Api<
            * @max 2147483647
            */
           statusId: number;
+          projectId: number | null;
           priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW";
           assigneeId: number | null;
           creatorId: number | null;
@@ -6523,6 +7341,15 @@ export class Api<
             /** @maxLength 255 */
             name: string;
           };
+          project: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          } | null;
           type: {
             /**
              * @min -2147483648
@@ -6580,6 +7407,1375 @@ export class Api<
         }
       >({
         path: `/issues/transfer`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  projects = {
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name CreateProject
+     * @summary Create a project led by a department, with its members
+     * @request POST:/projects/create
+     */
+    createProject: (
+      data: {
+        handler: {
+          targetDepartmentId: number;
+        };
+        /**
+         * @maxLength 255
+         * @pattern \S
+         */
+        name: string;
+        /** @maxLength 5000 */
+        description?: string;
+        /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+        startDate?: string | null;
+        /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+        endDate?: string | null;
+        /** @maxItems 500 */
+        members: {
+          userId: number;
+          role: "ADMIN" | "MEMBER";
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          description: string;
+          status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+          startDate: null | string;
+          endDate: null | string;
+          manageMembers: "ADMINS" | "MEMBERS";
+          defaultRole: "ADMIN" | "MEMBER";
+          wholeDepartment: boolean;
+          shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+          showProjectName: boolean;
+          creationTimestamp: any;
+          updateTimestamp: any;
+          leadDepartment: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          };
+          creator: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          } | null;
+          members: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+            role: "ADMIN" | "MEMBER";
+          }[];
+          myRole: "ADMIN" | "MEMBER" | null;
+          departments: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          }[];
+          issueCounts: {
+            OPEN: number;
+            WAITING: number;
+            DONE: number;
+          };
+          health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/create`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name ListOrganizationProjects
+     * @summary List an organization's projects
+     * @request POST:/projects/list-by-organization
+     */
+    listOrganizationProjects: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        page?: number;
+        nItems?: number;
+        /** @maxItems 20 */
+        filters?: {
+          field: "name" | "leadDepartment";
+          operator:
+            | "IS_ANY_OF"
+            | "IS_NONE_OF"
+            | "CONTAINS"
+            | "BEFORE"
+            | "AFTER"
+            | "BETWEEN";
+          /**
+           * @maxItems 100
+           * @minItems 1
+           */
+          values: string[];
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            organizationId: number;
+            /** @maxLength 255 */
+            name: string;
+            description: string;
+            status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+            startDate: null | string;
+            endDate: null | string;
+            manageMembers: "ADMINS" | "MEMBERS";
+            defaultRole: "ADMIN" | "MEMBER";
+            wholeDepartment: boolean;
+            shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+            showProjectName: boolean;
+            creationTimestamp: any;
+            updateTimestamp: any;
+            leadDepartment: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            creator: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              avatarColor:
+                | "BLUE"
+                | "CYAN"
+                | "VIOLET"
+                | "PINK"
+                | "EMERALD"
+                | "ORANGE"
+                | "SKY"
+                | "PURPLE";
+            } | null;
+            members: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              avatarColor:
+                | "BLUE"
+                | "CYAN"
+                | "VIOLET"
+                | "PINK"
+                | "EMERALD"
+                | "ORANGE"
+                | "SKY"
+                | "PURPLE";
+              role: "ADMIN" | "MEMBER";
+            }[];
+            myRole: "ADMIN" | "MEMBER" | null;
+            departments: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            }[];
+            issueCounts: {
+              OPEN: number;
+              WAITING: number;
+              DONE: number;
+            };
+            health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/list-by-organization`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name ListMyProjects
+     * @summary List the projects I'm in, in an organization
+     * @request POST:/projects/list-mine
+     */
+    listMyProjects: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        page?: number;
+        nItems?: number;
+        /** @maxItems 20 */
+        filters?: {
+          field: "name" | "leadDepartment";
+          operator:
+            | "IS_ANY_OF"
+            | "IS_NONE_OF"
+            | "CONTAINS"
+            | "BEFORE"
+            | "AFTER"
+            | "BETWEEN";
+          /**
+           * @maxItems 100
+           * @minItems 1
+           */
+          values: string[];
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            organizationId: number;
+            /** @maxLength 255 */
+            name: string;
+            description: string;
+            status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+            startDate: null | string;
+            endDate: null | string;
+            manageMembers: "ADMINS" | "MEMBERS";
+            defaultRole: "ADMIN" | "MEMBER";
+            wholeDepartment: boolean;
+            shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+            showProjectName: boolean;
+            creationTimestamp: any;
+            updateTimestamp: any;
+            leadDepartment: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            creator: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              avatarColor:
+                | "BLUE"
+                | "CYAN"
+                | "VIOLET"
+                | "PINK"
+                | "EMERALD"
+                | "ORANGE"
+                | "SKY"
+                | "PURPLE";
+            } | null;
+            members: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+              avatarColor:
+                | "BLUE"
+                | "CYAN"
+                | "VIOLET"
+                | "PINK"
+                | "EMERALD"
+                | "ORANGE"
+                | "SKY"
+                | "PURPLE";
+              role: "ADMIN" | "MEMBER";
+            }[];
+            myRole: "ADMIN" | "MEMBER" | null;
+            departments: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            }[];
+            issueCounts: {
+              OPEN: number;
+              WAITING: number;
+              DONE: number;
+            };
+            health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/list-mine`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name GetProject
+     * @summary Get a project
+     * @request POST:/projects/get
+     */
+    getProject: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          description: string;
+          status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+          startDate: null | string;
+          endDate: null | string;
+          manageMembers: "ADMINS" | "MEMBERS";
+          defaultRole: "ADMIN" | "MEMBER";
+          wholeDepartment: boolean;
+          shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+          showProjectName: boolean;
+          creationTimestamp: any;
+          updateTimestamp: any;
+          leadDepartment: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          };
+          creator: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          } | null;
+          members: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+            role: "ADMIN" | "MEMBER";
+          }[];
+          myRole: "ADMIN" | "MEMBER" | null;
+          departments: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          }[];
+          issueCounts: {
+            OPEN: number;
+            WAITING: number;
+            DONE: number;
+          };
+          health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/get`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name UpdateProject
+     * @summary Change a project's details, status and access settings
+     * @request POST:/projects/update
+     */
+    updateProject: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        /**
+         * @maxLength 255
+         * @pattern \S
+         */
+        name?: string;
+        /** @maxLength 5000 */
+        description?: string;
+        /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+        startDate?: string | null;
+        /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+        endDate?: string | null;
+        status?: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+        manageMembers?: "ADMINS" | "MEMBERS";
+        defaultRole?: "ADMIN" | "MEMBER";
+        wholeDepartment?: boolean;
+        shareIssues?: "ADMINS" | "MEMBERS" | "EVERYONE";
+        showProjectName?: boolean;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          description: string;
+          status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+          startDate: null | string;
+          endDate: null | string;
+          manageMembers: "ADMINS" | "MEMBERS";
+          defaultRole: "ADMIN" | "MEMBER";
+          wholeDepartment: boolean;
+          shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+          showProjectName: boolean;
+          creationTimestamp: any;
+          updateTimestamp: any;
+          leadDepartment: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          };
+          creator: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          } | null;
+          members: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+            role: "ADMIN" | "MEMBER";
+          }[];
+          myRole: "ADMIN" | "MEMBER" | null;
+          departments: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          }[];
+          issueCounts: {
+            OPEN: number;
+            WAITING: number;
+            DONE: number;
+          };
+          health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/update`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name DeleteProject
+     * @summary Delete a project of an organization
+     * @request POST:/projects/delete
+     */
+    deleteProject: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        projectId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          id: number;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/delete`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name ListProjectMembers
+     * @summary List a project's members
+     * @request POST:/projects/members/list
+     */
+    listProjectMembers: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        page?: number;
+        nItems?: number;
+        sorter?: "name" | "-name" | "email" | "-email";
+        /** @maxItems 20 */
+        filters?: {
+          field: "person";
+          operator:
+            | "IS_ANY_OF"
+            | "IS_NONE_OF"
+            | "CONTAINS"
+            | "BEFORE"
+            | "AFTER"
+            | "BETWEEN";
+          /**
+           * @maxItems 100
+           * @minItems 1
+           */
+          values: string[];
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            /** @maxLength 255 */
+            email: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+            accountCompleted: boolean;
+            role: "ADMIN" | "MEMBER";
+            joinedAt: any;
+            blocked: boolean;
+            departments: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            }[];
+            issues: {
+              OPEN: number;
+              WAITING: number;
+              DONE: number;
+            };
+            late: number;
+          }[];
+          pagination: {
+            page: number;
+            totalPages: number;
+            totalItems: number;
+            nItems: number;
+          };
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/members/list`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name ListProjectDepartments
+     * @summary List a project's departments with their statuses
+     * @request POST:/projects/departments/list
+     */
+    listProjectDepartments: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          department: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          };
+          statuses: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            kind: "OPEN" | "WAITING" | "DONE";
+          }[];
+        }[],
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/departments/list`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name GetProjectOverview
+     * @summary Get what a project's Overview tab shows
+     * @request POST:/projects/overview
+     */
+    getProjectOverview: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          progress: {
+            department: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            counts: {
+              OPEN: number;
+              WAITING: number;
+              DONE: number;
+            };
+          }[];
+          overdue: {
+            kind: "ISSUE" | "CHECKLIST";
+            id: number;
+            issueId: number;
+            title: string;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+            department: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            due: string;
+          }[];
+          activity: {
+            id: number;
+            kind: "STATUS_CHANGED" | "MOVED_INTO_PROJECT";
+            actor: string;
+            at: string;
+            issueTitle: string;
+            status: null | string;
+          }[];
+          attention: {
+            id: string;
+            kind: "OVERDUE" | "MENTION" | "ASSIGNED" | "CHECKLIST";
+            issueId: number;
+            title: string;
+            department: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            actor: null | string;
+            at: null | string;
+            due: null | string;
+          }[];
+          moreAttention: number;
+        },
+        any
+      >({
+        path: `/projects/overview`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name GetProjectAudience
+     * @summary Get who sees a project through their role, and who doesn't see it
+     * @request POST:/projects/audience
+     */
+    getProjectAudience: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          orgAdmins: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          }[];
+          leadAdmins: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          }[];
+          hidden: {
+            department: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /** @maxLength 255 */
+              name: string;
+            };
+            hidden: number;
+            total: number;
+          }[];
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/audience`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name AddProjectMembers
+     * @summary Add people to a project
+     * @request POST:/projects/members/add
+     */
+    addProjectMembers: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        /** @maxItems 500 */
+        members: {
+          userId: number;
+          role: "ADMIN" | "MEMBER";
+        }[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          description: string;
+          status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+          startDate: null | string;
+          endDate: null | string;
+          manageMembers: "ADMINS" | "MEMBERS";
+          defaultRole: "ADMIN" | "MEMBER";
+          wholeDepartment: boolean;
+          shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+          showProjectName: boolean;
+          creationTimestamp: any;
+          updateTimestamp: any;
+          leadDepartment: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          };
+          creator: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          } | null;
+          members: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+            role: "ADMIN" | "MEMBER";
+          }[];
+          myRole: "ADMIN" | "MEMBER" | null;
+          departments: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          }[];
+          issueCounts: {
+            OPEN: number;
+            WAITING: number;
+            DONE: number;
+          };
+          health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/members/add`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name UpdateProjectMember
+     * @summary Change a project member's role
+     * @request POST:/projects/members/update
+     */
+    updateProjectMember: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        userId: number;
+        role: "ADMIN" | "MEMBER";
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          description: string;
+          status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+          startDate: null | string;
+          endDate: null | string;
+          manageMembers: "ADMINS" | "MEMBERS";
+          defaultRole: "ADMIN" | "MEMBER";
+          wholeDepartment: boolean;
+          shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+          showProjectName: boolean;
+          creationTimestamp: any;
+          updateTimestamp: any;
+          leadDepartment: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          };
+          creator: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          } | null;
+          members: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+            role: "ADMIN" | "MEMBER";
+          }[];
+          myRole: "ADMIN" | "MEMBER" | null;
+          departments: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          }[];
+          issueCounts: {
+            OPEN: number;
+            WAITING: number;
+            DONE: number;
+          };
+          health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/members/update`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name RemoveProjectMember
+     * @summary Take someone out of a project
+     * @request POST:/projects/members/remove
+     */
+    removeProjectMember: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        userId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          organizationId: number;
+          /** @maxLength 255 */
+          name: string;
+          description: string;
+          status: "ACTIVE" | "COMPLETED" | "ARCHIVED";
+          startDate: null | string;
+          endDate: null | string;
+          manageMembers: "ADMINS" | "MEMBERS";
+          defaultRole: "ADMIN" | "MEMBER";
+          wholeDepartment: boolean;
+          shareIssues: "ADMINS" | "MEMBERS" | "EVERYONE";
+          showProjectName: boolean;
+          creationTimestamp: any;
+          updateTimestamp: any;
+          leadDepartment: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          };
+          creator: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+          } | null;
+          members: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+            avatarColor:
+              | "BLUE"
+              | "CYAN"
+              | "VIOLET"
+              | "PINK"
+              | "EMERALD"
+              | "ORANGE"
+              | "SKY"
+              | "PURPLE";
+            role: "ADMIN" | "MEMBER";
+          }[];
+          myRole: "ADMIN" | "MEMBER" | null;
+          departments: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            name: string;
+          }[];
+          issueCounts: {
+            OPEN: number;
+            WAITING: number;
+            DONE: number;
+          };
+          health: "AT_RISK" | "ON_TRACK" | "QUIET" | "EMPTY";
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/members/remove`,
         method: "POST",
         body: data,
         type: ContentType.Json,

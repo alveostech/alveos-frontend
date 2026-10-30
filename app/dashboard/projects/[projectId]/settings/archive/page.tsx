@@ -11,33 +11,38 @@ import { SettingRow } from "@/app/_components/setting-row/SettingRow"
 import { useProjectOverview } from "@/app/_lib/issues/use-project-overview"
 import { useProject } from "../../project-context"
 
-// Same as the API will keep an archived project.
+// TODO: nothing purges an archived project yet: that needs a scheduler
 const RESTORE_DAYS = 90
 
 const strong = (chunks: ReactNode) => <strong className="font-semibold text-black dark:text-zinc-50">{chunks}</strong>
 
 /**
  * Closing the project: completed (still listed, members keep access) or archived (hidden,
- * nothing deleted, restorable). In memory only until the API has projects.
+ * nothing deleted, restorable).
  */
 const ProjectArchiveSettingsPage = () => {
   const t = useTranslations("project.settings.archive")
+  const tProject = useTranslations("project")
   const format = useFormatter()
-  const { project, updateProject } = useProject()
+  const { project, saveChanges } = useProject()
   // per-department issue counts, as the Overview shows them
   const { data: overview } = useProjectOverview(project)
   const [completeOpen, setCompleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   const lead = project.leadDepartment
-  const archived = project.status === "archived"
-  const completed = project.status === "completed"
+  const archived = project.status === "ARCHIVED"
+  const completed = project.status === "COMPLETED"
   const total = project.issueCounts.OPEN + project.issueCounts.WAITING + project.issueCounts.DONE
   const open = project.issueCounts.OPEN + project.issueCounts.WAITING
   const others = project.departments.filter(({ id }) => id !== lead.id)
   const moveArticles = project.knowledge.archivedArticles === "leadDepartment"
 
-  const setStatus = (status: typeof project.status) => updateProject({ ...project, status })
+  const setStatus = async(status: typeof project.status) => {
+    setSaveFailed(false)
+    setSaveFailed(!(await saveChanges({ status })))
+  }
 
   const consequences: Consequence[] = [
     {
@@ -87,7 +92,7 @@ const ProjectArchiveSettingsPage = () => {
           description={completed ? t("close.complete.done") : t("close.complete.description")}
         >
           {completed ? (
-            <Button variant="secondary" size="sm" icon={RotateCcw} onClick={() => setStatus("active")}>
+            <Button variant="secondary" size="sm" icon={RotateCcw} onClick={() => void setStatus("ACTIVE")}>
               {t("close.complete.reopen")}
             </Button>
           ) : (
@@ -101,7 +106,7 @@ const ProjectArchiveSettingsPage = () => {
           description={archived ? t("close.archive.done", { days: RESTORE_DAYS }) : t("close.archive.description")}
         >
           {archived ? (
-            <Button variant="secondary" size="sm" icon={ArchiveRestore} onClick={() => setStatus("active")}>
+            <Button variant="secondary" size="sm" icon={ArchiveRestore} onClick={() => void setStatus("ACTIVE")}>
               {t("close.archive.restore")}
             </Button>
           ) : (
@@ -111,6 +116,8 @@ const ProjectArchiveSettingsPage = () => {
           )}
         </SettingRow>
       </SectionCard>
+
+      {saveFailed && <p className="text-sm text-red-600 dark:text-red-400">{tProject("saveError")}</p>}
 
       {archiveOpen && !archived && (
         <ConsequenceCard
@@ -126,7 +133,7 @@ const ProjectArchiveSettingsPage = () => {
                 size="sm"
                 icon={Archive}
                 onClick={() => {
-                  setStatus("archived")
+                  void setStatus("ARCHIVED")
                   setArchiveOpen(false)
                 }}
               >
@@ -141,7 +148,7 @@ const ProjectArchiveSettingsPage = () => {
         open={completeOpen}
         onClose={() => setCompleteOpen(false)}
         onConfirm={() => {
-          setStatus("completed")
+          void setStatus("COMPLETED")
           setCompleteOpen(false)
         }}
         title={t("completeModal.title", { project: project.name })}

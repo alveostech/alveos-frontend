@@ -61,7 +61,7 @@ export const missingValuesOf = (draft: IssueDraft, type: IssueTypeConfig, typeFi
 
 /**
  * The `createIssue` body for a draft. With no status the issue starts in the department's first
- * Open one. TODO: the project.
+ * Open one.
  */
 export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, typeFields: TypeField[], departmentId: number): CreateIssueBody => ({
   handler: { targetDepartmentId: departmentId },
@@ -70,6 +70,7 @@ export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, type
   typeId: type.id,
   priority: draft.priority,
   assigneeId: draft.assignee?.id ?? null,
+  projectId: draft.projectId ? Number(draft.projectId) : null,
   due: draft.due || null,
   labels: draft.labels,
   requesterName: type.requester ? draft.requester.trim() || null : null,

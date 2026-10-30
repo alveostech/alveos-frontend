@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "Board aller Probleme",
-      "listLabel": "Alle Probleme"
+      "listLabel": "Alle Probleme",
+      "loadError": "Die Probleme konnten nicht geladen werden. Versuch es noch einmal."
     },
     "triage": {
       "label": "Zu sichten",
@@ -1907,7 +1908,10 @@
     "columns": "Spalten",
     "groupStatus": "Gruppieren: Status",
     "sortDue": "Sortieren: Fälligkeit",
-    "department": "Abteilung: {department}"
+    "department": "Abteilung: {department}",
+    "assignee": "Zuständig: {assignee}",
+    "type": "Typ: {type}",
+    "priority": "Priorität: {priority}"
   },
   "statusKind": {
     "OPEN": "Offen",
@@ -1970,7 +1974,8 @@
     "leadIs": "Leitende Abteilung: {department}",
     "searchPlaceholder": "Projekte suchen",
     "empty": "Du bist noch in keinem Projekt.",
-    "noResults": "Kein Projekt passt zu deiner Suche."
+    "noResults": "Kein Projekt passt zu deiner Suche.",
+    "loadError": "Die Projekte konnten nicht geladen werden. Versuch es noch einmal."
   },
   "departments": {
     "title": "Abteilungen",
@@ -2024,7 +2029,8 @@
     "visibility": "Issues in diesem Projekt sind für Abteilungs-Admins und Organisations-Admins sichtbar.",
     "startsEmpty": "Startet leer · Issues verschieben oder im Projekt erstellen",
     "cancel": "Abbrechen",
-    "create": "Projekt erstellen"
+    "create": "Projekt erstellen",
+    "saveError": "Das Projekt konnte nicht erstellt werden. Versuch es noch einmal."
   },
   "newIssueModal": {
     "title": "Neues Problem",
@@ -2136,7 +2142,8 @@
         "body": "Die Person bleibt in ihrer Abteilung und behält die ihr zugewiesenen Issues. Du kannst sie jederzeit wieder hinzufügen.",
         "confirm": "Entfernen"
       },
-      "noneLate": "Keine verspätet"
+      "noneLate": "Keine verspätet",
+      "loadError": "Die Mitglieder konnten nicht geladen werden. Versuch es noch einmal."
     },
     "about": {
       "title": "Über",
@@ -2233,8 +2240,8 @@
           "label": "Mitglieder verwalten",
           "description": "Wer Personen hinzufügen, entfernen und Rollen ändern kann.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2262,9 @@
             "label": "Ein einzelnes Issue außerhalb des Projekts teilen",
             "description": "Die Person sieht nur dieses Issue. Sie wird kein Projektmitglied.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "Alle"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "Alle"
             }
           },
           "showProjectName": {
@@ -2339,7 +2346,8 @@
           "confirm": "Als abgeschlossen markieren"
         }
       }
-    }
+    },
+    "saveError": "Deine Änderungen konnten nicht gespeichert werden. Versuch es noch einmal."
   },
   "issueLayoutSwitch": {
     "label": "Layout",
@@ -2474,7 +2482,8 @@
           "noDue": "kein Fälligkeitsdatum",
           "reminderOn": "Erinnerung an",
           "reminderOff": "Erinnerung aus"
-        }
+        },
+        "movedOutOfProject": "{actor} hat dieses Issue aus {project} entfernt"
       },
       "fromSource": "<from>aus <i>{source}</i></from>",
       "fromSourceAt": "<from>aus <i>{source}</i>, {time}</from>"

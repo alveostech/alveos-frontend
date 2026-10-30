@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useState, type FormEvent, type ReactNode } from "react"
 import { UserPlus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
@@ -8,26 +8,32 @@ import { Modal } from "@/app/_components/dialog/Modal"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { RadioGroup } from "@/app/_components/input/RadioGroup"
 import { Select } from "@/app/_components/input/Select"
-import { PROJECT_ROLES, type MockPerson, type ProjectRole } from "@/app/_lib/issues/types"
+import { PROJECT_ROLES, type ProjectRole } from "@/app/_lib/issues/types"
 
 const FORM_ID = "add-project-members-form"
 const NO_DEPARTMENT = ""
+
+export type ProjectCandidate = { id: number, name: string, email: string, departments: { id: number }[] }
 
 type AddProjectMembersModalProps = {
   open: boolean
   onClose: () => void
   /** People of the organization who aren't in the project yet. */
-  candidates: MockPerson[]
+  candidates: ProjectCandidate[]
   /** Offered as "Add whole department" when the project allows it; omit to offer people only. */
   departments?: { id: number, name: string }[]
   /** The role picked when the modal opens: the project's default for new members. */
   defaultRole: ProjectRole
   /** Everyone to add, picked one by one or with their whole department, all with one role. */
-  onAdd: (people: MockPerson[], role: ProjectRole) => void
+  onAdd: (people: ProjectCandidate[], role: ProjectRole) => void
+  /** The add is being saved. */
+  saving?: boolean
+  /** Shown above the footer when saving failed. */
+  error?: ReactNode
 }
 
 /** Adds people of the organization to a project, one by one or a whole department at once, all with one role. */
-export const AddProjectMembersModal = ({ open, onClose, candidates, departments, defaultRole, onAdd }: AddProjectMembersModalProps) => {
+export const AddProjectMembersModal = ({ open, onClose, candidates, departments, defaultRole, onAdd, saving = false, error }: AddProjectMembersModalProps) => {
   const t = useTranslations("addProjectMembersModal")
   const tRoles = useTranslations("project.members.roles")
   const [userIds, setUserIds] = useState<string[]>([])
@@ -49,7 +55,7 @@ export const AddProjectMembersModal = ({ open, onClose, candidates, departments,
 
   // the people picked one by one, plus everyone in the picked department, once each
   const picked = candidates.filter(
-    (person) => userIds.includes(String(person.id)) || String(person.department.id) === departmentId,
+    (person) => userIds.includes(String(person.id)) || person.departments.some(({ id }) => String(id) === departmentId),
   )
   const peopleError = picked.length === 0 ? t("peopleRequired") : null
 
@@ -73,7 +79,7 @@ export const AddProjectMembersModal = ({ open, onClose, candidates, departments,
           <Button variant="secondary" onClick={onClose}>
             {t("cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID} icon={UserPlus} disabled={candidates.length === 0}>
+          <Button type="submit" form={FORM_ID} icon={UserPlus} disabled={candidates.length === 0} loading={saving}>
             {picked.length > 0 ? t("addCount", { count: picked.length }) : t("add")}
           </Button>
         </>
@@ -105,7 +111,7 @@ export const AddProjectMembersModal = ({ open, onClose, candidates, departments,
                     ...departments.map(({ id, name }) => ({
                       value: String(id),
                       label: name,
-                      subtitle: t("departmentCount", { count: candidates.filter((person) => person.department.id === id).length }),
+                      subtitle: t("departmentCount", { count: candidates.filter((person) => person.departments.some((department) => department.id === id)).length }),
                     })),
                   ]}
                 />
@@ -120,6 +126,7 @@ export const AddProjectMembersModal = ({ open, onClose, candidates, departments,
           items={PROJECT_ROLES.map((value) => ({ value, label: tRoles(value) }))}
           disabled={candidates.length === 0}
         />
+        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
       </form>
     </Modal>
   )

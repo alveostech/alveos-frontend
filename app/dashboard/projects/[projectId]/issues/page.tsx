@@ -7,24 +7,35 @@ import { MultiDepartmentBoard } from "@/app/_components/multi-department-issues/
 import { MultiDepartmentList } from "@/app/_components/multi-department-issues/MultiDepartmentList"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
 import type { IssueGrouping } from "@/app/_lib/issues/types"
+import { useIssueChipFilters } from "@/app/_lib/issues/use-issue-chip-filters"
 import { useProjectIssues } from "@/app/_lib/issues/use-project-issues"
 import { useProject } from "../project-context"
 
-// A project's issues: the department view, scoped to the project. The chips have
-// no options yet.
+// A project's issues: the department view, scoped to the project. Moves are saved.
 const ProjectIssuesPage = () => {
   const t = useTranslations("project.issues")
-  const tFilters = useTranslations("issueFilters")
+  const tDepartment = useTranslations("department.issues")
   const { project } = useProject()
-  const [{ layout, group }, setQueryState] = useProjectIssuesQueryState()
-  const { data, loading } = useProjectIssues(project)
+  const [{ layout, group, ...chips }, setQueryState] = useProjectIssuesQueryState()
+  const { filters, apiFilters } = useIssueChipFilters(chips, setQueryState, project.departments, { perDepartment: true })
+  const { data, loading, error, moveIssue } = useProjectIssues(project, apiFilters)
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
   const single = project.departments.length <= 1
+
+  const move = (issueId: number, statusId: number) => {
+    void moveIssue(issueId, statusId).then((ok) => {
+      if (!ok) {
+        showToast(tDepartment("moveError"))
+      }
+    })
+  }
 
   return (
     <IssueWorkspace
@@ -45,19 +56,14 @@ const ProjectIssuesPage = () => {
           />
         )
       }
-      filters={[
-        single
-          ? { id: "type", label: tFilters("typeAll"), items: [] }
-          : { id: "department", label: tFilters("departmentAll"), items: [] },
-        { id: "assignee", label: tFilters("assigneeAnyone"), items: [] },
-        { id: "priority", label: tFilters("priorityAny"), items: [] },
-      ]}
+      filters={filters}
+      canAddFilter={false}
       canSaveView={false}
-      // One department: its custom fields can be filtered on too.
-      department={single ? project.leadDepartment : undefined}
       note={single && t("singleDepartmentNote", { department: project.leadDepartment.name })}
     >
-      {!data ? (
+      {error ? (
+        <p className="text-sm text-red-600 dark:text-red-400">{tDepartment("loadError")}</p>
+      ) : !data ? (
         showLoadingSkeleton && <Skeleton count={4} />
       ) : layout === "board" ? (
         <MultiDepartmentBoard
@@ -67,6 +73,7 @@ const ProjectIssuesPage = () => {
           onOpenIssue={openIssue}
           firstIsLead
           showProject={false}
+          onMoveIssue={move}
         />
       ) : (
         <MultiDepartmentList
@@ -78,6 +85,7 @@ const ProjectIssuesPage = () => {
           showProject={false}
         />
       )}
+      <Toast toast={toast} onDismiss={dismissToast} />
       <UrlIssueDrawer />
     </IssueWorkspace>
   )

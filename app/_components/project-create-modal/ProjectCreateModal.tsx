@@ -17,12 +17,13 @@ import { Menu } from "@/app/_components/menu/Menu"
 import type { DepartmentWithAdmins } from "@/app/_hooks/use-organization-departments"
 import type { OrganizationPerson } from "@/app/_hooks/use-organization-people"
 import { PROJECT_ROLES, type ProjectRole } from "@/app/_lib/issues/types"
+import client from "@/sdk/client"
 
 const FORM_ID = "project-create-form"
 
 type ProjectMember = { id: number, role: ProjectRole }
 
-/** A department added as a whole: whoever belongs to it (now or later) is notified and gets the role. */
+/** A department added as a whole: the people in it today get the role, one by one. */
 type ProjectDepartment = { id: number, role: ProjectRole }
 
 /** Today as a local YYYY-MM-DD date. */
@@ -41,15 +42,16 @@ type ProjectCreateModalProps = {
   people: OrganizationPerson[]
   /** The person creating the project: added as an admin, like any member they can change it. */
   currentUserId: number | null
+  /** The project was created: the parent reloads its list. */
+  onCreated: () => void
 }
 
 /**
  * Creates a project: name, lead department (fixed once created), dates and members with a
  * role each. The lead department's admins are always the project's admins, locked in the list; a
- * project needs at least one admin. UI-only for now — the API has no projects yet, so submitting
- * just closes it.
+ * project needs at least one admin.
  */
-export const ProjectCreateModal = ({ open, onClose, departments, people, currentUserId }: ProjectCreateModalProps) => {
+export const ProjectCreateModal = ({ open, onClose, departments, people, currentUserId, onCreated }: ProjectCreateModalProps) => {
   const t = useTranslations("projectCreateModal")
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
@@ -59,6 +61,8 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   const [members, setMembers] = useState<ProjectMember[]>([])
   const [addedDepartments, setAddedDepartments] = useState<ProjectDepartment[]>([])
   const [showErrors, setShowErrors] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   // Reset the form on each opening (the modal stays mounted between openings).
   const [wasOpen, setWasOpen] = useState(open)
@@ -73,6 +77,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       setMembers(people.some(({ id }) => id === currentUserId) && currentUserId !== null ? [{ id: currentUserId, role: "ADMIN" }] : [])
       setAddedDepartments([])
       setShowErrors(false)
+      setSaveFailed(false)
     }
   }
 
@@ -124,12 +129,37 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   const endError = end !== "" && end < start ? t("endBeforeStart") : null
   const adminError = adminCount === 0 ? t("adminRequired") : null
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async(event: FormEvent) => {
     event.preventDefault()
-    if (nameError || leadError || endError || adminError) {
+    if (nameError || leadError || endError || adminError || !leadDepartment) {
       setShowErrors(true)
       return
     }
+    // Someone picked by name keeps that role over the one of their department.
+    const roles = new Map<number, ProjectRole>()
+    for (const { id, role, size } of departmentRows) {
+      if (size > 0) {
+        people.filter(({ departments: own }) => own.some((department) => department.id === id)).forEach((person) => roles.set(person.id, role))
+      }
+    }
+    memberRows.forEach(({ id, role }) => roles.set(id, role))
+
+    setSaving(true)
+    setSaveFailed(false)
+    const created = await client.projects.createProject({
+      handler: { targetDepartmentId: leadDepartment.id },
+      name: name.trim(),
+      description: description.trim(),
+      startDate: start,
+      endDate: end || null,
+      members: [...roles].map(([userId, role]) => ({ userId, role })),
+    }).catch(() => null)
+    setSaving(false)
+    if (created?.status !== 200) {
+      setSaveFailed(true)
+      return
+    }
+    onCreated()
     onClose()
   }
 
@@ -146,13 +176,14 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
           <Button variant="secondary" onClick={onClose}>
             {t("cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID}>
+          {saveFailed && <span className="self-center text-sm text-red-600 dark:text-red-400">{t("saveError")}</span>}
+          <Button type="submit" form={FORM_ID} loading={saving}>
             {t("create")}
           </Button>
         </>
       }
     >
-      <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <form id={FORM_ID} noValidate onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-5">
         <Input
           id="project-create-name"
           label={t("name")}

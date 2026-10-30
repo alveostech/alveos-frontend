@@ -14,7 +14,9 @@ import { ProjectRenameModal } from "@/app/_components/project-rename-modal/Proje
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
 import { useOrganizationPeople } from "@/app/_hooks/use-organization-people"
-import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
+import { useDebouncedValue } from "@/app/_hooks/use-debounced-value"
+import { deleteProject, saveProject } from "@/app/_lib/issues/projects-api"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import type { ProjectSummary } from "@/app/_lib/issues/types"
 import { useSession } from "@/app/_providers/session-provider"
 
@@ -23,6 +25,7 @@ const projectHref = (projectId: number) => `/dashboard/projects/${projectId}`
 const OrganizationProjectsPage = () => {
   const t = useTranslations("organization.projects")
   const tProjects = useTranslations("projects")
+  const tProject = useTranslations("project")
   const router = useRouter()
   const { user, activeOrganizationId } = useSession()
   const [newProjectOpen, setNewProjectOpen] = useState(false)
@@ -32,8 +35,10 @@ const OrganizationProjectsPage = () => {
   const { people } = useOrganizationPeople(activeOrganizationId !== null, organizationId)
   const [leadId, setLeadId] = useState<number | null>(null)
   const [search, setSearch] = useState("")
-  // A local copy of the mock, so rename and delete show until the API has projects (a refresh restores it).
-  const [allProjects, setAllProjects] = useState<ProjectSummary[]>(MOCK_PROJECTS)
+  const debouncedSearch = useDebouncedValue(search)
+  const { projects, error, reload } = useProjects("organization", { search: debouncedSearch, leadDepartmentId: leadId })
+  const [saving, setSaving] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   // Dialog contents are kept apart from their open flags, so they survive the exit animation.
   const [renamedProject, setRenamedProject] = useState<ProjectSummary | null>(null)
@@ -41,24 +46,23 @@ const OrganizationProjectsPage = () => {
   const [deletedProject, setDeletedProject] = useState<ProjectSummary | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
 
-  // Every lead department among the projects, once each, in list order.
-  const leadDepartments = allProjects.map((project) => project.leadDepartment).filter(
-    (department, index, all) => all.findIndex(({ id }) => id === department.id) === index,
-  )
-  const lead = leadDepartments.find(({ id }) => id === leadId)
-  const query = search.trim().toLocaleLowerCase()
-  const projects = allProjects.filter(
-    (project) =>
-      (leadId === null || project.leadDepartment.id === leadId) && project.name.toLocaleLowerCase().includes(query),
-  )
+  const lead = departments?.find(({ id }) => id === leadId)
 
   const openRename = (project: ProjectSummary) => {
     setRenamedProject(project)
     setRenameOpen(true)
   }
 
-  const rename = (name: string) => {
-    setAllProjects((current) => current.map((project) => (project.id === renamedProject?.id ? { ...project, name } : project)))
+  const rename = async(name: string) => {
+    if (!renamedProject) {
+      return
+    }
+    setSaveFailed(false)
+    if (await saveProject(renamedProject.id, { name })) {
+      reload()
+    } else {
+      setSaveFailed(true)
+    }
     setRenameOpen(false)
   }
 
@@ -67,9 +71,19 @@ const OrganizationProjectsPage = () => {
     setDeleteOpen(true)
   }
 
-  const confirmDelete = () => {
-    setAllProjects((current) => current.filter((project) => project.id !== deletedProject?.id))
-    setDeleteOpen(false)
+  const confirmDelete = async() => {
+    if (!deletedProject) {
+      return
+    }
+    setSaving(true)
+    setSaveFailed(false)
+    const deleted = await deleteProject(organizationId, deletedProject.id)
+    setSaving(false)
+    setSaveFailed(!deleted)
+    if (deleted) {
+      setDeleteOpen(false)
+      reload()
+    }
   }
 
   const actionsMenu = (project: ProjectSummary) => (
@@ -110,7 +124,7 @@ const OrganizationProjectsPage = () => {
             label={lead ? tProjects("leadIs", { department: lead.name }) : tProjects("leadAny")}
             items={[
               { id: "any", label: t("anyDepartment"), onSelect: () => setLeadId(null) },
-              ...leadDepartments.map((department) => ({
+              ...(departments ?? []).map((department) => ({
                 id: String(department.id),
                 label: department.name,
                 onSelect: () => setLeadId(department.id),
@@ -123,7 +137,11 @@ const OrganizationProjectsPage = () => {
         </div>
       </div>
 
-      {projects.length === 0 ? (
+      {saveFailed && !deleteOpen && <p className="mb-4 text-sm text-red-600 dark:text-red-400">{tProject("saveError")}</p>}
+
+      {error ? (
+        <p className="text-sm text-red-600 dark:text-red-400">{tProjects("loadError")}</p>
+      ) : !projects ? null : projects.length === 0 ? (
         <p className="text-sm text-zinc-500">{t("empty")}</p>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -141,17 +159,20 @@ const OrganizationProjectsPage = () => {
         departments={departments ?? []}
         people={people ?? []}
         currentUserId={user?.id ?? null}
+        onCreated={reload}
       />
       <ProjectRenameModal
         open={renameOpen}
         onClose={() => setRenameOpen(false)}
         project={renamedProject}
-        onRename={rename}
+        onRename={(name) => void rename(name)}
       />
       <ConfirmModal
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
-        onConfirm={confirmDelete}
+        onConfirm={() => void confirmDelete()}
+        loading={saving}
+        error={saveFailed && tProject("saveError")}
         title={t("deleteModal.title", { name: deletedProject?.name ?? "" })}
         confirmLabel={t("deleteModal.confirm")}
         confirmIcon={Trash2}

@@ -1,10 +1,10 @@
 "use client"
 
 import { MOCK_DEPARTMENT_OVERVIEW, type DepartmentOverviewMock } from "./department-overview-mock"
-import { MOCK_PROJECTS } from "./projects-mock"
 import type { IssueStatus, IssueType } from "./types"
 import type { IssueApiFilter } from "./issue-api-filters"
 import { useDepartmentIssues } from "./use-department-issues"
+import { useProjects } from "./use-projects"
 
 const NO_FILTERS: IssueApiFilter[] = []
 
@@ -37,6 +37,7 @@ export type DepartmentOverviewData = DepartmentOverviewMock & {
  */
 export const useDepartmentOverview = (departmentId: number): DepartmentOverviewData | null => {
   const { data, loading } = useDepartmentIssues(departmentId, NO_FILTERS)
+  const { projects } = useProjects("mine")
 
   if (!data || loading) {
     return null
@@ -75,7 +76,7 @@ export const useDepartmentOverview = (departmentId: number): DepartmentOverviewD
     statuses: data.statuses.map((status) => ({ status, count: totalOf(status) })),
     types: [...types.values()].sort((a, b) => b.count - a.count),
     teamLoad: [...load.values()].sort((a, b) => b.open - a.open),
-    projects: MOCK_PROJECTS
+    projects: (projects ?? [])
       .filter((project) => project.departments.some(({ id }) => id === departmentId))
       .map((project) => ({
         id: project.id,

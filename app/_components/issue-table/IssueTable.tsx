@@ -69,6 +69,7 @@ export const IssueTable = ({
   onOpenIssue,
 }: IssueTableProps) => {
   const t = useTranslations("issueTable")
+  const tRow = useTranslations("workItemRow")
   const tPriority = useTranslations("issuePriority")
   const format = useFormatter()
   const visibleGroups = groups.filter((group) => group.issues.length > 0)
@@ -126,16 +127,21 @@ export const IssueTable = ({
   const cell = (column: IssueTableColumn, issue: BoardIssue) => {
     switch (column) {
       case "title":
-        return onOpenIssue ? (
-          // Without its own handler: the click bubbles up to the row's.
-          <button
-            type="button"
-            className="cursor-pointer rounded-sm text-left text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-50 dark:focus-visible:outline-zinc-50"
-          >
-            {issue.title}
-          </button>
-        ) : (
-          <span className="text-black dark:text-zinc-50">{issue.title}</span>
+        return (
+          <>
+            {onOpenIssue ? (
+              // Without its own handler: the click bubbles up to the row's.
+              <button
+                type="button"
+                className="cursor-pointer rounded-sm text-left text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-50 dark:focus-visible:outline-zinc-50"
+              >
+                {issue.title}
+              </button>
+            ) : (
+              <span className="text-black dark:text-zinc-50">{issue.title}</span>
+            )}
+            {issue.sharedWithMe && <span className="ml-2 text-xs text-zinc-500 dark:text-zinc-400">{tRow("sharedWithYou")}</span>}
+          </>
         )
       case "type":
         return <IssueTypeBadge color={issue.type.color}>{issue.type.name}</IssueTypeBadge>

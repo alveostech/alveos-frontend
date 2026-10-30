@@ -77,7 +77,8 @@
     },
     "all": {
       "boardLabel": "Board di tutte le segnalazioni",
-      "listLabel": "Tutte le segnalazioni"
+      "listLabel": "Tutte le segnalazioni",
+      "loadError": "Non è stato possibile caricare le segnalazioni. Riprova."
     },
     "triage": {
       "label": "Da smistare",
@@ -1907,7 +1908,10 @@
     "columns": "Colonne",
     "groupStatus": "Raggruppa: Stato",
     "sortDue": "Ordina: Scadenza",
-    "department": "Reparto: {department}"
+    "department": "Reparto: {department}",
+    "assignee": "Assegnatario: {assignee}",
+    "type": "Tipo: {type}",
+    "priority": "Priorità: {priority}"
   },
   "statusKind": {
     "OPEN": "Aperto",
@@ -1970,7 +1974,8 @@
     "leadIs": "Reparto guida: {department}",
     "searchPlaceholder": "Cerca progetti",
     "empty": "Non fai ancora parte di nessun progetto.",
-    "noResults": "Nessun progetto corrisponde alla ricerca."
+    "noResults": "Nessun progetto corrisponde alla ricerca.",
+    "loadError": "Non è stato possibile caricare i progetti. Riprova."
   },
   "departments": {
     "title": "Reparti",
@@ -2024,7 +2029,8 @@
     "visibility": "Le issue di questo progetto sono visibili agli admin dei reparti e agli admin dell'organizzazione.",
     "startsEmpty": "Parte vuoto · sposta le issue qui o creale dal progetto",
     "cancel": "Annulla",
-    "create": "Crea progetto"
+    "create": "Crea progetto",
+    "saveError": "Non è stato possibile creare il progetto. Riprova."
   },
   "newIssueModal": {
     "title": "Nuova segnalazione",
@@ -2136,7 +2142,8 @@
         "body": "Resta nel suo dipartimento e mantiene le issue assegnate. Puoi riaggiungerlo in qualsiasi momento.",
         "confirm": "Rimuovi"
       },
-      "noneLate": "Nessuna in ritardo"
+      "noneLate": "Nessuna in ritardo",
+      "loadError": "Non è stato possibile caricare i membri. Riprova."
     },
     "about": {
       "title": "Informazioni",
@@ -2233,8 +2240,8 @@
           "label": "Gestione membri",
           "description": "Chi può aggiungere e rimuovere persone e cambiare i ruoli.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2262,9 @@
             "label": "Condividere una singola issue fuori dal progetto",
             "description": "La persona vede solo quella issue. Non entra nel progetto.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "Tutti"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "Tutti"
             }
           },
           "showProjectName": {
@@ -2339,7 +2346,8 @@
           "confirm": "Segna come completato"
         }
       }
-    }
+    },
+    "saveError": "Non è stato possibile salvare le modifiche. Riprova."
   },
   "issueLayoutSwitch": {
     "label": "Layout",
@@ -2474,7 +2482,8 @@
           "noDue": "nessuna scadenza",
           "reminderOn": "promemoria attivo",
           "reminderOff": "promemoria disattivato"
-        }
+        },
+        "movedOutOfProject": "{actor} ha spostato questa issue fuori da {project}"
       },
       "fromSource": "<from>da <i>{source}</i></from>",
       "fromSourceAt": "<from>da <i>{source}</i>, {time}</from>"

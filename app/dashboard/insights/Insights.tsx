@@ -18,8 +18,8 @@ import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
-import { useAccessibleDepartments } from "@/app/_hooks/use-my-departments"
-import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
+import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import { VolumeChart, VolumeLegend } from "./VolumeChart"
 import {
   CATEGORIES,
@@ -37,9 +37,6 @@ import {
 
 type Report = "overview" | "service" | "teams"
 type GroupBy = "department" | "project"
-// The user's projects, until the API has them.
-const MY_PROJECTS = MOCK_PROJECTS.filter((project) => project.myRole !== null)
-const MY_PROJECT_IDS = MY_PROJECTS.map(({ id }) => id)
 const selectClass =
   "h-9 rounded-lg border border-black/8 bg-white px-3 text-sm text-black outline-offset-2 focus-visible:outline-indigo-500 dark:border-white/[.145] dark:bg-zinc-950 dark:text-zinc-50"
 
@@ -48,7 +45,8 @@ export const Insights = () => {
   const format = useFormatter()
   const [report, setReport] = useState<Report>("overview")
   const [period, setPeriod] = useState<Period>("30d")
-  const departments = useAccessibleDepartments()
+  const departments = useReachableDepartments()
+  const myProjects = useProjects("mine").projects ?? []
   const [department, setDepartment] = useState<number | "all">("all")
   const [project, setProject] = useState<number | "all">("all")
   const [compare, setCompare] = useState(true)
@@ -57,13 +55,14 @@ export const Insights = () => {
   const [sort, setSort] = useState("volume")
   const [exported, setExported] = useState(false)
   const departmentIds = (departments ?? []).map(({ id }) => id).join()
+  const projectIds = myProjects.map(({ id }) => id).join()
   const allTickets = useMemo(
     () =>
       sampleTickets(
         departmentIds ? departmentIds.split(",").map(Number) : [],
-        MY_PROJECT_IDS,
+        projectIds ? projectIds.split(",").map(Number) : [],
       ),
-    [departmentIds],
+    [departmentIds, projectIds],
   )
   const ranges = useMemo(() => periodRanges(period), [period])
   // "All" has nothing before it to compare with.
@@ -141,7 +140,7 @@ export const Insights = () => {
       ? (departments ?? []).filter(
           ({ id }) => department === "all" || id === department,
         )
-      : MY_PROJECTS.filter(({ id }) => project === "all" || id === project)
+      : myProjects.filter(({ id }) => project === "all" || id === project)
   )
     .map(({ id, name }) => ({
       id,
@@ -190,7 +189,7 @@ export const Insights = () => {
           : (departments?.find(({ id }) => id === department)?.name ?? ""),
         project === "all"
           ? t("allProjects")
-          : (MY_PROJECTS.find(({ id }) => id === project)?.name ?? ""),
+          : (myProjects.find(({ id }) => id === project)?.name ?? ""),
       ],
       [
         t("department"),
@@ -364,7 +363,7 @@ export const Insights = () => {
               className={selectClass}
             >
               <option value="all">{t("allProjects")}</option>
-              {MY_PROJECTS.map(({ id, name }) => (
+              {myProjects.map(({ id, name }) => (
                 <option key={id} value={id}>
                   {name}
                 </option>

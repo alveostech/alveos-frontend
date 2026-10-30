@@ -30,14 +30,14 @@ const IssuePage = ({ params }: PageProps<"/dashboard/issues/[issueId]">) => {
   }
 
   const issue = data?.issue
-  const canManage = data !== null && data.live && !data.readOnly
+  const canManage = data !== null && data.departmentAccess
 
   return (
     <DashboardPage
       title={issue?.title ?? ""}
       breadcrumbItems={
         issue && [
-          ...(data?.readOnly ? [] : [{ href: `/dashboard/departments/${issue.department.id}`, label: issue.department.name }]),
+          ...(data && !data.departmentAccess ? [] : [{ href: `/dashboard/departments/${issue.department.id}`, label: issue.department.name }]),
           ...(issue.project ? [{ href: `/dashboard/projects/${issue.project.id}`, label: issue.project.name }] : []),
           { href: `/dashboard/issues/${issue.id}`, label: issue.title },
         ]

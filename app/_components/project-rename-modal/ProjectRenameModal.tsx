@@ -18,7 +18,7 @@ type ProjectRenameModalProps = {
   onRename: (name: string) => void
 }
 
-/** Renames a project. UI-only for now — the API has no projects yet, so the parent keeps the new name locally. */
+/** Renames a project: the parent saves the new name, and closes the modal once it's saved. */
 export const ProjectRenameModal = ({ open, onClose, project, onRename }: ProjectRenameModalProps) => {
   const t = useTranslations("projectRenameModal")
   const [name, setName] = useState("")

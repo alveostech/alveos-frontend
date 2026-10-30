@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { DateInput } from "@/app/_components/input/DateInput"
 import { Input } from "@/app/_components/input/Input"
+import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { PersonField } from "@/app/_components/issue-detail/IssuePropertyFields"
@@ -13,6 +14,7 @@ import { PriorityBar } from "@/app/_components/issue-fields/PriorityBar"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { ISSUE_PRIORITIES, type PersonRef } from "@/app/_lib/issues/types"
 import type { IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import { IssueCustomFieldInput } from "./IssueCustomFieldInput"
 import type { IssueDraft, MissingValue, TypeField } from "./issue-draft"
 
@@ -31,6 +33,8 @@ type IssueFormStepProps = {
   draft: IssueDraft
   onChange: (patch: Partial<IssueDraft>) => void
   options: IssueFormOptions
+  /** The issue's home department, for who sees an issue outside any project. */
+  departmentName: string
   /** Required values left empty; flagged only once a submit has failed. */
   missing: MissingValue[]
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
@@ -44,6 +48,7 @@ export const IssueFormStep = ({
   draft,
   onChange,
   options,
+  departmentName,
   missing,
   onSubmit,
 }: IssueFormStepProps) => {
@@ -52,6 +57,8 @@ export const IssueFormStep = ({
   const tProperties = useTranslations("issueDetail.properties")
   const errorOf = (value: MissingValue) => (missing.includes(value) ? t("requiredError") : undefined)
   const slaTargets = type.slaTargets[draft.priority]
+  const { projects } = useProjects("mine")
+  const pickedProject = projects?.find((project) => String(project.id) === draft.projectId)
 
   return (
     <form id={formId} noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
@@ -136,7 +143,21 @@ export const IssueFormStep = ({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <DateInput id="new-issue-due" label={tProperties("due")} value={draft.due} onChange={(due) => onChange({ due })} />
-        {/* TODO: the project picker, with who will see the issue, once the API has projects */}
+        <Select
+          id="new-issue-project"
+          label={tProperties("project")}
+          caption={
+            pickedProject
+              ? t("projectVisibility", { count: pickedProject.members.length })
+              : t("departmentVisibility", { department: departmentName })
+          }
+          options={[
+            { value: "", label: tProperties("none") },
+            ...(projects ?? []).map((project) => ({ value: String(project.id), label: project.name })),
+          ]}
+          value={draft.projectId}
+          onChange={(projectId) => onChange({ projectId })}
+        />
         <MultiSelectSearchable
           id="new-issue-labels"
           label={tProperties("labels")}

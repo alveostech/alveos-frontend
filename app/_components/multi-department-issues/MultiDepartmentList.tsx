@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl"
 import { IssueTable, type IssueTableGroup } from "@/app/_components/issue-table/IssueTable"
-import { ISSUE_STATUS_KINDS, type IssueGrouping, type MultiDepartmentIssues } from "@/app/_lib/issues/types"
+import { ISSUE_STATUS_KINDS, type IssueGrouping, type KindPaging, type MultiDepartmentIssues } from "@/app/_lib/issues/types"
 
 type MultiDepartmentListProps = {
   /** Prefixes the table's ids. */
@@ -14,12 +14,14 @@ type MultiDepartmentListProps = {
   onOpenIssue: (issueId: number) => void
   /** Off where every row would name the same project (e.g. a project's own list). */
   showProject?: boolean
+  /** The issues load page by page, one listing per kind: the list stays grouped by kind, even with one department. */
+  paging?: KindPaging
 }
 
 /** Issues from one or more departments as a table, grouped the same way as `MultiDepartmentBoard`. */
-export const MultiDepartmentList = ({ id, data, label, group, onOpenIssue, showProject = true }: MultiDepartmentListProps) => {
+export const MultiDepartmentList = ({ id, data, label, group, onOpenIssue, showProject = true, paging }: MultiDepartmentListProps) => {
   const tKind = useTranslations("statusKind")
-  const single = data.departments.length <= 1
+  const single = !paging && data.departments.length <= 1
 
   const groups: IssueTableGroup[] = single
     ? (data.departments[0]?.statuses ?? []).map((status) => ({
@@ -28,7 +30,7 @@ export const MultiDepartmentList = ({ id, data, label, group, onOpenIssue, showP
         kind: status.kind,
         issues: data.issues.filter((issue) => issue.status.id === status.id),
       }))
-    : group === "department"
+    : !paging && group === "department"
       ? data.departments.map(({ department }) => ({
           id: String(department.id),
           title: department.name,
@@ -39,6 +41,8 @@ export const MultiDepartmentList = ({ id, data, label, group, onOpenIssue, showP
           title: tKind(kind),
           kind,
           issues: data.issues.filter((issue) => issue.status.kind === kind),
+          total: paging?.[kind].total,
+          end: paging?.[kind].end,
         }))
 
   return (

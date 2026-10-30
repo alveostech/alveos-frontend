@@ -117,6 +117,12 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
       const nameOf = (id: unknown) => refs.departments.find((candidate) => candidate.id === id)?.name ?? ""
       return { ...base, kind: "departmentChanged", from: nameOf(payload.fromDepartmentId), to: nameOf(payload.toDepartmentId) }
     }
+    case "PROJECT_CHANGED": {
+      const nameOf = (id: unknown) => refs.projects.find((candidate) => candidate.id === id)?.name ?? ""
+      return payload.toProjectId === null
+        ? { ...base, kind: "movedOutOfProject", project: nameOf(payload.fromProjectId) }
+        : { ...base, kind: "movedIntoProject", project: nameOf(payload.toProjectId) }
+    }
     case "FIELD_VALUE_CHANGED":
       return { ...base, kind: "fieldsSet", fields: [toFieldChange(payload, refs)] }
     default:
@@ -126,7 +132,7 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
 
 /**
  * An API issue as its page and drawer show it, its messages and activity log merged oldest first.
- * What the API doesn't have yet starts empty: sources, SLA, projects.
+ * What the API doesn't have yet starts empty: sources, SLA.
  */
 export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   ...toBoardIssue(issue),
@@ -145,8 +151,8 @@ export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   ].sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()),
   slaDetail: null,
   visibility: {
-    projectMembers: 0,
-    projectMembersOutside: 0,
+    projectMembers: issue.projectMembers,
+    projectMembersOutside: issue.projectMembersOutside,
     sharedWith: issue.sharedWithPeople.map(({ id, name }) => ({ id, name })),
   },
 })

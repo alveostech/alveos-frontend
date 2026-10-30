@@ -39,7 +39,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
 
   const open = issueId !== null && data !== null
   // Lives here rather than in the body: the composer is in the drawer's footer.
-  const local = useLocalIssue(shown?.issue ?? null, shown?.live)
+  const local = useLocalIssue(shown?.issue ?? null, true)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
 
@@ -93,7 +93,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
                 variant="compact"
                 people={shown?.options.people}
                 onSend={local.send}
-                onUpload={shown?.live ? (file) => uploadIssueAttachment(issue.id, file) : undefined}
+                onUpload={(file) => uploadIssueAttachment(issue.id, file)}
               />
             </div>
           )

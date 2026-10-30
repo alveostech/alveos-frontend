@@ -41,10 +41,10 @@ export const OverdueSection = ({ items, today, onOpenIssue }: OverdueSectionProp
           title={item.kind === "issue" ? item.title : item.text}
           meta={<WorkItemMeta tone="danger">{t("daysLate", { count: daysLate(item.due) })}</WorkItemMeta>}
           // Closes the modal first, so the issue's drawer isn't hidden behind it.
-          onOpen={item.kind === "issue" ? () => {
+          onOpen={() => {
             setAllOpen(false)
-            onOpenIssue(item.id)
-          } : undefined}
+            onOpenIssue(item.kind === "issue" ? item.id : item.issueId)
+          }}
         />
       </li>
     ))

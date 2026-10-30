@@ -1,6 +1,7 @@
 // Issue domain types, modelled on the design decisions document. Enums come from the
 // generated SDK; the API has no issue endpoints yet, so the rest stands in for them until then.
-import type { IssueStatusSchema, IssueTypeSchema, UserPublicSchema } from "@/sdk/api"
+import type { ReactNode } from "react"
+import type { IssueStatusSchema, IssueTypeSchema, ProjectSummarySchema, UserPublicSchema } from "@/sdk/api"
 
 /** Fixed system field, never customised: SLA and sorting depend on it. */
 export const ISSUE_PRIORITIES = ["URGENT", "HIGH", "MEDIUM", "LOW"] as const satisfies (keyof IssueTypeSchema["slaTargets"])[]
@@ -88,7 +89,7 @@ export type Project = {
 }
 
 /** Whether a project is going on, done (still listed, members keep access) or archived (hidden, restorable). */
-export type ProjectStatus = "active" | "completed" | "archived"
+export type ProjectStatus = ProjectSummarySchema["status"]
 
 /** How a project is doing: late work, steady progress, no recent activity, or no issues yet. */
 export type ProjectHealth = "atRisk" | "onTrack" | "quiet" | "empty"
@@ -106,11 +107,11 @@ export type ProjectSummary = Project & {
   /** The departments its issues come from, lead first. */
   departments: { id: number, name: string }[]
   issueCounts: Record<IssueStatusKind, number>
-  members: ProjectMember[]
+  members: ProjectSummarySchema["members"]
   /** The signed-in user's role in the project; null when they see it without being in it (e.g. as an org admin). */
   myRole: ProjectRole | null
-  /** Who created the project. */
-  createdBy: MockPerson
+  /** Who created the project; `null` once their account is gone. */
+  createdBy: Pick<MockPerson, "name" | "avatarColor"> | null
   health: ProjectHealth
   /** The assistant's one-line note on what needs attention, if anything. */
   insight: string | null
@@ -118,7 +119,7 @@ export type ProjectSummary = Project & {
   knowledge: ProjectKnowledge
 }
 
-/** Someone in the organisation, as the project mocks know them, until the API has projects. */
+/** Someone in the organisation, as the mock people know them. */
 export type MockPerson = {
   id: number
   name: string
@@ -136,7 +137,8 @@ export type MockPerson = {
 }
 
 /** Someone in a project, with their role in it. */
-export type ProjectMember = MockPerson & {
+export type ProjectMember = Pick<MockPerson, "id" | "name" | "email" | "avatarColor" | "blocked" | "accountCompleted"> & {
+  departments: DepartmentRef[]
   role: ProjectRole
   /** Local calendar date they joined the project, YYYY-MM-DD. */
   joinedAt: string
@@ -147,7 +149,7 @@ export type ProjectMember = MockPerson & {
 }
 
 /** Who can manage a project's members: its admins only, or every member. */
-export const PROJECT_MEMBER_MANAGERS = ["admins", "members"] as const
+export const PROJECT_MEMBER_MANAGERS = ["ADMINS", "MEMBERS"] as const
 export type ProjectMemberManagers = (typeof PROJECT_MEMBER_MANAGERS)[number]
 
 /** Admin manages the project, like a department admin; Member edits issues. */
@@ -155,7 +157,7 @@ export const PROJECT_ROLES = ["ADMIN", "MEMBER"] as const
 export type ProjectRole = (typeof PROJECT_ROLES)[number]
 
 /** Who can share a single issue of the project with someone outside it. */
-export const PROJECT_ISSUE_SHARERS = ["admins", "members", "everyone"] as const
+export const PROJECT_ISSUE_SHARERS = ["ADMINS", "MEMBERS", "EVERYONE"] as const
 export type ProjectIssueSharers = (typeof PROJECT_ISSUE_SHARERS)[number]
 
 /** Who sees a project and how its members and issues are shared. */
@@ -174,7 +176,7 @@ export type DepartmentRef = { id: number, name: string }
 /** Something late in a project: one of its issues, or a checklist item inside one. */
 export type ProjectOverdueItem =
   | { kind: "issue", id: number, title: string, priority: IssuePriority, department: DepartmentRef, due: string }
-  | { kind: "checklist", id: number, text: string, department: DepartmentRef, due: string }
+  | { kind: "checklist", id: number, issueId: number, text: string, department: DepartmentRef, due: string }
 
 /** One line of a project's activity log. */
 export type ProjectActivity = {
@@ -253,6 +255,14 @@ export type DepartmentStatuses = {
   department: { id: number, name: string }
   statuses: IssueStatus[]
 }
+
+/** How far one status kind's issues have loaded, where they load page by page. */
+export type KindPaging = Record<IssueStatusKind, {
+  /** Every issue of the kind that matches the filters, loaded or not. */
+  total: number
+  /** After the last issue: e.g. a scroll-to-load sentinel. */
+  end: ReactNode
+}>
 
 /** Issues from one or more departments, each with its own statuses (e.g. a project's, or every issue I can access). */
 export type MultiDepartmentIssues = {
@@ -381,6 +391,7 @@ export type IssueConversationEntry = {
   | { kind: "unshared", actor: string, person: string }
   | { kind: "departmentChanged", actor: string, from: string, to: string }
   | { kind: "movedIntoProject", actor: string, project: string }
+  | { kind: "movedOutOfProject", actor: string, project: string }
   | { kind: "statusChanged", actor: string, status: string }
   /** `null` once nobody is assigned. */
   | { kind: "assigneeChanged", actor: string, assignee: string | null }
@@ -472,6 +483,8 @@ export type IssueEdit =
   /** Local calendar date, YYYY-MM-DD, or `null` to clear it. */
   | { kind: "due", due: string | null }
   | { kind: "labels", labels: string[] }
+  /** `null` takes it out of its project. */
+  | { kind: "project", project: { id: number, name: string } | null }
   /** `optionIds` for a select field: `value` then holds their names. */
   | { kind: "field", fieldId: number, value: string | null, optionIds?: number[] }
 
