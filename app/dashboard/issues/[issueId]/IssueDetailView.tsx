@@ -25,7 +25,7 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
   const t = useTranslations("issueDetail")
   const format = useFormatter()
   const { now, today } = data
-  const local = useLocalIssue(data.issue, data.live)
+  const local = useLocalIssue(data.issue, true)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
   const doneItems = issue.checklistItems.filter((item) => item.doneAt !== null).length
@@ -89,7 +89,7 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
                 requester={issue.requester.name}
                 people={data.options.people}
                 onSend={local.send}
-                onUpload={data.live ? (file) => uploadIssueAttachment(issue.id, file) : undefined}
+                onUpload={(file) => uploadIssueAttachment(issue.id, file)}
               />
             </IssueConversation>
           </section>

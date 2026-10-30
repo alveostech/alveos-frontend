@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import client from "@/sdk/client"
 import { useIssuesVersion } from "./issue-events"
 import { groupMyWork, toDateKey, type MyWorkGroups } from "./my-work"
-import { MOCK_MY_SOURCES } from "./my-work-mock"
 import type { WorkFilter } from "./use-issue-chip-filters"
 import type { BoardIssue, ChecklistItem } from "./types"
 import { toBoardIssue } from "./use-department-issues"
@@ -92,7 +91,7 @@ export const useMyWork = (filters: WorkFilter[]) => {
         setError(false)
         setResult({
           // TODO: sources to review, once the API has them
-          groups: groupMyWork({ issues, checklistItems, sources: MOCK_MY_SOURCES }, today),
+          groups: groupMyWork({ issues, checklistItems, sources: [] }, today),
           today,
         })
       })

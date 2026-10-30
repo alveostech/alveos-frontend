@@ -30,7 +30,7 @@ const IssuePage = ({ params }: PageProps<"/dashboard/issues/[issueId]">) => {
   }
 
   const issue = data?.issue
-  const canManage = data !== null && data.live && data.departmentAccess
+  const canManage = data !== null && data.departmentAccess
 
   return (
     <DashboardPage

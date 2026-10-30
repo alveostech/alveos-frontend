@@ -25,7 +25,7 @@ type IssueQuickViewPanelProps = {
 export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickViewPanelProps) => {
   const { data, loading } = useIssueDetail(issueId)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  const local = useLocalIssue(data?.issue ?? null, data?.live)
+  const local = useLocalIssue(data?.issue ?? null, true)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
 
@@ -81,7 +81,7 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
           variant="compact"
           people={data.options.people}
           onSend={local.send}
-          onUpload={data.live ? (file) => uploadIssueAttachment(issue.id, file) : undefined}
+          onUpload={(file) => uploadIssueAttachment(issue.id, file)}
         />
       </footer>
       <SourceReviewDrawer {...sourceReview.drawerProps} />
