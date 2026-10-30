@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react"
 import client from "@/sdk/client"
-import type { IssueTypeSchema } from "@/sdk/api"
+import type { CustomFieldSchema, IssueTypeListItemSchema, IssueTypeSchema } from "@/sdk/api"
 import { ISSUE_PRIORITIES, type IssuePriority, type IssueType, type IssueTypeColor } from "./types"
 
 export const ISSUE_TYPE_COLORS: IssueTypeColor[] = ["ZINC", "RED", "ORANGE", "AMBER", "GREEN", "CYAN", "BLUE", "VIOLET"]
@@ -61,66 +61,56 @@ export type IssueTypeConfig = IssueType & {
   issueCount: number
 }
 
-// Mock fixtures until the API has custom field endpoints.
-const MACHINE_MODEL: CustomField = {
-  id: 1,
-  name: "Machine model",
-  kind: "singleSelect",
-  issueCount: 14,
-  archivedAt: null,
-  options: [
-    { id: 1, name: "X200", issueCount: 6, archived: false },
-    { id: 2, name: "X200 Pro", issueCount: 3, archived: false },
-    { id: 3, name: "S50", issueCount: 1, archived: false },
-    { id: 4, name: "S50 Compact", issueCount: 0, archived: false },
-    { id: 5, name: "X100", issueCount: 4, archived: true },
-  ],
-}
-const SERIAL_NUMBER: CustomField = { id: 2, name: "Serial number", kind: "text", issueCount: 11, archivedAt: null, options: [] }
-const INSTALLATION_DATE: CustomField = { id: 3, name: "Installation date", kind: "date", issueCount: 5, archivedAt: null, options: [] }
-const AFFECTED_PARTS: CustomField = {
-  id: 4,
-  name: "Affected parts",
-  kind: "multiSelect",
-  issueCount: 0,
-  archivedAt: null,
-  options: [
-    { id: 6, name: "Grinder", issueCount: 0, archived: false },
-    { id: 7, name: "Pump", issueCount: 0, archived: false },
-    { id: 8, name: "Boiler", issueCount: 0, archived: false },
-  ],
-}
-const WARRANTY_CODE: CustomField = {
-  id: 5,
-  name: "Warranty code",
-  kind: "text",
-  issueCount: 31,
-  archivedAt: "2026-08-02T09:00:00Z",
-  options: [],
+const KINDS: Record<CustomFieldSchema["kind"], CustomFieldKind> = {
+  TEXT: "text",
+  SINGLE_SELECT: "singleSelect",
+  MULTI_SELECT: "multiSelect",
+  DATE: "date",
 }
 
-const MOCK_FIELDS = [MACHINE_MODEL, SERIAL_NUMBER, INSTALLATION_DATE, AFFECTED_PARTS, WARRANTY_CODE]
+const API_KINDS: Record<CustomFieldKind, CustomFieldSchema["kind"]> = {
+  text: "TEXT",
+  singleSelect: "SINGLE_SELECT",
+  multiSelect: "MULTI_SELECT",
+  date: "DATE",
+}
 
-const unusedFields = (fields: CustomField[]): IssueTypeField[] =>
-  fields
-    .filter((field) => field.archivedAt === null)
-    .map((field) => ({ fieldId: field.id, used: false, required: false }))
+export const toCustomFieldKind = (kind: CustomFieldSchema["kind"]) => KINDS[kind]
+
+const toField = (field: CustomFieldSchema): CustomField => ({
+  ...field,
+  kind: KINDS[field.kind],
+  archivedAt: field.archivedAt as string | null,
+})
+
+/** A type's use of every active field: the ones it uses first, in its order, then the others, unused. */
+const toTypeFields = (used: IssueTypeListItemSchema["fields"], fields: CustomField[]): IssueTypeField[] => {
+  const active = fields.filter((field) => field.archivedAt === null)
+  return [
+    ...used.filter((config) => active.some((field) => field.id === config.fieldId)).map((config) => ({ ...config, used: true })),
+    ...active
+      .filter((field) => !used.some((config) => config.fieldId === field.id))
+      .map((field) => ({ fieldId: field.id, used: false, required: false })),
+  ]
+}
+
+const unusedFields = (fields: CustomField[]) => toTypeFields([], fields)
 
 type Entry = {
   /** From the API; `null` while loading or after an error. */
   issueTypes: IssueTypeConfig[] | null
   error: boolean
-  /** Mock, kept in memory: the API has no custom fields yet. */
   fields: CustomField[]
+  /** The API refused the last change to a field, which was put back. */
+  fieldSaveFailed: boolean
 }
 
 // Shared by every component that reads a department's types or fields, so an edit on one shows
 // on the others; a field's changes show in every type that uses it.
 const entries = new Map<number, Entry>()
 const listeners = new Set<() => void>()
-let nextId = 1000
 
-const LOADING: Entry = { issueTypes: null, error: false, fields: MOCK_FIELDS }
+const LOADING: Entry = { issueTypes: null, error: false, fields: [], fieldSaveFailed: false }
 
 const read = (departmentId: number) => entries.get(departmentId) ?? LOADING
 
@@ -148,7 +138,7 @@ const fromSlaTargets = (targets: SlaTargets): IssueTypeSchema["slaTargets"] =>
     { firstResponseHours: targets[priority].firstResponse, resolutionHours: targets[priority].resolution },
   ])) as IssueTypeSchema["slaTargets"]
 
-/** An API type as the settings edit it; `fields` keeps the local field setup the type already had. */
+/** An API type as the settings edit it. */
 const toConfig = (issueType: IssueTypeSchema, fields: IssueTypeField[], issueCount: number): IssueTypeConfig => ({
   id: issueType.id,
   name: issueType.name,
@@ -162,7 +152,7 @@ const toConfig = (issueType: IssueTypeSchema, fields: IssueTypeField[], issueCou
   issueCount,
 })
 
-/** Replaces one type with what the API returned, keeping its local field setup. */
+/** Replaces one type with what the API returned; its fields are saved apart. */
 const replaceType = (departmentId: number, issueType: IssueTypeSchema) =>
   write(departmentId, (current) => ({
     ...current,
@@ -171,18 +161,22 @@ const replaceType = (departmentId: number, issueType: IssueTypeSchema) =>
   }))
 
 const load = async(departmentId: number) => {
+  const handler = { targetDepartmentId: departmentId }
   try {
-    const { status, data } = await client.issueTypes.listIssueTypes({ handler: { targetDepartmentId: departmentId } })
+    const [types, customFields] = await Promise.all([
+      client.issueTypes.listIssueTypes({ handler }),
+      client.customFields.listCustomFields({ handler }),
+    ])
     write(departmentId, (current) => {
-      if (status !== 200) {
+      if (types.status !== 200 || customFields.status !== 200) {
         return { ...current, issueTypes: null, error: true }
       }
-      const previous = new Map((current.issueTypes ?? []).map((issueType) => [issueType.id, issueType.fields]))
+      const fields = customFields.data.map(toField)
       return {
         ...current,
         error: false,
-        issueTypes: data.map((issueType) =>
-          toConfig(issueType, previous.get(issueType.id) ?? unusedFields(current.fields), issueType.issueCount)),
+        fields,
+        issueTypes: types.data.map((issueType) => toConfig(issueType, toTypeFields(issueType.fields, fields), issueType.issueCount)),
       }
     })
   } catch {
@@ -191,9 +185,8 @@ const load = async(departmentId: number) => {
 }
 
 /**
- * A department's issue types (archived ones too, from the API) and custom fields (mock), with
- * the edits its admins can make. Type saves resolve to whether they worked; a refused one
- * reloads the types from the API.
+ * A department's issue types and custom fields (archived ones too), with the edits its admins can
+ * make. Type saves resolve to whether they worked; a refused save reloads both from the API.
  */
 export const useDepartmentIssueTypes = (departmentId: number) => {
   const entry = useSyncExternalStore(subscribe, () => read(departmentId), () => LOADING)
@@ -222,18 +215,28 @@ export const useDepartmentIssueTypes = (departmentId: number) => {
       options: field.options.map((option) => (option.id === optionId ? change(option) : option)),
     }))
 
-  // Every type lists every active field: add or drop the field from all of them.
-  const addFieldToTypes = (issueTypes: IssueTypeConfig[] | null, fieldId: number) =>
-    issueTypes && issueTypes.map((issueType) => ({
-      ...issueType,
-      fields: [...issueType.fields, { fieldId, used: false, required: false }],
-    }))
-
-  const removeFieldFromTypes = (issueTypes: IssueTypeConfig[] | null, fieldId: number) =>
-    issueTypes && issueTypes.map((issueType) => ({
-      ...issueType,
-      fields: issueType.fields.filter((config) => config.fieldId !== fieldId),
-    }))
+  /**
+   * Runs a field request: keeps the field the API returned, or reloads and flags it if it refused.
+   * With `reload`, loads again after it worked too: the change shows in every type.
+   */
+  const saveField = async(request: Promise<{ status: number, data: CustomFieldSchema | { message: string } }>, reload = false) => {
+    write(departmentId, (current) => ({ ...current, fieldSaveFailed: false }))
+    try {
+      const { status, data } = await request
+      if (status === 200 && "id" in data) {
+        if (reload) {
+          await load(departmentId)
+        } else {
+          updateField(data.id, () => toField(data))
+        }
+        return
+      }
+    } catch {
+      // handled below, like a refusal
+    }
+    await load(departmentId)
+    write(departmentId, (current) => ({ ...current, fieldSaveFailed: true }))
+  }
 
   /** Runs a type request: keeps what the API returned, or reloads the types if it refused. */
   const saveType = async(request: Promise<{ status: number, data: IssueTypeSchema | { message: string } }>) => {
@@ -256,6 +259,7 @@ export const useDepartmentIssueTypes = (departmentId: number) => {
     loading: entry.issueTypes === null && !entry.error,
     error: entry.error,
     fields: entry.fields,
+    fieldSaveFailed: entry.fieldSaveFailed,
 
     /** Adds a type with everything off; resolves to its id, or `null` if the API refused it. */
     addIssueType: async(name: string) => {
@@ -272,10 +276,10 @@ export const useDepartmentIssueTypes = (departmentId: number) => {
       await load(departmentId)
       return null
     },
-    /** Saves a type's name, badge and behaviour to the API; its fields stay local (mock). */
-    saveIssueType: (issueType: IssueTypeConfig) => {
+    /** Saves a type's name, badge, behaviour and fields to the API. */
+    saveIssueType: async(issueType: IssueTypeConfig) => {
       updateTypes((issueTypes) => issueTypes.map((existing) => (existing.id === issueType.id ? issueType : existing)))
-      return saveType(client.issueTypes.updateIssueType({
+      const saved = await saveType(client.issueTypes.updateIssueType({
         handler,
         typeId: issueType.id,
         name: issueType.name,
@@ -285,56 +289,60 @@ export const useDepartmentIssueTypes = (departmentId: number) => {
         slaEnabled: issueType.sla,
         slaTargets: fromSlaTargets(issueType.slaTargets),
       }))
+      if (!saved) {
+        return false
+      }
+      try {
+        const { status } = await client.issueTypes.setIssueTypeFields({
+          handler,
+          typeId: issueType.id,
+          fields: issueType.fields.filter((config) => config.used).map(({ fieldId, required }) => ({ fieldId, required })),
+        })
+        if (status === 200) {
+          return true
+        }
+      } catch {
+        // handled below, like a refusal
+      }
+      await load(departmentId)
+      return false
     },
     setArchived: (id: number, archived: boolean) => {
       updateTypes((issueTypes) => issueTypes.map((existing) => (existing.id === id ? { ...existing, archived } : existing)))
       return saveType(client.issueTypes.setIssueTypeArchived({ handler, typeId: id, archived }))
     },
 
-    addField: (name: string, kind: CustomFieldKind) => {
-      const id = nextId++
-      write(departmentId, (current) => ({
-        ...current,
-        fields: [...current.fields, { id, name, kind, issueCount: 0, archivedAt: null, options: [] }],
-        issueTypes: addFieldToTypes(current.issueTypes, id),
-      }))
-    },
+    addField: (name: string, kind: CustomFieldKind) =>
+      saveField(client.customFields.createCustomField({ handler, name, kind: API_KINDS[kind] }), true),
+    /** Shows a name while it's typed; `saveFieldName` saves it. */
     renameField: (id: number, name: string) => updateField(id, (field) => ({ ...field, name })),
+    saveFieldName: (id: number, name: string) => saveField(client.customFields.updateCustomField({ handler, fieldId: id, name })),
     /** Archived fields leave every type; issues keep their value, read-only. */
-    archiveField: (id: number) =>
-      write(departmentId, (current) => ({
-        ...current,
-        fields: current.fields.map((field) => (field.id === id ? { ...field, archivedAt: new Date().toISOString() } : field)),
-        issueTypes: removeFieldFromTypes(current.issueTypes, id),
-      })),
-    /** Restored fields come back to every type, unused. */
-    restoreField: (id: number) =>
-      write(departmentId, (current) => ({
-        ...current,
-        fields: current.fields.map((field) => (field.id === id ? { ...field, archivedAt: null } : field)),
-        issueTypes: addFieldToTypes(current.issueTypes, id),
-      })),
+    archiveField: (id: number) => saveField(client.customFields.updateCustomField({ handler, fieldId: id, archived: true }), true),
+    /** Restored fields come back to the types that used them. */
+    restoreField: (id: number) => saveField(client.customFields.updateCustomField({ handler, fieldId: id, archived: false }), true),
     /** Only for a field never filled in. */
-    deleteField: (id: number) =>
-      write(departmentId, (current) => ({
-        ...current,
-        fields: current.fields.filter((field) => field.id !== id),
-        issueTypes: removeFieldFromTypes(current.issueTypes, id),
-      })),
+    deleteField: async(id: number) => {
+      write(departmentId, (current) => ({ ...current, fieldSaveFailed: false }))
+      const { status } = await client.customFields.deleteCustomField({ handler, fieldId: id }).catch(() => ({ status: 0 }))
+      await load(departmentId)
+      if (status !== 200) {
+        write(departmentId, (current) => ({ ...current, fieldSaveFailed: true }))
+      }
+    },
 
-    addOption: (fieldId: number, name: string) =>
-      updateField(fieldId, (field) => ({
-        ...field,
-        options: [...field.options, { id: nextId++, name, issueCount: 0, archived: false }],
-      })),
+    addOption: (fieldId: number, name: string) => saveField(client.customFields.createCustomFieldOption({ handler, fieldId, name })),
+    /** Shows a name while it's typed; `saveOptionName` saves it. */
     renameOption: (fieldId: number, optionId: number, name: string) =>
       updateOption(fieldId, optionId, (option) => ({ ...option, name })),
+    saveOptionName: (fieldId: number, optionId: number, name: string) =>
+      saveField(client.customFields.updateCustomFieldOption({ handler, fieldId, optionId, name })),
     setOptionArchived: (fieldId: number, optionId: number, archived: boolean) =>
-      updateOption(fieldId, optionId, (option) => ({ ...option, archived })),
+      saveField(client.customFields.updateCustomFieldOption({ handler, fieldId, optionId, archived })),
     /** Only for an option no issue has. */
     deleteOption: (fieldId: number, optionId: number) =>
-      updateField(fieldId, (field) => ({ ...field, options: field.options.filter((option) => option.id !== optionId) })),
-    /** Moves an option to `index` among the field's active options. */
+      saveField(client.customFields.deleteCustomFieldOption({ handler, fieldId, optionId })),
+    /** Shows an option at `index` among the field's active options, live while it's dragged; `saveOptionPosition` saves it. */
     moveOption: (fieldId: number, optionId: number, index: number) =>
       updateField(fieldId, (field) => {
         const moving = field.options.find((option) => option.id === optionId)
@@ -345,5 +353,10 @@ export const useDepartmentIssueTypes = (departmentId: number) => {
         const archived = field.options.filter((option) => option.archived)
         return { ...field, options: [...active.slice(0, index), moving, ...active.slice(index), ...archived] }
       }),
+    saveOptionPosition: (fieldId: number, optionId: number) => {
+      const active = read(departmentId).fields.find((field) => field.id === fieldId)?.options.filter((option) => !option.archived) ?? []
+      const position = active.findIndex((option) => option.id === optionId)
+      return saveField(client.customFields.moveCustomFieldOption({ handler, fieldId, optionId, position: Math.max(position, 0) }))
+    },
   }
 }

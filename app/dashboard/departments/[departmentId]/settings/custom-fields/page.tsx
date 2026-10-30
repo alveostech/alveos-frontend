@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight, GripVertical, Lock, Plus } from "lucide-reac
 import { useFormatter, useTranslations } from "next-intl"
 import { AddCustomFieldModal } from "@/app/_components/add-custom-field-modal/AddCustomFieldModal"
 import { Button } from "@/app/_components/button/Button"
+import { Callout } from "@/app/_components/callout/Callout"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { Input } from "@/app/_components/input/Input"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
@@ -29,16 +30,20 @@ const DepartmentCustomFieldsPage = () => {
   const {
     issueTypes,
     fields,
+    fieldSaveFailed,
     addField,
     renameField,
+    saveFieldName,
     archiveField,
     restoreField,
     deleteField,
     addOption,
     renameOption,
+    saveOptionName,
     setOptionArchived,
     deleteOption,
     moveOption,
+    saveOptionPosition,
   } = useDepartmentIssueTypes(department.id)
 
   const activeFields = fields.filter((field) => field.archivedAt === null)
@@ -73,7 +78,7 @@ const DepartmentCustomFieldsPage = () => {
     if (!newOption || !name) {
       return
     }
-    addOption(newOption.fieldId, name)
+    void addOption(newOption.fieldId, name)
     setNewOption({ fieldId: newOption.fieldId, name: "" })
   }
 
@@ -124,7 +129,10 @@ const DepartmentCustomFieldsPage = () => {
                   }
                   setDraggingOption({ fieldId: field.id, optionId: option.id })
                 }}
-                onDragEnd={() => setDraggingOption(null)}
+                onDragEnd={() => {
+                  void saveOptionPosition(field.id, option.id)
+                  setDraggingOption(null)
+                }}
                 className="flex cursor-grab text-zinc-400 active:cursor-grabbing dark:text-zinc-600"
               >
                 <GripVertical size={14} aria-hidden="true" />
@@ -140,8 +148,13 @@ const DepartmentCustomFieldsPage = () => {
                     nameBeforeEdit.current = option.name
                   }}
                   onChange={(event) => renameOption(field.id, option.id, event.target.value)}
-                  onBlur={(event) =>
-                    renameOption(field.id, option.id, event.target.value.trim() || nameBeforeEdit.current)}
+                  onBlur={(event) => {
+                    const name = event.target.value.trim() || nameBeforeEdit.current
+                    renameOption(field.id, option.id, name)
+                    if (name !== nameBeforeEdit.current) {
+                      void saveOptionName(field.id, option.id, name)
+                    }
+                  }}
                 />
               </div>
               <span className="shrink-0 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
@@ -154,7 +167,7 @@ const DepartmentCustomFieldsPage = () => {
                     variant="ghost"
                     size="sm"
                     disabled={lastActive}
-                    onClick={() => setOptionArchived(field.id, option.id, true)}
+                    onClick={() => void setOptionArchived(field.id, option.id, true)}
                   >
                     {t("archive")}
                   </Button>
@@ -164,7 +177,7 @@ const DepartmentCustomFieldsPage = () => {
                     size="sm"
                     disabled={lastActive}
                     className={DELETE_BUTTON_CLASSES}
-                    onClick={() => deleteOption(field.id, option.id)}
+                    onClick={() => void deleteOption(field.id, option.id)}
                   >
                     {t("delete")}
                   </Button>
@@ -180,7 +193,7 @@ const DepartmentCustomFieldsPage = () => {
                 <span className="rounded border border-black/12 px-1 text-[11px] dark:border-white/20">{t("archivedTag")}</span>
               </span>
               <span className="shrink-0 text-xs">{t("optionKeep", { count: option.issueCount })}</span>
-              <Button variant="secondary" size="sm" onClick={() => setOptionArchived(field.id, option.id, false)}>
+              <Button variant="secondary" size="sm" onClick={() => void setOptionArchived(field.id, option.id, false)}>
                 {t("restore")}
               </Button>
             </div>
@@ -256,7 +269,13 @@ const DepartmentCustomFieldsPage = () => {
               nameBeforeEdit.current = field.name
             }}
             onChange={(event) => renameField(field.id, event.target.value)}
-            onBlur={(event) => renameField(field.id, event.target.value.trim() || nameBeforeEdit.current)}
+            onBlur={(event) => {
+              const name = event.target.value.trim() || nameBeforeEdit.current
+              renameField(field.id, name)
+              if (name !== nameBeforeEdit.current) {
+                void saveFieldName(field.id, name)
+              }
+            }}
           />
         </div>
       ),
@@ -294,7 +313,7 @@ const DepartmentCustomFieldsPage = () => {
         <div className="flex justify-end">
           {field.issueCount > 0 ? (
             <span title={t("archiveHint")}>
-              <Button variant="secondary" size="sm" onClick={() => archiveField(field.id)}>
+              <Button variant="secondary" size="sm" onClick={() => void archiveField(field.id)}>
                 {t("archive")}
               </Button>
             </span>
@@ -319,6 +338,8 @@ const DepartmentCustomFieldsPage = () => {
           {t("addField")}
         </Button>
       </div>
+
+      {fieldSaveFailed && <Callout tone="warning">{t("saveError")}</Callout>}
 
       <div className="flex flex-col gap-2">
         <div className="overflow-x-auto">
@@ -357,7 +378,7 @@ const DepartmentCustomFieldsPage = () => {
                   b: (chunks) => <b className="font-medium text-zinc-800 dark:text-zinc-200">{chunks}</b>,
                 })}
               </span>
-              <Button variant="secondary" size="sm" onClick={() => restoreField(field.id)}>
+              <Button variant="secondary" size="sm" onClick={() => void restoreField(field.id)}>
                 {t("restore")}
               </Button>
             </div>
@@ -371,7 +392,7 @@ const DepartmentCustomFieldsPage = () => {
           open
           onClose={() => setAddFieldKey(null)}
           onAdd={(name, kind) => {
-            addField(name, kind)
+            void addField(name, kind)
             setAddFieldKey(null)
           }}
         />
@@ -382,7 +403,7 @@ const DepartmentCustomFieldsPage = () => {
         onClose={() => setDeleting(null)}
         onConfirm={() => {
           if (deleting) {
-            deleteField(deleting.id)
+            void deleteField(deleting.id)
           }
           setDeleting(null)
         }}
