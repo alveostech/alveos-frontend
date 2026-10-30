@@ -2233,8 +2233,8 @@
           "label": "Gestionarea membrilor",
           "description": "Cine poate adăuga și elimina persoane și schimba roluri.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2255,9 @@
             "label": "Partajează un singur issue în afara proiectului",
             "description": "Persoana vede doar acel issue. Nu intră în proiect.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "Toți"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "Toți"
             }
           },
           "showProjectName": {
@@ -2475,7 +2475,8 @@
           "noDue": "fără termen",
           "reminderOn": "memento activ",
           "reminderOff": "memento dezactivat"
-        }
+        },
+        "movedOutOfProject": "{actor} a scos această problemă din {project}"
       },
       "fromSource": "<from>din <i>{source}</i></from>",
       "fromSourceAt": "<from>din <i>{source}</i>, {time}</from>"

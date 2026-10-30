@@ -3,21 +3,20 @@
 import { useEffect, useState } from "react"
 import client from "@/sdk/client"
 import { toIssueDetail } from "./issue-detail-api"
-import { mockIssueDetail, mockIssueEditOptions } from "./issue-detail-mock"
+import { isMockSourceIssue, mockIssueDetail, mockIssueEditOptions } from "./issue-detail-mock"
 import { toDateKey } from "./my-work"
 import type { IssueDetail, IssueEditOptions } from "./types"
-
-// One page of the members, sorted by name — enough for the assignee picker at MVP sizes.
-const MEMBERS_PAGE_SIZE = 100
 
 export type IssueDetailData = {
   issue: IssueDetail
   /** What its editable properties can be set to. */
   options: IssueEditOptions
-  /** The issue comes from the API, so its property edits are saved; a mock one's stay local. */
+  /** The issue comes from the API, so its property edits are saved; a mock source's stay local. */
   live: boolean
   /** The issue was shared with the user: they can read it and comment, nothing else. */
   readOnly: boolean
+  /** The user is in its department: only then can they share it, move it, or follow a link there. */
+  departmentAccess: boolean
   /** When the data was read, for SLA countdowns and "time ago" labels; ms since the epoch. */
   now: number
   /** The YYYY-MM-DD key of that day, for due dates. */
@@ -28,41 +27,38 @@ type IssueDetailState =
   | { issueId: number, data: IssueDetailData | null, notFound: boolean }
   | null
 
-/** The issue from the API with its department's statuses, members and labels; `null` if the API doesn't give it. */
-const loadLive = async(issueId: number): Promise<Pick<IssueDetailData, "issue" | "options" | "readOnly"> | null> => {
-  const { status, data } = await client.issues.getIssue({ handler: { targetIssueId: issueId }, issueId })
+/** The issue from the API with what it can be edited to; `null` if the API doesn't give it. */
+const loadLive = async(issueId: number): Promise<Pick<IssueDetailData, "issue" | "options" | "readOnly" | "departmentAccess"> | null> => {
+  const handler = { targetIssueId: issueId }
+  const { status, data } = await client.issues.getIssue({ handler, issueId })
   if (status !== 200) {
     return null
   }
-  // someone it was shared with can't read the department, and edits nothing
+  // someone it was shared with edits nothing
   if (data.access === "SHARED") {
     return {
       issue: toIssueDetail(data),
       options: { statuses: [data.status], people: [], labels: data.labels },
       readOnly: true,
+      departmentAccess: false,
     }
   }
-  const handler = { targetDepartmentId: data.department.id }
-  const [statuses, members, labels] = await Promise.all([
-    client.issueStatuses.listIssueStatuses({ handler }),
-    client.departments.listDepartmentUsers({ handler, nItems: MEMBERS_PAGE_SIZE, sorter: "name" }),
-    client.issues.listDepartmentIssueLabels({ handler }),
-  ])
+  const editOptions = await client.issues.getIssueEditOptions({ handler, issueId })
   return {
     issue: toIssueDetail(data),
     options: {
-      statuses: statuses.status === 200 ? statuses.data.map(({ id, name, kind }) => ({ id, name, kind })) : [data.status],
-      people: members.status === 200 ? members.data.items.map(({ id, name }) => ({ id, name })) : [],
-      labels: labels.status === 200 ? labels.data : data.labels,
+      statuses: editOptions.status === 200 ? editOptions.data.statuses : [data.status],
+      people: editOptions.status === 200 ? editOptions.data.people : [],
+      labels: editOptions.status === 200 ? editOptions.data.labels : data.labels,
     },
     readOnly: false,
+    departmentAccess: data.access === "DEPARTMENT",
   }
 }
 
 /**
- * One issue with everything its page and drawer show, from the API. Pages still on mock data
- * (My work, All issues, projects…) open mock ids: an issue the API doesn't give falls back to
- * the mock, read-only on the API side. `null` loads nothing (e.g. a closed drawer).
+ * One issue with everything its page and drawer show, from the API. `null` loads nothing (e.g. a
+ * closed drawer). The mock sources in My work still open mock issues, which only live here.
  */
 export const useIssueDetail = (issueId: number | null) => {
   const [state, setState] = useState<IssueDetailState>(null)
@@ -80,9 +76,9 @@ export const useIssueDetail = (issueId: number | null) => {
       if (live) {
         return { ...live, live: true, ...clock }
       }
-      // TODO: drop the mock fallback once every list that opens issues reads them from the API
-      const mock = mockIssueDetail(issueId)
-      return mock ? { issue: mock, options: mockIssueEditOptions(mock), live: false, readOnly: false, ...clock } : null
+      // TODO: drop this with the mock sources
+      const mock = isMockSourceIssue(issueId) ? mockIssueDetail(issueId) : undefined
+      return mock ? { issue: mock, options: mockIssueEditOptions(mock), live: false, readOnly: false, departmentAccess: true, ...clock } : null
     }
 
     void load().then((data) => {

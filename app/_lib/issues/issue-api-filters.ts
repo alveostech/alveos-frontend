@@ -6,9 +6,8 @@ export type IssueApiFilter = NonNullable<Parameters<typeof client.issues.listDep
 
 type IssueApiField = IssueApiFilter["field"]
 
-// The "+ Filter" fields the API can filter by, under the same ids. Projects aren't there yet:
-// they're left out rather than refused by the API.
-const API_FIELDS: readonly IssueApiField[] = ["assignee", "type", "priority", "status", "label", "due"]
+// The "+ Filter" fields the API can filter by, under the same ids.
+const API_FIELDS: readonly IssueApiField[] = ["assignee", "type", "priority", "status", "label", "due", "project"]
 
 /** A custom field's id in "+ Filter" and in the API's filters; only a department's listing takes them. */
 export const customFilterId = (fieldId: number) => `custom:${fieldId}`

@@ -60,6 +60,8 @@ const toUpdateBody = (change: IssueEdit) => {
       return { due: change.due }
     case "labels":
       return { labels: change.labels }
+    case "project":
+      return { projectId: change.project?.id ?? null }
     case "field":
       return null
   }
@@ -348,6 +350,15 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
           }
           next = { ...issue, labels: change.labels }
           entry = { ...base, kind: "labelsChanged", labels: change.labels }
+          break
+        case "project":
+          if (change.project?.id === issue.project?.id) {
+            return issue
+          }
+          next = { ...issue, project: change.project }
+          entry = change.project
+            ? { ...base, kind: "movedIntoProject", project: change.project.name }
+            : { ...base, kind: "movedOutOfProject", project: issue.project?.name ?? "" }
           break
         case "field": {
           const field = issue.fields.find((item) => item.id === change.fieldId)

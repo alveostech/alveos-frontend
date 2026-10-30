@@ -2233,8 +2233,8 @@
           "label": "Manage members",
           "description": "Who can add and remove people and change roles.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2255,9 @@
             "label": "Share a single issue outside the project",
             "description": "The person sees only that issue. They don't join the project.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "All"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "All"
             }
           },
           "showProjectName": {
@@ -2474,7 +2474,8 @@
           "noDue": "no due date",
           "reminderOn": "reminder on",
           "reminderOff": "reminder off"
-        }
+        },
+        "movedOutOfProject": "{actor} moved this issue out of {project}"
       },
       "label": "Conversation",
       "fromSource": "<from>from <i>{source}</i></from>",

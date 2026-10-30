@@ -119,7 +119,7 @@ export type ProjectSummary = Project & {
   knowledge: ProjectKnowledge
 }
 
-/** Someone in the organisation, as the project mocks know them, until the API has projects. */
+/** Someone in the organisation, as the mock people know them. */
 export type MockPerson = {
   id: number
   name: string
@@ -149,7 +149,7 @@ export type ProjectMember = Pick<MockPerson, "id" | "name" | "email" | "avatarCo
 }
 
 /** Who can manage a project's members: its admins only, or every member. */
-export const PROJECT_MEMBER_MANAGERS = ["admins", "members"] as const
+export const PROJECT_MEMBER_MANAGERS = ["ADMINS", "MEMBERS"] as const
 export type ProjectMemberManagers = (typeof PROJECT_MEMBER_MANAGERS)[number]
 
 /** Admin manages the project, like a department admin; Member edits issues. */
@@ -157,7 +157,7 @@ export const PROJECT_ROLES = ["ADMIN", "MEMBER"] as const
 export type ProjectRole = (typeof PROJECT_ROLES)[number]
 
 /** Who can share a single issue of the project with someone outside it. */
-export const PROJECT_ISSUE_SHARERS = ["admins", "members", "everyone"] as const
+export const PROJECT_ISSUE_SHARERS = ["ADMINS", "MEMBERS", "EVERYONE"] as const
 export type ProjectIssueSharers = (typeof PROJECT_ISSUE_SHARERS)[number]
 
 /** Who sees a project and how its members and issues are shared. */
@@ -176,7 +176,7 @@ export type DepartmentRef = { id: number, name: string }
 /** Something late in a project: one of its issues, or a checklist item inside one. */
 export type ProjectOverdueItem =
   | { kind: "issue", id: number, title: string, priority: IssuePriority, department: DepartmentRef, due: string }
-  | { kind: "checklist", id: number, text: string, department: DepartmentRef, due: string }
+  | { kind: "checklist", id: number, issueId: number, text: string, department: DepartmentRef, due: string }
 
 /** One line of a project's activity log. */
 export type ProjectActivity = {
@@ -391,6 +391,7 @@ export type IssueConversationEntry = {
   | { kind: "unshared", actor: string, person: string }
   | { kind: "departmentChanged", actor: string, from: string, to: string }
   | { kind: "movedIntoProject", actor: string, project: string }
+  | { kind: "movedOutOfProject", actor: string, project: string }
   | { kind: "statusChanged", actor: string, status: string }
   /** `null` once nobody is assigned. */
   | { kind: "assigneeChanged", actor: string, assignee: string | null }
@@ -482,6 +483,8 @@ export type IssueEdit =
   /** Local calendar date, YYYY-MM-DD, or `null` to clear it. */
   | { kind: "due", due: string | null }
   | { kind: "labels", labels: string[] }
+  /** `null` takes it out of its project. */
+  | { kind: "project", project: { id: number, name: string } | null }
   /** `optionIds` for a select field: `value` then holds their names. */
   | { kind: "field", fieldId: number, value: string | null, optionIds?: number[] }
 

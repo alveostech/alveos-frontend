@@ -2233,8 +2233,8 @@
           "label": "Mitglieder verwalten",
           "description": "Wer Personen hinzufügen, entfernen und Rollen ändern kann.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2255,9 @@
             "label": "Ein einzelnes Issue außerhalb des Projekts teilen",
             "description": "Die Person sieht nur dieses Issue. Sie wird kein Projektmitglied.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "Alle"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "Alle"
             }
           },
           "showProjectName": {
@@ -2475,7 +2475,8 @@
           "noDue": "kein Fälligkeitsdatum",
           "reminderOn": "Erinnerung an",
           "reminderOff": "Erinnerung aus"
-        }
+        },
+        "movedOutOfProject": "{actor} hat dieses Issue aus {project} entfernt"
       },
       "fromSource": "<from>aus <i>{source}</i></from>",
       "fromSourceAt": "<from>aus <i>{source}</i>, {time}</from>"

@@ -1,4 +1,4 @@
-// Mock people of the organisation, for project members, until the API has projects.
+// Mock people of the organisation, for the UI-kit gallery.
 import { DEVELOPMENT, OPERATIONS, SUPPORT } from "./mock-config"
 import type { DepartmentRef, IssueStatusKind, MockPerson, ProjectMember, ProjectRole } from "./types"
 
@@ -62,7 +62,7 @@ export type ProjectAudience = {
   hidden: { department: DepartmentRef, hidden: number, total: number }[]
 }
 
-/** A project's audience from the mock people, until the API has projects. */
+/** A project's audience from the mock people, for the UI-kit gallery. */
 export const mockProjectAudience = (members: { id: number }[], leadDepartmentId: number): ProjectAudience => {
   const orgAdmins = MOCK_PEOPLE.filter((person) => person.orgAdmin)
   const leadAdmins = MOCK_PEOPLE.filter((person) => person.departmentAdmin && person.department.id === leadDepartmentId)

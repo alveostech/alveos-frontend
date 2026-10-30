@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
+import type { ProjectAudienceSchema } from "@/sdk/api"
 import client from "@/sdk/client"
 import { toProjectSummary } from "./projects-api"
 import type { ProjectSummary } from "./types"
@@ -83,6 +84,41 @@ export const useProjectDetail = (projectId: number) => {
     /** Replaces the loaded project, e.g. after a save. */
     setProject: (project: ProjectSummary) => setState({ projectId, project }),
   }
+}
+
+/** The projects a user is in, and the ones they aren't, among those given. */
+export const userProjects = (projects: ProjectSummary[], userId: number) => {
+  const rows = projects.map((project) => ({
+    id: project.id,
+    name: project.name,
+    issues: project.issueCounts.OPEN + project.issueCounts.WAITING + project.issueCounts.DONE,
+    member: project.members.some((member) => member.id === userId),
+  }))
+  return { member: rows.filter(({ member }) => member), other: rows.filter(({ member }) => !member) }
+}
+
+/** Who sees the project through their role, and who doesn't; `version` loads it again, e.g. when members change. */
+export const useProjectAudience = (projectId: number, version: number) => {
+  const [audience, setAudience] = useState<ProjectAudienceSchema | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+
+    void client.projects.getProjectAudience({ handler: { targetProjectId: projectId } })
+      .then(({ status, data }) => (status === 200 ? data : null))
+      .catch(() => null)
+      .then((loaded) => {
+        if (!cancelled) {
+          setAudience(loaded)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [projectId, version])
+
+  return audience
 }
 
 /** Whether the user manages the project: its admins, plus org admins and the lead department's admins. */

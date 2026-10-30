@@ -2,27 +2,19 @@
 
 import { useTranslations } from "next-intl"
 import type { FilterFieldGroup } from "@/app/_components/add-filter-popover/AddFilterPopover"
-import { ANA, JANE, MARCO } from "./department-board-mock"
-import { DEPARTMENT_LABELS } from "./issue-detail-mock"
-import { BUG, CUSTOMER_REQUEST, DEPARTMENT_STATUSES, FEATURE, INTERNAL_QUESTION, TASK } from "./mock-config"
-import { MOCK_PROJECTS } from "./projects-mock"
 import { customFilterId, isApiFilterField } from "./issue-api-filters"
 import { ISSUE_PRIORITIES } from "./types"
 import { hasOptions, useDepartmentIssueTypes } from "./use-department-issue-types"
 import { useDepartmentFilterOptions } from "./use-department-filter-options"
 import { useDepartmentStatuses } from "./use-department-statuses"
+import { useProjects } from "./use-projects"
 
 // The department stores are keyed by department: without one, they load nothing.
 const NO_DEPARTMENT = 0
 
-const uniqueByName = <T extends { name: string }>(items: T[]) =>
-  items.filter((item, index) => items.findIndex((other) => other.name === item.name) === index)
-
 /**
- * The fields "+ Filter" offers. With a department, its issues come from the API: the options are
- * its real people, types, statuses and labels, and only the fields the API filters by show.
- * Without one (a project's issues, still mock), every field with mock options, plus no
- * custom fields.
+ * The fields "+ Filter" offers, among what the API filters by: a department's people, types,
+ * statuses and labels, the user's projects, and the department's custom fields.
  */
 export const useIssueFilterFields = (department?: { id: number, name: string }): FilterFieldGroup[] => {
   const t = useTranslations("issueFilterFields")
@@ -32,12 +24,11 @@ export const useIssueFilterFields = (department?: { id: number, name: string }):
   const { statuses: departmentStatuses } = useDepartmentStatuses(departmentId)
   const { members, labels } = useDepartmentFilterOptions(departmentId)
 
-  const people = department ? members : [JANE, MARCO, ANA]
-  const types = department
-    ? issueTypes.filter((issueType) => !issueType.archived)
-    : [CUSTOMER_REQUEST, INTERNAL_QUESTION, BUG, TASK, FEATURE]
-  const statuses = department ? departmentStatuses : uniqueByName(Object.values(DEPARTMENT_STATUSES).flat())
-  const labelOptions = department ? labels : DEPARTMENT_LABELS
+  const { projects } = useProjects("mine")
+  const people = members
+  const types = issueTypes.filter((issueType) => !issueType.archived)
+  const statuses = departmentStatuses
+  const labelOptions = labels
 
   const groups: FilterFieldGroup[] = [
     {
@@ -79,7 +70,7 @@ export const useIssueFilterFields = (department?: { id: number, name: string }):
           id: "project",
           label: t("project"),
           kind: "select",
-          options: MOCK_PROJECTS.map((project) => ({ id: String(project.id), label: project.name })),
+          options: (projects ?? []).map((project) => ({ id: String(project.id), label: project.name })),
         },
       ],
     },
@@ -100,6 +91,6 @@ export const useIssueFilterFields = (department?: { id: number, name: string }):
     ]
   }
 
-  // A project's issues are still mock: no custom fields there either
+  // Without a department: no custom fields
   return groups
 }

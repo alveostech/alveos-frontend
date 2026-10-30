@@ -6,7 +6,6 @@ import { CUSTOMER_REQUEST, DEPARTMENT_STATUSES, MOCK_CUSTOMERS, X200_ROLLOUT } f
 import { toDateKey } from "./my-work"
 import { MOCK_MENTION_NOTES } from "./mentions-mock"
 import { MOCK_MY_SOURCES } from "./my-work-mock"
-import { MOCK_PROJECT_ISSUES } from "./project-issues-mock"
 import type { BoardIssue, IssueDetail, IssueEditOptions, IssueFieldValue, IssueSlaDetail } from "./types"
 
 const HOUR = 60
@@ -20,9 +19,7 @@ const dayFromToday = (offset: number) => {
   return toDateKey(date)
 }
 
-// The project's version first: it knows which project an issue is in.
-const findBoardIssue = (issueId: number): BoardIssue | undefined =>
-  [...Object.values(MOCK_PROJECT_ISSUES).flat(), ...MOCK_BOARD_ISSUES].find((issue) => issue.id === issueId)
+const findBoardIssue = (issueId: number): BoardIssue | undefined => MOCK_BOARD_ISSUES.find((issue) => issue.id === issueId)
 
 const customerRequestFields = (issueId: number): IssueFieldValue[] => [
   { id: 1, name: "Machine model", required: true, value: "X200" },
@@ -151,6 +148,9 @@ export const DEPARTMENT_LABELS =["warranty", "firmware", "installation", "spare 
 export const MOCK_ISSUE_PEOPLE = [JANE, MARCO, ANA, TOM]
 
 /** What the issue's properties can be set to: its department's statuses, the people, the labels in use. */
+/** Whether a mock source in My work points to the issue. */
+export const isMockSourceIssue = (issueId: number) => MOCK_MY_SOURCES.some((source) => source.issue.id === issueId)
+
 export const mockIssueEditOptions = (issue: IssueDetail): IssueEditOptions => ({
   statuses: DEPARTMENT_STATUSES[issue.department.id] ?? [issue.status],
   people: MOCK_ISSUE_PEOPLE,

@@ -2233,8 +2233,8 @@
           "label": "Gestione membri",
           "description": "Chi può aggiungere e rimuovere persone e cambiare i ruoli.",
           "options": {
-            "admins": "Admin",
-            "members": "Member"
+            "ADMINS": "Admin",
+            "MEMBERS": "Member"
           }
         },
         "defaultRole": {
@@ -2255,9 +2255,9 @@
             "label": "Condividere una singola issue fuori dal progetto",
             "description": "La persona vede solo quella issue. Non entra nel progetto.",
             "options": {
-              "admins": "Admin",
-              "members": "Member",
-              "everyone": "Tutti"
+              "ADMINS": "Admin",
+              "MEMBERS": "Member",
+              "EVERYONE": "Tutti"
             }
           },
           "showProjectName": {
@@ -2475,7 +2475,8 @@
           "noDue": "nessuna scadenza",
           "reminderOn": "promemoria attivo",
           "reminderOff": "promemoria disattivato"
-        }
+        },
+        "movedOutOfProject": "{actor} ha spostato questa issue fuori da {project}"
       },
       "fromSource": "<from>da <i>{source}</i></from>",
       "fromSourceAt": "<from>da <i>{source}</i>, {time}</from>"
