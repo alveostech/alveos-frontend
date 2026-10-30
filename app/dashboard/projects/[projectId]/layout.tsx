@@ -2,7 +2,7 @@
 
 import { use, useState } from "react"
 import { notFound, usePathname } from "next/navigation"
-import { Archive, ArchiveRestore, Lock } from "lucide-react"
+import { Archive, ArchiveRestore, CircleDot, Folder, LayoutGrid, Settings, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Banner } from "@/app/_components/banner/Banner"
 import { Button } from "@/app/_components/button/Button"
@@ -41,6 +41,7 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
   const baseHref = `/dashboard/projects/${project.id}`
   const pinId = String(project.id)
   const issuesTab = pathname === `${baseHref}/issues`
+  const issueCount = Object.values(project.issueCounts).reduce((sum, count) => sum + count, 0)
   // One department: the board uses its statuses; several: one column per status kind.
   const boardColumns =
     project.departments.length <= 1
@@ -52,7 +53,9 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
     <IssueFiltersProvider>
       <DashboardPage
         title={
-          <span className="flex items-center gap-2.5">
+          // In the spot and size of the projects list's title, its icon included.
+          <span className="flex items-center gap-2.5 text-xl">
+            <Folder aria-hidden className="size-5 shrink-0" />
             {project.name}
             {project.status === "completed" && <StatusKindBadge kind="DONE" />}
             {project.status === "archived" && <Chip>{t("archived")}</Chip>}
@@ -72,36 +75,30 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
               onToggle={() => togglePin("projects", pinId)}
               revealOnHover={false}
             />
+            {/* On the Issues tab only: saves its filters and layout as a view. */}
+            {issuesTab && (
+              <SaveViewButton
+                layout={issuesLayout}
+                columns={boardColumns}
+                audience={{ kind: "project", name: project.name }}
+              />
+            )}
             <ShareButton href={baseHref} />
             <NewIssueButton departmentId={project.leadDepartment.id} project={project} />
           </>
         }
-        headerBottom={
-          <>
-            {/* Who can see the project's issues: they are hidden from everyone else. */}
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-              <Lock aria-hidden className="size-3.5 shrink-0" />
-              {t("visibility", { department: project.leadDepartment.name, count: project.members.length })}
-            </p>
-            <PageTabs
-              label={t("tabsLabel")}
-              trailing={
-                issuesTab && (
-                  <SaveViewButton
-                    layout={issuesLayout}
-                    columns={boardColumns}
-                    audience={{ kind: "project", name: project.name }}
-                  />
-                )
-              }
-              items={[
-                { href: baseHref, label: t("tabs.overview"), exact: true },
-                { href: `${baseHref}/issues`, label: t("tabs.issues") },
-                { href: `${baseHref}/members`, label: t("tabs.members"), count: project.members.length },
-                { href: `${baseHref}/settings`, label: t("tabs.settings"), badge: t("adminBadge") },
-              ]}
-            />
-          </>
+        // The tabs sit on the title's row, so the header has no row under it.
+        titleAside={
+          <PageTabs
+            variant="pill"
+            label={t("tabsLabel")}
+            items={[
+              { href: baseHref, label: t("tabs.overview"), icon: LayoutGrid, exact: true },
+              { href: `${baseHref}/issues`, label: t("tabs.issues"), icon: CircleDot, count: issueCount },
+              { href: `${baseHref}/members`, label: t("tabs.members"), icon: Users, count: project.members.length },
+              { href: `${baseHref}/settings`, label: t("tabs.settings"), icon: Settings, badge: t("adminBadge") },
+            ]}
+          />
         }
       >
         {project.status === "archived" && (

@@ -1957,7 +1957,9 @@
     },
     "leadAny": "Reparto guida: qualsiasi",
     "leadIs": "Reparto guida: {department}",
-    "searchPlaceholder": "Cerca progetti"
+    "searchPlaceholder": "Cerca progetti",
+    "empty": "Non fai ancora parte di nessun progetto.",
+    "noResults": "Nessun progetto corrisponde alla ricerca."
   },
   "departments": {
     "title": "Reparti",
