@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { MoreHorizontal, Plus, ShieldCheck, ShieldMinus, UserMinus } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
@@ -23,6 +23,7 @@ import {
   AddDepartmentMembersModal,
   type DepartmentMemberCandidate,
 } from "@/app/_components/add-department-members-modal/AddDepartmentMembersModal"
+import { mockOpenIssueCount } from "@/app/_lib/issues/department-members-mock"
 import type { DepartmentSchema, DepartmentUserPublicSchema } from "@/sdk/api"
 
 type ListDepartmentUsersSorter = Parameters<
@@ -33,6 +34,10 @@ type ListDepartmentUsersSorter = Parameters<
 const CANDIDATES_PAGE_SIZE = 100
 // Read to find the department's admins: one page — enough at MVP sizes.
 const ADMINS_PAGE_SIZE = 100
+
+// Mock until the API counts open issues: sorted on the client, so only within
+// the loaded page, and never sent to listDepartmentUsers.
+const OPEN_ISSUES_KEY = "openIssueCount"
 
 type DepartmentMembersManagerProps = {
   /** Already loaded, and the current user's access already checked. */
@@ -78,6 +83,24 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
   // Toolbar search — UI only for now, not applied to the listing (see the toolbar below).
   const [search, setSearch] = useState("")
 
+  const sortsByOpenIssues = sorter === OPEN_ISSUES_KEY || sorter === `-${OPEN_ISSUES_KEY}`
+  const apiSorter = sortsByOpenIssues ? null : sorter
+
+  const sortedMembers = useMemo(() => {
+    if (sortsByOpenIssues) {
+      const direction = sorter === `-${OPEN_ISSUES_KEY}` ? -1 : 1
+      return [...members].sort((a, b) => direction * (mockOpenIssueCount(a.id) - mockOpenIssueCount(b.id)))
+    }
+    if (sorter) {
+      return members
+    }
+    // No sort picked: the current user first, then admins, then members — within
+    // the loaded page, keeping the API's order inside each group.
+    const rank = (member: DepartmentUserPublicSchema) =>
+      member.id === currentUser?.id ? 0 : member.role === "ADMIN" ? 1 : 2
+    return [...members].sort((a, b) => rank(a) - rank(b))
+  }, [members, sorter, sortsByOpenIssues, currentUser?.id])
+
   useEffect(() => {
     let cancelled = false
 
@@ -87,7 +110,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
         return client.departments.listDepartmentUsers({
           handler: { targetDepartmentId: department.id },
           page,
-          sorter: (sorter ?? undefined) as ListDepartmentUsersSorter,
+          sorter: (apiSorter ?? undefined) as ListDepartmentUsersSorter,
         })
       })
       .then(({ status, data }) => {
@@ -106,7 +129,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
     return () => {
       cancelled = true
     }
-  }, [department.id, page, sorter, reloadKey])
+  }, [department.id, page, apiSorter, reloadKey])
 
   useEffect(() => {
     let cancelled = false
@@ -234,6 +257,17 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
       ),
     },
     {
+      key: OPEN_ISSUES_KEY,
+      header: t("columns.openIssues"),
+      sortable: true,
+      accessor: (member) => {
+        const count = mockOpenIssueCount(member.id)
+        return count > 0
+          ? <span className="tabular-nums">{format.number(count)}</span>
+          : <span className="text-zinc-400 dark:text-zinc-600">—</span>
+      },
+    },
+    {
       key: "blocked",
       header: tMembers("columns.status"),
       accessor: (member) => (
@@ -342,7 +376,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
       ) : (
         <Table
           columns={columns}
-          data={members}
+          data={sortedMembers}
           rowKey={(member) => member.id}
           sorter={sorter as TableSorter | undefined}
           onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}

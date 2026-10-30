@@ -463,7 +463,7 @@
       "billing": "Billing",
       "departments": "Departments",
       "projects": "Projects",
-      "users": "People",
+      "users": "Members",
       "roles": "Roles",
       "settings": "Settings"
     },
@@ -837,7 +837,8 @@
     "empty": "No members yet.",
     "you": "You",
     "columns": {
-      "role": "Department role"
+      "role": "Department role",
+      "openIssues": "Open issues"
     },
     "toolbar": {
       "searchPlaceholder": "Search members…"

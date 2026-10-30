@@ -463,7 +463,7 @@
       "billing": "Abrechnung",
       "departments": "Abteilungen",
       "projects": "Projekte",
-      "users": "Personen",
+      "users": "Mitglieder",
       "roles": "Rollen",
       "settings": "Einstellungen"
     },
@@ -837,7 +837,8 @@
     "empty": "Noch keine Mitglieder.",
     "you": "Du",
     "columns": {
-      "role": "Rolle in der Abteilung"
+      "role": "Rolle in der Abteilung",
+      "openIssues": "Offene Tickets"
     },
     "toolbar": {
       "searchPlaceholder": "Mitglieder suchen…"
