@@ -63,6 +63,7 @@
       "mentions": "Erwähnungen und geteilt"
     },
     "myWork": {
+      "loadError": "Deine Arbeit konnte nicht geladen werden. Versuch es noch einmal.",
       "label": "Meine Arbeit",
       "empty": "Dir ist nichts zugewiesen.",
       "due": "Fällig {relative}",

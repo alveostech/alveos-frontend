@@ -16,11 +16,15 @@ import { useMyWork } from "@/app/_lib/issues/use-my-work"
 export const MyWorkList = () => {
   const t = useTranslations("issues.myWork")
   const format = useFormatter()
-  const { groups, today, loading } = useMyWork()
+  const { groups, today, loading, error } = useMyWork()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   // Ticked locally only, until checklist items can be saved.
   const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())
   const { openIssue } = useIssueDrawerQueryState()
+
+  if (error) {
+    return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+  }
 
   if (!groups || !today) {
     return showLoadingSkeleton ? <Skeleton count={6} /> : null

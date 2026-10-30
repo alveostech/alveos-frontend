@@ -63,6 +63,7 @@
       "mentions": "Mentions and shared"
     },
     "myWork": {
+      "loadError": "Couldn’t load your work. Try again.",
       "label": "My work",
       "empty": "Nothing assigned to you.",
       "due": "Due {relative}",

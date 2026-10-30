@@ -63,6 +63,7 @@
       "mentions": "Menzioni e condivise"
     },
     "myWork": {
+      "loadError": "Non è stato possibile caricare il tuo lavoro. Riprova.",
       "label": "Il mio lavoro",
       "empty": "Niente assegnato a te.",
       "due": "Scadenza {relative}",

@@ -63,6 +63,7 @@
       "mentions": "Mențiuni și partajate"
     },
     "myWork": {
+      "loadError": "Munca ta nu a putut fi încărcată. Încearcă din nou.",
       "label": "Munca mea",
       "empty": "Nu ai nimic asignat.",
       "due": "Termen {relative}",
