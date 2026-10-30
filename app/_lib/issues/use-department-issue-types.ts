@@ -149,7 +149,7 @@ const fromSlaTargets = (targets: SlaTargets): IssueTypeSchema["slaTargets"] =>
   ])) as IssueTypeSchema["slaTargets"]
 
 /** An API type as the settings edit it; `fields` keeps the local field setup the type already had. */
-const toConfig = (issueType: IssueTypeSchema, fields: IssueTypeField[]): IssueTypeConfig => ({
+const toConfig = (issueType: IssueTypeSchema, fields: IssueTypeField[], issueCount: number): IssueTypeConfig => ({
   id: issueType.id,
   name: issueType.name,
   color: issueType.color,
@@ -159,8 +159,7 @@ const toConfig = (issueType: IssueTypeSchema, fields: IssueTypeField[]): IssueTy
   slaTargets: toSlaTargets(issueType.slaTargets),
   fields,
   archived: issueType.archived,
-  // TODO(phase 2): the API has no issues yet, so no type is in use
-  issueCount: 0,
+  issueCount,
 })
 
 /** Replaces one type with what the API returned, keeping its local field setup. */
@@ -168,7 +167,7 @@ const replaceType = (departmentId: number, issueType: IssueTypeSchema) =>
   write(departmentId, (current) => ({
     ...current,
     issueTypes: (current.issueTypes ?? []).map((existing) =>
-      existing.id === issueType.id ? toConfig(issueType, existing.fields) : existing),
+      existing.id === issueType.id ? toConfig(issueType, existing.fields, existing.issueCount) : existing),
   }))
 
 const load = async(departmentId: number) => {
@@ -182,7 +181,8 @@ const load = async(departmentId: number) => {
       return {
         ...current,
         error: false,
-        issueTypes: data.map((issueType) => toConfig(issueType, previous.get(issueType.id) ?? unusedFields(current.fields))),
+        issueTypes: data.map((issueType) =>
+          toConfig(issueType, previous.get(issueType.id) ?? unusedFields(current.fields), issueType.issueCount)),
       }
     })
   } catch {
@@ -262,7 +262,8 @@ export const useDepartmentIssueTypes = (departmentId: number) => {
       try {
         const { status, data } = await client.issueTypes.createIssueType({ handler, name, color: "ZINC" })
         if (status === 200) {
-          updateTypes((issueTypes) => [...issueTypes, toConfig(data, unusedFields(read(departmentId).fields))])
+          // a new type has no issues yet
+          updateTypes((issueTypes) => [...issueTypes, toConfig(data, unusedFields(read(departmentId).fields), 0)])
           return data.id
         }
       } catch {

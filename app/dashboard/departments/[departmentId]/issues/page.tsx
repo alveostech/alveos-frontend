@@ -8,8 +8,8 @@ import { IssueWorkspace } from "@/app/_components/issue-workspace/IssueWorkspace
 import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import { ALL_ISSUES_VIEW, useIssuesViewQueryState } from "@/app/_hooks/use-issues-view-query-state"
-import { MOCK_BOARD_STATUSES } from "@/app/_lib/issues/department-board-mock"
 import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
+import { useDepartmentStatuses } from "@/app/_lib/issues/use-department-statuses"
 import { departmentPinScope, usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import { DepartmentBoard } from "./_issues/DepartmentBoard"
 import { DepartmentList } from "./_issues/DepartmentList"
@@ -23,6 +23,7 @@ const DepartmentIssuesPage = () => {
   const tFilters = useTranslations("issueFilters")
   const [{ view, layout }, setQueryState] = useIssuesViewQueryState()
   const { department } = useDepartment()
+  const { statuses } = useDepartmentStatuses(department.id)
   const { isPinned, togglePin } = usePinnedViews()
   const pinScope = departmentPinScope(department.id)
 
@@ -69,8 +70,7 @@ const DepartmentIssuesPage = () => {
           )}
           <SaveViewButton
             layout={layout}
-            // TODO(phase 2): the department's real statuses, once the board shows real issues
-            columns={MOCK_BOARD_STATUSES.map((status) => ({ id: String(status.id), label: status.name }))}
+            columns={statuses.map((status) => ({ id: String(status.id), label: status.name }))}
             audience={{ kind: "department", name: department.name }}
           />
         </>

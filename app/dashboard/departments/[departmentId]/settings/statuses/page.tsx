@@ -309,8 +309,8 @@ const DepartmentStatusesPage = () => {
           status={deleting}
           issueCount={deleting.issueCount}
           otherStatuses={statuses.filter((status) => status.id !== deleting.id)}
-          onConfirm={() => {
-            void notify(deleteStatus(deleting.id))
+          onConfirm={(moveToId) => {
+            void notify(deleteStatus(deleting.id, moveToId))
             setDeleting(null)
           }}
         />

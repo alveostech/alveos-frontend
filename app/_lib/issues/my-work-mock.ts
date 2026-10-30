@@ -1,22 +1,7 @@
-// Mock fixtures for My work, until the API has issue endpoints. Dates are
+// Mock fixtures for My work's checklist items and sources, until the API has them. Dates are
 // relative to the current day, so every group has something to show.
-import {
-  BUG,
-  CUSTOMER_REQUEST,
-  DEVELOPMENT,
-  FIXED,
-  IN_REVIEW,
-  INTERNAL_QUESTION,
-  NEW,
-  OPERATIONS,
-  SUPPORT,
-  TASK,
-  WAITING_FOR_CUSTOMER,
-  WORKING_ON_IT,
-  X200_ROLLOUT,
-} from "./mock-config"
 import { toDateKey } from "./my-work"
-import type { ChecklistItem, Issue, Source } from "./types"
+import type { ChecklistItem, Source } from "./types"
 
 const dayFromToday = (offset: number) => {
   const date = new Date()
@@ -32,84 +17,6 @@ const todayAt = (hours: number, minutes = 0) => {
 
 const COFFEE_MACHINE_LEAKS = { id: 101, title: "Coffee machine leaks after descaling" }
 const REPLACEMENT_GASKETS = { id: 104, title: "Order replacement gaskets for Q4" }
-
-export const MOCK_MY_ISSUES: Issue[] = [
-  {
-    ...COFFEE_MACHINE_LEAKS,
-    priority: "URGENT",
-    type: CUSTOMER_REQUEST,
-    status: WORKING_ON_IT,
-    department: SUPPORT,
-    project: null,
-    due: dayFromToday(-1),
-    sharedWithMe: false,
-  },
-  {
-    id: 102,
-    title: "Firmware 2.4 breaks the milk frother",
-    priority: "HIGH",
-    type: BUG,
-    status: IN_REVIEW,
-    department: DEVELOPMENT,
-    project: X200_ROLLOUT,
-    due: dayFromToday(0),
-    sharedWithMe: false,
-  },
-  {
-    id: 103,
-    title: "Descaling light stays on after the cycle",
-    priority: "LOW",
-    type: CUSTOMER_REQUEST,
-    status: WAITING_FOR_CUSTOMER,
-    department: SUPPORT,
-    project: null,
-    due: dayFromToday(-3),
-    sharedWithMe: false,
-  },
-  {
-    ...REPLACEMENT_GASKETS,
-    priority: "MEDIUM",
-    type: TASK,
-    status: NEW,
-    department: OPERATIONS,
-    project: null,
-    due: dayFromToday(0),
-    sharedWithMe: true,
-  },
-  {
-    id: 105,
-    title: "Update the descaling guide for X200",
-    priority: "MEDIUM",
-    type: INTERNAL_QUESTION,
-    status: WORKING_ON_IT,
-    department: SUPPORT,
-    project: X200_ROLLOUT,
-    due: dayFromToday(4),
-    sharedWithMe: false,
-  },
-  {
-    id: 106,
-    title: "Which warranty applies to refurbished units?",
-    priority: "LOW",
-    type: INTERNAL_QUESTION,
-    status: NEW,
-    department: SUPPORT,
-    project: null,
-    due: null,
-    sharedWithMe: false,
-  },
-  {
-    id: 107,
-    title: "App won't pair with the machine",
-    priority: "MEDIUM",
-    type: CUSTOMER_REQUEST,
-    status: FIXED,
-    department: SUPPORT,
-    project: null,
-    due: dayFromToday(-2),
-    sharedWithMe: false,
-  },
-]
 
 // Assigned to the user inside issues they may not own.
 export const MOCK_MY_CHECKLIST_ITEMS: ChecklistItem[] = [

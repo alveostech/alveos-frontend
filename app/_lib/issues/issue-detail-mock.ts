@@ -8,7 +8,6 @@ import { MOCK_MENTION_NOTES } from "./mentions-mock"
 import { MOCK_MY_SOURCES } from "./my-work-mock"
 import { MOCK_PROJECT_ISSUES } from "./project-issues-mock"
 import { MOCK_TRIAGE_ISSUES } from "./triage-mock"
-import { findCreatedIssue } from "./use-created-issues"
 import type { BoardIssue, IssueDetail, IssueEditOptions, IssueFieldValue, IssueSlaDetail } from "./types"
 
 const HOUR = 60
@@ -94,12 +93,6 @@ const COFFEE_MACHINE_LEAKS: Omit<IssueDetail, keyof BoardIssue> & Partial<BoardI
 
 /** The issue's detail, or `undefined` for an unknown id. */
 export const mockIssueDetail = (issueId: number): IssueDetail | undefined => {
-  // Created from the New issue dialog: the store has its whole detail.
-  const created = findCreatedIssue(issueId)
-  if (created) {
-    return created
-  }
-
   const issue = findBoardIssue(issueId)
   if (!issue) {
     return undefined

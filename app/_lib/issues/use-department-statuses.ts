@@ -31,14 +31,13 @@ const subscribe = (listener: () => void) => {
   }
 }
 
-// TODO(phase 2): the API has no issues yet, so no status is in use
-const withIssueCount = (statuses: IssueStatus[]): DepartmentStatus[] =>
-  statuses.map(({ id, name, kind }) => ({ id, name, kind, issueCount: 0 }))
+const toDepartmentStatuses = (statuses: DepartmentStatus[]): DepartmentStatus[] =>
+  statuses.map(({ id, name, kind, issueCount }) => ({ id, name, kind, issueCount }))
 
 const load = async(departmentId: number) => {
   try {
     const { status, data } = await client.issueStatuses.listIssueStatuses({ handler: { targetDepartmentId: departmentId } })
-    write(departmentId, status === 200 ? { statuses: withIssueCount(data), error: false } : { statuses: null, error: true })
+    write(departmentId, status === 200 ? { statuses: toDepartmentStatuses(data), error: false } : { statuses: null, error: true })
   } catch {
     write(departmentId, { statuses: null, error: true })
   }
@@ -101,7 +100,8 @@ export const useDepartmentStatuses = (departmentId: number) => {
       try {
         const { status, data } = await client.issueStatuses.createIssueStatus({ handler, name, kind })
         if (status === 200) {
-          setLocal([...current(), ...withIssueCount([data])])
+          // a new status has no issues yet
+          setLocal([...current(), { id: data.id, name: data.name, kind: data.kind, issueCount: 0 }])
           return true
         }
       } catch {
@@ -133,10 +133,13 @@ export const useDepartmentStatuses = (departmentId: number) => {
     },
     saveMove: (id: number) =>
       settle(client.issueStatuses.moveIssueStatus({ handler, statusId: id, position: current().findIndex((status) => status.id === id) })),
-    // TODO(phase 2): send the status its issues move to
-    deleteStatus: (id: number) => {
-      setLocal(current().filter((status) => status.id !== id))
-      return settle(client.issueStatuses.deleteIssueStatus({ handler, statusId: id }))
+    /** `moveToId` takes the status's issues, required while it has some. */
+    deleteStatus: (id: number, moveToId?: number) => {
+      const moved = current().find((status) => status.id === id)?.issueCount ?? 0
+      setLocal(current()
+        .filter((status) => status.id !== id)
+        .map((status) => (status.id === moveToId ? { ...status, issueCount: status.issueCount + moved } : status)))
+      return settle(client.issueStatuses.deleteIssueStatus({ handler, statusId: id, replacementStatusId: moveToId }))
     },
   }
 }
