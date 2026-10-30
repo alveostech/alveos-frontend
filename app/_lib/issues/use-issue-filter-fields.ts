@@ -6,9 +6,9 @@ import { ANA, JANE, MARCO } from "./department-board-mock"
 import { DEPARTMENT_LABELS } from "./issue-detail-mock"
 import { BUG, CUSTOMER_REQUEST, DEPARTMENT_STATUSES, FEATURE, INTERNAL_QUESTION, TASK } from "./mock-config"
 import { MOCK_PROJECTS } from "./projects-mock"
-import { isApiFilterField } from "./issue-api-filters"
+import { customFilterId, isApiFilterField } from "./issue-api-filters"
 import { ISSUE_PRIORITIES } from "./types"
-import { useDepartmentIssueTypes } from "./use-department-issue-types"
+import { hasOptions, useDepartmentIssueTypes } from "./use-department-issue-types"
 import { useDepartmentFilterOptions } from "./use-department-filter-options"
 import { useDepartmentStatuses } from "./use-department-statuses"
 
@@ -28,7 +28,7 @@ export const useIssueFilterFields = (department?: { id: number, name: string }):
   const t = useTranslations("issueFilterFields")
   const tPriority = useTranslations("issuePriority.values")
   const departmentId = department?.id ?? NO_DEPARTMENT
-  const { issueTypes } = useDepartmentIssueTypes(departmentId)
+  const { issueTypes, fields } = useDepartmentIssueTypes(departmentId)
   const { statuses: departmentStatuses } = useDepartmentStatuses(departmentId)
   const { members, labels } = useDepartmentFilterOptions(departmentId)
 
@@ -86,8 +86,18 @@ export const useIssueFilterFields = (department?: { id: number, name: string }):
   ]
 
   if (department) {
-    // TODO(phase 5): the department's custom fields, once the API filters by them
-    return groups.map((group) => ({ ...group, fields: group.fields.filter((field) => isApiFilterField(field.id)) }))
+    const customFields: FilterFieldGroup["fields"] = fields
+      .filter((field) => field.archivedAt === null)
+      .map((field) => ({
+        id: customFilterId(field.id),
+        label: field.name,
+        kind: hasOptions(field.kind) ? "select" : field.kind === "date" ? "date" : "text",
+        options: field.options.map((option) => ({ id: String(option.id), label: option.name, archived: option.archived })),
+      }))
+    return [
+      ...groups.map((group) => ({ ...group, fields: group.fields.filter((field) => isApiFilterField(field.id)) })),
+      ...(customFields.length > 0 ? [{ id: "custom", label: t("departmentFields", { department: department.name }), fields: customFields }] : []),
+    ]
   }
 
   // Issues across departments are still mock: no custom fields there either

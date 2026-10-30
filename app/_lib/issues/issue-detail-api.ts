@@ -1,5 +1,6 @@
-import type { IssueChecklistItemSchema, IssueDetailSchema, IssueMessageSchema } from "@/sdk/api"
-import type { ChecklistItemChange, IssueChecklistEntry, IssueConversationEntry, IssueDetail, IssuePriority, IssueRequester } from "./types"
+import type { IssueChecklistItemSchema, IssueDetailSchema, IssueFieldSchema, IssueMessageSchema } from "@/sdk/api"
+import type { ChecklistItemChange, IssueChecklistEntry, IssueConversationEntry, IssueDetail, IssueFieldValue, IssuePriority, IssueRequester } from "./types"
+import { toCustomFieldKind } from "./use-department-issue-types"
 import { toBoardIssue } from "./use-department-issues"
 
 type IssueEvent = IssueDetailSchema["events"][number]
@@ -32,6 +33,27 @@ export const toChecklistEntry = (item: IssueChecklistItemSchema): IssueChecklist
   doneAt: item.doneAt as string | null,
   reminder: item.reminder,
 })
+
+/** A field from the API as the issue shows it; a select's picks read as their names. */
+export const toIssueField = (field: IssueFieldSchema): IssueFieldValue => {
+  const picked = field.options.filter((option) => field.optionIds.includes(option.id)).map((option) => option.name)
+  return {
+    id: field.id,
+    name: field.name,
+    required: field.required,
+    value: field.value ?? (picked.join(", ") || null),
+    definition: { kind: toCustomFieldKind(field.kind), options: field.options, optionIds: field.optionIds, archived: field.archived },
+  }
+}
+
+/** What a logged field change set the field to, as text. */
+const toFieldChange = (payload: Record<string, unknown>, refs: IssueDetailSchema["refs"]) => {
+  const field = refs.fields.find((candidate) => candidate.id === payload.fieldId)
+  const value = Array.isArray(payload.to)
+    ? field?.options.filter((option) => (payload.to as number[]).includes(option.id)).map((option) => option.name).join(", ")
+    : (payload.to as string | null)
+  return { name: field?.name ?? "", value: value ?? "" }
+}
 
 type ChecklistChangesPayload = { text?: string, assigneeId?: number | null, due?: string | null, reminder?: boolean }
 
@@ -86,6 +108,8 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
         text: payload.text as string,
         changes: toChecklistChanges(payload.changes as ChecklistChangesPayload, refs.people),
       }
+    case "FIELD_VALUE_CHANGED":
+      return { ...base, kind: "fieldsSet", fields: [toFieldChange(payload, refs)] }
     default:
       return null
   }
@@ -93,7 +117,7 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
 
 /**
  * An API issue as its page and drawer show it, its messages and activity log merged oldest first.
- * What the API doesn't have yet starts empty: custom fields (phase 5), sources, SLA, sharing (phase 6).
+ * What the API doesn't have yet starts empty: sources, SLA, sharing (phase 6).
  */
 export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   ...toBoardIssue(issue),
@@ -103,7 +127,7 @@ export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
     : { name: issue.creator?.name ?? "", customer: false, channel: CHANNELS[issue.channel] },
   openedAt: String(issue.openedAt),
   labels: issue.labels,
-  fields: [],
+  fields: issue.fields.map(toIssueField),
   checklistItems: issue.checklistItems.map(toChecklistEntry),
   sources: [],
   conversation: [

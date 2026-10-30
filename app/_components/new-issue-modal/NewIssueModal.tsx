@@ -13,7 +13,7 @@ import { notifyIssuesChanged } from "@/app/_lib/issues/issue-events"
 import { useDepartmentFilterOptions } from "@/app/_lib/issues/use-department-filter-options"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import client from "@/sdk/client"
-import { emptyDraft, missingValuesOf, toCreateIssueBody, type IssueDraft, type TypeField } from "./issue-draft"
+import { emptyDraft, missingValuesOf, toCreateIssueBody, type IssueDraft, typeFieldsOf } from "./issue-draft"
 import { IssueFormStep } from "./IssueFormStep"
 import { IssueTypeStep } from "./IssueTypeStep"
 
@@ -69,7 +69,7 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
   }
 
   const department = departments.find((candidate) => candidate.id === departmentId) ?? departments[0]
-  const { issueTypes } = useDepartmentIssueTypes(department.id)
+  const { issueTypes, fields } = useDepartmentIssueTypes(department.id)
   const { members, labels } = useDepartmentFilterOptions(department.id)
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const type = activeTypes.find((candidate) => candidate.id === typeId) ?? activeTypes[0]
@@ -78,8 +78,7 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
   const skipTypeStep = prefilled && activeTypes.length === 1
   const onForm = type !== undefined && (continued || skipTypeStep)
 
-  // TODO(phase 5): the type's custom fields (`typeFieldsOf`), once the API saves their values
-  const typeFields: TypeField[] = []
+  const typeFields = type ? typeFieldsOf(type, fields) : []
   const missing = type ? missingValuesOf(draft, type, typeFields) : []
   const blocked = showErrors && missing.length > 0
 
@@ -95,7 +94,7 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
     setSubmitting(true)
     setFailed(false)
     try {
-      const { status, data: issue } = await client.issues.createIssue(toCreateIssueBody(draft, type, department.id))
+      const { status, data: issue } = await client.issues.createIssue(toCreateIssueBody(draft, type, typeFields, department.id))
       if (status !== 200) {
         setFailed(true)
         return

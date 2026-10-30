@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import type { IssueChecklistItemSchema } from "@/sdk/api"
 import client from "@/sdk/client"
-import { toChecklistEntry, toMessageEntry } from "./issue-detail-api"
+import { toChecklistEntry, toIssueField, toMessageEntry } from "./issue-detail-api"
 import { notifyIssuesChanged } from "./issue-events"
 import { mockSourceReview } from "./source-review-mock"
 import type {
@@ -45,7 +45,7 @@ type LocalIssueState = {
   drafts: Record<number, ChangeDecision[]>
 }
 
-/** The `updateIssue` fields for an edit; `null` for what the API doesn't save yet (custom fields, phase 5). */
+/** The `updateIssue` fields for an edit; `null` for a custom field, saved by its own route. */
 const toUpdateBody = (change: IssueEdit) => {
   switch (change.kind) {
     case "status":
@@ -380,10 +380,45 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     setEditFailed(true)
   }
 
+  /** Saves a custom field of a live issue, shown and logged once saved: a refusal has nothing to undo. */
+  const saveField = async(issueId: number, change: Extract<IssueEdit, { kind: "field" }>) => {
+    setEditFailed(false)
+    try {
+      const { status, data } = await client.issues.setIssueFieldValue({
+        handler: { targetIssueId: issueId },
+        issueId,
+        fieldId: change.fieldId,
+        ...(change.optionIds ? { optionIds: change.optionIds } : { value: change.value }),
+      })
+      if (status === 200) {
+        const field = toIssueField(data)
+        updateIssueById(issueId, (issue) => ({
+          ...issue,
+          fields: issue.fields.map((current) => (current.id === field.id ? field : current)),
+          conversation: [
+            ...issue.conversation,
+            { id: nextId(issue.conversation), at: new Date().toISOString(), actor, kind: "fieldsSet", fields: [{ name: field.name, value: field.value ?? "" }] },
+          ],
+        }))
+        notifyIssuesChanged()
+        return
+      }
+    } catch {
+      // handled below, like a refusal
+    }
+    setEditFailed(true)
+  }
+
   /** Changes one property by hand and logs it, saving it for a live issue; a value that doesn't change does nothing. */
   const edit = (change: IssueEdit) => {
     const before = state?.issue
     if (!before) {
+      return
+    }
+    if (change.kind === "field" && live) {
+      if (before.fields.find((field) => field.id === change.fieldId)?.value !== change.value) {
+        void saveField(before.id, change)
+      }
       return
     }
     const next = withEdit(change)(before)

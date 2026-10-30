@@ -1,5 +1,5 @@
 import type { IssuePriority, PersonRef } from "@/app/_lib/issues/types"
-import type { CustomField, IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
+import { hasOptions, type CustomField, type IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
 import type client from "@/sdk/client"
 
 type CreateIssueBody = Parameters<typeof client.issues.createIssue>[0]
@@ -61,9 +61,9 @@ export const missingValuesOf = (draft: IssueDraft, type: IssueTypeConfig, typeFi
 
 /**
  * The `createIssue` body for a draft. With no status the issue starts in the department's first
- * Open one. TODO(phase 5): custom field values; TODO(phase 6): the project.
+ * Open one. TODO(phase 6): the project.
  */
-export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, departmentId: number): CreateIssueBody => ({
+export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, typeFields: TypeField[], departmentId: number): CreateIssueBody => ({
   handler: { targetDepartmentId: departmentId },
   title: draft.title.trim(),
   description: draft.description.trim() || undefined,
@@ -73,4 +73,13 @@ export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, depa
   due: draft.due || null,
   labels: draft.labels,
   requesterName: type.requester ? draft.requester.trim() || null : null,
+  fields: typeFields.flatMap(({ field }): NonNullable<CreateIssueBody["fields"]> => {
+    const value = draft.fields[field.id]
+    if (isEmpty(value)) {
+      return []
+    }
+    return hasOptions(field.kind)
+      ? [{ fieldId: field.id, optionIds: [value ?? []].flat().map(Number) }]
+      : [{ fieldId: field.id, value: String(value) }]
+  }),
 })

@@ -156,6 +156,9 @@ export const LabelsField = ({ id, issue, options, onEdit }: PropertyFieldProps) 
   )
 }
 
+// A single select's "nothing picked" choice.
+const NO_OPTION = "none"
+
 type CustomFieldProps = {
   id: string
   field: IssueFieldValue
@@ -163,7 +166,7 @@ type CustomFieldProps = {
 }
 
 /** A custom field's text, saved when the field loses focus or on Enter, so typing doesn't log every keystroke. */
-export const CustomField = ({ id, field, onEdit }: CustomFieldProps) => {
+const TextField = ({ id, field, onEdit }: CustomFieldProps) => {
   const t = useTranslations("issueDetail.properties")
   const [text, setText] = useState(field.value ?? "")
   // Follows the field when its value changes from elsewhere (e.g. a source's review).
@@ -190,6 +193,65 @@ export const CustomField = ({ id, field, onEdit }: CustomFieldProps) => {
           event.currentTarget.blur()
         }
       }}
+    />
+  )
+}
+
+/** An issue's custom field, with the control its kind needs. An archived one only shows its value. */
+export const CustomField = ({ id, field, onEdit }: CustomFieldProps) => {
+  const t = useTranslations("issueDetail.properties")
+  const { definition } = field
+  if (!definition || definition.kind === "text") {
+    return definition?.archived ? <span>{field.value}</span> : <TextField id={id} field={field} onEdit={onEdit} />
+  }
+  if (definition.archived) {
+    return <span>{field.value}</span>
+  }
+
+  if (definition.kind === "date") {
+    return (
+      <Input
+        id={id}
+        type="date"
+        size="sm"
+        variant="inline"
+        value={field.value ?? ""}
+        error={field.required && !field.value}
+        onChange={(event) => onEdit({ kind: "field", fieldId: field.id, value: event.target.value || null })}
+      />
+    )
+  }
+
+  // Archived options can't be picked, but stay on the issues that have them.
+  const options = definition.options
+    .filter((option) => !option.archived || definition.optionIds.includes(option.id))
+    .map((option) => ({ value: String(option.id), label: option.name }))
+  const namesOf = (optionIds: number[]) =>
+    definition.options.filter((option) => optionIds.includes(option.id)).map((option) => option.name).join(", ") || null
+  const pick = (optionIds: number[]) => onEdit({ kind: "field", fieldId: field.id, value: namesOf(optionIds), optionIds })
+
+  if (definition.kind === "multiSelect") {
+    return (
+      <MultiSelectSearchable
+        id={id}
+        options={options}
+        values={definition.optionIds.map(String)}
+        error={field.required && definition.optionIds.length === 0}
+        onChange={(values) => pick(values.map(Number))}
+      />
+    )
+  }
+
+  return (
+    <Select
+      id={id}
+      size="sm"
+      variant="inline"
+      options={[...(field.required ? [] : [{ value: NO_OPTION, label: <span className="text-zinc-500 dark:text-zinc-400">{t("empty")}</span> }]), ...options]}
+      value={definition.optionIds[0] === undefined ? (field.required ? undefined : NO_OPTION) : String(definition.optionIds[0])}
+      placeholder={t("empty")}
+      error={field.required && definition.optionIds.length === 0}
+      onChange={(next) => pick(next === NO_OPTION ? [] : [Number(next)])}
     />
   )
 }

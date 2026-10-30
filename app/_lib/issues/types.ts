@@ -290,7 +290,16 @@ export type IssueFieldValue = {
   id: number
   name: string
   required: boolean
+  /** What it holds as text: a select's picks by name. `null` while it's empty. */
   value: string | null
+  /** What picks its control; only on issues from the API. */
+  definition?: {
+    kind: "text" | "singleSelect" | "multiSelect" | "date"
+    options: { id: number, name: string, archived: boolean }[]
+    optionIds: number[]
+    /** Read-only: the field was archived, and the issue keeps its value. */
+    archived: boolean
+  }
 }
 
 /** A follow-up inside an issue, as the issue itself lists it. */
@@ -448,7 +457,8 @@ export type IssueEdit =
   /** Local calendar date, YYYY-MM-DD, or `null` to clear it. */
   | { kind: "due", due: string | null }
   | { kind: "labels", labels: string[] }
-  | { kind: "field", fieldId: number, value: string | null }
+  /** `optionIds` for a select field: `value` then holds their names. */
+  | { kind: "field", fieldId: number, value: string | null, optionIds?: number[] }
 
 /** What an issue's editable properties can be set to. */
 export type IssueEditOptions = {
