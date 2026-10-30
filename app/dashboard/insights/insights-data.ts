@@ -1,6 +1,5 @@
 // Isolated preview dataset. Replace this adapter when analytics endpoints exist.
 // All reports, comparisons and exports derive from the same ticket records.
-export const DEPARTMENTS = ["support", "engineering", "operations"] as const
 export const CATEGORIES = [
   "integrations",
   "billing",
@@ -8,12 +7,12 @@ export const CATEGORIES = [
   "bugs",
   "onboarding",
 ] as const
-export type Department = (typeof DEPARTMENTS)[number]
 export type Category = (typeof CATEGORIES)[number]
 export type InsightTicket = {
   id: number
   day: number
-  department: Department
+  department: number
+  project: number | null
   category: Category
   resolved: boolean
   responseMinutes: number
@@ -25,29 +24,93 @@ export type InsightTicket = {
 export const PREVIEW_END = "2026-09-28"
 export const dateForDay = (day: number) => new Date(Date.UTC(2026, 8, 28 + day))
 
-export const SAMPLE_TICKETS: InsightTicket[] = Array.from(
-  { length: 60 },
-  (_, index) => {
-    const day = index - 59
-    const weekend = [0, 6].includes(dateForDay(day).getUTCDay())
-    const volume = (weekend ? 12 : 29) + ((index * 7) % 17)
-    return Array.from({ length: volume }, (_, item): InsightTicket => {
-      const seed = index * 41 + item * 17
-      const resolved = seed % 100 < (day < -7 ? 91 : 76)
-      return {
-        id: 46000 + index * 100 + item,
-        day,
-        department: DEPARTMENTS[(item + index) % DEPARTMENTS.length],
-        category: CATEGORIES[(item * 3 + index) % CATEGORIES.length],
-        resolved,
-        responseMinutes: 5 + (seed % (day < -30 ? 83 : 65)),
-        resolutionMinutes: resolved ? 40 + (seed % 920) : null,
-        slaMet: seed % 100 < (day < -30 ? 87 : 94),
-        assisted: seed % 100 < (day < -30 ? 41 : 58),
-      }
-    })
-  },
-).flat()
+export const PERIODS = ["7d", "30d", "month", "year", "all"] as const
+export type Period = (typeof PERIODS)[number]
+/** An inclusive range of days, relative to `PREVIEW_END` (day 0). */
+export type DayRange = { from: number; to: number }
+
+const DAY_MS = 86_400_000
+const END = dateForDay(0)
+// The day of the given date, moved back to the month's last day when it has fewer days.
+const dayOf = (year: number, month: number, date: number) => {
+  const monthDays = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  return Math.round(
+    (Date.UTC(year, month, Math.min(date, monthDays)) - END.getTime()) / DAY_MS,
+  )
+}
+
+// The sample covers the previous year too, so year to date has something to compare with.
+export const FIRST_DAY = dayOf(END.getUTCFullYear() - 1, 0, 1)
+
+/**
+ * The days a period covers, and the ones it compares with: the same span of the
+ * previous month or year to date, the days just before for the rolling ones.
+ */
+export const periodRanges = (
+  period: Period,
+): { current: DayRange; previous: DayRange | null } => {
+  const year = END.getUTCFullYear()
+  const month = END.getUTCMonth()
+  const date = END.getUTCDate()
+  if (period === "all") {
+    return { current: { from: FIRST_DAY, to: 0 }, previous: null }
+  }
+  if (period === "month") {
+    return {
+      current: { from: dayOf(year, month, 1), to: 0 },
+      previous: {
+        from: dayOf(year, month - 1, 1),
+        to: dayOf(year, month - 1, date),
+      },
+    }
+  }
+  if (period === "year") {
+    return {
+      current: { from: dayOf(year, 0, 1), to: 0 },
+      previous: {
+        from: dayOf(year - 1, 0, 1),
+        to: dayOf(year - 1, month, date),
+      },
+    }
+  }
+  const days = period === "7d" ? 7 : 30
+  return {
+    current: { from: 1 - days, to: 0 },
+    previous: { from: 1 - 2 * days, to: -days },
+  }
+}
+
+// Sample tickets spread over the given department ids — none without departments —
+// and the given project ids, some tickets belonging to no project.
+export const sampleTickets = (
+  departmentIds: number[],
+  projectIds: number[] = [],
+): InsightTicket[] =>
+  !departmentIds.length
+    ? []
+    : Array.from({ length: 1 - FIRST_DAY }, (_, index) => {
+        const day = FIRST_DAY + index
+        const weekend = [0, 6].includes(dateForDay(day).getUTCDay())
+        const volume = (weekend ? 12 : 29) + ((index * 7) % 17)
+        return Array.from({ length: volume }, (_, item): InsightTicket => {
+          const seed = index * 41 + item * 17
+          const resolved = seed % 100 < (day < -7 ? 91 : 76)
+          return {
+            id: 46000 + index * 100 + item,
+            day,
+            department: departmentIds[(item + index) % departmentIds.length],
+            project: [...projectIds, null][
+              (item * 5 + index) % (projectIds.length + 1)
+            ],
+            category: CATEGORIES[(item * 3 + index) % CATEGORIES.length],
+            resolved,
+            responseMinutes: 5 + (seed % (day < -30 ? 83 : 65)),
+            resolutionMinutes: resolved ? 40 + (seed % 920) : null,
+            slaMet: seed % 100 < (day < -30 ? 87 : 94),
+            assisted: seed % 100 < (day < -30 ? 41 : 58),
+          }
+        })
+      }).flat()
 
 export const median = (values: number[]): number | null => {
   if (!values.length) {
@@ -76,16 +139,55 @@ export const summarize = (tickets: InsightTicket[]) => ({
 })
 
 export const selectTickets = (
-  days: number,
-  department: string,
-  previous = false,
+  tickets: InsightTicket[],
+  range: DayRange,
+  department: number | "all",
+  project: number | "all",
 ) =>
-  SAMPLE_TICKETS.filter(
+  tickets.filter(
     (ticket) =>
-      ticket.day <= (previous ? -days : 0) &&
-      ticket.day > (previous ? -days * 2 : -days) &&
-      (department === "all" || ticket.department === department),
+      ticket.day >= range.from &&
+      ticket.day <= range.to &&
+      (department === "all" || ticket.department === department) &&
+      (project === "all" || ticket.project === project),
   )
+
+/** Tickets received and resolved on each day of the range, in one pass. */
+export const dailyTotals = (tickets: InsightTicket[], range: DayRange) => {
+  const series = Array.from(
+    { length: range.to - range.from + 1 },
+    (_, index) => ({ day: range.from + index, received: 0, resolved: 0 }),
+  )
+  for (const ticket of tickets) {
+    const row = series[ticket.day - range.from]
+    if (row) {
+      row.received += 1
+      row.resolved += ticket.resolved ? 1 : 0
+    }
+  }
+  return series
+}
+
+/**
+ * The chart's points: one per day up to a month, one per calendar month beyond,
+ * each starting at its first day in the range.
+ */
+export const chartTotals = (tickets: InsightTicket[], range: DayRange) => {
+  const daily = dailyTotals(tickets, range)
+  if (daily.length <= 31) {
+    return { unit: "day" as const, series: daily }
+  }
+  const months = new Map<string, (typeof daily)[number]>()
+  for (const row of daily) {
+    const date = dateForDay(row.day)
+    const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`
+    const month = months.get(key) ?? { day: row.day, received: 0, resolved: 0 }
+    month.received += row.received
+    month.resolved += row.resolved
+    months.set(key, month)
+  }
+  return { unit: "month" as const, series: [...months.values()] }
+}
 
 export const toCsv = (rows: (string | number)[][]) =>
   "\uFEFF" +

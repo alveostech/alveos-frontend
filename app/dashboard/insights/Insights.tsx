@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import {
   ArrowDownToLine,
@@ -8,7 +8,6 @@ import {
   ChartNoAxesCombined,
   CircleAlert,
   Clock3,
-  Info,
   Sparkles,
   Tickets,
   X,
@@ -18,19 +17,26 @@ import { StatCard } from "@/app/_components/stat-card/StatCard"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
-import { VolumeChart } from "./VolumeChart"
+import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
+import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
+import { useProjects } from "@/app/_lib/issues/use-projects"
+import { VolumeChart, VolumeLegend } from "./VolumeChart"
 import {
   CATEGORIES,
-  DEPARTMENTS,
+  PERIODS,
   PREVIEW_END,
+  dailyTotals,
   dateForDay,
+  periodRanges,
+  sampleTickets,
   selectTickets,
   summarize,
   toCsv,
-  type Category,
+  type Period,
 } from "./insights-data"
 
 type Report = "overview" | "service" | "teams"
+type GroupBy = "department" | "project"
 const selectClass =
   "h-9 rounded-lg border border-black/8 bg-white px-3 text-sm text-black outline-offset-2 focus-visible:outline-indigo-500 dark:border-white/[.145] dark:bg-zinc-950 dark:text-zinc-50"
 
@@ -38,15 +44,36 @@ export const Insights = () => {
   const t = useTranslations("insights")
   const format = useFormatter()
   const [report, setReport] = useState<Report>("overview")
-  const [days, setDays] = useState(30)
-  const [department, setDepartment] = useState("all")
+  const [period, setPeriod] = useState<Period>("30d")
+  const departments = useReachableDepartments()
+  const myProjects = useProjects("mine").projects ?? []
+  const [department, setDepartment] = useState<number | "all">("all")
+  const [project, setProject] = useState<number | "all">("all")
   const [compare, setCompare] = useState(true)
-  const [topic, setTopic] = useState<Category | null>(null)
+  const [groupBy, setGroupBy] = useState<GroupBy>("department")
+  const [selected, setSelected] = useState<number | null>(null)
   const [sort, setSort] = useState("volume")
   const [exported, setExported] = useState(false)
-  const tickets = selectTickets(days, department)
+  const departmentIds = (departments ?? []).map(({ id }) => id).join()
+  const projectIds = myProjects.map(({ id }) => id).join()
+  const allTickets = useMemo(
+    () =>
+      sampleTickets(
+        departmentIds ? departmentIds.split(",").map(Number) : [],
+        projectIds ? projectIds.split(",").map(Number) : [],
+      ),
+    [departmentIds, projectIds],
+  )
+  const ranges = useMemo(() => periodRanges(period), [period])
+  // "All" has nothing before it to compare with.
+  const comparing = compare && ranges.previous !== null
+  const tickets = selectTickets(allTickets, ranges.current, department, project)
   const current = summarize(tickets)
-  const previous = summarize(selectTickets(days, department, true))
+  const previous = summarize(
+    ranges.previous
+      ? selectTickets(allTickets, ranges.previous, department, project)
+      : [],
+  )
   const number = (value: number) =>
     format.number(value, { maximumFractionDigits: 1 })
   const percent = (value: number | null) =>
@@ -74,7 +101,7 @@ export const Insights = () => {
     before: number | null,
     points = false,
   ) => {
-    if (!compare || value === null || before === null || before === 0) {
+    if (!comparing || value === null || before === null || before === 0) {
       return undefined
     }
     const difference = points
@@ -82,16 +109,25 @@ export const Insights = () => {
       : ((value - before) / before) * 100
     return `${difference > 0 ? "+" : ""}${points ? t("points", { count: number(difference) }) : percent(difference)}`
   }
-  const comparison = compare ? t("comparison", { count: days }) : undefined
+  const comparison = !comparing
+    ? undefined
+    : period === "month"
+      ? t("comparisonMonth")
+      : period === "year"
+        ? t("comparisonYear")
+        : t("comparison", { count: period === "7d" ? 7 : 30 })
+  // Red when the value went down, green otherwise.
+  const tone = (value: number | null, before: number | null) =>
+    (value ?? 0) < (before ?? 0) ? "negative" : "positive"
   const topicRows = CATEGORIES.map((category) => ({
     category,
     ...summarize(tickets.filter((ticket) => ticket.category === category)),
   })).sort((a, b) => b.received - a.received)
-  const teamRows = DEPARTMENTS.filter(
-    (id) => department === "all" || id === department,
-  )
-    .map((id) => ({
+  const teamRows = (departments ?? [])
+    .filter(({ id }) => department === "all" || id === department)
+    .map(({ id, name }) => ({
       id,
+      name,
       ...summarize(tickets.filter((ticket) => ticket.department === id)),
     }))
     .sort((a, b) =>
@@ -99,7 +135,26 @@ export const Insights = () => {
         ? b.received - a.received
         : (b.response ?? 0) - (a.response ?? 0),
     )
-  const selectedTopic = topicRows.find((row) => row.category === topic)
+  const demandRows = (
+    groupBy === "department"
+      ? (departments ?? []).filter(
+          ({ id }) => department === "all" || id === department,
+        )
+      : myProjects.filter(({ id }) => project === "all" || id === project)
+  )
+    .map(({ id, name }) => ({
+      id,
+      name,
+      ...summarize(
+        tickets.filter(
+          (ticket) =>
+            (groupBy === "department" ? ticket.department : ticket.project) ===
+            id,
+        ),
+      ),
+    }))
+    .sort((a, b) => b.received - a.received)
+  const selectedRow = demandRows.find((row) => row.id === selected)
   const missed = tickets.filter((ticket) => !ticket.slaMet).length
   const buckets = [
     {
@@ -128,11 +183,13 @@ export const Insights = () => {
   const exportReport = () => {
     const rows: (string | number)[][] = [
       [
-        t("preview"),
-        `${date(-days + 1)} – ${date(0)}`,
+        `${date(ranges.current.from)} – ${date(ranges.current.to)}`,
         department === "all"
           ? t("all")
-          : t(`departments.${department as (typeof DEPARTMENTS)[number]}`),
+          : (departments?.find(({ id }) => id === department)?.name ?? ""),
+        project === "all"
+          ? t("allProjects")
+          : (myProjects.find(({ id }) => id === project)?.name ?? ""),
       ],
       [
         t("department"),
@@ -144,7 +201,7 @@ export const Insights = () => {
         t("assisted"),
       ],
       ...teamRows.map((row) => [
-        t(`departments.${row.id}`),
+        row.name,
         row.received,
         row.resolved,
         row.response ?? "",
@@ -152,10 +209,10 @@ export const Insights = () => {
         row.sla === null ? "" : Number(row.sla.toFixed(1)),
         row.assisted,
       ]),
-      ...(compare
+      ...(comparison
         ? [
             [],
-            [t("comparison", { count: days })],
+            [comparison],
             [
               t("received"),
               t("resolved"),
@@ -175,15 +232,11 @@ export const Insights = () => {
       [],
       [t("daily")],
       [t("date"), t("received"), t("resolved")],
-      ...Array.from({ length: days }, (_, index) => {
-        const day = index - days + 1
-        const totals = summarize(tickets.filter((ticket) => ticket.day === day))
-        return [
-          dateForDay(day).toISOString().slice(0, 10),
-          totals.received,
-          totals.resolved,
-        ]
-      }),
+      ...dailyTotals(tickets, ranges.current).map((row) => [
+        dateForDay(row.day).toISOString().slice(0, 10),
+        row.received,
+        row.resolved,
+      ]),
       [],
       [t("topics")],
       [
@@ -211,7 +264,7 @@ export const Insights = () => {
     )
     const anchor = document.createElement("a")
     anchor.href = url
-    anchor.download = `alveos-insights-sample-${PREVIEW_END}-${days}d-${department}.csv`
+    anchor.download = `alveos-insights-${PREVIEW_END}-${period}-${department}-${project}.csv`
     anchor.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     setExported(true)
@@ -245,7 +298,7 @@ export const Insights = () => {
       }
     >
       <div className="flex min-w-0 flex-col gap-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        {report === "overview" && (
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50">
               {t("intro")}
@@ -254,25 +307,21 @@ export const Insights = () => {
               {t("description")}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
-            <Info size={13} />
-            {t("preview")}
-          </span>
-        </div>
+        )}
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
             {t("period")}
             <select
-              value={days}
+              value={period}
               onChange={(event) => {
-                setDays(Number(event.target.value))
+                setPeriod(event.target.value as Period)
                 setExported(false)
               }}
               className={selectClass}
             >
-              {[7, 14, 30].map((value) => (
+              {PERIODS.map((value) => (
                 <option key={value} value={value}>
-                  {t("days", { count: value })}
+                  {t(`periods.${value}`)}
                 </option>
               ))}
             </select>
@@ -282,15 +331,41 @@ export const Insights = () => {
             <select
               value={department}
               onChange={(event) => {
-                setDepartment(event.target.value)
+                setDepartment(
+                  event.target.value === "all"
+                    ? "all"
+                    : Number(event.target.value),
+                )
                 setExported(false)
               }}
               className={selectClass}
             >
               <option value="all">{t("all")}</option>
-              {DEPARTMENTS.map((id) => (
+              {departments?.map(({ id, name }) => (
                 <option key={id} value={id}>
-                  {t(`departments.${id}`)}
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
+            {t("project")}
+            <select
+              value={project}
+              onChange={(event) => {
+                setProject(
+                  event.target.value === "all"
+                    ? "all"
+                    : Number(event.target.value),
+                )
+                setExported(false)
+              }}
+              className={selectClass}
+            >
+              <option value="all">{t("allProjects")}</option>
+              {myProjects.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
                 </option>
               ))}
             </select>
@@ -298,14 +373,15 @@ export const Insights = () => {
           <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-zinc-600 sm:ml-2 dark:text-zinc-400">
             <input
               type="checkbox"
-              checked={compare}
+              checked={comparing}
+              disabled={!ranges.previous}
               onChange={(event) => setCompare(event.target.checked)}
               className="size-3.5 accent-black dark:accent-white"
             />
             {t("compare")}
           </label>
           <p className="py-2 text-xs text-zinc-400 sm:ml-auto">
-            {date(-days + 1)} – {date(0)}
+            {date(ranges.current.from)} – {date(ranges.current.to)}
           </p>
         </div>
         <div
@@ -319,25 +395,16 @@ export const Insights = () => {
               label={t("received")}
               value={number(current.received)}
               icon={<Tickets size={14} />}
-              footnote={
-                compare ? (
-                  <>
-                    <span className="font-semibold">
-                      {change(current.received, previous.received)}
-                    </span>{" "}
-                    {comparison}
-                  </>
-                ) : undefined
-              }
+              delta={change(current.received, previous.received)}
+              deltaTone={tone(current.received, previous.received)}
+              footnote={comparison}
             />
             <StatCard
               label={t("resolved")}
               value={number(current.resolved)}
               icon={<ChartNoAxesCombined size={14} />}
               delta={change(current.resolved, previous.resolved)}
-              deltaTone={
-                current.resolved >= previous.resolved ? "positive" : "negative"
-              }
+              deltaTone={tone(current.resolved, previous.resolved)}
               footnote={comparison}
             />
             <StatCard
@@ -345,23 +412,15 @@ export const Insights = () => {
               value={duration(current.response)}
               icon={<Clock3 size={14} />}
               delta={change(current.response, previous.response)}
-              deltaTone={
-                (current.response ?? 0) <= (previous.response ?? 0)
-                  ? "positive"
-                  : "negative"
-              }
-              footnote={compare ? comparison : t("median")}
+              deltaTone={tone(current.response, previous.response)}
+              footnote={comparison ?? t("median")}
             />
             <StatCard
               label={t("sla")}
               value={percent(current.sla)}
               icon={<CircleAlert size={14} />}
               delta={change(current.sla, previous.sla, true)}
-              deltaTone={
-                (current.sla ?? 0) >= (previous.sla ?? 0)
-                  ? "positive"
-                  : "negative"
-              }
+              deltaTone={tone(current.sla, previous.sla)}
               footnote={comparison}
             />
           </div>
@@ -370,8 +429,9 @@ export const Insights = () => {
               <Button
                 variant="secondary"
                 onClick={() => {
-                  setDays(30)
+                  setPeriod("30d")
                   setDepartment("all")
+                  setProject("all")
                 }}
               >
                 {t("reset")}
@@ -382,11 +442,8 @@ export const Insights = () => {
               {report === "overview" && (
                 <>
                   <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
-                    <ReportCard
-                      title={t("volume")}
-                      description={t("volumeDescription")}
-                    >
-                      <VolumeChart tickets={tickets} days={days} />
+                    <ReportCard title={t("volume")} action={<VolumeLegend />}>
+                      <VolumeChart tickets={tickets} range={ranges.current} />
                     </ReportCard>
                     <ReportCard
                       title={t("snapshot")}
@@ -447,22 +504,35 @@ export const Insights = () => {
                   <ReportCard
                     title={t("topics")}
                     description={t("topicsDescription")}
+                    action={
+                      <SegmentedControl<GroupBy>
+                        label={t("groupBy")}
+                        size="md"
+                        value={groupBy}
+                        onChange={(value) => {
+                          setGroupBy(value)
+                          setSelected(null)
+                        }}
+                        items={[
+                          { value: "department", label: t("department") },
+                          { value: "project", label: t("project") },
+                        ]}
+                      />
+                    }
                   >
                     <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2">
-                      {topicRows.map((row) => (
+                      {demandRows.map((row) => (
                         <button
                           type="button"
-                          key={row.category}
-                          aria-pressed={topic === row.category}
+                          key={row.id}
+                          aria-pressed={selected === row.id}
                           onClick={() =>
-                            setTopic(
-                              topic === row.category ? null : row.category,
-                            )
+                            setSelected(selected === row.id ? null : row.id)
                           }
                           className="group rounded-lg p-3 text-left hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:bg-white/5"
                         >
                           <span className="mb-2 flex items-center gap-2 text-sm">
-                            <span>{t(`categories.${row.category}`)}</span>
+                            <span>{row.name}</span>
                             <ArrowUpRight size={13} className="text-zinc-400" />
                             <span className="ml-auto font-medium tabular-nums">
                               {number(row.received)}
@@ -482,15 +552,15 @@ export const Insights = () => {
                         </button>
                       ))}
                     </div>
-                    {selectedTopic && (
+                    {selectedRow && (
                       <div
                         className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/20"
                         role="region"
-                        aria-label={t("topicDetails")}
+                        aria-label={selectedRow.name}
                       >
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm font-semibold">
-                            {t(`categories.${selectedTopic.category}`)}
+                            {selectedRow.name}
                           </h3>
                           <Button
                             variant="ghost"
@@ -498,26 +568,26 @@ export const Insights = () => {
                             square
                             icon={X}
                             aria-label={t("close")}
-                            onClick={() => setTopic(null)}
+                            onClick={() => setSelected(null)}
                           />
                         </div>
                         <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
                           {[
                             {
                               label: t("received"),
-                              value: number(selectedTopic.received),
+                              value: number(selectedRow.received),
                             },
                             {
                               label: t("resolved"),
-                              value: number(selectedTopic.resolved),
+                              value: number(selectedRow.resolved),
                             },
                             {
                               label: t("response"),
-                              value: duration(selectedTopic.response),
+                              value: duration(selectedRow.response),
                             },
                             {
                               label: t("sla"),
-                              value: percent(selectedTopic.sla),
+                              value: percent(selectedRow.sla),
                             },
                           ].map((item) => (
                             <div key={item.label}>
@@ -657,7 +727,7 @@ export const Insights = () => {
                                   setExported(false)
                                 }}
                               >
-                                {t(`departments.${row.id}`)}
+                                {row.name}
                                 <ArrowUpRight
                                   size={14}
                                   className="shrink-0 text-zinc-400"
@@ -699,10 +769,6 @@ export const Insights = () => {
             {t("definitionsText")}
           </p>
         </details>
-        <p className="flex items-start gap-2 text-xs text-zinc-400">
-          <Info size={14} className="shrink-0" />
-          {t("previewNotice")}
-        </p>
         <p role="status" className="sr-only">
           {exported ? t("exported") : ""}
         </p>
