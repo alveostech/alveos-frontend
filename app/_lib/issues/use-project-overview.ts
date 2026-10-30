@@ -25,6 +25,8 @@ export const useProjectOverview = (project: ProjectSummary) => {
       progress: project.departments.map((department) => ({ department, counts: { OPEN: 0, WAITING: 0, DONE: 0 } })),
       overdue: [],
       activity: [],
+      attention: [],
+      moreAttention: 0,
     }).then((overview) => {
       if (!cancelled) {
         setData({ ...overview, now: Date.now(), today: toDateKey(new Date()) })
