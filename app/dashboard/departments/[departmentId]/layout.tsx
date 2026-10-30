@@ -1,9 +1,9 @@
 "use client"
 
 import { use, useEffect, useState } from "react"
-import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { useFormatter, useTranslations } from "next-intl"
+import { Users } from "lucide-react"
+import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
@@ -12,6 +12,7 @@ import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
+import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
 import type { DepartmentSchema } from "@/sdk/api"
 import type { OrganizationMembership } from "@/app/_types/session"
 import { DepartmentProvider } from "./department-context"
@@ -45,7 +46,6 @@ const DepartmentLayout = ({
 }: LayoutProps<"/dashboard/departments/[departmentId]">) => {
   const t = useTranslations("department")
   const tDepartments = useTranslations("departments")
-  const format = useFormatter()
   const { departmentId } = use(params)
   const targetDepartmentId = Number(departmentId)
   const router = useRouter()
@@ -159,57 +159,39 @@ const DepartmentLayout = ({
     // Shares "+ Filter"'s filters between the Issues tab's filter bar and its "Save view".
     <IssueFiltersProvider>
       <DashboardPage
-        title={department.name}
-        breadcrumbLeadAsTitle
-        hideTitle
+        title={
+          // In the spot and size of a project's title, its icon included.
+          <span className="flex items-center gap-2.5 text-xl">
+            <Users aria-hidden className="size-5 shrink-0" />
+            {department.name}
+          </span>
+        }
         breadcrumbItems={breadcrumbItems}
         fillViewport={onIssuesTab}
-        headerBottom={
-          <div className="mt-4 -mb-px flex items-center gap-4">
-            <nav className="flex min-w-0 gap-1 overflow-x-auto">
-              {tabs.map((tab) => {
-                // Settings stays active on its sections too (e.g. /settings/knowledge).
-                const active = pathname === tab.href
-                  || (tab.labelKey === "settings" && pathname.startsWith(`${tab.href}/`))
-                // Open issues and team members.
-                const count =
-                  tab.labelKey === "issues" ? health?.open ?? null
-                    : tab.labelKey === "members" ? memberCount
-                      : null
-                return (
-                  <Link
-                    key={tab.href}
-                    href={tab.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex shrink-0 items-center gap-2 border-b-2 px-3 py-2 text-sm ${
-                      active
-                        ? "border-black font-medium text-black dark:border-white dark:text-zinc-50"
-                        : "border-transparent text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-                    }`}
-                  >
-                    {t(`tabs.${tab.labelKey}`)}
-                    {/* Settings is for admins only: "Admin" sits raised next to the label, like an exponent. */}
-                    {tab.labelKey === "settings" && (
-                      <span className="-ml-1 -translate-y-1.5 self-start rounded-full bg-blue-50 px-1.5 text-[10px] leading-4 font-medium text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">
-                        {t("adminBadge")}
-                      </span>
-                    )}
-                    {count !== null && (
-                      <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">
-                        {format.number(count)}
-                      </span>
-                    )}
-                  </Link>
-                )
-              })}
-            </nav>
-            {/* "New issue" on the right of the tabs, on the Issues tab only. */}
-            {onIssuesTab && (
-              <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">
-                <NewIssueButton departmentId={department.id} />
-              </div>
-            )}
-          </div>
+        // "New issue" on the Issues tab only.
+        headerActions={onIssuesTab && <NewIssueButton departmentId={department.id} />}
+        // The tabs sit on the title's row, as on a project.
+        titleAside={
+          <PageTabs
+            variant="pill"
+            label={t("tabsLabel")}
+            items={tabs.map((tab) => {
+              // Open issues and team members.
+              const count =
+                tab.labelKey === "issues" ? health?.open ?? null
+                  : tab.labelKey === "members" ? memberCount
+                    : null
+              return {
+                href: tab.href,
+                label: t(`tabs.${tab.labelKey}`),
+                icon: tab.icon,
+                // Overview is the others' parent, so it's active on its own path only.
+                exact: tab.labelKey === "overview",
+                count: count ?? undefined,
+                badge: tab.labelKey === "settings" ? t("adminBadge") : undefined,
+              }
+            })}
+          />
         }
       >
         <DepartmentProvider

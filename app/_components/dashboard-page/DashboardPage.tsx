@@ -47,7 +47,8 @@ export const DashboardPage = ({
           <h1 className={hideTitle ? "sr-only" : "text-base font-semibold tracking-tight text-black dark:text-zinc-50"}>
             {title}
           </h1>
-          {titleAside && <div className="flex min-w-0 items-center">{titleAside}</div>}
+          {/* mr-auto keeps it next to the title when there are no actions to push against. */}
+          {titleAside && <div className="mr-auto flex min-w-0 items-center">{titleAside}</div>}
           {headerCenter && (
             <div className="flex flex-1 justify-center">
               <div className="w-full max-w-2xl">{headerCenter}</div>

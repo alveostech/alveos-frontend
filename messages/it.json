@@ -860,6 +860,7 @@
       "confirm": "Rimuovi"
     },
     "actionError": "Qualcosa è andato storto. Riprova.",
+    "tabsLabel": "Sezioni del dipartimento",
     "adminBadge": "Admin",
     "tabs": {
       "overview": "Panoramica",
@@ -1170,14 +1171,9 @@
         "fixSlower": "+{minutes} min rispetto alla settimana scorsa"
       },
       "attention": {
-        "title": "Da fare oggi",
-        "empty": "Niente da fare oggi.",
         "slaBreached": "SLA sforato {ago} · {name}",
         "triage": "{count, plural, one {# richiesta da smistare} other {# richieste da smistare}}",
-        "drafts": "{count, plural, one {# risposta in bozza} other {# risposte in bozza}}",
-        "details": "Dettagli",
-        "detailsFor": "Dettagli: {title}",
-        "more": "+{count} altre"
+        "drafts": "{count, plural, one {# risposta in bozza} other {# risposte in bozza}}"
       },
       "recurring": {
         "title": "Problemi ricorrenti",
@@ -1423,8 +1419,12 @@
     "description": "Scegli persone della tua organizzazione. Vedranno i ticket e la conoscenza di questo reparto.",
     "people": "Persone",
     "peoplePlaceholder": "Cerca per nome o email…",
-    "peopleRequired": "Scegli almeno una persona.",
+    "peopleRequired": "Scegli almeno una persona o un dipartimento.",
     "noCandidates": "Tutte le persone dell'organizzazione sono già in questo reparto.",
+    "wholeDepartment": "Aggiungi intero dipartimento",
+    "wholeDepartmentHint": "Una copia una tantum delle persone di oggi. Chi entra dopo non viene aggiunto.",
+    "noDepartment": "Nessuno",
+    "departmentCount": "{count, plural, one {# persona} other {# persone}} non nel dipartimento",
     "role": "Ruolo nel reparto",
     "cancel": "Annulla",
     "add": "Aggiungi membri",
@@ -2074,6 +2074,13 @@
     "types": "Tipi",
     "noTypes": "Nessun tipo"
   },
+  "attentionSection": {
+    "title": "Da fare oggi",
+    "empty": "Niente da fare oggi.",
+    "details": "Dettagli",
+    "detailsFor": "Dettagli: {title}",
+    "more": "+{count} altre"
+  },
   "createdFooter": {
     "created": "Creato il {date}"
   },
@@ -2089,7 +2096,7 @@
     "tabs": {
       "overview": "Panoramica",
       "issues": "Segnalazioni",
-      "members": "Membri",
+      "members": "Team",
       "settings": "Impostazioni"
     },
     "adminBadge": "Admin",
@@ -2129,19 +2136,29 @@
       "dates": "Date",
       "lead": "Guida",
       "departments": "Reparti",
-      "from": "Dal {date}"
+      "from": "Dal {date}",
+      "range": "{start} – {end}",
+      "statuses": "Stati",
+      "issueTypes": "Tipi di issue",
+      "noTypes": "Ancora nessuno",
+      "access": "Accesso"
     },
     "progress": {
-      "title": "Avanzamento",
-      "summary": "{count, plural, one {# segnalazione} other {# segnalazioni}} · {percent} chiuse",
+      "title": "Avanzamento issue",
       "empty": "Ancora nessuna segnalazione."
     },
     "overdue": {
       "title": "In ritardo",
-      "summary": "{issues, plural, =0 {} one {# segnalazione} other {# segnalazioni}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# voce di checklist} other {# voci di checklist}}",
+      "summary": "{issues, plural, one {# segnalazione} other {# segnalazioni}}",
       "empty": "Niente in ritardo.",
       "daysLate": "{count, plural, one {# giorno} other {# giorni}}",
-      "markDone": "Segna “{text}” come fatto"
+      "seeMore": "+{count} altre"
+    },
+    "attention": {
+      "overdue": "In ritardo di {count, plural, one {# giorno} other {# giorni}} · {department}",
+      "mention": "{name} ti ha menzionato · {ago}",
+      "assigned": "Assegnata a te da {name} · {ago}",
+      "checklist": "Scade oggi · {department}"
     },
     "activity": {
       "title": "Attività recente",
@@ -2154,12 +2171,7 @@
     },
     "knowledge": {
       "title": "Conoscenza collegata",
-      "link": "Collega articolo",
-      "empty": "Nessun articolo collegato.",
-      "status": {
-        "published": "Pubblicato",
-        "draft": "Bozza"
-      }
+      "empty": "Nessun articolo collegato."
     },
     "issues": {
       "boardLabel": "Bacheca di {project}",

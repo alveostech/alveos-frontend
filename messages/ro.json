@@ -860,6 +860,7 @@
       "confirm": "Elimină"
     },
     "actionError": "Ceva n-a mers. Încearcă din nou.",
+    "tabsLabel": "Secțiunile departamentului",
     "adminBadge": "Admin",
     "tabs": {
       "overview": "Prezentare",
@@ -1170,14 +1171,9 @@
         "fixSlower": "+{minutes} min față de săptămâna trecută"
       },
       "attention": {
-        "title": "De făcut azi",
-        "empty": "Nimic nu te așteaptă azi.",
         "slaBreached": "SLA depășit {ago} · {name}",
         "triage": "{count, plural, one {# cerere de triat} few {# cereri de triat} other {# de cereri de triat}}",
-        "drafts": "{count, plural, one {# răspuns în ciornă} few {# răspunsuri în ciornă} other {# de răspunsuri în ciornă}}",
-        "details": "Detalii",
-        "detailsFor": "Detalii: {title}",
-        "more": "+încă {count}"
+        "drafts": "{count, plural, one {# răspuns în ciornă} few {# răspunsuri în ciornă} other {# de răspunsuri în ciornă}}"
       },
       "recurring": {
         "title": "Probleme recurente",
@@ -1423,8 +1419,12 @@
     "description": "Alege persoane din organizația ta. Vor vedea tichetele și cunoștințele acestui departament.",
     "people": "Persoane",
     "peoplePlaceholder": "Caută după nume sau email…",
-    "peopleRequired": "Alege cel puțin o persoană.",
+    "peopleRequired": "Alege cel puțin o persoană sau un departament.",
     "noCandidates": "Toate persoanele din organizație sunt deja în acest departament.",
+    "wholeDepartment": "Adaugă tot departamentul",
+    "wholeDepartmentHint": "O copie unică a persoanelor de azi. Cei care intră mai târziu nu sunt adăugați.",
+    "noDepartment": "Niciunul",
+    "departmentCount": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}} în afara departamentului",
     "role": "Rol în departament",
     "cancel": "Anulează",
     "add": "Adaugă membri",
@@ -2074,6 +2074,13 @@
     "types": "Tipuri",
     "noTypes": "Niciun tip"
   },
+  "attentionSection": {
+    "title": "De făcut azi",
+    "empty": "Nimic nu te așteaptă azi.",
+    "details": "Detalii",
+    "detailsFor": "Detalii: {title}",
+    "more": "+încă {count}"
+  },
   "createdFooter": {
     "created": "Creat pe {date}"
   },
@@ -2089,7 +2096,7 @@
     "tabs": {
       "overview": "Prezentare",
       "issues": "Probleme",
-      "members": "Membri",
+      "members": "Echipă",
       "settings": "Setări"
     },
     "adminBadge": "Admin",
@@ -2129,19 +2136,29 @@
       "dates": "Perioadă",
       "lead": "Coordonator",
       "departments": "Departamente",
-      "from": "Din {date}"
+      "from": "Din {date}",
+      "range": "{start} – {end}",
+      "statuses": "Stări",
+      "issueTypes": "Tipuri de issue",
+      "noTypes": "Încă niciunul",
+      "access": "Acces"
     },
     "progress": {
-      "title": "Progres",
-      "summary": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}} · {percent} închise",
+      "title": "Progres issue",
       "empty": "Încă nicio problemă."
     },
     "overdue": {
       "title": "Întârziate",
-      "summary": "{issues, plural, =0 {} one {# problemă} few {# probleme} other {# de probleme}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# element de checklist} few {# elemente de checklist} other {# de elemente de checklist}}",
+      "summary": "{issues, plural, one {# problemă} few {# probleme} other {# de probleme}}",
       "empty": "Nimic întârziat.",
       "daysLate": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
-      "markDone": "Marchează „{text}” ca făcut"
+      "seeMore": "+încă {count}"
+    },
+    "attention": {
+      "overdue": "Întârziere de {count, plural, one {# zi} few {# zile} other {# de zile}} · {department}",
+      "mention": "{name} te-a menționat · {ago}",
+      "assigned": "Atribuită ție de {name} · {ago}",
+      "checklist": "Scadent azi · {department}"
     },
     "activity": {
       "title": "Activitate recentă",
@@ -2154,12 +2171,7 @@
     },
     "knowledge": {
       "title": "Cunoștințe asociate",
-      "link": "Asociază articol",
-      "empty": "Niciun articol asociat.",
-      "status": {
-        "published": "Publicat",
-        "draft": "Ciornă"
-      }
+      "empty": "Niciun articol asociat."
     },
     "issues": {
       "boardLabel": "Board-ul {project}",

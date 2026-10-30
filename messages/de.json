@@ -860,6 +860,7 @@
       "confirm": "Entfernen"
     },
     "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "tabsLabel": "Abteilungsbereiche",
     "adminBadge": "Admin",
     "tabs": {
       "overview": "Übersicht",
@@ -1170,14 +1171,9 @@
         "fixSlower": "+{minutes} Min. ggü. letzter Woche"
       },
       "attention": {
-        "title": "Heute für dich",
-        "empty": "Heute wartet nichts auf dich.",
         "slaBreached": "SLA überschritten {ago} · {name}",
         "triage": "{count, plural, one {# Anfrage muss gesichtet werden} other {# Anfragen müssen gesichtet werden}}",
-        "drafts": "{count, plural, one {# Antwort als Entwurf} other {# Antworten als Entwurf}}",
-        "details": "Details",
-        "detailsFor": "Details: {title}",
-        "more": "+{count} weitere"
+        "drafts": "{count, plural, one {# Antwort als Entwurf} other {# Antworten als Entwurf}}"
       },
       "recurring": {
         "title": "Wiederkehrende Probleme",
@@ -1423,8 +1419,12 @@
     "description": "Wähle Personen aus deiner Organisation. Sie sehen die Tickets und das Wissen dieser Abteilung.",
     "people": "Personen",
     "peoplePlaceholder": "Nach Name oder E-Mail suchen…",
-    "peopleRequired": "Wähle mindestens eine Person.",
+    "peopleRequired": "Wähle mindestens eine Person oder eine Abteilung.",
     "noCandidates": "Alle Personen der Organisation sind bereits in dieser Abteilung.",
+    "wholeDepartment": "Ganze Abteilung hinzufügen",
+    "wholeDepartmentHint": "Eine einmalige Kopie der heutigen Personen. Wer später dazukommt, wird nicht hinzugefügt.",
+    "noDepartment": "Keine",
+    "departmentCount": "{count, plural, one {# Person} other {# Personen}} nicht in der Abteilung",
     "role": "Rolle in der Abteilung",
     "cancel": "Abbrechen",
     "add": "Mitglieder hinzufügen",
@@ -2074,6 +2074,13 @@
     "types": "Typen",
     "noTypes": "Keine Typen"
   },
+  "attentionSection": {
+    "title": "Heute für dich",
+    "empty": "Heute wartet nichts auf dich.",
+    "details": "Details",
+    "detailsFor": "Details: {title}",
+    "more": "+{count} weitere"
+  },
   "createdFooter": {
     "created": "Erstellt am {date}"
   },
@@ -2089,7 +2096,7 @@
     "tabs": {
       "overview": "Übersicht",
       "issues": "Probleme",
-      "members": "Mitglieder",
+      "members": "Team",
       "settings": "Einstellungen"
     },
     "adminBadge": "Admin",
@@ -2129,19 +2136,29 @@
       "dates": "Zeitraum",
       "lead": "Leitung",
       "departments": "Abteilungen",
-      "from": "Ab {date}"
+      "from": "Ab {date}",
+      "range": "{start} – {end}",
+      "statuses": "Status",
+      "issueTypes": "Issue-Typen",
+      "noTypes": "Noch keine",
+      "access": "Zugriff"
     },
     "progress": {
-      "title": "Fortschritt",
-      "summary": "{count, plural, one {# Problem} other {# Probleme}} · {percent} erledigt",
+      "title": "Issue-Fortschritt",
       "empty": "Noch keine Probleme."
     },
     "overdue": {
       "title": "Überfällig",
-      "summary": "{issues, plural, =0 {} one {# Problem} other {# Probleme}}{issues, plural, =0 {} other {{checklist, plural, =0 {} other {, }}}}{checklist, plural, =0 {} one {# Checklistenpunkt} other {# Checklistenpunkte}}",
+      "summary": "{issues, plural, one {# Problem} other {# Probleme}}",
       "empty": "Nichts überfällig.",
       "daysLate": "{count, plural, one {# Tag} other {# Tage}}",
-      "markDone": "„{text}“ als erledigt markieren"
+      "seeMore": "+{count} weitere"
+    },
+    "attention": {
+      "overdue": "{count, plural, one {# Tag} other {# Tage}} überfällig · {department}",
+      "mention": "{name} hat dich erwähnt · {ago}",
+      "assigned": "Dir zugewiesen von {name} · {ago}",
+      "checklist": "Heute fällig · {department}"
     },
     "activity": {
       "title": "Letzte Aktivität",
@@ -2154,12 +2171,7 @@
     },
     "knowledge": {
       "title": "Verknüpftes Wissen",
-      "link": "Artikel verknüpfen",
-      "empty": "Keine verknüpften Artikel.",
-      "status": {
-        "published": "Veröffentlicht",
-        "draft": "Entwurf"
-      }
+      "empty": "Keine verknüpften Artikel."
     },
     "issues": {
       "boardLabel": "Board von {project}",
