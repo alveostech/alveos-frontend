@@ -5,6 +5,8 @@ import { ArrowRightLeft, CalendarDays, CirclePlus, Flag, Folder, ListPlus, Messa
 import { useFormatter, useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
+import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
+import { MessageAttachments } from "@/app/_components/message-attachments/MessageAttachments"
 import { fromDateKey } from "@/app/_lib/issues/my-work"
 import { formatTimestamp } from "@/app/_lib/issues/timestamp"
 import type { IssueConversationEntry, SourceRef } from "@/app/_lib/issues/types"
@@ -93,7 +95,12 @@ const IssueMessage = ({ entry, now, highlighted = false }: IssueMessageProps) =>
           })}
           {entry.source && <FromSource source={entry.source} />}
         </p>
-        {entry.body}
+        <MarkdownPreview className="text-zinc-700 dark:text-zinc-300">{entry.body}</MarkdownPreview>
+        {entry.attachments && entry.attachments.length > 0 && (
+          <div className="mt-2">
+            <MessageAttachments attachments={entry.attachments} />
+          </div>
+        )}
       </div>
     </div>
   )

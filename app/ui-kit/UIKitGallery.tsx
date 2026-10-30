@@ -18,6 +18,8 @@ import {
   X,
 } from "lucide-react"
 import { Button } from "@/app/_components/button/Button"
+import { MentionMenu } from "@/app/_components/mention-menu/MentionMenu"
+import { MessageAttachments } from "@/app/_components/message-attachments/MessageAttachments"
 import { DateInput } from "@/app/_components/input/DateInput"
 import { Input } from "@/app/_components/input/Input"
 import { Textarea } from "@/app/_components/input/Textarea"
@@ -145,6 +147,18 @@ const GALLERY_TREE = [
       { id: "company", label: "Company", icon: Folder },
     ],
   },
+]
+
+const GALLERY_MENTION_PEOPLE = [
+  { id: 1, name: "Marco Rossi" },
+  { id: 2, name: "Maria Popescu" },
+  { id: 3, name: "Mathias Weber" },
+]
+
+// Gallery-only: clicking one asks the API for a download URL, which fails here.
+const GALLERY_ATTACHMENTS = [
+  { id: 1, issueId: 0, fileName: "error-log.txt", size: 18_400 },
+  { id: 2, issueId: 0, fileName: "screenshot-checkout.png", size: 2_350_000 },
 ]
 
 const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
@@ -315,6 +329,20 @@ export const UIKitGallery = () => {
           onChange={() => {}}
           error="This field is required."
         />
+      </Section>
+
+      <Section title="Mention menu">
+        <div className="relative mt-48 w-64">
+          <MentionMenu id="mention-menu-default" people={GALLERY_MENTION_PEOPLE} onPick={() => {}} />
+          <Input id="mention-menu-field" label="Message" value="@ma" onChange={() => {}} />
+        </div>
+      </Section>
+
+      <Section title="Message attachments">
+        <SubHeading>Sent (download on click)</SubHeading>
+        <MessageAttachments attachments={GALLERY_ATTACHMENTS} />
+        <SubHeading>While composing (removable)</SubHeading>
+        <MessageAttachments attachments={GALLERY_ATTACHMENTS} onRemove={() => {}} />
       </Section>
 
       <Section title="Tree view">

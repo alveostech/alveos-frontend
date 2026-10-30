@@ -12,6 +12,7 @@ import { IssueVisibilityNote } from "@/app/_components/issue-detail/IssueVisibil
 import { useSourceReviewDrawer } from "@/app/_components/issue-detail/use-source-review-drawer"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
+import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 
@@ -80,7 +81,13 @@ export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
 
           <section aria-label={t("conversation.label")} className={CARD_CLASSES}>
             <IssueConversation id="issue-conversation" entries={issue.conversation} now={now}>
-              <IssueComposer id="issue-composer" requester={issue.requester.name} onSend={local.send} />
+              <IssueComposer
+                id="issue-composer"
+                requester={issue.requester.name}
+                people={data.options.people}
+                onSend={local.send}
+                onUpload={data.live ? (file) => uploadIssueAttachment(issue.id, file) : undefined}
+              />
             </IssueConversation>
           </section>
         </div>

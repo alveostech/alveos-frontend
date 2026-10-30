@@ -2341,6 +2341,15 @@
     "confirmMove": "{count, plural, one {Mută # problemă și șterge} few {Mută # probleme și șterge} other {Mută # de probleme și șterge}}",
     "confirmDelete": "Șterge"
   },
+  "mentionMenu": {
+    "label": "Persoane de menționat"
+  },
+  "messageAttachments": {
+    "label": "Atașamente",
+    "download": "Descarcă {name}",
+    "remove": "Elimină {name}",
+    "downloadError": "Fișierul nu a putut fi descărcat. Încearcă din nou."
+  },
   "issueDetail": {
     "editError": "Modificarea nu a putut fi salvată. Problema a revenit la ce era salvat.",
     "visibility": {
@@ -2453,7 +2462,10 @@
       "notePlaceholder": "Scrie o notă pe care o va vedea doar echipa ta…",
       "sendReply": "Trimite răspunsul",
       "addNote": "Adaugă nota",
-      "send": "Trimite"
+      "send": "Trimite",
+      "attach": "Atașează fișiere",
+      "sendError": "Mesajul nu a putut fi trimis. Încearcă din nou.",
+      "attachError": "Un fișier nu a putut fi atașat. Verifică tipul și dimensiunea (maximum 25 MB)."
     },
     "properties": {
       "label": "Proprietăți",

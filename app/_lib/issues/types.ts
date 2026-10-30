@@ -327,6 +327,23 @@ export type SourceRef = {
   at: number | null
 }
 
+/** A file sent with a message, downloaded through its issue. */
+export type MessageAttachment = {
+  id: number
+  issueId: number
+  fileName: string
+  /** Bytes. */
+  size: number
+}
+
+/** A message being sent: the people named with "@" in the body are the ones mentioned. */
+export type OutgoingMessage = {
+  body: string
+  internal: boolean
+  mentionedUserIds: number[]
+  attachments: MessageAttachment[]
+}
+
 /** One entry of an issue's conversation: a message, or a line of its activity log. */
 export type IssueConversationEntry = {
   id: number
@@ -335,7 +352,8 @@ export type IssueConversationEntry = {
   /** Set when the entry comes from an accepted change of a source's review. */
   source?: SourceRef
 } & (
-  | { kind: "message", author: string, fromCustomer: boolean, internal: boolean, body: string }
+  /** `body` is Markdown. */
+  | { kind: "message", author: string, fromCustomer: boolean, internal: boolean, body: string, attachments?: MessageAttachment[] }
   | { kind: "fieldsSet", actor: string, fields: { name: string, value: string }[] }
   | { kind: "shared", actor: string, person: string, department: string }
   | { kind: "movedIntoProject", actor: string, project: string }

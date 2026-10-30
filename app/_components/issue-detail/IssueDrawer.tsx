@@ -3,6 +3,7 @@
 import { useEffect, useState, type KeyboardEvent } from "react"
 import { Drawer } from "@/app/_components/dialog/Drawer"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
+import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetail } from "@/app/_lib/issues/types"
 import { useIssueDetail, type IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
@@ -85,7 +86,15 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
         footer={
           issue && (
             <div className="w-full" onKeyDown={handleKeyDown}>
-              <IssueComposer key={issue.id} id="issue-drawer-composer" requester={issue.requester.name} variant="compact" onSend={local.send} />
+              <IssueComposer
+                key={issue.id}
+                id="issue-drawer-composer"
+                requester={issue.requester.name}
+                variant="compact"
+                people={shown?.options.people}
+                onSend={local.send}
+                onUpload={shown?.live ? (file) => uploadIssueAttachment(issue.id, file) : undefined}
+              />
             </div>
           )
         }

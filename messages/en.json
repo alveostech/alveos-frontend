@@ -2341,6 +2341,15 @@
     "confirmMove": "{count, plural, one {Move # issue and delete} other {Move # issues and delete}}",
     "confirmDelete": "Delete"
   },
+  "mentionMenu": {
+    "label": "People to mention"
+  },
+  "messageAttachments": {
+    "label": "Attachments",
+    "download": "Download {name}",
+    "remove": "Remove {name}",
+    "downloadError": "Couldn’t download the file. Try again."
+  },
   "issueDetail": {
     "editError": "Couldn’t save that change. The issue is back to what’s saved.",
     "visibility": {
@@ -2453,7 +2462,10 @@
       "notePlaceholder": "Write a note only your team will see…",
       "sendReply": "Send reply",
       "addNote": "Add note",
-      "send": "Send"
+      "send": "Send",
+      "attach": "Attach files",
+      "sendError": "Couldn’t send the message. Try again.",
+      "attachError": "Couldn’t attach a file. Check its type and size (25 MB at most)."
     },
     "properties": {
       "label": "Properties",

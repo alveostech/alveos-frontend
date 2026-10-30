@@ -2341,6 +2341,15 @@
     "confirmMove": "{count, plural, one {Sposta # segnalazione ed elimina} other {Sposta # segnalazioni ed elimina}}",
     "confirmDelete": "Elimina"
   },
+  "mentionMenu": {
+    "label": "Persone da menzionare"
+  },
+  "messageAttachments": {
+    "label": "Allegati",
+    "download": "Scarica {name}",
+    "remove": "Rimuovi {name}",
+    "downloadError": "Non è stato possibile scaricare il file. Riprova."
+  },
   "issueDetail": {
     "editError": "Non è stato possibile salvare la modifica. La segnalazione è tornata a quanto salvato.",
     "visibility": {
@@ -2453,7 +2462,10 @@
       "notePlaceholder": "Scrivi una nota che vedrà solo il tuo team…",
       "sendReply": "Invia risposta",
       "addNote": "Aggiungi nota",
-      "send": "Invia"
+      "send": "Invia",
+      "attach": "Allega file",
+      "sendError": "Non è stato possibile inviare il messaggio. Riprova.",
+      "attachError": "Non è stato possibile allegare un file. Controlla tipo e dimensione (massimo 25 MB)."
     },
     "properties": {
       "label": "Proprietà",

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import client from "@/sdk/client"
+import { toMessageEntry } from "./issue-detail-api"
 import { notifyIssuesChanged } from "./issue-events"
 import { mockSourceReview } from "./source-review-mock"
 import type {
@@ -15,6 +16,7 @@ import type {
   IssueEdit,
   IssueSource,
   IssueSourceKind,
+  OutgoingMessage,
 } from "./types"
 
 /** How long an attached file shows as processing before its change set is ready. */
@@ -63,8 +65,8 @@ const toUpdateBody = (change: IssueEdit) => {
  * A local copy of an issue that the page or drawer changes: messages sent,
  * checklist edits, attached sources, and the changes applied from a source's
  * review. Starts over when another issue comes in (e.g. the drawer shows
- * another one). For a `live` issue (from the API) property edits are saved;
- * everything else stays local until the API has it.
+ * another one). For a `live` issue (from the API) property edits and messages
+ * are saved; everything else stays local until the API has it.
  */
 export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Issue, live = false) => {
   const { user } = useSession()
@@ -109,14 +111,41 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     return () => clearTimeout(timeout)
   }, [processing])
 
-  const send = ({ body, internal }: { body: string, internal: boolean }) =>
-    updateIssue((issue) => ({
-      ...issue,
-      conversation: [
-        ...issue.conversation,
-        { id: nextId(issue.conversation), at: new Date().toISOString(), kind: "message", author: actor, fromCustomer: false, internal, body },
-      ],
-    }))
+  /** Adds a message to the conversation, posted to the API for a live issue; resolves to whether it went. */
+  const send = async({ body, internal, mentionedUserIds, attachments }: OutgoingMessage) => {
+    const issue = state?.issue
+    if (!issue) {
+      return false
+    }
+    if (!live) {
+      updateIssue((current) => ({
+        ...current,
+        conversation: [
+          ...current.conversation,
+          { id: nextId(current.conversation), at: new Date().toISOString(), kind: "message", author: actor, fromCustomer: false, internal, body, attachments },
+        ],
+      }))
+      return true
+    }
+    try {
+      const { status, data } = await client.issues.postIssueMessage({
+        handler: { targetIssueId: issue.id },
+        issueId: issue.id,
+        body,
+        internal,
+        mentionedUserIds,
+        attachmentIds: attachments.map((attachment) => attachment.id),
+      })
+      if (status !== 200) {
+        return false
+      }
+      updateIssue((current) => ({ ...current, conversation: [...current.conversation, toMessageEntry(data, current.id)] }))
+      notifyIssuesChanged()
+      return true
+    } catch {
+      return false
+    }
+  }
 
   /** Changes the checklist by hand. Adding an item and saving its details are logged, one line each; ticking it off isn't. */
   const editChecklist = (change: ChecklistEdit) =>

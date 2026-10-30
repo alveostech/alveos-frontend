@@ -2341,6 +2341,15 @@
     "confirmMove": "{count, plural, one {# Problem verschieben und löschen} other {# Probleme verschieben und löschen}}",
     "confirmDelete": "Löschen"
   },
+  "mentionMenu": {
+    "label": "Personen zum Erwähnen"
+  },
+  "messageAttachments": {
+    "label": "Anhänge",
+    "download": "{name} herunterladen",
+    "remove": "{name} entfernen",
+    "downloadError": "Die Datei konnte nicht heruntergeladen werden. Versuch es noch einmal."
+  },
   "issueDetail": {
     "editError": "Die Änderung konnte nicht gespeichert werden. Das Problem zeigt wieder den gespeicherten Stand.",
     "visibility": {
@@ -2453,7 +2462,10 @@
       "notePlaceholder": "Schreib eine Notiz, die nur dein Team sieht …",
       "sendReply": "Antwort senden",
       "addNote": "Notiz hinzufügen",
-      "send": "Senden"
+      "send": "Senden",
+      "attach": "Dateien anhängen",
+      "sendError": "Die Nachricht konnte nicht gesendet werden. Versuch es noch einmal.",
+      "attachError": "Eine Datei konnte nicht angehängt werden. Prüf Typ und Größe (höchstens 25 MB)."
     },
     "properties": {
       "label": "Eigenschaften",
