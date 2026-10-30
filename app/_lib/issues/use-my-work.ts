@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 import client from "@/sdk/client"
 import { useIssuesVersion } from "./issue-events"
 import { groupMyWork, toDateKey, type MyWorkGroups } from "./my-work"
-import { MOCK_MY_CHECKLIST_ITEMS, MOCK_MY_SOURCES } from "./my-work-mock"
-import type { BoardIssue } from "./types"
+import { MOCK_MY_SOURCES } from "./my-work-mock"
+import type { BoardIssue, ChecklistItem } from "./types"
 import { toBoardIssue } from "./use-department-issues"
 
 // My work groups everything by due date, so it reads every page of the open assignments.
@@ -31,8 +31,38 @@ const loadMyIssues = async(): Promise<BoardIssue[] | null> => {
   }
 }
 
+/** The open checklist items the user owns, every page; `null` on an error. */
+const loadMyChecklistItems = async(): Promise<ChecklistItem[] | null> => {
+  const items: ChecklistItem[] = []
+  for (let page = 1; ; page++) {
+    const { status, data } = await client.issues.listMyChecklistItems({ page, nItems: PAGE_SIZE })
+    if (status !== 200) {
+      return null
+    }
+    items.push(...data.items.map((item) => ({ ...item, done: false })))
+    if (page >= data.pagination.totalPages) {
+      return items
+    }
+  }
+}
+
+/** Ticks one of the user's items off or back on; resolves to whether it was saved. */
+export const saveChecklistItemDone = async(item: ChecklistItem, done: boolean) => {
+  try {
+    const { status } = await client.issues.setIssueChecklistItemDone({
+      handler: { targetIssueId: item.issue.id },
+      issueId: item.issue.id,
+      itemId: item.id,
+      done,
+    })
+    return status === 200
+  } catch {
+    return false
+  }
+}
+
 /**
- * What is assigned to the current user, grouped for My work: issues from the API, loaded again
+ * What is assigned to the current user, grouped for My work: issues and checklist items from the API, loaded again
  * whenever issues change on the page (e.g. one closed from the drawer). Loaded on the client, so
  * "today" is the browser's day and the server render can't disagree with it.
  */
@@ -44,21 +74,21 @@ export const useMyWork = () => {
   useEffect(() => {
     let cancelled = false
 
-    void loadMyIssues()
-      .catch(() => null)
-      .then((issues) => {
+    void Promise.all([loadMyIssues(), loadMyChecklistItems()])
+      .catch(() => [null, null] as const)
+      .then(([issues, checklistItems]) => {
         if (cancelled) {
           return
         }
-        if (!issues) {
+        if (!issues || !checklistItems) {
           setError(true)
           return
         }
         const today = toDateKey(new Date())
         setError(false)
         setResult({
-          // TODO: checklist items (phase 4) and sources to review, once the API has them
-          groups: groupMyWork({ issues, checklistItems: MOCK_MY_CHECKLIST_ITEMS, sources: MOCK_MY_SOURCES }, today),
+          // TODO: sources to review, once the API has them
+          groups: groupMyWork({ issues, checklistItems, sources: MOCK_MY_SOURCES }, today),
           today,
         })
       })

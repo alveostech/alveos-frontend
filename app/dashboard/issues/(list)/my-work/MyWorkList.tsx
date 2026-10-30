@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import { Callout } from "@/app/_components/callout/Callout"
 import { GroupedList, type GroupedListGroup } from "@/app/_components/grouped-list/GroupedList"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { ChecklistItemRow } from "@/app/_components/work-item-row/ChecklistItemRow"
@@ -11,15 +12,17 @@ import { WorkItemMeta } from "@/app/_components/work-item-row/WorkItemRow"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { fromDateKey, type MyWorkItem } from "@/app/_lib/issues/my-work"
-import { useMyWork } from "@/app/_lib/issues/use-my-work"
+import type { ChecklistItem } from "@/app/_lib/issues/types"
+import { saveChecklistItemDone, useMyWork } from "@/app/_lib/issues/use-my-work"
 
 export const MyWorkList = () => {
   const t = useTranslations("issues.myWork")
   const format = useFormatter()
   const { groups, today, loading, error } = useMyWork()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  // Ticked locally only, until checklist items can be saved.
+  // A ticked item stays on the list, struck through, until the next load: a misclick can be undone.
   const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())
+  const [saveFailed, setSaveFailed] = useState(false)
   const { openIssue } = useIssueDrawerQueryState()
 
   if (error) {
@@ -30,7 +33,7 @@ export const MyWorkList = () => {
     return showLoadingSkeleton ? <Skeleton count={6} /> : null
   }
 
-  const toggleChecked = (id: number, checked: boolean) =>
+  const showChecked = (id: number, checked: boolean) =>
     setCheckedIds((current) => {
       const next = new Set(current)
       if (checked) {
@@ -40,6 +43,15 @@ export const MyWorkList = () => {
       }
       return next
     })
+
+  const toggleChecked = async(item: ChecklistItem, checked: boolean) => {
+    setSaveFailed(false)
+    showChecked(item.id, checked)
+    if (!(await saveChecklistItemDone(item, checked))) {
+      showChecked(item.id, !checked)
+      setSaveFailed(true)
+    }
+  }
 
   // Today's rows need no due date: the group says it.
   const dueMeta = (due: string | null, overdue: boolean) =>
@@ -69,7 +81,7 @@ export const MyWorkList = () => {
               <ChecklistItemRow
                 item={entry.item}
                 checked={checkedIds.has(entry.item.id)}
-                onCheckedChange={(checked) => toggleChecked(entry.item.id, checked)}
+                onCheckedChange={(checked) => void toggleChecked(entry.item, checked)}
                 extraMeta={dueMeta(entry.item.due, overdue)}
                 onOpen={() => openIssue(entry.item.issue.id)}
               />
@@ -78,28 +90,31 @@ export const MyWorkList = () => {
     )
 
   return (
-    <GroupedList
-      label={t("label")}
-      emptyMessage={t("empty")}
-      groups={[
-        {
-          id: "sources",
-          title: t("groups.sources"),
-          rows: groups.sources.map((source) => ({
-            id: `source-${source.id}`,
-            content: (
-              <SourceRow
-                source={source}
-                onReview={() => openIssue(source.issue.id, source.id)}
-                onOpen={() => openIssue(source.issue.id)}
-              />
-            ),
-          })),
-        },
-        { id: "overdue", title: t("groups.overdue"), tone: "danger", rows: toRows(groups.overdue, true) },
-        { id: "today", title: t("groups.today"), rows: toRows(groups.today) },
-        { id: "upcoming", title: t("groups.upcoming"), rows: toRows(groups.upcoming) },
-      ]}
-    />
+    <>
+      {saveFailed && <Callout tone="warning">{t("saveError")}</Callout>}
+      <GroupedList
+        label={t("label")}
+        emptyMessage={t("empty")}
+        groups={[
+          {
+            id: "sources",
+            title: t("groups.sources"),
+            rows: groups.sources.map((source) => ({
+              id: `source-${source.id}`,
+              content: (
+                <SourceRow
+                  source={source}
+                  onReview={() => openIssue(source.issue.id, source.id)}
+                  onOpen={() => openIssue(source.issue.id)}
+                />
+              ),
+            })),
+          },
+          { id: "overdue", title: t("groups.overdue"), tone: "danger", rows: toRows(groups.overdue, true) },
+          { id: "today", title: t("groups.today"), rows: toRows(groups.today) },
+          { id: "upcoming", title: t("groups.upcoming"), rows: toRows(groups.upcoming) },
+        ]}
+      />
+    </>
   )
 }

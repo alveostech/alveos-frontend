@@ -64,6 +64,7 @@
     },
     "myWork": {
       "loadError": "Deine Arbeit konnte nicht geladen werden. Versuch es noch einmal.",
+      "saveError": "Die Änderung konnte nicht gespeichert werden. Versuch es noch einmal.",
       "label": "Meine Arbeit",
       "empty": "Dir ist nichts zugewiesen.",
       "due": "Fällig {relative}",
@@ -1798,7 +1799,7 @@
     "checklistItem": "Checklistenpunkt",
     "markDone": "„{text}“ als erledigt markieren",
     "inIssue": "in: {title}",
-    "reminder": "Erinnerung {time}",
+    "reminderOn": "Erinnerung aktiv",
     "proposedChanges": "{count, plural, one {# vorgeschlagene Änderung} other {# vorgeschlagene Änderungen}}",
     "onIssue": "zu: {title}",
     "review": "Prüfen",

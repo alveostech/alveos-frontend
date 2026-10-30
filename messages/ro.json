@@ -64,6 +64,7 @@
     },
     "myWork": {
       "loadError": "Munca ta nu a putut fi încărcată. Încearcă din nou.",
+      "saveError": "Nu am putut salva modificarea. Încearcă din nou.",
       "label": "Munca mea",
       "empty": "Nu ai nimic asignat.",
       "due": "Termen {relative}",
@@ -1798,7 +1799,7 @@
     "checklistItem": "Element de checklist",
     "markDone": "Marchează „{text}” ca făcut",
     "inIssue": "în: {title}",
-    "reminder": "Memento {time}",
+    "reminderOn": "Memento activ",
     "proposedChanges": "{count, plural, one {# modificare propusă} few {# modificări propuse} other {# de modificări propuse}}",
     "onIssue": "pe: {title}",
     "review": "Revizuiește",

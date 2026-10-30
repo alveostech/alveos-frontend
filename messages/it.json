@@ -64,6 +64,7 @@
     },
     "myWork": {
       "loadError": "Non è stato possibile caricare il tuo lavoro. Riprova.",
+      "saveError": "Non è stato possibile salvare la modifica. Riprova.",
       "label": "Il mio lavoro",
       "empty": "Niente assegnato a te.",
       "due": "Scadenza {relative}",
@@ -1798,7 +1799,7 @@
     "checklistItem": "Voce di checklist",
     "markDone": "Segna “{text}” come fatto",
     "inIssue": "in: {title}",
-    "reminder": "Promemoria {time}",
+    "reminderOn": "Promemoria attivo",
     "proposedChanges": "{count, plural, one {# modifica proposta} other {# modifiche proposte}}",
     "onIssue": "su: {title}",
     "review": "Rivedi",

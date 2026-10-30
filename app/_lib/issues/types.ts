@@ -72,8 +72,8 @@ export type ChecklistItem = {
   done: boolean
   /** Local calendar date, YYYY-MM-DD. */
   due: string | null
-  /** ISO date-time of the reminder email. */
-  reminderAt: string | null
+  /** An email reminder is set for the due date. */
+  reminder: boolean
   issue: IssueRef
 }
 

@@ -64,6 +64,7 @@
     },
     "myWork": {
       "loadError": "Couldn’t load your work. Try again.",
+      "saveError": "Couldn’t save that change. Try again.",
       "label": "My work",
       "empty": "Nothing assigned to you.",
       "due": "Due {relative}",
@@ -1798,7 +1799,7 @@
     "checklistItem": "Checklist item",
     "markDone": "Mark “{text}” as done",
     "inIssue": "in: {title}",
-    "reminder": "Reminder {time}",
+    "reminderOn": "Reminder on",
     "proposedChanges": "{count, plural, one {# proposed change} other {# proposed changes}}",
     "onIssue": "on: {title}",
     "review": "Review",

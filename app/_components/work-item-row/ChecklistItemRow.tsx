@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { useFormatter, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
 import type { ChecklistItem } from "@/app/_lib/issues/types"
@@ -18,7 +18,6 @@ type ChecklistItemRowProps = {
 /** A checklist item in a work list, with the issue it belongs to and its reminder. */
 export const ChecklistItemRow = ({ item, checked, onCheckedChange, extraMeta, onOpen }: ChecklistItemRowProps) => {
   const t = useTranslations("workItemRow")
-  const format = useFormatter()
   return (
     <WorkItemRow
       leading={
@@ -35,13 +34,7 @@ export const ChecklistItemRow = ({ item, checked, onCheckedChange, extraMeta, on
       meta={
         <>
           <WorkItemMeta>{t("inIssue", { title: item.issue.title })}</WorkItemMeta>
-          {item.reminderAt && (
-            <WorkItemMeta>
-              {t("reminder", {
-                time: format.dateTime(new Date(item.reminderAt), { hour: "numeric", minute: "2-digit" }),
-              })}
-            </WorkItemMeta>
-          )}
+          {item.reminder && <WorkItemMeta>{t("reminderOn")}</WorkItemMeta>}
           {extraMeta}
         </>
       }
