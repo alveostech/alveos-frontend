@@ -1967,7 +1967,8 @@
     "leadIs": "Departament coordonator: {department}",
     "searchPlaceholder": "Caută proiecte",
     "empty": "Încă nu faci parte din niciun proiect.",
-    "noResults": "Niciun proiect nu corespunde căutării."
+    "noResults": "Niciun proiect nu corespunde căutării.",
+    "loadError": "Nu am putut încărca proiectele. Încearcă din nou."
   },
   "departments": {
     "title": "Departamente",
@@ -2021,7 +2022,8 @@
     "visibility": "Issue-urile din acest proiect sunt vizibile pentru adminii departamentelor și adminii organizației.",
     "startsEmpty": "Pornește gol · mută issue-uri aici sau creează-le din proiect",
     "cancel": "Anulează",
-    "create": "Creează proiectul"
+    "create": "Creează proiectul",
+    "saveError": "Nu am putut crea proiectul. Încearcă din nou."
   },
   "newIssueModal": {
     "title": "Problemă nouă",
@@ -2133,7 +2135,8 @@
         "body": "Rămâne în departamentul său și păstrează issue-urile atribuite. Îl poți adăuga din nou oricând.",
         "confirm": "Elimină"
       },
-      "noneLate": "Niciunul întârziat"
+      "noneLate": "Niciunul întârziat",
+      "loadError": "Nu am putut încărca membrii. Încearcă din nou."
     },
     "about": {
       "title": "Despre",
@@ -2336,7 +2339,8 @@
           "confirm": "Marchează ca finalizat"
         }
       }
-    }
+    },
+    "saveError": "Nu am putut salva modificările. Încearcă din nou."
   },
   "issueLayoutSwitch": {
     "label": "Aspect",

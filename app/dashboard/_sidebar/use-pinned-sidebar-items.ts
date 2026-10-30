@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
 import { ALL_ISSUES_VIEW } from "@/app/_hooks/use-issues-view-query-state"
-import { findMockProject } from "@/app/_lib/issues/projects-mock"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
 import { departmentPinScope, usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import { ISSUES_TABS } from "../issues/(list)/_tabs/tab-items"
@@ -28,6 +28,7 @@ export const usePinnedSidebarItems = () => {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const { pinnedIn } = usePinnedViews()
+  const { projects: myProjects } = useProjects("mine")
 
   const issues = (): SidebarSubItem[] =>
     pinnedIn("issues").flatMap((viewId) => {
@@ -61,7 +62,7 @@ export const usePinnedSidebarItems = () => {
 
   const projects = (): SidebarSubItem[] =>
     pinnedIn("projects").flatMap((projectId) => {
-      const found = findMockProject(Number(projectId))
+      const found = myProjects?.find((project) => project.id === Number(projectId))
       if (!found) {
         return []
       }

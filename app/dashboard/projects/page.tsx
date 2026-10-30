@@ -13,7 +13,9 @@ import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
 import { useOrganizationPeople } from "@/app/_hooks/use-organization-people"
-import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
+import { useDebouncedValue } from "@/app/_hooks/use-debounced-value"
+import { useOpenableDepartments } from "@/app/_hooks/use-my-departments"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import { usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import { useSession } from "@/app/_providers/session-provider"
 
@@ -28,14 +30,15 @@ const ProjectsPage = () => {
   const organizationId = activeOrganizationId ?? 0
   const { departments } = useOrganizationDepartments(activeOrganizationId !== null, organizationId)
   const { people } = useOrganizationPeople(activeOrganizationId !== null, organizationId)
-  // Toolbar — UI only for now, not applied to the list (see the KB's table guide).
+  // The scope switch and the lead chip are UI only for now (see the KB's table guide).
   const [scope, setScope] = useState<ProjectsScope>("mine")
   const [search, setSearch] = useState("")
-
+  const debouncedSearch = useDebouncedValue(search)
   // Only the projects the user is in (as admin or member); the organization's tab lists them all.
-  const myProjects = MOCK_PROJECTS.filter((project) => project.myRole !== null)
-  const query = search.trim().toLocaleLowerCase()
-  const visible = myProjects.filter((project) => project.name.toLocaleLowerCase().includes(query))
+  const { projects, error, reload } = useProjects("mine", { search: debouncedSearch })
+  // Department admins lead projects from their own departments; org admins from any.
+  const leadable = useOpenableDepartments()
+  const leadOptions = (departments ?? []).filter(({ id }) => leadable?.some((department) => department.id === id))
 
   return (
     // Sized and laid out like a project's own title (icon, then name), which takes this spot when one is open.
@@ -70,24 +73,26 @@ const ProjectsPage = () => {
           ]}
         />
         <FilterChip id="projects-filter-lead" label={t("leadAny")} items={[]} />
-        <Button
-          size="sm"
-          icon={Plus}
-          loading={departments === null || people === null}
-          onClick={() => setNewProjectOpen(true)}
-          className="ml-auto"
-        >
-          {t("newProject")}
-        </Button>
+        {(leadable === null || leadable.length > 0) && (
+          <Button
+            size="sm"
+            icon={Plus}
+            loading={departments === null || people === null || leadable === null}
+            onClick={() => setNewProjectOpen(true)}
+            className="ml-auto"
+          >
+            {t("newProject")}
+          </Button>
+        )}
       </div>
 
-      {visible.length === 0 ? (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          {myProjects.length === 0 ? t("empty") : t("noResults")}
-        </p>
+      {error ? (
+        <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+      ) : !projects ? null : projects.length === 0 ? (
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{debouncedSearch.trim() ? t("noResults") : t("empty")}</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((project) => {
+          {projects.map((project) => {
             const id = String(project.id)
             return (
               <li key={project.id}>
@@ -112,9 +117,10 @@ const ProjectsPage = () => {
       <ProjectCreateModal
         open={newProjectOpen}
         onClose={() => setNewProjectOpen(false)}
-        departments={departments ?? []}
+        departments={leadOptions}
         people={people ?? []}
         currentUserId={user?.id ?? null}
+        onCreated={reload}
       />
     </DashboardPage>
   )

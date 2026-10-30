@@ -1,6 +1,6 @@
 "use client"
 
-import { use, useState } from "react"
+import { use, type ReactNode } from "react"
 import { notFound, usePathname } from "next/navigation"
 import { Archive, ArchiveRestore, CircleDot, Folder, LayoutGrid, Settings, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -16,26 +16,39 @@ import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButto
 import { ShareButton } from "@/app/_components/share-button/ShareButton"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
 import { DEPARTMENT_STATUSES } from "@/app/_lib/issues/mock-config"
-import { findMockProject } from "@/app/_lib/issues/projects-mock"
-import { ISSUE_STATUS_KINDS } from "@/app/_lib/issues/types"
+import { saveProject, toProjectSummary, type ProjectChanges } from "@/app/_lib/issues/projects-api"
+import { ISSUE_STATUS_KINDS, type ProjectSummary } from "@/app/_lib/issues/types"
+import { useCanManageProject, useProjectDetail } from "@/app/_lib/issues/use-projects"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { usePinnedViews } from "@/app/_providers/pinned-views-provider"
+import type { ProjectSummarySchema } from "@/sdk/api"
 import { ProjectProvider } from "./project-context"
 
-// Reads the mock projects until the API has them.
-const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[projectId]">) => {
+type LoadedProjectLayoutProps = {
+  project: ProjectSummary
+  setProject: (project: ProjectSummary) => void
+  children: ReactNode
+}
+
+const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLayoutProps) => {
   const t = useTranslations("project")
   const tProjects = useTranslations("projects")
   const tStatusKind = useTranslations("statusKind")
-  const { projectId } = use(params)
   const { isPinned, togglePin } = usePinnedViews()
   const pathname = usePathname()
   const [{ layout: issuesLayout }] = useProjectIssuesQueryState()
-  // Kept in state so saved settings show at once; lost on reload until the API has projects.
-  const [project, setProject] = useState(() => findMockProject(Number(projectId)))
+  const canManage = useCanManageProject(project)
 
-  if (!project) {
-    notFound()
+  // The parts the API doesn't have yet (e.g. access settings) stay as they are on the page.
+  const showSaved = (saved: ProjectSummarySchema) =>
+    setProject({ ...toProjectSummary(saved), access: project.access, knowledge: project.knowledge })
+
+  const saveChanges = async(changes: ProjectChanges) => {
+    const saved = await saveProject(project.id, changes)
+    if (saved) {
+      showSaved(saved)
+    }
+    return saved !== null
   }
 
   const baseHref = `/dashboard/projects/${project.id}`
@@ -57,8 +70,8 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
           <span className="flex items-center gap-2.5 text-xl">
             <Folder aria-hidden className="size-5 shrink-0" />
             {project.name}
-            {project.status === "completed" && <StatusKindBadge kind="DONE" />}
-            {project.status === "archived" && <Chip>{t("archived")}</Chip>}
+            {project.status === "COMPLETED" && <StatusKindBadge kind="DONE" />}
+            {project.status === "ARCHIVED" && <Chip>{t("archived")}</Chip>}
           </span>
         }
         // The issues board scrolls inside its columns, so that tab fills the viewport.
@@ -96,17 +109,17 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
               { href: baseHref, label: t("tabs.overview"), icon: LayoutGrid, exact: true },
               { href: `${baseHref}/issues`, label: t("tabs.issues"), icon: CircleDot, count: issueCount },
               { href: `${baseHref}/members`, label: t("tabs.members"), icon: Users, count: project.members.length },
-              { href: `${baseHref}/settings`, label: t("tabs.settings"), icon: Settings, badge: t("adminBadge") },
+              ...(canManage ? [{ href: `${baseHref}/settings`, label: t("tabs.settings"), icon: Settings, badge: t("adminBadge") }] : []),
             ]}
           />
         }
       >
-        {project.status === "archived" && (
+        {project.status === "ARCHIVED" && (
           <div className="mb-4">
             <Banner
               icon={Archive}
               action={
-                <Button variant="secondary" size="sm" icon={ArchiveRestore} onClick={() => setProject({ ...project, status: "active" })}>
+                <Button variant="secondary" size="sm" icon={ArchiveRestore} disabled={!canManage} onClick={() => void saveChanges({ status: "ACTIVE" })}>
                   {t("restore")}
                 </Button>
               }
@@ -115,10 +128,21 @@ const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[p
             </Banner>
           </div>
         )}
-        <ProjectProvider value={{ project, updateProject: setProject }}>{children}</ProjectProvider>
+        <ProjectProvider value={{ project, canManage, updateProject: setProject, saveChanges, showSaved }}>{children}</ProjectProvider>
       </DashboardPage>
     </IssueFiltersProvider>
   )
+}
+
+// Loads the project; a project the user can't reach is a 404, like one that doesn't exist.
+const ProjectLayout = ({ children, params }: LayoutProps<"/dashboard/projects/[projectId]">) => {
+  const { projectId } = use(params)
+  const { project, notFound: missing, setProject } = useProjectDetail(Number(projectId))
+
+  if (missing) {
+    notFound()
+  }
+  return project ? <LoadedProjectLayout project={project} setProject={setProject}>{children}</LoadedProjectLayout> : null
 }
 
 export default ProjectLayout

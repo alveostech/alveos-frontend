@@ -1967,7 +1967,8 @@
     "leadIs": "Reparto guida: {department}",
     "searchPlaceholder": "Cerca progetti",
     "empty": "Non fai ancora parte di nessun progetto.",
-    "noResults": "Nessun progetto corrisponde alla ricerca."
+    "noResults": "Nessun progetto corrisponde alla ricerca.",
+    "loadError": "Non è stato possibile caricare i progetti. Riprova."
   },
   "departments": {
     "title": "Reparti",
@@ -2021,7 +2022,8 @@
     "visibility": "Le issue di questo progetto sono visibili agli admin dei reparti e agli admin dell'organizzazione.",
     "startsEmpty": "Parte vuoto · sposta le issue qui o creale dal progetto",
     "cancel": "Annulla",
-    "create": "Crea progetto"
+    "create": "Crea progetto",
+    "saveError": "Non è stato possibile creare il progetto. Riprova."
   },
   "newIssueModal": {
     "title": "Nuova segnalazione",
@@ -2133,7 +2135,8 @@
         "body": "Resta nel suo dipartimento e mantiene le issue assegnate. Puoi riaggiungerlo in qualsiasi momento.",
         "confirm": "Rimuovi"
       },
-      "noneLate": "Nessuna in ritardo"
+      "noneLate": "Nessuna in ritardo",
+      "loadError": "Non è stato possibile caricare i membri. Riprova."
     },
     "about": {
       "title": "Informazioni",
@@ -2336,7 +2339,8 @@
           "confirm": "Segna come completato"
         }
       }
-    }
+    },
+    "saveError": "Non è stato possibile salvare le modifiche. Riprova."
   },
   "issueLayoutSwitch": {
     "label": "Layout",

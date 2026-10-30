@@ -1967,7 +1967,8 @@
     "leadIs": "Lead department: {department}",
     "searchPlaceholder": "Search projects",
     "empty": "You are not in any project yet.",
-    "noResults": "No projects match your search."
+    "noResults": "No projects match your search.",
+    "loadError": "Couldn’t load the projects. Try again."
   },
   "departments": {
     "title": "Departments",
@@ -2021,7 +2022,8 @@
     "visibility": "Issues in this project are visible to department admins and org admins.",
     "startsEmpty": "Starts empty · move issues in or create them from the project",
     "cancel": "Cancel",
-    "create": "Create project"
+    "create": "Create project",
+    "saveError": "Couldn’t create the project. Try again."
   },
   "newIssueModal": {
     "title": "New issue",
@@ -2133,7 +2135,8 @@
         "body": "They stay in their department and keep the issues assigned to them. You can add them back at any time.",
         "confirm": "Remove"
       },
-      "noneLate": "None late"
+      "noneLate": "None late",
+      "loadError": "Couldn’t load the members. Try again."
     },
     "about": {
       "title": "About",
@@ -2336,7 +2339,8 @@
           "confirm": "Mark as completed"
         }
       }
-    }
+    },
+    "saveError": "Couldn’t save your changes. Try again."
   },
   "issueLayoutSwitch": {
     "label": "Layout",

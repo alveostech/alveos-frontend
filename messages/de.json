@@ -1967,7 +1967,8 @@
     "leadIs": "Leitende Abteilung: {department}",
     "searchPlaceholder": "Projekte suchen",
     "empty": "Du bist noch in keinem Projekt.",
-    "noResults": "Kein Projekt passt zu deiner Suche."
+    "noResults": "Kein Projekt passt zu deiner Suche.",
+    "loadError": "Die Projekte konnten nicht geladen werden. Versuch es noch einmal."
   },
   "departments": {
     "title": "Abteilungen",
@@ -2021,7 +2022,8 @@
     "visibility": "Issues in diesem Projekt sind für Abteilungs-Admins und Organisations-Admins sichtbar.",
     "startsEmpty": "Startet leer · Issues verschieben oder im Projekt erstellen",
     "cancel": "Abbrechen",
-    "create": "Projekt erstellen"
+    "create": "Projekt erstellen",
+    "saveError": "Das Projekt konnte nicht erstellt werden. Versuch es noch einmal."
   },
   "newIssueModal": {
     "title": "Neues Problem",
@@ -2133,7 +2135,8 @@
         "body": "Die Person bleibt in ihrer Abteilung und behält die ihr zugewiesenen Issues. Du kannst sie jederzeit wieder hinzufügen.",
         "confirm": "Entfernen"
       },
-      "noneLate": "Keine verspätet"
+      "noneLate": "Keine verspätet",
+      "loadError": "Die Mitglieder konnten nicht geladen werden. Versuch es noch einmal."
     },
     "about": {
       "title": "Über",
@@ -2336,7 +2339,8 @@
           "confirm": "Als abgeschlossen markieren"
         }
       }
-    }
+    },
+    "saveError": "Deine Änderungen konnten nicht gespeichert werden. Versuch es noch einmal."
   },
   "issueLayoutSwitch": {
     "label": "Layout",
