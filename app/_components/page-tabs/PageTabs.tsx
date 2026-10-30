@@ -1,8 +1,9 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Shield, type LucideIcon } from "lucide-react"
 import { useFormatter } from "next-intl"
 
 type PageTabCountTone = "default" | "warning"
@@ -13,8 +14,13 @@ export type PageTabItem = {
   count?: number
   /** `warning` draws the count as an orange badge, for a tab that needs attention (e.g. triage). */
   countTone?: PageTabCountTone
-  /** A small outlined tag after the label, e.g. "Admin" on a tab only admins can use. */
+  /**
+   * A small pill raised after the label, e.g. "Admin" on a tab only admins can use.
+   * The pill variant shows a blue shield instead, with the text as its tooltip and accessible name.
+   */
   badge?: string
+  /** Before the label; pill variant only. */
+  icon?: LucideIcon
   /** Active only on `href` itself — for a tab whose href is the parent of the others (e.g. an overview). */
   exact?: boolean
   /** A small control after the label, inside the tab's underline but outside its link — e.g. a `PinButton`. */
@@ -27,22 +33,33 @@ const COUNT_CLASSES: Record<PageTabCountTone, string> = {
     "rounded-full bg-orange-50 px-1.5 text-[11px] font-medium text-orange-800 tabular-nums dark:bg-orange-500/15 dark:text-orange-300",
 }
 
+type PageTabsVariant = "underline" | "pill"
+
 type PageTabsProps = {
   items: PageTabItem[]
   /** Labels the nav for screen readers, e.g. "Issue views". */
   label: string
-  /** Controls on the right of the tabs, e.g. a tab's layout switch. */
+  /** Controls on the right of the tabs, e.g. a tab's layout switch. Underline variant only. */
   trailing?: ReactNode
+  /**
+   * `underline` sits under the title (`DashboardPage`'s `headerBottom`); `pill` is an outlined track
+   * with the active tab filled in, h-8 tall to fit next to the title (`titleAside`).
+   */
+  variant?: PageTabsVariant
   className?: string
 }
 
 /**
- * Route-based tabs for a page header (`DashboardPage`'s `headerBottom`): each
- * tab is a link, active when the current path is its href or below it.
+ * Route-based tabs for a page header: each tab is a link, active when the
+ * current path is its href or below it.
  */
-export const PageTabs = ({ items, label, trailing, className }: PageTabsProps) => {
+export const PageTabs = ({ items, label, trailing, variant = "underline", className }: PageTabsProps) => {
   const pathname = usePathname()
   const format = useFormatter()
+
+  if (variant === "pill") {
+    return <PillTabs items={items} label={label} className={className} />
+  }
 
   const nav = (
     <nav aria-label={label} className={`flex gap-1 overflow-x-auto ${trailing ? "min-w-0" : `mt-4 -mb-px ${className ?? ""}`}`}>
@@ -66,13 +83,14 @@ export const PageTabs = ({ items, label, trailing, className }: PageTabsProps) =
               }`}
             >
               {item.label}
-              {item.count !== undefined && (
-                <span className={COUNT_CLASSES[item.countTone ?? "default"]}>{format.number(item.count)}</span>
-              )}
+              {/* Raised next to the label like an exponent, as on the department's tabs. */}
               {item.badge && (
-                <span className="rounded border border-black/10 px-1.5 text-[10.5px] font-normal text-zinc-500 dark:border-white/15 dark:text-zinc-400">
+                <span className="-ml-1 -translate-y-1.5 self-start rounded-full bg-blue-50 px-1.5 text-[10px] leading-4 font-medium text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">
                   {item.badge}
                 </span>
+              )}
+              {item.count !== undefined && (
+                <span className={COUNT_CLASSES[item.countTone ?? "default"]}>{format.number(item.count)}</span>
               )}
             </Link>
             {item.action}
@@ -91,5 +109,92 @@ export const PageTabs = ({ items, label, trailing, className }: PageTabsProps) =
       {nav}
       <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">{trailing}</div>
     </div>
+  )
+}
+
+type Highlight = { left: number, width: number }
+
+/**
+ * The pill variant: one highlight behind the active tab that slides to the next one, since the
+ * layout (and this nav) stays mounted while its tabs change. Instant under reduced motion.
+ */
+const PillTabs = ({ items, label, className }: Pick<PageTabsProps, "items" | "label" | "className">) => {
+  const pathname = usePathname()
+  const format = useFormatter()
+  const links = useRef<(HTMLAnchorElement | null)[]>([])
+  const [highlight, setHighlight] = useState<Highlight | null>(null)
+  // Off for the first placement, so the highlight appears in place instead of sliding in from the left.
+  const [animated, setAnimated] = useState(false)
+  const activeIndex = items.findIndex(
+    (item) => pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`)),
+  )
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const link = links.current[activeIndex]
+      setHighlight(link ? { left: link.offsetLeft, width: link.offsetWidth } : null)
+    }
+    place()
+    window.addEventListener("resize", place)
+    return () => window.removeEventListener("resize", place)
+  }, [activeIndex, items])
+
+  useEffect(() => {
+    if (highlight && !animated) {
+      const frame = requestAnimationFrame(() => setAnimated(true))
+      return () => cancelAnimationFrame(frame)
+    }
+  }, [highlight, animated])
+
+  return (
+    <nav
+      aria-label={label}
+      className={`relative inline-flex max-w-full gap-1 overflow-x-auto rounded-lg border border-black/8 bg-black/[.02] p-0.5 dark:border-white/10 dark:bg-white/[.03] ${className ?? ""}`}
+    >
+      {highlight && (
+        <span
+          aria-hidden
+          style={{ transform: `translateX(${highlight.left}px)`, width: highlight.width }}
+          className={`absolute top-0.5 bottom-0.5 left-0 rounded-md border border-black/8 bg-black/5 dark:border-white/10 dark:bg-white/10 ${
+            animated
+              ? "transition-[transform,width] duration-[500ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none"
+              : ""
+          }`}
+        />
+      )}
+      {items.map((item, index) => {
+        const active = index === activeIndex
+        const Icon = item.icon
+        return (
+          <Link
+            key={item.href}
+            ref={(element) => {
+              links.current[index] = element
+            }}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={`relative flex h-[26px] shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm whitespace-nowrap transition-colors duration-[500ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+              active
+                ? "font-semibold text-black dark:text-zinc-50"
+                : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+            }`}
+          >
+            {Icon && <Icon aria-hidden className="size-3.5 shrink-0" />}
+            {item.label}
+            {item.count !== undefined && (
+              <span className="rounded-md bg-black/5 px-1.5 text-xs leading-[18px] font-normal tabular-nums dark:bg-white/10">
+                {format.number(item.count)}
+              </span>
+            )}
+            {item.badge && (
+              <span title={item.badge} className="text-blue-600 dark:text-blue-400">
+                <Shield aria-hidden className="size-3.5" />
+                <span className="sr-only">{item.badge}</span>
+              </span>
+            )}
+          </Link>
+        )
+      })}
+    </nav>
   )
 }

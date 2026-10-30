@@ -8,6 +8,8 @@ type DashboardPageProps = {
   /** Keeps the title for screen readers only, e.g. when a title-sized crumb already names the page. */
   hideTitle?: boolean
   breadcrumbItems?: BreadcrumbItem[]
+  /** Renders right after the title, on its row — e.g. pill tabs. At most h-8, like the header controls. */
+  titleAside?: ReactNode
   /** Renders between the title and the actions, centred in the leftover header space — e.g. a global SearchBar. */
   headerCenter?: ReactNode
   headerActions?: ReactNode
@@ -23,6 +25,7 @@ export const DashboardPage = ({
   breadcrumbLeadAsTitle = false,
   hideTitle = false,
   breadcrumbItems,
+  titleAside,
   headerCenter,
   headerActions,
   headerBottom,
@@ -44,6 +47,7 @@ export const DashboardPage = ({
           <h1 className={hideTitle ? "sr-only" : "text-base font-semibold tracking-tight text-black dark:text-zinc-50"}>
             {title}
           </h1>
+          {titleAside && <div className="flex min-w-0 items-center">{titleAside}</div>}
           {headerCenter && (
             <div className="flex flex-1 justify-center">
               <div className="w-full max-w-2xl">{headerCenter}</div>

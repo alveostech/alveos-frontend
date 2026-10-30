@@ -1958,7 +1958,9 @@
     },
     "leadAny": "Departament coordonator: oricare",
     "leadIs": "Departament coordonator: {department}",
-    "searchPlaceholder": "Caută proiecte"
+    "searchPlaceholder": "Caută proiecte",
+    "empty": "Încă nu faci parte din niciun proiect.",
+    "noResults": "Niciun proiect nu corespunde căutării."
   },
   "departments": {
     "title": "Departamente",

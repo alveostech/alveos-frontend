@@ -1958,7 +1958,9 @@
     },
     "leadAny": "Leitende Abteilung: alle",
     "leadIs": "Leitende Abteilung: {department}",
-    "searchPlaceholder": "Projekte suchen"
+    "searchPlaceholder": "Projekte suchen",
+    "empty": "Du bist noch in keinem Projekt.",
+    "noResults": "Kein Projekt passt zu deiner Suche."
   },
   "departments": {
     "title": "Abteilungen",
