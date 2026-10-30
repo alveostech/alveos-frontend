@@ -6,8 +6,8 @@
     }
   },
   "sidebar": {
-    "expand": "Expand sidebar",
-    "collapse": "Collapse sidebar",
+    "pin": "Pin the sidebar open",
+    "unpin": "Unpin the sidebar",
     "yourDepartments": "Your departments",
     "nav": {
       "home": "Home",
@@ -33,7 +33,92 @@
   },
   "home": {
     "searchPlaceholder": "Search tickets, customers, contracts, articles…",
-    "titleFallback": "Dashboard"
+    "titleFallback": "Dashboard",
+    "greeting": {
+      "title": "Good morning, {name}",
+      "subtitle": "{date} · {team}",
+      "calendar": "Calendar",
+      "notifications": "{count, plural, =0 {Notifications} one {Notifications, # unread} other {Notifications, # unread}}"
+    },
+    "card": {
+      "expand": "Expand",
+      "open": "Open",
+      "history": "History"
+    },
+    "tags": {
+      "review": "Review",
+      "send": "Send",
+      "breached": "Breached",
+      "dueIn": "{minutes} min"
+    },
+    "assistant": {
+      "title": "Alveos assistant",
+      "chips": {
+        "calls": "{count, plural, one {# call read} other {# calls read}}",
+        "emails": "{count, plural, one {# email read} other {# emails read}}",
+        "articles": "{count, plural, one {# article known} other {# articles known}}",
+        "tools": "{count, plural, one {# tool connected} other {# tools connected}}"
+      },
+      "summary": "Since last night I read <strong>{calls, plural, one {# call} other {# calls}} and {emails, plural, one {# email} other {# emails}}</strong>. {needs, plural, one {One thing needs} other {# things need}} you before {time}.",
+      "tryAsking": "Try asking",
+      "suggestions": {
+        "slaBreach": "Who is about to breach the SLA",
+        "errorTrend": "Why are E07 errors increasing",
+        "articleFromIssues": "Write an article from closed issues"
+      },
+      "reviewAll": "Review all with Alveos",
+      "upload": "Upload a file"
+    },
+    "openedVsSolved": {
+      "title": "Opened vs solved",
+      "period": "Last {days} days",
+      "legendOpened": "opened",
+      "legendSolved": "solved",
+      "opened": "Opened",
+      "solved": "Solved",
+      "chartLabel": "Issues opened and solved per day over the last {days} days: {opened} opened, {solved} solved",
+      "autoDraft": "Draft replies automatically",
+      "autoDraftHint": "Alveos writes, you send"
+    },
+    "openIssues": {
+      "title": "Open issues",
+      "open": "open",
+      "sinceYesterday": "Since yesterday",
+      "delta": "+{count}",
+      "sameCause": "· {count, plural, one {# is} other {# are}} the same {cause}"
+    },
+    "firstReplies": {
+      "title": "First replies on time",
+      "repliesThisWeek": "{count, plural, one {# reply} other {# replies}} this week",
+      "onTime": "{onTime} of {total} on time",
+      "atRisk": "At risk now",
+      "draftReady": "draft ready"
+    },
+    "requestSources": {
+      "title": "Where requests come from",
+      "channels": {
+        "form": "Public form",
+        "email": "Email",
+        "calls": "Calls"
+      },
+      "uploadedRecordings": "uploaded recordings",
+      "thisWeek": "this week",
+      "live": "Live",
+      "manual": "Manual"
+    },
+    "weeklyProposals": {
+      "title": "Alveos this week",
+      "proposals": "{count, plural, one {# proposal} other {# proposals}}",
+      "fromSources": "from {count, plural, one {# source} other {# sources}}",
+      "accepted": "Accepted {count}",
+      "edited": "Edited {count}",
+      "rejected": "Rejected {count}",
+      "chartLabel": "{accepted} accepted, {edited} edited, {rejected} rejected"
+    }
+  },
+  "askBar": {
+    "placeholder": "Ask anything or drop a file…",
+    "send": "Send"
   },
   "login": {
     "title": "Welcome back",

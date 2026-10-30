@@ -1,0 +1,71 @@
+// Mock fixtures for the home dashboard, standing in for backend data until the API serves it.
+
+export type HomeTag =
+  | { kind: "review" }
+  | { kind: "send" }
+  | { kind: "breached" }
+  | { kind: "dueIn", minutes: number }
+
+export type HomeActionIcon = "changes" | "draft" | "overdue"
+
+export const HOME_GREETING = {
+  name: "Jane",
+  date: "2026-10-23",
+  team: "Support",
+}
+
+export const UNREAD_NOTIFICATIONS = 3
+
+export const ASSISTANT = {
+  calls: 1,
+  emails: 2,
+  articles: 24,
+  tools: 6,
+  needsYou: 3,
+  deadline: "10:00",
+  actions: [
+    { id: "a1", icon: "changes", label: "6 changes from Bar Centrale's call", tag: { kind: "review" } },
+    { id: "a2", icon: "draft", label: "Reply drafted · grinder noise", tag: { kind: "dueIn", minutes: 25 } },
+    { id: "a3", icon: "overdue", label: "Spare-part date is overdue", tag: { kind: "send" } },
+  ] satisfies { id: string, icon: HomeActionIcon, label: string, tag: HomeTag }[],
+}
+
+export const OPENED_VS_SOLVED = {
+  days: 24,
+  opened: [8, 10, 9, 5, 18, 7, 30, 5, 10, 18, 42, 7, 30, 53, 18, 5, 7, 30, 18, 42, 65, 30, 18, 53],
+  solved: [13, 26, 26, 32, 38, 45, 45, 38, 32, 38, 51, 45, 51, 51, 51, 38, 38, 45, 45, 51, 58, 51, 51, 58],
+  openedTotal: 187,
+  solvedTotal: 164,
+  autoDraft: true,
+}
+
+export const OPEN_ISSUES = {
+  open: 24,
+  sinceYesterday: 3,
+  sameCauseCount: 3,
+  sameCause: "grinder click",
+}
+
+export const FIRST_REPLIES = {
+  onTime: 21,
+  total: 23,
+  atRisk: [
+    { id: "r1", label: "Descaling light stays on", tag: { kind: "breached" }, assignee: "Marco R." },
+    { id: "r2", label: "Grinder makes a loud noise", tag: { kind: "dueIn", minutes: 25 }, draftReady: true },
+  ] satisfies { id: string, label: string, tag: HomeTag, assignee?: string, draftReady?: boolean }[],
+}
+
+export type RequestChannel = "form" | "email" | "calls"
+
+export const REQUEST_SOURCES = [
+  { channel: "form", detail: "acme.alveos.io/support", count: 12, live: true },
+  { channel: "email", detail: "support@acme.alveos.io", count: 8, live: true },
+  { channel: "calls", detail: null, count: 4, live: false },
+] satisfies { channel: RequestChannel, detail: string | null, count: number, live: boolean }[]
+
+export const WEEKLY_PROPOSALS = {
+  accepted: 9,
+  edited: 3,
+  rejected: 2,
+  sources: 6,
+}

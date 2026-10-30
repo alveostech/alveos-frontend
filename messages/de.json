@@ -6,8 +6,8 @@
     }
   },
   "sidebar": {
-    "expand": "Seitenleiste ausklappen",
-    "collapse": "Seitenleiste einklappen",
+    "pin": "Seitenleiste angeheftet lassen",
+    "unpin": "Seitenleiste lösen",
     "yourDepartments": "Deine Abteilungen",
     "nav": {
       "home": "Startseite",
@@ -33,7 +33,92 @@
   },
   "home": {
     "searchPlaceholder": "Tickets, Kunden, Verträge, Artikel suchen…",
-    "titleFallback": "Dashboard"
+    "titleFallback": "Dashboard",
+    "greeting": {
+      "title": "Guten Morgen, {name}",
+      "subtitle": "{date} · {team}",
+      "calendar": "Kalender",
+      "notifications": "{count, plural, =0 {Benachrichtigungen} one {Benachrichtigungen, # ungelesen} other {Benachrichtigungen, # ungelesen}}"
+    },
+    "card": {
+      "expand": "Vergrößern",
+      "open": "Öffnen",
+      "history": "Verlauf"
+    },
+    "tags": {
+      "review": "Prüfen",
+      "send": "Senden",
+      "breached": "Überschritten",
+      "dueIn": "{minutes} Min."
+    },
+    "assistant": {
+      "title": "Alveos-Assistent",
+      "chips": {
+        "calls": "{count, plural, one {# Anruf gelesen} other {# Anrufe gelesen}}",
+        "emails": "{count, plural, one {# E-Mail gelesen} other {# E-Mails gelesen}}",
+        "articles": "{count, plural, one {# Artikel bekannt} other {# Artikel bekannt}}",
+        "tools": "{count, plural, one {# Tool verbunden} other {# Tools verbunden}}"
+      },
+      "summary": "Seit gestern Abend habe ich <strong>{calls, plural, one {# Anruf} other {# Anrufe}} und {emails, plural, one {# E-Mail} other {# E-Mails}}</strong> gelesen. {needs, plural, one {Eine Sache braucht} other {# Sachen brauchen}} dich vor {time}.",
+      "tryAsking": "Frag zum Beispiel",
+      "suggestions": {
+        "slaBreach": "Wer steht kurz davor, das SLA zu überschreiten",
+        "errorTrend": "Warum nehmen die E07-Fehler zu",
+        "articleFromIssues": "Schreib einen Artikel aus geschlossenen Tickets"
+      },
+      "reviewAll": "Alles mit Alveos prüfen",
+      "upload": "Datei hochladen"
+    },
+    "openedVsSolved": {
+      "title": "Eröffnet vs. gelöst",
+      "period": "Letzte {days} Tage",
+      "legendOpened": "eröffnet",
+      "legendSolved": "gelöst",
+      "opened": "Eröffnet",
+      "solved": "Gelöst",
+      "chartLabel": "Eröffnete und gelöste Tickets pro Tag in den letzten {days} Tagen: {opened} eröffnet, {solved} gelöst",
+      "autoDraft": "Antworten automatisch entwerfen",
+      "autoDraftHint": "Alveos schreibt, du sendest"
+    },
+    "openIssues": {
+      "title": "Offene Tickets",
+      "open": "offen",
+      "sinceYesterday": "Seit gestern",
+      "delta": "+{count}",
+      "sameCause": "· {count, plural, one {# betrifft} other {# betreffen}} dasselbe Problem: {cause}"
+    },
+    "firstReplies": {
+      "title": "Erste Antworten pünktlich",
+      "repliesThisWeek": "{count, plural, one {# Antwort} other {# Antworten}} diese Woche",
+      "onTime": "{onTime} von {total} pünktlich",
+      "atRisk": "Jetzt gefährdet",
+      "draftReady": "Entwurf bereit"
+    },
+    "requestSources": {
+      "title": "Woher die Anfragen kommen",
+      "channels": {
+        "form": "Öffentliches Formular",
+        "email": "E-Mail",
+        "calls": "Anrufe"
+      },
+      "uploadedRecordings": "hochgeladene Aufnahmen",
+      "thisWeek": "diese Woche",
+      "live": "Live",
+      "manual": "Manuell"
+    },
+    "weeklyProposals": {
+      "title": "Alveos diese Woche",
+      "proposals": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
+      "fromSources": "aus {count, plural, one {# Quelle} other {# Quellen}}",
+      "accepted": "Angenommen {count}",
+      "edited": "Bearbeitet {count}",
+      "rejected": "Abgelehnt {count}",
+      "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt"
+    }
+  },
+  "askBar": {
+    "placeholder": "Frag irgendwas oder zieh eine Datei hierher…",
+    "send": "Senden"
   },
   "login": {
     "title": "Willkommen zurück",

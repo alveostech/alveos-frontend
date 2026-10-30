@@ -6,8 +6,8 @@
     }
   },
   "sidebar": {
-    "expand": "Extinde bara laterală",
-    "collapse": "Restrânge bara laterală",
+    "pin": "Fixează bara laterală deschisă",
+    "unpin": "Detașează bara laterală",
     "yourDepartments": "Departamentele tale",
     "nav": {
       "home": "Acasă",
@@ -33,7 +33,92 @@
   },
   "home": {
     "searchPlaceholder": "Caută tichete, clienți, contracte, articole…",
-    "titleFallback": "Panou de control"
+    "titleFallback": "Panou de control",
+    "greeting": {
+      "title": "Bună dimineața, {name}",
+      "subtitle": "{date} · {team}",
+      "calendar": "Calendar",
+      "notifications": "{count, plural, =0 {Notificări} one {Notificări, # necitită} few {Notificări, # necitite} other {Notificări, # necitite}}"
+    },
+    "card": {
+      "expand": "Extinde",
+      "open": "Deschide",
+      "history": "Istoric"
+    },
+    "tags": {
+      "review": "De revizuit",
+      "send": "De trimis",
+      "breached": "Depășit",
+      "dueIn": "{minutes} min"
+    },
+    "assistant": {
+      "title": "Asistentul Alveos",
+      "chips": {
+        "calls": "{count, plural, one {# apel citit} few {# apeluri citite} other {# de apeluri citite}}",
+        "emails": "{count, plural, one {# e-mail citit} few {# e-mailuri citite} other {# de e-mailuri citite}}",
+        "articles": "{count, plural, one {# articol cunoscut} few {# articole cunoscute} other {# de articole cunoscute}}",
+        "tools": "{count, plural, one {# instrument conectat} few {# instrumente conectate} other {# de instrumente conectate}}"
+      },
+      "summary": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. {needs, plural, one {Un lucru are nevoie} few {# lucruri au nevoie} other {# de lucruri au nevoie}} de tine înainte de {time}.",
+      "tryAsking": "Încearcă să întrebi",
+      "suggestions": {
+        "slaBreach": "Cine e pe cale să depășească SLA-ul",
+        "errorTrend": "De ce cresc erorile E07",
+        "articleFromIssues": "Scrie un articol din tichetele închise"
+      },
+      "reviewAll": "Revizuiește tot cu Alveos",
+      "upload": "Încarcă un fișier"
+    },
+    "openedVsSolved": {
+      "title": "Deschise vs rezolvate",
+      "period": "Ultimele {days} zile",
+      "legendOpened": "deschise",
+      "legendSolved": "rezolvate",
+      "opened": "Deschise",
+      "solved": "Rezolvate",
+      "chartLabel": "Tichete deschise și rezolvate pe zi în ultimele {days} zile: {opened} deschise, {solved} rezolvate",
+      "autoDraft": "Pregătește răspunsurile automat",
+      "autoDraftHint": "Alveos scrie, tu trimiți"
+    },
+    "openIssues": {
+      "title": "Tichete deschise",
+      "open": "deschise",
+      "sinceYesterday": "De ieri",
+      "delta": "+{count}",
+      "sameCause": "· {count, plural, one {# privește} few {# privesc} other {# privesc}} aceeași problemă: {cause}"
+    },
+    "firstReplies": {
+      "title": "Primele răspunsuri la timp",
+      "repliesThisWeek": "{count, plural, one {# răspuns} few {# răspunsuri} other {# de răspunsuri}} săptămâna aceasta",
+      "onTime": "{onTime} din {total} la timp",
+      "atRisk": "În pericol acum",
+      "draftReady": "ciornă gata"
+    },
+    "requestSources": {
+      "title": "De unde vin cererile",
+      "channels": {
+        "form": "Formular public",
+        "email": "E-mail",
+        "calls": "Apeluri"
+      },
+      "uploadedRecordings": "înregistrări încărcate",
+      "thisWeek": "săptămâna aceasta",
+      "live": "Activ",
+      "manual": "Manual"
+    },
+    "weeklyProposals": {
+      "title": "Alveos săptămâna aceasta",
+      "proposals": "{count, plural, one {# propunere} few {# propuneri} other {# de propuneri}}",
+      "fromSources": "din {count, plural, one {# sursă} few {# surse} other {# de surse}}",
+      "accepted": "Acceptate {count}",
+      "edited": "Editate {count}",
+      "rejected": "Respinse {count}",
+      "chartLabel": "{accepted} acceptate, {edited} editate, {rejected} respinse"
+    }
+  },
+  "askBar": {
+    "placeholder": "Întreabă orice sau trage un fișier aici…",
+    "send": "Trimite"
   },
   "login": {
     "title": "Bine ai revenit",

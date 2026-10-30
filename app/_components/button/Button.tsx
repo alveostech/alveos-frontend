@@ -1,7 +1,8 @@
 import { ButtonHTMLAttributes, ReactNode } from "react"
 import { LucideIcon, Loader2 } from "lucide-react"
 
-export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost"
+// accent / surface / outline / ink are dark-only for now: they're drawn for the home dashboard
+export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost" | "accent" | "surface" | "outline" | "ink"
 export type ButtonSize = "sm" | "md" | "lg"
 export type ButtonIconPosition = "left" | "right"
 
@@ -12,6 +13,8 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: LucideIcon
   iconPosition?: ButtonIconPosition
   loading?: boolean
+  /** Fully rounded ends — a pill, or a circle with `square`. */
+  pill?: boolean
   children?: ReactNode
 }
 
@@ -24,6 +27,10 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "border-red-600 bg-red-600 text-white hover:bg-red-700 active:bg-red-800 dark:border-red-500 dark:bg-red-500 dark:hover:bg-red-600",
   ghost:
     "border-transparent bg-transparent text-black hover:bg-black/5 active:bg-black/10 dark:text-zinc-50 dark:hover:bg-white/10",
+  accent: "border-[#f6e04a] bg-[#f6e04a] text-[#18181b] hover:bg-[#f3df3c] active:bg-[#e8d232]",
+  surface: "border-[#333333] bg-[#232327] text-[#e4e4e7] hover:bg-[#2a2a2e] active:bg-[#2a2a2e]",
+  outline: "border-[#333333] bg-transparent text-[#d4d4d8] hover:bg-[#2a2a2e] active:bg-[#2a2a2e]",
+  ink: "border-[#18181b] bg-[#18181b] text-white hover:bg-black active:bg-black",
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -57,6 +64,7 @@ export const Button = ({
   icon: Icon,
   iconPosition = "left",
   loading = false,
+  pill = false,
   disabled,
   className,
   children,
@@ -68,7 +76,7 @@ export const Button = ({
     <button
       type="button"
       disabled={disabled || loading}
-      className={`relative inline-flex items-center justify-center rounded-lg border font-medium transition-colors duration-150 ease-in-out disabled:cursor-not-allowed disabled:border-black/8 disabled:bg-black/5 disabled:text-zinc-400 dark:disabled:border-white/8 dark:disabled:bg-white/5 dark:disabled:text-zinc-600 ${
+      className={`relative inline-flex items-center justify-center ${pill ? "rounded-full" : "rounded-lg"} border font-medium transition-colors duration-150 ease-in-out disabled:cursor-not-allowed disabled:border-black/8 disabled:bg-black/5 disabled:text-zinc-400 dark:disabled:border-white/8 dark:disabled:bg-white/5 dark:disabled:text-zinc-600 ${
         square ? SQUARE_SIZE_CLASSES[size] : SIZE_CLASSES[size]
       } ${VARIANT_CLASSES[variant]} ${loading ? "cursor-wait" : "cursor-pointer"} ${className ?? ""}`}
       {...props}

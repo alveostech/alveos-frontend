@@ -8,10 +8,24 @@ type SwitchButtonProps = {
   /** Id of the element naming the switch, when it isn't labelled with `<label htmlFor>`. */
   labelledBy?: string
   describedBy?: string
+  /** `accent` is the yellow, dark-only switch of the home dashboard. */
+  tone?: SwitchTone
+}
+
+export type SwitchTone = "default" | "accent"
+
+const TRACK_TONE_CLASSES: Record<SwitchTone, { on: string, off: string }> = {
+  default: { on: "bg-black dark:bg-zinc-50", off: "bg-zinc-300 dark:bg-zinc-700" },
+  accent: { on: "bg-[#f6e04a]", off: "bg-[#3a3a40]" },
+}
+
+const KNOB_TONE_CLASSES: Record<SwitchTone, string> = {
+  default: "bg-white shadow-sm dark:bg-black",
+  accent: "bg-[#18181b]",
 }
 
 /** The bare toggle, for a row that draws its own label, e.g. a `SettingRow`. */
-export const SwitchButton = ({ checked, onChange, disabled = false, id, labelledBy, describedBy }: SwitchButtonProps) => (
+export const SwitchButton = ({ checked, onChange, disabled = false, id, labelledBy, describedBy, tone = "default" }: SwitchButtonProps) => (
   <button
     type="button"
     role="switch"
@@ -22,11 +36,11 @@ export const SwitchButton = ({ checked, onChange, disabled = false, id, labelled
     disabled={disabled}
     onClick={() => onChange(!checked)}
     className={`flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-150 disabled:cursor-not-allowed ${
-      checked ? "bg-black dark:bg-zinc-50" : "bg-zinc-300 dark:bg-zinc-700"
+      checked ? TRACK_TONE_CLASSES[tone].on : TRACK_TONE_CLASSES[tone].off
     }`}
   >
     <span
-      className={`size-5 rounded-full bg-white shadow-sm transition-transform duration-150 dark:bg-black ${
+      className={`size-5 rounded-full transition-transform duration-150 ${KNOB_TONE_CLASSES[tone]} ${
         checked ? "translate-x-4" : "translate-x-0"
       }`}
     />
