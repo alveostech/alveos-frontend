@@ -1,6 +1,10 @@
 "use client"
 
+import { Inbox } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { Banner } from "@/app/_components/banner/Banner"
+import { Button } from "@/app/_components/button/Button"
 import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
 import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { ScrollSentinel } from "@/app/_components/scroll-sentinel/ScrollSentinel"
@@ -11,15 +15,18 @@ import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-st
 import { toApiFilters } from "@/app/_lib/issues/issue-api-filters"
 import { useBoardOrder } from "@/app/_lib/issues/use-board-order"
 import { useDepartmentIssues } from "@/app/_lib/issues/use-department-issues"
+import { useDepartmentTriageCount } from "@/app/_lib/issues/use-needs-triage"
 import { useIssueFilters } from "@/app/_providers/issue-filters-provider"
 import { useDepartment } from "../../department-context"
 
-// One column per department status, each loading its issues as it scrolls. Dropping a card on
+// One column per department status, under a banner leading to the issues waiting in Needs triage,
+// each loading its issues as it scrolls. Dropping a card on
 // another column saves its new status; the order inside a column stays local (the API keeps none).
-// TODO(phase 5): the Needs triage banner, once customer issues can miss required fields
 export const DepartmentBoard = () => {
   const t = useTranslations("department.issues")
   const { department } = useDepartment()
+  const router = useRouter()
+  const needsTriage = useDepartmentTriageCount(department.id)
   const { applied } = useIssueFilters()
   const { data, loading, error, loadMore, moveIssue } = useDepartmentIssues(department.id, toApiFilters(applied))
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
@@ -39,6 +46,21 @@ export const DepartmentBoard = () => {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
+      {needsTriage > 0 && (
+        <Banner
+          icon={Inbox}
+          action={
+            <Button variant="secondary" size="sm" onClick={() => router.push(`/dashboard/issues/triage?department=${department.id}`)}>
+              {t("triage.review")}
+            </Button>
+          }
+        >
+          {t.rich("triage.message", {
+            count: needsTriage,
+            b: (chunks) => <span className="font-semibold">{chunks}</span>,
+          })}
+        </Banner>
+      )}
       <IssueBoard
         label={t("boardLabel", { department: department.name })}
         columns={data.statuses.map((status) => {

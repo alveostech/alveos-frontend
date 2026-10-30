@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import client from "@/sdk/client"
 import { useDepartmentIssueTypes } from "./use-department-issue-types"
+import { useDepartmentTriageCount } from "./use-needs-triage"
 
 export type DepartmentHealth = "atRisk" | "onTrack"
 
@@ -21,11 +22,12 @@ export type DepartmentHealthData = {
 
 /**
  * A department's health at a glance, for its overview card. `null` while loading, or if
- * loading failed. The API has no SLA clocks or triage yet: those read as none.
+ * loading failed. The API has no SLA clocks yet: those read as none.
  */
 export const useDepartmentHealth = (departmentId: number): DepartmentHealthData | null => {
   const { issueTypes } = useDepartmentIssueTypes(departmentId)
   const [open, setOpen] = useState<number | null>(null)
+  const needsTriage = useDepartmentTriageCount(departmentId)
 
   useEffect(() => {
     let cancelled = false
@@ -63,8 +65,7 @@ export const useDepartmentHealth = (departmentId: number): DepartmentHealthData 
     open,
     slaOnTime: null,
     breached: 0,
-    // TODO(phase 5): customer issues missing required fields
-    needsTriage: 0,
+    needsTriage,
     typeNames: issueTypes.filter((issueType) => !issueType.archived).map((issueType) => issueType.name),
   }
 }

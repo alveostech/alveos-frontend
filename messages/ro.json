@@ -81,6 +81,7 @@
     },
     "triage": {
       "label": "De triat",
+      "loadError": "Nu am putut încărca tichetele care așteaptă triajul. Încearcă din nou.",
       "explanation": "Cereri ale clienților trimise din pagina publică cu câmpuri obligatorii lipsă. Rămân în afara board-ului până când câmpurile lipsă sunt completate.",
       "empty": "Nimic de triat.",
       "allDepartments": "Toate departamentele",

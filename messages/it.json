@@ -81,6 +81,7 @@
     },
     "triage": {
       "label": "Da smistare",
+      "loadError": "Non è stato possibile caricare le segnalazioni da smistare. Riprova.",
       "explanation": "Richieste dei clienti inviate dalla pagina pubblica con campi obbligatori mancanti. Restano fuori dal board finché non vengono compilati.",
       "empty": "Niente da smistare.",
       "allDepartments": "Tutti i reparti",

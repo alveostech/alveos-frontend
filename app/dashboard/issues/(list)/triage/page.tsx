@@ -17,11 +17,11 @@ import { useNeedsTriage } from "@/app/_lib/issues/use-needs-triage"
 
 // Customer issues submitted with required fields missing, one group per
 // department. Filling them in from the drawer takes an issue off this list and
-// onto its department's board (locally only, until the API can save it).
+// onto its department's board.
 const NeedsTriagePage = () => {
   const t = useTranslations("issues.triage")
   const tFilters = useTranslations("issueFilters")
-  const { data, loading } = useNeedsTriage()
+  const { data, loading, error } = useNeedsTriage()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
   const [{ department: departmentId }, setQueryState] = useTriageQueryState()
@@ -40,6 +40,10 @@ const NeedsTriagePage = () => {
     },
     [data, completedIds, showToast, t],
   )
+
+  if (error) {
+    return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+  }
 
   if (!data) {
     return showLoadingSkeleton ? <Skeleton count={4} /> : null

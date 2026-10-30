@@ -81,6 +81,7 @@
     },
     "triage": {
       "label": "Zu sichten",
+      "loadError": "Die Tickets, die auf Triage warten, konnten nicht geladen werden. Versuch es noch einmal.",
       "explanation": "Kundenanfragen von der öffentlichen Seite, bei denen Pflichtfelder fehlen. Sie bleiben vom Board fern, bis die fehlenden Felder ausgefüllt sind.",
       "empty": "Nichts zu sichten.",
       "allDepartments": "Alle Abteilungen",

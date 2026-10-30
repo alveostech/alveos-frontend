@@ -81,6 +81,7 @@
     },
     "triage": {
       "label": "Needs triage",
+      "loadError": "Couldn’t load the issues waiting for triage. Try again.",
       "explanation": "Customer requests submitted from the public page with required fields missing. They stay off the board until the missing fields are filled in.",
       "empty": "Nothing needs triage.",
       "allDepartments": "All departments",
