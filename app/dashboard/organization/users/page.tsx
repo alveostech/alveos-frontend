@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Ban, CircleCheck, MoreHorizontal, Plus, Send, User, UserCog, UserMinus } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
@@ -111,6 +111,17 @@ const OrganizationUsersPage = () => {
       cancelled = true
     }
   }, [activeOrganizationId, page, sorter, reloadKey])
+
+  // No sort picked: the current user first, then org admins, then members — within
+  // the loaded page, keeping the API's order inside each group.
+  const sortedUsers = useMemo(() => {
+    if (sorter) {
+      return users
+    }
+    const rank = (user: OrganizationUserPublicSchema) =>
+      user.id === currentUser?.id ? 0 : user.role === "ADMIN" ? 1 : 2
+    return [...users].sort((a, b) => rank(a) - rank(b))
+  }, [users, sorter, currentUser?.id])
 
   const openDialog = (kind: UserDialog["kind"], user: OrganizationUserPublicSchema) => {
     setDialog({ kind, user })
@@ -373,7 +384,7 @@ const OrganizationUsersPage = () => {
       )}
       <Table
         columns={columns}
-        data={users}
+        data={sortedUsers}
         rowKey={(user) => user.id}
         sorter={sorter as TableSorter | undefined}
         onSortChange={(nextSorter) => setQueryState({ sorter: nextSorter, page: 1 })}

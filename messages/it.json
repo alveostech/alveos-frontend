@@ -463,7 +463,7 @@
       "billing": "Fatturazione",
       "departments": "Reparti",
       "projects": "Progetti",
-      "users": "Persone",
+      "users": "Membri",
       "roles": "Ruoli",
       "settings": "Impostazioni"
     },
@@ -837,7 +837,8 @@
     "empty": "Ancora nessun membro.",
     "you": "Tu",
     "columns": {
-      "role": "Ruolo nel reparto"
+      "role": "Ruolo nel reparto",
+      "openIssues": "Ticket aperti"
     },
     "toolbar": {
       "searchPlaceholder": "Cerca membri…"

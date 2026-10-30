@@ -463,7 +463,7 @@
       "billing": "Facturare",
       "departments": "Departamente",
       "projects": "Proiecte",
-      "users": "Persoane",
+      "users": "Membri",
       "roles": "Roluri",
       "settings": "Setări"
     },
@@ -837,7 +837,8 @@
     "empty": "Niciun membru deocamdată.",
     "you": "Tu",
     "columns": {
-      "role": "Rol în departament"
+      "role": "Rol în departament",
+      "openIssues": "Tichete deschise"
     },
     "toolbar": {
       "searchPlaceholder": "Caută membri…"

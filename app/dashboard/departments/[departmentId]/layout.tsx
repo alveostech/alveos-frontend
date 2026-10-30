@@ -156,6 +156,7 @@ const DepartmentLayout = ({
   // The issues board scrolls inside its columns, so that tab fills the viewport.
   const onIssuesTab = tabs.some((tab) => tab.labelKey === "issues" && tab.href === pathname)
   const onOverviewTab = tabs.some((tab) => tab.labelKey === "overview" && tab.href === pathname)
+  const onMembersTab = tabs.some((tab) => tab.labelKey === "members" && tab.href === pathname)
 
   return (
     // Shares "+ Filter"'s filters between the Issues tab's filter bar and its "Save view".
@@ -198,8 +199,8 @@ const DepartmentLayout = ({
                 )
               })}
             </nav>
-            {/* "New issue" on the right of the tabs, on every tab but the Overview. */}
-            {!onOverviewTab && (
+            {/* "New issue" on the right of the tabs, on every tab but the Overview and the Team. */}
+            {!onOverviewTab && !onMembersTab && (
               <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">
                 <NewIssueButton departmentId={department.id} />
               </div>
