@@ -34,6 +34,7 @@ const LOG_ICONS: Record<LogEntry["kind"], LucideIcon> = {
   unshared: Share2,
   departmentChanged: ArrowRightLeft,
   movedIntoProject: Folder,
+  movedOutOfProject: Folder,
   statusChanged: ArrowRightLeft,
   assigneeChanged: UserRound,
   priorityChanged: Flag,
@@ -139,6 +140,9 @@ const IssueLogLine = ({ entry, now }: { entry: LogEntry, now: number }) => {
       break
     case "movedIntoProject":
       content = t("movedIntoProject", { actor: entry.actor, project: entry.project })
+      break
+    case "movedOutOfProject":
+      content = t("movedOutOfProject", { actor: entry.actor, project: entry.project })
       break
     case "statusChanged":
       content = t("statusChanged", { actor: entry.actor, status: entry.status })

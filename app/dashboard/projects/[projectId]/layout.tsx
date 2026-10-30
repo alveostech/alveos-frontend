@@ -15,7 +15,6 @@ import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import { ShareButton } from "@/app/_components/share-button/ShareButton"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
-import { DEPARTMENT_STATUSES } from "@/app/_lib/issues/mock-config"
 import { saveProject, toProjectSummary, type ProjectChanges } from "@/app/_lib/issues/projects-api"
 import { ISSUE_STATUS_KINDS, type ProjectSummary } from "@/app/_lib/issues/types"
 import { useCanManageProject, useProjectDetail } from "@/app/_lib/issues/use-projects"
@@ -39,9 +38,9 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
   const [{ layout: issuesLayout }] = useProjectIssuesQueryState()
   const canManage = useCanManageProject(project)
 
-  // The parts the API doesn't have yet (e.g. access settings) stay as they are on the page.
+  // The project's knowledge isn't on the API yet: it stays as it is on the page.
   const showSaved = (saved: ProjectSummarySchema) =>
-    setProject({ ...toProjectSummary(saved), access: project.access, knowledge: project.knowledge })
+    setProject({ ...toProjectSummary(saved), knowledge: project.knowledge })
 
   const saveChanges = async(changes: ProjectChanges) => {
     const saved = await saveProject(project.id, changes)
@@ -55,11 +54,7 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
   const pinId = String(project.id)
   const issuesTab = pathname === `${baseHref}/issues`
   const issueCount = Object.values(project.issueCounts).reduce((sum, count) => sum + count, 0)
-  // One department: the board uses its statuses; several: one column per status kind.
-  const boardColumns =
-    project.departments.length <= 1
-      ? (DEPARTMENT_STATUSES[project.leadDepartment.id] ?? []).map((status) => ({ id: String(status.id), label: status.name }))
-      : ISSUE_STATUS_KINDS.map((kind) => ({ id: kind, label: tStatusKind(kind) }))
+  const boardColumns = ISSUE_STATUS_KINDS.map((kind) => ({ id: kind, label: tStatusKind(kind) }))
 
   return (
     // Shares "+ Filter"'s filters between the Issues tab and "Save view" in the header.

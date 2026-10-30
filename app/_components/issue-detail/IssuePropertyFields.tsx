@@ -17,6 +17,7 @@ import {
   type IssueFieldValue,
   type PersonRef,
 } from "@/app/_lib/issues/types"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 
 /** The value of a person `Select` for "nobody". */
 const UNASSIGNED = ""
@@ -54,6 +55,34 @@ export const StatusField = ({ id, issue, options, onEdit }: PropertyFieldProps) 
     }}
   />
 )
+
+/** The value of the project `Select` for "no project". */
+const NO_PROJECT = ""
+
+/** Moves the issue into one of the user's projects, or out of its own. */
+export const ProjectField = ({ id, issue, onEdit }: Omit<PropertyFieldProps, "options">) => {
+  const t = useTranslations("issueDetail.properties")
+  const { projects } = useProjects("mine")
+  const mine = (projects ?? []).map(({ id: projectId, name }) => ({ id: projectId, name }))
+  // Not one of the user's (e.g. seen as an admin): it still has to show.
+  const choices = issue.project && !mine.some((project) => project.id === issue.project?.id) ? [...mine, issue.project] : mine
+  return (
+    <Select
+      id={id}
+      size="sm"
+      variant="inline"
+      options={[
+        { value: NO_PROJECT, label: t("none") },
+        ...choices.map((project) => ({ value: String(project.id), label: project.name })),
+      ]}
+      value={issue.project ? String(issue.project.id) : NO_PROJECT}
+      onChange={(value) => {
+        const project = choices.find((item) => String(item.id) === value)
+        onEdit({ kind: "project", project: project ? { id: project.id, name: project.name } : null })
+      }}
+    />
+  )
+}
 
 export const PriorityField = ({ id, issue, onEdit }: Omit<PropertyFieldProps, "options">) => {
   const tPriority = useTranslations("issuePriority")

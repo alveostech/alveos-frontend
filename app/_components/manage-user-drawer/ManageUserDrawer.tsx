@@ -11,7 +11,8 @@ import { Drawer } from "@/app/_components/dialog/Drawer"
 import { Select } from "@/app/_components/input/Select"
 import { RoleChanges } from "@/app/_components/role-changes/RoleChanges"
 import { UserAccessSummary, type UserAccessItem } from "@/app/_components/user-access-summary/UserAccessSummary"
-import { MOCK_SHARED_ISSUES_COUNT, mockDepartmentIssues, mockUserProjects } from "@/app/_lib/issues/user-access-mock"
+import { MOCK_SHARED_ISSUES_COUNT, mockDepartmentIssues } from "@/app/_lib/issues/user-access-mock"
+import { userProjects, useProjects } from "@/app/_lib/issues/use-projects"
 import type { OrganizationUserPublicSchema } from "@/sdk/api"
 
 type Membership = OrganizationUserPublicSchema["departments"][number]
@@ -56,6 +57,7 @@ export const ManageUserDrawer = ({
 }: ManageUserDrawerProps) => {
   const t = useTranslations("manageUserDrawer")
   const tRoles = useTranslations("common.roles")
+  const { projects: organizationProjects } = useProjects("organization")
   const format = useFormatter()
   const [role, setRole] = useState<Role>("MEMBER")
   const [memberships, setMemberships] = useState<Membership[]>([])
@@ -110,7 +112,7 @@ export const ManageUserDrawer = ({
           detail: t("sees.openIssues", { open, total }),
         })
       }
-      const projects = mockUserProjects(user.id)
+      const projects = userProjects(organizationProjects ?? [], user.id)
       for (const { id, name, issues } of projects.member) {
         accessItems.push({
           id: `project-${id}`,

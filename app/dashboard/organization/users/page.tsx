@@ -12,7 +12,8 @@ import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_compone
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
 import { DepartmentDot } from "@/app/_components/department-chip/DepartmentChip"
-import { mockUserOpenIssues, mockUserProjects } from "@/app/_lib/issues/user-access-mock"
+import { mockUserOpenIssues } from "@/app/_lib/issues/user-access-mock"
+import { userProjects, useProjects } from "@/app/_lib/issues/use-projects"
 import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
 import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
 import { Menu } from "@/app/_components/menu/Menu"
@@ -44,6 +45,7 @@ const OrganizationUsersPage = () => {
   const tRoles = useTranslations("common.roles")
   const format = useFormatter()
   const { user: currentUser, memberships, activeOrganizationId } = useSession()
+  const { projects: organizationProjects } = useProjects("organization")
   const { refreshSummary } = useOrganizationSummary()
   const [{ page, sorter }, setQueryState] = useTableQueryState()
   const [loading, setLoading] = useState(true)
@@ -260,7 +262,7 @@ const OrganizationUsersPage = () => {
     {
       key: "projects",
       header: t("columns.projects"),
-      accessor: (user) => <span className="tabular-nums">{format.number(mockUserProjects(user.id).member.length)}</span>,
+      accessor: (user) => <span className="tabular-nums">{format.number(userProjects(organizationProjects ?? [], user.id).member.length)}</span>,
     },
     {
       key: "openIssues",

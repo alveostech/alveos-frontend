@@ -37,6 +37,8 @@ const ProjectMembersPage = () => {
   const tMembers = useTranslations("members")
   const format = useFormatter()
   const { project, canManage, showSaved } = useProject()
+  // Adding and removing people can be open to every member; roles stay with the project's managers.
+  const canChangeMembers = canManage || (project.myRole !== null && project.access.manageMembers === "MEMBERS")
   const { activeOrganizationId } = useSession()
   const [{ page, sorter }, setQueryState] = useTableQueryState()
   const [search, setSearch] = useState("")
@@ -48,8 +50,8 @@ const ProjectMembersPage = () => {
   const [saving, setSaving] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
   // Loaded up front: the modal must open with its list complete, so the button waits for it.
-  const { people } = useOrganizationPeople(canManage && activeOrganizationId !== null, activeOrganizationId ?? 0)
-  const { departments: organizationDepartments } = useOrganizationDepartments(canManage && activeOrganizationId !== null, activeOrganizationId ?? 0)
+  const { people } = useOrganizationPeople(canChangeMembers && activeOrganizationId !== null, activeOrganizationId ?? 0)
+  const { departments: organizationDepartments } = useOrganizationDepartments(canChangeMembers && activeOrganizationId !== null, activeOrganizationId ?? 0)
 
   // Kept apart from the open flag, so the modal keeps its content through the exit animation.
   const [removedMember, setRemovedMember] = useState<ProjectMember | null>(null)
@@ -134,7 +136,7 @@ const ProjectMembersPage = () => {
       header: tMembers("columns.status"),
       accessor: (member) => <MemberStatus blocked={member.blocked} accountCompleted={member.accountCompleted} />,
     },
-    ...(!canManage ? [] : [{
+    ...(!canChangeMembers ? [] : [{
       key: "actions",
       header: "",
       accessor: (member: ProjectMember) => {
@@ -152,9 +154,9 @@ const ProjectMembersPage = () => {
               "aria-label": t("actions.label", { name: member.name }),
             }}
             items={[
-              member.role === "ADMIN"
+              ...(!canManage ? [] : [member.role === "ADMIN"
                 ? { id: "make-member", label: t("actions.makeMember"), icon: ShieldMinus, disabled: lastAdmin, onSelect: () => changeRole(member, "MEMBER") }
-                : { id: "make-admin", label: t("actions.makeAdmin"), icon: ShieldCheck, onSelect: () => changeRole(member, "ADMIN") },
+                : { id: "make-admin", label: t("actions.makeAdmin"), icon: ShieldCheck, onSelect: () => changeRole(member, "ADMIN") }]),
               { id: "remove", label: t("actions.remove"), icon: UserMinus, danger: true, disabled: lastAdmin, onSelect: () => openRemove(member) },
             ]}
           />
@@ -178,7 +180,7 @@ const ProjectMembersPage = () => {
           }}
           className="w-72"
         />
-        {canManage && (
+        {canChangeMembers && (
           <Button size="sm" icon={Plus} loading={people === null} onClick={() => setAddOpen(true)} className="ml-auto">
             {t("addMembers")}
           </Button>

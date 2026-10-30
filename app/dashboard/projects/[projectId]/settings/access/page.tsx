@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { useTranslations } from "next-intl"
 import { CountTile } from "@/app/_components/count-tile/CountTile"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
@@ -11,22 +12,30 @@ import {
   PROJECT_ROLES,
   type ProjectAccess,
 } from "@/app/_lib/issues/types"
-import { mockProjectAudience } from "@/app/_lib/issues/people-mock"
+import { useProjectAudience } from "@/app/_lib/issues/use-projects"
 import { useProject } from "../../project-context"
 
 /**
- * Who sees the project and how its members and issues are shared. Each change applies
- * at once, in memory only until the API has projects. The people themselves are in the Members tab.
+ * Who sees the project and how its members and issues are shared. Each change is saved at once,
+ * and put back if the API refuses it. The people themselves are in the Members tab.
  */
 const ProjectAccessSettingsPage = () => {
   const t = useTranslations("project.settings.access")
-  const { project, updateProject } = useProject()
+  const tProject = useTranslations("project")
+  const { project, saveChanges } = useProject()
+  const audience = useProjectAudience(project.id, project.members.length)
+  const [saveFailed, setSaveFailed] = useState(false)
   const { access } = project
   const department = project.leadDepartment.name
-  const audience = mockProjectAudience(project.members, project.leadDepartment.id)
-  const hiddenInLead = audience.hidden.find((entry) => entry.department.id === project.leadDepartment.id)?.hidden ?? 0
+  const hiddenInLead = audience?.hidden.find((entry) => entry.department.id === project.leadDepartment.id)?.hidden ?? 0
 
-  const change = (next: Partial<ProjectAccess>) => updateProject({ ...project, access: { ...access, ...next } })
+  const leadAdmins = audience?.leadAdmins.length ?? 0
+  const orgAdmins = audience?.orgAdmins.length ?? 0
+
+  const change = (next: Partial<ProjectAccess>) => {
+    setSaveFailed(false)
+    void saveChanges(next).then((saved) => setSaveFailed(!saved))
+  }
 
   return (
     <div className="flex max-w-3xl flex-col gap-4">
@@ -35,14 +44,16 @@ const ProjectAccessSettingsPage = () => {
         <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("subtitle")}</span>
       </div>
 
+      {saveFailed && <p className="text-sm text-red-600 dark:text-red-400">{tProject("saveError")}</p>}
+
       <SectionCard title={t("audience.title")}>
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           <CountTile
             value={project.members.length}
             label={t("audience.members", { count: project.members.length, departments: project.departments.length })}
           />
-          <CountTile value={audience.leadAdmins.length} label={t("audience.leadAdmins", { department, count: audience.leadAdmins.length })} />
-          <CountTile value={audience.orgAdmins.length} label={t("audience.orgAdmins", { count: audience.orgAdmins.length })} />
+          <CountTile value={leadAdmins} label={t("audience.leadAdmins", { department, count: leadAdmins })} />
+          <CountTile value={orgAdmins} label={t("audience.orgAdmins", { count: orgAdmins })} />
           <CountTile value={hiddenInLead} label={t("audience.hiddenInLead", { department, count: hiddenInLead })} />
         </div>
         <SettingSelectRow

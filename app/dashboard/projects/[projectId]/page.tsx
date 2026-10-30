@@ -4,7 +4,6 @@ import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
-import { DEPARTMENT_STATUSES } from "@/app/_lib/issues/mock-config"
 import { useProjectIssues } from "@/app/_lib/issues/use-project-issues"
 import { useProjectOverview } from "@/app/_lib/issues/use-project-overview"
 import { AboutSection } from "./_overview/AboutSection"
@@ -42,7 +41,7 @@ const ProjectOverviewPage = () => {
         {/* Side by side, as the department's "Work by status" and sources. */}
         <div className="grid items-start gap-4 md:grid-cols-2">
           <ProgressSection
-            statuses={DEPARTMENT_STATUSES[project.leadDepartment.id] ?? []}
+            statuses={issues?.departments[0]?.statuses ?? []}
             leadDepartmentId={project.leadDepartment.id}
             issues={issues?.issues ?? []}
           >

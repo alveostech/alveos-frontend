@@ -28,7 +28,7 @@ type NewIssueModalProps = {
   departments: Ref[]
   /** Pre-filled from a department or project page. With a single type to pick, step 1 is skipped. */
   departmentId?: number
-  /** Pre-filled from a project page. TODO: not sent until the API has projects. */
+  /** Pre-filled from a project page. */
   project?: Ref | null
 }
 
@@ -191,6 +191,7 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
             draft={draft}
             onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
             options={{ people: members, labels }}
+            departmentName={department.name}
             missing={showErrors ? missing : []}
             onSubmit={(event) => void handleSubmit(event)}
           />

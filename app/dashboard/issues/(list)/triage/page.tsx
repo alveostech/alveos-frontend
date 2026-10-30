@@ -58,6 +58,7 @@ const NeedsTriagePage = () => {
     <div className="flex flex-col gap-4">
       <IssueFilterBar
         id="triage-filter"
+        canAddFilter={false}
         canSaveView={false}
         department={department}
         filters={[
