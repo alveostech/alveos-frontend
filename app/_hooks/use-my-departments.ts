@@ -25,6 +25,23 @@ export const useMyDepartments = (): MyDepartment[] => {
 }
 
 /**
+ * The departments the user can see: every one of the organization for its admins
+ * (loaded, `null` meanwhile), else those the user belongs to.
+ */
+export const useAccessibleDepartments = (): DepartmentOption[] | null => {
+  const { memberships, activeOrganizationId } = useSession()
+  const myDepartments = useMyDepartments()
+  const isOrganizationAdmin =
+    memberships.find((m) => m.organizationId === activeOrganizationId)?.role === "ADMIN"
+  const { departments } = useOrganizationDepartments(isOrganizationAdmin, activeOrganizationId ?? 0)
+
+  if (isOrganizationAdmin) {
+    return departments
+  }
+  return myDepartments.map(({ id, name }) => ({ id, name }))
+}
+
+/**
  * The departments whose page the user can open: every one of the organization for its
  * admins (loaded, `null` meanwhile), else those the user administers.
  */
