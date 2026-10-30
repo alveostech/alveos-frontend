@@ -23,6 +23,8 @@ export type StatusIssues = {
   error: boolean
 }
 
+type PageInfo = { page: number, totalPages: number, totalItems: number }
+
 export type DepartmentIssuesData = {
   /** The department's statuses, in board order: one column (or list group) each. */
   statuses: IssueStatus[]
@@ -52,7 +54,21 @@ export const toBoardIssue = (issue: IssueListItemSchema): BoardIssue => ({
   updatedAt: issue.updateTimestamp,
 })
 
-const FIRST_LOAD: StatusIssues = { issues: [], total: 0, page: 0, totalPages: 1, loading: true, error: false }
+export const FIRST_LOAD: StatusIssues = { issues: [], total: 0, page: 0, totalPages: 1, loading: true, error: false }
+
+/** `current` with a page added; an issue can shift between pages while the column scrolls, so each one stays once. */
+export const withPage = (current: StatusIssues, items: IssueListItemSchema[], pagination: PageInfo): StatusIssues => {
+  const known = new Set(current.issues.map((issue) => issue.id))
+  const added = items.map(toBoardIssue).filter((issue) => !known.has(issue.id))
+  return {
+    issues: pagination.page === 1 ? items.map(toBoardIssue) : [...current.issues, ...added],
+    total: pagination.totalItems,
+    page: pagination.page,
+    totalPages: pagination.totalPages,
+    loading: false,
+    error: false,
+  }
+}
 
 /**
  * A department's issues for its board and list: one paged listing per status, filtered by
@@ -90,19 +106,7 @@ export const useDepartmentIssues = (departmentId: number, filters: IssueApiFilte
         update((current) => ({ ...current, loading: false, error: true }))
         return
       }
-      update((current) => {
-        // an issue can shift between pages while the column scrolls: keep each one once
-        const known = new Set(current.issues.map((issue) => issue.id))
-        const added = data.items.map(toBoardIssue).filter((issue) => !known.has(issue.id))
-        return {
-          issues: page === 1 ? data.items.map(toBoardIssue) : [...current.issues, ...added],
-          total: data.pagination.totalItems,
-          page: data.pagination.page,
-          totalPages: data.pagination.totalPages,
-          loading: false,
-          error: false,
-        }
-      })
+      update((current) => withPage(current, data.items, data.pagination))
     } catch {
       update((current) => ({ ...current, loading: false, error: true }))
     }

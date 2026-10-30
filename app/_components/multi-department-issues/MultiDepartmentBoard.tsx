@@ -9,6 +9,7 @@ import { MoveStatusModal } from "@/app/_components/move-status-modal/MoveStatusM
 import {
   ISSUE_STATUS_KINDS,
   type BoardIssue,
+  type KindPaging,
   type IssueGrouping,
   type IssueStatusKind,
   type MultiDepartmentIssues,
@@ -27,6 +28,10 @@ type MultiDepartmentBoardProps = {
   firstIsLead?: boolean
   /** Off where every card would name the same project (e.g. a project's own board). */
   showProject?: boolean
+  /** The issues load page by page, one listing per kind: the board stays grouped by kind, even with one department. */
+  paging?: KindPaging
+  /** Saves a move; without it, moves stay local. */
+  onMoveIssue?: (issueId: number, statusId: number) => void
 }
 
 /** A drop on a kind column that still needs a status picked, and where the card lands. */
@@ -45,6 +50,8 @@ export const MultiDepartmentBoard = ({
   onOpenIssue,
   firstIsLead = false,
   showProject = true,
+  paging,
+  onMoveIssue,
 }: MultiDepartmentBoardProps) => {
   const t = useTranslations("multiDepartmentIssues")
   const tKind = useTranslations("statusKind")
@@ -66,6 +73,17 @@ export const MultiDepartmentBoard = ({
   )
   const allIds = issues.map((issue) => issue.id)
 
+  const move = (issueId: number, statusId: number) => {
+    if (onMoveIssue) {
+      onMoveIssue(issueId, statusId)
+    } else {
+      setMovedTo((current) => ({ ...current, [issueId]: statusId }))
+    }
+  }
+
+  // Without a department's statuses (an issue shared with the user) a card can't go anywhere.
+  const canDrag = (issue: BoardIssue) => statusesOf(issue.department.id).length > 0
+
   // Puts the card at `index` among the other cards that `inColumn` keeps.
   const placeIn = (issueId: number, index: number, inColumn: (issue: BoardIssue) => boolean) =>
     order.place(
@@ -83,7 +101,7 @@ export const MultiDepartmentBoard = ({
       return
     }
     placeIn(issueId, index, (candidate) => candidate.status.id === statusId)
-    setMovedTo((current) => ({ ...current, [issueId]: statusId }))
+    move(issueId, statusId)
   }
 
   const statusColumns = (issuesOfDepartment: BoardIssue[], departmentId: number, compact = false) =>
@@ -99,7 +117,7 @@ export const MultiDepartmentBoard = ({
         })),
     }))
 
-  if (data.departments.length <= 1) {
+  if (!paging && data.departments.length <= 1) {
     const departmentId = data.departments[0]?.department.id ?? 0
     return (
       <IssueBoard
@@ -110,7 +128,7 @@ export const MultiDepartmentBoard = ({
     )
   }
 
-  if (group === "department") {
+  if (!paging && group === "department") {
     return (
       <IssueSwimlanes
         lanes={data.departments.map(({ department }, index) => {
@@ -146,11 +164,13 @@ export const MultiDepartmentBoard = ({
         columns={ISSUE_STATUS_KINDS.map((kind) => ({
           id: kind,
           title: tKind(kind),
+          total: paging?.[kind].total,
+          end: paging?.[kind].end,
           cards: issues
             .filter((issue) => issue.status.kind === kind)
             .map((issue) => ({
               id: issue.id,
-              content: <IssueCard issue={issue} now={data.now} draggable showContext showProject={showProject} onOpen={() => onOpenIssue(issue.id)} />,
+              content: <IssueCard issue={issue} now={data.now} draggable={canDrag(issue)} showContext showProject={showProject} onOpen={() => onOpenIssue(issue.id)} />,
             })),
         }))}
         onDropIssue={(columnId, issueId, index) => {
@@ -181,7 +201,7 @@ export const MultiDepartmentBoard = ({
           statuses={moveOptions}
           onConfirm={(statusId) => {
             placeIn(pendingMove.issue.id, pendingMove.index, (candidate) => candidate.status.kind === pendingMove.kind)
-            setMovedTo((current) => ({ ...current, [pendingMove.issue.id]: statusId }))
+            move(pendingMove.issue.id, statusId)
             setMoveOpen(false)
           }}
         />

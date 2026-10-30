@@ -1,5 +1,6 @@
 // Issue domain types, modelled on the design decisions document. Enums come from the
 // generated SDK; the API has no issue endpoints yet, so the rest stands in for them until then.
+import type { ReactNode } from "react"
 import type { IssueStatusSchema, IssueTypeSchema, UserPublicSchema } from "@/sdk/api"
 
 /** Fixed system field, never customised: SLA and sorting depend on it. */
@@ -253,6 +254,14 @@ export type DepartmentStatuses = {
   department: { id: number, name: string }
   statuses: IssueStatus[]
 }
+
+/** How far one status kind's issues have loaded, where they load page by page. */
+export type KindPaging = Record<IssueStatusKind, {
+  /** Every issue of the kind that matches the filters, loaded or not. */
+  total: number
+  /** After the last issue: e.g. a scroll-to-load sentinel. */
+  end: ReactNode
+}>
 
 /** Issues from one or more departments, each with its own statuses (e.g. a project's, or every issue I can access). */
 export type MultiDepartmentIssues = {
