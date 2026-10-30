@@ -22,7 +22,7 @@ import { PublicPagePreview } from "@/app/_components/public-page-preview/PublicP
 import { MOCK_PROJECTS } from "@/app/_lib/issues/projects-mock"
 import { slugify, useHost } from "@/app/_lib/public-page/address"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
-import { useDepartment } from "../department-context"
+import { useDepartment } from "../../department-context"
 
 type Content = { heading: string, intro: string, thanks: string }
 type Priority = "LOW" | "MEDIUM" | "HIGH" | "URGENT"

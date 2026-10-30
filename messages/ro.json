@@ -857,6 +857,7 @@
       "confirm": "Elimină"
     },
     "actionError": "Ceva n-a mers. Încearcă din nou.",
+    "adminBadge": "Admin",
     "tabs": {
       "overview": "Prezentare",
       "issues": "Probleme",
@@ -869,10 +870,12 @@
       "nav": {
         "label": "Secțiunile setărilor",
         "general": "General",
+        "knowledge": "Cunoștințe",
         "members": "Membri",
         "statuses": "Statusuri",
         "issueTypes": "Tipuri de probleme",
         "customFields": "Câmpuri personalizate",
+        "publicPage": "Pagina publică",
         "note": "Doar adminii {department} și adminii organizației văd aceste setări."
       },
       "general": {

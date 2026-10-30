@@ -355,7 +355,7 @@ const DepartmentSettingsPage = () => {
             </SetupSummaryCard>
 
             {/* No public pages backend yet: a page is never published. */}
-            <SetupSummaryCard title={t("setup.publicPage")} href={`${base}/public-page`}>
+            <SetupSummaryCard title={t("setup.publicPage")} href={`${base}/settings/public-page`}>
               <span className="inline-flex items-center gap-1.5 text-xs text-zinc-700 dark:text-zinc-300">
                 <span aria-hidden className="size-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
                 {t("setup.notPublished")}
