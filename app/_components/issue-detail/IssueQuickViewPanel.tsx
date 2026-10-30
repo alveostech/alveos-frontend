@@ -70,6 +70,7 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
           onOpenSource={sourceReview.openReview}
           highlightEntryId={highlightEntryId}
           editFailed={local.editFailed}
+          readOnly={data.readOnly}
         />
       </div>
       <footer className="shrink-0 border-t border-black/8 px-5 py-3 dark:border-white/[.145]">

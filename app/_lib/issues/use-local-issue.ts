@@ -41,6 +41,8 @@ const nextId = (items: { id: number }[]) => Math.max(0, ...items.map((item) => i
 
 type LocalIssueState = {
   issue: IssueDetail
+  /** What it started from: new data coming in starts it over. */
+  source: IssueDetail
   /** Reviews saved for later, by source id. */
   drafts: Record<number, ChangeDecision[]>
 }
@@ -84,18 +86,17 @@ const checklistChanges = (item: IssueChecklistEntry, details: ChecklistItemDetai
 /**
  * A local copy of an issue that the page or drawer changes: messages sent,
  * checklist edits, attached sources, and the changes applied from a source's
- * review. Starts over when another issue comes in (e.g. the drawer shows
- * another one). For a `live` issue (from the API) property edits, messages and
+ * review. Starts over when another issue, or the same one loaded again, comes in. For a `live` issue (from the API) property edits, messages and
  * checklist edits are saved; everything else stays local until the API has it.
  */
 export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Issue, live = false) => {
   const { user } = useSession()
   const actor = user?.name ?? ""
-  const [state, setState] = useState<LocalIssueState | null>(initialIssue && { issue: initialIssue, drafts: {} })
+  const [state, setState] = useState<LocalIssueState | null>(initialIssue && { issue: initialIssue, source: initialIssue, drafts: {} })
   /** The API refused the last property edit, which was put back. */
   const [editFailed, setEditFailed] = useState(false)
-  if (initialIssue && state?.issue.id !== initialIssue.id) {
-    setState({ issue: initialIssue, drafts: {} })
+  if (initialIssue && state?.source !== initialIssue) {
+    setState({ issue: initialIssue, source: initialIssue, drafts: {} })
     setEditFailed(false)
   }
 
@@ -441,7 +442,7 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
    * the source processed. Rejected changes are dropped.
    */
   const applyReview = (source: IssueSource, decisions: ChangeDecision[], timed: boolean) =>
-    update(({ issue, drafts }) => {
+    update(({ issue, source: loaded, drafts }) => {
       const accepted = decisions.filter((decision) => decision.accepted).map((decision) => decision.change)
       const now = new Date().toISOString()
       let next = { ...issue }
@@ -493,6 +494,7 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
       delete remainingDrafts[source.id]
       return {
         drafts: remainingDrafts,
+        source: loaded,
         issue: {
           ...next,
           conversation: [...next.conversation, ...entries],

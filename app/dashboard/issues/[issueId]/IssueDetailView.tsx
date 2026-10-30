@@ -19,8 +19,9 @@ import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 const CARD_CLASSES = "flex min-w-0 flex-col rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
 
 // The body of an issue's page, once loaded: what it is, its work, its
-// conversation, and its properties on the side. Property edits are saved, the rest stays local.
-export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
+// conversation, and its properties on the side. Someone it was shared with can read and comment,
+// so everything else is disabled for them. Sources stay local.
+export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailData, onManageAccess?: () => void }) => {
   const t = useTranslations("issueDetail")
   const format = useFormatter()
   const { now, today } = data
@@ -41,7 +42,7 @@ export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
         </span>
       </div>
 
-      <IssueVisibilityNote issue={issue} />
+      <IssueVisibilityNote issue={issue} onManageAccess={onManageAccess} />
       {local.editFailed && <Callout tone="warning">{t("editError")}</Callout>}
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -61,20 +62,22 @@ export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
               t("checklist.progress", { done: doneItems, total: issue.checklistItems.length })
             }
           >
-            <IssueChecklist
-              id="issue-checklist"
-              items={issue.checklistItems}
-              people={data.options.people}
-              onEdit={local.editChecklist}
-              now={now}
-              today={today}
-            />
+            <fieldset disabled={data.readOnly} className="contents">
+              <IssueChecklist
+                id="issue-checklist"
+                items={issue.checklistItems}
+                people={data.options.people}
+                onEdit={local.editChecklist}
+                now={now}
+                today={today}
+              />
+            </fieldset>
           </SectionCard>
 
           <SectionCard
             title={t("sources.title")}
             meta={issue.sources.length > 0 ? format.number(issue.sources.length) : undefined}
-            action={<IssueAttachButton onAttach={local.attach} />}
+            action={!data.readOnly && <IssueAttachButton onAttach={local.attach} />}
           >
             <IssueSourceList sources={issue.sources} onOpenSource={sourceReview.openReview} />
           </SectionCard>
@@ -92,7 +95,9 @@ export const IssueDetailView = ({ data }: { data: IssueDetailData }) => {
           </section>
         </div>
 
-        <IssueProperties issue={issue} options={data.options} onEdit={local.edit} now={now} />
+        <fieldset disabled={data.readOnly} className="contents">
+          <IssueProperties issue={issue} options={data.options} onEdit={local.edit} now={now} />
+        </fieldset>
       </div>
 
       <SourceReviewDrawer {...sourceReview.drawerProps} />

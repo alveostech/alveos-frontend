@@ -114,6 +114,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
               onAttach={local.attach}
               onOpenSource={sourceReview.openReview}
               editFailed={local.editFailed}
+              readOnly={shown.readOnly}
             />
           )}
         </div>

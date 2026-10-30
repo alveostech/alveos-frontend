@@ -16,6 +16,8 @@ export type IssueDetailData = {
   options: IssueEditOptions
   /** The issue comes from the API, so its property edits are saved; a mock one's stay local. */
   live: boolean
+  /** The issue was shared with the user: they can read it and comment, nothing else. */
+  readOnly: boolean
   /** When the data was read, for SLA countdowns and "time ago" labels; ms since the epoch. */
   now: number
   /** The YYYY-MM-DD key of that day, for due dates. */
@@ -27,10 +29,18 @@ type IssueDetailState =
   | null
 
 /** The issue from the API with its department's statuses, members and labels; `null` if the API doesn't give it. */
-const loadLive = async(issueId: number): Promise<Pick<IssueDetailData, "issue" | "options"> | null> => {
+const loadLive = async(issueId: number): Promise<Pick<IssueDetailData, "issue" | "options" | "readOnly"> | null> => {
   const { status, data } = await client.issues.getIssue({ handler: { targetIssueId: issueId }, issueId })
   if (status !== 200) {
     return null
+  }
+  // someone it was shared with can't read the department, and edits nothing
+  if (data.access === "SHARED") {
+    return {
+      issue: toIssueDetail(data),
+      options: { statuses: [data.status], people: [], labels: data.labels },
+      readOnly: true,
+    }
   }
   const handler = { targetDepartmentId: data.department.id }
   const [statuses, members, labels] = await Promise.all([
@@ -45,6 +55,7 @@ const loadLive = async(issueId: number): Promise<Pick<IssueDetailData, "issue" |
       people: members.status === 200 ? members.data.items.map(({ id, name }) => ({ id, name })) : [],
       labels: labels.status === 200 ? labels.data : data.labels,
     },
+    readOnly: false,
   }
 }
 
@@ -55,6 +66,7 @@ const loadLive = async(issueId: number): Promise<Pick<IssueDetailData, "issue" |
  */
 export const useIssueDetail = (issueId: number | null) => {
   const [state, setState] = useState<IssueDetailState>(null)
+  const [version, setVersion] = useState(0)
 
   useEffect(() => {
     if (issueId === null) {
@@ -70,7 +82,7 @@ export const useIssueDetail = (issueId: number | null) => {
       }
       // TODO: drop the mock fallback once every list that opens issues reads them from the API
       const mock = mockIssueDetail(issueId)
-      return mock ? { issue: mock, options: mockIssueEditOptions(mock), live: false, ...clock } : null
+      return mock ? { issue: mock, options: mockIssueEditOptions(mock), live: false, readOnly: false, ...clock } : null
     }
 
     void load().then((data) => {
@@ -82,7 +94,7 @@ export const useIssueDetail = (issueId: number | null) => {
     return () => {
       cancelled = true
     }
-  }, [issueId])
+  }, [issueId, version])
 
   // A previous issue's data is stale as soon as the id changes.
   const current = state?.issueId === issueId ? state : null
@@ -90,5 +102,7 @@ export const useIssueDetail = (issueId: number | null) => {
     data: current?.data ?? null,
     notFound: current?.notFound ?? false,
     loading: issueId !== null && current === null,
+    /** Loads it again, e.g. after sharing it: what's shown stays until the new data is in. */
+    reload: () => setVersion((current) => current + 1),
   }
 }

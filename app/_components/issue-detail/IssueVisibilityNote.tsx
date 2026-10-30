@@ -7,10 +7,12 @@ type IssueVisibilityNoteProps = {
   issue: IssueDetail
   /** `banner` explains who and links to managing access (the page); `inline` is one short line (the drawer). */
   variant?: "banner" | "inline"
+  /** Shows "Manage access" on the banner. */
+  onManageAccess?: () => void
 }
 
 /** Who outside the issue's home department can see it; nothing when nobody can. */
-export const IssueVisibilityNote = ({ issue, variant = "banner" }: IssueVisibilityNoteProps) => {
+export const IssueVisibilityNote = ({ issue, variant = "banner", onManageAccess }: IssueVisibilityNoteProps) => {
   const t = useTranslations("issueDetail.visibility")
   const format = useFormatter()
   const { projectMembersOutside, sharedWith } = issue.visibility
@@ -52,10 +54,11 @@ export const IssueVisibilityNote = ({ issue, variant = "banner" }: IssueVisibili
       <span className="min-w-0 flex-1">
         {t.rich("banner", { count, department, who, b: (chunks) => <b className="font-semibold">{chunks}</b> })}
       </span>
-      {/* Doesn't do anything yet. */}
-      <Button variant="ghost" size="sm">
-        {t("manageAccess")}
-      </Button>
+      {onManageAccess && (
+        <Button variant="ghost" size="sm" onClick={onManageAccess}>
+          {t("manageAccess")}
+        </Button>
+      )}
     </div>
   )
 }

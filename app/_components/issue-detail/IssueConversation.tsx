@@ -31,6 +31,8 @@ const tabOf = (entry: IssueConversationEntry): ConversationFilter =>
 const LOG_ICONS: Record<LogEntry["kind"], LucideIcon> = {
   fieldsSet: Pencil,
   shared: Share2,
+  unshared: Share2,
+  departmentChanged: ArrowRightLeft,
   movedIntoProject: Folder,
   statusChanged: ArrowRightLeft,
   assigneeChanged: UserRound,
@@ -125,7 +127,15 @@ const IssueLogLine = ({ entry, now }: { entry: LogEntry, now: number }) => {
       break
     }
     case "shared":
-      content = t("shared", { actor: entry.actor, person: entry.person, department: entry.department })
+      content = entry.department
+        ? t("shared", { actor: entry.actor, person: entry.person, department: entry.department })
+        : t("sharedWith", { actor: entry.actor, person: entry.person })
+      break
+    case "unshared":
+      content = t("unshared", { actor: entry.actor, person: entry.person })
+      break
+    case "departmentChanged":
+      content = t("departmentChanged", { actor: entry.actor, from: entry.from, to: entry.to })
       break
     case "movedIntoProject":
       content = t("movedIntoProject", { actor: entry.actor, project: entry.project })

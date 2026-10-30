@@ -91,6 +91,8 @@ type IssueQuickViewBodyProps = {
   highlightEntryId?: number
   /** The last property edit couldn't be saved and was put back. */
   editFailed?: boolean
+  /** The issue was shared with the user: they can read it and comment, nothing else. */
+  readOnly?: boolean
 }
 
 /** A short version of the issue's page: chips, main properties, latest sources, checklist and the conversation, with links to the rest. */
@@ -106,6 +108,7 @@ export const IssueQuickViewBody = ({
   idPrefix,
   highlightEntryId,
   editFailed = false,
+  readOnly = false,
 }: IssueQuickViewBodyProps) => {
   const t = useTranslations("issueDetail")
   const { checklistItems: checklist, sources } = issue
@@ -122,7 +125,9 @@ export const IssueQuickViewBody = ({
       </div>
 
       <div className="flex flex-col gap-2">
-        <IssuePropertySummary issue={issue} options={options} onEdit={onEdit} />
+        <fieldset disabled={readOnly} className="contents">
+          <IssuePropertySummary issue={issue} options={options} onEdit={onEdit} />
+        </fieldset>
         {editFailed && <Callout tone="warning">{t("editError")}</Callout>}
         <Link href={href} className={LINK_CLASSES}>
           {t("drawer.allFields")}
@@ -157,15 +162,17 @@ export const IssueQuickViewBody = ({
             </span>
           )}
         </SectionTitle>
-        <IssueChecklist
-          id={`${idPrefix}-${issue.id}-checklist`}
-          items={checklist}
-          people={options.people}
-          onEdit={onChecklistEdit}
-          now={now}
-          today={today}
-          variant="compact"
-        />
+        <fieldset disabled={readOnly} className="contents">
+          <IssueChecklist
+            id={`${idPrefix}-${issue.id}-checklist`}
+            items={checklist}
+            people={options.people}
+            onEdit={onChecklistEdit}
+            now={now}
+            today={today}
+            variant="compact"
+          />
+        </fieldset>
       </section>
 
       <section aria-label={t("conversation.label")}>

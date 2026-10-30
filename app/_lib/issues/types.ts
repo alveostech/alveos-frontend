@@ -364,7 +364,10 @@ export type IssueConversationEntry = {
   /** `body` is Markdown. */
   | { kind: "message", author: string, fromCustomer: boolean, internal: boolean, body: string, attachments?: MessageAttachment[] }
   | { kind: "fieldsSet", actor: string, fields: { name: string, value: string }[] }
-  | { kind: "shared", actor: string, person: string, department: string }
+  /** `department` is the person's, in fixtures: the API doesn't record it. */
+  | { kind: "shared", actor: string, person: string, department?: string }
+  | { kind: "unshared", actor: string, person: string }
+  | { kind: "departmentChanged", actor: string, from: string, to: string }
   | { kind: "movedIntoProject", actor: string, project: string }
   | { kind: "statusChanged", actor: string, status: string }
   /** `null` once nobody is assigned. */

@@ -108,6 +108,15 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
         text: payload.text as string,
         changes: toChecklistChanges(payload.changes as ChecklistChangesPayload, refs.people),
       }
+    case "SHARED":
+    case "UNSHARED": {
+      const person = refs.people.find((candidate) => candidate.id === payload.userId)
+      return { ...base, kind: event.kind === "SHARED" ? "shared" : "unshared", person: person?.name ?? "" }
+    }
+    case "DEPARTMENT_CHANGED": {
+      const nameOf = (id: unknown) => refs.departments.find((candidate) => candidate.id === id)?.name ?? ""
+      return { ...base, kind: "departmentChanged", from: nameOf(payload.fromDepartmentId), to: nameOf(payload.toDepartmentId) }
+    }
     case "FIELD_VALUE_CHANGED":
       return { ...base, kind: "fieldsSet", fields: [toFieldChange(payload, refs)] }
     default:
@@ -117,7 +126,7 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
 
 /**
  * An API issue as its page and drawer show it, its messages and activity log merged oldest first.
- * What the API doesn't have yet starts empty: sources, SLA, sharing (phase 6).
+ * What the API doesn't have yet starts empty: sources, SLA, projects.
  */
 export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   ...toBoardIssue(issue),
@@ -135,5 +144,9 @@ export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
     ...issue.messages.map((message) => toMessageEntry(message, issue.id)),
   ].sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()),
   slaDetail: null,
-  visibility: { projectMembers: 0, projectMembersOutside: 0, sharedWith: [] },
+  visibility: {
+    projectMembers: 0,
+    projectMembersOutside: 0,
+    sharedWith: issue.sharedWithPeople.map(({ id, name }) => ({ id, name })),
+  },
 })
