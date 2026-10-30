@@ -24,7 +24,11 @@ export const StatusKindProgress = ({ counts, kinds }: { counts: StatusKindCounts
   return (
     <span
       role="img"
-      aria-label={kinds ? format.list(kinds.map((kind) => t(kind, { count: counts[kind] }))) : t("summary", counts)}
+      aria-label={
+        kinds
+          ? format.list(kinds.map((kind) => t(kind, { count: counts[kind] })))
+          : t("summary", { open: counts.OPEN, waiting: counts.WAITING, done: counts.DONE })
+      }
       className="flex h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10"
     >
       {shown.map(
