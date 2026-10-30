@@ -1,8 +1,10 @@
 import { useTranslations } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
+import { HomeGreeting } from "./_home/HomeGreeting"
+import { HomeGrid } from "./_home/HomeGrid"
+import { HomeHeaderActions } from "./_home/HomeHeaderActions"
 import { HomeTitle } from "./_home/HomeTitle"
-import { HomeWelcome } from "./_home/HomeWelcome"
 
 const Page = () => {
   const t = useTranslations("home")
@@ -18,9 +20,11 @@ const Page = () => {
           placeholder={t("searchPlaceholder")}
         />
       }
+      headerActions={<HomeHeaderActions />}
     >
-      <div className="flex flex-1 flex-col gap-4">
-        <HomeWelcome />
+      <div className="flex flex-1 flex-col">
+        <HomeGreeting />
+        <HomeGrid />
       </div>
     </DashboardPage>
   )

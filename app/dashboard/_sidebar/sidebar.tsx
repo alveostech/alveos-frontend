@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ChevronLeft, ChevronRight, Folders, Users, type LucideIcon } from "lucide-react"
+import { Folders, Pin, Users, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
@@ -11,6 +11,7 @@ import { getVisibleNavItems, type NavItem } from "./nav-items"
 import { SidebarExpandable } from "./SidebarExpandable"
 import { usePinnedSidebarItems } from "./use-pinned-sidebar-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
+import { useSidebarPeek } from "./use-sidebar-peek"
 import { useMyDepartments, useOpenableDepartments } from "@/app/_hooks/use-my-departments"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
@@ -114,6 +115,9 @@ export const Sidebar = () => {
   const myDepartments = useMyDepartments()
   const openableDepartments = useOpenableDepartments()
   const { collapsed, toggleCollapsed } = useSidebarCollapsed()
+  const { peeking, suppress: suppressPeek, peekHandlers } = useSidebarPeek(collapsed)
+  // Drawn as icons only: unpinned and not opened by hover/focus.
+  const compact = collapsed && !peeking
   const pathname = usePathname()
   const router = useRouter()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
@@ -152,7 +156,7 @@ export const Sidebar = () => {
       name={t("projects")}
       icon={Folders}
       pathname={pathname}
-      collapsed={collapsed}
+      collapsed={compact}
     />
   )
 
@@ -162,7 +166,7 @@ export const Sidebar = () => {
       name={t("yourDepartments")}
       icon={Users}
       pathname={pathname}
-      collapsed={collapsed}
+      collapsed={compact}
     />
   )
 
@@ -173,125 +177,140 @@ export const Sidebar = () => {
     router.refresh()
   }
 
+  const handleTogglePinned = () => {
+    if (!collapsed) {
+      suppressPeek()
+    }
+    toggleCollapsed()
+  }
+
+  // The wrapper keeps the sidebar's place in the page (narrow while unpinned); the panel
+  // inside opens over the page while an unpinned sidebar is hovered or focused.
   return (
-    <aside
-      data-collapsed={collapsed}
-      className={`sidebar sticky top-0 flex h-screen shrink-0 flex-col gap-1 border-r border-black/8 p-4 dark:border-white/[.145] ${
-        collapsed ? "items-center" : ""
-      }`}
-    >
-      <div
-        className={`flex ${
-          collapsed
-            ? "flex-col items-center gap-1"
-            : "h-10 items-center justify-between gap-2 pl-1"
-        }`}
+    <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
+      <aside
+        {...peekHandlers}
+        className={`group/sidebar sticky top-0 flex h-screen flex-col gap-1 border-r border-black/8 p-4 transition-[width] duration-150 ease-out dark:border-white/[.145] ${
+          peeking ? "w-(--sidebar-width-expanded) bg-background shadow-xl" : "w-full"
+        } ${compact ? "items-center" : ""}`}
       >
-        <Logo collapsed={collapsed} href="/dashboard" />
-
-        <button
-          type="button"
-          onClick={toggleCollapsed}
-          title={collapsed ? t("expand") : t("collapse")}
-          className="flex size-10 shrink-0 items-center justify-center rounded text-sm text-zinc-600 hover:bg-black/5 dark:text-zinc-400 dark:hover:bg-white/10"
-        >
-          {collapsed ? (
-            <ChevronRight className="size-5 shrink-0" />
-          ) : (
-            <ChevronLeft className="size-5 shrink-0" />
-          )}
-        </button>
-      </div>
-
-      <div className={collapsed ? "" : "mb-2"}>
-        <OrganizationSwitcher
-          id="sidebar-organization-switcher"
-          organizations={memberships.map((m) => ({
-            id: m.organizationId,
-            name: m.organization.name,
-            role: tRoles(m.role),
-          }))}
-          value={activeOrganizationId}
-          onChange={handleOrganizationChange}
-          collapsed={collapsed}
-          onCollapsedClick={toggleCollapsed}
-        />
-      </div>
-
-      {items.map((item) => {
-        const link = <NavLink key={item.href} item={item} pathname={pathname} collapsed={collapsed} />
-        // Pinned views drop down under their entry; a collapsed sidebar has no room for them.
-        if (item.labelKey !== "issues" || collapsed) {
-          return link
-        }
-        return (
-          <SidebarExpandable
-            key={item.href}
-            id="issues"
-            name={tNav(item.labelKey)}
-            link={link}
-            subItems={pinnedItems.issues()}
-          />
-        )
-      })}
-
-      {/* All projects, with the pinned ones dropping down under the entry. */}
-      <nav
-        aria-label={t("projects")}
-        className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-white/[.145] ${
-          collapsed ? "items-center" : ""
-        }`}
-      >
-        {collapsed ? (
-          projectsLink
-        ) : (
-          <SidebarExpandable
-            id="projects"
-            name={t("projects")}
-            link={projectsLink}
-            subItems={pinnedItems.projects()}
-          />
-        )}
-      </nav>
-
-      {/* Org admins see every department; the rest, those they belong to. */}
-      {(activeMembership?.role === "ADMIN" || myDepartments.length > 0) && (
-        <nav
-          aria-label={t("yourDepartments")}
-          className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-white/[.145] ${
-            collapsed ? "items-center" : ""
+        <div
+          className={`flex ${
+            compact
+              ? "flex-col items-center gap-1"
+              : "h-10 items-center justify-between gap-2 pl-1"
           }`}
         >
-          {/* The pinned departments drop down under the entry, each with its own pinned views. */}
-          {collapsed ? (
-            departmentsLink
+          <Logo collapsed={compact} href="/dashboard" />
+
+          {/* Pinned keeps the sidebar open; unpinned it shrinks to icons and opens on hover.
+              Like a card's PinButton, shown only while the sidebar is hovered or focused. */}
+          {!compact && (
+            <button
+              type="button"
+              onClick={handleTogglePinned}
+              aria-pressed={!collapsed}
+              aria-label={collapsed ? t("pin") : t("unpin")}
+              title={collapsed ? t("pin") : t("unpin")}
+              className={`flex size-10 shrink-0 items-center justify-center rounded text-sm opacity-0 transition-opacity group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 ${
+                collapsed
+                  ? "text-zinc-400 hover:text-black dark:text-zinc-500 dark:hover:text-zinc-50"
+                  : "text-black dark:text-zinc-50"
+              }`}
+            >
+              {/* Same mark as PinButton: tilted, filled while pinned. */}
+              <Pin aria-hidden className={`size-4 shrink-0 rotate-45 ${collapsed ? "" : "fill-current"}`} />
+            </button>
+          )}
+        </div>
+
+        {items.map((item) => {
+          const link = <NavLink key={item.href} item={item} pathname={pathname} collapsed={compact} />
+          // Pinned views drop down under their entry; a collapsed sidebar has no room for them.
+          if (item.labelKey !== "issues" || compact) {
+            return link
+          }
+          return (
+            <SidebarExpandable
+              key={item.href}
+              id="issues"
+              name={tNav(item.labelKey)}
+              link={link}
+              subItems={pinnedItems.issues()}
+            />
+          )
+        })}
+
+        {/* All projects, with the pinned ones dropping down under the entry. */}
+        <nav
+          aria-label={t("projects")}
+          className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-white/[.145] ${
+            compact ? "items-center" : ""
+          }`}
+        >
+          {compact ? (
+            projectsLink
           ) : (
             <SidebarExpandable
-              id="departments"
-              name={t("yourDepartments")}
-              link={departmentsLink}
-              subItems={pinnedItems.departments(openableDepartments ?? [])}
+              id="projects"
+              name={t("projects")}
+              link={projectsLink}
+              subItems={pinnedItems.projects()}
             />
           )}
         </nav>
-      )}
 
-      <div
-        className={`mt-auto flex flex-col gap-1 border-t border-black/8 pt-2 dark:border-white/[.145] ${
-          collapsed ? "items-center" : "w-full"
-        }`}
-      >
-        <UserMenu
-          id="sidebar-user-menu"
-          name={user?.name ?? PLACEHOLDER_USER.name}
-          email={user?.email ?? PLACEHOLDER_USER.email}
-          avatarColor={user?.avatarColor}
-          profileHref="/dashboard/profile"
-          onLogout={handleLogout}
-          collapsed={collapsed}
-          loggingOut={loggingOut}
-        />
-      </div>
-    </aside>
+        {/* Org admins see every department; the rest, those they belong to. */}
+        {(activeMembership?.role === "ADMIN" || myDepartments.length > 0) && (
+          <nav
+            aria-label={t("yourDepartments")}
+            className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-white/[.145] ${
+              compact ? "items-center" : ""
+            }`}
+          >
+            {/* The pinned departments drop down under the entry, each with its own pinned views. */}
+            {compact ? (
+              departmentsLink
+            ) : (
+              <SidebarExpandable
+                id="departments"
+                name={t("yourDepartments")}
+                link={departmentsLink}
+                subItems={pinnedItems.departments(openableDepartments ?? [])}
+              />
+            )}
+          </nav>
+        )}
+
+        <div
+          className={`mt-auto flex flex-col gap-1 border-t border-black/8 pt-2 dark:border-white/[.145] ${
+            compact ? "items-center" : "w-full"
+          }`}
+        >
+          <OrganizationSwitcher
+            id="sidebar-organization-switcher"
+            organizations={memberships.map((m) => ({
+              id: m.organizationId,
+              name: m.organization.name,
+              role: tRoles(m.role),
+            }))}
+            value={activeOrganizationId}
+            onChange={handleOrganizationChange}
+            collapsed={compact}
+            onCollapsedClick={toggleCollapsed}
+          />
+          <UserMenu
+            id="sidebar-user-menu"
+            name={user?.name ?? PLACEHOLDER_USER.name}
+            email={user?.email ?? PLACEHOLDER_USER.email}
+            avatarColor={user?.avatarColor}
+            profileHref="/dashboard/profile"
+            onLogout={handleLogout}
+            collapsed={compact}
+            loggingOut={loggingOut}
+          />
+        </div>
+      </aside>
+    </div>
   )
 }
