@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { toDateKey } from "./my-work"
-import { mockProjectOverview } from "./project-overview-mock"
 import type { ProjectOverview, ProjectSummary } from "./types"
 
 export type ProjectOverviewData = ProjectOverview & {
@@ -13,8 +12,8 @@ export type ProjectOverviewData = ProjectOverview & {
 }
 
 /**
- * A project's Overview data. Reads mock data until the API has it; loaded on
- * the client like a real fetch, so times use the browser's clock.
+ * A project's Overview data, loaded on the client so times use the browser's clock.
+ * TODO: empty until the API has it.
  */
 export const useProjectOverview = (project: ProjectSummary) => {
   const [data, setData] = useState<ProjectOverviewData | null>(null)
@@ -22,7 +21,11 @@ export const useProjectOverview = (project: ProjectSummary) => {
   useEffect(() => {
     let cancelled = false
 
-    void Promise.resolve(mockProjectOverview(project)).then((overview) => {
+    void Promise.resolve<ProjectOverview>({
+      progress: project.departments.map((department) => ({ department, counts: { OPEN: 0, WAITING: 0, DONE: 0 } })),
+      overdue: [],
+      activity: [],
+    }).then((overview) => {
       if (!cancelled) {
         setData({ ...overview, now: Date.now(), today: toDateKey(new Date()) })
       }

@@ -1,7 +1,7 @@
 // Issue domain types, modelled on the design decisions document. Enums come from the
 // generated SDK; the API has no issue endpoints yet, so the rest stands in for them until then.
 import type { ReactNode } from "react"
-import type { IssueStatusSchema, IssueTypeSchema, UserPublicSchema } from "@/sdk/api"
+import type { IssueStatusSchema, IssueTypeSchema, ProjectSummarySchema, UserPublicSchema } from "@/sdk/api"
 
 /** Fixed system field, never customised: SLA and sorting depend on it. */
 export const ISSUE_PRIORITIES = ["URGENT", "HIGH", "MEDIUM", "LOW"] as const satisfies (keyof IssueTypeSchema["slaTargets"])[]
@@ -89,7 +89,7 @@ export type Project = {
 }
 
 /** Whether a project is going on, done (still listed, members keep access) or archived (hidden, restorable). */
-export type ProjectStatus = "active" | "completed" | "archived"
+export type ProjectStatus = ProjectSummarySchema["status"]
 
 /** How a project is doing: late work, steady progress, no recent activity, or no issues yet. */
 export type ProjectHealth = "atRisk" | "onTrack" | "quiet" | "empty"
@@ -107,11 +107,11 @@ export type ProjectSummary = Project & {
   /** The departments its issues come from, lead first. */
   departments: { id: number, name: string }[]
   issueCounts: Record<IssueStatusKind, number>
-  members: ProjectMember[]
+  members: ProjectSummarySchema["members"]
   /** The signed-in user's role in the project; null when they see it without being in it (e.g. as an org admin). */
   myRole: ProjectRole | null
-  /** Who created the project. */
-  createdBy: MockPerson
+  /** Who created the project; `null` once their account is gone. */
+  createdBy: Pick<MockPerson, "name" | "avatarColor"> | null
   health: ProjectHealth
   /** The assistant's one-line note on what needs attention, if anything. */
   insight: string | null
@@ -137,7 +137,8 @@ export type MockPerson = {
 }
 
 /** Someone in a project, with their role in it. */
-export type ProjectMember = MockPerson & {
+export type ProjectMember = Pick<MockPerson, "id" | "name" | "email" | "avatarColor" | "blocked" | "accountCompleted"> & {
+  departments: DepartmentRef[]
   role: ProjectRole
   /** Local calendar date they joined the project, YYYY-MM-DD. */
   joinedAt: string

@@ -7,7 +7,7 @@ import type { ProjectSummary } from "./types"
 export const MOCK_PROJECTS: ProjectSummary[] = [
   {
     ...X200_ROLLOUT,
-    status: "active",
+    status: "ACTIVE",
     leadDepartment: SUPPORT,
     description: "Support guides, firmware fixes and spare parts for the X200 launch.",
     createdAt: "2026-08-20",
@@ -41,7 +41,7 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
   {
     id: 2,
     name: "Customer portal",
-    status: "active",
+    status: "ACTIVE",
     leadDepartment: DEVELOPMENT,
     description: "Self-service portal where customers follow their requests.",
     createdAt: "2026-07-14",
@@ -71,7 +71,7 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
   {
     id: 3,
     name: "Office move",
-    status: "active",
+    status: "ACTIVE",
     leadDepartment: OPERATIONS,
     description: "Moving the service centre to the new building.",
     createdAt: "2026-10-05",
@@ -96,7 +96,7 @@ export const MOCK_PROJECTS: ProjectSummary[] = [
   {
     id: 4,
     name: "Training videos",
-    status: "active",
+    status: "ACTIVE",
     leadDepartment: SUPPORT,
     description: "Recorded procedures for onboarding new support staff.",
     createdAt: "2026-10-21",

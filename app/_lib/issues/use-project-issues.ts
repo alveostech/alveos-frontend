@@ -1,17 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { DEPARTMENT_STATUSES } from "./mock-config"
 import { toDateKey } from "./my-work"
-import { MOCK_PROJECT_ISSUES } from "./project-issues-mock"
 import type { MultiDepartmentIssues, ProjectSummary } from "./types"
 
 /** A project's issues; its departments come lead first. */
 export type ProjectIssuesData = MultiDepartmentIssues
 
 /**
- * A project's issues, from every department they come from. Reads mock data
- * until the API has issue endpoints; loaded on the client like a real fetch.
+ * A project's issues, from every department they come from.
+ * TODO: nothing yet, until issues can be in a project.
  */
 export const useProjectIssues = (project: ProjectSummary) => {
   const [data, setData] = useState<ProjectIssuesData | null>(null)
@@ -22,9 +20,9 @@ export const useProjectIssues = (project: ProjectSummary) => {
     void Promise.resolve({
       departments: project.departments.map((department) => ({
         department,
-        statuses: DEPARTMENT_STATUSES[department.id] ?? [],
+        statuses: [],
       })),
-      issues: MOCK_PROJECT_ISSUES[project.id] ?? [],
+      issues: [],
     }).then((issues) => {
       if (!cancelled) {
         setData({ ...issues, now: Date.now(), today: toDateKey(new Date()) })
