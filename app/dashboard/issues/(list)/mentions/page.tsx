@@ -18,16 +18,20 @@ const PANEL_ID = "mentions-list"
 
 // Mentions of the user and issues shared with them, as a split view: the list
 // on the left, the selected item's issue on the right. On narrow screens the
-// issue opens in the drawer instead. Read state is local only.
+// issue opens in the drawer instead. Opening a mention marks it read.
 const MentionsAndSharedPage = () => {
   const t = useTranslations("issues.mentions")
-  const { data, loading } = useMentionsAndShared()
+  const { data, loading, error, markRead } = useMentionsAndShared()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const [{ show, item: selectedId }, setQueryState] = useMentionsQueryState()
   const { openIssue } = useIssueDrawerQueryState()
   const split = useMediaQuery("(min-width: 1024px)")
   // Opened in this session, on top of what the data says was read.
   const [readIds, setReadIds] = useState<ReadonlySet<number>>(new Set())
+
+  if (error) {
+    return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+  }
 
   if (!data) {
     return showLoadingSkeleton ? <Skeleton count={5} /> : null
@@ -39,6 +43,9 @@ const MentionsAndSharedPage = () => {
     data.items.filter((item) => (!kind || item.kind === kind) && !item.read && !readIds.has(item.id)).length
 
   const select = (item: InboxItem) => {
+    if (item.kind === "mention" && !item.read && !readIds.has(item.id)) {
+      markRead([item.id])
+    }
     setReadIds((current) => new Set(current).add(item.id))
     setQueryState({ item: item.id })
     if (!split) {

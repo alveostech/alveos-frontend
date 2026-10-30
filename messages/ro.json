@@ -86,6 +86,7 @@
       "completed": "„{title}” este completă și acum e în board-ul {department}."
     },
     "mentions": {
+      "loadError": "Mențiunile tale nu au putut fi încărcate. Încearcă din nou.",
       "label": "Mențiuni și partajate",
       "filtersLabel": "Arată",
       "filters": {

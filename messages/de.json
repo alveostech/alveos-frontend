@@ -86,6 +86,7 @@
       "completed": "„{title}“ ist vollständig und jetzt im Board von {department}."
     },
     "mentions": {
+      "loadError": "Deine Erwähnungen konnten nicht geladen werden. Versuch es noch einmal.",
       "label": "Erwähnungen und geteilt",
       "filtersLabel": "Anzeigen",
       "filters": {

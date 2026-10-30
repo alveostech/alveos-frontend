@@ -86,6 +86,7 @@
       "completed": "“{title}” is complete and now on the {department} board."
     },
     "mentions": {
+      "loadError": "Couldn’t load your mentions. Try again.",
       "label": "Mentions and shared",
       "filtersLabel": "Show",
       "filters": {

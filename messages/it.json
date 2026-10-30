@@ -86,6 +86,7 @@
       "completed": "“{title}” è completa ed è ora nel board di {department}."
     },
     "mentions": {
+      "loadError": "Non è stato possibile caricare le tue menzioni. Riprova.",
       "label": "Menzioni e condivise",
       "filtersLabel": "Mostra",
       "filters": {
