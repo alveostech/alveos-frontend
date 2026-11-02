@@ -1,8 +1,24 @@
 "use client"
 
-import { useMyDepartments } from "@/app/_hooks/use-my-departments"
 import { useMyWorkQueryState } from "@/app/_hooks/use-my-work-query-state"
 import { useIssueChipFilters, type IssueChipValues } from "@/app/_lib/issues/use-issue-chip-filters"
+import { useSession } from "@/app/_providers/session-provider"
+
+/**
+ * The departments I belong to in every organization, since My work spans them all; each named after
+ * its organization too when there's more than one.
+ */
+const useMyDepartmentsEverywhere = () => {
+  const memberships = useSession().memberships.filter(({ blocked }) => !blocked)
+  const several = memberships.length > 1
+  return memberships
+    .flatMap(({ organization, departmentUsers }) =>
+      departmentUsers.map(({ department }) => ({
+        id: department.id,
+        name: several ? [department.name, organization.name].join(" · ") : department.name,
+      })))
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
 
 /** The chips of My work, from the URL, so the bar and the list read the same choice. */
 export const useMyWorkChips = () => {
@@ -12,5 +28,5 @@ export const useMyWorkChips = () => {
     ...(department !== undefined && { department }),
     ...(priority !== undefined && { priority }),
   })
-  return useIssueChipFilters(values, onChange, useMyDepartments())
+  return useIssueChipFilters(values, onChange, useMyDepartmentsEverywhere())
 }
