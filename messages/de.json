@@ -2059,7 +2059,7 @@
     "leadIs": "Leitende Abteilung: {department}",
     "searchPlaceholder": "Projekte suchen",
     "empty": "Du bist noch in keinem Projekt.",
-    "noResults": "Kein Projekt passt zu deiner Suche.",
+    "noResults": "Kein Projekt passt zu deiner Suche oder deinen Filtern.",
     "loadError": "Die Projekte konnten nicht geladen werden. Versuch es noch einmal."
   },
   "departments": {

@@ -2059,7 +2059,7 @@
     "leadIs": "Reparto guida: {department}",
     "searchPlaceholder": "Cerca progetti",
     "empty": "Non fai ancora parte di nessun progetto.",
-    "noResults": "Nessun progetto corrisponde alla ricerca.",
+    "noResults": "Nessun progetto corrisponde alla ricerca o ai filtri.",
     "loadError": "Non è stato possibile caricare i progetti. Riprova."
   },
   "departments": {
