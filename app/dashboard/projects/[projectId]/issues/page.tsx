@@ -12,7 +12,7 @@ import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
 import type { IssueGrouping } from "@/app/_lib/issues/types"
-import { useIssueChipFilters } from "@/app/_lib/issues/use-issue-chip-filters"
+import { toIssueChipApiFilters, useIssueChipFilters } from "@/app/_lib/issues/use-issue-chip-filters"
 import { useProjectIssues } from "@/app/_lib/issues/use-project-issues"
 import { useProject } from "../project-context"
 
@@ -22,8 +22,9 @@ const ProjectIssuesPage = () => {
   const tDepartment = useTranslations("department.issues")
   const { project } = useProject()
   const [{ layout, group, ...chips }, setQueryState] = useProjectIssuesQueryState()
-  const { filters, apiFilters } = useIssueChipFilters(chips, setQueryState, project.departments, { perDepartment: true })
-  const { data, loading, error, moveIssue } = useProjectIssues(project, apiFilters)
+  const { data, departmentOptions, loading, error, moveIssue } = useProjectIssues(project, toIssueChipApiFilters(chips))
+  // The chips' options come with the project's departments: members from elsewhere can't list a department's own.
+  const { filters } = useIssueChipFilters(chips, setQueryState, project.departments, { perDepartment: true, departmentOptions })
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()

@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import client from "@/sdk/client"
+import type { ProjectDepartmentSchema } from "@/sdk/api"
 import { useIssuesVersion } from "./issue-events"
 import { toDateKey } from "./my-work"
-import type { BoardIssue, DepartmentStatuses, MultiDepartmentIssues, ProjectSummary } from "./types"
+import type { BoardIssue, MultiDepartmentIssues, ProjectSummary } from "./types"
 import { toBoardIssue } from "./use-department-issues"
 import type { OrganizationIssueFilter } from "./use-issue-chip-filters"
 
@@ -36,11 +37,12 @@ const loadProjectIssues = async(projectId: number, filters: OrganizationIssueFil
 
 /**
  * A project's issues, from every department they come from, narrowed by `filters`, and each
- * department's statuses. `moveIssue` changes an issue's status, shown at once and undone if the
+ * department's statuses, and what each department's Assignee and Type chips offer (`departmentOptions`,
+ * not narrowed by `filters`). `moveIssue` changes an issue's status, shown at once and undone if the
  * API refuses it.
  */
 export const useProjectIssues = (project: Pick<ProjectSummary, "id">, filters: OrganizationIssueFilter[] = []) => {
-  const [departments, setDepartments] = useState<DepartmentStatuses[] | null>(null)
+  const [departments, setDepartments] = useState<ProjectDepartmentSchema[] | null>(null)
   const [issues, setIssues] = useState<BoardIssue[] | null>(null)
   const [clock, setClock] = useState({ now: 0, today: "" })
   const [error, setError] = useState(false)
@@ -96,5 +98,5 @@ export const useProjectIssues = (project: Pick<ProjectSummary, "id">, filters: O
   }
 
   const data: ProjectIssuesData | null = departments && issues && { departments, issues, ...clock }
-  return { data, loading: data === null && !error, error, moveIssue }
+  return { data, departmentOptions: departments ?? undefined, loading: data === null && !error, error, moveIssue }
 }

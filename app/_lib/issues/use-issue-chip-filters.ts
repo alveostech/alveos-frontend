@@ -26,25 +26,43 @@ const isAny = (field: WorkFilter["field"], value: string | number | null): WorkF
 // 0 stands for "no department" in the department stores: nothing to load
 const NO_DEPARTMENT = 0
 
+type Named = { id: number, name: string }
+
+/** What a department's Assignee and Type chips offer, when the page has it already (e.g. a project's, from the API). */
+export type DepartmentChipOptions = { department: { id: number }, assignees: Named[], issueTypes: Named[] }
+
+/** The API filters for what's picked; a page that needs them before the chips (e.g. to load their options) builds them here. */
+export const toIssueChipApiFilters = ({ department, priority, assignee = null, type = null }: IssueChipValues): OrganizationIssueFilter[] => [
+  ...isAny("department", department),
+  ...isAny("priority", priority),
+  ...(assignee === null ? [] : [{ field: "assignee" as const, operator: "IS_ANY_OF" as const, values: [String(assignee)] }]),
+  ...(type === null ? [] : [{ field: "type" as const, operator: "IS_ANY_OF" as const, values: [String(type)] }]),
+]
+
 /**
  * The chips of a page of issues from several departments, built from what's picked (kept by the
  * page, e.g. in the URL). Assignee and type belong to one department, so with `perDepartment`
- * their chips show once a department is picked; changing department clears them.
+ * their chips show once a department is picked; changing department clears them. Their options
+ * come from the department's own lists, or from `departmentOptions` when given: someone outside a
+ * department can't read its lists.
  */
 export const useIssueChipFilters = (
   values: IssueChipValues,
   onChange: (next: Partial<IssueChipValues>) => void,
   departments: { id: number, name: string }[],
-  { perDepartment = false } = {},
+  { perDepartment = false, departmentOptions }: { perDepartment?: boolean, departmentOptions?: DepartmentChipOptions[] } = {},
 ) => {
   const t = useTranslations("issueFilters")
   const tPriority = useTranslations("issuePriority.values")
   const { department, priority, assignee = null, type = null } = values
   const pickedDepartment = departments.find((candidate) => candidate.id === department)
-  const optionsOf = perDepartment ? pickedDepartment?.id ?? NO_DEPARTMENT : NO_DEPARTMENT
-  const { members } = useDepartmentFilterOptions(optionsOf)
-  const { issueTypes } = useDepartmentIssueTypes(optionsOf)
-  const types = issueTypes.filter((issueType) => !issueType.archived)
+  const optionsOf = perDepartment && !departmentOptions ? pickedDepartment?.id ?? NO_DEPARTMENT : NO_DEPARTMENT
+  const loaded = {
+    members: useDepartmentFilterOptions(optionsOf).members,
+    types: useDepartmentIssueTypes(optionsOf).issueTypes.filter((issueType) => !issueType.archived),
+  }
+  const given = departmentOptions?.find((entry) => entry.department.id === pickedDepartment?.id)
+  const { members, types } = departmentOptions ? { members: given?.assignees ?? [], types: given?.issueTypes ?? [] } : loaded
   const pickedAssignee = members.find((member) => member.id === assignee)
   const pickedType = types.find((issueType) => issueType.id === type)
 
@@ -92,11 +110,6 @@ export const useIssueChipFilters = (
   ]
 
   const workFilters: WorkFilter[] = [...isAny("department", department), ...isAny("priority", priority)]
-  const apiFilters: OrganizationIssueFilter[] = [
-    ...workFilters,
-    ...(assignee === null ? [] : [{ field: "assignee" as const, operator: "IS_ANY_OF" as const, values: [String(assignee)] }]),
-    ...(type === null ? [] : [{ field: "type" as const, operator: "IS_ANY_OF" as const, values: [String(type)] }]),
-  ]
 
-  return { filters, workFilters, apiFilters }
+  return { filters, workFilters, apiFilters: toIssueChipApiFilters(values) }
 }
