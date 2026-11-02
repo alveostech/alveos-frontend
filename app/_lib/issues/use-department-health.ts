@@ -21,12 +21,13 @@ export type DepartmentHealthData = {
 }
 
 /**
- * A department's health at a glance, for its overview card. `null` while loading, or if
- * loading failed. The API has no SLA clocks yet: those read as none.
+ * A department's health at a glance, for its overview card: at risk while an issue breaches its
+ * SLA. `null` while loading, or if loading failed; the SLA figures read as none if theirs fails.
  */
 export const useDepartmentHealth = (departmentId: number): DepartmentHealthData | null => {
   const { issueTypes } = useDepartmentIssueTypes(departmentId)
   const [open, setOpen] = useState<number | null>(null)
+  const [sla, setSla] = useState<{ slaOnTime: number | null, breached: number } | null>(null)
   const needsTriage = useDepartmentTriageCount(departmentId)
 
   useEffect(() => {
@@ -50,6 +51,15 @@ export const useDepartmentHealth = (departmentId: number): DepartmentHealthData 
         }
       })
 
+    void client.issues.getDepartmentOverview({ handler: { targetDepartmentId: departmentId } })
+      .then(({ status, data }) => (status === 200 ? { slaOnTime: data.slaOnTime, breached: data.breachedCount } : null))
+      .catch(() => null)
+      .then((loaded) => {
+        if (!cancelled) {
+          setSla(loaded)
+        }
+      })
+
     return () => {
       cancelled = true
     }
@@ -60,11 +70,10 @@ export const useDepartmentHealth = (departmentId: number): DepartmentHealthData 
   }
 
   return {
-    // TODO: from the SLA clocks, once the API computes them
-    health: "onTrack",
+    health: sla && sla.breached > 0 ? "atRisk" : "onTrack",
     open,
-    slaOnTime: null,
-    breached: 0,
+    slaOnTime: sla?.slaOnTime ?? null,
+    breached: sla?.breached ?? 0,
     needsTriage,
     typeNames: issueTypes.filter((issueType) => !issueType.archived).map((issueType) => issueType.name),
   }
