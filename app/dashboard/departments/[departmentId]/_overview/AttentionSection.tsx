@@ -1,46 +1,46 @@
 import { useRouter } from "next/navigation"
-import { Inbox, Mail, TriangleAlert, type LucideIcon } from "lucide-react"
-import { useFormatter, useTranslations } from "next-intl"
+import { CalendarClock, Inbox, Mail, type LucideIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { AttentionSection as AttentionList } from "@/app/_components/attention-section/AttentionSection"
-import type { DepartmentAttentionItem } from "@/app/_lib/issues/department-overview-mock"
+import type { DepartmentAttentionItem } from "@/app/_lib/issues/use-department-overview"
 import { shortName } from "./short-name"
 
-// Red for a breach, then less urgent.
+// Red for overdue work, then less urgent.
 const KIND_ICONS: Record<DepartmentAttentionItem["kind"], { icon: LucideIcon, color: string }> = {
-  slaBreached: { icon: TriangleAlert, color: "text-red-600 dark:text-red-400" },
+  overdue: { icon: CalendarClock, color: "text-red-600 dark:text-red-400" },
   triage: { icon: Inbox, color: "text-orange-600 dark:text-orange-400" },
   drafts: { icon: Mail, color: "text-amber-600 dark:text-amber-300" },
 }
 
 type AttentionSectionProps = {
   items: DepartmentAttentionItem[]
-  /** Items beyond the ones listed. */
+  /** Overdue issues beyond the ones listed. */
   more: number
-  /** Where "Details" and "+N more" lead, e.g. the department's issues. */
+  /** Where "+N more" and the drafts lead, e.g. the department's issues. */
   href: string
-  now: number
+  /** Where the triage item leads: the department's issues waiting for triage. */
+  triageHref: string
 }
 
-/** "Needs you today": what's waiting on the department, the most urgent first. */
-export const AttentionSection = ({ items, more, href, now }: AttentionSectionProps) => {
+/** "Needs you today": what's waiting on the department, the most urgent first. An overdue issue opens it. */
+export const AttentionSection = ({ items, more, href, triageHref }: AttentionSectionProps) => {
   const t = useTranslations("department.overview.attention")
-  const format = useFormatter()
   const router = useRouter()
 
   const text = (item: DepartmentAttentionItem) => {
     switch (item.kind) {
-      case "slaBreached":
+      case "overdue":
         return {
           title: item.title,
-          detail: t("slaBreached", {
-            ago: format.relativeTime(now - item.breachedMinutesAgo * 60 * 1000, { now, style: "short" }),
-            name: shortName(item.assignee),
-          }),
+          detail: item.assignee
+            ? t("overdue", { count: item.daysLate, name: shortName(item.assignee) })
+            : t("overdueUnassigned", { count: item.daysLate }),
+          onDetails: () => router.push(`/dashboard/issues/${item.issueId}`),
         }
       case "triage":
-        return { title: t("triage", { count: item.count }), detail: item.detail }
+        return { title: t("triage", { count: item.count }), detail: t("triageDetail"), onDetails: () => router.push(triageHref) }
       case "drafts":
-        return { title: t("drafts", { count: item.count }), detail: item.detail }
+        return { title: t("drafts", { count: item.count }), detail: item.detail, onDetails: () => router.push(href) }
     }
   }
 
@@ -51,7 +51,6 @@ export const AttentionSection = ({ items, more, href, now }: AttentionSectionPro
         icon: KIND_ICONS[item.kind].icon,
         iconClassName: KIND_ICONS[item.kind].color,
         ...text(item),
-        onDetails: () => router.push(href),
       }))}
       more={more}
       moreHref={href}

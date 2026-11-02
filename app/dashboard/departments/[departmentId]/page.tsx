@@ -58,7 +58,7 @@ const DepartmentOverviewPage = () => {
           items={data.attention}
           more={data.moreAttention}
           href={`${base}/issues`}
-          now={data.now}
+          triageHref={`/dashboard/issues/triage?department=${department.id}`}
         />
         <div className="grid items-start gap-4 md:grid-cols-2">
           <StatusSection issuesHref={`${base}/issues`} statuses={data.statuses} types={data.types}>

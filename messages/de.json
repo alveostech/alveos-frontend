@@ -1270,7 +1270,9 @@
         "fixSlower": "+{minutes} Min. ggü. letzter Woche"
       },
       "attention": {
-        "slaBreached": "SLA überschritten {ago} · {name}",
+        "overdue": "{count, plural, one {# Tag} other {# Tage}} überfällig · {name}",
+        "overdueUnassigned": "{count, plural, one {# Tag} other {# Tage}} überfällig · nicht zugewiesen",
+        "triageDetail": "Pflichtfelder auszufüllen",
         "triage": "{count, plural, one {# Anfrage muss gesichtet werden} other {# Anfragen müssen gesichtet werden}}",
         "drafts": "{count, plural, one {# Antwort als Entwurf} other {# Antworten als Entwurf}}"
       },

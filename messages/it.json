@@ -1270,7 +1270,9 @@
         "fixSlower": "+{minutes} min rispetto alla settimana scorsa"
       },
       "attention": {
-        "slaBreached": "SLA sforato {ago} · {name}",
+        "overdue": "{count, plural, one {# giorno} other {# giorni}} di ritardo · {name}",
+        "overdueUnassigned": "{count, plural, one {# giorno} other {# giorni}} di ritardo · non assegnato",
+        "triageDetail": "Campi obbligatori da compilare",
         "triage": "{count, plural, one {# richiesta da smistare} other {# richieste da smistare}}",
         "drafts": "{count, plural, one {# risposta in bozza} other {# risposte in bozza}}"
       },

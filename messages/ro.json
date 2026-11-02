@@ -1270,7 +1270,9 @@
         "fixSlower": "+{minutes} min față de săptămâna trecută"
       },
       "attention": {
-        "slaBreached": "SLA depășit {ago} · {name}",
+        "overdue": "{count, plural, one {# zi} few {# zile} other {# de zile}} întârziere · {name}",
+        "overdueUnassigned": "{count, plural, one {# zi} few {# zile} other {# de zile}} întârziere · neatribuit",
+        "triageDetail": "Câmpuri obligatorii de completat",
         "triage": "{count, plural, one {# cerere de triat} few {# cereri de triat} other {# de cereri de triat}}",
         "drafts": "{count, plural, one {# răspuns în ciornă} few {# răspunsuri în ciornă} other {# de răspunsuri în ciornă}}"
       },

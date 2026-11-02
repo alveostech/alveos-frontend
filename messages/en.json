@@ -1270,7 +1270,9 @@
         "fixSlower": "+{minutes} min vs last week"
       },
       "attention": {
-        "slaBreached": "SLA breached {ago} · {name}",
+        "overdue": "{count, plural, one {# day} other {# days}} late · {name}",
+        "overdueUnassigned": "{count, plural, one {# day} other {# days}} late · unassigned",
+        "triageDetail": "Required fields to fill in",
         "triage": "{count, plural, one {# request needs triage} other {# requests need triage}}",
         "drafts": "{count, plural, one {# reply drafted} other {# replies drafted}}"
       },
