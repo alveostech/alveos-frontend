@@ -67,6 +67,29 @@ const toUpdateBody = (change: IssueEdit) => {
   }
 }
 
+/** The `IssueDetail` property each kind of edit changes. */
+const EDITED_PROPERTY = {
+  status: "status",
+  priority: "priority",
+  assignee: "assignee",
+  due: "due",
+  labels: "labels",
+  project: "project",
+  field: "fields",
+} as const satisfies Record<IssueEdit["kind"], keyof IssueDetail>
+
+/**
+ * `issue` with a refused edit undone: the property goes back to what it was in `before`, unless
+ * another edit changed it since (`edited` is the issue the edit made), and the edit's log line
+ * (`entryId`) goes. Other edits made while it was saving stay.
+ */
+const undoEdit = (issue: IssueDetail, kind: IssueEdit["kind"], before: IssueDetail, edited: IssueDetail, entryId: number | undefined) => {
+  const property = EDITED_PROPERTY[kind]
+  const conversation = issue.conversation.filter((entry) => entry.id !== entryId)
+  const changedSince = JSON.stringify(issue[property]) !== JSON.stringify(edited[property])
+  return changedSince ? { ...issue, conversation } : { ...issue, conversation, [property]: before[property] }
+}
+
 /** What saving `details` changes on an item, for the activity log. */
 const checklistChanges = (item: IssueChecklistEntry, details: ChecklistItemDetails) => {
   const changes: ChecklistItemChange[] = []
@@ -373,8 +396,8 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
       return { ...next, conversation: [...issue.conversation, entry] }
     })
 
-  /** Saves an edit already shown; if the API refuses it, the issue goes back to `before`. */
-  const save = async(before: IssueDetail, change: IssueEdit) => {
+  /** Saves an edit already shown (`edited`); if the API refuses it, only that edit is undone. */
+  const save = async(before: IssueDetail, edited: IssueDetail, change: IssueEdit) => {
     const body = toUpdateBody(change)
     if (!body) {
       return
@@ -388,7 +411,9 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     } catch {
       // handled below, like a refusal
     }
-    update((current) => (current.issue.id === before.id ? { ...current, issue: before } : current))
+    const entryId = edited.conversation.at(-1)?.id
+    update((current) =>
+      current.issue.id === before.id ? { ...current, issue: undoEdit(current.issue, change.kind, before, edited, entryId) } : current)
     setEditFailed(true)
   }
 
@@ -440,7 +465,7 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     setEditFailed(false)
     updateIssue(() => next)
     if (live) {
-      void save(before, change)
+      void save(before, next, change)
     }
   }
 
