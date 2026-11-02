@@ -9,6 +9,7 @@ import { useIssueDetail, type IssueDetailData } from "@/app/_lib/issues/use-issu
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 import { IssueComposer } from "./IssueComposer"
 import { CopyLinkButton, IssueQuickViewBody, OpenFullPageButton, openIssuePage } from "./IssueQuickView"
+import { useIssueManageActions } from "./use-issue-manage-actions"
 import { useSourceReviewDrawer } from "./use-source-review-drawer"
 
 type IssueDrawerProps = {
@@ -27,10 +28,11 @@ type IssueDrawerProps = {
  * An issue at a glance, over the board or list it was opened from. Opens once
  * its data is loaded, and keeps showing it while it slides out. Property edits
  * messages and the checklist are saved; sources and their reviews stay local.
+ * Share and move are there with department access; a move closes the drawer.
  * ⌘/Ctrl + Enter opens the full page in a new tab.
  */
 export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled, onIssueChange }: IssueDrawerProps) => {
-  const { data } = useIssueDetail(issueId)
+  const { data, reload } = useIssueDetail(issueId)
   // The last issue shown, kept through the exit animation.
   const [shown, setShown] = useState<IssueDetailData | null>(null)
   if (data && data !== shown) {
@@ -42,6 +44,13 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
   const local = useLocalIssue(shown?.issue ?? null, true)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
+  const actions = useIssueManageActions({
+    issue: open && shown?.departmentAccess ? shown.issue : null,
+    idPrefix: "issue-drawer",
+    compact: true,
+    onShared: reload,
+    onMoved: onClose,
+  })
 
   // A source asked for in the URL opens its review once the issue is in.
   useEffect(() => {
@@ -80,6 +89,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
             <>
               <OpenFullPageButton issueId={issue.id} />
               <CopyLinkButton issueId={issue.id} />
+              {actions.buttons}
             </>
           )
         }
@@ -121,6 +131,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
       </Drawer>
       {/* Beside the issue's drawer, not in it, so its events don't reach the drawer's handlers. */}
       <SourceReviewDrawer {...sourceReview.drawerProps} />
+      {actions.modals}
     </>
   )
 }
