@@ -2059,7 +2059,7 @@
     "leadIs": "Departament coordonator: {department}",
     "searchPlaceholder": "Caută proiecte",
     "empty": "Încă nu faci parte din niciun proiect.",
-    "noResults": "Niciun proiect nu corespunde căutării.",
+    "noResults": "Niciun proiect nu corespunde căutării sau filtrelor.",
     "loadError": "Nu am putut încărca proiectele. Încearcă din nou."
   },
   "departments": {

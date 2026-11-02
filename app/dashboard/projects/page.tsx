@@ -30,12 +30,13 @@ const ProjectsPage = () => {
   const organizationId = activeOrganizationId ?? 0
   const { departments } = useOrganizationDepartments(activeOrganizationId !== null, organizationId)
   const { people } = useOrganizationPeople(activeOrganizationId !== null, organizationId)
-  // The scope switch and the lead chip are UI only for now (see the KB's table guide).
   const [scope, setScope] = useState<ProjectsScope>("mine")
+  const [leadId, setLeadId] = useState<number | null>(null)
   const [search, setSearch] = useState("")
   const debouncedSearch = useDebouncedValue(search)
-  // Only the projects the user is in (as admin or member); the organization's tab lists them all.
-  const { projects, error, reload } = useProjects("mine", { search: debouncedSearch })
+  // "All" adds the projects the user supervises without being in them; archived ones only show in the organization's tab.
+  const { projects, error, reload } = useProjects(scope === "all" ? "visible" : "mine", { search: debouncedSearch, leadDepartmentId: leadId })
+  const lead = departments?.find(({ id }) => id === leadId)
   // Department admins lead projects from their own departments; org admins from any.
   const leadable = useOpenableDepartments()
   const leadOptions = (departments ?? []).filter(({ id }) => leadable?.some((department) => department.id === id))
@@ -72,7 +73,18 @@ const ProjectsPage = () => {
             { value: "all", label: t("scopes.all") },
           ]}
         />
-        <FilterChip id="projects-filter-lead" label={t("leadAny")} items={[]} />
+        <FilterChip
+          id="projects-filter-lead"
+          label={lead ? t("leadIs", { department: lead.name }) : t("leadAny")}
+          items={[
+            { id: "any", label: t("leadAny"), onSelect: () => setLeadId(null) },
+            ...(departments ?? []).map((department) => ({
+              id: String(department.id),
+              label: department.name,
+              onSelect: () => setLeadId(department.id),
+            })),
+          ]}
+        />
         {(leadable === null || leadable.length > 0) && (
           <Button
             size="sm"
@@ -89,7 +101,7 @@ const ProjectsPage = () => {
       {error ? (
         <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
       ) : !projects ? null : projects.length === 0 ? (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{debouncedSearch.trim() ? t("noResults") : t("empty")}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{debouncedSearch.trim() || leadId !== null ? t("noResults") : t("empty")}</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => {

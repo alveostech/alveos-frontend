@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import type { ProjectAudienceSchema } from "@/sdk/api"
 import client from "@/sdk/client"
+import { useProjectsVersion } from "./project-events"
 import { toProjectSummary } from "./projects-api"
 import type { ProjectSummary } from "./types"
 
@@ -13,14 +14,17 @@ const PAGE_SIZE = 100
 type ProjectFilters = { search?: string, leadDepartmentId?: number | null }
 
 /**
- * The projects of the active organization: those the user is in (`mine`), or all of them for its
- * admins (`organization`). `projects` is `null` while the first load runs.
+ * The projects of the active organization: those the user is in (`mine`), those they're in or
+ * supervise (`visible`), or all of them, archived ones too, for its admins (`organization`).
+ * `projects` is `null` while the first load runs.
  */
-export const useProjects = (scope: "mine" | "organization", { search = "", leadDepartmentId = null }: ProjectFilters = {}) => {
+export const useProjects = (scope: "mine" | "visible" | "organization", { search = "", leadDepartmentId = null }: ProjectFilters = {}) => {
   const { activeOrganizationId } = useSession()
   const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
   const [error, setError] = useState(false)
   const [version, setVersion] = useState(0)
+  // Another view created, saved or deleted a project
+  const projectsVersion = useProjectsVersion()
   const query = search.trim()
 
   useEffect(() => {
@@ -28,7 +32,11 @@ export const useProjects = (scope: "mine" | "organization", { search = "", leadD
       return
     }
     let cancelled = false
-    const list = scope === "mine" ? client.projects.listMyProjects : client.projects.listOrganizationProjects
+    const list = {
+      mine: client.projects.listMyProjects,
+      visible: client.projects.listVisibleProjects,
+      organization: client.projects.listOrganizationProjects,
+    }[scope]
 
     void list({
       handler: { targetOrganizationId: activeOrganizationId },
@@ -50,7 +58,7 @@ export const useProjects = (scope: "mine" | "organization", { search = "", leadD
     return () => {
       cancelled = true
     }
-  }, [activeOrganizationId, scope, query, leadDepartmentId, version])
+  }, [activeOrganizationId, scope, query, leadDepartmentId, version, projectsVersion])
 
   return { projects, error, reload: useCallback(() => setVersion((current) => current + 1), []) }
 }

@@ -2,6 +2,7 @@ import type { ProjectMemberSchema, ProjectOverviewSchema, ProjectSummarySchema }
 import client from "@/sdk/client"
 import { EMPTY_KNOWLEDGE } from "./knowledge-mock"
 import { toDateKey } from "./my-work"
+import { notifyProjectsChanged } from "./project-events"
 import type { ProjectActivity, ProjectAttentionItem, ProjectHealth, ProjectMember, ProjectOverdueItem, ProjectOverview, ProjectSummary } from "./types"
 
 const HEALTH: Record<ProjectSummarySchema["health"], ProjectHealth> = {
@@ -95,7 +96,11 @@ export type ProjectChanges = Partial<Pick<ProjectSummary, "name" | "description"
 export const saveProject = async(projectId: number, changes: ProjectChanges) => {
   try {
     const { status, data } = await client.projects.updateProject({ handler: { targetProjectId: projectId }, ...changes })
-    return status === 200 ? data : null
+    if (status !== 200) {
+      return null
+    }
+    notifyProjectsChanged()
+    return data
   } catch {
     return null
   }
@@ -105,7 +110,11 @@ export const saveProject = async(projectId: number, changes: ProjectChanges) => 
 export const deleteProject = async(organizationId: number, projectId: number) => {
   try {
     const { status } = await client.projects.deleteProject({ handler: { targetOrganizationId: organizationId }, projectId })
-    return status === 200
+    if (status !== 200) {
+      return false
+    }
+    notifyProjectsChanged()
+    return true
   } catch {
     return false
   }

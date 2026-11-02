@@ -9,6 +9,7 @@ import { useIssueDetail } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 import { IssueComposer } from "./IssueComposer"
 import { CopyLinkButton, IssueQuickViewBody, OpenFullPageButton, openIssuePage } from "./IssueQuickView"
+import { useIssueManageActions } from "./use-issue-manage-actions"
 import { useSourceReviewDrawer } from "./use-source-review-drawer"
 
 type IssueQuickViewPanelProps = {
@@ -20,14 +21,23 @@ type IssueQuickViewPanelProps = {
 /**
  * The issue drawer's content as a panel in the page, e.g. the right side of a
  * split view: header with the issue's actions, scrolling body, composer at the
- * bottom. Property edits are saved, the rest stays local. ⌘/Ctrl + Enter opens the full page in a new tab.
+ * bottom. Like the drawer: everything but sources is saved, and share and move
+ * are there with department access. ⌘/Ctrl + Enter opens the full page in a new tab.
  */
 export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickViewPanelProps) => {
-  const { data, loading } = useIssueDetail(issueId)
+  const { data, loading, reload } = useIssueDetail(issueId)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const local = useLocalIssue(data?.issue ?? null, true)
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
+  const actions = useIssueManageActions({
+    issue: data?.departmentAccess ? data.issue : null,
+    idPrefix: "issue-panel",
+    compact: true,
+    onShared: reload,
+    // It may now be out of reach: the reload says so.
+    onMoved: reload,
+  })
 
   if (!data || !issue) {
     return showLoadingSkeleton ? (
@@ -55,6 +65,7 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
         </div>
         <OpenFullPageButton issueId={issue.id} />
         <CopyLinkButton issueId={issue.id} />
+        {actions.buttons}
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
         <IssueQuickViewBody
@@ -85,6 +96,7 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
         />
       </footer>
       <SourceReviewDrawer {...sourceReview.drawerProps} />
+      {actions.modals}
     </div>
   )
 }
