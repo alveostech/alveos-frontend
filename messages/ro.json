@@ -390,6 +390,12 @@
       "pendingHint": "Se pregătește pentru căutare: va apărea în curând în rezultate.",
       "failed": "Nu poate fi căutat",
       "failedHint": "Indexarea a eșuat. Încearcă să-l indexezi din nou."
+    },
+    "draft": {
+      "chip": "Ciornă",
+      "hint": "O văd doar cei care administrează acest spațiu. Căutarea și clienții AI o ignoră până când e publicată.",
+      "save": "Salvează ciorna",
+      "publish": "Publică"
     }
   },
   "plugins": {
@@ -2672,7 +2678,12 @@
       "allFields": "Toate câmpurile și detaliile SLA"
     },
     "moveToDepartment": "Mută în alt departament",
-    "relatedKnowledge": "Cunoștințe asociate"
+    "relatedKnowledge": "Cunoștințe asociate",
+    "writeArticle": {
+      "action": "Scrie un articol",
+      "prompt": "Rezolvat? Transformă-l într-un articol, ca data viitoare să meargă mai repede.",
+      "error": "Articolul nu a putut fi scris. Încearcă din nou."
+    }
   },
   "sourceReview": {
     "title": "Revizuiește modificările din „{source}”",

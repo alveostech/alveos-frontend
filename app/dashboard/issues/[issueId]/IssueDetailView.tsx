@@ -1,6 +1,8 @@
 "use client"
 
-import { BookOpen } from "lucide-react"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { BookOpen, FilePen } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { IssueChecklist } from "@/app/_components/issue-detail/IssueChecklist"
@@ -12,12 +14,16 @@ import { IssueAttachButton, IssueSourceList } from "@/app/_components/issue-deta
 import { IssueVisibilityNote } from "@/app/_components/issue-detail/IssueVisibilityNote"
 import { RelatedKnowledge } from "@/app/_components/related-knowledge/RelatedKnowledge"
 import { useSourceReviewDrawer } from "@/app/_components/issue-detail/use-source-review-drawer"
+import { Button } from "@/app/_components/button/Button"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
+import { knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
+import { canWriteSpace, knowledgeArticleHref } from "@/app/_lib/knowledge/spaces"
 import { useIssueRelatedKnowledge } from "@/app/_lib/knowledge/use-issue-related-knowledge"
+import { useSession } from "@/app/_providers/session-provider"
 
 const CARD_CLASSES = "flex min-w-0 flex-col rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
 
@@ -33,6 +39,26 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
   const sourceReview = useSourceReviewDrawer(local)
   const doneItems = issue.checklistItems.filter((item) => item.doneAt !== null).length
   const relatedKnowledge = useIssueRelatedKnowledge(issue.id, `${issue.title}\n${issue.description}`)
+  const router = useRouter()
+  const { memberships, activeOrganizationId } = useSession()
+  const membership = memberships.find((m) => m.organizationId === activeOrganizationId)
+  // the article goes to the department's space: offered to those who write it
+  const writesKnowledge = !data.readOnly && canWriteSpace({ departmentId: issue.department.id, name: issue.department.name }, membership)
+  const [drafting, setDrafting] = useState(false)
+  const [draftError, setDraftError] = useState(false)
+
+  // opens the draft (or the article the issue already has) in the knowledge base, to finish and publish
+  const writeArticle = () => {
+    setDrafting(true)
+    setDraftError(false)
+    void knowledgeApi
+      .draftArticleFromIssue(issue.id)
+      .then((article) => router.push(knowledgeArticleHref(article)))
+      .catch(() => {
+        setDraftError(true)
+        setDrafting(false)
+      })
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -86,7 +112,21 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
             <IssueSourceList sources={issue.sources} onOpenSource={sourceReview.openReview} />
           </SectionCard>
 
-          <SectionCard title={t("relatedKnowledge")} icon={<BookOpen className="size-4 text-zinc-400" aria-hidden="true" />}>
+          <SectionCard
+            title={t("relatedKnowledge")}
+            icon={<BookOpen className="size-4 text-zinc-400" aria-hidden="true" />}
+            action={
+              writesKnowledge && (
+                <Button size="sm" variant="secondary" icon={FilePen} loading={drafting} onClick={writeArticle}>
+                  {t("writeArticle.action")}
+                </Button>
+              )
+            }
+          >
+            {writesKnowledge && issue.status.kind === "DONE" && (
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">{t("writeArticle.prompt")}</p>
+            )}
+            {draftError && <Callout tone="warning">{t("writeArticle.error")}</Callout>}
             <RelatedKnowledge {...relatedKnowledge} />
           </SectionCard>
 

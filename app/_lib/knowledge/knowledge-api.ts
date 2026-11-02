@@ -113,7 +113,7 @@ export const knowledgeApi = {
     organizationId: number,
     space: KnowledgeSpace,
     folderId: number | null,
-    values: { title: string, content: string },
+    values: { title: string, content: string, isDraft: boolean },
   ): Promise<OpenedArticle> =>
     expectOk(await client.knowledge.createKnowledgeArticle({ handler: spaceHandler(organizationId, space), folderId, ...values })),
 
@@ -124,9 +124,13 @@ export const knowledgeApi = {
     organizationId: number,
     space: KnowledgeSpace,
     itemId: number,
-    values: { title: string, content: string },
+    values: { title: string, content: string, isDraft: boolean },
   ): Promise<OpenedArticle> =>
     expectOk(await client.knowledge.updateKnowledgeArticle({ handler: spaceHandler(organizationId, space), itemId, ...values })),
+
+  /** A draft article written from an issue, in its department's space; the existing one if the issue already has one. */
+  draftArticleFromIssue: async(issueId: number) =>
+    expectOk(await client.issues.createIssueArticleDraft({ handler: { targetIssueId: issueId }, issueId })).article,
 
   createWebsite: async(
     organizationId: number,

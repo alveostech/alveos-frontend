@@ -390,6 +390,12 @@
       "pendingHint": "Wird für die Suche vorbereitet: erscheint gleich in den Ergebnissen.",
       "failed": "Nicht durchsuchbar",
       "failedHint": "Indexierung fehlgeschlagen. Versuch, es erneut zu indexieren."
+    },
+    "draft": {
+      "chip": "Entwurf",
+      "hint": "Nur wer diesen Bereich verwaltet, sieht ihn. Suche und KI-Clients lassen ihn aus, bis er veröffentlicht ist.",
+      "save": "Entwurf speichern",
+      "publish": "Veröffentlichen"
     }
   },
   "plugins": {
@@ -2672,7 +2678,12 @@
       "allFields": "Alle Felder und SLA-Details"
     },
     "moveToDepartment": "In eine andere Abteilung verschieben",
-    "relatedKnowledge": "Verwandtes Wissen"
+    "relatedKnowledge": "Verwandtes Wissen",
+    "writeArticle": {
+      "action": "Artikel schreiben",
+      "prompt": "Gelöst? Mach einen Artikel daraus, damit es nächstes Mal schneller geht.",
+      "error": "Der Artikel konnte nicht geschrieben werden. Versuch es noch einmal."
+    }
   },
   "sourceReview": {
     "title": "Änderungen aus „{source}“ prüfen",

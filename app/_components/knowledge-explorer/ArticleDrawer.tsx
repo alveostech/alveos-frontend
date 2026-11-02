@@ -1,9 +1,10 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Check, Plus, Trash2 } from "lucide-react"
+import { Check, Send, Trash2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
+import { Chip } from "@/app/_components/chip/Chip"
 import { Drawer } from "@/app/_components/dialog/Drawer"
 import { Input } from "@/app/_components/input/Input"
 import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor"
@@ -31,7 +32,8 @@ type ArticleDrawerProps = {
   /** The last save failed. */
   saveError?: boolean
   onClose: () => void
-  onSave: (values: { title: string, content: string }) => void
+  /** isDraft: saved as a draft, or published (a published article stays published). */
+  onSave: (values: { title: string, content: string, isDraft: boolean }) => void
   onDelete: (item: ArticleItem) => void
 }
 
@@ -98,13 +100,20 @@ export const ArticleDrawer = ({
   const contentError =
     showErrors && !content.trim() && t("errors.contentRequired")
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  // a new article or a draft can be saved as a draft or published; a published one is saved as is
+  const isDraft = item === null || item.isDraft
+  const save = (asDraft: boolean) => {
     if (!title.trim() || !content.trim()) {
       setShowErrors(true)
       return
     }
-    onSave({ title: title.trim(), content })
+    onSave({ title: title.trim(), content, isDraft: asDraft })
+  }
+
+  // Enter in the title keeps the article as it is: a draft stays a draft
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    save(item?.isDraft ?? false)
   }
 
   return (
@@ -112,7 +121,16 @@ export const ArticleDrawer = ({
       open={open}
       onClose={onClose}
       title={item ? t("articleDrawer.editTitle") : t("articleDrawer.newTitle")}
-      description={<SpaceVisibility space={space} />}
+      description={
+        item?.isDraft ? (
+          <span className="flex flex-wrap items-center gap-2">
+            <Chip tone="warning">{t("draft.chip")}</Chip>
+            {t("draft.hint")}
+          </span>
+        ) : (
+          <SpaceVisibility space={space} />
+        )
+      }
       footer={
         <>
           {item && (
@@ -129,15 +147,26 @@ export const ArticleDrawer = ({
           <Button variant="secondary" onClick={onClose} disabled={saving}>
             {t("cancel")}
           </Button>
-          <Button
-            type="submit"
-            form={FORM_ID}
-            icon={item ? Check : Plus}
-            loading={saving}
-            disabled={body !== null}
-          >
-            {item ? t("articleDrawer.save") : t("articleDrawer.create")}
-          </Button>
+          {isDraft ? (
+            <>
+              <Button variant="secondary" onClick={() => save(true)} loading={saving} disabled={body !== null}>
+                {t("draft.save")}
+              </Button>
+              <Button icon={Send} onClick={() => save(false)} loading={saving} disabled={body !== null}>
+                {t("draft.publish")}
+              </Button>
+            </>
+          ) : (
+            <Button
+              type="submit"
+              form={FORM_ID}
+              icon={Check}
+              loading={saving}
+              disabled={body !== null}
+            >
+              {t("articleDrawer.save")}
+            </Button>
+          )}
         </>
       }
     >

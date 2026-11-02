@@ -15,6 +15,7 @@ import {
 } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { NUMERIC_DATE } from "@/i18n/config"
+import { Chip } from "@/app/_components/chip/Chip"
 import { Menu, type MenuItem } from "@/app/_components/menu/Menu"
 import {
   Table,
@@ -141,6 +142,7 @@ export const ExplorerTable = ({
               {row.kind === "item" && row.item.type === "WEBSITE" && (
                 <ArrowUpRight className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
               )}
+              {row.kind === "item" && row.item.isDraft && <Chip tone="warning">{t("draft.chip")}</Chip>}
               {row.kind === "item" && <IndexStatus item={row.item} />}
             </span>
             {snippet && (

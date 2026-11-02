@@ -390,6 +390,12 @@
       "pendingHint": "Being prepared for search: it will show up in results shortly.",
       "failed": "Not searchable",
       "failedHint": "Indexing failed. Try indexing it again."
+    },
+    "draft": {
+      "chip": "Draft",
+      "hint": "Only people who manage this space can see it. Search and AI clients leave it out until it’s published.",
+      "save": "Save draft",
+      "publish": "Publish"
     }
   },
   "plugins": {
@@ -2672,7 +2678,12 @@
       "allFields": "All fields and SLA details"
     },
     "moveToDepartment": "Move to another department",
-    "relatedKnowledge": "Related knowledge"
+    "relatedKnowledge": "Related knowledge",
+    "writeArticle": {
+      "action": "Write an article",
+      "prompt": "Solved? Turn it into an article so the next one goes faster.",
+      "error": "Couldn’t write the article. Try again."
+    }
   },
   "sourceReview": {
     "title": "Review changes from “{source}”",

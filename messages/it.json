@@ -390,6 +390,12 @@
       "pendingHint": "In preparazione per la ricerca: comparirà nei risultati a breve.",
       "failed": "Non ricercabile",
       "failedHint": "Indicizzazione non riuscita. Prova a indicizzarlo di nuovo."
+    },
+    "draft": {
+      "chip": "Bozza",
+      "hint": "La vede solo chi gestisce questo spazio. Ricerca e client AI la ignorano finché non viene pubblicata.",
+      "save": "Salva bozza",
+      "publish": "Pubblica"
     }
   },
   "plugins": {
@@ -2672,7 +2678,12 @@
       "allFields": "Tutti i campi e i dettagli SLA"
     },
     "moveToDepartment": "Sposta in un altro dipartimento",
-    "relatedKnowledge": "Knowledge correlata"
+    "relatedKnowledge": "Knowledge correlata",
+    "writeArticle": {
+      "action": "Scrivi un articolo",
+      "prompt": "Risolto? Trasformalo in un articolo, così la prossima volta si fa prima.",
+      "error": "Non è stato possibile scrivere l’articolo. Riprova."
+    }
   },
   "sourceReview": {
     "title": "Rivedi le modifiche da “{source}”",
