@@ -39,18 +39,23 @@ const DepartmentOverviewPage = () => {
               footnote: t("stats.openSinceYesterday", { count: data.openSinceYesterday }),
             },
             {
+              // this week's, on the SLA clock; nothing yet without SLA or new issues
               label: t("stats.firstReply"),
-              value: t("stats.percent", { value: data.firstReplyOnTime }),
-              tone: data.firstReplyOnTime < data.firstReplyTarget ? "warning" : "success",
-              footnote: t("stats.firstReplyNote", { target: data.firstReplyTarget, count: data.breached }),
+              value: data.firstReplyOnTime === null ? t("stats.none") : t("stats.percent", { value: data.firstReplyOnTime }),
+              tone: data.breached > 0 ? "warning" : "success",
+              footnote: t("stats.breachedNow", { count: data.breached }),
             },
             {
               label: t("stats.medianFix"),
-              value: t("stats.duration", { hours: Math.floor(data.medianFixMinutes / 60), minutes: data.medianFixMinutes % 60 }),
-              tone: data.medianFixDelta <= 0 ? "success" : "warning",
-              footnote: data.medianFixDelta <= 0
-                ? t("stats.fixFaster", { minutes: -data.medianFixDelta })
-                : t("stats.fixSlower", { minutes: data.medianFixDelta }),
+              value: data.medianFixMinutes === null
+                ? t("stats.none")
+                : t("stats.duration", { hours: Math.floor(data.medianFixMinutes / 60), minutes: data.medianFixMinutes % 60 }),
+              ...(data.medianFixDelta !== null && {
+                tone: data.medianFixDelta <= 0 ? "success" as const : "warning" as const,
+                footnote: data.medianFixDelta <= 0
+                  ? t("stats.fixFaster", { minutes: -data.medianFixDelta })
+                  : t("stats.fixSlower", { minutes: data.medianFixDelta }),
+              }),
             },
           ]}
         />
@@ -59,6 +64,7 @@ const DepartmentOverviewPage = () => {
           more={data.moreAttention}
           href={`${base}/issues`}
           triageHref={`/dashboard/issues/triage?department=${department.id}`}
+          now={data.now}
         />
         <div className="grid items-start gap-4 md:grid-cols-2">
           <StatusSection issuesHref={`${base}/issues`} statuses={data.statuses} types={data.types}>

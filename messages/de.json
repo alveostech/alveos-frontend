@@ -621,14 +621,6 @@
           },
           "note": "Jede Person kann ihre eigene Sprache wählen. KI-Zusammenfassungen und Übergabenotizen verwenden die Sprache des Tickets."
         },
-        "hours": {
-          "title": "Arbeitszeiten",
-          "description": "SLA-Timer zählen nur Arbeitszeiten. Eine Abteilung kann in ihren Einstellungen eigene Zeiten festlegen.",
-          "start": "Beginn",
-          "end": "Ende",
-          "to": "bis",
-          "holidays": "Feiertage · {region}"
-        },
         "danger": {
           "title": "Gefahrenbereich",
           "export": {
@@ -1265,13 +1257,16 @@
         "openSinceYesterday": "{count, plural, =0 {keine seit gestern} other {+# seit gestern}}",
         "firstReply": "Erste Antwort rechtzeitig",
         "percent": "{value} %",
-        "firstReplyNote": "Ziel {target} % · {count} überschritten",
+        "none": "—",
+        "breachedNow": "{count, plural, =0 {gerade kein SLA überschritten} other {# gerade überschritten}}",
         "medianFix": "Mediane Lösungszeit",
         "duration": "{hours} h {minutes}",
         "fixFaster": "−{minutes} Min. ggü. letzter Woche",
         "fixSlower": "+{minutes} Min. ggü. letzter Woche"
       },
       "attention": {
+        "slaBreached": "SLA überschritten {ago} · {name}",
+        "slaBreachedUnassigned": "SLA überschritten {ago} · nicht zugewiesen",
         "overdue": "{count, plural, one {# Tag} other {# Tage}} überfällig · {name}",
         "overdueUnassigned": "{count, plural, one {# Tag} other {# Tage}} überfällig · nicht zugewiesen",
         "triageDetail": "Pflichtfelder auszufüllen",

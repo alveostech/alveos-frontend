@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Save } from "lucide-react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { defaultLocale, localeNames, locales, type Locale } from "@/i18n/config"
 import { useSession } from "@/app/_providers/session-provider"
 import { Button } from "@/app/_components/button/Button"
@@ -11,7 +11,6 @@ import { Select } from "@/app/_components/input/Select"
 import { LogoPicker } from "@/app/_components/logo-picker/LogoPicker"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SettingRow } from "@/app/_components/setting-row/SettingRow"
-import { WeekdayPicker, type Weekday } from "@/app/_components/weekday-picker/WeekdayPicker"
 
 const ADDRESS_DOMAIN = ".alveos.ai"
 const TIME_ZONES = [
@@ -24,12 +23,6 @@ const TIME_ZONES = [
 ]
 const DATE_FORMATS = ["DMY", "MDY", "YMD"] as const
 const WEEK_STARTS = ["monday", "sunday", "saturday"] as const
-const WEEK_START_DAYS: Record<(typeof WEEK_STARTS)[number], Weekday> = { monday: 1, sunday: 7, saturday: 6 }
-const WORKING_DAYS: Weekday[] = [1, 2, 3, 4, 5]
-const HOURS_START = "08:30"
-const HOURS_END = "17:30"
-// mock fixture until the API exposes the organisation's holiday calendar
-const HOLIDAY_REGION = "IT"
 
 // "Acme Services" → "acme-services"
 const slugify = (value: string) =>
@@ -47,12 +40,11 @@ const exampleDate = (format: (typeof DATE_FORMATS)[number]) => {
 /**
  * Organisation-wide settings, General section.
  * UI only for now: the API can't update an organisation yet (and has no logo storage, address,
- * language, time zone, date format or working hours), so nothing here is
+ * language, time zone or date format), so nothing here is
  * saved — Save stays disabled until it can, and the danger-zone buttons do nothing.
  */
 const OrganizationSettingsPage = () => {
   const t = useTranslations("organization.settings")
-  const locale = useLocale()
   const { memberships, activeOrganizationId } = useSession()
   const organization = memberships.find(
     (membership) => membership.organizationId === activeOrganizationId,
@@ -64,9 +56,6 @@ const OrganizationSettingsPage = () => {
   const [timeZone, setTimeZone] = useState(TIME_ZONES[0])
   const [dateFormat, setDateFormat] = useState<(typeof DATE_FORMATS)[number]>("DMY")
   const [weekStart, setWeekStart] = useState<(typeof WEEK_STARTS)[number]>("monday")
-  const [workingDays, setWorkingDays] = useState(WORKING_DAYS)
-  const [hoursStart, setHoursStart] = useState(HOURS_START)
-  const [hoursEnd, setHoursEnd] = useState(HOURS_END)
   // a local preview of the picked file; nothing is uploaded
   const [logoUrl, setLogoUrl] = useState<string | null>(null)
 
@@ -77,9 +66,6 @@ const OrganizationSettingsPage = () => {
     setTimeZone(TIME_ZONES[0])
     setDateFormat("DMY")
     setWeekStart("monday")
-    setWorkingDays(WORKING_DAYS)
-    setHoursStart(HOURS_START)
-    setHoursEnd(HOURS_END)
     setLogoUrl(null)
   }
 
@@ -89,8 +75,6 @@ const OrganizationSettingsPage = () => {
     setShownOrganizationId(activeOrganizationId)
     reset()
   }
-
-  const holidayRegion = new Intl.DisplayNames([locale], { type: "region" }).of(HOLIDAY_REGION) ?? HOLIDAY_REGION
 
   return (
     <div className="flex max-w-3xl flex-col gap-4">
@@ -153,37 +137,6 @@ const OrganizationSettingsPage = () => {
           />
         </div>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("general.profile.note")}</p>
-      </SectionCard>
-
-      <SectionCard title={t("general.hours.title")}>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("general.hours.description")}</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <WeekdayPicker value={workingDays} onChange={setWorkingDays} firstDay={WEEK_START_DAYS[weekStart]} />
-          <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
-            <div className="w-28">
-              <Input
-                type="time"
-                size="sm"
-                aria-label={t("general.hours.start")}
-                value={hoursStart}
-                onChange={(event) => setHoursStart(event.target.value)}
-              />
-            </div>
-            {t("general.hours.to")}
-            <div className="w-28">
-              <Input
-                type="time"
-                size="sm"
-                aria-label={t("general.hours.end")}
-                value={hoursEnd}
-                onChange={(event) => setHoursEnd(event.target.value)}
-              />
-            </div>
-          </div>
-          <Button variant="secondary" size="sm">
-            {t("general.hours.holidays", { region: holidayRegion })}
-          </Button>
-        </div>
       </SectionCard>
 
       <SectionCard title={t("general.danger.title")} tone="danger">

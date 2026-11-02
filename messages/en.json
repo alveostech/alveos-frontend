@@ -621,14 +621,6 @@
           },
           "note": "People can pick their own language. AI summaries and handover notes use the language of the issue."
         },
-        "hours": {
-          "title": "Working hours",
-          "description": "SLA timers only count working hours. A department can set its own hours in its settings.",
-          "start": "Start time",
-          "end": "End time",
-          "to": "to",
-          "holidays": "Holidays · {region}"
-        },
         "danger": {
           "title": "Danger zone",
           "export": {
@@ -1265,13 +1257,16 @@
         "openSinceYesterday": "{count, plural, =0 {none since yesterday} other {+# since yesterday}}",
         "firstReply": "First reply on time",
         "percent": "{value}%",
-        "firstReplyNote": "target {target}% · {count} breached",
+        "none": "—",
+        "breachedNow": "{count, plural, =0 {no SLA breached now} other {# breached now}}",
         "medianFix": "Median time to fix",
         "duration": "{hours} h {minutes}",
         "fixFaster": "−{minutes} min vs last week",
         "fixSlower": "+{minutes} min vs last week"
       },
       "attention": {
+        "slaBreached": "SLA breached {ago} · {name}",
+        "slaBreachedUnassigned": "SLA breached {ago} · unassigned",
         "overdue": "{count, plural, one {# day} other {# days}} late · {name}",
         "overdueUnassigned": "{count, plural, one {# day} other {# days}} late · unassigned",
         "triageDetail": "Required fields to fill in",

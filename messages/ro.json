@@ -621,14 +621,6 @@
           },
           "note": "Fiecare persoană își poate alege limba. Rezumatele AI și notele de predare folosesc limba tichetului."
         },
-        "hours": {
-          "title": "Program de lucru",
-          "description": "Cronometrele SLA numără doar orele de lucru. Un departament își poate seta propriul program în setările sale.",
-          "start": "Ora de început",
-          "end": "Ora de sfârșit",
-          "to": "până la",
-          "holidays": "Sărbători · {region}"
-        },
         "danger": {
           "title": "Zonă periculoasă",
           "export": {
@@ -1265,13 +1257,16 @@
         "openSinceYesterday": "{count, plural, =0 {niciunul de ieri} other {+# de ieri}}",
         "firstReply": "Primul răspuns la timp",
         "percent": "{value}%",
-        "firstReplyNote": "țintă {target}% · {count} depășite",
+        "none": "—",
+        "breachedNow": "{count, plural, =0 {niciun SLA depășit acum} one {# depășit acum} few {# depășite acum} other {# de depășite acum}}",
         "medianFix": "Timp median de rezolvare",
         "duration": "{hours} h {minutes}",
         "fixFaster": "−{minutes} min față de săptămâna trecută",
         "fixSlower": "+{minutes} min față de săptămâna trecută"
       },
       "attention": {
+        "slaBreached": "SLA depășit {ago} · {name}",
+        "slaBreachedUnassigned": "SLA depășit {ago} · neatribuit",
         "overdue": "{count, plural, one {# zi} few {# zile} other {# de zile}} întârziere · {name}",
         "overdueUnassigned": "{count, plural, one {# zi} few {# zile} other {# de zile}} întârziere · neatribuit",
         "triageDetail": "Câmpuri obligatorii de completat",

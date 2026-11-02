@@ -621,14 +621,6 @@
           },
           "note": "Ognuno può scegliere la propria lingua. Riepiloghi AI e note di passaggio usano la lingua del ticket."
         },
-        "hours": {
-          "title": "Orario lavorativo",
-          "description": "I timer SLA contano solo l'orario lavorativo. Un reparto può impostare il proprio orario nelle sue impostazioni.",
-          "start": "Ora di inizio",
-          "end": "Ora di fine",
-          "to": "alle",
-          "holidays": "Festività · {region}"
-        },
         "danger": {
           "title": "Zona pericolosa",
           "export": {
@@ -1265,13 +1257,16 @@
         "openSinceYesterday": "{count, plural, =0 {nessuna da ieri} other {+# da ieri}}",
         "firstReply": "Prima risposta in tempo",
         "percent": "{value}%",
-        "firstReplyNote": "obiettivo {target}% · {count} sforate",
+        "none": "—",
+        "breachedNow": "{count, plural, =0 {nessun SLA superato ora} one {# superato ora} other {# superati ora}}",
         "medianFix": "Tempo mediano di risoluzione",
         "duration": "{hours} h {minutes}",
         "fixFaster": "−{minutes} min rispetto alla settimana scorsa",
         "fixSlower": "+{minutes} min rispetto alla settimana scorsa"
       },
       "attention": {
+        "slaBreached": "SLA superato {ago} · {name}",
+        "slaBreachedUnassigned": "SLA superato {ago} · non assegnato",
         "overdue": "{count, plural, one {# giorno} other {# giorni}} di ritardo · {name}",
         "overdueUnassigned": "{count, plural, one {# giorno} other {# giorni}} di ritardo · non assegnato",
         "triageDetail": "Campi obbligatori da compilare",
