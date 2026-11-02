@@ -37,6 +37,7 @@ import { Callout } from "@/app/_components/callout/Callout"
 import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
 import { DashedAddButton } from "@/app/_components/dashed-add-button/DashedAddButton"
 import { FavoriteButton } from "@/app/_components/favorite-button/FavoriteButton"
+import { FollowersField } from "@/app/_components/followers-field/FollowersField"
 import { FileDropZone } from "@/app/_components/file-drop-zone/FileDropZone"
 import { OptionChip } from "@/app/_components/option-chip/OptionChip"
 import { PersonChip } from "@/app/_components/person-chip/PersonChip"
@@ -181,6 +182,7 @@ const SubHeading = ({ children }: { children: React.ReactNode }) => (
 
 export const UIKitGallery = () => {
   const [selectValue, setSelectValue] = useState<string | undefined>(undefined)
+  const [followers, setFollowers] = useState({ personIds: [1, 2], departmentIds: [3] })
   const [radioValue, setRadioValue] = useState("a")
   const [organizationId, setOrganizationId] = useState(1)
   const [searchValue, setSearchValue] = useState("")
@@ -613,6 +615,20 @@ export const UIKitGallery = () => {
 
           <SubHeading>Rich text input</SubHeading>
           <RichTextInput id="gallery-rich-text" value={ticketBody} onChange={setTicketBody} placeholder="Describe what you need" />
+
+          <SubHeading>Followers field</SubHeading>
+          <FollowersField
+            id="gallery-followers"
+            department={{ id: 1, name: "Development" }}
+            people={[
+              { id: 1, name: "Marco Rossi", departments: [{ id: 1, name: "Development" }] },
+              { id: 2, name: "Sara Conti", departments: [{ id: 2, name: "Support" }] },
+              { id: 3, name: "Anna Lodi", departments: [{ id: 1, name: "Development" }] },
+              { id: 4, name: "Tom Keller", departments: [{ id: 3, name: "Operations" }] },
+            ]}
+            value={followers}
+            onChange={setFollowers}
+          />
 
           <SubHeading>Person chip · dashed add buttons</SubHeading>
           <div className="flex flex-wrap items-center gap-2.5">

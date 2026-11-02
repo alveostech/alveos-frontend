@@ -1362,6 +1362,18 @@
     "placeholder": "Auswählen…",
     "noResults": "Keine Treffer."
   },
+  "followersField": {
+    "label": "Follower",
+    "hint": "werden über Updates informiert",
+    "add": "Hinzufügen…",
+    "search": "Personen oder Abteilungen suchen",
+    "remove": "{name} entfernen",
+    "peopleCount": "{count, plural, one {# Person} other {# Personen}}",
+    "shares": "{department} · wird geteilt",
+    "sharesNoDepartment": "wird geteilt",
+    "outsideNote": "{count, plural, one {{name} ist nicht in {department}: Beim Hinzufügen wird das Problem geteilt.} other {# Personen sind nicht in {department}: Beim Hinzufügen wird das Problem geteilt.}}",
+    "outsideDepartmentNote": "{count, plural, one {{name} ist eine andere Abteilung: Beim Hinzufügen wird das Problem geteilt.} other {# andere Abteilungen: Beim Hinzufügen wird das Problem geteilt.}}"
+  },
   "dialog": {
     "close": "Schließen",
     "cancel": "Abbrechen",
@@ -2162,6 +2174,7 @@
       "projectVisibility": "Nur {count, plural, one {das # Mitglied} other {die # Mitglieder}} des Projekts sehen es, dazu die Admins",
       "departmentVisibility": "Ohne Projekt sehen es alle Mitglieder von {department}",
       "addLabels": "Labels hinzufügen",
+      "addAssignees": "Personen hinzufügen",
       "requiredError": "Pflichtfeld",
       "choose": "Wählen…",
       "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Problemen schreibst, bleibt in Alveos."
