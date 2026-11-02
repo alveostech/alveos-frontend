@@ -7,20 +7,28 @@ import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
 import { Input } from "@/app/_components/input/Input"
 import { LinkedArticleRow } from "@/app/_components/linked-article-row/LinkedArticleRow"
-import type { LinkedArticle } from "@/app/_lib/issues/types"
+import type { KnowledgeItem } from "@/app/_lib/knowledge/types"
+import { useKnowledgeSearch } from "@/app/_lib/knowledge/use-knowledge-search"
 
 type LinkArticleModalProps = {
   open: boolean
   onClose: () => void
-  /** The articles that can still be linked: the ones already linked are left out by the parent. */
-  articles: LinkedArticle[]
-  onLink: (article: LinkedArticle) => void
+  organizationId: number
+  /** Already linked: left out of the results. */
+  linkedIds: Set<number>
+  /** Names of the departments whose spaces the user reads, to say where each item lives. */
+  departmentNames: Map<number, string>
+  onLink: (item: KnowledgeItem) => void
 }
 
-/** Picks a knowledge article from any department to link, searching by title. */
-export const LinkArticleModal = ({ open, onClose, articles, onLink }: LinkArticleModalProps) => {
+/**
+ * Picks a knowledge item to link from any space the user reads, with the
+ * knowledge base's search (by meaning and by words). Drafts never show.
+ */
+export const LinkArticleModal = ({ open, onClose, organizationId, linkedIds, departmentNames, onLink }: LinkArticleModalProps) => {
   const t = useTranslations("linkArticleModal")
   const [query, setQuery] = useState("")
+  const search = useKnowledgeSearch({ organizationId, query: open ? query.trim() : "", page: 1, sorter: undefined })
 
   // Clear the search on each opening (the modal stays mounted between openings).
   const [wasOpen, setWasOpen] = useState(open)
@@ -31,8 +39,7 @@ export const LinkArticleModal = ({ open, onClose, articles, onLink }: LinkArticl
     }
   }
 
-  const search = query.trim().toLowerCase()
-  const matches = articles.filter((article) => article.title.toLowerCase().includes(search))
+  const matches = query.trim() ? search.results.filter(({ item }) => !linkedIds.has(item.id)) : []
 
   return (
     <Modal open={open} onClose={onClose} title={t("title")} description={t("description")}>
@@ -49,16 +56,17 @@ export const LinkArticleModal = ({ open, onClose, articles, onLink }: LinkArticl
         />
         {matches.length === 0 ? (
           <p className="py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
-            {articles.length === 0 ? t("empty") : t("noMatch")}
+            {!query.trim() ? t("hint") : search.loading ? t("searching") : t("noMatch")}
           </p>
         ) : (
           <ul className="divide-y divide-black/8 dark:divide-white/[.145]">
-            {matches.map((article) => (
-              <li key={article.id}>
+            {matches.map(({ item }) => (
+              <li key={item.id}>
                 <LinkedArticleRow
-                  article={article}
+                  item={item}
+                  departmentName={item.departmentId === null ? null : departmentNames.get(item.departmentId) ?? null}
                   action={
-                    <Button variant="secondary" size="sm" icon={Link2} onClick={() => onLink(article)}>
+                    <Button variant="secondary" size="sm" icon={Link2} onClick={() => onLink(item)}>
                       {t("link")}
                     </Button>
                   }

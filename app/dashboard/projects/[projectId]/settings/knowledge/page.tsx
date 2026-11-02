@@ -1,44 +1,66 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Link2, Pencil, Plus, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
 import { Button } from "@/app/_components/button/Button"
+import { Callout } from "@/app/_components/callout/Callout"
 import { LinkArticleModal } from "@/app/_components/link-article-modal/LinkArticleModal"
 import { LinkedArticleRow } from "@/app/_components/linked-article-row/LinkedArticleRow"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
-import { SettingSelectRow } from "@/app/_components/setting-row/SettingSelectRow"
-import { SettingSwitchRow } from "@/app/_components/setting-row/SettingSwitchRow"
-import { MOCK_ARTICLES } from "@/app/_lib/issues/knowledge-mock"
-import { PROJECT_ARTICLE_DESTINATIONS, type LinkedArticle, type ProjectKnowledge } from "@/app/_lib/issues/types"
+import { knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
+import { useProjectKnowledge, useProjectKnowledgeSuggestions } from "@/app/_lib/knowledge/project-knowledge"
+import { knowledgeArticleHref } from "@/app/_lib/knowledge/spaces"
+import { useKnowledgeSpaces } from "@/app/_lib/knowledge/use-knowledge-spaces"
 import { useProject } from "../../project-context"
 
 /**
- * The articles and procedures the project's team uses: linked from any department, with the
- * assistant's suggestions and who sees them. Each change applies at once, in memory only
- * until the API has project knowledge. "Draft article" doesn't open anything yet.
+ * The knowledge the project's team uses: items linked from any space of the
+ * organization, and what Alveos suggests linking or writing from the project's
+ * recent issues. A link grants no access: each member sees the linked items of
+ * the spaces they read, and is told how many others there are.
  */
 const ProjectKnowledgeSettingsPage = () => {
   const t = useTranslations("project.settings.knowledge")
-  const { project, updateProject } = useProject()
-  const { knowledge } = project
-  const department = project.leadDepartment.name
+  const tLinked = useTranslations("linkedArticle")
+  const router = useRouter()
+  const { project } = useProject()
+  const { membership, spaces } = useKnowledgeSpaces()
+  const knowledge = useProjectKnowledge(project.id)
+  const [version, setVersion] = useState(0)
+  const suggestions = useProjectKnowledgeSuggestions(project.id, version)
   const [linkOpen, setLinkOpen] = useState(false)
+  const [failed, setFailed] = useState<"link" | "draft" | null>(null)
+  const [drafting, setDrafting] = useState<number | null>(null)
 
-  const linkedIds = new Set(knowledge.articles.map(({ id }) => id))
-  // a suggested article linked from the modal is no longer a suggestion
-  const suggestions = knowledge.suggestions.filter((suggestion) => suggestion.kind !== "link" || !linkedIds.has(suggestion.article.id))
+  const departmentNames = new Map(spaces.flatMap(({ departmentId, name }) => (departmentId === null ? [] : [[departmentId, name] as const])))
+  const linkedIds = new Set(knowledge.links.map(({ item }) => item.id))
 
-  const change = (next: Partial<ProjectKnowledge>) => updateProject({ ...project, knowledge: { ...knowledge, ...next } })
+  const change = async(action: Promise<boolean>) => {
+    setFailed(null)
+    if (await action) {
+      // what's linked is no longer suggested
+      setVersion((current) => current + 1)
+      return true
+    }
+    setFailed("link")
+    return false
+  }
 
-  const link = (article: LinkedArticle) =>
-    change({
-      articles: [...knowledge.articles, article],
-      suggestions: knowledge.suggestions.filter((suggestion) => suggestion.kind !== "link" || suggestion.article.id !== article.id),
-    })
-
-  const unlink = (articleId: number) => change({ articles: knowledge.articles.filter(({ id }) => id !== articleId) })
+  // the draft goes to the issue's department, from its first issue: opened in the knowledge base to finish
+  const draft = (issueId: number) => {
+    setFailed(null)
+    setDrafting(issueId)
+    void knowledgeApi
+      .draftArticleFromIssue(issueId)
+      .then((article) => router.push(knowledgeArticleHref(article)))
+      .catch(() => {
+        setFailed("draft")
+        setDrafting(null)
+      })
+  }
 
   return (
     <div className="flex max-w-3xl flex-col gap-4">
@@ -47,31 +69,34 @@ const ProjectKnowledgeSettingsPage = () => {
         <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("subtitle")}</span>
       </div>
 
+      {failed && <Callout tone="warning">{failed === "draft" ? t("suggestions.draftError") : t("linked.error")}</Callout>}
+
       <SectionCard
         title={t("linked.title")}
         action={
-          <Button variant="secondary" size="sm" icon={Plus} onClick={() => setLinkOpen(true)}>
+          <Button variant="secondary" size="sm" icon={Plus} onClick={() => setLinkOpen(true)} disabled={!membership}>
             {t("linked.link")}
           </Button>
         }
       >
-        {knowledge.articles.length === 0 ? (
+        {knowledge.links.length === 0 && !knowledge.loading ? (
           <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("linked.empty")}</p>
         ) : (
           <ul className="-my-2.5 divide-y divide-black/8 dark:divide-white/[.145]">
-            {knowledge.articles.map((article) => (
-              <li key={article.id}>
+            {knowledge.links.map(({ item, department }) => (
+              <li key={item.id}>
                 <LinkedArticleRow
-                  article={article}
+                  item={item}
+                  departmentName={department?.name ?? null}
                   action={
                     <Button
                       variant="ghost"
                       size="sm"
                       square
                       icon={X}
-                      aria-label={t("linked.unlink", { title: article.title })}
-                      title={t("linked.unlink", { title: article.title })}
-                      onClick={() => unlink(article.id)}
+                      aria-label={t("linked.unlink", { title: item.title })}
+                      title={t("linked.unlink", { title: item.title })}
+                      onClick={() => void change(knowledge.unlink(item.id))}
                     />
                   }
                 />
@@ -79,63 +104,61 @@ const ProjectKnowledgeSettingsPage = () => {
             ))}
           </ul>
         )}
+        {knowledge.hiddenCount > 0 && (
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("linked.hidden", { count: knowledge.hiddenCount })}</p>
+        )}
       </SectionCard>
 
       {suggestions.length > 0 && (
         <SectionCard title={t("suggestions.title")} meta={<AiBadge size="sm">{t("suggestions.period")}</AiBadge>}>
           <ul className="-my-2.5 divide-y divide-black/8 dark:divide-white/[.145]">
             {suggestions.map((suggestion) => (
-              <li key={suggestion.id} className="flex items-center gap-3 py-2.5">
+              <li key={`${suggestion.kind}-${suggestion.item?.id ?? suggestion.issueId ?? suggestion.topic}`} className="flex items-center gap-3 py-2.5">
                 <p className="min-w-0 flex-1 text-sm text-zinc-500 dark:text-zinc-400">
                   {t.rich(`suggestions.${suggestion.kind}`, {
                     topic: suggestion.topic,
-                    count: suggestion.kind === "draft" ? suggestion.closedIssues : 0,
-                    department: suggestion.kind === "link" ? suggestion.article.department.name : "",
+                    count: suggestion.closedIssues ?? 0,
+                    department: suggestion.department?.name ?? tLinked("organization"),
                     strong: (chunks) => <strong className="font-medium text-black dark:text-zinc-50">{chunks}</strong>,
                   })}
                 </p>
-                {suggestion.kind === "draft" ? (
-                  <Button variant="secondary" size="sm" icon={Pencil}>
+                {suggestion.kind === "draft" && suggestion.issueId !== null ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon={Pencil}
+                    loading={drafting === suggestion.issueId}
+                    onClick={() => draft(suggestion.issueId ?? 0)}
+                  >
                     {t("suggestions.draftAction")}
                   </Button>
-                ) : (
-                  <Button variant="secondary" size="sm" icon={Link2} onClick={() => link(suggestion.article)}>
+                ) : suggestion.item ? (
+                  <Button variant="secondary" size="sm" icon={Link2} onClick={() => suggestion.item && void change(knowledge.link(suggestion.item.id))}>
                     {t("suggestions.linkAction")}
                   </Button>
-                )}
+                ) : null}
               </li>
             ))}
           </ul>
         </SectionCard>
       )}
 
-      <SectionCard title={t("visibility.title")}>
-        <SettingSelectRow
-          id="project-knowledge-archived-articles"
-          label={t("visibility.archivedArticles.label")}
-          description={t("visibility.archivedArticles.description")}
-          value={knowledge.archivedArticles}
-          onChange={(archivedArticles) => change({ archivedArticles })}
-          options={PROJECT_ARTICLE_DESTINATIONS.map((value) => ({ value, label: t(`visibility.archivedArticles.options.${value}`, { department }) }))}
+      {membership && (
+        <LinkArticleModal
+          open={linkOpen}
+          onClose={() => setLinkOpen(false)}
+          organizationId={membership.organizationId}
+          linkedIds={linkedIds}
+          departmentNames={departmentNames}
+          onLink={(item) => {
+            void change(knowledge.link(item.id)).then((linked) => {
+              if (linked) {
+                setLinkOpen(false)
+              }
+            })
+          }}
         />
-        <SettingSwitchRow
-          id="project-knowledge-other-departments"
-          label={t("visibility.otherDepartments.label")}
-          description={t("visibility.otherDepartments.description")}
-          checked={knowledge.membersSeeOtherDepartments}
-          onChange={(membersSeeOtherDepartments) => change({ membersSeeOtherDepartments })}
-        />
-      </SectionCard>
-
-      <LinkArticleModal
-        open={linkOpen}
-        onClose={() => setLinkOpen(false)}
-        articles={MOCK_ARTICLES.filter(({ id }) => !linkedIds.has(id))}
-        onLink={(article) => {
-          link(article)
-          setLinkOpen(false)
-        }}
-      />
+      )}
     </div>
   )
 }

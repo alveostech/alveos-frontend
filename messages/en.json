@@ -2321,7 +2321,8 @@
     },
     "knowledge": {
       "title": "Linked knowledge",
-      "empty": "No linked articles."
+      "empty": "No linked articles.",
+      "hidden": "{count, plural, one {# more linked item is} other {# more linked items are}} in spaces you don’t read."
     },
     "issues": {
       "boardLabel": "{project} board",
@@ -2412,12 +2413,14 @@
       },
       "knowledge": {
         "title": "Knowledge",
-        "subtitle": "articles and procedures the team uses here",
+        "subtitle": "the knowledge the team uses here",
         "linked": {
           "title": "Linked knowledge",
-          "link": "Link article",
-          "empty": "No linked articles yet.",
-          "unlink": "Unlink {title}"
+          "link": "Link item",
+          "empty": "No linked knowledge yet.",
+          "unlink": "Unlink {title}",
+          "error": "Couldn’t update the linked knowledge. Try again.",
+          "hidden": "{count, plural, one {# more linked item is} other {# more linked items are}} in spaces you don’t read."
         },
         "suggestions": {
           "title": "Alveos suggests",
@@ -2425,22 +2428,8 @@
           "draft": "<strong>{topic}</strong> · {count, plural, one {# closed issue} other {# closed issues}} solved the same way, no article yet",
           "link": "<strong>{topic}</strong> · article exists in {department}, not linked",
           "draftAction": "Draft article",
-          "linkAction": "Link"
-        },
-        "visibility": {
-          "title": "Visibility",
-          "archivedArticles": {
-            "label": "Articles written inside the project",
-            "description": "Where they live when the project is archived.",
-            "options": {
-              "leadDepartment": "Move to the lead department ({department})",
-              "keepArchived": "Keep them archived with the project"
-            }
-          },
-          "otherDepartments": {
-            "label": "Members can see linked articles from other departments",
-            "description": "Only the linked ones, read-only."
-          }
+          "linkAction": "Link",
+          "draftError": "Couldn’t write the article: only the issue’s department admins can. Try from the issue page."
         }
       },
       "archive": {
@@ -2470,8 +2459,6 @@
           "open": "<strong>{count, plural, one {# open issue} other {# open issues}}</strong> stay open. Each department sees them again in its own board.",
           "members": "Members lose project access.",
           "membersOthers": "Members lose project access. People from {departments} keep the issues assigned to them.",
-          "articleMoves": "<strong>{title}</strong>{draft, select, true { (draft)} other {}} moves to {department}, the lead department.",
-          "articleStays": "<strong>{title}</strong>{draft, select, true { (draft)} other {}} stays archived with the project.",
           "restore": "Org admins can restore the project for {days} days, members included.",
           "cancel": "Cancel",
           "confirm": "Archive {project}"
@@ -2830,22 +2817,16 @@
   },
   "linkArticleModal": {
     "title": "Link article",
-    "description": "Articles and procedures from any department. Project members can read the ones you link.",
+    "description": "Items from the spaces you read. Members only see the linked ones from spaces they read too.",
     "searchLabel": "Search articles",
     "searchPlaceholder": "Search by title…",
     "link": "Link",
-    "empty": "Every article is already linked.",
-    "noMatch": "No articles match your search."
+    "noMatch": "No articles match your search.",
+    "hint": "Type to search the knowledge base.",
+    "searching": "Searching…"
   },
   "linkedArticle": {
-    "kinds": {
-      "article": "Article",
-      "procedure": "Procedure"
-    },
-    "status": {
-      "published": "Published",
-      "draft": "Draft"
-    }
+    "organization": "Organization"
   },
   "roleChanges": {
     "title": "What changes",

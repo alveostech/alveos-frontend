@@ -2321,7 +2321,8 @@
     },
     "knowledge": {
       "title": "Cunoștințe asociate",
-      "empty": "Niciun articol asociat."
+      "empty": "Niciun articol asociat.",
+      "hidden": "{count, plural, one {Încă # element legat este} few {Încă # elemente legate sunt} other {Încă # de elemente legate sunt}} în spații pe care nu le citești."
     },
     "issues": {
       "boardLabel": "Board-ul {project}",
@@ -2412,12 +2413,14 @@
       },
       "knowledge": {
         "title": "Cunoștințe",
-        "subtitle": "articole și proceduri pe care echipa le folosește aici",
+        "subtitle": "cunoștințele pe care echipa le folosește aici",
         "linked": {
           "title": "Cunoștințe legate",
-          "link": "Leagă un articol",
-          "empty": "Încă niciun articol legat.",
-          "unlink": "Dezleagă {title}"
+          "link": "Leagă un element",
+          "empty": "Încă nu există cunoștințe legate.",
+          "unlink": "Dezleagă {title}",
+          "error": "Cunoștințele legate nu au putut fi actualizate. Încearcă din nou.",
+          "hidden": "{count, plural, one {Încă # element legat este} few {Încă # elemente legate sunt} other {Încă # de elemente legate sunt}} în spații pe care nu le citești."
         },
         "suggestions": {
           "title": "Alveos sugerează",
@@ -2425,22 +2428,8 @@
           "draft": "<strong>{topic}</strong> · {count, plural, one {# issue închis} few {# issue-uri închise} other {# de issue-uri închise}} la fel, încă niciun articol",
           "link": "<strong>{topic}</strong> · articolul există în {department}, nelegat",
           "draftAction": "Scrie o ciornă",
-          "linkAction": "Leagă"
-        },
-        "visibility": {
-          "title": "Vizibilitate",
-          "archivedArticles": {
-            "label": "Articole scrise în proiect",
-            "description": "Unde ajung când proiectul este arhivat.",
-            "options": {
-              "leadDepartment": "Mută în departamentul lead ({department})",
-              "keepArchived": "Rămân arhivate cu proiectul"
-            }
-          },
-          "otherDepartments": {
-            "label": "Membrii văd articolele legate din alte departamente",
-            "description": "Doar cele legate, doar în citire."
-          }
+          "linkAction": "Leagă",
+          "draftError": "Articolul nu a putut fi scris: doar adminii departamentului issue-ului pot face asta. Încearcă din pagina issue-ului."
         }
       },
       "archive": {
@@ -2470,8 +2459,6 @@
           "open": "<strong>{count, plural, one {# issue deschis rămâne deschis} few {# issue-uri deschise rămân deschise} other {# de issue-uri deschise rămân deschise}}</strong>. Fiecare departament le vede din nou pe propriul board.",
           "members": "Membrii pierd accesul la proiect.",
           "membersOthers": "Membrii pierd accesul la proiect. Persoanele din {departments} păstrează issue-urile atribuite lor.",
-          "articleMoves": "<strong>{title}</strong>{draft, select, true { (ciornă)} other {}} se mută în {department}, departamentul lead.",
-          "articleStays": "<strong>{title}</strong>{draft, select, true { (ciornă)} other {}} rămâne arhivat cu proiectul.",
           "restore": "Adminii organizației pot restaura proiectul timp de {days} de zile, inclusiv membrii.",
           "cancel": "Anulează",
           "confirm": "Arhivează {project}"
@@ -2830,22 +2817,16 @@
   },
   "linkArticleModal": {
     "title": "Leagă un articol",
-    "description": "Articole și proceduri din orice departament. Membrii proiectului le pot citi pe cele pe care le legi.",
+    "description": "Elemente din spațiile pe care le poți citi. Membrii văd doar elementele legate din spațiile pe care le citesc și ei.",
     "searchLabel": "Caută articole",
     "searchPlaceholder": "Caută după titlu…",
     "link": "Leagă",
-    "empty": "Toate articolele sunt deja legate.",
-    "noMatch": "Niciun articol nu se potrivește căutării."
+    "noMatch": "Niciun articol nu se potrivește căutării.",
+    "hint": "Scrie ca să cauți în baza de cunoștințe.",
+    "searching": "Se caută…"
   },
   "linkedArticle": {
-    "kinds": {
-      "article": "Articol",
-      "procedure": "Procedură"
-    },
-    "status": {
-      "published": "Publicat",
-      "draft": "Ciornă"
-    }
+    "organization": "Organizație"
   },
   "roleChanges": {
     "title": "Ce se schimbă",

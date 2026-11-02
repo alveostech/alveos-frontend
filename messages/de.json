@@ -2321,7 +2321,8 @@
     },
     "knowledge": {
       "title": "Verknüpftes Wissen",
-      "empty": "Keine verknüpften Artikel."
+      "empty": "Keine verknüpften Artikel.",
+      "hidden": "{count, plural, one {# weiterer verknüpfter Eintrag liegt} other {# weitere verknüpfte Einträge liegen}} in Bereichen, die du nicht liest."
     },
     "issues": {
       "boardLabel": "Board von {project}",
@@ -2412,12 +2413,14 @@
       },
       "knowledge": {
         "title": "Wissen",
-        "subtitle": "Artikel und Anleitungen, die das Team hier nutzt",
+        "subtitle": "das Wissen, das das Team hier nutzt",
         "linked": {
           "title": "Verknüpftes Wissen",
-          "link": "Artikel verknüpfen",
-          "empty": "Noch keine verknüpften Artikel.",
-          "unlink": "{title} lösen"
+          "link": "Eintrag verknüpfen",
+          "empty": "Noch kein verknüpftes Wissen.",
+          "unlink": "{title} lösen",
+          "error": "Das verknüpfte Wissen konnte nicht aktualisiert werden. Versuch es noch einmal.",
+          "hidden": "{count, plural, one {# weiterer verknüpfter Eintrag liegt} other {# weitere verknüpfte Einträge liegen}} in Bereichen, die du nicht liest."
         },
         "suggestions": {
           "title": "Alveos schlägt vor",
@@ -2425,22 +2428,8 @@
           "draft": "<strong>{topic}</strong> · {count, plural, one {# geschlossenes Issue} other {# geschlossene Issues}} auf dieselbe Weise gelöst, noch kein Artikel",
           "link": "<strong>{topic}</strong> · Artikel existiert in {department}, nicht verknüpft",
           "draftAction": "Artikel entwerfen",
-          "linkAction": "Verknüpfen"
-        },
-        "visibility": {
-          "title": "Sichtbarkeit",
-          "archivedArticles": {
-            "label": "Im Projekt geschriebene Artikel",
-            "description": "Wo sie landen, wenn das Projekt archiviert wird.",
-            "options": {
-              "leadDepartment": "In die Lead-Abteilung verschieben ({department})",
-              "keepArchived": "Mit dem Projekt archiviert lassen"
-            }
-          },
-          "otherDepartments": {
-            "label": "Mitglieder sehen verknüpfte Artikel anderer Abteilungen",
-            "description": "Nur die verknüpften, nur lesend."
-          }
+          "linkAction": "Verknüpfen",
+          "draftError": "Der Artikel konnte nicht geschrieben werden: Das können nur Admins der Abteilung des Issues. Versuch es auf der Issue-Seite."
         }
       },
       "archive": {
@@ -2470,8 +2459,6 @@
           "open": "<strong>{count, plural, one {# offenes Issue bleibt} other {# offene Issues bleiben}}</strong> offen. Jede Abteilung sieht sie wieder auf ihrem eigenen Board.",
           "members": "Mitglieder verlieren den Projektzugriff.",
           "membersOthers": "Mitglieder verlieren den Projektzugriff. Personen aus {departments} behalten die ihnen zugewiesenen Issues.",
-          "articleMoves": "<strong>{title}</strong>{draft, select, true { (Entwurf)} other {}} wandert zu {department}, der Lead-Abteilung.",
-          "articleStays": "<strong>{title}</strong>{draft, select, true { (Entwurf)} other {}} bleibt mit dem Projekt archiviert.",
           "restore": "Org-Admins können das Projekt {days} Tage lang wiederherstellen, samt Mitgliedern.",
           "cancel": "Abbrechen",
           "confirm": "{project} archivieren"
@@ -2830,22 +2817,16 @@
   },
   "linkArticleModal": {
     "title": "Artikel verknüpfen",
-    "description": "Artikel und Anleitungen aus jeder Abteilung. Projektmitglieder können die verknüpften lesen.",
+    "description": "Einträge aus den Bereichen, die du lesen kannst. Mitglieder sehen nur verknüpfte Einträge aus Bereichen, die sie auch lesen.",
     "searchLabel": "Artikel suchen",
     "searchPlaceholder": "Nach Titel suchen…",
     "link": "Verknüpfen",
-    "empty": "Alle Artikel sind bereits verknüpft.",
-    "noMatch": "Keine Artikel passen zu deiner Suche."
+    "noMatch": "Keine Artikel passen zu deiner Suche.",
+    "hint": "Tippe, um die Wissensdatenbank zu durchsuchen.",
+    "searching": "Suche läuft…"
   },
   "linkedArticle": {
-    "kinds": {
-      "article": "Artikel",
-      "procedure": "Anleitung"
-    },
-    "status": {
-      "published": "Veröffentlicht",
-      "draft": "Entwurf"
-    }
+    "organization": "Organisation"
   },
   "roleChanges": {
     "title": "Was sich ändert",

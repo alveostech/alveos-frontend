@@ -37,7 +37,6 @@ const ProjectArchiveSettingsPage = () => {
   const total = project.issueCounts.OPEN + project.issueCounts.WAITING + project.issueCounts.DONE
   const open = project.issueCounts.OPEN + project.issueCounts.WAITING
   const others = project.departments.filter(({ id }) => id !== lead.id)
-  const moveArticles = project.knowledge.archivedArticles === "leadDepartment"
 
   const setStatus = async(status: typeof project.status) => {
     setSaveFailed(false)
@@ -66,16 +65,6 @@ const ProjectArchiveSettingsPage = () => {
         ? t("impact.membersOthers", { departments: format.list(others.map(({ name }) => name)) })
         : t("impact.members"),
     },
-    ...project.knowledge.articles.filter((article) => article.writtenInProject).map((article) => ({
-      id: `article-${article.id}`,
-      tone: "kept" as const,
-      content: t.rich(moveArticles ? "impact.articleMoves" : "impact.articleStays", {
-        title: article.title,
-        draft: String(article.status === "draft"),
-        department: lead.name,
-        strong,
-      }),
-    })),
     { id: "restore", tone: "kept", content: t("impact.restore", { days: RESTORE_DAYS }) },
   ]
 

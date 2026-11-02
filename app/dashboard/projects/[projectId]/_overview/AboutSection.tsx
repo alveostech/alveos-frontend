@@ -70,7 +70,7 @@ export const AboutSection = ({ project }: AboutSectionProps) => {
             : <span className="text-zinc-500 dark:text-zinc-400">{t("noTypes")}</span>}
         </dd>
       </dl>
-      <KnowledgeSection articles={project.knowledge.articles} />
+      <KnowledgeSection projectId={project.id} />
       {/* Who can see the project's issues: they are hidden from everyone else. As the department's Access. */}
       <div className="flex flex-col gap-3 pt-1">
         <h3 className="flex items-center gap-1.5 text-sm font-semibold text-black dark:text-zinc-50">

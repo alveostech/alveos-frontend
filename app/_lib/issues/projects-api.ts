@@ -1,6 +1,5 @@
 import type { ProjectMemberSchema, ProjectOverviewSchema, ProjectSummarySchema } from "@/sdk/api"
 import client from "@/sdk/client"
-import { EMPTY_KNOWLEDGE } from "./knowledge-mock"
 import { toDateKey } from "./my-work"
 import { notifyProjectsChanged } from "./project-events"
 import type { ProjectActivity, ProjectAttentionItem, ProjectHealth, ProjectMember, ProjectOverdueItem, ProjectOverview, ProjectSummary } from "./types"
@@ -28,7 +27,7 @@ export const toProjectSummary = (project: ProjectSummarySchema): ProjectSummary 
   departments: project.departments,
   issueCounts: project.issueCounts,
   health: HEALTH[project.health],
-  // TODO: the assistant's note, and the project's knowledge
+  // TODO: the assistant's note
   insight: null,
   access: {
     manageMembers: project.manageMembers,
@@ -37,7 +36,6 @@ export const toProjectSummary = (project: ProjectSummarySchema): ProjectSummary 
     shareIssues: project.shareIssues,
     showProjectName: project.showProjectName,
   },
-  knowledge: EMPTY_KNOWLEDGE,
 })
 
 /** An API member as the Members page shows them. */

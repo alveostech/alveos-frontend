@@ -48,7 +48,7 @@ import { WelcomeBanner } from "@/app/_components/welcome-banner/WelcomeBanner"
 import { CountTile } from "@/app/_components/count-tile/CountTile"
 import { LinkArticleModal } from "@/app/_components/link-article-modal/LinkArticleModal"
 import { LinkedArticleRow } from "@/app/_components/linked-article-row/LinkedArticleRow"
-import { MOCK_ARTICLES } from "@/app/_lib/issues/knowledge-mock"
+import type { KnowledgeItem } from "@/app/_lib/knowledge/types"
 import { ConsequenceCard } from "@/app/_components/consequence-card/ConsequenceCard"
 import { AddProjectMembersModal } from "@/app/_components/add-project-members-modal/AddProjectMembersModal"
 import { MOCK_PEOPLE, mockProjectAudience } from "@/app/_lib/issues/people-mock"
@@ -68,6 +68,15 @@ import { TreeView } from "@/app/_components/tree-view/TreeView"
 import { Menu } from "@/app/_components/menu/Menu"
 import { Avatar, AvatarStack } from "@/app/_components/avatar/Avatar"
 import { ShareButton } from "@/app/_components/share-button/ShareButton"
+
+// Sample knowledge items for the gallery's linked-item rows
+const galleryItem = (id: number, type: KnowledgeItem["type"], title: string, departmentId: number | null) =>
+  ({ id, type, title, departmentId, folderId: null, url: type === "WEBSITE" ? "https://example.com" : null }) as KnowledgeItem
+const GALLERY_KNOWLEDGE = [
+  { item: galleryItem(1, "ARTICLE", "X200 descaling procedure", 1), departmentName: "Support" },
+  { item: galleryItem(2, "DOCUMENT", "X200 spare parts list.pdf", 2), departmentName: "Operations" },
+  { item: galleryItem(3, "WEBSITE", "Manufacturer manuals", null), departmentName: null },
+]
 import { Toast, useToast } from "@/app/_components/toast/Toast"
 
 const GALLERY_ORGANIZATIONS = [
@@ -831,9 +840,9 @@ export const UIKitGallery = () => {
 
       <Section title="Linked article row">
         <ul className="divide-y divide-black/8 dark:divide-white/[.145]">
-          {MOCK_ARTICLES.slice(0, 3).map((article) => (
-            <li key={article.id}>
-              <LinkedArticleRow article={article} action={<Button variant="ghost" size="sm" square icon={X} aria-label="Unlink" />} />
+          {GALLERY_KNOWLEDGE.map(({ item, departmentName }) => (
+            <li key={item.id}>
+              <LinkedArticleRow item={item} departmentName={departmentName} action={<Button variant="ghost" size="sm" square icon={X} aria-label="Unlink" />} />
             </li>
           ))}
         </ul>
@@ -844,7 +853,9 @@ export const UIKitGallery = () => {
         <LinkArticleModal
           open={linkArticleOpen}
           onClose={() => setLinkArticleOpen(false)}
-          articles={MOCK_ARTICLES}
+          organizationId={0}
+          linkedIds={new Set()}
+          departmentNames={new Map()}
           onLink={() => setLinkArticleOpen(false)}
         />
       </Section>

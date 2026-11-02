@@ -3196,6 +3196,55 @@ export class Api<
         format: "json",
         ...params,
       }),
+
+    /**
+     * No description
+     *
+     * @tags organizations
+     * @name GetOrganizationAiUsage
+     * @summary An organization's AI usage this month: input tokens and calls per operation, and per person
+     * @request POST:/organizations/ai-usage
+     */
+    getOrganizationAiUsage: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /** @format date-time */
+          since: string;
+          inputTokens: number;
+          byOperation: {
+            operation:
+              | "KNOWLEDGE_INDEXING"
+              | "KNOWLEDGE_SEARCH"
+              | "ISSUE_INDEXING"
+              | "ISSUE_SEARCH";
+            calls: number;
+            inputTokens: number;
+          }[];
+          byUser: {
+            user: {
+              id: number;
+              name: string;
+            };
+            calls: number;
+            inputTokens: number;
+          }[];
+        },
+        any
+      >({
+        path: `/organizations/ai-usage`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
   };
   departments = {
     /**
@@ -9804,6 +9853,311 @@ export class Api<
         }
       >({
         path: `/projects/members/remove`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name ListProjectKnowledge
+     * @summary The knowledge items a project links that the user can read, and how many others it links
+     * @request POST:/projects/knowledge
+     */
+    listProjectKnowledge: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            item: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              organizationId: number;
+              departmentId: number | null;
+              folderId: number | null;
+              type: "ARTICLE" | "DOCUMENT" | "WEBSITE";
+              /** @maxLength 255 */
+              title: string;
+              mimeType: string | null;
+              size: number | null;
+              documentStatus: "PENDING" | "READY" | null;
+              url: string | null;
+              isDraft: boolean;
+              sourceIssueId: number | null;
+              indexStatus: "PENDING" | "INDEXED" | "FAILED";
+              indexError: null | string;
+              indexedTimestamp: null;
+              creationTimestamp: any;
+              updateTimestamp: any;
+              author: {
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                id: number;
+                /** @maxLength 255 */
+                name: string;
+              } | null;
+            };
+            department: {
+              id: number;
+              name: string;
+            } | null;
+          }[];
+          hiddenCount: number;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/knowledge`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name LinkProjectKnowledgeItem
+     * @summary Link a knowledge item the user can read to a project; it doesn't change who can read it
+     * @request POST:/projects/knowledge/link
+     */
+    linkProjectKnowledgeItem: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        itemId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            item: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              organizationId: number;
+              departmentId: number | null;
+              folderId: number | null;
+              type: "ARTICLE" | "DOCUMENT" | "WEBSITE";
+              /** @maxLength 255 */
+              title: string;
+              mimeType: string | null;
+              size: number | null;
+              documentStatus: "PENDING" | "READY" | null;
+              url: string | null;
+              isDraft: boolean;
+              sourceIssueId: number | null;
+              indexStatus: "PENDING" | "INDEXED" | "FAILED";
+              indexError: null | string;
+              indexedTimestamp: null;
+              creationTimestamp: any;
+              updateTimestamp: any;
+              author: {
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                id: number;
+                /** @maxLength 255 */
+                name: string;
+              } | null;
+            };
+            department: {
+              id: number;
+              name: string;
+            } | null;
+          }[];
+          hiddenCount: number;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/knowledge/link`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name UnlinkProjectKnowledgeItem
+     * @summary Unlink a knowledge item from a project; the item itself stays where it is
+     * @request POST:/projects/knowledge/unlink
+     */
+    unlinkProjectKnowledgeItem: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+        itemId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            item: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              organizationId: number;
+              departmentId: number | null;
+              folderId: number | null;
+              type: "ARTICLE" | "DOCUMENT" | "WEBSITE";
+              /** @maxLength 255 */
+              title: string;
+              mimeType: string | null;
+              size: number | null;
+              documentStatus: "PENDING" | "READY" | null;
+              url: string | null;
+              isDraft: boolean;
+              sourceIssueId: number | null;
+              indexStatus: "PENDING" | "INDEXED" | "FAILED";
+              indexError: null | string;
+              indexedTimestamp: null;
+              creationTimestamp: any;
+              updateTimestamp: any;
+              author: {
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                id: number;
+                /** @maxLength 255 */
+                name: string;
+              } | null;
+            };
+            department: {
+              id: number;
+              name: string;
+            } | null;
+          }[];
+          hiddenCount: number;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/knowledge/unlink`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags projects
+     * @name ListProjectKnowledgeSuggestions
+     * @summary Knowledge to link or write for a project, from its last 30 days of issues
+     * @request POST:/projects/knowledge/suggestions
+     */
+    listProjectKnowledgeSuggestions: (
+      data: {
+        handler: {
+          targetProjectId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          items: {
+            kind: "link" | "draft";
+            topic: string;
+            item: {
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              id: number;
+              /**
+               * @min -2147483648
+               * @max 2147483647
+               */
+              organizationId: number;
+              departmentId: number | null;
+              folderId: number | null;
+              type: "ARTICLE" | "DOCUMENT" | "WEBSITE";
+              /** @maxLength 255 */
+              title: string;
+              mimeType: string | null;
+              size: number | null;
+              documentStatus: "PENDING" | "READY" | null;
+              url: string | null;
+              isDraft: boolean;
+              sourceIssueId: number | null;
+              indexStatus: "PENDING" | "INDEXED" | "FAILED";
+              indexError: null | string;
+              indexedTimestamp: null;
+              creationTimestamp: any;
+              updateTimestamp: any;
+              author: {
+                /**
+                 * @min -2147483648
+                 * @max 2147483647
+                 */
+                id: number;
+                /** @maxLength 255 */
+                name: string;
+              } | null;
+            } | null;
+            department: {
+              id: number;
+              name: string;
+            } | null;
+            closedIssues: null | number;
+            issueId: null | number;
+          }[];
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/projects/knowledge/suggestions`,
         method: "POST",
         body: data,
         type: ContentType.Json,

@@ -117,7 +117,6 @@ export type ProjectSummary = Project & {
   /** The assistant's one-line note on what needs attention, if anything. */
   insight: string | null
   access: ProjectAccess
-  knowledge: ProjectKnowledge
 }
 
 /** Someone in the organisation, as the mock people know them. */
@@ -191,41 +190,6 @@ export type ProjectActivity = {
   | { kind: "movedIntoProject", issueTitle: string }
   | { kind: "memberAdded", member: string, department: string }
 )
-
-/** A knowledge article, as a project links it. */
-export type LinkedArticle = {
-  id: number
-  title: string
-  status: "published" | "draft"
-  kind: "article" | "procedure"
-  /** The department whose knowledge base holds it. */
-  department: DepartmentRef
-  /** A short note after the department, e.g. who it's for. */
-  note: string | null
-  /** Written inside the project: where it goes when the project is archived is a project setting. */
-  writtenInProject?: boolean
-}
-
-/** Something the assistant noticed about the project's knowledge, from recent issues. */
-export type KnowledgeSuggestion = { id: number, topic: string } & (
-  /** Issues closed the same way with no article about it. */
-  | { kind: "draft", closedIssues: number }
-  /** An article that exists in another department but isn't linked. */
-  | { kind: "link", article: LinkedArticle }
-)
-
-/** Where articles written inside the project go when it's archived. */
-export const PROJECT_ARTICLE_DESTINATIONS = ["leadDepartment", "keepArchived"] as const
-export type ProjectArticleDestination = (typeof PROJECT_ARTICLE_DESTINATIONS)[number]
-
-/** The knowledge a project uses: linked articles, the assistant's suggestions and who sees them. */
-export type ProjectKnowledge = {
-  articles: LinkedArticle[]
-  suggestions: KnowledgeSuggestion[]
-  archivedArticles: ProjectArticleDestination
-  /** Whether members can read linked articles from departments they aren't in. */
-  membersSeeOtherDepartments: boolean
-}
 
 /** What a project's Overview tab shows beyond its summary. */
 export type ProjectOverview = {

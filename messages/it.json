@@ -2321,7 +2321,8 @@
     },
     "knowledge": {
       "title": "Conoscenza collegata",
-      "empty": "Nessun articolo collegato."
+      "empty": "Nessun articolo collegato.",
+      "hidden": "{count, plural, one {Un altro item collegato è} other {Altri # item collegati sono}} in spazi che non puoi leggere."
     },
     "issues": {
       "boardLabel": "Bacheca di {project}",
@@ -2412,12 +2413,14 @@
       },
       "knowledge": {
         "title": "Knowledge",
-        "subtitle": "articoli e procedure che il team usa qui",
+        "subtitle": "la knowledge che il team usa qui",
         "linked": {
           "title": "Knowledge collegata",
-          "link": "Collega articolo",
-          "empty": "Ancora nessun articolo collegato.",
-          "unlink": "Scollega {title}"
+          "link": "Collega item",
+          "empty": "Nessuna knowledge collegata.",
+          "unlink": "Scollega {title}",
+          "error": "Non è stato possibile aggiornare la knowledge collegata. Riprova.",
+          "hidden": "{count, plural, one {Un altro item collegato è} other {Altri # item collegati sono}} in spazi che non puoi leggere."
         },
         "suggestions": {
           "title": "Alveos suggerisce",
@@ -2425,22 +2428,8 @@
           "draft": "<strong>{topic}</strong> · {count, plural, one {# issue chiusa} other {# issue chiuse}} allo stesso modo, ancora nessun articolo",
           "link": "<strong>{topic}</strong> · l'articolo esiste in {department}, non collegato",
           "draftAction": "Scrivi bozza",
-          "linkAction": "Collega"
-        },
-        "visibility": {
-          "title": "Visibilità",
-          "archivedArticles": {
-            "label": "Articoli scritti dentro il progetto",
-            "description": "Dove finiscono quando il progetto viene archiviato.",
-            "options": {
-              "leadDepartment": "Sposta nel dipartimento lead ({department})",
-              "keepArchived": "Restano archiviati con il progetto"
-            }
-          },
-          "otherDepartments": {
-            "label": "I membri vedono gli articoli collegati di altri dipartimenti",
-            "description": "Solo quelli collegati, in sola lettura."
-          }
+          "linkAction": "Collega",
+          "draftError": "Non è stato possibile scrivere l’articolo: possono farlo solo gli admin del reparto dell’issue. Prova dalla pagina dell’issue."
         }
       },
       "archive": {
@@ -2470,8 +2459,6 @@
           "open": "<strong>{count, plural, one {# issue aperta resta aperta} other {# issue aperte restano aperte}}</strong>. Ogni dipartimento le rivede nella propria board.",
           "members": "I membri perdono l'accesso al progetto.",
           "membersOthers": "I membri perdono l'accesso al progetto. Le persone di {departments} mantengono le issue assegnate a loro.",
-          "articleMoves": "<strong>{title}</strong>{draft, select, true { (bozza)} other {}} passa a {department}, il dipartimento lead.",
-          "articleStays": "<strong>{title}</strong>{draft, select, true { (bozza)} other {}} resta archiviato con il progetto.",
           "restore": "Gli admin dell'organizzazione possono ripristinare il progetto per {days} giorni, membri compresi.",
           "cancel": "Annulla",
           "confirm": "Archivia {project}"
@@ -2830,22 +2817,16 @@
   },
   "linkArticleModal": {
     "title": "Collega articolo",
-    "description": "Articoli e procedure di qualsiasi dipartimento. I membri del progetto possono leggere quelli che colleghi.",
+    "description": "Item degli spazi che puoi leggere. I membri vedono solo quelli collegati negli spazi che leggono anche loro.",
     "searchLabel": "Cerca articoli",
     "searchPlaceholder": "Cerca per titolo…",
     "link": "Collega",
-    "empty": "Tutti gli articoli sono già collegati.",
-    "noMatch": "Nessun articolo corrisponde alla ricerca."
+    "noMatch": "Nessun articolo corrisponde alla ricerca.",
+    "hint": "Scrivi per cercare nella knowledge base.",
+    "searching": "Ricerca in corso…"
   },
   "linkedArticle": {
-    "kinds": {
-      "article": "Articolo",
-      "procedure": "Procedura"
-    },
-    "status": {
-      "published": "Pubblicato",
-      "draft": "Bozza"
-    }
+    "organization": "Organizzazione"
   },
   "roleChanges": {
     "title": "Cosa cambia",

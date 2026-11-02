@@ -40,9 +40,8 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
   const { activeFilters } = useIssueChipFilters(issuesQuery, setIssuesQuery, project.departments, { perDepartment: true })
   const canManage = useCanManageProject(project)
 
-  // The project's knowledge isn't on the API yet: it stays as it is on the page.
   const showSaved = (saved: ProjectSummarySchema) =>
-    setProject({ ...toProjectSummary(saved), knowledge: project.knowledge })
+    setProject(toProjectSummary(saved))
 
   const saveChanges = async(changes: ProjectChanges) => {
     const saved = await saveProject(project.id, changes)
