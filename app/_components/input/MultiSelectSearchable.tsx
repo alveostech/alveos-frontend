@@ -23,11 +23,14 @@ type MultiSelectSearchableProps = {
   disabled?: boolean
   required?: boolean
   omitRequiredStar?: boolean
+  /** Offers to add what's typed as a new value (e.g. a new label), when no option has that name. */
+  creatable?: boolean
 }
 
 /**
  * Picks several values from a list by typing to filter it — the chosen ones show as chips.
- * Same click-outside/Escape dropdown behaviour as `Select`.
+ * Same click-outside/Escape dropdown behaviour as `Select`. With `creatable`, what's typed can
+ * be added as a new value: it becomes its own label.
  */
 export const MultiSelectSearchable = ({
   id,
@@ -42,6 +45,7 @@ export const MultiSelectSearchable = ({
   disabled,
   required,
   omitRequiredStar,
+  creatable = false,
 }: MultiSelectSearchableProps) => {
   const t = useTranslations("multiSelectSearchable")
   const [open, setOpen] = useState(false)
@@ -51,13 +55,21 @@ export const MultiSelectSearchable = ({
   const hasError = !!error
   const listboxId = `${id}-listbox`
 
-  const selected = values.flatMap((value) => options.filter((option) => option.value === value))
-  const normalizedQuery = query.trim().toLowerCase()
+  // a created value has no option: it shows as itself
+  const selected = values.flatMap((value) => {
+    const found = options.filter((option) => option.value === value)
+    return found.length === 0 && creatable ? [{ value, label: value }] : found
+  })
+  const trimmedQuery = query.trim()
+  const normalizedQuery = trimmedQuery.toLowerCase()
   const matches = options.filter((option) =>
     !values.includes(option.value)
     && (option.label.toLowerCase().includes(normalizedQuery)
       || !!option.subtitle?.toLowerCase().includes(normalizedQuery)),
   )
+  const isTaken = (candidate: { value: string, label: string }) =>
+    candidate.label.toLowerCase() === normalizedQuery || candidate.value.toLowerCase() === normalizedQuery
+  const canCreate = creatable && trimmedQuery !== "" && !options.some(isTaken) && !selected.some(isTaken)
 
   useEffect(() => {
     if (!open) {
@@ -98,6 +110,8 @@ export const MultiSelectSearchable = ({
       e.preventDefault()
       if (matches[0]) {
         add(matches[0].value)
+      } else if (canCreate) {
+        add(trimmedQuery)
       }
     } else if (e.key === "Backspace" && query === "" && values.length > 0) {
       remove(values[values.length - 1])
@@ -170,7 +184,7 @@ export const MultiSelectSearchable = ({
             aria-multiselectable="true"
             className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black"
           >
-            {matches.length === 0 && (
+            {matches.length === 0 && !canCreate && (
               <li className="px-3 py-2 text-sm text-zinc-500">{t("noResults")}</li>
             )}
             {matches.map((option) => (
@@ -187,6 +201,17 @@ export const MultiSelectSearchable = ({
                 </button>
               </li>
             ))}
+            {canCreate && (
+              <li role="option" aria-selected="false">
+                <button
+                  type="button"
+                  onClick={() => add(trimmedQuery)}
+                  className="flex w-full px-3 py-2 text-left text-sm text-black hover:bg-black/5 dark:text-zinc-50 dark:hover:bg-white/10"
+                >
+                  {t("create", { value: trimmedQuery })}
+                </button>
+              </li>
+            )}
           </ul>
         )}
       </div>

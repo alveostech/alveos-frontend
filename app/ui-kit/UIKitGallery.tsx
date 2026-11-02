@@ -118,6 +118,9 @@ const GALLERY_RECORD_ITEMS = [
   },
 ]
 
+// Labels for the creatable multi-select: type a new one to add it.
+const GALLERY_LABELS = ["billing", "hardware", "urgent"].map((label) => ({ value: label, label }))
+
 const GALLERY_PEOPLE = [
   { value: "ada", label: "Ada Lovelace", subtitle: "ada@example.com" },
   { value: "grace", label: "Grace Hopper", subtitle: "grace@example.com" },
@@ -195,6 +198,7 @@ export const UIKitGallery = () => {
   const [linkArticleOpen, setLinkArticleOpen] = useState(false)
   const [addProjectMembersOpen, setAddProjectMembersOpen] = useState(false)
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
+  const [creatableValues, setCreatableValues] = useState<string[]>(["billing"])
   const [switchOn, setSwitchOn] = useState(true)
   const [galleryEmails, setGalleryEmails] = useState(["ada@example.com", "grace@other.example", "not-an-email"])
   const [weekdays, setWeekdays] = useState<Weekday[]>([1, 2, 3, 4, 5])
@@ -674,6 +678,14 @@ export const UIKitGallery = () => {
             values={multiValues}
             onChange={setMultiValues}
             options={GALLERY_PEOPLE}
+          />
+          <MultiSelectSearchable
+            id="multi-select-creatable"
+            label="Creatable"
+            values={creatableValues}
+            onChange={setCreatableValues}
+            options={GALLERY_LABELS}
+            creatable
           />
           <MultiSelectSearchable
             id="multi-select-error"

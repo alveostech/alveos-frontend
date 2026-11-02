@@ -165,6 +165,7 @@ export const IssueFormStep = ({
           values={draft.labels}
           onChange={(labels) => onChange({ labels })}
           placeholder={t("addLabels")}
+          creatable
         />
       </div>
 

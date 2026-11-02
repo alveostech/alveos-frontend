@@ -1577,7 +1577,8 @@
   "multiSelectSearchable": {
     "placeholder": "Caută…",
     "noResults": "Niciun rezultat.",
-    "remove": "Elimină {label}"
+    "remove": "Elimină {label}",
+    "create": "Creează „{value}”"
   },
   "emailListInput": {
     "placeholder": "Adaugă adrese de email",

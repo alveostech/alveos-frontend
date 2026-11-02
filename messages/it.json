@@ -1577,7 +1577,8 @@
   "multiSelectSearchable": {
     "placeholder": "Cerca…",
     "noResults": "Nessun risultato.",
-    "remove": "Rimuovi {label}"
+    "remove": "Rimuovi {label}",
+    "create": "Crea \"{value}\""
   },
   "emailListInput": {
     "placeholder": "Aggiungi indirizzi email",
