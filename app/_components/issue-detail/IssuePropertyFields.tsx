@@ -181,6 +181,7 @@ export const LabelsField = ({ id, issue, options, onEdit }: PropertyFieldProps) 
       values={issue.labels}
       onChange={(labels) => onEdit({ kind: "labels", labels })}
       placeholder={t("addLabel")}
+      creatable
     />
   )
 }

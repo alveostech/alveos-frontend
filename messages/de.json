@@ -1577,7 +1577,8 @@
   "multiSelectSearchable": {
     "placeholder": "Suchen…",
     "noResults": "Keine Treffer.",
-    "remove": "{label} entfernen"
+    "remove": "{label} entfernen",
+    "create": "„{value}“ erstellen"
   },
   "emailListInput": {
     "placeholder": "E-Mail-Adressen hinzufügen",
