@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
+import { useOrganizationPeople } from "@/app/_lib/issues/use-organization-people"
 import { useSession } from "@/app/_providers/session-provider"
 import { NewIssueModal } from "./NewIssueModal"
 
@@ -22,6 +23,7 @@ export const NewIssueButton = ({ departmentId, project = null }: NewIssueButtonP
   const t = useTranslations("newIssueModal")
   const { memberships, activeOrganizationId } = useSession()
   const [open, setOpen] = useState(false)
+  const followerCandidates = useOrganizationPeople()
 
   const membership = memberships.find((candidate) => candidate.organizationId === activeOrganizationId)
   const departments = (membership?.departmentUsers ?? [])
@@ -45,6 +47,7 @@ export const NewIssueButton = ({ departmentId, project = null }: NewIssueButtonP
         open={open}
         onClose={() => setOpen(false)}
         departments={departments}
+        followerCandidates={followerCandidates}
         departmentId={departmentId}
         project={project}
       />

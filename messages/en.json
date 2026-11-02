@@ -1357,6 +1357,18 @@
     "placeholder": "Select…",
     "noResults": "No matches."
   },
+  "followersField": {
+    "label": "Followers",
+    "hint": "notified of updates",
+    "add": "Add…",
+    "search": "Search people or departments",
+    "remove": "Remove {name}",
+    "peopleCount": "{count, plural, one {# person} other {# people}}",
+    "shares": "{department} · shares",
+    "sharesNoDepartment": "shares",
+    "outsideNote": "{count, plural, one {{name} is outside {department}: adding them shares the issue.} other {# people are outside {department}: adding them shares the issue.}}",
+    "outsideDepartmentNote": "{count, plural, one {{name} is another department: adding it shares the issue.} other {# other departments: adding them shares the issue.}}"
+  },
   "dialog": {
     "close": "Close",
     "cancel": "Cancel",
@@ -2157,6 +2169,7 @@
       "projectVisibility": "Only the project's {count, plural, one {# member} other {# members}} will see it, plus admins",
       "departmentVisibility": "Without a project, all {department} members can see it",
       "addLabels": "Add labels",
+      "addAssignees": "Add people",
       "requiredError": "Required",
       "choose": "Choose…",
       "internalNote": "This type has no requester and no public replies: everything written on its issues stays inside Alveos."

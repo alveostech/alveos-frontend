@@ -1,3 +1,4 @@
+import type { FollowersValue } from "@/app/_components/followers-field/FollowersField"
 import type { IssuePriority, PersonRef } from "@/app/_lib/issues/types"
 import { hasOptions, type CustomField, type IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
 import type client from "@/sdk/client"
@@ -14,13 +15,16 @@ export type IssueDraft = {
   title: string
   description: string
   requester: string
-  assignee: PersonRef | null
+  /** MOCK: the API takes one assignee, so only the first picked is saved. */
+  assignees: PersonRef[]
   priority: IssuePriority
   /** Local calendar date, YYYY-MM-DD. */
   due: string
   /** The project's id. */
   projectId: string
   labels: string[]
+  /** MOCK: UI only until the API has followers; never sent. */
+  followers: FollowersValue
   /** By field id. */
   fields: Record<number, DraftFieldValue>
 }
@@ -29,11 +33,12 @@ export const emptyDraft = (project: Ref | null): IssueDraft => ({
   title: "",
   description: "",
   requester: "",
-  assignee: null,
+  assignees: [],
   priority: "MEDIUM",
   due: "",
   projectId: project ? String(project.id) : "",
   labels: [],
+  followers: { personIds: [], departmentIds: [] },
   fields: {},
 })
 
@@ -69,7 +74,7 @@ export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, type
   description: draft.description.trim() || undefined,
   typeId: type.id,
   priority: draft.priority,
-  assigneeId: draft.assignee?.id ?? null,
+  assigneeId: draft.assignees[0]?.id ?? null,
   projectId: draft.projectId ? Number(draft.projectId) : null,
   due: draft.due || null,
   labels: draft.labels,

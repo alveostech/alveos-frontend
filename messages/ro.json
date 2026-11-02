@@ -1357,6 +1357,18 @@
     "placeholder": "Selectează…",
     "noResults": "Niciun rezultat."
   },
+  "followersField": {
+    "label": "Urmăritori",
+    "hint": "primesc actualizări",
+    "add": "Adaugă…",
+    "search": "Caută persoane sau departamente",
+    "remove": "Elimină {name}",
+    "peopleCount": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
+    "shares": "{department} · se partajează",
+    "sharesNoDepartment": "se partajează",
+    "outsideNote": "{count, plural, one {{name} nu face parte din {department}: dacă adaugi această persoană, problema se partajează.} few {# persoane nu fac parte din {department}: dacă le adaugi, problema se partajează.} other {# de persoane nu fac parte din {department}: dacă le adaugi, problema se partajează.}}",
+    "outsideDepartmentNote": "{count, plural, one {{name} este alt departament: dacă îl adaugi, problema se partajează.} few {# alte departamente: dacă le adaugi, problema se partajează.} other {# de alte departamente: dacă le adaugi, problema se partajează.}}"
+  },
   "dialog": {
     "close": "Închide",
     "cancel": "Anulează",
@@ -2157,6 +2169,7 @@
       "projectVisibility": "O vor vedea doar {count, plural, one {# membru} few {# membri} other {# de membri}} ai proiectului, plus adminii",
       "departmentVisibility": "Fără proiect, o pot vedea toți membrii {department}",
       "addLabels": "Adaugă etichete",
+      "addAssignees": "Adaugă persoane",
       "requiredError": "Obligatoriu",
       "choose": "Alege…",
       "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe problemele lui rămâne în Alveos."

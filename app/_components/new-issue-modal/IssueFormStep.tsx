@@ -4,14 +4,13 @@ import type { FormEvent } from "react"
 import { Upload } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
+import { FollowersField, type FollowerCandidate } from "@/app/_components/followers-field/FollowersField"
 import { DateInput } from "@/app/_components/input/DateInput"
 import { Input } from "@/app/_components/input/Input"
 import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { Textarea } from "@/app/_components/input/Textarea"
-import { PersonField } from "@/app/_components/issue-detail/IssuePropertyFields"
 import { PriorityBar } from "@/app/_components/issue-fields/PriorityBar"
-import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { ISSUE_PRIORITIES, type PersonRef } from "@/app/_lib/issues/types"
 import type { IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
 import { useProjects } from "@/app/_lib/issues/use-projects"
@@ -24,6 +23,8 @@ export type IssueFormOptions = {
   people: PersonRef[]
   /** Labels already in use in the department. */
   labels: string[]
+  /** The organization's people, who can follow the issue. */
+  followers: FollowerCandidate[]
 }
 
 type IssueFormStepProps = {
@@ -34,7 +35,7 @@ type IssueFormStepProps = {
   onChange: (patch: Partial<IssueDraft>) => void
   options: IssueFormOptions
   /** The issue's home department, for who sees an issue outside any project. */
-  departmentName: string
+  department: { id: number, name: string }
   /** Required values left empty; flagged only once a submit has failed. */
   missing: MissingValue[]
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
@@ -48,7 +49,7 @@ export const IssueFormStep = ({
   draft,
   onChange,
   options,
-  departmentName,
+  department,
   missing,
   onSubmit,
 }: IssueFormStepProps) => {
@@ -93,55 +94,29 @@ export const IssueFormStep = ({
       <div className="grid gap-4 sm:grid-cols-2">
         {/* TODO: a customer picker, once the API has customers: it stores the requester's name for now */}
         {type.requester && (
-          <Input
-            id="new-issue-requester"
-            label={tProperties("requester")}
-            required
-            placeholder={t("requesterPlaceholder")}
-            value={draft.requester}
-            onChange={(event) => onChange({ requester: event.target.value })}
-            error={errorOf("requester")}
-          />
+          <div className="sm:col-span-2">
+            <Input
+              id="new-issue-requester"
+              label={tProperties("requester")}
+              required
+              placeholder={t("requesterPlaceholder")}
+              value={draft.requester}
+              onChange={(event) => onChange({ requester: event.target.value })}
+              error={errorOf("requester")}
+            />
+          </div>
         )}
-        <PersonField
+        {/* MOCK: several can be picked, but the API takes one assignee: only the first is saved. */}
+        <MultiSelectSearchable
           id="new-issue-assignee"
-          variant="default"
           label={tProperties("assignee")}
-          people={options.people}
-          value={draft.assignee}
-          onChange={(assignee) => onChange({ assignee })}
-          noneLabel={tProperties("unassigned")}
+          options={options.people.map((person) => ({ value: String(person.id), label: person.name }))}
+          values={draft.assignees.map((person) => String(person.id))}
+          onChange={(values) =>
+            onChange({ assignees: values.flatMap((value) => options.people.filter((person) => String(person.id) === value)) })
+          }
+          placeholder={t("addAssignees")}
         />
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        {/* The control is named by its own aria-label: this is the visible heading. */}
-        <span aria-hidden className="text-sm font-medium text-black dark:text-zinc-50">
-          {tProperties("priority")}
-        </span>
-        <SegmentedControl
-          label={tProperties("priority")}
-          size="lg"
-          items={ISSUE_PRIORITIES.map((priority) => ({
-            value: priority,
-            label: tPriority(`values.${priority}`),
-            leading: <PriorityBar priority={priority} size="sm" decorative />,
-          }))}
-          value={draft.priority}
-          onChange={(priority) => onChange({ priority })}
-        />
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
-          {type.sla
-            ? t("slaHint", {
-                priority: tPriority(`values.${draft.priority}`),
-                firstResponse: slaTargets.firstResponse,
-                resolution: slaTargets.resolution,
-              })
-            : t("noSla")}
-        </p>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
         <DateInput id="new-issue-due" label={tProperties("due")} value={draft.due} onChange={(due) => onChange({ due })} />
         <Select
           id="new-issue-project"
@@ -149,7 +124,7 @@ export const IssueFormStep = ({
           caption={
             pickedProject
               ? t("projectVisibility", { count: pickedProject.members.length })
-              : t("departmentVisibility", { department: departmentName })
+              : t("departmentVisibility", { department: department.name })
           }
           options={[
             { value: "", label: tProperties("none") },
@@ -157,6 +132,43 @@ export const IssueFormStep = ({
           ]}
           value={draft.projectId}
           onChange={(projectId) => onChange({ projectId })}
+        />
+        <Select
+          id="new-issue-priority"
+          label={tProperties("priority")}
+          caption={
+            type.sla
+              ? t("slaHint", {
+                  priority: tPriority(`values.${draft.priority}`),
+                  firstResponse: slaTargets.firstResponse,
+                  resolution: slaTargets.resolution,
+                })
+              : t("noSla")
+          }
+          options={ISSUE_PRIORITIES.map((priority) => ({
+            value: priority,
+            label: (
+              <span className="flex items-center gap-2">
+                <PriorityBar priority={priority} size="sm" decorative />
+                {tPriority(`values.${priority}`)}
+              </span>
+            ),
+          }))}
+          value={draft.priority}
+          onChange={(value) => {
+            const priority = ISSUE_PRIORITIES.find((item) => item === value)
+            if (priority) {
+              onChange({ priority })
+            }
+          }}
+        />
+        {/* MOCK: UI only until the API has followers; the pick isn't sent and nobody is notified or shared with. */}
+        <FollowersField
+          id="new-issue-followers"
+          people={options.followers}
+          department={department}
+          value={draft.followers}
+          onChange={(followers) => onChange({ followers })}
         />
         <MultiSelectSearchable
           id="new-issue-labels"

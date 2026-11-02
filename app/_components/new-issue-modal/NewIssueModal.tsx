@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react"
 import { ChevronLeft, CircleAlert, Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
+import type { FollowerCandidate } from "@/app/_components/followers-field/FollowersField"
 import { Modal } from "@/app/_components/dialog/Modal"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
@@ -26,6 +27,8 @@ type NewIssueModalProps = {
   onClose: () => void
   /** The departments the user can create issues in; never empty. */
   departments: Ref[]
+  /** The organization's people, who can follow the issue. */
+  followerCandidates: FollowerCandidate[]
   /** Pre-filled from a department or project page. With a single type to pick, step 1 is skipped. */
   departmentId?: number
   /** Pre-filled from a project page. */
@@ -36,7 +39,7 @@ type NewIssueModalProps = {
  * Creates an issue in two steps: its home department and type, then the type's form.
  * Listings on the page load again once it's saved.
  */
-export const NewIssueModal = ({ open, onClose, departments, departmentId: initialDepartmentId, project = null }: NewIssueModalProps) => {
+export const NewIssueModal = ({ open, onClose, departments, followerCandidates, departmentId: initialDepartmentId, project = null }: NewIssueModalProps) => {
   const t = useTranslations("newIssueModal")
   const tDialog = useTranslations("dialog")
   const { openIssue } = useIssueDrawerQueryState()
@@ -190,8 +193,8 @@ export const NewIssueModal = ({ open, onClose, departments, departmentId: initia
             typeFields={typeFields}
             draft={draft}
             onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
-            options={{ people: members, labels }}
-            departmentName={department.name}
+            options={{ people: members, labels, followers: followerCandidates }}
+            department={department}
             missing={showErrors ? missing : []}
             onSubmit={(event) => void handleSubmit(event)}
           />
