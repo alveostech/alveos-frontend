@@ -279,13 +279,6 @@ export const ISSUE_LAYOUTS = ["board", "list"] as const
 export type IssueLayout = (typeof ISSUE_LAYOUTS)[number]
 
 /** Saved filters on a department's issues: personal, or shared by its admins with the department. */
-export type SavedView = {
-  /** URL-safe, used in the `view` query parameter. */
-  id: string
-  name: string
-  sharedWithDepartment: boolean
-}
-
 export type SourceKind = "video" | "audio" | "document"
 
 /** Evidence uploaded to an issue (a call, an email thread), whose change set awaits review. */

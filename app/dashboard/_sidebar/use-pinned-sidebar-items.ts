@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
 import { ALL_ISSUES_VIEW } from "@/app/_hooks/use-issues-view-query-state"
 import { useProjects } from "@/app/_lib/issues/use-projects"
-import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
+import { useIssueViewsOf } from "@/app/_lib/issues/use-issue-views"
 import { departmentPinScope, usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import { ISSUES_TABS } from "../issues/(list)/_tabs/tab-items"
 
@@ -28,6 +28,10 @@ export const usePinnedSidebarItems = () => {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const { pinnedIn } = usePinnedViews()
+  // Only the pinned departments with a saved view pinned need their views, for the names
+  const viewsOf = useIssueViewsOf(
+    pinnedIn("departments").map(Number).filter((id) => pinnedIn(departmentPinScope(id)).some((viewId) => viewId !== ALL_ISSUES_VIEW)),
+  )
   // "visible": a project can be pinned from "All I can see" without being in it
   const { projects: visibleProjects } = useProjects("visible")
 
@@ -46,7 +50,7 @@ export const usePinnedSidebarItems = () => {
       const label =
         viewId === ALL_ISSUES_VIEW
           ? tDepartment("allIssues")
-          : MOCK_SAVED_VIEWS.find((savedView) => savedView.id === viewId)?.name
+          : viewsOf[departmentId]?.find((savedView) => savedView.id === viewId)?.name
       if (!label) {
         return []
       }

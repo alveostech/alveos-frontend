@@ -1235,6 +1235,12 @@
     "issues": {
       "viewsLabel": "Viste salvate",
       "allIssues": "Tutte le segnalazioni",
+      "deleteView": "Elimina {name}",
+      "deleteViewTitle": "Eliminare “{name}”?",
+      "deleteViewConfirm": "Elimina vista",
+      "deleteViewError": "Non è stato possibile eliminare la vista. Riprova.",
+      "deleteViewShared": "Tutto il reparto {department} perde questa vista. Gli issue restano come sono.",
+      "deleteViewPrivate": "Questa vista la usavi solo tu. Gli issue restano come sono.",
       "boardLabel": "Bacheca di {department}",
       "triage": {
         "message": "<b>{count, plural, one {# segnalazione da smistare.} other {# segnalazioni da smistare.}}</b> Inviate dalla pagina pubblica senza alcuni campi obbligatori; restano fuori dalla bacheca finché non vengono completate.",
@@ -1954,10 +1960,11 @@
     "onlyMe": "Solo io",
     "onlyMeCaption": "Compare tra le tue viste",
     "everyone": "Tutti in {name}",
-    "everyoneDepartmentCaption": "I membri possono usarla; solo gli admin di {name} possono modificarla o eliminarla",
+    "everyoneDepartmentCaption": "I membri possono usarla; tu e gli admin di {name} potete modificarla o eliminarla",
     "everyoneProjectCaption": "I membri del progetto possono usarla; solo gli admin del progetto possono modificarla o eliminarla",
     "cancel": "Annulla",
-    "save": "Salva vista"
+    "save": "Salva vista",
+    "saveError": "Non è stato possibile salvare la vista. Riprova."
   },
   "issueFilterFields": {
     "allIssues": "Tutte le issue",

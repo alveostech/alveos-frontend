@@ -22,7 +22,8 @@ import { useDepartment } from "../../department-context"
 // One column per department status, under a banner leading to the issues waiting in Needs triage,
 // each loading its issues as it scrolls. Dropping a card on
 // another column saves its new status; the order inside a column stays local (the API keeps none).
-export const DepartmentBoard = () => {
+// A saved view can leave some columns out (`hiddenStatusIds`).
+export const DepartmentBoard = ({ hiddenStatusIds = [] }: { hiddenStatusIds?: number[] }) => {
   const t = useTranslations("department.issues")
   const { department } = useDepartment()
   const router = useRouter()
@@ -63,7 +64,7 @@ export const DepartmentBoard = () => {
       )}
       <IssueBoard
         label={t("boardLabel", { department: department.name })}
-        columns={data.statuses.map((status) => {
+        columns={data.statuses.filter((status) => !hiddenStatusIds.includes(status.id)).map((status) => {
           const column = data.byStatus[status.id]
           return {
             id: String(status.id),

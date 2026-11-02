@@ -1235,6 +1235,12 @@
     "issues": {
       "viewsLabel": "Gespeicherte Ansichten",
       "allIssues": "Alle Probleme",
+      "deleteView": "{name} löschen",
+      "deleteViewTitle": "„{name}“ löschen?",
+      "deleteViewConfirm": "Ansicht löschen",
+      "deleteViewError": "Die Ansicht konnte nicht gelöscht werden. Versuch es noch einmal.",
+      "deleteViewShared": "Alle in {department} verlieren diese Ansicht. Die Issues bleiben, wie sie sind.",
+      "deleteViewPrivate": "Nur du hast diese Ansicht genutzt. Die Issues bleiben, wie sie sind.",
       "boardLabel": "Board von {department}",
       "triage": {
         "message": "<b>{count, plural, one {# Problem muss gesichtet werden.} other {# Probleme müssen gesichtet werden.}}</b> Über die öffentliche Seite ohne alle Pflichtfelder eingereicht; sie erscheinen erst auf dem Board, wenn sie vervollständigt sind.",
@@ -1954,10 +1960,11 @@
     "onlyMe": "Nur ich",
     "onlyMeCaption": "Erscheint unter deinen Ansichten",
     "everyone": "Alle in {name}",
-    "everyoneDepartmentCaption": "Mitglieder können sie nutzen; nur Admins von {name} können sie bearbeiten oder löschen",
+    "everyoneDepartmentCaption": "Mitglieder können sie nutzen; du und die Admins von {name} könnt sie bearbeiten oder löschen",
     "everyoneProjectCaption": "Projektmitglieder können sie nutzen; nur Projekt-Admins können sie bearbeiten oder löschen",
     "cancel": "Abbrechen",
-    "save": "Ansicht speichern"
+    "save": "Ansicht speichern",
+    "saveError": "Die Ansicht konnte nicht gespeichert werden. Versuch es noch einmal."
   },
   "issueFilterFields": {
     "allIssues": "Alle Issues",

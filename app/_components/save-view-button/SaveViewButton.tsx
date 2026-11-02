@@ -11,6 +11,7 @@ import { Input } from "@/app/_components/input/Input"
 import { RadioCardGroup } from "@/app/_components/input/RadioCardGroup"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import type { IssueLayout } from "@/app/_lib/issues/types"
+import type { NewIssueView } from "@/app/_lib/issues/use-issue-views"
 import { useIssueFilters } from "@/app/_providers/issue-filters-provider"
 
 const FORM_ID = "save-view-form"
@@ -24,14 +25,16 @@ type SaveViewButtonProps = {
   columns: { id: string, label: string }[]
   /** Who "Everyone" is: a department's members, or a project's. */
   audience: { kind: "department" | "project", name: string }
+  /** Saves the view with the filters applied; resolves to whether it worked. Without it, Save only closes the dialog. */
+  onSave?: (view: NewIssueView) => Promise<boolean>
 }
 
 /**
  * "Save view" on an issues tab, and its dialog: name, layout, the filters added
- * with "+ Filter", the columns shown and who can use the view. Saving only
- * closes the dialog until views can be saved through the API.
+ * with "+ Filter", the columns shown and who can use the view. `onSave` saves
+ * it; a refusal keeps the dialog open with an error.
  */
-export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProps) => {
+export const SaveViewButton = ({ layout, columns, audience, onSave }: SaveViewButtonProps) => {
   const t = useTranslations("saveView")
   const tLayout = useTranslations("issueLayoutSwitch")
   const describe = useDescribeFilter()
@@ -41,12 +44,15 @@ export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProp
   const [viewLayout, setViewLayout] = useState<IssueLayout>(layout)
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
   const [shareWith, setShareWith] = useState<ViewAudience>("me")
+  const [saving, setSaving] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
 
   const openDialog = () => {
     setName("")
     setViewLayout(layout)
     setHidden(new Set())
     setShareWith("me")
+    setSaveFailed(false)
     setOpen(true)
   }
 
@@ -61,7 +67,28 @@ export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProp
       return next
     })
 
-  const canSave = name.trim() !== ""
+  const canSave = name.trim() !== "" && !saving
+
+  const save = async() => {
+    if (!onSave) {
+      setOpen(false)
+      return
+    }
+    setSaving(true)
+    setSaveFailed(false)
+    const saved = await onSave({
+      name: name.trim(),
+      layout: viewLayout,
+      hiddenStatusIds: [...hidden].map(Number),
+      sharedWithDepartment: shareWith === "everyone",
+    })
+    setSaving(false)
+    if (saved) {
+      setOpen(false)
+    } else {
+      setSaveFailed(true)
+    }
+  }
 
   return (
     <>
@@ -77,7 +104,7 @@ export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProp
             <Button variant="secondary" onClick={() => setOpen(false)}>
               {t("cancel")}
             </Button>
-            <Button type="submit" form={FORM_ID} disabled={!canSave}>
+            <Button type="submit" form={FORM_ID} disabled={!canSave} loading={saving}>
               {t("save")}
             </Button>
           </>
@@ -90,10 +117,11 @@ export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProp
           onSubmit={(event) => {
             event.preventDefault()
             if (canSave) {
-              setOpen(false)
+              void save()
             }
           }}
         >
+          {saveFailed && <p className="text-sm text-red-600 dark:text-red-400">{t("saveError")}</p>}
           <Input
             id="save-view-name"
             label={t("name")}

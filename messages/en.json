@@ -1235,6 +1235,12 @@
     "issues": {
       "viewsLabel": "Saved views",
       "allIssues": "All issues",
+      "deleteView": "Delete {name}",
+      "deleteViewTitle": "Delete “{name}”?",
+      "deleteViewConfirm": "Delete view",
+      "deleteViewError": "The view couldn't be deleted. Try again.",
+      "deleteViewShared": "Everyone in {department} loses this view. The issues stay as they are.",
+      "deleteViewPrivate": "Only you used this view. The issues stay as they are.",
       "boardLabel": "{department} board",
       "triage": {
         "message": "<b>{count, plural, one {# issue needs triage.} other {# issues need triage.}}</b> Submitted from the public page with required fields missing; they stay off the board until completed.",
@@ -1954,10 +1960,11 @@
     "onlyMe": "Only me",
     "onlyMeCaption": "Appears under your views",
     "everyone": "Everyone in {name}",
-    "everyoneDepartmentCaption": "Members can use it; only {name} admins can edit or delete it",
+    "everyoneDepartmentCaption": "Members can use it; you and {name} admins can edit or delete it",
     "everyoneProjectCaption": "Project members can use it; only project admins can edit or delete it",
     "cancel": "Cancel",
-    "save": "Save view"
+    "save": "Save view",
+    "saveError": "The view couldn't be saved. Try again."
   },
   "issueFilterFields": {
     "allIssues": "All issues",

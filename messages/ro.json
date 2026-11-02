@@ -1235,6 +1235,12 @@
     "issues": {
       "viewsLabel": "Vizualizări salvate",
       "allIssues": "Toate problemele",
+      "deleteView": "Șterge {name}",
+      "deleteViewTitle": "Ștergi „{name}”?",
+      "deleteViewConfirm": "Șterge vizualizarea",
+      "deleteViewError": "Vizualizarea nu a putut fi ștearsă. Încearcă din nou.",
+      "deleteViewShared": "Toți cei din {department} pierd această vizualizare. Issue-urile rămân așa cum sunt.",
+      "deleteViewPrivate": "Doar tu foloseai această vizualizare. Issue-urile rămân așa cum sunt.",
       "boardLabel": "Board-ul {department}",
       "triage": {
         "message": "<b>{count, plural, one {# problemă trebuie triată.} few {# probleme trebuie triate.} other {# de probleme trebuie triate.}}</b> Trimise din pagina publică fără toate câmpurile obligatorii; rămân în afara board-ului până sunt completate.",
@@ -1954,10 +1960,11 @@
     "onlyMe": "Doar eu",
     "onlyMeCaption": "Apare printre vizualizările tale",
     "everyone": "Toți din {name}",
-    "everyoneDepartmentCaption": "Membrii o pot folosi; doar adminii {name} o pot edita sau șterge",
+    "everyoneDepartmentCaption": "Membrii o pot folosi; tu și adminii {name} o puteți edita sau șterge",
     "everyoneProjectCaption": "Membrii proiectului o pot folosi; doar adminii proiectului o pot edita sau șterge",
     "cancel": "Anulează",
-    "save": "Salvează vizualizarea"
+    "save": "Salvează vizualizarea",
+    "saveError": "Vizualizarea nu a putut fi salvată. Încearcă din nou."
   },
   "issueFilterFields": {
     "allIssues": "Toate problemele",
