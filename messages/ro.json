@@ -32,8 +32,7 @@
     "noOrganization": "Nicio organizație"
   },
   "home": {
-    "searchPlaceholder": "Caută tichete, clienți, contracte, articole…",
-    "titleFallback": "Panou de control",
+    "searchPlaceholder": "Caută sau întreabă",
     "greeting": {
       "title": "Bună dimineața, {name}",
       "subtitle": "{date} · {team}",
