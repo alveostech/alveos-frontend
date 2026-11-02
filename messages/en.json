@@ -32,8 +32,7 @@
     "noOrganization": "No organization"
   },
   "home": {
-    "searchPlaceholder": "Search tickets, customers, contracts, articles…",
-    "titleFallback": "Dashboard",
+    "searchPlaceholder": "Search or ask",
     "greeting": {
       "title": "Good morning, {name}",
       "subtitle": "{date} · {team}",
