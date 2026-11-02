@@ -2671,7 +2671,8 @@
       "linkCopied": "Link copiat",
       "allFields": "Toate câmpurile și detaliile SLA"
     },
-    "moveToDepartment": "Mută în alt departament"
+    "moveToDepartment": "Mută în alt departament",
+    "relatedKnowledge": "Cunoștințe asociate"
   },
   "sourceReview": {
     "title": "Revizuiește modificările din „{source}”",
@@ -2854,5 +2855,10 @@
       "people": "Persoana alocată și responsabilii din checklist sunt eliminați dacă nu sunt în noul departament.",
       "key": "Primește un număr nou acolo; linkurile continuă să funcționeze."
     }
+  },
+  "relatedKnowledge": {
+    "empty": "Încă nu pare să existe nimic asociat în baza de cunoștințe.",
+    "loadError": "Cunoștințele asociate nu au putut fi încărcate.",
+    "downloadError": "Documentul nu a putut fi descărcat. Încearcă din nou."
   }
 }

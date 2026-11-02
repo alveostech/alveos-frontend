@@ -36,7 +36,7 @@ export type ExplorerRow =
   // snippets: in search results, the passages that matched
   | { kind: "item", item: KnowledgeItem, snippets?: KnowledgeSnippet[] }
 
-const ITEM_ICONS: Record<KnowledgeItemType, LucideIcon> = {
+export const ITEM_ICONS: Record<KnowledgeItemType, LucideIcon> = {
   ARTICLE: NotebookPen,
   DOCUMENT: FileText,
   WEBSITE: Globe,

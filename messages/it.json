@@ -2671,7 +2671,8 @@
       "linkCopied": "Link copiato",
       "allFields": "Tutti i campi e i dettagli SLA"
     },
-    "moveToDepartment": "Sposta in un altro dipartimento"
+    "moveToDepartment": "Sposta in un altro dipartimento",
+    "relatedKnowledge": "Knowledge correlata"
   },
   "sourceReview": {
     "title": "Rivedi le modifiche da “{source}”",
@@ -2854,5 +2855,10 @@
       "people": "L’assegnatario e i responsabili della checklist vengono rimossi se non fanno parte del nuovo dipartimento.",
       "key": "Lì riceve un nuovo numero; i link continuano a funzionare."
     }
+  },
+  "relatedKnowledge": {
+    "empty": "Nella knowledge base non c’è ancora niente di correlato.",
+    "loadError": "Non è stato possibile caricare la knowledge correlata.",
+    "downloadError": "Non è stato possibile scaricare il documento. Riprova."
   }
 }

@@ -2671,7 +2671,8 @@
       "linkCopied": "Link kopiert",
       "allFields": "Alle Felder und SLA-Details"
     },
-    "moveToDepartment": "In eine andere Abteilung verschieben"
+    "moveToDepartment": "In eine andere Abteilung verschieben",
+    "relatedKnowledge": "Verwandtes Wissen"
   },
   "sourceReview": {
     "title": "Änderungen aus „{source}“ prüfen",
@@ -2854,5 +2855,10 @@
       "people": "Zugewiesene Person und Checklisten-Verantwortliche werden entfernt, wenn sie nicht zur neuen Abteilung gehören.",
       "key": "Es bekommt dort eine neue Nummer; Links funktionieren weiter."
     }
+  },
+  "relatedKnowledge": {
+    "empty": "In der Wissensdatenbank scheint noch nichts dazu zu passen.",
+    "loadError": "Verwandtes Wissen konnte nicht geladen werden.",
+    "downloadError": "Das Dokument konnte nicht heruntergeladen werden. Versuch es noch einmal."
   }
 }

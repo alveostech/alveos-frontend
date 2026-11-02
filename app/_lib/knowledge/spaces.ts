@@ -7,6 +7,18 @@ export const ORGANIZATION_SPACE_PARAM = "organization"
 export const toSpaceParam = (departmentId: number | null): string =>
   departmentId === null ? ORGANIZATION_SPACE_PARAM : String(departmentId)
 
+/**
+ * A link to an article in the knowledge base page: its folder, with the
+ * article open in the drawer (the explorer's `article` query param).
+ */
+export const knowledgeArticleHref = (article: { id: number, departmentId: number | null, folderId: number | null }) => {
+  const params = new URLSearchParams({ space: toSpaceParam(article.departmentId), article: String(article.id) })
+  if (article.folderId !== null) {
+    params.set("folder", String(article.folderId))
+  }
+  return `/dashboard/knowledge-base?${params}`
+}
+
 /** The department id a `space` query param points to, `null` for the
  * organization space, `undefined` when the param is missing or malformed. */
 export const fromSpaceParam = (

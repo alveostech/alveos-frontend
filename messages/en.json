@@ -2671,7 +2671,8 @@
       "linkCopied": "Link copied",
       "allFields": "All fields and SLA details"
     },
-    "moveToDepartment": "Move to another department"
+    "moveToDepartment": "Move to another department",
+    "relatedKnowledge": "Related knowledge"
   },
   "sourceReview": {
     "title": "Review changes from “{source}”",
@@ -2854,5 +2855,10 @@
       "people": "The assignee and checklist owners are removed if they aren’t in the new department.",
       "key": "It gets a new number there; links to it keep working."
     }
+  },
+  "relatedKnowledge": {
+    "empty": "Nothing in the knowledge base looks related yet.",
+    "loadError": "Couldn’t load related knowledge.",
+    "downloadError": "Couldn’t download the document. Try again."
   }
 }

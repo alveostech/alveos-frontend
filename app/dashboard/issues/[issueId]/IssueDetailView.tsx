@@ -1,5 +1,6 @@
 "use client"
 
+import { BookOpen } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { IssueChecklist } from "@/app/_components/issue-detail/IssueChecklist"
@@ -9,12 +10,14 @@ import { IssueConversation } from "@/app/_components/issue-detail/IssueConversat
 import { IssueProperties } from "@/app/_components/issue-detail/IssueProperties"
 import { IssueAttachButton, IssueSourceList } from "@/app/_components/issue-detail/IssueSources"
 import { IssueVisibilityNote } from "@/app/_components/issue-detail/IssueVisibilityNote"
+import { RelatedKnowledge } from "@/app/_components/related-knowledge/RelatedKnowledge"
 import { useSourceReviewDrawer } from "@/app/_components/issue-detail/use-source-review-drawer"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
+import { useIssueRelatedKnowledge } from "@/app/_lib/knowledge/use-issue-related-knowledge"
 
 const CARD_CLASSES = "flex min-w-0 flex-col rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
 
@@ -29,6 +32,7 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
   const { issue } = local
   const sourceReview = useSourceReviewDrawer(local)
   const doneItems = issue.checklistItems.filter((item) => item.doneAt !== null).length
+  const relatedKnowledge = useIssueRelatedKnowledge(issue.id, `${issue.title}\n${issue.description}`)
 
   return (
     <div className="flex flex-col gap-4">
@@ -80,6 +84,10 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
             action={!data.readOnly && <IssueAttachButton onAttach={local.attach} />}
           >
             <IssueSourceList sources={issue.sources} onOpenSource={sourceReview.openReview} />
+          </SectionCard>
+
+          <SectionCard title={t("relatedKnowledge")} icon={<BookOpen className="size-4 text-zinc-400" aria-hidden="true" />}>
+            <RelatedKnowledge {...relatedKnowledge} />
           </SectionCard>
 
           <section aria-label={t("conversation.label")} className={CARD_CLASSES}>

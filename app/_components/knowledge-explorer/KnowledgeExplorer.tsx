@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
 import {
   FileText,
@@ -88,7 +88,8 @@ export const KnowledgeExplorer = ({
   const t = useTranslations("knowledgeExplorer")
   const pathname = usePathname()
   const [query, setQuery] = useQueryStates(
-    { space: parseAsString, folder: parseAsInteger, q: parseAsString },
+    // article: opened in the drawer, for links from elsewhere (e.g. an issue's related knowledge)
+    { space: parseAsString, folder: parseAsInteger, q: parseAsString, article: parseAsInteger },
     { history: "push" },
   )
   const [{ page, sorter }, setTableQuery] = useTableQueryState()
@@ -140,6 +141,41 @@ export const KnowledgeExplorer = ({
   const loading = searchQuery ? searchResults.loading : itemsQuery.loading
   const showLoading = useDelayedFlag(loading, 1000)
 
+  // A link with `article` opens it in the drawer, in the space of the link
+  const linkedArticleId = query.article
+  const linkedDepartmentId = space?.departmentId
+  useEffect(() => {
+    if (linkedArticleId === null) {
+      return
+    }
+    let cancelled = false
+    const linkedSpace = spaces.find((candidate) => candidate.departmentId === linkedDepartmentId)
+    if (!linkedSpace) {
+      return
+    }
+    void knowledgeApi
+      .getArticle(organizationId, linkedSpace, linkedArticleId)
+      .then((article) => {
+        if (cancelled) {
+          return
+        }
+        setDrawerItem(article as ArticleItem)
+        setOpenedArticle(article)
+        setArticleLoadErrorId(null)
+        setDialog({ kind: "article", item: article as ArticleItem, space: linkedSpace, folderId: article.folderId })
+        setDialogOpen(true)
+      })
+      // gone, or not readable: the folder stays, without the drawer
+      .catch(() => {
+        if (!cancelled) {
+          void setQuery({ article: null })
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [linkedArticleId, linkedDepartmentId, organizationId, spaces, setQuery])
+
   if (!space) {
     return null
   }
@@ -160,8 +196,15 @@ export const KnowledgeExplorer = ({
     setDialog(next)
     setDialogOpen(true)
   }
-  const closeDialog = () => setDialogOpen(false)
+  const closeDialog = () => {
+    setDialogOpen(false)
+    // a linked article was open: closing it leaves the link
+    if (query.article !== null) {
+      void setQuery({ article: null })
+    }
+  }
   const here: DialogLocation = { space, folderId: currentFolderId }
+
 
   const navigate = (departmentId: number | null, folderId: number | null) => {
     setQuery({ space: toSpaceParam(departmentId), folder: folderId, q: null })
