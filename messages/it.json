@@ -1292,7 +1292,8 @@
         "period": "questa settimana",
         "empty": "Nessun problema ricorrente.",
         "times": "{count}×",
-        "noArticle": "nessun articolo"
+        "noArticle": "nessun articolo",
+        "coveredBy": "Coperto da {title}"
       },
       "status": {
         "title": "Lavoro per stato",
@@ -2186,7 +2187,8 @@
       "addAssignees": "Aggiungi persone",
       "requiredError": "Obbligatorio",
       "choose": "Scegli…",
-      "internalNote": "Questo tipo non ha richiedente né risposte pubbliche: tutto ciò che scrivi sulle sue segnalazioni resta dentro Alveos."
+      "internalNote": "Questo tipo non ha richiedente né risposte pubbliche: tutto ciò che scrivi sulle sue segnalazioni resta dentro Alveos.",
+      "possibleDuplicates": "Esistono già issue simili: controllali prima di crearne uno nuovo."
     }
   },
   "departmentCard": {
@@ -2683,7 +2685,8 @@
       "action": "Scrivi un articolo",
       "prompt": "Risolto? Trasformalo in un articolo, così la prossima volta si fa prima.",
       "error": "Non è stato possibile scrivere l’articolo. Riprova."
-    }
+    },
+    "similarIssues": "Issue simili"
   },
   "sourceReview": {
     "title": "Rivedi le modifiche da “{source}”",
@@ -2871,5 +2874,8 @@
     "empty": "Nella knowledge base non c’è ancora niente di correlato.",
     "loadError": "Non è stato possibile caricare la knowledge correlata.",
     "downloadError": "Non è stato possibile scaricare il documento. Riprova."
+  },
+  "similarIssues": {
+    "solved": "Risolto"
   }
 }

@@ -17,6 +17,9 @@ const DAY_MS = 24 * 60 * 60 * 1000
 
 type OverviewCounts = Awaited<ReturnType<typeof client.issues.getDepartmentOverview>>["data"]
 
+/** A problem that came back this week: the department's issues about it, and the knowledge item that covers it, if any. */
+export type DepartmentRecurringProblem = Awaited<ReturnType<typeof client.issues.listDepartmentRecurringProblems>>["data"]["items"][number]
+
 export type DepartmentTeamLoad = {
   person: { id: number, name: string }
   open: number
@@ -54,6 +57,8 @@ export type DepartmentOverviewData = Omit<DepartmentOverviewMock, "drafts"> & {
   moreAttention: number
   /** The projects the department is in, with their issue totals; `viewer` when the user sees one without being in it. */
   projects: { id: number, name: string, issues: number, viewer: boolean }[]
+  /** This week's recurring problems; empty while they load or if they can't. */
+  recurring: DepartmentRecurringProblem[]
   /** When the data was read, for "time ago" labels; ms since the epoch. */
   now: number
 }
@@ -86,11 +91,34 @@ const useOverviewCounts = (departmentId: number) => {
 /** Whole days from `due` (YYYY-MM-DD) to `today`. */
 const daysBetween = (due: string, today: string) => Math.round((Date.parse(today) - Date.parse(due)) / DAY_MS)
 
+/** The department's recurring problems this week; empty until loaded, or if they fail to. */
+const useRecurringProblems = (departmentId: number) => {
+  const [problems, setProblems] = useState<{ departmentId: number, items: DepartmentRecurringProblem[] } | null>(null)
+  const issuesVersion = useIssuesVersion()
+
+  useEffect(() => {
+    let cancelled = false
+    void client.issues.listDepartmentRecurringProblems({ handler: { targetDepartmentId: departmentId } })
+      .then(({ status, data }) => (status === 200 ? data.items : []))
+      .catch(() => [])
+      .then((items) => {
+        if (!cancelled) {
+          setProblems({ departmentId, items })
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [departmentId, issuesVersion])
+
+  return problems?.departmentId === departmentId ? problems.items : []
+}
+
 /**
  * A department's Overview data. Status and open counts are the board's totals; types, team load,
  * new, overdue and SLA-breached issues, first replies on time and time to fix come from
- * `getDepartmentOverview`, the triage count from its own route. What needs sources or knowledge
- * still comes from `MOCK_DEPARTMENT_OVERVIEW`. `null` while loading; the API's counts are left
+ * `getDepartmentOverview`, the triage count and recurring problems from their own routes. What
+ * needs sources still comes from `MOCK_DEPARTMENT_OVERVIEW`. `null` while loading; the API's counts are left
  * empty if they fail to load.
  */
 export const useDepartmentOverview = (departmentId: number): DepartmentOverviewData | null => {
@@ -98,6 +126,7 @@ export const useDepartmentOverview = (departmentId: number): DepartmentOverviewD
   const counts = useOverviewCounts(departmentId)
   const triage = useDepartmentTriageCount(departmentId)
   const { projects } = useProjects("mine")
+  const recurring = useRecurringProblems(departmentId)
 
   if (!data || loading || counts === null) {
     return null
@@ -110,6 +139,7 @@ export const useDepartmentOverview = (departmentId: number): DepartmentOverviewD
   return {
     ...mock,
     now: data.now,
+    recurring,
     open: data.statuses.filter((status) => status.kind !== "DONE").reduce((sum, status) => sum + totalOf(status), 0),
     openSinceYesterday: counts ? counts.openSinceYesterday : 0,
     breached: counts ? counts.breachedCount : 0,

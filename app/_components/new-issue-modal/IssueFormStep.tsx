@@ -11,9 +11,11 @@ import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { Textarea } from "@/app/_components/input/Textarea"
 import { PriorityBar } from "@/app/_components/issue-fields/PriorityBar"
+import { SimilarIssueList } from "@/app/_components/similar-issues/SimilarIssueList"
 import { ISSUE_PRIORITIES, type PersonRef } from "@/app/_lib/issues/types"
 import type { IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
 import { useProjects } from "@/app/_lib/issues/use-projects"
+import { usePossibleDuplicates } from "@/app/_lib/issues/use-similar-issues"
 import { IssueCustomFieldInput } from "./IssueCustomFieldInput"
 import type { IssueDraft, MissingValue, TypeField } from "./issue-draft"
 
@@ -60,6 +62,7 @@ export const IssueFormStep = ({
   const slaTargets = type.slaTargets[draft.priority]
   const { projects } = useProjects("mine")
   const pickedProject = projects?.find((project) => String(project.id) === draft.projectId)
+  const duplicates = usePossibleDuplicates(department.id, draft.title, draft.description)
 
   return (
     <form id={formId} noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
@@ -90,6 +93,12 @@ export const IssueFormStep = ({
         value={draft.description}
         onChange={(event) => onChange({ description: event.target.value })}
       />
+      {duplicates.length > 0 && (
+        <div className="flex flex-col gap-2 rounded-lg border border-amber-300 bg-amber-50/60 p-3 dark:border-amber-900/60 dark:bg-amber-950/20">
+          <p className="text-xs font-medium text-amber-900 dark:text-amber-300">{t("possibleDuplicates")}</p>
+          <SimilarIssueList items={duplicates} newTab />
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2">
         {/* TODO: a customer picker, once the API has customers: it stores the requester's name for now */}

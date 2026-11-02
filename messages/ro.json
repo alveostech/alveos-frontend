@@ -1292,7 +1292,8 @@
         "period": "săptămâna aceasta",
         "empty": "Nicio problemă recurentă.",
         "times": "{count}×",
-        "noArticle": "fără articol"
+        "noArticle": "fără articol",
+        "coveredBy": "Acoperit de {title}"
       },
       "status": {
         "title": "Lucru pe stări",
@@ -2186,7 +2187,8 @@
       "addAssignees": "Adaugă persoane",
       "requiredError": "Obligatoriu",
       "choose": "Alege…",
-      "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe problemele lui rămâne în Alveos."
+      "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe problemele lui rămâne în Alveos.",
+      "possibleDuplicates": "Există deja issue-uri similare: verifică-le înainte să creezi unul nou."
     }
   },
   "departmentCard": {
@@ -2683,7 +2685,8 @@
       "action": "Scrie un articol",
       "prompt": "Rezolvat? Transformă-l într-un articol, ca data viitoare să meargă mai repede.",
       "error": "Articolul nu a putut fi scris. Încearcă din nou."
-    }
+    },
+    "similarIssues": "Issue-uri similare"
   },
   "sourceReview": {
     "title": "Revizuiește modificările din „{source}”",
@@ -2871,5 +2874,8 @@
     "empty": "Încă nu pare să existe nimic asociat în baza de cunoștințe.",
     "loadError": "Cunoștințele asociate nu au putut fi încărcate.",
     "downloadError": "Documentul nu a putut fi descărcat. Încearcă din nou."
+  },
+  "similarIssues": {
+    "solved": "Rezolvat"
   }
 }

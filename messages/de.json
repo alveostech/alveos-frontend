@@ -1292,7 +1292,8 @@
         "period": "diese Woche",
         "empty": "Keine wiederkehrenden Probleme.",
         "times": "{count}×",
-        "noArticle": "kein Artikel"
+        "noArticle": "kein Artikel",
+        "coveredBy": "Abgedeckt durch {title}"
       },
       "status": {
         "title": "Arbeit nach Status",
@@ -2186,7 +2187,8 @@
       "addAssignees": "Personen hinzufügen",
       "requiredError": "Pflichtfeld",
       "choose": "Wählen…",
-      "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Problemen schreibst, bleibt in Alveos."
+      "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Problemen schreibst, bleibt in Alveos.",
+      "possibleDuplicates": "Es gibt schon ähnliche Issues – schau sie dir an, bevor du ein neues erstellst."
     }
   },
   "departmentCard": {
@@ -2683,7 +2685,8 @@
       "action": "Artikel schreiben",
       "prompt": "Gelöst? Mach einen Artikel daraus, damit es nächstes Mal schneller geht.",
       "error": "Der Artikel konnte nicht geschrieben werden. Versuch es noch einmal."
-    }
+    },
+    "similarIssues": "Ähnliche Issues"
   },
   "sourceReview": {
     "title": "Änderungen aus „{source}“ prüfen",
@@ -2871,5 +2874,8 @@
     "empty": "In der Wissensdatenbank scheint noch nichts dazu zu passen.",
     "loadError": "Verwandtes Wissen konnte nicht geladen werden.",
     "downloadError": "Das Dokument konnte nicht heruntergeladen werden. Versuch es noch einmal."
+  },
+  "similarIssues": {
+    "solved": "Gelöst"
   }
 }

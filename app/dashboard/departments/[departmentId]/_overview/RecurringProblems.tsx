@@ -1,10 +1,13 @@
-import { Sparkles } from "lucide-react"
+import Link from "next/link"
+import { BookOpen, Sparkles } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Chip } from "@/app/_components/chip/Chip"
-import type { DepartmentRecurringProblem } from "@/app/_lib/issues/department-overview-mock"
+import type { DepartmentRecurringProblem } from "@/app/_lib/issues/use-department-overview"
+import { knowledgeItemHref } from "@/app/_lib/knowledge/spaces"
 
 /**
- * Problems that keep coming back: how often, or that no article covers them yet.
+ * Problems that keep coming back (issues grouped by meaning): how often, and
+ * the knowledge item that covers each, or that none does yet.
  * A block inside the Work by status card, under its own small heading.
  */
 export const RecurringProblems = ({ problems }: { problems: DepartmentRecurringProblem[] }) => {
@@ -27,10 +30,25 @@ export const RecurringProblems = ({ problems }: { problems: DepartmentRecurringP
               key={problem.id}
               className="flex items-center gap-2 rounded-lg border border-black/8 bg-black/[.02] px-3 py-2.5 text-sm dark:border-white/[.145] dark:bg-white/[.03]"
             >
-              <span className="min-w-0 flex-1 truncate text-black dark:text-zinc-50">{problem.title}</span>
-              {problem.hasArticle
-                ? <Chip tone="warning">{t("times", { count: problem.occurrences })}</Chip>
-                : <Chip>{t("noArticle")}</Chip>}
+              <Link
+                href={`/dashboard/issues/${problem.id}`}
+                className="min-w-0 flex-1 truncate text-black hover:underline dark:text-zinc-50"
+              >
+                {problem.title}
+              </Link>
+              <Chip tone={problem.article ? "default" : "warning"}>{t("times", { count: problem.occurrences })}</Chip>
+              {problem.article ? (
+                <Link
+                  href={knowledgeItemHref(problem.article)}
+                  title={problem.article.title}
+                  aria-label={t("coveredBy", { title: problem.article.title })}
+                  className="text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+                >
+                  <BookOpen className="size-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <Chip>{t("noArticle")}</Chip>
+              )}
             </li>
           ))}
         </ul>

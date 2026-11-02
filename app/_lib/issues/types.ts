@@ -2,6 +2,7 @@
 // generated SDK; the API has no issue endpoints yet, so the rest stands in for them until then.
 import type { ReactNode } from "react"
 import type { IssueStatusSchema, IssueTypeSchema, ProjectSummarySchema, UserPublicSchema } from "@/sdk/api"
+import type client from "@/sdk/client"
 
 /** Fixed system field, never customised: SLA and sorting depend on it. */
 export const ISSUE_PRIORITIES = ["URGENT", "HIGH", "MEDIUM", "LOW"] as const satisfies (keyof IssueTypeSchema["slaTargets"])[]
@@ -535,3 +536,7 @@ export type InboxItem = {
   | { kind: "mention", entryId: number, excerpt: string }
   | { kind: "shared" }
 )
+
+/** An issue found similar to another, or to one being written: enough to recognize it and see whether it was solved. */
+export type SimilarIssue = Awaited<ReturnType<typeof client.issues.listSimilarIssues>>["data"]["items"][number]
+

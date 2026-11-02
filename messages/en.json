@@ -1292,7 +1292,8 @@
         "period": "this week",
         "empty": "No recurring problems.",
         "times": "{count}×",
-        "noArticle": "no article"
+        "noArticle": "no article",
+        "coveredBy": "Covered by {title}"
       },
       "status": {
         "title": "Work by status",
@@ -2186,7 +2187,8 @@
       "addAssignees": "Add people",
       "requiredError": "Required",
       "choose": "Choose…",
-      "internalNote": "This type has no requester and no public replies: everything written on its issues stays inside Alveos."
+      "internalNote": "This type has no requester and no public replies: everything written on its issues stays inside Alveos.",
+      "possibleDuplicates": "Similar issues already exist: check them before creating a new one."
     }
   },
   "departmentCard": {
@@ -2683,7 +2685,8 @@
       "action": "Write an article",
       "prompt": "Solved? Turn it into an article so the next one goes faster.",
       "error": "Couldn’t write the article. Try again."
-    }
+    },
+    "similarIssues": "Similar issues"
   },
   "sourceReview": {
     "title": "Review changes from “{source}”",
@@ -2871,5 +2874,8 @@
     "empty": "Nothing in the knowledge base looks related yet.",
     "loadError": "Couldn’t load related knowledge.",
     "downloadError": "Couldn’t download the document. Try again."
+  },
+  "similarIssues": {
+    "solved": "Solved"
   }
 }

@@ -19,6 +19,24 @@ export const knowledgeArticleHref = (article: { id: number, departmentId: number
   return `/dashboard/knowledge-base?${params}`
 }
 
+/**
+ * Where a knowledge item opens: an article in the drawer, a website at its URL,
+ * a document in its folder of the knowledge base (it downloads from there).
+ */
+export const knowledgeItemHref = (item: { id: number, type: "ARTICLE" | "DOCUMENT" | "WEBSITE", departmentId: number | null, folderId: number | null, url: string | null }) => {
+  if (item.type === "ARTICLE") {
+    return knowledgeArticleHref(item)
+  }
+  if (item.type === "WEBSITE" && item.url) {
+    return item.url
+  }
+  const params = new URLSearchParams({ space: toSpaceParam(item.departmentId) })
+  if (item.folderId !== null) {
+    params.set("folder", String(item.folderId))
+  }
+  return `/dashboard/knowledge-base?${params}`
+}
+
 /** The department id a `space` query param points to, `null` for the
  * organization space, `undefined` when the param is missing or malformed. */
 export const fromSpaceParam = (

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { BookOpen, FilePen } from "lucide-react"
+import { BookOpen, Copy, FilePen } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { IssueChecklist } from "@/app/_components/issue-detail/IssueChecklist"
@@ -13,6 +13,7 @@ import { IssueProperties } from "@/app/_components/issue-detail/IssueProperties"
 import { IssueAttachButton, IssueSourceList } from "@/app/_components/issue-detail/IssueSources"
 import { IssueVisibilityNote } from "@/app/_components/issue-detail/IssueVisibilityNote"
 import { RelatedKnowledge } from "@/app/_components/related-knowledge/RelatedKnowledge"
+import { SimilarIssueList } from "@/app/_components/similar-issues/SimilarIssueList"
 import { useSourceReviewDrawer } from "@/app/_components/issue-detail/use-source-review-drawer"
 import { Button } from "@/app/_components/button/Button"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
@@ -20,6 +21,7 @@ import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReview
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
+import { useSimilarIssues } from "@/app/_lib/issues/use-similar-issues"
 import { knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
 import { canWriteSpace, knowledgeArticleHref } from "@/app/_lib/knowledge/spaces"
 import { useIssueRelatedKnowledge } from "@/app/_lib/knowledge/use-issue-related-knowledge"
@@ -39,6 +41,7 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
   const sourceReview = useSourceReviewDrawer(local)
   const doneItems = issue.checklistItems.filter((item) => item.doneAt !== null).length
   const relatedKnowledge = useIssueRelatedKnowledge(issue.id, `${issue.title}\n${issue.description}`)
+  const similarIssues = useSimilarIssues(issue.id, `${issue.title}\n${issue.description}`)
   const router = useRouter()
   const { memberships, activeOrganizationId } = useSession()
   const membership = memberships.find((m) => m.organizationId === activeOrganizationId)
@@ -129,6 +132,13 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
             {draftError && <Callout tone="warning">{t("writeArticle.error")}</Callout>}
             <RelatedKnowledge {...relatedKnowledge} />
           </SectionCard>
+
+          {/* only when there are some: most issues have no twin */}
+          {similarIssues.length > 0 && (
+            <SectionCard title={t("similarIssues")} icon={<Copy className="size-4 text-zinc-400" aria-hidden="true" />}>
+              <SimilarIssueList items={similarIssues} />
+            </SectionCard>
+          )}
 
           <section aria-label={t("conversation.label")} className={CARD_CLASSES}>
             <IssueConversation id="issue-conversation" entries={issue.conversation} now={now}>
