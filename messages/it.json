@@ -312,7 +312,8 @@
       "label": "Azioni per {name}",
       "edit": "Modifica",
       "rename": "Rinomina",
-      "delete": "Elimina"
+      "delete": "Elimina",
+      "reindex": "Indicizza di nuovo"
     },
     "emptyFolder": "Questa cartella è vuota",
     "emptyFolderHint": "Usa Nuovo per aggiungere una cartella, un articolo, un documento o un sito web.",
@@ -322,7 +323,9 @@
     "announcement": {
       "created": "{name} creato.",
       "updated": "{name} aggiornato.",
-      "deleted": "{name} eliminato."
+      "deleted": "{name} eliminato.",
+      "reindexing": "{name} verrà indicizzato di nuovo.",
+      "reindexFailed": "Non è stato possibile indicizzare di nuovo {name}."
     },
     "folderModal": {
       "newTitle": "Nuova cartella",
@@ -382,7 +385,13 @@
       "documentTooLarge": "Scegli un file di massimo 25 MB."
     },
     "loadError": "Impossibile caricare la knowledge base. Riprova.",
-    "downloadError": "Impossibile scaricare il documento. Riprova."
+    "downloadError": "Impossibile scaricare il documento. Riprova.",
+    "indexStatus": {
+      "pending": "Indicizzazione…",
+      "pendingHint": "In preparazione per la ricerca: comparirà nei risultati a breve.",
+      "failed": "Non ricercabile",
+      "failedHint": "Indicizzazione non riuscita. Prova a indicizzarlo di nuovo."
+    }
   },
   "plugins": {
     "title": "Plugin",

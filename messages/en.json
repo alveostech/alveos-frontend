@@ -312,7 +312,8 @@
       "label": "Actions for {name}",
       "edit": "Edit",
       "rename": "Rename",
-      "delete": "Delete"
+      "delete": "Delete",
+      "reindex": "Index again"
     },
     "emptyFolder": "This folder is empty",
     "emptyFolderHint": "Use New to add a folder, an article, a document, or a website.",
@@ -322,7 +323,9 @@
     "announcement": {
       "created": "{name} created.",
       "updated": "{name} updated.",
-      "deleted": "{name} deleted."
+      "deleted": "{name} deleted.",
+      "reindexing": "{name} will be indexed again.",
+      "reindexFailed": "Couldn't index {name} again."
     },
     "folderModal": {
       "newTitle": "New folder",
@@ -382,7 +385,13 @@
       "documentTooLarge": "Choose a file of 25 MB or less."
     },
     "loadError": "Couldn’t load the knowledge base. Try again.",
-    "downloadError": "Couldn’t download the document. Try again."
+    "downloadError": "Couldn’t download the document. Try again.",
+    "indexStatus": {
+      "pending": "Indexing…",
+      "pendingHint": "Being prepared for search: it will show up in results shortly.",
+      "failed": "Not searchable",
+      "failedHint": "Indexing failed. Try indexing it again."
+    }
   },
   "plugins": {
     "title": "Plugins",

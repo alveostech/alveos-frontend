@@ -75,6 +75,10 @@ export const knowledgeApi = {
   deleteItem: async(organizationId: number, space: KnowledgeSpace, itemId: number) =>
     expectOk(await client.knowledge.deleteKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId })),
 
+  /** Queues an article or document for search indexing again (e.g. after it failed). */
+  reindexItem: async(organizationId: number, space: KnowledgeSpace, itemId: number) =>
+    expectOk(await client.knowledge.reindexKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId })),
+
   /** Creates the document, PUTs the file to its presigned URL, then confirms the upload. */
   uploadDocument: async(
     organizationId: number,

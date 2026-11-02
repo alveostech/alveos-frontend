@@ -1,4 +1,9 @@
-import type { KnowledgeArticleSchema, KnowledgeFolderSchema, KnowledgeItemSchema } from "@/sdk/api"
+import type {
+  KnowledgeArticleSchema,
+  KnowledgeFolderSchema,
+  KnowledgeItemSchema,
+  KnowledgeItemSearchResultSchema,
+} from "@/sdk/api"
 
 /**
  * Knowledge base model. Every folder and item lives in exactly one space:
@@ -29,3 +34,12 @@ export type KnowledgeItemType = KnowledgeItem["type"]
 
 /** An article with its Markdown source. */
 export type OpenedArticle = KnowledgeArticleSchema
+
+/** A passage of an item that matched a search, under its heading path (e.g. "Travel policy › Meals"). */
+export type KnowledgeSnippet = KnowledgeItemSearchResultSchema["snippets"][number]
+
+/**
+ * Articles and documents are indexed for search in the background: `indexStatus` says where that is.
+ * Websites aren't indexed yet, so their status means nothing and isn't shown.
+ */
+export const isIndexable = (item: KnowledgeItem) => item.type === "ARTICLE" || item.type === "DOCUMENT"
