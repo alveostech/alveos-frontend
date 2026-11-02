@@ -312,7 +312,8 @@
       "edit": "Bearbeiten",
       "rename": "Umbenennen",
       "delete": "Löschen",
-      "reindex": "Erneut indexieren"
+      "reindex": "Erneut indexieren",
+      "move": "Verschieben"
     },
     "emptyFolder": "Dieser Ordner ist leer",
     "emptyFolderHint": "Füge über „Neu“ einen Ordner, einen Artikel, ein Dokument oder eine Website hinzu.",
@@ -324,7 +325,8 @@
       "updated": "{name} aktualisiert.",
       "deleted": "{name} gelöscht.",
       "reindexing": "{name} wird erneut indexiert.",
-      "reindexFailed": "{name} konnte nicht erneut indexiert werden."
+      "reindexFailed": "{name} konnte nicht erneut indexiert werden.",
+      "moved": "{name} verschoben."
     },
     "folderModal": {
       "newTitle": "Neuer Ordner",
@@ -373,7 +375,9 @@
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
       "submit": "Website hinzufügen",
-      "saveError": "Die Website konnte nicht hinzugefügt werden. Versuch es noch einmal."
+      "saveError": "Die Website konnte nicht hinzugefügt werden. Versuch es noch einmal.",
+      "editTitle": "Website bearbeiten",
+      "save": "Speichern"
     },
     "errors": {
       "titleRequired": "Gib einen Titel ein.",
@@ -396,6 +400,20 @@
       "hint": "Nur wer diesen Bereich verwaltet, sieht ihn. Suche und KI-Clients lassen ihn aus, bis er veröffentlicht ist.",
       "save": "Entwurf speichern",
       "publish": "Veröffentlichen"
+    },
+    "renameModal": {
+      "title": "Umbenennen",
+      "titleLabel": "Name",
+      "save": "Speichern",
+      "saveError": "Umbenennen fehlgeschlagen. Versuch es noch einmal."
+    },
+    "moveModal": {
+      "title": "{name} verschieben",
+      "root": "{space} (oberste Ebene)",
+      "destination": "Verschieben nach",
+      "submit": "Verschieben",
+      "nameTaken": "Dort gibt es schon einen Ordner mit diesem Namen.",
+      "saveError": "Verschieben fehlgeschlagen. Versuch es noch einmal."
     }
   },
   "plugins": {

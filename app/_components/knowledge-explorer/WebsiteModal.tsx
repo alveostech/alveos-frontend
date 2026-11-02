@@ -1,12 +1,12 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Plus } from "lucide-react"
+import { Check, Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
 import { Input } from "@/app/_components/input/Input"
-import type { KnowledgeSpace } from "@/app/_lib/knowledge/types"
+import type { KnowledgeSpace, WebsiteItem } from "@/app/_lib/knowledge/types"
 import { SpaceVisibility } from "./SpaceVisibility"
 
 const FORM_ID = "knowledge-website-form"
@@ -23,23 +23,26 @@ const parseWebsiteUrl = (value: string) => {
 
 type WebsiteModalProps = {
   open: boolean
-  /** The space the new item will be created in. */
+  /** The space the website lives in, or will be created in. */
   space: KnowledgeSpace
+  /** The website to edit, or `null` to add one. */
+  website?: WebsiteItem | null
   /** The save is in flight. */
   saving?: boolean
   /** The last save failed. */
   saveError?: boolean
   onClose: () => void
-  onAdd: (values: { title: string, url: string }) => void
+  onSave: (values: { title: string, url: string }) => void
 }
 
 export const WebsiteModal = ({
   open,
   space,
+  website = null,
   saving = false,
   saveError = false,
   onClose,
-  onAdd,
+  onSave,
 }: WebsiteModalProps) => {
   const t = useTranslations("knowledgeExplorer")
   const [title, setTitle] = useState("")
@@ -50,8 +53,8 @@ export const WebsiteModal = ({
   if (open !== wasOpen) {
     setWasOpen(open)
     if (open) {
-      setTitle("")
-      setUrl("")
+      setTitle(website?.title ?? "")
+      setUrl(website?.url ?? "")
       setShowErrors(false)
     }
   }
@@ -64,7 +67,7 @@ export const WebsiteModal = ({
       setShowErrors(true)
       return
     }
-    onAdd({ title: title.trim(), url: parsedUrl })
+    onSave({ title: title.trim(), url: parsedUrl })
   }
 
   return (
@@ -72,15 +75,15 @@ export const WebsiteModal = ({
       open={open}
       onClose={onClose}
       size="sm"
-      title={t("websiteModal.title")}
+      title={website ? t("websiteModal.editTitle") : t("websiteModal.title")}
       description={<SpaceVisibility space={space} />}
       footer={
         <>
           <Button variant="secondary" onClick={onClose} disabled={saving}>
             {t("cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID} icon={Plus} loading={saving}>
-            {t("websiteModal.submit")}
+          <Button type="submit" form={FORM_ID} icon={website ? Check : Plus} loading={saving}>
+            {website ? t("websiteModal.save") : t("websiteModal.submit")}
           </Button>
         </>
       }

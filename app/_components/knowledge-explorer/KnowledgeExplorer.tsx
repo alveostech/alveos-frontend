@@ -35,6 +35,7 @@ import type {
   KnowledgeItem,
   KnowledgeSpace,
   OpenedArticle,
+  WebsiteItem,
 } from "@/app/_lib/knowledge/types"
 import { useKnowledgeFolders } from "@/app/_lib/knowledge/use-knowledge-folders"
 import { useKnowledgeItems, type KnowledgeItemsSorter } from "@/app/_lib/knowledge/use-knowledge-items"
@@ -46,6 +47,8 @@ import { DocumentModal } from "./DocumentModal"
 import { ExplorerTable, type ExplorerRow } from "./ExplorerTable"
 import { FolderModal } from "./FolderModal"
 import { SpaceIcon, SpaceVisibility, spaceIcon } from "./SpaceVisibility"
+import { MoveModal } from "./MoveModal"
+import { RenameItemModal } from "./RenameItemModal"
 import { WebsiteModal } from "./WebsiteModal"
 
 type KnowledgeExplorerProps = {
@@ -65,7 +68,9 @@ type DialogState =
   | ({ kind: "folder", folder: KnowledgeFolder | null } & DialogLocation)
   | ({ kind: "article", item: ArticleItem | null } & DialogLocation)
   | ({ kind: "document" } & DialogLocation)
-  | ({ kind: "website" } & DialogLocation)
+  | ({ kind: "website", item: WebsiteItem | null } & DialogLocation)
+  | ({ kind: "move", row: ExplorerRow } & DialogLocation)
+  | ({ kind: "rename", item: KnowledgeItem } & DialogLocation)
   | ({ kind: "delete", row: ExplorerRow, target: DeleteTarget } & DialogLocation)
 
 const SPACE_NODE_PREFIX = "space:"
@@ -408,6 +413,26 @@ export const KnowledgeExplorer = ({
     })
   }
 
+  const requestMove = (row: ExplorerRow) => {
+    const target = rowSpace(row)
+    if (target) {
+      open({ kind: "move", row, space: target, folderId: row.kind === "folder" ? row.folder.parentId : row.item.folderId })
+    }
+  }
+
+  // documents are renamed, websites edited (title and URL)
+  const editItem = (item: KnowledgeItem) => {
+    const target = spaceOf(item)
+    if (!target) {
+      return
+    }
+    if (item.type === "WEBSITE") {
+      open({ kind: "website", item, space: target, folderId: item.folderId })
+    } else {
+      open({ kind: "rename", item, space: target, folderId: item.folderId })
+    }
+  }
+
   // No dialog: the row's status chip shows the item queued again
   const reindexItem = (item: KnowledgeItem) => {
     const itemSpace = spaceOf(item)
@@ -446,7 +471,7 @@ export const KnowledgeExplorer = ({
       id: "website",
       label: t("newItems.website"),
       icon: Globe,
-      onSelect: () => open({ kind: "website", ...here }),
+      onSelect: () => open({ kind: "website", item: null, ...here }),
     },
   ]
 
@@ -600,6 +625,8 @@ export const KnowledgeExplorer = ({
               }
               onDelete={requestDelete}
               onReindex={reindexItem}
+              onMove={requestMove}
+              onEditItem={editItem}
             />
           ) : searchQuery ? (
             <p className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
@@ -698,15 +725,69 @@ export const KnowledgeExplorer = ({
         saving={busy}
         saveError={actionError !== null}
         onClose={closeDialog}
-        onAdd={(values) => {
+        website={dialog.kind === "website" ? dialog.item : null}
+        onSave={(values) => {
           if (dialog.kind !== "website") {
             return
           }
-          const { space: websiteSpace, folderId } = dialog
+          const { item, space: websiteSpace, folderId } = dialog
           runAction(async() => {
-            await knowledgeApi.createWebsite(organizationId, websiteSpace, folderId, values)
+            if (item) {
+              await knowledgeApi.updateWebsite(organizationId, websiteSpace, item.id, values)
+            } else {
+              await knowledgeApi.createWebsite(organizationId, websiteSpace, folderId, values)
+            }
             itemsQuery.reload()
-            return t("announcement.created", { name: values.title })
+            return item ? t("announcement.updated", { name: values.title }) : t("announcement.created", { name: values.title })
+          })
+        }}
+      />
+      <RenameItemModal
+        open={dialogOpen && dialog.kind === "rename"}
+        item={dialog.kind === "rename" ? dialog.item : null}
+        saving={busy}
+        saveError={actionError !== null}
+        onClose={closeDialog}
+        onSave={(title) => {
+          if (dialog.kind !== "rename") {
+            return
+          }
+          const { item, space: itemSpace } = dialog
+          runAction(async() => {
+            await knowledgeApi.renameItem(organizationId, itemSpace, item.id, title)
+            itemsQuery.reload()
+            return t("announcement.updated", { name: title })
+          })
+        }}
+      />
+      <MoveModal
+        open={dialogOpen && dialog.kind === "move"}
+        target={
+          dialog.kind !== "move"
+            ? null
+            : dialog.row.kind === "folder"
+              ? { kind: "folder", folder: dialog.row.folder }
+              : { kind: "item", name: dialog.row.item.title, folderId: dialog.row.item.folderId }
+        }
+        space={dialogSpace}
+        folders={readableFolders.filter((folder) => folder.departmentId === dialogSpace.departmentId)}
+        saving={busy}
+        saveError={actionError}
+        onClose={closeDialog}
+        onMove={(destination) => {
+          if (dialog.kind !== "move") {
+            return
+          }
+          const { row, space: moveSpace } = dialog
+          runAction(async() => {
+            if (row.kind === "folder") {
+              await knowledgeApi.moveFolder(organizationId, moveSpace, row.folder.id, destination)
+              reloadFolders()
+            } else {
+              await knowledgeApi.moveItem(organizationId, moveSpace, row.item.id, destination)
+            }
+            itemsQuery.reload()
+            return t("announcement.moved", { name: row.kind === "folder" ? row.folder.name : row.item.title })
           })
         }}
       />

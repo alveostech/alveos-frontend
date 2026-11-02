@@ -75,6 +75,20 @@ export const knowledgeApi = {
   deleteItem: async(organizationId: number, space: KnowledgeSpace, itemId: number) =>
     expectOk(await client.knowledge.deleteKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId })),
 
+  /** Into another folder of the item's own space (`null`: its root). */
+  moveItem: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number, folderId: number | null) =>
+    expectOk(await client.knowledge.moveKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId, folderId })),
+
+  /** Under another folder of its own space (`null`: its root), with everything inside it. */
+  moveFolder: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, folderId: number, parentId: number | null) =>
+    expectOk(await client.knowledge.moveKnowledgeFolder({ handler: spaceHandler(organizationId, space), folderId, parentId })),
+
+  renameItem: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number, title: string) =>
+    expectOk(await client.knowledge.renameKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId, title })),
+
+  updateWebsite: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number, values: { title: string, url: string }) =>
+    expectOk(await client.knowledge.updateKnowledgeWebsite({ handler: spaceHandler(organizationId, space), itemId, ...values })),
+
   /** Queues an article or document for search indexing again (e.g. after it failed). */
   reindexItem: async(organizationId: number, space: KnowledgeSpace, itemId: number) =>
     expectOk(await client.knowledge.reindexKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId })),

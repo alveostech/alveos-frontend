@@ -312,7 +312,8 @@
       "edit": "Modifica",
       "rename": "Rinomina",
       "delete": "Elimina",
-      "reindex": "Indicizza di nuovo"
+      "reindex": "Indicizza di nuovo",
+      "move": "Sposta"
     },
     "emptyFolder": "Questa cartella è vuota",
     "emptyFolderHint": "Usa Nuovo per aggiungere una cartella, un articolo, un documento o un sito web.",
@@ -324,7 +325,8 @@
       "updated": "{name} aggiornato.",
       "deleted": "{name} eliminato.",
       "reindexing": "{name} verrà indicizzato di nuovo.",
-      "reindexFailed": "Non è stato possibile indicizzare di nuovo {name}."
+      "reindexFailed": "Non è stato possibile indicizzare di nuovo {name}.",
+      "moved": "Spostamento completato: {name}."
     },
     "folderModal": {
       "newTitle": "Nuova cartella",
@@ -373,7 +375,9 @@
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
       "submit": "Aggiungi sito",
-      "saveError": "Impossibile aggiungere il sito web. Riprova."
+      "saveError": "Impossibile aggiungere il sito web. Riprova.",
+      "editTitle": "Modifica sito web",
+      "save": "Salva"
     },
     "errors": {
       "titleRequired": "Inserisci un titolo.",
@@ -396,6 +400,20 @@
       "hint": "La vede solo chi gestisce questo spazio. Ricerca e client AI la ignorano finché non viene pubblicata.",
       "save": "Salva bozza",
       "publish": "Pubblica"
+    },
+    "renameModal": {
+      "title": "Rinomina",
+      "titleLabel": "Nome",
+      "save": "Salva",
+      "saveError": "Non è stato possibile rinominare. Riprova."
+    },
+    "moveModal": {
+      "title": "Sposta {name}",
+      "root": "{space} (primo livello)",
+      "destination": "Sposta in",
+      "submit": "Sposta",
+      "nameTaken": "Lì c’è già una cartella con questo nome.",
+      "saveError": "Non è stato possibile spostare. Riprova."
     }
   },
   "plugins": {

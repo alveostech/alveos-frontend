@@ -312,7 +312,8 @@
       "edit": "Editează",
       "rename": "Redenumește",
       "delete": "Șterge",
-      "reindex": "Indexează din nou"
+      "reindex": "Indexează din nou",
+      "move": "Mută"
     },
     "emptyFolder": "Acest dosar este gol",
     "emptyFolderHint": "Folosește Nou ca să adaugi un dosar, un articol, un document sau un site web.",
@@ -324,7 +325,8 @@
       "updated": "{name} a fost actualizat.",
       "deleted": "{name} a fost șters.",
       "reindexing": "{name} va fi indexat din nou.",
-      "reindexFailed": "{name} nu a putut fi indexat din nou."
+      "reindexFailed": "{name} nu a putut fi indexat din nou.",
+      "moved": "{name} a fost mutat."
     },
     "folderModal": {
       "newTitle": "Dosar nou",
@@ -373,7 +375,9 @@
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
       "submit": "Adaugă site-ul",
-      "saveError": "Site-ul nu a putut fi adăugat. Încearcă din nou."
+      "saveError": "Site-ul nu a putut fi adăugat. Încearcă din nou.",
+      "editTitle": "Editează site-ul",
+      "save": "Salvează"
     },
     "errors": {
       "titleRequired": "Introdu un titlu.",
@@ -396,6 +400,20 @@
       "hint": "O văd doar cei care administrează acest spațiu. Căutarea și clienții AI o ignoră până când e publicată.",
       "save": "Salvează ciorna",
       "publish": "Publică"
+    },
+    "renameModal": {
+      "title": "Redenumește",
+      "titleLabel": "Nume",
+      "save": "Salvează",
+      "saveError": "Nu a putut fi redenumit. Încearcă din nou."
+    },
+    "moveModal": {
+      "title": "Mută {name}",
+      "root": "{space} (nivelul de sus)",
+      "destination": "Mută în",
+      "submit": "Mută",
+      "nameTaken": "Acolo există deja un folder cu acest nume.",
+      "saveError": "Nu a putut fi mutat. Încearcă din nou."
     }
   },
   "plugins": {

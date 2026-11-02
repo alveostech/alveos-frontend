@@ -312,7 +312,8 @@
       "edit": "Edit",
       "rename": "Rename",
       "delete": "Delete",
-      "reindex": "Index again"
+      "reindex": "Index again",
+      "move": "Move"
     },
     "emptyFolder": "This folder is empty",
     "emptyFolderHint": "Use New to add a folder, an article, a document, or a website.",
@@ -324,7 +325,8 @@
       "updated": "{name} updated.",
       "deleted": "{name} deleted.",
       "reindexing": "{name} will be indexed again.",
-      "reindexFailed": "Couldn't index {name} again."
+      "reindexFailed": "Couldn't index {name} again.",
+      "moved": "{name} moved."
     },
     "folderModal": {
       "newTitle": "New folder",
@@ -373,7 +375,9 @@
       "urlLabel": "URL",
       "urlPlaceholder": "https://alveos.io/docs",
       "submit": "Add website",
-      "saveError": "Couldn’t add the website. Try again."
+      "saveError": "Couldn’t add the website. Try again.",
+      "editTitle": "Edit website",
+      "save": "Save"
     },
     "errors": {
       "titleRequired": "Enter a title.",
@@ -396,6 +400,20 @@
       "hint": "Only people who manage this space can see it. Search and AI clients leave it out until it’s published.",
       "save": "Save draft",
       "publish": "Publish"
+    },
+    "renameModal": {
+      "title": "Rename",
+      "titleLabel": "Name",
+      "save": "Save",
+      "saveError": "Couldn’t rename it. Try again."
+    },
+    "moveModal": {
+      "title": "Move {name}",
+      "root": "{space} (top level)",
+      "destination": "Move to",
+      "submit": "Move",
+      "nameTaken": "A folder with this name is already there.",
+      "saveError": "Couldn’t move it. Try again."
     }
   },
   "plugins": {

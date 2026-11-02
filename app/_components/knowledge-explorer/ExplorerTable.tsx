@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   FileText,
   Folder,
+  FolderInput,
   Globe,
   MoreHorizontal,
   NotebookPen,
@@ -63,6 +64,10 @@ type ExplorerTableProps = {
   onOpen: (row: ExplorerRow) => void
   onRename: (folder: KnowledgeFolder) => void
   onDelete: (row: ExplorerRow) => void
+  /** Moves a folder or an item to another folder of its space. */
+  onMove: (row: ExplorerRow) => void
+  /** Renames a document, edits a website (articles open in their drawer). */
+  onEditItem: (item: KnowledgeItem) => void
   /** Queues an article or document for search indexing again. */
   onReindex: (item: KnowledgeItem) => void
 }
@@ -79,6 +84,8 @@ export const ExplorerTable = ({
   onOpen,
   onRename,
   onDelete,
+  onMove,
+  onEditItem,
   onReindex,
 }: ExplorerTableProps) => {
   const t = useTranslations("knowledgeExplorer")
@@ -94,16 +101,20 @@ export const ExplorerTable = ({
             onSelect: () => onRename(row.folder),
           },
         ]
-      : row.item.type === "ARTICLE"
-        ? [
-            {
-              id: "edit",
-              label: t("actions.edit"),
-              icon: Pencil,
-              onSelect: () => onOpen(row),
-            },
-          ]
-        : []),
+      : [
+          {
+            id: "edit",
+            label: row.item.type === "DOCUMENT" ? t("actions.rename") : t("actions.edit"),
+            icon: Pencil,
+            onSelect: () => (row.item.type === "ARTICLE" ? onOpen(row) : onEditItem(row.item)),
+          },
+        ]),
+    {
+      id: "move",
+      label: t("actions.move"),
+      icon: FolderInput,
+      onSelect: () => onMove(row),
+    },
     ...(row.kind === "item" && isIndexable(row.item)
       ? [
           {
