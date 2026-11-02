@@ -3,8 +3,8 @@ import client from "@/sdk/client"
 
 export type DepartmentOption = { id: number, name: string }
 
-/** A `DepartmentOption` with its admins, e.g. to make them a new project's admins. */
-export type DepartmentWithAdmins = DepartmentOption & { admins: { id: number, name: string }[] }
+/** A `DepartmentOption` with its admins, e.g. to make them a new project's admins, and its issues ("open" is not Done). */
+export type DepartmentWithAdmins = DepartmentOption & { admins: { id: number, name: string }[], issueCounts: { open: number, total: number } }
 
 // One page of the paginated endpoint, sorted by name — enough for pickers at MVP sizes;
 // revisit (searchable select) if organizations get bigger.
@@ -43,7 +43,12 @@ export const useOrganizationDepartments = (enabled: boolean, organizationId: num
           setError(true)
           return
         }
-        setDepartments(data.items.map(({ id, name, admins }) => ({ id, name, admins: admins.map((admin) => ({ id: admin.id, name: admin.name })) })))
+        setDepartments(data.items.map(({ id, name, admins, issueCounts }) => ({
+          id,
+          name,
+          admins: admins.map((admin) => ({ id: admin.id, name: admin.name })),
+          issueCounts,
+        })))
       })
       .catch(() => {
         if (!cancelled) {

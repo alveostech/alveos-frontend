@@ -4,14 +4,13 @@ import { useState } from "react"
 import { Ban, CircleCheck, Mail, Phone, UserMinus, X } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
-import type { DepartmentOption } from "@/app/_hooks/use-organization-departments"
+import type { DepartmentWithAdmins } from "@/app/_hooks/use-organization-departments"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
 import { Drawer } from "@/app/_components/dialog/Drawer"
 import { Select } from "@/app/_components/input/Select"
 import { RoleChanges } from "@/app/_components/role-changes/RoleChanges"
 import { UserAccessSummary, type UserAccessItem } from "@/app/_components/user-access-summary/UserAccessSummary"
-import { MOCK_SHARED_ISSUES_COUNT, mockDepartmentIssues } from "@/app/_lib/issues/user-access-mock"
 import { userProjects, useProjects } from "@/app/_lib/issues/use-projects"
 import type { OrganizationUserPublicSchema } from "@/sdk/api"
 
@@ -30,7 +29,7 @@ type ManageUserDrawerProps = {
    * The organization's departments, for "Add to department" — loaded by the parent before the
    * drawer opens: fetching them on open would render a placeholder first and shift the content.
    */
-  departments: DepartmentOption[]
+  departments: DepartmentWithAdmins[]
   /** The signed-in user: their org role and access can't be changed from here. */
   isSelf: boolean
   onSaved: () => void
@@ -104,7 +103,7 @@ export const ManageUserDrawer = ({
       accessItems.push({ id: "admin", access: "granted", content: t.rich("sees.admin", { b: bold }) })
     } else {
       for (const { id, name } of memberships) {
-        const { open, total } = mockDepartmentIssues(id)
+        const { open, total } = departments.find((department) => department.id === id)?.issueCounts ?? { open: 0, total: 0 }
         accessItems.push({
           id: `department-${id}`,
           access: "granted",
@@ -121,13 +120,15 @@ export const ManageUserDrawer = ({
           detail: t("sees.issues", { count: issues }),
         })
       }
-      const sharingDepartment = departments.find(({ id }) => !memberships.some((membership) => membership.id === id))
-      if (sharingDepartment) {
-        accessItems.push({
-          id: "shared",
-          access: "granted",
-          content: t.rich("sees.shared", { b: bold, count: MOCK_SHARED_ISSUES_COUNT, department: sharingDepartment.name }),
-        })
+      // a department they'd join sees its issues anyway: its shares don't add anything
+      for (const { department, count } of user.sharedIssues) {
+        if (!memberships.some((membership) => membership.id === department.id)) {
+          accessItems.push({
+            id: `shared-${department.id}`,
+            access: "granted",
+            content: t.rich("sees.shared", { b: bold, count, department: department.name }),
+          })
+        }
       }
       if (projects.other.length > 0) {
         accessItems.push({

@@ -12,7 +12,6 @@ import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_compone
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
 import { DepartmentDot } from "@/app/_components/department-chip/DepartmentChip"
-import { mockUserOpenIssues } from "@/app/_lib/issues/user-access-mock"
 import { userProjects, useProjects } from "@/app/_lib/issues/use-projects"
 import { UserIdentity } from "@/app/_components/user-identity/UserIdentity"
 import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
@@ -258,7 +257,6 @@ const OrganizationUsersPage = () => {
         )
       },
     },
-    // no project membership or assignment counts in the API yet: mock figures, as in the drawer
     {
       key: "projects",
       header: t("columns.projects"),
@@ -267,7 +265,7 @@ const OrganizationUsersPage = () => {
     {
       key: "openIssues",
       header: t("columns.openIssues"),
-      accessor: (user) => <span className="tabular-nums">{format.number(mockUserOpenIssues(user.id))}</span>,
+      accessor: (user) => <span className="tabular-nums">{format.number(user.openIssueCount)}</span>,
     },
     {
       key: "blocked",

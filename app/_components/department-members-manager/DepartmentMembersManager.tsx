@@ -23,7 +23,6 @@ import {
   AddDepartmentMembersModal,
   type DepartmentMemberCandidate,
 } from "@/app/_components/add-department-members-modal/AddDepartmentMembersModal"
-import { mockOpenIssueCount } from "@/app/_lib/issues/department-members-mock"
 import type { DepartmentSchema, DepartmentUserPublicSchema } from "@/sdk/api"
 
 type ListDepartmentUsersSorter = Parameters<
@@ -35,8 +34,8 @@ const CANDIDATES_PAGE_SIZE = 100
 // Read to find the department's admins: one page — enough at MVP sizes.
 const ADMINS_PAGE_SIZE = 100
 
-// Mock until the API counts open issues: sorted on the client, so only within
-// the loaded page, and never sent to listDepartmentUsers.
+// The API counts open issues but can't sort by them: sorted on the client, so only within the
+// loaded page, and never sent to listDepartmentUsers.
 const OPEN_ISSUES_KEY = "openIssueCount"
 
 type DepartmentMembersManagerProps = {
@@ -91,7 +90,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
   const sortedMembers = useMemo(() => {
     if (sortsByOpenIssues) {
       const direction = sorter === `-${OPEN_ISSUES_KEY}` ? -1 : 1
-      return [...members].sort((a, b) => direction * (mockOpenIssueCount(a.id) - mockOpenIssueCount(b.id)))
+      return [...members].sort((a, b) => direction * (a.openIssueCount - b.openIssueCount))
     }
     if (sorter) {
       return members
@@ -268,7 +267,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
       header: t("columns.openIssues"),
       sortable: true,
       accessor: (member) => {
-        const count = mockOpenIssueCount(member.id)
+        const count = member.openIssueCount
         return count > 0
           ? <span className="tabular-nums">{format.number(count)}</span>
           : <span className="text-zinc-400 dark:text-zinc-600">—</span>
