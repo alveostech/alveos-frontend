@@ -19,6 +19,7 @@ import { useDebouncedValue } from "@/app/_hooks/use-debounced-value"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
 import { useOrganizationPeople } from "@/app/_hooks/use-organization-people"
+import { notifyProjectsChanged } from "@/app/_lib/issues/project-events"
 import type { ProjectMember, ProjectRole } from "@/app/_lib/issues/types"
 import { useProjectMembers } from "@/app/_lib/issues/use-project-members"
 import { useSession } from "@/app/_providers/session-provider"
@@ -74,6 +75,8 @@ const ProjectMembersPage = () => {
     }
     showSaved(saved.data as ProjectSummarySchema)
     setVersion((current) => current + 1)
+    // e.g. someone who left no longer lists it among their projects
+    notifyProjectsChanged()
     return true
   }
 
