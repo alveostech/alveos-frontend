@@ -149,7 +149,7 @@ export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
     ...issue.events.flatMap((event) => toEntry(event, issue) ?? []),
     ...issue.messages.map((message) => toMessageEntry(message, issue.id)),
   ].sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()),
-  slaDetail: null,
+  slaDetail: issue.slaDetail,
   visibility: {
     projectMembers: issue.projectMembers,
     projectMembersOutside: issue.projectMembersOutside,

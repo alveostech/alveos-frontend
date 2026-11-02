@@ -2632,6 +2632,7 @@
         "resolution": "Lösung",
         "target": "Ziel {target}",
         "met": "Erfüllt in {duration} (Ziel {target})",
+        "late": "Verspätet: {duration} (Ziel {target})",
         "left": "{left} übrig von {target}",
         "breached": "Verletzt",
         "paused": "{duration} in Wartestatus pausiert"

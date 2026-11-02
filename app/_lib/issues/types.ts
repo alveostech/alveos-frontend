@@ -46,7 +46,7 @@ export type Issue = IssueRef & {
 
 /**
  * The clock of a type with SLA switched on: the next target and when it is due.
- * Counted 24/7, paused while the issue is in a Waiting status.
+ * Counted 24/7, paused while the issue is in a Waiting status. None once it's Done.
  */
 export type IssueSla = {
   target: "firstResponse" | "resolution"
@@ -402,7 +402,8 @@ export type IssueConversationEntry = {
 /** Where the issue stands against its type's SLA targets. */
 export type IssueSlaDetail = {
   firstResponse: { targetMinutes: number, metInMinutes: number | null }
-  resolution: { targetMinutes: number, dueAt: string }
+  /** `resolvedInMinutes` once it's Done. */
+  resolution: { targetMinutes: number, dueAt: string, resolvedInMinutes: number | null }
   /** Time spent in Waiting statuses, when the clock stops. */
   pausedMinutes: number
 }

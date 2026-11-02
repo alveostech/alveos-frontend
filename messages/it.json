@@ -2632,6 +2632,7 @@
         "resolution": "Risoluzione",
         "target": "Obiettivo {target}",
         "met": "Rispettato in {duration} (obiettivo {target})",
+        "late": "In ritardo: {duration} (obiettivo {target})",
         "left": "{left} rimaste su {target}",
         "breached": "Violato",
         "paused": "In pausa per {duration} negli stati di attesa"

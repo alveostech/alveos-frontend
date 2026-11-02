@@ -61,6 +61,16 @@ const useDuration = () => {
     minutes < 60 ? t("minutes", { count: Math.max(1, Math.round(minutes)) }) : t("hours", { count: Math.round(minutes / 60) })
 }
 
+/** A target met (green) or missed (red), with the time it took. */
+const MetOrLate = ({ minutes, targetMinutes }: { minutes: number, targetMinutes: number }) => {
+  const t = useTranslations("issueDetail.properties.sla")
+  const duration = useDuration()
+  const values = { duration: duration(minutes), target: duration(targetMinutes) }
+  return minutes <= targetMinutes
+    ? <span className="text-green-700 dark:text-green-400">{t("met", values)}</span>
+    : <span className="font-medium text-red-700 dark:text-red-400">{t("late", values)}</span>
+}
+
 /** First response and resolution against their targets, with how much of the resolution time is used. */
 const SlaProperties = ({ sla, now }: { sla: IssueSlaDetail, now: number }) => {
   const t = useTranslations("issueDetail.properties.sla")
@@ -72,16 +82,14 @@ const SlaProperties = ({ sla, now }: { sla: IssueSlaDetail, now: number }) => {
   return (
     <>
       <Property label={t("firstResponse")}>
-        {firstResponse.metInMinutes === null ? (
-          t("target", { target: duration(firstResponse.targetMinutes) })
-        ) : (
-          <span className="text-green-700 dark:text-green-400">
-            {t("met", { duration: duration(firstResponse.metInMinutes), target: duration(firstResponse.targetMinutes) })}
-          </span>
-        )}
+        {firstResponse.metInMinutes === null
+          ? t("target", { target: duration(firstResponse.targetMinutes) })
+          : <MetOrLate minutes={firstResponse.metInMinutes} targetMinutes={firstResponse.targetMinutes} />}
       </Property>
       <Property label={t("resolution")}>
-        {leftMinutes > 0 ? (
+        {resolution.resolvedInMinutes !== null ? (
+          <MetOrLate minutes={resolution.resolvedInMinutes} targetMinutes={resolution.targetMinutes} />
+        ) : leftMinutes > 0 ? (
           <span className="text-amber-700 dark:text-amber-400">
             {t("left", { left: duration(leftMinutes), target: duration(resolution.targetMinutes) })}
           </span>
@@ -89,13 +97,17 @@ const SlaProperties = ({ sla, now }: { sla: IssueSlaDetail, now: number }) => {
           <span className="font-medium text-red-700 dark:text-red-400">{t("breached")}</span>
         )}
       </Property>
-      <div className="my-1 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10" aria-hidden>
-        <div
-          className={`h-full rounded-full ${leftMinutes > 0 ? "bg-yellow-500" : "bg-red-600"}`}
-          style={{ width: `${used * 100}%` }}
-        />
-      </div>
-      <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("paused", { duration: duration(sla.pausedMinutes) })}</p>
+      {resolution.resolvedInMinutes === null && (
+        <div className="my-1 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10" aria-hidden>
+          <div
+            className={`h-full rounded-full ${leftMinutes > 0 ? "bg-yellow-500" : "bg-red-600"}`}
+            style={{ width: `${used * 100}%` }}
+          />
+        </div>
+      )}
+      {sla.pausedMinutes > 0 && (
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("paused", { duration: duration(sla.pausedMinutes) })}</p>
+      )}
     </>
   )
 }

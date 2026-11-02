@@ -2632,6 +2632,7 @@
         "resolution": "Rezolvare",
         "target": "Țintă {target}",
         "met": "Respectat în {duration} (țintă {target})",
+        "late": "Întârziat: {duration} (țintă {target})",
         "left": "{left} rămase din {target}",
         "breached": "Depășit",
         "paused": "În pauză {duration} în statusurile de așteptare"

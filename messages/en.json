@@ -2632,6 +2632,7 @@
         "resolution": "Resolution",
         "target": "Target {target}",
         "met": "Met in {duration} (target {target})",
+        "late": "Late: {duration} (target {target})",
         "left": "{left} left of {target}",
         "breached": "Breached",
         "paused": "Paused {duration} in Waiting statuses"

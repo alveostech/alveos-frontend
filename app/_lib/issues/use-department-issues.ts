@@ -35,6 +35,8 @@ export type DepartmentIssuesData = {
   today: string
 }
 
+const SLA_TARGETS = { FIRST_RESPONSE: "firstResponse", RESOLUTION: "resolution" } as const
+
 /** An API issue as boards and lists show it; what the API doesn't have yet is empty. */
 export const toBoardIssue = (issue: IssueListItemSchema): BoardIssue => ({
   id: issue.id,
@@ -43,12 +45,11 @@ export const toBoardIssue = (issue: IssueListItemSchema): BoardIssue => ({
   type: issue.type,
   status: issue.status,
   department: issue.department,
-  // TODO: SLA
   project: issue.project,
   due: issue.due,
   sharedWithMe: false,
   assignee: issue.assignee && { id: issue.assignee.id, name: issue.assignee.name },
-  sla: null,
+  sla: issue.sla && { target: SLA_TARGETS[issue.sla.target], dueAt: issue.sla.dueAt, paused: issue.sla.paused },
   checklist: issue.checklist,
   sharedWith: issue.sharedWith,
   updatedAt: issue.updateTimestamp,
