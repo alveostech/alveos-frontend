@@ -312,7 +312,8 @@
       "label": "Acțiuni pentru {name}",
       "edit": "Editează",
       "rename": "Redenumește",
-      "delete": "Șterge"
+      "delete": "Șterge",
+      "reindex": "Indexează din nou"
     },
     "emptyFolder": "Acest dosar este gol",
     "emptyFolderHint": "Folosește Nou ca să adaugi un dosar, un articol, un document sau un site web.",
@@ -322,7 +323,9 @@
     "announcement": {
       "created": "{name} a fost creat.",
       "updated": "{name} a fost actualizat.",
-      "deleted": "{name} a fost șters."
+      "deleted": "{name} a fost șters.",
+      "reindexing": "{name} va fi indexat din nou.",
+      "reindexFailed": "{name} nu a putut fi indexat din nou."
     },
     "folderModal": {
       "newTitle": "Dosar nou",
@@ -382,7 +385,13 @@
       "documentTooLarge": "Alege un fișier de cel mult 25 MB."
     },
     "loadError": "Baza de cunoștințe nu a putut fi încărcată. Încearcă din nou.",
-    "downloadError": "Documentul nu a putut fi descărcat. Încearcă din nou."
+    "downloadError": "Documentul nu a putut fi descărcat. Încearcă din nou.",
+    "indexStatus": {
+      "pending": "Se indexează…",
+      "pendingHint": "Se pregătește pentru căutare: va apărea în curând în rezultate.",
+      "failed": "Nu poate fi căutat",
+      "failedHint": "Indexarea a eșuat. Încearcă să-l indexezi din nou."
+    }
   },
   "plugins": {
     "title": "Pluginuri",

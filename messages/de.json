@@ -312,7 +312,8 @@
       "label": "Aktionen für {name}",
       "edit": "Bearbeiten",
       "rename": "Umbenennen",
-      "delete": "Löschen"
+      "delete": "Löschen",
+      "reindex": "Erneut indexieren"
     },
     "emptyFolder": "Dieser Ordner ist leer",
     "emptyFolderHint": "Füge über „Neu“ einen Ordner, einen Artikel, ein Dokument oder eine Website hinzu.",
@@ -322,7 +323,9 @@
     "announcement": {
       "created": "{name} erstellt.",
       "updated": "{name} aktualisiert.",
-      "deleted": "{name} gelöscht."
+      "deleted": "{name} gelöscht.",
+      "reindexing": "{name} wird erneut indexiert.",
+      "reindexFailed": "{name} konnte nicht erneut indexiert werden."
     },
     "folderModal": {
       "newTitle": "Neuer Ordner",
@@ -382,7 +385,13 @@
       "documentTooLarge": "Wähle eine Datei mit höchstens 25 MB."
     },
     "loadError": "Die Wissensdatenbank konnte nicht geladen werden. Versuch es noch einmal.",
-    "downloadError": "Das Dokument konnte nicht heruntergeladen werden. Versuch es noch einmal."
+    "downloadError": "Das Dokument konnte nicht heruntergeladen werden. Versuch es noch einmal.",
+    "indexStatus": {
+      "pending": "Wird indexiert…",
+      "pendingHint": "Wird für die Suche vorbereitet: erscheint gleich in den Ergebnissen.",
+      "failed": "Nicht durchsuchbar",
+      "failedHint": "Indexierung fehlgeschlagen. Versuch, es erneut zu indexieren."
+    }
   },
   "plugins": {
     "title": "Plugins",

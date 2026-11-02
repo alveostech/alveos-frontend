@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import client from "@/sdk/client"
 import type { TablePagination } from "@/app/_components/table/Table"
 import type { KnowledgeItemsSorter } from "./use-knowledge-items"
-import type { KnowledgeFolder, KnowledgeItem } from "./types"
+import type { KnowledgeFolder, KnowledgeItem, KnowledgeSnippet } from "./types"
 
 // Waits for a pause in typing before calling the API.
 const SEARCH_DEBOUNCE_MS = 300
@@ -14,17 +14,22 @@ type UseKnowledgeSearchOptions = {
   /** Already trimmed; empty means no search. */
   query: string
   page: number
+  /** Unset: best matches first. */
   sorter: KnowledgeItemsSorter
 }
 
+/** A matching item, with the passages that matched by meaning (none for a match on words only). */
+export type KnowledgeSearchResult = { item: KnowledgeItem, snippets: KnowledgeSnippet[] }
+
 /**
- * Searches folder names, item titles, article contents and website URLs across
- * every space the user reads in the organization (the API decides which).
- * Folders come whole, items one page at a time.
+ * Searches every space the user reads in the organization (the API decides
+ * which): folder names, and items by meaning (their indexed passages) and by
+ * words (titles, article contents, website URLs). Folders come whole, items
+ * one page at a time, best matches first unless sorted.
  */
 export const useKnowledgeSearch = ({ organizationId, query, page, sorter }: UseKnowledgeSearchOptions) => {
   const [folders, setFolders] = useState<KnowledgeFolder[]>([])
-  const [items, setItems] = useState<KnowledgeItem[]>([])
+  const [results, setResults] = useState<KnowledgeSearchResult[]>([])
   const [pagination, setPagination] = useState<TablePagination | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
@@ -46,7 +51,7 @@ export const useKnowledgeSearch = ({ organizationId, query, page, sorter }: UseK
 
     const timeout = setTimeout(() => {
       void client.knowledge
-        .searchKnowledge({ handler: { targetOrganizationId: organizationId }, q: query, page, sorter })
+        .semanticSearchKnowledge({ handler: { targetOrganizationId: organizationId }, q: query, page, sorter })
         .then(({ status, data }) => {
           if (cancelled) {
             return
@@ -56,7 +61,8 @@ export const useKnowledgeSearch = ({ organizationId, query, page, sorter }: UseK
             return
           }
           setFolders(data.folders)
-          setItems(data.items as KnowledgeItem[])
+          // the score only sets the order, which the API already applied
+          setResults(data.items.map((result) => ({ item: result as KnowledgeItem, snippets: result.snippets })))
           setPagination(data.pagination)
         })
         .catch(() => {
@@ -77,5 +83,5 @@ export const useKnowledgeSearch = ({ organizationId, query, page, sorter }: UseK
     }
   }, [organizationId, query, page, sorter])
 
-  return { folders, items, pagination, loading, error }
+  return { folders, results, pagination, loading, error }
 }

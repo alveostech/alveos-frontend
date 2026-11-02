@@ -32,6 +32,7 @@ import {
 import type {
   ArticleItem,
   KnowledgeFolder,
+  KnowledgeItem,
   KnowledgeSpace,
   OpenedArticle,
 } from "@/app/_lib/knowledge/types"
@@ -229,11 +230,11 @@ export const KnowledgeExplorer = ({
   ).map((folder) => ({ kind: "folder" as const, folder }))
   const leadingRows = page === 1 ? folderRows : []
 
-  const { items, pagination } = searchQuery ? searchResults : itemsQuery
-  const rows: ExplorerRow[] = [
-    ...leadingRows,
-    ...items.map((item) => ({ kind: "item" as const, item })),
-  ]
+  const pagination = searchQuery ? searchResults.pagination : itemsQuery.pagination
+  const itemRows: ExplorerRow[] = searchQuery
+    ? searchResults.results.map(({ item, snippets }) => ({ kind: "item" as const, item, snippets }))
+    : itemsQuery.items.map((item) => ({ kind: "item" as const, item }))
+  const rows: ExplorerRow[] = [...leadingRows, ...itemRows]
   const loadError = foldersError || (searchQuery ? searchResults.error : itemsQuery.error)
   const firstLoad = folders === null || (loading && pagination === null)
 
@@ -362,6 +363,21 @@ export const KnowledgeExplorer = ({
       }
       return t("announcement.deleted", { name: target.name })
     })
+  }
+
+  // No dialog: the row's status chip shows the item queued again
+  const reindexItem = (item: KnowledgeItem) => {
+    const itemSpace = spaceOf(item)
+    if (!itemSpace) {
+      return
+    }
+    void knowledgeApi
+      .reindexItem(organizationId, itemSpace, item.id)
+      .then(() => {
+        setAnnouncement(t("announcement.reindexing", { name: item.title }))
+        itemsQuery.reload()
+      })
+      .catch(() => setAnnouncement(t("announcement.reindexFailed", { name: item.title })))
   }
 
   const newMenuItems = [
@@ -540,6 +556,7 @@ export const KnowledgeExplorer = ({
                 open({ kind: "folder", folder, space, folderId: folder.parentId })
               }
               onDelete={requestDelete}
+              onReindex={reindexItem}
             />
           ) : searchQuery ? (
             <p className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">

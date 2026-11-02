@@ -9,6 +9,7 @@ import {
   MoreHorizontal,
   NotebookPen,
   Pencil,
+  RefreshCw,
   Trash2,
   type LucideIcon,
 } from "lucide-react"
@@ -21,15 +22,19 @@ import {
   type TablePagination,
   type TableSorter,
 } from "@/app/_components/table/Table"
-import type {
-  KnowledgeFolder,
-  KnowledgeItem,
-  KnowledgeItemType,
+import {
+  isIndexable,
+  type KnowledgeFolder,
+  type KnowledgeItem,
+  type KnowledgeItemType,
+  type KnowledgeSnippet,
 } from "@/app/_lib/knowledge/types"
+import { IndexStatus } from "./IndexStatus"
 
 export type ExplorerRow =
   | { kind: "folder", folder: KnowledgeFolder }
-  | { kind: "item", item: KnowledgeItem }
+  // snippets: in search results, the passages that matched
+  | { kind: "item", item: KnowledgeItem, snippets?: KnowledgeSnippet[] }
 
 const ITEM_ICONS: Record<KnowledgeItemType, LucideIcon> = {
   ARTICLE: NotebookPen,
@@ -57,6 +62,8 @@ type ExplorerTableProps = {
   onOpen: (row: ExplorerRow) => void
   onRename: (folder: KnowledgeFolder) => void
   onDelete: (row: ExplorerRow) => void
+  /** Queues an article or document for search indexing again. */
+  onReindex: (item: KnowledgeItem) => void
 }
 
 export const ExplorerTable = ({
@@ -71,6 +78,7 @@ export const ExplorerTable = ({
   onOpen,
   onRename,
   onDelete,
+  onReindex,
 }: ExplorerTableProps) => {
   const t = useTranslations("knowledgeExplorer")
   const format = useFormatter()
@@ -95,6 +103,16 @@ export const ExplorerTable = ({
             },
           ]
         : []),
+    ...(row.kind === "item" && isIndexable(row.item)
+      ? [
+          {
+            id: "reindex",
+            label: t("actions.reindex"),
+            icon: RefreshCw,
+            onSelect: () => onReindex(row.item),
+          },
+        ]
+      : []),
     {
       id: "delete",
       label: t("actions.delete"),
@@ -111,15 +129,27 @@ export const ExplorerTable = ({
       sortable: true,
       accessor: (row) => {
         const Icon = row.kind === "folder" ? Folder : ITEM_ICONS[row.item.type]
+        const snippet = row.kind === "item" ? row.snippets?.[0] : undefined
         return (
-          <span className="flex min-w-0 items-center gap-2.5 font-medium text-black dark:text-zinc-50">
-            <Icon
-              className={`size-4 shrink-0 ${row.kind === "folder" ? "text-blue-600 dark:text-blue-400" : "text-zinc-400"}`}
-              aria-hidden="true"
-            />
-            <span className="truncate">{rowName(row)}</span>
-            {row.kind === "item" && row.item.type === "WEBSITE" && (
-              <ArrowUpRight className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+          <span className="flex min-w-0 flex-col gap-1">
+            <span className="flex min-w-0 items-center gap-2.5 font-medium text-black dark:text-zinc-50">
+              <Icon
+                className={`size-4 shrink-0 ${row.kind === "folder" ? "text-blue-600 dark:text-blue-400" : "text-zinc-400"}`}
+                aria-hidden="true"
+              />
+              <span className="truncate">{rowName(row)}</span>
+              {row.kind === "item" && row.item.type === "WEBSITE" && (
+                <ArrowUpRight className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              )}
+              {row.kind === "item" && <IndexStatus item={row.item} />}
+            </span>
+            {snippet && (
+              <span className="line-clamp-2 pl-6.5 text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                {snippet.headingPath && (
+                  <span className="font-medium text-zinc-600 dark:text-zinc-300">{snippet.headingPath} · </span>
+                )}
+                {snippet.text}
+              </span>
             )}
           </span>
         )
