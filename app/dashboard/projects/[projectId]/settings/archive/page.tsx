@@ -11,7 +11,7 @@ import { SettingRow } from "@/app/_components/setting-row/SettingRow"
 import { useProjectOverview } from "@/app/_lib/issues/use-project-overview"
 import { useProject } from "../../project-context"
 
-// TODO: nothing purges an archived project yet: that needs a scheduler
+// The API deletes an archived project after this many days (ARCHIVED_PROJECT_DAYS, the archived projects job)
 const RESTORE_DAYS = 90
 
 const strong = (chunks: ReactNode) => <strong className="font-semibold text-black dark:text-zinc-50">{chunks}</strong>
