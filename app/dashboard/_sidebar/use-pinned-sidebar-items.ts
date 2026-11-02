@@ -28,7 +28,8 @@ export const usePinnedSidebarItems = () => {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const { pinnedIn } = usePinnedViews()
-  const { projects: myProjects } = useProjects("mine")
+  // "visible": a project can be pinned from "All I can see" without being in it
+  const { projects: visibleProjects } = useProjects("visible")
 
   const issues = (): SidebarSubItem[] =>
     pinnedIn("issues").flatMap((viewId) => {
@@ -62,7 +63,7 @@ export const usePinnedSidebarItems = () => {
 
   const projects = (): SidebarSubItem[] =>
     pinnedIn("projects").flatMap((projectId) => {
-      const found = myProjects?.find((project) => project.id === Number(projectId))
+      const found = visibleProjects?.find((project) => project.id === Number(projectId))
       if (!found) {
         return []
       }

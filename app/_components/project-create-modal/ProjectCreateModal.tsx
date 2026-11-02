@@ -16,6 +16,7 @@ import { Textarea } from "@/app/_components/input/Textarea"
 import { Menu } from "@/app/_components/menu/Menu"
 import type { DepartmentWithAdmins } from "@/app/_hooks/use-organization-departments"
 import type { OrganizationPerson } from "@/app/_hooks/use-organization-people"
+import { notifyProjectsChanged } from "@/app/_lib/issues/project-events"
 import { PROJECT_ROLES, type ProjectRole } from "@/app/_lib/issues/types"
 import client from "@/sdk/client"
 
@@ -159,6 +160,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       setSaveFailed(true)
       return
     }
+    notifyProjectsChanged()
     onCreated()
     onClose()
   }

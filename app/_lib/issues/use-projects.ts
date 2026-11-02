@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import type { ProjectAudienceSchema } from "@/sdk/api"
 import client from "@/sdk/client"
+import { useProjectsVersion } from "./project-events"
 import { toProjectSummary } from "./projects-api"
 import type { ProjectSummary } from "./types"
 
@@ -22,6 +23,8 @@ export const useProjects = (scope: "mine" | "visible" | "organization", { search
   const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
   const [error, setError] = useState(false)
   const [version, setVersion] = useState(0)
+  // Another view created, saved or deleted a project
+  const projectsVersion = useProjectsVersion()
   const query = search.trim()
 
   useEffect(() => {
@@ -55,7 +58,7 @@ export const useProjects = (scope: "mine" | "visible" | "organization", { search
     return () => {
       cancelled = true
     }
-  }, [activeOrganizationId, scope, query, leadDepartmentId, version])
+  }, [activeOrganizationId, scope, query, leadDepartmentId, version, projectsVersion])
 
   return { projects, error, reload: useCallback(() => setVersion((current) => current + 1), []) }
 }
