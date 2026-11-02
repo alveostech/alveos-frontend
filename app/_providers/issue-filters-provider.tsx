@@ -7,6 +7,8 @@ type IssueFiltersContextValue = {
   applied: AppliedFilter[]
   /** Replaces the field's filter, adds a new one at the end, or drops it when `values` is empty. */
   apply: (filter: AppliedFilter) => void
+  /** Replaces every filter at once, e.g. with a saved view's. */
+  replace: (filters: AppliedFilter[]) => void
 }
 
 const IssueFiltersContext = createContext<IssueFiltersContextValue | null>(null)
@@ -24,12 +26,12 @@ const useAppliedFiltersState = (): IssueFiltersContextValue => {
         : [...current, filter]
     })
 
-  return { applied, apply }
+  return { applied, apply, replace: setApplied }
 }
 
 /**
  * The filters added with "+ Filter" on an issues page, shared by its filter bar
- * and its header (e.g. "Save view"). Held in memory only, until views come from the API.
+ * and its header (e.g. "Save view"). Held in memory: a saved view puts its own in with `replace`.
  */
 export const IssueFiltersProvider = ({ children }: { children: ReactNode }) => (
   <IssueFiltersContext.Provider value={useAppliedFiltersState()}>{children}</IssueFiltersContext.Provider>
