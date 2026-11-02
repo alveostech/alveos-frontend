@@ -29,13 +29,14 @@ const NO_DEPARTMENT = 0
 /**
  * The chips of a page of issues from several departments, built from what's picked (kept by the
  * page, e.g. in the URL). Assignee and type belong to one department, so with `perDepartment`
- * their chips show once a department is picked; changing department clears them.
+ * their chips show once a department is picked (with `alwaysShow`, from the start, offering no
+ * choice until then); changing department clears them.
  */
 export const useIssueChipFilters = (
   values: IssueChipValues,
   onChange: (next: Partial<IssueChipValues>) => void,
   departments: { id: number, name: string }[],
-  { perDepartment = false } = {},
+  { perDepartment = false, alwaysShow = false } = {},
 ) => {
   const t = useTranslations("issueFilters")
   const tPriority = useTranslations("issuePriority.values")
@@ -61,7 +62,7 @@ export const useIssueChipFilters = (
         })),
       ],
     },
-    ...(perDepartment && pickedDepartment
+    ...(perDepartment && (pickedDepartment || alwaysShow)
       ? [
           {
             id: "assignee",
@@ -91,6 +92,9 @@ export const useIssueChipFilters = (
     },
   ]
 
+  const picked: Record<string, unknown> = { department: pickedDepartment, assignee: pickedAssignee, type: pickedType, priority }
+  const activeFilters = filters.filter(({ id }) => picked[id]).map(({ label }) => label)
+
   const workFilters: WorkFilter[] = [...isAny("department", department), ...isAny("priority", priority)]
   const apiFilters: OrganizationIssueFilter[] = [
     ...workFilters,
@@ -98,5 +102,5 @@ export const useIssueChipFilters = (
     ...(type === null ? [] : [{ field: "type" as const, operator: "IS_ANY_OF" as const, values: [String(type)] }]),
   ]
 
-  return { filters, workFilters, apiFilters }
+  return { filters, activeFilters, workFilters, apiFilters }
 }

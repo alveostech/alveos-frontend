@@ -151,6 +151,7 @@
       "loadError": "Couldn’t load your work. Try again.",
       "saveError": "Couldn’t save that change. Try again.",
       "label": "My work",
+      "boardLabel": "My work board",
       "empty": "Nothing assigned to you.",
       "due": "Due {relative}",
       "groups": {
@@ -183,7 +184,8 @@
         "shared": "Shared with me"
       },
       "pickOne": "Pick a mention or a shared issue to see it here."
-    }
+    },
+    "deleteView": "Delete view {name}"
   },
   "insights": {
     "title": "Insights",
@@ -1907,9 +1909,6 @@
     "missing": "Missing: {fields}",
     "complete": "Complete"
   },
-  "issueFilterBar": {
-    "saveView": "Save view"
-  },
   "addFilterPopover": {
     "trigger": "Filter",
     "title": "Add a filter",
@@ -1947,7 +1946,7 @@
     "namePlaceholder": "e.g. X200 open issues",
     "layout": "Layout",
     "filters": "Filters",
-    "noFilters": "No filters: the view shows every issue.",
+    "noFilters": "No filters applied.",
     "columns": "Columns shown",
     "audience": "Who can use it",
     "onlyMe": "Only me",

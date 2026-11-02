@@ -58,7 +58,6 @@ const ProjectIssuesPage = () => {
       }
       filters={filters}
       canAddFilter={false}
-      canSaveView={false}
       note={single && t("singleDepartmentNote", { department: project.leadDepartment.name })}
     >
       {error ? (

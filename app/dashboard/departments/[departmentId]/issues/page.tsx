@@ -75,8 +75,6 @@ const DepartmentIssuesPage = () => {
           />
         </>
       }
-      // The department's own "Save view" (in the actions above) replaces the bar's placeholder.
-      canSaveView={false}
     >
       {layout === "board" ? <DepartmentBoard /> : <DepartmentList />}
       <UrlIssueDrawer />

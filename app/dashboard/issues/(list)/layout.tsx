@@ -8,7 +8,7 @@ import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { IssuesTabs } from "./_tabs/IssuesTabs"
 
 // Views that scroll inside themselves (a board's columns, a split view's panes) fill the viewport.
-const FILL_VIEWPORT_PATHS = ["/dashboard/issues/all", "/dashboard/issues/mentions"]
+const FILL_VIEWPORT_PATHS = ["/dashboard/issues/my-work", "/dashboard/issues/all", "/dashboard/issues/mentions"]
 
 const IssuesLayout = ({ children }: LayoutProps<"/dashboard/issues">) => {
   const t = useTranslations("issues")

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useTranslations } from "next-intl"
+import type { AppliedFilter } from "@/app/_components/add-filter-popover/AddFilterPopover"
 import { useDescribeFilter } from "@/app/_components/add-filter-popover/use-describe-filter"
 import { Button } from "@/app/_components/button/Button"
 import { Chip } from "@/app/_components/chip/Chip"
@@ -17,28 +18,39 @@ const FORM_ID = "save-view-form"
 
 type ViewAudience = "me" | "everyone"
 
+/** What the dialog collects. */
+export type SavedViewDraft = {
+  name: string
+  layout?: IssueLayout
+  hiddenColumns: string[]
+  shareWith: ViewAudience
+}
+
 type SaveViewButtonProps = {
-  /** The page's current layout: the view starts from it. */
-  layout: IssueLayout
+  /** Keeps the view; without it, saving only closes the dialog until views can be saved through the API. */
+  onSave?: (view: SavedViewDraft & { appliedFilters: AppliedFilter[] }) => void
+  /** The page's current layout: the view starts from it. Omit where the page has only one. */
+  layout?: IssueLayout
   /** The board's columns, all shown at first. */
   columns: { id: string, label: string }[]
   /** Who "Everyone" is: a department's members, or a project's. */
   audience: { kind: "department" | "project", name: string }
+  /** The page's chips with a value picked, listed next to the filters added with "+ Filter". */
+  activeFilters?: string[]
 }
 
 /**
- * "Save view" on an issues tab, and its dialog: name, layout, the filters added
- * with "+ Filter", the columns shown and who can use the view. Saving only
- * closes the dialog until views can be saved through the API.
+ * "Save view" on an issues tab, and its dialog: name, layout, the filters in use,
+ * the columns shown and who can use the view.
  */
-export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProps) => {
+export const SaveViewButton = ({ onSave, layout, columns, audience, activeFilters = [] }: SaveViewButtonProps) => {
   const t = useTranslations("saveView")
   const tLayout = useTranslations("issueLayoutSwitch")
   const describe = useDescribeFilter()
   const { applied } = useIssueFilters()
   const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
-  const [viewLayout, setViewLayout] = useState<IssueLayout>(layout)
+  const [viewLayout, setViewLayout] = useState(layout)
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
   const [shareWith, setShareWith] = useState<ViewAudience>("me")
 
@@ -90,6 +102,13 @@ export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProp
           onSubmit={(event) => {
             event.preventDefault()
             if (canSave) {
+              onSave?.({
+                name: name.trim(),
+                layout: viewLayout,
+                hiddenColumns: [...hidden],
+                shareWith,
+                appliedFilters: applied,
+              })
               setOpen(false)
             }
           }}
@@ -104,24 +123,29 @@ export const SaveViewButton = ({ layout, columns, audience }: SaveViewButtonProp
             onChange={(event) => setName(event.target.value)}
           />
 
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-black dark:text-zinc-50">{t("layout")}</span>
-            <SegmentedControl<IssueLayout>
-              label={t("layout")}
-              size="lg"
-              value={viewLayout}
-              onChange={setViewLayout}
-              items={[
-                { value: "board", label: tLayout("board") },
-                { value: "list", label: tLayout("list") },
-              ]}
-            />
-          </div>
+          {viewLayout && (
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-medium text-black dark:text-zinc-50">{t("layout")}</span>
+              <SegmentedControl<IssueLayout>
+                label={t("layout")}
+                size="lg"
+                value={viewLayout}
+                onChange={setViewLayout}
+                items={[
+                  { value: "board", label: tLayout("board") },
+                  { value: "list", label: tLayout("list") },
+                ]}
+              />
+            </div>
+          )}
 
           <div className="flex flex-col gap-2">
             <span className="text-sm font-medium text-black dark:text-zinc-50">{t("filters")}</span>
-            {applied.length ? (
+            {activeFilters.length || applied.length ? (
               <div className="flex flex-wrap gap-1.5">
+                {activeFilters.map((label) => (
+                  <Chip key={label}>{label}</Chip>
+                ))}
                 {applied.map((filter) => (
                   <Chip key={filter.field.id}>{describe(filter)}</Chip>
                 ))}

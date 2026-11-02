@@ -7,6 +7,7 @@ import { ALL_ISSUES_VIEW } from "@/app/_hooks/use-issues-view-query-state"
 import { useProjects } from "@/app/_lib/issues/use-projects"
 import { MOCK_SAVED_VIEWS } from "@/app/_lib/issues/saved-views-mock"
 import { departmentPinScope, usePinnedViews } from "@/app/_providers/pinned-views-provider"
+import { savedViewHref, useSavedViews } from "@/app/_providers/saved-views-provider"
 import { ISSUES_TABS } from "../issues/(list)/_tabs/tab-items"
 
 export type SidebarSubItem = {
@@ -29,11 +30,18 @@ export const usePinnedSidebarItems = () => {
   const searchParams = useSearchParams()
   const { pinnedIn } = usePinnedViews()
   const { projects: myProjects } = useProjects("mine")
+  const { views: savedViews } = useSavedViews()
 
   const issues = (): SidebarSubItem[] =>
     pinnedIn("issues").flatMap((viewId) => {
       const tab = ISSUES_TABS.find((candidate) => candidate.id === viewId)
-      return tab ? [{ id: tab.id, label: tIssues(tab.labelKey), href: tab.href, active: pathname === tab.href }] : []
+      if (tab) {
+        return [{ id: tab.id, label: tIssues(tab.labelKey), href: tab.href, active: pathname === tab.href && !searchParams.has("view") }]
+      }
+      const savedView = savedViews.find((candidate) => candidate.id === viewId)
+      return savedView
+        ? [{ id: savedView.id, label: savedView.name, href: savedViewHref(savedView), active: pathname === savedView.path && searchParams.get("view") === savedView.id }]
+        : []
     })
 
   // A department's views: every issue, plus the saved ones.
