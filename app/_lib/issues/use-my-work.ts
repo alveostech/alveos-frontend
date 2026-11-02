@@ -67,7 +67,7 @@ export const saveChecklistItemDone = async(item: ChecklistItem, done: boolean) =
  * "today" is the browser's day and the server render can't disagree with it.
  */
 export const useMyWork = (filters: WorkFilter[]) => {
-  const [result, setResult] = useState<{ groups: MyWorkGroups, today: string } | null>(null)
+  const [result, setResult] = useState<{ groups: MyWorkGroups, issues: BoardIssue[], now: number, today: string } | null>(null)
   const [error, setError] = useState(false)
   const issuesVersion = useIssuesVersion()
   // Callers build `filters` on every render: the load follows its content, not its identity
@@ -92,6 +92,8 @@ export const useMyWork = (filters: WorkFilter[]) => {
         setResult({
           // TODO: sources to review, once the API has them
           groups: groupMyWork({ issues, checklistItems, sources: [] }, today),
+          issues,
+          now: Date.now(),
           today,
         })
       })
@@ -103,6 +105,10 @@ export const useMyWork = (filters: WorkFilter[]) => {
 
   return {
     groups: result?.groups ?? null,
+    /** The open issues on their own, for the board. */
+    issues: result?.issues ?? [],
+    /** When the data was read, for SLA countdowns; ms since the epoch. */
+    now: result?.now ?? 0,
     /** The YYYY-MM-DD key the groups were split against. */
     today: result?.today ?? null,
     loading: result === null && !error,

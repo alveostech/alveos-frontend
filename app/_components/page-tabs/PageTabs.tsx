@@ -23,6 +23,8 @@ export type PageTabItem = {
   icon?: LucideIcon
   /** Active only on `href` itself — for a tab whose href is the parent of the others (e.g. an overview). */
   exact?: boolean
+  /** Overrides the path match, for tabs told apart by more than their path (e.g. a saved view's query). Underline variant only. */
+  active?: boolean
   /** A small control after the label, inside the tab's underline but outside its link — e.g. a `PinButton`. */
   action?: ReactNode
 }
@@ -64,7 +66,7 @@ export const PageTabs = ({ items, label, trailing, variant = "underline", classN
   const nav = (
     <nav aria-label={label} className={`flex gap-1 overflow-x-auto ${trailing ? "min-w-0" : `mt-4 -mb-px ${className ?? ""}`}`}>
       {items.map((item) => {
-        const active = pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`))
+        const active = item.active ?? (pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`)))
         return (
           // `group` reveals the action on hover or focus, e.g. an unpinned PinButton.
           <div

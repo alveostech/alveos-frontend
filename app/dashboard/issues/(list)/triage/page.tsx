@@ -59,7 +59,6 @@ const NeedsTriagePage = () => {
       <IssueFilterBar
         id="triage-filter"
         canAddFilter={false}
-        canSaveView={false}
         department={department}
         filters={[
           {

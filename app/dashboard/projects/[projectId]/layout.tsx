@@ -17,6 +17,7 @@ import { ShareButton } from "@/app/_components/share-button/ShareButton"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
 import { saveProject, toProjectSummary, type ProjectChanges } from "@/app/_lib/issues/projects-api"
 import { ISSUE_STATUS_KINDS, type ProjectSummary } from "@/app/_lib/issues/types"
+import { useIssueChipFilters } from "@/app/_lib/issues/use-issue-chip-filters"
 import { useCanManageProject, useProjectDetail } from "@/app/_lib/issues/use-projects"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { usePinnedViews } from "@/app/_providers/pinned-views-provider"
@@ -35,7 +36,8 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
   const tStatusKind = useTranslations("statusKind")
   const { isPinned, togglePin } = usePinnedViews()
   const pathname = usePathname()
-  const [{ layout: issuesLayout }] = useProjectIssuesQueryState()
+  const [issuesQuery, setIssuesQuery] = useProjectIssuesQueryState()
+  const { activeFilters } = useIssueChipFilters(issuesQuery, setIssuesQuery, project.departments, { perDepartment: true })
   const canManage = useCanManageProject(project)
 
   // The project's knowledge isn't on the API yet: it stays as it is on the page.
@@ -86,9 +88,10 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
             {/* On the Issues tab only: saves its filters and layout as a view. */}
             {issuesTab && (
               <SaveViewButton
-                layout={issuesLayout}
+                layout={issuesQuery.layout}
                 columns={boardColumns}
                 audience={{ kind: "project", name: project.name }}
+                activeFilters={activeFilters}
               />
             )}
             <ShareButton href={baseHref} />

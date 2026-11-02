@@ -151,6 +151,7 @@
       "loadError": "Non è stato possibile caricare il tuo lavoro. Riprova.",
       "saveError": "Non è stato possibile salvare la modifica. Riprova.",
       "label": "Il mio lavoro",
+      "boardLabel": "Board del mio lavoro",
       "empty": "Niente assegnato a te.",
       "due": "Scadenza {relative}",
       "groups": {
@@ -183,7 +184,8 @@
         "shared": "Condivise con me"
       },
       "pickOne": "Scegli una menzione o una segnalazione condivisa per vederla qui."
-    }
+    },
+    "deleteView": "Elimina la vista {name}"
   },
   "insights": {
     "title": "Analisi",
@@ -1916,9 +1918,6 @@
     "missing": "Mancano: {fields}",
     "complete": "Completa"
   },
-  "issueFilterBar": {
-    "saveView": "Salva vista"
-  },
   "addFilterPopover": {
     "trigger": "Filtro",
     "title": "Aggiungi un filtro",
@@ -1956,7 +1955,7 @@
     "namePlaceholder": "es. Issue aperte X200",
     "layout": "Layout",
     "filters": "Filtri",
-    "noFilters": "Nessun filtro: la vista mostra tutte le issue.",
+    "noFilters": "Nessun filtro applicato.",
     "columns": "Colonne visibili",
     "audience": "Chi può usarla",
     "onlyMe": "Solo io",

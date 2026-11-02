@@ -151,6 +151,7 @@
       "loadError": "Deine Arbeit konnte nicht geladen werden. Versuch es noch einmal.",
       "saveError": "Die Änderung konnte nicht gespeichert werden. Versuch es noch einmal.",
       "label": "Meine Arbeit",
+      "boardLabel": "Board meiner Arbeit",
       "empty": "Dir ist nichts zugewiesen.",
       "due": "Fällig {relative}",
       "groups": {
@@ -183,7 +184,8 @@
         "shared": "Mit mir geteilt"
       },
       "pickOne": "Wähle eine Erwähnung oder ein geteiltes Problem, um es hier zu sehen."
-    }
+    },
+    "deleteView": "Ansicht {name} löschen"
   },
   "insights": {
     "title": "Analysen",
@@ -1916,9 +1918,6 @@
     "missing": "Fehlt: {fields}",
     "complete": "Vervollständigen"
   },
-  "issueFilterBar": {
-    "saveView": "Ansicht speichern"
-  },
   "addFilterPopover": {
     "trigger": "Filter",
     "title": "Filter hinzufügen",
@@ -1956,7 +1955,7 @@
     "namePlaceholder": "z. B. Offene X200-Issues",
     "layout": "Layout",
     "filters": "Filter",
-    "noFilters": "Keine Filter: Die Ansicht zeigt alle Issues.",
+    "noFilters": "Keine Filter angewendet.",
     "columns": "Angezeigte Spalten",
     "audience": "Wer sie nutzen kann",
     "onlyMe": "Nur ich",

@@ -127,18 +127,19 @@ const DepartmentIssuesPage = () => {
             layout={layout}
             columns={statuses.map((status) => ({ id: String(status.id), label: status.name }))}
             audience={{ kind: "department", name: department.name }}
-            onSave={async(newView) => {
-              const id = await createView(newView, applied)
+            onSave={async({ name, layout: viewLayout = layout, hiddenColumns, shareWith }) => {
+              const id = await createView(
+                { name, layout: viewLayout, hiddenStatusIds: hiddenColumns.map(Number), sharedWithDepartment: shareWith === "everyone" },
+                applied,
+              )
               if (id !== null) {
-                setQueryState({ view: id, layout: newView.layout })
+                setQueryState({ view: id, layout: viewLayout })
               }
               return id !== null
             }}
           />
         </>
       }
-      // The department's own "Save view" (in the actions above) replaces the bar's placeholder.
-      canSaveView={false}
     >
       {layout === "board" ? <DepartmentBoard hiddenStatusIds={activeView?.hiddenStatusIds} /> : <DepartmentList />}
       <UrlIssueDrawer />

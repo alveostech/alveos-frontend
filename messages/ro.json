@@ -151,6 +151,7 @@
       "loadError": "Munca ta nu a putut fi încărcată. Încearcă din nou.",
       "saveError": "Nu am putut salva modificarea. Încearcă din nou.",
       "label": "Munca mea",
+      "boardLabel": "Board cu munca mea",
       "empty": "Nu ai nimic asignat.",
       "due": "Termen {relative}",
       "groups": {
@@ -183,7 +184,8 @@
         "shared": "Partajate cu mine"
       },
       "pickOne": "Alege o mențiune sau o problemă partajată ca să o vezi aici."
-    }
+    },
+    "deleteView": "Șterge vizualizarea {name}"
   },
   "insights": {
     "title": "Analize",
@@ -1916,9 +1918,6 @@
     "missing": "Lipsesc: {fields}",
     "complete": "Completează"
   },
-  "issueFilterBar": {
-    "saveView": "Salvează vizualizarea"
-  },
   "addFilterPopover": {
     "trigger": "Filtru",
     "title": "Adaugă un filtru",
@@ -1956,7 +1955,7 @@
     "namePlaceholder": "ex. Probleme deschise X200",
     "layout": "Aspect",
     "filters": "Filtre",
-    "noFilters": "Fără filtre: vizualizarea arată toate problemele.",
+    "noFilters": "Niciun filtru aplicat.",
     "columns": "Coloane afișate",
     "audience": "Cine o poate folosi",
     "onlyMe": "Doar eu",
