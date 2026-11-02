@@ -13,8 +13,8 @@ type IssueFiltersContextValue = {
 
 const IssueFiltersContext = createContext<IssueFiltersContextValue | null>(null)
 
-const useAppliedFiltersState = (): IssueFiltersContextValue => {
-  const [applied, setApplied] = useState<AppliedFilter[]>([])
+const useAppliedFiltersState = (initial: AppliedFilter[] = []): IssueFiltersContextValue => {
+  const [applied, setApplied] = useState(initial)
 
   const apply = (filter: AppliedFilter) =>
     setApplied((current) => {
@@ -31,10 +31,11 @@ const useAppliedFiltersState = (): IssueFiltersContextValue => {
 
 /**
  * The filters added with "+ Filter" on an issues page, shared by its filter bar
- * and its header (e.g. "Save view"). Held in memory: a saved view puts its own in with `replace`.
+ * and its header (e.g. "Save view"). Held in memory: a saved view puts its own in with `replace`,
+ * or with `initial`, which is only read on mount.
  */
-export const IssueFiltersProvider = ({ children }: { children: ReactNode }) => (
-  <IssueFiltersContext.Provider value={useAppliedFiltersState()}>{children}</IssueFiltersContext.Provider>
+export const IssueFiltersProvider = ({ initial, children }: { initial?: AppliedFilter[], children: ReactNode }) => (
+  <IssueFiltersContext.Provider value={useAppliedFiltersState(initial)}>{children}</IssueFiltersContext.Provider>
 )
 
 /** The provider's filters, or the caller's own when there is no provider around it. */

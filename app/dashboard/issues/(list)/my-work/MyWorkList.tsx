@@ -4,6 +4,7 @@ import { useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { GroupedList, type GroupedListGroup } from "@/app/_components/grouped-list/GroupedList"
+import { MultiDepartmentBoard } from "@/app/_components/multi-department-issues/MultiDepartmentBoard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { ChecklistItemRow } from "@/app/_components/work-item-row/ChecklistItemRow"
 import { IssueRow } from "@/app/_components/work-item-row/IssueRow"
@@ -11,8 +12,9 @@ import { SourceRow } from "@/app/_components/work-item-row/SourceRow"
 import { WorkItemMeta } from "@/app/_components/work-item-row/WorkItemRow"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
+import { useMyWorkQueryState } from "@/app/_hooks/use-my-work-query-state"
 import { fromDateKey, type MyWorkItem } from "@/app/_lib/issues/my-work"
-import type { ChecklistItem } from "@/app/_lib/issues/types"
+import { ISSUE_STATUS_KINDS, type ChecklistItem, type KindPaging } from "@/app/_lib/issues/types"
 import { saveChecklistItemDone, useMyWork } from "@/app/_lib/issues/use-my-work"
 import { useMyWorkChips } from "./use-my-work-chips"
 
@@ -20,7 +22,8 @@ export const MyWorkList = () => {
   const t = useTranslations("issues.myWork")
   const format = useFormatter()
   const { workFilters } = useMyWorkChips()
-  const { groups, today, loading, error } = useMyWork(workFilters)
+  const [{ layout }] = useMyWorkQueryState()
+  const { groups, issues, now, today, loading, error } = useMyWork(workFilters)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   // A ticked item stays on the list, struck through, until the next load: a misclick can be undone.
   const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())
@@ -33,6 +36,23 @@ export const MyWorkList = () => {
 
   if (!groups || !today) {
     return showLoadingSkeleton ? <Skeleton count={6} /> : null
+  }
+
+  if (layout === "board") {
+    // Grouped by kind, like All issues. No department's statuses: the cards can't be moved yet.
+    const paging = Object.fromEntries(ISSUE_STATUS_KINDS.map((kind) => [
+      kind,
+      { total: issues.filter((issue) => issue.status.kind === kind).length, end: null },
+    ])) as KindPaging
+    return (
+      <MultiDepartmentBoard
+        data={{ departments: [], issues, now, today }}
+        label={t("boardLabel")}
+        group="kind"
+        onOpenIssue={openIssue}
+        paging={paging}
+      />
+    )
   }
 
   const showChecked = (id: number, checked: boolean) =>
@@ -92,7 +112,7 @@ export const MyWorkList = () => {
     )
 
   return (
-    <>
+    <div className="flex flex-col gap-4">
       {saveFailed && <Callout tone="warning">{t("saveError")}</Callout>}
       <GroupedList
         label={t("label")}
@@ -117,6 +137,6 @@ export const MyWorkList = () => {
           { id: "upcoming", title: t("groups.upcoming"), rows: toRows(groups.upcoming) },
         ]}
       />
-    </>
+    </div>
   )
 }
