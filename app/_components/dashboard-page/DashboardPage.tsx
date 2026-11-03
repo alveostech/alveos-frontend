@@ -44,7 +44,7 @@ export const DashboardPage = ({
   return (
     <div className={`flex min-w-0 flex-1 flex-col bg-zinc-50 font-sans dark:bg-black ${fillViewport ? "h-dvh" : ""}`}>
       <header
-        className={`px-6 pt-3 ${headerDivider ? "border-b border-black/8 dark:border-white/[.145]" : ""} ${
+        className={`px-6 pt-3 ${headerDivider ? "border-b border-black/8 dark:border-line" : ""} ${
           headerBottom ? "" : "pb-3"
         }`}
       >
@@ -53,7 +53,7 @@ export const DashboardPage = ({
         </div>
         {/* Always reserves the header controls' height (h-8), so the title sits in the same spot on every page. */}
         <div className={`flex min-h-8 justify-between gap-4 ${titleAsideOnBaseline ? "items-baseline" : "items-center"}`}>
-          <h1 className={hideTitle ? "sr-only" : "text-base font-semibold tracking-tight text-black dark:text-zinc-50"}>
+          <h1 className={hideTitle ? "sr-only" : "text-page-title font-medium tracking-[-0.02em] text-black dark:text-zinc-50"}>
             {title}
           </h1>
           {/* mr-auto keeps it next to the title when there are no actions to push against. */}

@@ -127,7 +127,7 @@ export const Sidebar = () => {
     return (
       <aside
         data-collapsed={collapsed}
-        className="sidebar sticky top-0 flex h-screen shrink-0 flex-col gap-2 border-r border-black/8 p-4 dark:border-white/[.145]"
+        className="sidebar sticky top-0 flex h-screen shrink-0 flex-col gap-2 border-r border-black/8 p-4 dark:border-line"
       >
         {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
       </aside>
@@ -190,7 +190,7 @@ export const Sidebar = () => {
     <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
       <aside
         {...peekHandlers}
-        className={`group/sidebar sticky top-0 flex h-screen flex-col gap-1 border-r border-black/8 p-4 transition-[width] duration-150 ease-out dark:border-white/[.145] ${
+        className={`group/sidebar sticky top-0 flex h-screen flex-col gap-1 border-r border-black/8 p-4 transition-[width] duration-150 ease-out dark:border-line ${
           peeking ? "w-(--sidebar-width-expanded) bg-background shadow-xl" : "w-full"
         } ${compact ? "items-center" : ""}`}
       >
@@ -244,7 +244,7 @@ export const Sidebar = () => {
         {/* All projects, with the pinned ones dropping down under the entry. */}
         <nav
           aria-label={t("projects")}
-          className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-white/[.145] ${
+          className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-line ${
             compact ? "items-center" : ""
           }`}
         >
@@ -264,7 +264,7 @@ export const Sidebar = () => {
         {(activeMembership?.role === "ADMIN" || myDepartments.length > 0) && (
           <nav
             aria-label={t("yourDepartments")}
-            className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-white/[.145] ${
+            className={`mt-3 flex flex-col gap-1 border-t border-black/8 pt-3 dark:border-line ${
               compact ? "items-center" : ""
             }`}
           >
@@ -283,7 +283,7 @@ export const Sidebar = () => {
         )}
 
         <div
-          className={`mt-auto flex flex-col gap-1 border-t border-black/8 pt-2 dark:border-white/[.145] ${
+          className={`mt-auto flex flex-col gap-1 border-t border-black/8 pt-2 dark:border-line ${
             compact ? "items-center" : "w-full"
           }`}
         >

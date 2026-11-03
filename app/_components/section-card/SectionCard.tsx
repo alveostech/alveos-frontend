@@ -26,10 +26,10 @@ export const SectionCard = ({ title, icon, meta, action, tone = "default", child
   return (
     <section
       aria-labelledby={titleId}
-      className="flex min-w-0 flex-col gap-3 rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
+      className="flex min-w-0 flex-col gap-3 rounded-xl border border-black/8 bg-white p-4 dark:border-line dark:bg-surface"
     >
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <h2 id={titleId} className={`flex items-center gap-1.5 text-sm font-semibold ${TITLE_TONE_CLASSES[tone]}`}>
+        <h2 id={titleId} className={`flex items-center gap-1.5 text-card-title font-medium ${TITLE_TONE_CLASSES[tone]}`}>
           {icon}
           {title}
         </h2>

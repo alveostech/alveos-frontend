@@ -1,9 +1,36 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Dark inside the dashboard whatever the system says; elsewhere (login and the like) it still follows the system. */
+@custom-variant dark {
+  &:where(.dashboard-theme, .dashboard-theme *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    @slot;
+  }
+}
+
+/* The home's look. The values here are what pages outside the dashboard keep; .dashboard-theme sets the home's. */
+@theme {
+  --color-surface: #000000;
+  --color-line: rgb(255 255 255 / 0.145);
+  --text-page-title: 24px;
+  --text-page-title--line-height: 2rem;
+  --text-card-title: 15px;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+.dashboard-theme {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  --color-surface: #1a1a1d;
+  --color-line: #26262a;
+  --color-zinc-50: #ececec;
 }
 
 @theme inline {

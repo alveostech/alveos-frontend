@@ -13,7 +13,7 @@ export const DIALOG_BACKDROP_CLASSES =
 
 /** Surface shared by every dialog panel. */
 export const DIALOG_PANEL_CLASSES =
-  "overflow-hidden border-black/8 bg-white p-0 text-black shadow-xl dark:border-white/[.145] dark:bg-zinc-950 dark:text-zinc-50"
+  "overflow-hidden border-black/8 bg-white p-0 text-black shadow-xl dark:border-line dark:bg-surface dark:text-zinc-50"
 
 export type DialogChromeProps = {
   title: ReactNode
