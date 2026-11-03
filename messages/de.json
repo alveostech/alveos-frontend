@@ -84,6 +84,7 @@
       "tryAsking": "Frag zum Beispiel",
       "suggestions": {
         "showThings": "{count, plural, one {Zeig mir die eine Sache} other {Zeig mir die # Sachen}}",
+        "recurringProblems": "Welche Probleme treten immer wieder auf?",
         "weekSummary": "Fass diese Woche für mich zusammen"
       }
     },

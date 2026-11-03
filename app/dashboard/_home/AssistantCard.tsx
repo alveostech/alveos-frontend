@@ -23,7 +23,7 @@ const HONEYCOMB_STYLE: CSSProperties = {
 
 const FOCUS_RING_CLASSES = "outline-none focus-visible:ring-2 focus-visible:ring-[#E3B400]/60"
 
-const SUGGESTION_CLASSES = `h-auto! border-white/8! bg-[#1f1f22]! px-4! py-[9px]! text-[14.5px]! text-[#f4f4f5]! hover:bg-white/10! ${FOCUS_RING_CLASSES}`
+const SUGGESTION_CLASSES = `h-auto! border-white/8! bg-[#1f1f22]! px-4! py-[9px]! text-[13px]! text-[#f4f4f5]! hover:bg-white/10! ${FOCUS_RING_CLASSES}`
 
 export const AssistantCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.assistant")
@@ -90,6 +90,9 @@ export const AssistantCard = ({ className }: { className?: string }) => {
               {t("suggestions.showThings", { count: ASSISTANT.needsYou })}
             </Button>
           )}
+          <Button variant="surface" size="sm" pill className={SUGGESTION_CLASSES}>
+            {t("suggestions.recurringProblems")}
+          </Button>
           <Button variant="surface" size="sm" pill className={SUGGESTION_CLASSES}>
             {t("suggestions.weekSummary")}
           </Button>
