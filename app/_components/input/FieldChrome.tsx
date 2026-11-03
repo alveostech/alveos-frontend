@@ -16,7 +16,7 @@ export const fieldSurfaceClasses = (variant: FieldVariant, hasError: boolean) =>
   return `bg-white dark:bg-black ${
     hasError
       ? "border-red-400 hover:border-red-500 focus:border-red-600 dark:border-red-800 dark:hover:border-red-700 dark:focus:border-red-500"
-      : "border-black/8 hover:border-black/20 focus:border-black dark:border-white/[.145] dark:hover:border-white/30 dark:focus:border-zinc-50"
+      : "border-black/8 hover:border-black/20 focus:border-black dark:border-line dark:hover:border-white/30 dark:focus:border-zinc-50"
   }`
 }
 

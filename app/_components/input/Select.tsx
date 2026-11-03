@@ -179,7 +179,7 @@ export const Select = ({
       : `bg-white px-3 dark:bg-black ${
           hasError
             ? "border-red-400 hover:border-red-500 dark:border-red-800 dark:hover:border-red-700"
-            : "border-black/8 hover:border-black/20 dark:border-white/[.145] dark:hover:border-white/30"
+            : "border-black/8 hover:border-black/20 dark:border-line dark:hover:border-white/30"
         }`
   }`
 
@@ -266,7 +266,7 @@ export const Select = ({
             ref={listRef}
             id={listId}
             popover="manual"
-            className="fixed inset-auto max-h-60 overflow-auto rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black">
+            className="fixed inset-auto max-h-60 overflow-auto rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-line dark:bg-surface">
             {shownOptions.length === 0 && (
               <li className="px-3 py-2 text-sm text-zinc-500">{t("noResults")}</li>
             )}

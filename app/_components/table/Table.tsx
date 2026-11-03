@@ -121,13 +121,13 @@ export const Table = <Row,>({
 
   return (
     <div
-      className={`flex flex-col rounded-xl border border-black/8 transition-opacity duration-150 dark:border-white/[.145] ${
+      className={`flex flex-col rounded-xl border border-black/8 transition-opacity duration-150 dark:border-line dark:bg-surface ${
         loading ? "pointer-events-none opacity-50" : ""
       }`}
     >
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-black/8 text-zinc-500 dark:border-white/[.145]">
+          <tr className="border-b border-black/8 text-zinc-500 dark:border-line">
             {columns.map((column) => {
               const active =
                 sorter === column.key || sorter === `-${column.key}`
@@ -168,7 +168,7 @@ export const Table = <Row,>({
             return (
               <Fragment key={key}>
                 {startsGroup && (
-                  <tr className="border-b border-black/8 bg-black/[.02] dark:border-white/[.145] dark:bg-white/[.03]">
+                  <tr className="border-b border-black/8 bg-black/[.02] dark:border-line dark:bg-white/[.03]">
                     <th colSpan={columns.length} scope="colgroup" className="px-4 py-1.5 text-xs font-medium tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
                       {group}
                     </th>
@@ -194,7 +194,7 @@ export const Table = <Row,>({
                   }
                   tabIndex={onRowClick ? 0 : undefined}
                   aria-current={selected ? "true" : undefined}
-                  className={`transition-colors ${detail ? "" : "border-b border-black/8 last:border-0 dark:border-white/[.145]"} ${
+                  className={`transition-colors ${detail ? "" : "border-b border-black/8 last:border-0 dark:border-line"} ${
                     ROW_TONE_CLASSES[tone]
                   } ${
                     onRowClick
@@ -215,7 +215,7 @@ export const Table = <Row,>({
                 </tr>
                 {detail && (
                   <tr
-                    className={`border-b border-black/8 last:border-0 dark:border-white/[.145] ${ROW_TONE_CLASSES[tone]}`}
+                    className={`border-b border-black/8 last:border-0 dark:border-line ${ROW_TONE_CLASSES[tone]}`}
                   >
                     <td
                       colSpan={columns.length}
@@ -232,7 +232,7 @@ export const Table = <Row,>({
       </table>
 
       {pagination && showPagination && (
-        <div className="flex items-center justify-between border-t border-black/8 px-4 py-2.5 text-xs text-zinc-500 dark:border-white/[.145]">
+        <div className="flex items-center justify-between border-t border-black/8 px-4 py-2.5 text-xs text-zinc-500 dark:border-line">
           <span>
             {t("range", {
               from: (pagination.page - 1) * pagination.nItems + 1,

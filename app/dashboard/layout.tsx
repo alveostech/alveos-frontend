@@ -8,7 +8,7 @@ const DashboardLayout = ({ children }: LayoutProps<"/dashboard">) => {
     <SessionProvider>
       <PinnedViewsProvider>
         <SavedViewsProvider>
-          <div className="flex min-h-screen">
+          <div className="dashboard-theme flex min-h-screen bg-black text-zinc-50">
             <Sidebar />
             {children}
           </div>

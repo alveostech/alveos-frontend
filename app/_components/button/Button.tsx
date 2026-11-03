@@ -22,7 +22,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "border-black bg-black text-white hover:bg-zinc-800 active:bg-zinc-900 dark:border-zinc-50 dark:bg-zinc-50 dark:text-black dark:hover:bg-zinc-200",
   secondary:
-    "border-black/8 bg-white text-black hover:bg-black/5 active:bg-black/10 dark:border-white/[.145] dark:bg-black dark:text-zinc-50 dark:hover:bg-white/10",
+    "border-black/8 bg-white text-black hover:bg-black/5 active:bg-black/10 dark:border-line dark:bg-black dark:text-zinc-50 dark:hover:bg-white/10",
   danger:
     "border-red-600 bg-red-600 text-white hover:bg-red-700 active:bg-red-800 dark:border-red-500 dark:bg-red-500 dark:hover:bg-red-600",
   ghost:

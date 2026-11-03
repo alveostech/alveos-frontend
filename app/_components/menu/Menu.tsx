@@ -117,7 +117,7 @@ export const Menu = ({ id, items, trigger, align = "start" }: MenuProps) => {
           role="menu"
           aria-labelledby={id}
           onKeyDown={handleKeyDown}
-          className={`absolute top-full z-30 mt-1 min-w-44 rounded-lg border border-black/8 bg-white p-1 shadow-lg dark:border-white/[.145] dark:bg-zinc-950 ${
+          className={`absolute top-full z-30 mt-1 min-w-44 rounded-lg border border-black/8 bg-white p-1 shadow-lg dark:border-line dark:bg-surface ${
             align === "end" ? "right-0" : "left-0"
           }`}
         >
