@@ -1,19 +1,4 @@
-import { useId, type ReactNode } from "react"
-import { ActionRow } from "@/app/_components/action-row/ActionRow"
-
-export type AssistantHeroChip = {
-  key: string
-  /** A 14px lucide icon, or a dot. */
-  icon: ReactNode
-  label: string
-  /** Where the chip floats in the panel, as Tailwind classes, e.g. "top-[18px] left-3.5". */
-  positionClass: string
-}
-
-type AssistantHeroProps = {
-  /** What the assistant has been doing, floating around the honeycomb. */
-  chips: AssistantHeroChip[]
-}
+import { useId } from "react"
 
 const HEX_RADIUS = 22
 // the distance between the centres of two neighbouring cells
@@ -32,8 +17,8 @@ const OUTER_CELLS = [0, 60, 120, 180, 240, 300].map((deg) => {
   return { cx: HEX_SPACING * Math.cos(rad), cy: HEX_SPACING * Math.sin(rad) }
 })
 
-/** The assistant's glowing honeycomb with dashed orbits and floating status chips. Decorative; dark-only for now. */
-export const AssistantHero = ({ chips }: AssistantHeroProps) => {
+/** The assistant's glowing honeycomb with dashed orbits. Decorative; dark-only for now. */
+export const AssistantHero = () => {
   const gradientId = useId()
 
   return (
@@ -69,13 +54,6 @@ export const AssistantHero = ({ chips }: AssistantHeroProps) => {
           />
         </svg>
       </div>
-      {chips.map((chip) => (
-        <div key={chip.key} className={`absolute ${chip.positionClass}`}>
-          <ActionRow size="sm" leading={chip.icon}>
-            {chip.label}
-          </ActionRow>
-        </div>
-      ))}
     </div>
   )
 }

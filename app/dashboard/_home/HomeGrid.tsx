@@ -1,18 +1,28 @@
 import { AssistantCard } from "./AssistantCard"
 import { FirstRepliesCard } from "./FirstRepliesCard"
+import { NeedsYouCard } from "./NeedsYouCard"
 import { OpenedSolvedCard } from "./OpenedSolvedCard"
 import { OpenIssuesCard } from "./OpenIssuesCard"
 import { RequestSourcesCard } from "./RequestSourcesCard"
 import { WeeklyProposalsCard } from "./WeeklyProposalsCard"
 
-// Three columns on wide screens (assistant | chart | stats), one column below.
+// Three columns on wide screens (chart + sources | needs you + stats | assistant + proposals).
+// One column below, where the wrappers dissolve and the assistant follows "needs you".
+// 139px is what the page keeps around the grid (75px header + 64px main padding), so the assistant ends with the screen.
 export const HomeGrid = () => (
-  <div className="grid grid-cols-1 gap-4 xl:min-h-[840px] xl:grid-cols-[1fr_1.15fr_1fr] xl:grid-rows-[auto_1fr_auto]">
-    <AssistantCard className="xl:col-start-1 xl:row-span-3 xl:row-start-1" />
-    <OpenedSolvedCard className="xl:col-start-2 xl:row-span-2 xl:row-start-1" />
-    <OpenIssuesCard className="xl:col-start-3 xl:row-start-1" />
-    <FirstRepliesCard className="xl:col-start-3 xl:row-start-2" />
-    <RequestSourcesCard className="xl:col-start-2 xl:row-start-3" />
-    <WeeklyProposalsCard className="xl:col-start-3 xl:row-start-3" />
+  <div className="grid grid-cols-1 gap-4 xl:min-h-[840px] xl:grid-cols-[1.15fr_1fr_1fr]">
+    <div className="contents min-w-0 flex-col gap-4 xl:flex">
+      <OpenedSolvedCard className="xl:flex-1" />
+      <RequestSourcesCard />
+    </div>
+    <div className="contents min-w-0 flex-col gap-4 xl:flex">
+      <NeedsYouCard className="order-first" />
+      <OpenIssuesCard />
+      <FirstRepliesCard className="xl:flex-1" />
+    </div>
+    <div className="contents min-w-0 flex-col gap-4 xl:flex">
+      <AssistantCard className="order-first xl:h-[calc(100dvh-139px)] xl:min-h-[520px]" />
+      <WeeklyProposalsCard />
+    </div>
   </div>
 )

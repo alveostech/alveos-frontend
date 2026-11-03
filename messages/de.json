@@ -73,21 +73,17 @@
     },
     "assistant": {
       "title": "Alveos-Assistent",
-      "chips": {
-        "calls": "{count, plural, one {# Anruf gelesen} other {# Anrufe gelesen}}",
-        "emails": "{count, plural, one {# E-Mail gelesen} other {# E-Mails gelesen}}",
-        "articles": "{count, plural, one {# Artikel bekannt} other {# Artikel bekannt}}",
-        "tools": "{count, plural, one {# Tool verbunden} other {# Tools verbunden}}"
-      },
-      "summary": "Seit gestern Abend habe ich <strong>{calls, plural, one {# Anruf} other {# Anrufe}} und {emails, plural, one {# E-Mail} other {# E-Mails}}</strong> gelesen. {needs, plural, one {Eine Sache braucht} other {# Sachen brauchen}} dich vor {time}.",
       "tryAsking": "Frag zum Beispiel",
       "suggestions": {
-        "slaBreach": "Wer steht kurz davor, das SLA zu überschreiten",
-        "errorTrend": "Warum nehmen die E07-Fehler zu",
-        "articleFromIssues": "Schreib einen Artikel aus geschlossenen Tickets"
-      },
-      "reviewAll": "Alles mit Alveos prüfen",
-      "upload": "Datei hochladen"
+        "weekSummary": "Fass diese Woche für mich zusammen",
+        "sameCause": "Welche Tickets haben dieselbe Ursache?",
+        "topQuestions": "Wonach fragen Kunden am häufigsten?"
+      }
+    },
+    "needsYou": {
+      "title": "Braucht dich",
+      "summary": "Seit gestern Abend habe ich <strong>{calls, plural, one {# Anruf} other {# Anrufe}} und {emails, plural, one {# E-Mail} other {# E-Mails}}</strong> gelesen. {needs, plural, one {Eine Sache braucht} other {# Sachen brauchen}} dich vor {time}.",
+      "reviewAll": "Alles mit Alveos prüfen"
     },
     "openedVsSolved": {
       "title": "Eröffnet vs. gelöst",
@@ -138,6 +134,7 @@
   },
   "askBar": {
     "placeholder": "Frag irgendwas oder zieh eine Datei hierher…",
+    "attach": "Datei anhängen",
     "send": "Senden"
   },
   "login": {

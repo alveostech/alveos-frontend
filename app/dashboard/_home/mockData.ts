@@ -30,8 +30,6 @@ export const NOTIFICATIONS: NotificationItem[] = [
 export const ASSISTANT = {
   calls: 1,
   emails: 2,
-  articles: 24,
-  tools: 6,
   needsYou: 3,
   deadline: "10:00",
   actions: [
