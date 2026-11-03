@@ -1,5 +1,5 @@
 import type { FollowersValue } from "@/app/_components/followers-field/FollowersField"
-import type { IssuePriority, PersonRef } from "@/app/_lib/issues/types"
+import type { IssueChecklistEntry, IssuePriority, PersonRef } from "@/app/_lib/issues/types"
 import { hasOptions, type CustomField, type IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
 import type client from "@/sdk/client"
 
@@ -25,6 +25,8 @@ export type IssueDraft = {
   labels: string[]
   /** MOCK: UI only until the API has followers; never sent. */
   followers: FollowersValue
+  /** MOCK: UI only until `createIssue` takes a checklist; never sent. The ids are local to the draft. */
+  checklist: IssueChecklistEntry[]
   /** By field id. */
   fields: Record<number, DraftFieldValue>
 }
@@ -39,6 +41,7 @@ export const emptyDraft = (project: Ref | null): IssueDraft => ({
   projectId: project ? String(project.id) : "",
   labels: [],
   followers: { personIds: [], departmentIds: [] },
+  checklist: [],
   fields: {},
 })
 

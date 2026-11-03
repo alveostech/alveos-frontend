@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
+import { FollowersAvatars } from "@/app/_components/followers-field/FollowersAvatars"
+import type { FollowersValue } from "@/app/_components/followers-field/FollowersPicker"
 import type { FieldVariant } from "@/app/_components/input/FieldChrome"
 import { Input } from "@/app/_components/input/Input"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
@@ -17,6 +19,7 @@ import {
   type IssueFieldValue,
   type PersonRef,
 } from "@/app/_lib/issues/types"
+import { useOrganizationPeople } from "@/app/_lib/issues/use-organization-people"
 import { useProjects } from "@/app/_lib/issues/use-projects"
 
 /** The value of a person `Select` for "nobody". */
@@ -184,6 +187,13 @@ export const LabelsField = ({ id, issue, options, onEdit }: PropertyFieldProps) 
       creatable
     />
   )
+}
+
+/** MOCK: UI only until the API has followers; the pick is gone on a reload, and nobody is notified or shared with. */
+export const FollowersPropertyField = ({ id, issue }: Pick<PropertyFieldProps, "id" | "issue">) => {
+  const people = useOrganizationPeople()
+  const [followers, setFollowers] = useState<FollowersValue>({ personIds: [], departmentIds: [] })
+  return <FollowersAvatars id={id} people={people} department={issue.department} value={followers} onChange={setFollowers} />
 }
 
 // A single select's "nothing picked" choice.

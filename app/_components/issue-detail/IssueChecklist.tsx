@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type FormEvent, type KeyboardEvent } from "react"
+import { useState, type KeyboardEvent } from "react"
 import { Bell, Pencil, Plus } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
@@ -28,9 +28,10 @@ type AddChecklistItemProps = {
 
 /**
  * "Add item", which turns into the item's text, owner and due date: Enter adds
- * it and keeps the form open for the next, Escape closes it.
+ * it and keeps the form open for the next, Escape closes it. Not a `<form>`: it
+ * can sit inside one, like New issue's.
  */
-const AddChecklistItem = ({ id, people, onAdd }: AddChecklistItemProps) => {
+export const AddChecklistItem = ({ id, people, onAdd }: AddChecklistItemProps) => {
   const t = useTranslations("issueDetail.checklist")
   const [adding, setAdding] = useState(false)
   const [text, setText] = useState("")
@@ -48,8 +49,7 @@ const AddChecklistItem = ({ id, people, onAdd }: AddChecklistItemProps) => {
     reset()
   }
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault()
+  const add = () => {
     const trimmed = text.trim()
     if (trimmed) {
       onAdd({ text: trimmed, assignee, due: due || null })
@@ -58,7 +58,11 @@ const AddChecklistItem = ({ id, people, onAdd }: AddChecklistItemProps) => {
   }
 
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") {
+    if (event.key === "Enter") {
+      // Adds the item instead of submitting a surrounding form.
+      event.preventDefault()
+      add()
+    } else if (event.key === "Escape") {
       // Closes the form, not a dialog it may be in.
       event.stopPropagation()
       event.preventDefault()
@@ -75,7 +79,7 @@ const AddChecklistItem = ({ id, people, onAdd }: AddChecklistItemProps) => {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2 py-1">
+    <div className="flex flex-wrap items-center gap-2 py-1">
       <div className="min-w-40 flex-1">
         <Input
           id={`${id}-text`}
@@ -92,15 +96,24 @@ const AddChecklistItem = ({ id, people, onAdd }: AddChecklistItemProps) => {
         <PersonField id={`${id}-owner`} people={people} value={assignee} onChange={setAssignee} noneLabel={t("noOwner")} />
       </div>
       <div className={DUE_CLASSES}>
-        <Input id={`${id}-due`} type="date" size="sm" variant="inline" aria-label={t("due")} value={due} onChange={(event) => setDue(event.target.value)} />
+        <Input
+          id={`${id}-due`}
+          type="date"
+          size="sm"
+          variant="inline"
+          aria-label={t("due")}
+          value={due}
+          onChange={(event) => setDue(event.target.value)}
+          onKeyDown={handleKeyDown}
+        />
       </div>
-      <Button type="submit" size="sm">
+      <Button size="sm" onClick={add}>
         {t("add")}
       </Button>
       <Button variant="ghost" size="sm" onClick={close}>
         {t("cancel")}
       </Button>
-    </form>
+    </div>
   )
 }
 

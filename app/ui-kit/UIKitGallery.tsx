@@ -37,6 +37,7 @@ import { Callout } from "@/app/_components/callout/Callout"
 import { AiBadge } from "@/app/_components/ai-badge/AiBadge"
 import { DashedAddButton } from "@/app/_components/dashed-add-button/DashedAddButton"
 import { FavoriteButton } from "@/app/_components/favorite-button/FavoriteButton"
+import { FollowersAvatars } from "@/app/_components/followers-field/FollowersAvatars"
 import { FollowersField } from "@/app/_components/followers-field/FollowersField"
 import { FileDropZone } from "@/app/_components/file-drop-zone/FileDropZone"
 import { OptionChip } from "@/app/_components/option-chip/OptionChip"
@@ -628,6 +629,20 @@ export const UIKitGallery = () => {
           <SubHeading>Followers field</SubHeading>
           <FollowersField
             id="gallery-followers"
+            department={{ id: 1, name: "Development" }}
+            people={[
+              { id: 1, name: "Marco Rossi", departments: [{ id: 1, name: "Development" }] },
+              { id: 2, name: "Sara Conti", departments: [{ id: 2, name: "Support" }] },
+              { id: 3, name: "Anna Lodi", departments: [{ id: 1, name: "Development" }] },
+              { id: 4, name: "Tom Keller", departments: [{ id: 3, name: "Operations" }] },
+            ]}
+            value={followers}
+            onChange={setFollowers}
+          />
+
+          <SubHeading>Followers avatars</SubHeading>
+          <FollowersAvatars
+            id="gallery-followers-avatars"
             department={{ id: 1, name: "Development" }}
             people={[
               { id: 1, name: "Marco Rossi", departments: [{ id: 1, name: "Development" }] },

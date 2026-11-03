@@ -3,7 +3,7 @@ import { Lock } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar, AvatarStack } from "@/app/_components/avatar/Avatar"
 import type { IssueDetail, IssueEdit, IssueEditOptions, IssueSlaDetail } from "@/app/_lib/issues/types"
-import { AssigneeField, CustomField, DueField, LabelsField, PriorityField, ProjectField, StatusField } from "./IssuePropertyFields"
+import { AssigneeField, CustomField, DueField, FollowersPropertyField, LabelsField, PriorityField, ProjectField, StatusField } from "./IssuePropertyFields"
 
 const MINUTE = 60 * 1000
 
@@ -129,6 +129,7 @@ type IssuePropertiesProps = {
 export const IssueProperties = ({ issue, options, onEdit, now }: IssuePropertiesProps) => {
   const t = useTranslations("issueDetail.properties")
   const tPriority = useTranslations("issuePriority")
+  const tFollowers = useTranslations("followersField")
   const { projectMembers, sharedWith } = issue.visibility
   const fieldProps = { issue, options, onEdit }
 
@@ -161,6 +162,9 @@ export const IssueProperties = ({ issue, options, onEdit, now }: IssueProperties
             <Lock role="img" aria-label={t("fixed")} className="size-3.5 shrink-0" />
             {t("homeDepartment", { department: issue.department.name })}
           </span>
+        </Property>
+        <Property label={tFollowers("label")}>
+          <FollowersPropertyField key={issue.id} id="issue-property-followers" issue={issue} />
         </Property>
         <Property label={t("labels")} htmlFor="issue-property-labels">
           <div className="w-full">
