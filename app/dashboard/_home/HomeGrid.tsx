@@ -21,7 +21,7 @@ export const HomeGrid = () => (
       <FirstRepliesCard className="xl:flex-1" />
     </div>
     <div className="contents min-w-0 flex-col gap-4 xl:flex">
-      <AssistantCard className="order-first xl:h-[calc(100dvh-139px)] xl:min-h-[520px]" />
+      <AssistantCard className="order-first xl:h-[calc(100dvh-139px)] xl:min-h-[620px]" />
       <WeeklyProposalsCard />
     </div>
   </div>
