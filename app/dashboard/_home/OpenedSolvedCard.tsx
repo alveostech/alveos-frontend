@@ -56,34 +56,36 @@ export const OpenedSolvedCard = ({ className }: { className?: string }) => {
         />
       </div>
 
-      <div className="flex gap-2.5">
-        {tiles.map((tile) => (
-          <div key={tile.key} className="flex flex-1 flex-col gap-1 rounded-2xl bg-[#232327] px-3.5 py-3">
-            <span className="text-[22px] font-medium tracking-[-0.02em] text-[#ececec] tabular-nums">
-              {format.number(tile.value)}
-            </span>
-            <span className="text-xs text-[#a1a1aa]">
-              <LegendDot colorClass={tile.dot}>{tile.label}</LegendDot>
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex items-center gap-3 rounded-2xl bg-[#232327] px-3 py-2.5">
-        <IconCircle size="sm">
-          <Sparkle size={15} strokeWidth={1.8} />
-        </IconCircle>
-        <div className="flex min-w-0 flex-1 flex-col text-[13px]">
-          <span id={labelId} className="font-medium text-[#e4e4e7]">{t("autoDraft")}</span>
-          <span id={descriptionId} className="text-xs text-[#a1a1aa]">{t("autoDraftHint")}</span>
+      <div className="flex flex-col gap-3">
+        <div className="flex gap-2.5">
+          {tiles.map((tile) => (
+            <div key={tile.key} className="flex flex-1 flex-col gap-1 rounded-2xl bg-[#232327] px-3.5 py-3">
+              <span className="text-[20px] font-medium tracking-[-0.02em] text-[#ececec] tabular-nums">
+                {format.number(tile.value)}
+              </span>
+              <span className="text-xs text-[#a1a1aa]">
+                <LegendDot colorClass={tile.dot}>{tile.label}</LegendDot>
+              </span>
+            </div>
+          ))}
         </div>
-        <SwitchButton
-          tone="accent"
-          checked={autoDraft}
-          onChange={setAutoDraft}
-          labelledBy={labelId}
-          describedBy={descriptionId}
-        />
+
+        <div className="flex items-center gap-3 rounded-2xl bg-[#232327] px-3 py-2.5">
+          <IconCircle size="sm">
+            <Sparkle size={15} strokeWidth={1.8} />
+          </IconCircle>
+          <div className="flex min-w-0 flex-1 flex-col text-[13px]">
+            <span id={labelId} className="font-medium text-[#e4e4e7]">{t("autoDraft")}</span>
+            <span id={descriptionId} className="text-xs text-[#a1a1aa]">{t("autoDraftHint")}</span>
+          </div>
+          <SwitchButton
+            tone="accent"
+            checked={autoDraft}
+            onChange={setAutoDraft}
+            labelledBy={labelId}
+            describedBy={descriptionId}
+          />
+        </div>
       </div>
     </DashboardCard>
   )

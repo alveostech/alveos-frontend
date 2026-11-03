@@ -50,7 +50,7 @@ export const AssistantCard = ({ className }: { className?: string }) => {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={HONEYCOMB_STYLE} />
 
-      <p className="mt-8 text-[15px] text-[#f4f4f5]">
+      <p className="mt-3 text-[14px] text-[#f4f4f5]">
         {t.rich("greeting", {
           name: HOME_GREETING.name,
           alvy: (chunks: ReactNode) => <strong className="font-bold text-[#E3B400]">{chunks}</strong>,
@@ -58,7 +58,7 @@ export const AssistantCard = ({ className }: { className?: string }) => {
         })}
       </p>
 
-      <p className="text-[36px] leading-[1.1] font-semibold tracking-[-0.02em] text-[#f4f4f5]">
+      <p className="text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-[#f4f4f5]">
         {t.rich("heading", { br: () => <br /> })}
       </p>
 

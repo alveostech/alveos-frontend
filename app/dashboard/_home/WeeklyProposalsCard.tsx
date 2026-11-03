@@ -24,8 +24,8 @@ export const WeeklyProposalsCard = ({ className }: { className?: string }) => {
       icon={<Sparkle size={18} strokeWidth={1.8} />}
       action={<Button variant="outline" size="md" square pill icon={ArrowUpRight} aria-label={tCard("open")} />}
     >
-      <SemiGauge segments={segments} ariaLabel={t("chartLabel", { accepted, edited, rejected })}>
-        <span className="text-[26px] font-medium tracking-[-0.02em] text-[#ececec]">
+      <SemiGauge segments={segments} width={170} ariaLabel={t("chartLabel", { accepted, edited, rejected })}>
+        <span className="text-[22px] font-medium tracking-[-0.02em] text-[#ececec]">
           {t("proposals", { count: accepted + edited + rejected })}
         </span>
         <span className="text-xs text-[#a1a1aa]">{t("fromSources", { count: sources })}</span>

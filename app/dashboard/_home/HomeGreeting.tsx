@@ -5,7 +5,7 @@ export const HomeGreetingTitle = () => {
   const t = useTranslations("home.greeting")
 
   return (
-    <span className="text-[40px] leading-tight font-normal tracking-[-0.03em] text-[#ececec]">
+    <span className="text-[30px] leading-tight font-normal tracking-[-0.02em] text-[#ececec]">
       {t("title", { name: HOME_GREETING.name })}
     </span>
   )

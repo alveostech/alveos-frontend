@@ -33,7 +33,7 @@ export const NeedsYouCard = ({ className }: { className?: string }) => {
         })}
       </div>
 
-      <Button variant="accent" size="lg" pill className="w-full">
+      <Button variant="accent" size="md" pill className="mt-auto w-full">
         {t("reviewAll")}
       </Button>
     </DashboardCard>

@@ -11,6 +11,8 @@ type SemiGaugeProps = {
   segments: SemiGaugeSegment[]
   /** Describes the whole gauge to screen readers. */
   ariaLabel: string
+  /** Drawn width in px; the height follows the arc's proportions. */
+  width?: number
   /** Under the arc, e.g. the total and what it counts. */
   children?: ReactNode
 }
@@ -30,13 +32,13 @@ const pointAt = (deg: number) => {
 }
 
 /** A half ring split by share, left to right, with a summary underneath. */
-export const SemiGauge = ({ segments, ariaLabel, children }: SemiGaugeProps) => {
+export const SemiGauge = ({ segments, ariaLabel, width = WIDTH, children }: SemiGaugeProps) => {
   const total = segments.reduce((sum, segment) => sum + segment.value, 0)
   let start = 180
 
   return (
     <div className="flex flex-col items-center">
-      <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={ariaLabel}>
+      <svg width={width} height={(width * HEIGHT) / WIDTH} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={ariaLabel}>
         {total > 0 &&
           segments.map((segment, i) => {
             const sweep = (segment.value / total) * 180
