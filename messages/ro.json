@@ -84,6 +84,7 @@
       "tryAsking": "Încearcă să întrebi",
       "suggestions": {
         "showThings": "{count, plural, one {Arată-mi acel lucru} few {Arată-mi cele # lucruri} other {Arată-mi cele # de lucruri}}",
+        "recurringProblems": "Ce probleme tot revin?",
         "weekSummary": "Rezumă-mi săptămâna asta"
       }
     },

@@ -84,6 +84,7 @@
       "tryAsking": "Try asking",
       "suggestions": {
         "showThings": "{count, plural, one {Show me that one thing} other {Show me the # things}}",
+        "recurringProblems": "Which problems keep coming back?",
         "weekSummary": "Summarize this week for me"
       }
     },
