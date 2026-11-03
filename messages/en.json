@@ -73,21 +73,17 @@
     },
     "assistant": {
       "title": "Alveos assistant",
-      "chips": {
-        "calls": "{count, plural, one {# call read} other {# calls read}}",
-        "emails": "{count, plural, one {# email read} other {# emails read}}",
-        "articles": "{count, plural, one {# article known} other {# articles known}}",
-        "tools": "{count, plural, one {# tool connected} other {# tools connected}}"
-      },
-      "summary": "Since last night I read <strong>{calls, plural, one {# call} other {# calls}} and {emails, plural, one {# email} other {# emails}}</strong>. {needs, plural, one {One thing needs} other {# things need}} you before {time}.",
       "tryAsking": "Try asking",
       "suggestions": {
-        "slaBreach": "Who is about to breach the SLA",
-        "errorTrend": "Why are E07 errors increasing",
-        "articleFromIssues": "Write an article from closed issues"
-      },
-      "reviewAll": "Review all with Alveos",
-      "upload": "Upload a file"
+        "weekSummary": "Summarize this week for me",
+        "sameCause": "Which issues share the same cause?",
+        "topQuestions": "What are customers asking most?"
+      }
+    },
+    "needsYou": {
+      "title": "Needs you",
+      "summary": "Since last night I read <strong>{calls, plural, one {# call} other {# calls}} and {emails, plural, one {# email} other {# emails}}</strong>. {needs, plural, one {One thing needs} other {# things need}} you before {time}.",
+      "reviewAll": "Review all with Alveos"
     },
     "openedVsSolved": {
       "title": "Opened vs solved",
@@ -138,6 +134,7 @@
   },
   "askBar": {
     "placeholder": "Ask anything or drop a file…",
+    "attach": "Attach a file",
     "send": "Send"
   },
   "login": {

@@ -73,21 +73,17 @@
     },
     "assistant": {
       "title": "Assistente Alveos",
-      "chips": {
-        "calls": "{count, plural, one {# chiamata letta} other {# chiamate lette}}",
-        "emails": "{count, plural, one {# email letta} other {# email lette}}",
-        "articles": "{count, plural, one {# articolo conosciuto} other {# articoli conosciuti}}",
-        "tools": "{count, plural, one {# strumento collegato} other {# strumenti collegati}}"
-      },
-      "summary": "Da ieri sera ho letto <strong>{calls, plural, one {# chiamata} other {# chiamate}} e {emails, plural, one {# email} other {# email}}</strong>. {needs, plural, one {Una cosa ha bisogno} other {# cose hanno bisogno}} di te prima delle {time}.",
       "tryAsking": "Prova a chiedere",
       "suggestions": {
-        "slaBreach": "Chi sta per sforare lo SLA",
-        "errorTrend": "Perché gli errori E07 sono in aumento",
-        "articleFromIssues": "Scrivi un articolo dalle segnalazioni chiuse"
-      },
-      "reviewAll": "Rivedi tutto con Alveos",
-      "upload": "Carica un file"
+        "weekSummary": "Riassumimi questa settimana",
+        "sameCause": "Quali segnalazioni hanno la stessa causa?",
+        "topQuestions": "Cosa chiedono di più i clienti?"
+      }
+    },
+    "needsYou": {
+      "title": "Ha bisogno di te",
+      "summary": "Da ieri sera ho letto <strong>{calls, plural, one {# chiamata} other {# chiamate}} e {emails, plural, one {# email} other {# email}}</strong>. {needs, plural, one {Una cosa ha bisogno} other {# cose hanno bisogno}} di te prima delle {time}.",
+      "reviewAll": "Rivedi tutto con Alveos"
     },
     "openedVsSolved": {
       "title": "Aperte vs risolte",
@@ -138,6 +134,7 @@
   },
   "askBar": {
     "placeholder": "Chiedi qualsiasi cosa o trascina un file…",
+    "attach": "Allega un file",
     "send": "Invia"
   },
   "login": {

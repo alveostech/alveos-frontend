@@ -1,17 +1,18 @@
 "use client"
 
 import { FormEvent, useState } from "react"
-import { ArrowRight, Mic, Sparkle } from "lucide-react"
+import { ArrowUp, Mic, Paperclip, Sparkle } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 
 type AskBarProps = {
   placeholder?: string
   onAsk?: (question: string) => void
+  onAttach?: () => void
 }
 
-/** A pill-shaped prompt for the assistant, with dictation and send. Dark-only for now. */
-export const AskBar = ({ placeholder, onAsk }: AskBarProps) => {
+/** A pill-shaped prompt for the assistant, with attachment, dictation and send. Dark-only for now. */
+export const AskBar = ({ placeholder, onAsk, onAttach }: AskBarProps) => {
   const t = useTranslations("askBar")
   const [question, setQuestion] = useState("")
 
@@ -39,7 +40,21 @@ export const AskBar = ({ placeholder, onAsk }: AskBarProps) => {
         className="min-w-0 flex-1 bg-transparent text-[#e4e4e7] outline-none placeholder:text-[#71717a]"
       />
       <Mic size={17} strokeWidth={1.8} className="shrink-0 text-[#71717a]" aria-hidden />
-      <Button type="submit" variant="ink" size="md" square pill icon={ArrowRight} aria-label={t("send")} />
+      <Button
+        variant="outline"
+        size="md"
+        square
+        pill
+        icon={Paperclip}
+        aria-label={t("attach")}
+        onClick={onAttach}
+        className="shrink-0 border-transparent! text-[#71717a]! hover:text-[#d4d4d8]!"
+      />
+      {question.trim() && (
+        <Button type="submit" variant="accent" size="sm" pill aria-label={t("send")} className="size-7! shrink-0 p-0!">
+          <ArrowUp size={18} aria-hidden />
+        </Button>
+      )}
     </form>
   )
 }

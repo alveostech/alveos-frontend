@@ -73,21 +73,17 @@
     },
     "assistant": {
       "title": "Asistentul Alveos",
-      "chips": {
-        "calls": "{count, plural, one {# apel citit} few {# apeluri citite} other {# de apeluri citite}}",
-        "emails": "{count, plural, one {# e-mail citit} few {# e-mailuri citite} other {# de e-mailuri citite}}",
-        "articles": "{count, plural, one {# articol cunoscut} few {# articole cunoscute} other {# de articole cunoscute}}",
-        "tools": "{count, plural, one {# instrument conectat} few {# instrumente conectate} other {# de instrumente conectate}}"
-      },
-      "summary": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. {needs, plural, one {Un lucru are nevoie} few {# lucruri au nevoie} other {# de lucruri au nevoie}} de tine înainte de {time}.",
       "tryAsking": "Încearcă să întrebi",
       "suggestions": {
-        "slaBreach": "Cine e pe cale să depășească SLA-ul",
-        "errorTrend": "De ce cresc erorile E07",
-        "articleFromIssues": "Scrie un articol din tichetele închise"
-      },
-      "reviewAll": "Revizuiește tot cu Alveos",
-      "upload": "Încarcă un fișier"
+        "weekSummary": "Rezumă-mi săptămâna asta",
+        "sameCause": "Care tichete au aceeași cauză?",
+        "topQuestions": "Ce întreabă clienții cel mai des?"
+      }
+    },
+    "needsYou": {
+      "title": "Are nevoie de tine",
+      "summary": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. {needs, plural, one {Un lucru are nevoie} few {# lucruri au nevoie} other {# de lucruri au nevoie}} de tine înainte de {time}.",
+      "reviewAll": "Revizuiește tot cu Alveos"
     },
     "openedVsSolved": {
       "title": "Deschise vs rezolvate",
@@ -138,6 +134,7 @@
   },
   "askBar": {
     "placeholder": "Întreabă orice sau trage un fișier aici…",
+    "attach": "Atașează un fișier",
     "send": "Trimite"
   },
   "login": {
