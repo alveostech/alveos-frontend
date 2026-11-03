@@ -24,6 +24,7 @@ export const NeedsYouCard = ({ className }: { className?: string }) => {
           return (
             <ActionRow
               key={action.id}
+              href={action.href}
               leading={<Icon size={17} strokeWidth={1.8} />}
               trailing={<HomeTagLabel tag={action.tag} />}
             >

@@ -56,7 +56,9 @@
   "home": {
     "searchPlaceholder": "Cerca o chiedi",
     "greeting": {
-      "title": "Buongiorno, {name}",
+      "morning": "Buongiorno, {name}",
+      "afternoon": "Buon pomeriggio, {name}",
+      "evening": "Buonasera, {name}",
       "subtitle": "{date} · {team}",
       "calendar": "Calendario"
     },
@@ -76,11 +78,8 @@
       "greeting": "Ciao {name} 👋 Sono <alvy>Alvy</alvy><muted>, l'assistente di Alveos.</muted>",
       "heading": "Come posso aiutarti<br></br>oggi?",
       "context": "Da ieri sera ho letto <strong>{calls, plural, one {# chiamata} other {# chiamate}} e {emails, plural, one {# email} other {# email}}</strong>. {needs, plural, one {Una cosa ha bisogno} other {# cose hanno bisogno}} di te prima delle {time}.",
-      "stats": {
-        "calls": "{count, plural, one {# chiamata} other {# chiamate}}",
-        "emails": "{count, plural, one {# email} other {# email}}",
-        "needsYou": "{count, plural, one {# ha bisogno di te} other {# hanno bisogno di te}}"
-      },
+      "autoDraft": "Prepara le risposte in automatico",
+      "autoDraftHint": "Alveos scrive, tu invii",
       "tryAsking": "Prova a chiedere",
       "suggestions": {
         "showThings": "{count, plural, one {Mostrami quella cosa} other {Mostrami le # cose}}",
@@ -100,8 +99,8 @@
       "opened": "Aperte",
       "solved": "Risolte",
       "chartLabel": "Segnalazioni aperte e risolte al giorno negli ultimi {days} giorni: {opened} aperte, {solved} risolte",
-      "autoDraft": "Prepara le risposte in automatico",
-      "autoDraftHint": "Alveos scrive, tu invii"
+      "backlogDelta": "+{count}",
+      "backlogGrew": "L'arretrato è cresciuto in {days} giorni"
     },
     "openIssues": {
       "title": "Segnalazioni aperte",
@@ -112,7 +111,7 @@
     },
     "firstReplies": {
       "title": "Prime risposte nei tempi",
-      "repliesThisWeek": "{count, plural, one {# risposta} other {# risposte}} questa settimana",
+      "onTimeThisWeek": "<figure>{onTime} su {total}</figure> nei tempi questa settimana",
       "onTime": "{onTime} su {total} nei tempi",
       "atRisk": "A rischio ora",
       "draftReady": "bozza pronta"
@@ -125,7 +124,7 @@
         "calls": "Chiamate"
       },
       "uploadedRecordings": "registrazioni caricate",
-      "thisWeek": "questa settimana",
+      "thisWeek": "Questa settimana",
       "live": "Attivo",
       "manual": "Manuale"
     },

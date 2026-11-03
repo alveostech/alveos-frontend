@@ -19,7 +19,7 @@ type DashboardPageProps = {
   headerBottom?: ReactNode
   /**
    * Draws the rule under the header. Off where the content sits right on the page ground, e.g. the home's cards:
-   * the content then starts closer to the header, since there is no rule to keep clear of.
+   * the content then starts closer to the header, since there is no rule to keep clear of, and on the title's left edge.
    */
   headerDivider?: boolean
   /** Fixes the page to the viewport's height, so the content scrolls inside itself (e.g. a board's columns) instead of the page. */
@@ -70,7 +70,7 @@ export const DashboardPage = ({
       </header>
 
       {/* A flex column, so content that asks for `flex-1` fills the page height. */}
-      <main className={`flex flex-1 flex-col ${headerDivider ? "p-8" : "px-8 pt-3 pb-8"} ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
+      <main className={`flex flex-1 flex-col ${headerDivider ? "p-8" : "px-6 pt-3 pb-8"} ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
     </div>
   )
 }

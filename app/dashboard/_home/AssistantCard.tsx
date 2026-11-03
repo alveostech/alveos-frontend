@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react"
-import { CircleAlert, Mail, Maximize2, Phone } from "lucide-react"
+import { Maximize2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AskBar } from "@/app/_components/ask-bar/AskBar"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
 import { LogoMark } from "@/app/_components/logo/Logo"
-import { StatPill } from "@/app/_components/stat-pill/StatPill"
+import { AutoDraftToggle } from "./AutoDraftToggle"
 import { ASSISTANT, HOME_GREETING } from "./mockData"
 
 // A tile of the pointy-top hex grid (radius 22): one full cell plus the sides of the offset row below it.
@@ -63,24 +63,18 @@ export const AssistantCard = ({ className }: { className?: string }) => {
       </p>
 
       {hasNews && (
-        <>
-          <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[#a1a1aa]">
-            {t.rich("context", {
-              calls: ASSISTANT.calls,
-              emails: ASSISTANT.emails,
-              needs: ASSISTANT.needsYou,
-              time: ASSISTANT.deadline,
-              strong: (chunks: ReactNode) => <strong className="font-semibold text-[#f4f4f5]">{chunks}</strong>,
-            })}
-          </p>
-
-          <div className="flex flex-wrap gap-1.5">
-            <StatPill icon={Phone}>{t("stats.calls", { count: ASSISTANT.calls })}</StatPill>
-            <StatPill icon={Mail}>{t("stats.emails", { count: ASSISTANT.emails })}</StatPill>
-            <StatPill icon={CircleAlert}>{t("stats.needsYou", { count: ASSISTANT.needsYou })}</StatPill>
-          </div>
-        </>
+        <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[#a1a1aa]">
+          {t.rich("context", {
+            calls: ASSISTANT.calls,
+            emails: ASSISTANT.emails,
+            needs: ASSISTANT.needsYou,
+            time: ASSISTANT.deadline,
+            strong: (chunks: ReactNode) => <strong className="font-semibold text-[#f4f4f5]">{chunks}</strong>,
+          })}
+        </p>
       )}
+
+      <AutoDraftToggle initialChecked={ASSISTANT.autoDraft} />
 
       <div className="mt-auto flex flex-col gap-3 pt-3">
         <div className="flex flex-col items-start gap-2">

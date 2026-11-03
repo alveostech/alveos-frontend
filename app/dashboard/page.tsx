@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
-import { HomeGreetingSubtitle, HomeGreetingTitle } from "./_home/HomeGreeting"
+import { HomeGreetingSubtitle } from "./_home/HomeGreeting"
+import { HomeGreetingTitle } from "./_home/HomeGreetingTitle"
 import { HomeGrid } from "./_home/HomeGrid"
 import { HomeHeaderActions } from "./_home/HomeHeaderActions"
 
