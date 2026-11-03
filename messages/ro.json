@@ -31,13 +31,34 @@
   "organizationSwitcher": {
     "noOrganization": "Nicio organizație"
   },
+  "notifications": {
+    "trigger": "{count, plural, =0 {Notificări} one {Notificări, # necitită} few {Notificări, # necitite} other {Notificări, # necitite}}",
+    "title": "Notificări",
+    "filterLabel": "Filtrează notificările",
+    "tabs": {
+      "unread": "Necitite",
+      "all": "Toate"
+    },
+    "unreadDot": "Necitită",
+    "markAllRead": "Marchează toate ca citite",
+    "emptyUnread": "Nicio notificare necitită.",
+    "emptyAll": "Încă nicio notificare.",
+    "emailed": "{time}, trimisă și pe email",
+    "items": {
+      "mention": "<b>{actor}</b> te-a menționat la {title}: „{quote}”",
+      "aiProcessed": "<b>{title}</b> a fost procesat: {count, plural, one {# modificare așteaptă} few {# modificări așteaptă} other {# de modificări așteaptă}} revizuirea ta.",
+      "overdue": "<b>Promisiune depășită:</b> {title}, termen {relative}.",
+      "shared": "<b>{actor}</b> a partajat {title} cu tine.",
+      "assigned": "<b>{actor}</b> ți-a atribuit {title}.",
+      "followedChange": "<b>{actor}</b> a actualizat {title}, pe care îl urmărești."
+    }
+  },
   "home": {
     "searchPlaceholder": "Caută sau întreabă",
     "greeting": {
       "title": "Bună dimineața, {name}",
       "subtitle": "{date} · {team}",
-      "calendar": "Calendar",
-      "notifications": "{count, plural, =0 {Notificări} one {Notificări, # necitită} few {Notificări, # necitite} other {Notificări, # necitite}}"
+      "calendar": "Calendar"
     },
     "card": {
       "expand": "Extinde",
