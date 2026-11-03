@@ -1,58 +1,87 @@
-"use client"
-
-import { useId, useState } from "react"
-import { Maximize2, PieChart, Sparkle } from "lucide-react"
+import { ChartColumn, Maximize2 } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
 import { DivergingBarChart } from "@/app/_components/diverging-bar-chart/DivergingBarChart"
-import { IconCircle } from "@/app/_components/icon-circle/IconCircle"
-import { SwitchButton } from "@/app/_components/input/Switch"
 import { LegendDot } from "@/app/_components/legend-dot/LegendDot"
-import { OPENED_VS_SOLVED } from "./mockData"
+import { StatusTag } from "@/app/_components/status-tag/StatusTag"
+import { HOME_GREETING, OPENED_VS_SOLVED } from "./mockData"
 
-const OPENED_DOT = "bg-[#f6e04a]"
-const SOLVED_DOT = "bg-[#4b4b52]"
+// Solving is the good news, so it takes the brand yellow; what comes in stays neutral.
+const SOLVED_DOT = "bg-[#f6e04a]"
+const OPENED_DOT = "bg-[#8a8a93]"
+
+const DAY_MS = 24 * 60 * 60 * 1000
+const LABEL_EVERY_DAYS = 7
+
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
 
 export const OpenedSolvedCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.openedVsSolved")
   const tCard = useTranslations("home.card")
   const format = useFormatter()
-  const [autoDraft, setAutoDraft] = useState(OPENED_VS_SOLVED.autoDraft)
-  const labelId = useId()
-  const descriptionId = useId()
+  const { days, opened, solved } = OPENED_VS_SOLVED
+  const openedTotal = sum(opened)
+  const solvedTotal = sum(solved)
+  const backlogGrowth = openedTotal - solvedTotal
 
   const tiles = [
-    { key: "opened", value: OPENED_VS_SOLVED.openedTotal, label: t("opened"), dot: OPENED_DOT },
-    { key: "solved", value: OPENED_VS_SOLVED.solvedTotal, label: t("solved"), dot: SOLVED_DOT },
+    { key: "solved", value: solvedTotal, label: t("solved"), dot: SOLVED_DOT },
+    { key: "opened", value: openedTotal, label: t("opened"), dot: OPENED_DOT },
   ]
+
+  const dayLabel = (index: number) =>
+    format.dateTime(new Date(new Date(HOME_GREETING.date).getTime() - (days - 1 - index) * DAY_MS), {
+      day: "numeric",
+      month: "short",
+    })
+
+  // Counted back from the last day, so the axis always ends on it, in even steps.
+  const labels = Array.from({ length: Math.ceil(days / LABEL_EVERY_DAYS) }, (_, i) => {
+    const index = days - 1 - i * LABEL_EVERY_DAYS
+    return { index, label: dayLabel(index) }
+  })
+
+  const details = solved.map((value, index) => (
+    <div key={index} className="flex flex-col gap-1">
+      <span className="font-medium">{dayLabel(index)}</span>
+      <span className="flex justify-between gap-4 text-[#a1a1aa]">
+        <LegendDot colorClass={SOLVED_DOT}>{t("solved")}</LegendDot>
+        <span className="text-[#e4e4e7] tabular-nums">{format.number(value)}</span>
+      </span>
+      <span className="flex justify-between gap-4 text-[#a1a1aa]">
+        <LegendDot colorClass={OPENED_DOT}>{t("opened")}</LegendDot>
+        <span className="text-[#e4e4e7] tabular-nums">{format.number(opened[index])}</span>
+      </span>
+    </div>
+  ))
 
   return (
     <DashboardCard
       className={className}
       title={t("title")}
-      icon={<PieChart size={18} strokeWidth={1.8} />}
-      action={<Button variant="outline" size="md" square pill icon={Maximize2} aria-label={tCard("expand")} />}
+      icon={<ChartColumn size={18} strokeWidth={1.8} />}
+      action={
+        <div className="flex items-center gap-2.5 text-xs font-normal text-[#a1a1aa]">
+          <span>{t("period", { days })}</span>
+          <Button variant="outline" size="md" square pill icon={Maximize2} aria-label={tCard("expand")} />
+        </div>
+      }
     >
-      <div className="flex items-center justify-between gap-3 text-xs text-[#a1a1aa]">
-        <span>{t("period", { days: OPENED_VS_SOLVED.days })}</span>
-        <span className="flex gap-3">
-          <LegendDot colorClass={OPENED_DOT}>{t("legendOpened")}</LegendDot>
-          <LegendDot colorClass={SOLVED_DOT}>{t("legendSolved")}</LegendDot>
-        </span>
-      </div>
+      <span className="flex gap-3 text-xs text-[#a1a1aa]">
+        <LegendDot colorClass={SOLVED_DOT}>{t("legendSolved")}</LegendDot>
+        <LegendDot colorClass={OPENED_DOT}>{t("legendOpened")}</LegendDot>
+      </span>
 
       <div className="min-h-32 flex-1">
         <DivergingBarChart
-          up={OPENED_VS_SOLVED.opened}
-          down={OPENED_VS_SOLVED.solved}
+          up={solved}
+          down={opened}
           upClass="stroke-[#f6e04a]"
-          downClass="stroke-[#4b4b52]"
-          ariaLabel={t("chartLabel", {
-            days: OPENED_VS_SOLVED.days,
-            opened: OPENED_VS_SOLVED.openedTotal,
-            solved: OPENED_VS_SOLVED.solvedTotal,
-          })}
+          downClass="stroke-[#8a8a93]"
+          labels={labels}
+          details={details}
+          ariaLabel={t("chartLabel", { days, opened: openedTotal, solved: solvedTotal })}
         />
       </div>
 
@@ -70,22 +99,13 @@ export const OpenedSolvedCard = ({ className }: { className?: string }) => {
           ))}
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl bg-[#232327] px-3 py-2.5">
-          <IconCircle size="sm">
-            <Sparkle size={15} strokeWidth={1.8} />
-          </IconCircle>
-          <div className="flex min-w-0 flex-1 flex-col text-[13px]">
-            <span id={labelId} className="font-medium text-[#e4e4e7]">{t("autoDraft")}</span>
-            <span id={descriptionId} className="text-xs text-[#a1a1aa]">{t("autoDraftHint")}</span>
+        {backlogGrowth > 0 && (
+          <div className="flex items-center gap-2 text-[13px] text-[#d4d4d8]">
+            {/* A growing backlog is bad news: a warning tag, not the brand yellow */}
+            <StatusTag tone="warning">{t("backlogDelta", { count: backlogGrowth })}</StatusTag>
+            <span>{t("backlogGrew", { days })}</span>
           </div>
-          <SwitchButton
-            tone="accent"
-            checked={autoDraft}
-            onChange={setAutoDraft}
-            labelledBy={labelId}
-            describedBy={descriptionId}
-          />
-        </div>
+        )}
       </div>
     </DashboardCard>
   )

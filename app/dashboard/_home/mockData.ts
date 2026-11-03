@@ -32,20 +32,18 @@ export const ASSISTANT = {
   emails: 2,
   needsYou: 3,
   deadline: "10:00",
+  autoDraft: true,
   actions: [
-    { id: "a1", icon: "changes", label: "6 changes from Bar Centrale's call", tag: { kind: "review" } },
-    { id: "a2", icon: "draft", label: "Reply drafted · grinder noise", tag: { kind: "dueIn", minutes: 25 } },
-    { id: "a3", icon: "overdue", label: "Spare-part date is overdue", tag: { kind: "send" } },
-  ] satisfies { id: string, icon: HomeActionIcon, label: string, tag: HomeTag }[],
+    { id: "a1", icon: "changes", label: "6 changes · Bar Centrale", tag: { kind: "review" }, href: "/dashboard/issues/my-work" },
+    { id: "a2", icon: "draft", label: "Reply drafted · grinder noise", tag: { kind: "dueIn", minutes: 25 }, href: "/dashboard/issues/my-work" },
+    { id: "a3", icon: "overdue", label: "Spare-part date is overdue", tag: { kind: "send" }, href: "/dashboard/issues/my-work" },
+  ] satisfies { id: string, icon: HomeActionIcon, label: string, tag: HomeTag, href: string }[],
 }
 
 export const OPENED_VS_SOLVED = {
   days: 30,
-  opened: [12, 7, 18, 9, 5, 10, 8, 10, 9, 5, 18, 7, 30, 5, 10, 18, 42, 7, 30, 53, 18, 5, 7, 30, 18, 42, 65, 30, 18, 53],
-  solved: [26, 20, 32, 26, 13, 20, 13, 26, 26, 32, 38, 45, 45, 38, 32, 38, 51, 45, 51, 51, 51, 38, 38, 45, 45, 51, 58, 51, 51, 58],
-  openedTotal: 187,
-  solvedTotal: 164,
-  autoDraft: true,
+  opened: [4, 3, 7, 5, 2, 6, 4, 5, 6, 3, 8, 4, 9, 3, 5, 7, 11, 4, 8, 12, 6, 3, 4, 9, 6, 10, 14, 8, 5, 6],
+  solved: [3, 4, 5, 4, 2, 5, 3, 4, 5, 3, 6, 5, 7, 3, 5, 6, 8, 5, 6, 9, 6, 3, 4, 7, 6, 8, 10, 7, 5, 10],
 }
 
 export const OPEN_ISSUES = {

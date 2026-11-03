@@ -56,7 +56,9 @@
   "home": {
     "searchPlaceholder": "Caută sau întreabă",
     "greeting": {
-      "title": "Bună dimineața, {name}",
+      "morning": "Bună dimineața, {name}",
+      "afternoon": "Bună ziua, {name}",
+      "evening": "Bună seara, {name}",
       "subtitle": "{date} · {team}",
       "calendar": "Calendar"
     },
@@ -76,11 +78,8 @@
       "greeting": "Salut, {name} 👋 Sunt <alvy>Alvy</alvy><muted>, asistentul Alveos.</muted>",
       "heading": "Cum te pot ajuta<br></br>astăzi?",
       "context": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. {needs, plural, one {Un lucru are nevoie} few {# lucruri au nevoie} other {# de lucruri au nevoie}} de tine înainte de {time}.",
-      "stats": {
-        "calls": "{count, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
-        "emails": "{count, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}",
-        "needsYou": "{count, plural, one {# are nevoie de tine} other {# au nevoie de tine}}"
-      },
+      "autoDraft": "Pregătește răspunsurile automat",
+      "autoDraftHint": "Alveos scrie, tu trimiți",
       "tryAsking": "Încearcă să întrebi",
       "suggestions": {
         "showThings": "{count, plural, one {Arată-mi acel lucru} few {Arată-mi cele # lucruri} other {Arată-mi cele # de lucruri}}",
@@ -100,8 +99,8 @@
       "opened": "Deschise",
       "solved": "Rezolvate",
       "chartLabel": "Tichete deschise și rezolvate pe zi în ultimele {days} zile: {opened} deschise, {solved} rezolvate",
-      "autoDraft": "Pregătește răspunsurile automat",
-      "autoDraftHint": "Alveos scrie, tu trimiți"
+      "backlogDelta": "+{count}",
+      "backlogGrew": "Restanțele au crescut în {days, plural, one {# zi} few {# zile} other {# de zile}}"
     },
     "openIssues": {
       "title": "Tichete deschise",
@@ -112,7 +111,7 @@
     },
     "firstReplies": {
       "title": "Primele răspunsuri la timp",
-      "repliesThisWeek": "{count, plural, one {# răspuns} few {# răspunsuri} other {# de răspunsuri}} săptămâna aceasta",
+      "onTimeThisWeek": "<figure>{onTime} din {total}</figure> la timp săptămâna aceasta",
       "onTime": "{onTime} din {total} la timp",
       "atRisk": "În pericol acum",
       "draftReady": "ciornă gata"
@@ -125,7 +124,7 @@
         "calls": "Apeluri"
       },
       "uploadedRecordings": "înregistrări încărcate",
-      "thisWeek": "săptămâna aceasta",
+      "thisWeek": "Săptămâna aceasta",
       "live": "Activ",
       "manual": "Manual"
     },

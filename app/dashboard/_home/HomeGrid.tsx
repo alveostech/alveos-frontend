@@ -11,7 +11,7 @@ import { WeeklyProposalsCard } from "./WeeklyProposalsCard"
 //   opened vs solved | sources       | assistant         <- ticket volume
 //   opened vs solved | open issues   | weekly proposals  <- (volume) | what Alveos did
 // The middle row takes the slack, so the chart grows instead of leaving holes.
-// The assistant is capped at the viewport minus what sits above the grid (92px: header + main top padding)
+// The assistant is capped at the viewport minus what sits above the grid (86px: header + main top padding)
 // and a 16px bottom gap, so it is always whole on the first screen.
 // One column below, in source order (the assistant follows "needs you").
 const GRID_AREAS =
@@ -20,7 +20,7 @@ const GRID_AREAS =
 export const HomeGrid = () => (
   <div className={`grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr_360px] ${GRID_AREAS}`}>
     <NeedsYouCard className="xl:[grid-area:needs]" />
-    <AssistantCard className="xl:max-h-[calc(100dvh-108px)] xl:[grid-area:assist]" />
+    <AssistantCard className="xl:max-h-[calc(100dvh-102px)] xl:[grid-area:assist]" />
     <FirstRepliesCard className="xl:[grid-area:first]" />
     <OpenedSolvedCard className="xl:[grid-area:opened]" />
     {/* Keeps its own height: it holds one figure, so stretching it to its row-mate only adds a hole */}

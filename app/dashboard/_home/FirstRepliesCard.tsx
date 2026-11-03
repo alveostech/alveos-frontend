@@ -1,5 +1,6 @@
+import type { ReactNode } from "react"
 import { ArrowUpRight, Clock } from "lucide-react"
-import { useFormatter, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { ActionRow } from "@/app/_components/action-row/ActionRow"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
@@ -10,7 +11,6 @@ import { FIRST_REPLIES } from "./mockData"
 export const FirstRepliesCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.firstReplies")
   const tCard = useTranslations("home.card")
-  const format = useFormatter()
 
   return (
     <DashboardCard
@@ -19,16 +19,25 @@ export const FirstRepliesCard = ({ className }: { className?: string }) => {
       icon={<Clock size={18} strokeWidth={1.8} />}
       action={<Button variant="outline" size="md" square pill icon={ArrowUpRight} aria-label={tCard("open")} />}
     >
-      <div className="flex items-center justify-between text-xs text-[#a1a1aa]">
-        <span>{format.number(0)}</span>
-        <span>{t("repliesThisWeek", { count: FIRST_REPLIES.total })}</span>
-      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-[13px] text-[#a1a1aa]">
+          {t.rich("onTimeThisWeek", {
+            onTime: FIRST_REPLIES.onTime,
+            total: FIRST_REPLIES.total,
+            figure: (chunks: ReactNode) => (
+              <span className="mr-1 text-[28px] leading-none font-medium tracking-[-0.02em] text-[#ececec] tabular-nums">
+                {chunks}
+              </span>
+            ),
+          })}
+        </p>
 
-      <ProgressMeter
-        value={FIRST_REPLIES.onTime}
-        max={FIRST_REPLIES.total}
-        label={t("onTime", { onTime: FIRST_REPLIES.onTime, total: FIRST_REPLIES.total })}
-      />
+        <ProgressMeter
+          value={FIRST_REPLIES.onTime}
+          max={FIRST_REPLIES.total}
+          label={t("onTime", { onTime: FIRST_REPLIES.onTime, total: FIRST_REPLIES.total })}
+        />
+      </div>
 
       <span className="text-xs text-[#a1a1aa]">{t("atRisk")}</span>
 

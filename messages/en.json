@@ -56,7 +56,9 @@
   "home": {
     "searchPlaceholder": "Search or ask",
     "greeting": {
-      "title": "Good morning, {name}",
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}",
       "subtitle": "{date} · {team}",
       "calendar": "Calendar"
     },
@@ -76,11 +78,8 @@
       "greeting": "Hi {name} 👋 I'm <alvy>Alvy</alvy><muted>, the Alveos assistant.</muted>",
       "heading": "How can I help<br></br>you today?",
       "context": "Since last night I read <strong>{calls, plural, one {# call} other {# calls}} and {emails, plural, one {# email} other {# emails}}</strong>. {needs, plural, one {One thing needs} other {# things need}} you before {time}.",
-      "stats": {
-        "calls": "{count, plural, one {# call} other {# calls}}",
-        "emails": "{count, plural, one {# email} other {# emails}}",
-        "needsYou": "{count, plural, one {# needs you} other {# need you}}"
-      },
+      "autoDraft": "Draft replies automatically",
+      "autoDraftHint": "Alveos writes, you send",
       "tryAsking": "Try asking",
       "suggestions": {
         "showThings": "{count, plural, one {Show me that one thing} other {Show me the # things}}",
@@ -100,8 +99,8 @@
       "opened": "Opened",
       "solved": "Solved",
       "chartLabel": "Issues opened and solved per day over the last {days} days: {opened} opened, {solved} solved",
-      "autoDraft": "Draft replies automatically",
-      "autoDraftHint": "Alveos writes, you send"
+      "backlogDelta": "+{count}",
+      "backlogGrew": "The backlog grew over {days} days"
     },
     "openIssues": {
       "title": "Open issues",
@@ -112,7 +111,7 @@
     },
     "firstReplies": {
       "title": "First replies on time",
-      "repliesThisWeek": "{count, plural, one {# reply} other {# replies}} this week",
+      "onTimeThisWeek": "<figure>{onTime} of {total}</figure> on time this week",
       "onTime": "{onTime} of {total} on time",
       "atRisk": "At risk now",
       "draftReady": "draft ready"
@@ -125,7 +124,7 @@
         "calls": "Calls"
       },
       "uploadedRecordings": "uploaded recordings",
-      "thisWeek": "this week",
+      "thisWeek": "This week",
       "live": "Live",
       "manual": "Manual"
     },

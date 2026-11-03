@@ -56,7 +56,9 @@
   "home": {
     "searchPlaceholder": "Suchen oder fragen",
     "greeting": {
-      "title": "Guten Morgen, {name}",
+      "morning": "Guten Morgen, {name}",
+      "afternoon": "Guten Tag, {name}",
+      "evening": "Guten Abend, {name}",
       "subtitle": "{date} · {team}",
       "calendar": "Kalender"
     },
@@ -76,11 +78,8 @@
       "greeting": "Hi {name} 👋 Ich bin <alvy>Alvy</alvy><muted>, der Alveos-Assistent.</muted>",
       "heading": "Wie kann ich dir<br></br>heute helfen?",
       "context": "Seit gestern Abend habe ich <strong>{calls, plural, one {# Anruf} other {# Anrufe}} und {emails, plural, one {# E-Mail} other {# E-Mails}}</strong> gelesen. {needs, plural, one {Eine Sache braucht} other {# Sachen brauchen}} dich vor {time}.",
-      "stats": {
-        "calls": "{count, plural, one {# Anruf} other {# Anrufe}}",
-        "emails": "{count, plural, one {# E-Mail} other {# E-Mails}}",
-        "needsYou": "{count, plural, one {# braucht dich} other {# brauchen dich}}"
-      },
+      "autoDraft": "Antworten automatisch entwerfen",
+      "autoDraftHint": "Alveos schreibt, du sendest",
       "tryAsking": "Frag zum Beispiel",
       "suggestions": {
         "showThings": "{count, plural, one {Zeig mir die eine Sache} other {Zeig mir die # Sachen}}",
@@ -100,8 +99,8 @@
       "opened": "Eröffnet",
       "solved": "Gelöst",
       "chartLabel": "Eröffnete und gelöste Tickets pro Tag in den letzten {days} Tagen: {opened} eröffnet, {solved} gelöst",
-      "autoDraft": "Antworten automatisch entwerfen",
-      "autoDraftHint": "Alveos schreibt, du sendest"
+      "backlogDelta": "+{count}",
+      "backlogGrew": "Der Rückstand ist in {days} Tagen gewachsen"
     },
     "openIssues": {
       "title": "Offene Tickets",
@@ -112,7 +111,7 @@
     },
     "firstReplies": {
       "title": "Erste Antworten pünktlich",
-      "repliesThisWeek": "{count, plural, one {# Antwort} other {# Antworten}} diese Woche",
+      "onTimeThisWeek": "<figure>{onTime} von {total}</figure> pünktlich diese Woche",
       "onTime": "{onTime} von {total} pünktlich",
       "atRisk": "Jetzt gefährdet",
       "draftReady": "Entwurf bereit"
@@ -125,7 +124,7 @@
         "calls": "Anrufe"
       },
       "uploadedRecordings": "hochgeladene Aufnahmen",
-      "thisWeek": "diese Woche",
+      "thisWeek": "Diese Woche",
       "live": "Live",
       "manual": "Manuell"
     },

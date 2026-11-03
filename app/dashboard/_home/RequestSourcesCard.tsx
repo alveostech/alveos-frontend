@@ -25,6 +25,8 @@ export const RequestSourcesCard = ({ className }: { className?: string }) => {
       icon={<Users size={18} strokeWidth={1.8} />}
       action={<Button variant="outline" size="md" square pill icon={History} aria-label={tCard("history")} />}
     >
+      <span className="text-xs text-[#a1a1aa]">{t("thisWeek")}</span>
+
       <div className="-mt-2 flex flex-col">
         {REQUEST_SOURCES.map((source) => {
           const Icon = CHANNEL_ICONS[source.channel]
@@ -35,9 +37,8 @@ export const RequestSourcesCard = ({ className }: { className?: string }) => {
               name={t(`channels.${source.channel}`)}
               detail={source.detail ?? t("uploadedRecordings")}
               count={format.number(source.count)}
-              period={t("thisWeek")}
               status={
-                <LegendDot colorClass={source.live ? "bg-[#22c55e]" : "bg-[#f6e04a]"}>
+                <LegendDot colorClass={source.live ? "bg-[#22c55e]" : "bg-[#a1a1aa]"}>
                   {source.live ? t("live") : t("manual")}
                 </LegendDot>
               }
