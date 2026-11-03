@@ -19,11 +19,11 @@ export type PageTabItem = {
    * The pill variant shows a blue shield instead, with the text as its tooltip and accessible name.
    */
   badge?: string
-  /** Before the label; pill variant only. */
+  /** Before the label; pill and browser variants only. */
   icon?: LucideIcon
   /** Active only on `href` itself — for a tab whose href is the parent of the others (e.g. an overview). */
   exact?: boolean
-  /** Overrides the path match, for tabs told apart by more than their path (e.g. a saved view's query). Underline variant only. */
+  /** Overrides the path match, for tabs told apart by more than their path (e.g. a saved view's query). Underline and browser variants only. */
   active?: boolean
   /** A small control after the label, inside the tab's underline but outside its link — e.g. a `PinButton`. */
   action?: ReactNode
@@ -35,7 +35,7 @@ const COUNT_CLASSES: Record<PageTabCountTone, string> = {
     "rounded-full bg-orange-50 px-1.5 text-[11px] font-medium text-orange-800 tabular-nums dark:bg-orange-500/15 dark:text-orange-300",
 }
 
-type PageTabsVariant = "underline" | "pill"
+type PageTabsVariant = "underline" | "pill" | "browser"
 
 type PageTabsProps = {
   items: PageTabItem[]
@@ -45,7 +45,8 @@ type PageTabsProps = {
   trailing?: ReactNode
   /**
    * `underline` sits under the title (`DashboardPage`'s `headerBottom`); `pill` is an outlined track
-   * with the active tab filled in, h-8 tall to fit next to the title (`titleAside`).
+   * with the active tab filled in, h-8 tall to fit next to the title (`titleAside`); `browser` also
+   * sits in `headerBottom`, its active tab a raised card that opens onto the content below.
    */
   variant?: PageTabsVariant
   className?: string
@@ -61,6 +62,10 @@ export const PageTabs = ({ items, label, trailing, variant = "underline", classN
 
   if (variant === "pill") {
     return <PillTabs items={items} label={label} className={className} />
+  }
+
+  if (variant === "browser") {
+    return <BrowserTabs items={items} label={label} className={className} />
   }
 
   const nav = (
@@ -111,6 +116,52 @@ export const PageTabs = ({ items, label, trailing, variant = "underline", classN
       {nav}
       <div className="ml-auto flex shrink-0 items-center gap-2 pb-1">{trailing}</div>
     </div>
+  )
+}
+
+/**
+ * The browser variant: tabs like a browser's. The active one covers the header's bottom border
+ * with the page's background, so it opens onto the content below.
+ */
+const BrowserTabs = ({ items, label, className }: Pick<PageTabsProps, "items" | "label" | "className">) => {
+  const pathname = usePathname()
+  const format = useFormatter()
+
+  return (
+    <nav aria-label={label} className={`mt-4 -mb-px flex gap-1 overflow-x-auto ${className ?? ""}`}>
+      {items.map((item) => {
+        const active = item.active ?? (pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`)))
+        const Icon = item.icon
+        return (
+          // `group` reveals the action on hover or focus, e.g. an unpinned PinButton.
+          <div
+            key={item.href}
+            className={`group flex h-10 shrink-0 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${item.action ? "pr-2" : ""} ${
+              active
+                ? "border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/[.145] dark:border-t-white dark:bg-black"
+                : "border-transparent hover:bg-black/5 dark:hover:bg-white/5"
+            }`}
+          >
+            <Link
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex h-full items-center gap-2 rounded-t-xl pl-3.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${item.action ? "pr-1.5" : "pr-3.5"} ${
+                active
+                  ? "font-medium text-black dark:text-zinc-50"
+                  : "text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+              }`}
+            >
+              {Icon && <Icon aria-hidden className="size-4 shrink-0" />}
+              {item.label}
+              {item.count !== undefined && (
+                <span className={COUNT_CLASSES[item.countTone ?? "default"]}>{format.number(item.count)}</span>
+              )}
+            </Link>
+            {item.action}
+          </div>
+        )
+      })}
+    </nav>
   )
 }
 

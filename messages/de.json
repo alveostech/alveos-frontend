@@ -152,6 +152,19 @@
       "label": "Meine Arbeit",
       "boardLabel": "Board meiner Arbeit",
       "empty": "Dir ist nichts zugewiesen.",
+      "emptyState": {
+        "title": "Dir ist nichts zugewiesen",
+        "description": "Meine Arbeit zeigt dir zugewiesene Probleme und deine offenen Checklistenpunkte. Wenn dir jemand etwas zuweist, erscheint es hier, nach Fälligkeit gruppiert.",
+        "triageInDepartment": "{count, plural, one {# Anfrage in {department} wartet auf Sichtung.} other {# Anfragen in {department} warten auf Sichtung.}}",
+        "triageInDepartments": "{count, plural, one {# Anfrage wartet in deinen Abteilungen auf Sichtung.} other {# Anfragen warten in deinen Abteilungen auf Sichtung.}}",
+        "triageAbout": "Hier warten Kundenanfragen, bei denen Pflichtfelder fehlen.",
+        "browseTitle": "Alle Probleme durchsehen",
+        "browseDescription": "Suchst du etwas zum Übernehmen? Sieh dir an, was in deiner Organisation offen ist.",
+        "browseAction": "Alle öffnen",
+        "openTriage": "Sichtung öffnen",
+        "createTitle": "Problem erstellen",
+        "createDescription": "Etwas zu verfolgen? Starte hier."
+      },
       "due": "Fällig {relative}",
       "groups": {
         "sources": "Zu prüfende Quellen",
@@ -2040,7 +2053,6 @@
     "priorityAny": "Priorität: beliebig",
     "assigneeAnyone": "Zuständig: alle",
     "typeAll": "Typ: alle",
-    "columns": "Spalten",
     "groupStatus": "Gruppieren: Status",
     "sortDue": "Sortieren: Fälligkeit",
     "department": "Abteilung: {department}",
@@ -2067,8 +2079,20 @@
     "checklist": "Checkliste {done}/{total}",
     "shared": "Geteilt · {count}"
   },
+  "boardLayoutModal": {
+    "trigger": "Layout",
+    "title": "Layout von {board}",
+    "description": "Wähle die anzuzeigenden Spalten und ihre Reihenfolge.",
+    "reset": "Auf Standard zurücksetzen",
+    "done": "Fertig",
+    "moveUp": "{lane} nach oben",
+    "moveDown": "{lane} nach unten",
+    "laneLabel": "{lane} ({count})",
+    "hidden": "„{column}“ ist jetzt unter Layout."
+  },
   "issueBoard": {
-    "emptyColumn": "Keine Probleme"
+    "emptyColumn": "Keine Probleme",
+    "hideColumn": "{column} ausblenden"
   },
   "issueTable": {
     "columns": {

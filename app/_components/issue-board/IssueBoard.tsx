@@ -2,6 +2,7 @@
 
 import { useState, type DragEvent, type ReactNode } from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import { CornerRemoveButton } from "@/app/_components/corner-remove-button/CornerRemoveButton"
 import { StatusKindBadge } from "@/app/_components/issue-fields/StatusKindBadge"
 import type { IssueStatusKind } from "@/app/_lib/issues/types"
 
@@ -30,6 +31,8 @@ type IssueBoardProps = {
    * Omit it for a read-only board.
    */
   onDropIssue?: (columnId: string, issueId: number, index: number) => void
+  /** Adds a close button on each column's corner; not while only one column is left. */
+  onHideColumn?: (column: IssueBoardColumn) => void
 }
 
 const carriesIssue = (event: DragEvent) => event.dataTransfer.types.includes(ISSUE_DRAG_TYPE)
@@ -58,7 +61,7 @@ const LINE_AFTER =
  * Each column header shows its card count and status kind. Cards dragged with
  * `ISSUE_DRAG_TYPE` can be dropped on any column, at any position; a line shows where.
  */
-export const IssueBoard = ({ label, columns, onDropIssue }: IssueBoardProps) => {
+export const IssueBoard = ({ label, columns, onDropIssue, onHideColumn }: IssueBoardProps) => {
   const t = useTranslations("issueBoard")
   const format = useFormatter()
   const [draggingId, setDraggingId] = useState<number | null>(null)
@@ -81,7 +84,8 @@ export const IssueBoard = ({ label, columns, onDropIssue }: IssueBoardProps) => 
       onDragEnd={endDrag}
       className="flex min-h-0 flex-1 flex-col overflow-x-auto pb-1"
     >
-      <div className="grid min-h-0 flex-1 auto-cols-[minmax(240px,1fr)] grid-flow-col grid-rows-[minmax(0,1fr)] items-start gap-3">
+      {/* The padding keeps the columns' close buttons clear of the scroll edge. */}
+      <div className={`grid min-h-0 flex-1 auto-cols-[minmax(240px,1fr)] grid-flow-col grid-rows-[minmax(0,1fr)] items-start gap-3 ${onHideColumn ? "pt-2.5 pr-2.5" : ""}`}>
         {columns.map((column) => {
           const titleId = `issue-board-column-${column.id}`
           const dropHere = drop?.columnId === column.id ? drop.index : null
@@ -116,10 +120,13 @@ export const IssueBoard = ({ label, columns, onDropIssue }: IssueBoardProps) => 
                   onDropIssue(column.id, issueId, index)
                 }
               }}
-              className={`flex max-h-full min-h-0 flex-col gap-2 rounded-xl bg-zinc-100 p-2.5 outline-2 -outline-offset-2 transition-colors dark:bg-white/[.04] ${
+              className={`group/corner relative flex max-h-full min-h-0 flex-col gap-2 rounded-xl bg-zinc-100 p-2.5 outline-2 -outline-offset-2 transition-colors dark:bg-white/[.04] ${
                 dropHere !== null ? "outline-dashed outline-zinc-400 dark:outline-zinc-500" : "outline-transparent"
               }`}
             >
+              {onHideColumn && columns.length > 1 && (
+                <CornerRemoveButton size="md" label={t("hideColumn", { column: column.title })} onClick={() => onHideColumn(column)} />
+              )}
               <h3 id={titleId} className="flex shrink-0 items-center gap-2 px-1 pt-0.5 pb-1 text-sm font-semibold text-black dark:text-zinc-50">
                 {column.title}
                 <span className="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">

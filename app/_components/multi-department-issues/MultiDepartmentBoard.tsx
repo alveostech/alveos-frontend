@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useTranslations } from "next-intl"
-import { IssueBoard } from "@/app/_components/issue-board/IssueBoard"
+import { IssueBoard, type IssueBoardColumn } from "@/app/_components/issue-board/IssueBoard"
 import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { IssueSwimlanes } from "@/app/_components/issue-swimlanes/IssueSwimlanes"
 import { MoveStatusModal } from "@/app/_components/move-status-modal/MoveStatusModal"
@@ -32,6 +32,10 @@ type MultiDepartmentBoardProps = {
   paging?: KindPaging
   /** Saves a move; without it, moves stay local. */
   onMoveIssue?: (issueId: number, statusId: number) => void
+  /** Grouped by kind: which kinds show as columns, in order. All of them by default. */
+  kinds?: readonly IssueStatusKind[]
+  /** Grouped by kind: adds a close button on each column. */
+  onHideColumn?: (column: IssueBoardColumn) => void
 }
 
 /** A drop on a kind column that still needs a status picked, and where the card lands. */
@@ -52,6 +56,8 @@ export const MultiDepartmentBoard = ({
   showProject = true,
   paging,
   onMoveIssue,
+  kinds = ISSUE_STATUS_KINDS,
+  onHideColumn,
 }: MultiDepartmentBoardProps) => {
   const t = useTranslations("multiDepartmentIssues")
   const tKind = useTranslations("statusKind")
@@ -161,7 +167,8 @@ export const MultiDepartmentBoard = ({
     <>
       <IssueBoard
         label={label}
-        columns={ISSUE_STATUS_KINDS.map((kind) => ({
+        onHideColumn={onHideColumn}
+        columns={kinds.map((kind) => ({
           id: kind,
           title: tKind(kind),
           total: paging?.[kind].total,

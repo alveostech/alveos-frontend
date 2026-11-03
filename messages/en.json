@@ -152,6 +152,19 @@
       "label": "My work",
       "boardLabel": "My work board",
       "empty": "Nothing assigned to you.",
+      "emptyState": {
+        "title": "Nothing assigned to you",
+        "description": "My work shows issues assigned to you and your open checklist items. When someone assigns you something, it appears here, grouped by due date.",
+        "triageInDepartment": "{count, plural, one {# request in {department} is waiting for triage.} other {# requests in {department} are waiting for triage.}}",
+        "triageInDepartments": "{count, plural, one {# request is waiting for triage in your departments.} other {# requests are waiting for triage in your departments.}}",
+        "triageAbout": "Customer requests with required fields missing wait here.",
+        "browseTitle": "Browse all issues",
+        "browseDescription": "Looking for something to pick up? See what's open in your organization.",
+        "browseAction": "Open all issues",
+        "openTriage": "Open triage",
+        "createTitle": "Create an issue",
+        "createDescription": "Something to track? Start it here."
+      },
       "due": "Due {relative}",
       "groups": {
         "sources": "Sources to review",
@@ -2040,7 +2053,6 @@
     "priorityAny": "Priority: any",
     "assigneeAnyone": "Assignee: anyone",
     "typeAll": "Type: all",
-    "columns": "Columns",
     "groupStatus": "Group: Status",
     "sortDue": "Sort: Due date",
     "department": "Department: {department}",
@@ -2067,8 +2079,20 @@
     "checklist": "Checklist {done}/{total}",
     "shared": "Shared · {count}"
   },
+  "boardLayoutModal": {
+    "trigger": "Layout",
+    "title": "Layout of {board}",
+    "description": "Pick the columns to show and their order.",
+    "reset": "Reset to default",
+    "done": "Done",
+    "moveUp": "Move {lane} up",
+    "moveDown": "Move {lane} down",
+    "laneLabel": "{lane} ({count})",
+    "hidden": "“{column}” is now in Layout."
+  },
   "issueBoard": {
-    "emptyColumn": "No issues"
+    "emptyColumn": "No issues",
+    "hideColumn": "Hide {column}"
   },
   "issueTable": {
     "columns": {

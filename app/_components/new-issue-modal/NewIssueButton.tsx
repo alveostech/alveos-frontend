@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ComponentProps } from "react"
 import { Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
@@ -8,7 +8,7 @@ import { useOrganizationPeople } from "@/app/_lib/issues/use-organization-people
 import { useSession } from "@/app/_providers/session-provider"
 import { NewIssueModal } from "./NewIssueModal"
 
-type NewIssueButtonProps = {
+type NewIssueButtonProps = Pick<ComponentProps<typeof Button>, "variant" | "icon" | "iconPosition"> & {
   /** Pre-fills the department, e.g. on its page. */
   departmentId?: number
   /** Pre-fills the project, e.g. on its page. */
@@ -19,7 +19,7 @@ type NewIssueButtonProps = {
  * "New issue" in a page header, opening the New issue dialog. Issues are
  * created in the departments the user belongs to, in the active organization.
  */
-export const NewIssueButton = ({ departmentId, project = null }: NewIssueButtonProps) => {
+export const NewIssueButton = ({ departmentId, project = null, variant, icon = Plus, iconPosition }: NewIssueButtonProps) => {
   const t = useTranslations("newIssueModal")
   const { memberships, activeOrganizationId } = useSession()
   const [open, setOpen] = useState(false)
@@ -32,7 +32,7 @@ export const NewIssueButton = ({ departmentId, project = null }: NewIssueButtonP
 
   if (departments.length === 0) {
     return (
-      <Button size="sm" icon={Plus} disabled title={t("noDepartments")}>
+      <Button variant={variant} size="sm" icon={icon} iconPosition={iconPosition} disabled title={t("noDepartments")}>
         {t("title")}
       </Button>
     )
@@ -40,7 +40,7 @@ export const NewIssueButton = ({ departmentId, project = null }: NewIssueButtonP
 
   return (
     <>
-      <Button size="sm" icon={Plus} onClick={() => setOpen(true)}>
+      <Button variant={variant} size="sm" icon={icon} iconPosition={iconPosition} onClick={() => setOpen(true)}>
         {t("title")}
       </Button>
       <NewIssueModal

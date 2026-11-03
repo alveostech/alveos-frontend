@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ComponentProps } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { GroupedList, type GroupedListGroup } from "@/app/_components/grouped-list/GroupedList"
@@ -15,15 +15,23 @@ import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-st
 import { useMyWorkQueryState } from "@/app/_hooks/use-my-work-query-state"
 import { fromDateKey, type MyWorkItem } from "@/app/_lib/issues/my-work"
 import { ISSUE_STATUS_KINDS, type ChecklistItem, type KindPaging } from "@/app/_lib/issues/types"
-import { saveChecklistItemDone, useMyWork } from "@/app/_lib/issues/use-my-work"
+import { saveChecklistItemDone, type useMyWork } from "@/app/_lib/issues/use-my-work"
+import { useIssueFilters } from "@/app/_providers/issue-filters-provider"
+import { MyWorkEmpty } from "./MyWorkEmpty"
 import { useMyWorkChips } from "./use-my-work-chips"
 
-export const MyWorkList = () => {
+type MyWorkListProps = Pick<ComponentProps<typeof MultiDepartmentBoard>, "kinds" | "onHideColumn"> & {
+  /** Loaded by the page, whose "Layout" counts the same issues. */
+  work: ReturnType<typeof useMyWork>
+}
+
+export const MyWorkList = ({ work, kinds, onHideColumn }: MyWorkListProps) => {
   const t = useTranslations("issues.myWork")
   const format = useFormatter()
   const { workFilters } = useMyWorkChips()
+  const { applied } = useIssueFilters()
   const [{ layout }] = useMyWorkQueryState()
-  const { groups, issues, now, today, loading, error } = useMyWork(workFilters)
+  const { groups, issues, now, today, loading, error } = work
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   // A ticked item stays on the list, struck through, until the next load: a misclick can be undone.
   const [checkedIds, setCheckedIds] = useState<ReadonlySet<number>>(new Set())
@@ -36,6 +44,12 @@ export const MyWorkList = () => {
 
   if (!groups || !today) {
     return showLoadingSkeleton ? <Skeleton count={6} /> : null
+  }
+
+  // With a filter on, the list stays: it's the filter that left it empty.
+  const nothingAssigned = !issues.length && Object.values(groups).every((group) => !group.length)
+  if (nothingAssigned && !workFilters.length && !applied.length) {
+    return <MyWorkEmpty />
   }
 
   if (layout === "board") {
@@ -51,6 +65,8 @@ export const MyWorkList = () => {
         group="kind"
         onOpenIssue={openIssue}
         paging={paging}
+        kinds={kinds}
+        onHideColumn={onHideColumn}
       />
     )
   }

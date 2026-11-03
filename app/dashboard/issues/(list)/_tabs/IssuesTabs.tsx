@@ -1,6 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
+import { Folder } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
@@ -31,6 +32,7 @@ export const IssuesTabs = () => {
 
   return (
     <PageTabs
+      variant="browser"
       label={t("tabsLabel")}
       items={[
         ...ISSUES_TABS.map((tab) => {
@@ -38,6 +40,7 @@ export const IssuesTabs = () => {
           return {
             href: tab.href,
             label,
+            icon: tab.icon,
             // A saved view open on this tab's page takes the highlight.
             ...(activeView ? { active: false } : {}),
             // What's waiting in Needs triage, in orange: it needs someone's attention.
@@ -52,6 +55,7 @@ export const IssuesTabs = () => {
         ...views.map((view) => ({
           href: savedViewHref(view),
           label: view.name,
+          icon: Folder,
           active: view.id === activeView?.id,
           action: (
             <>

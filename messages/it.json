@@ -152,6 +152,19 @@
       "label": "Il mio lavoro",
       "boardLabel": "Board del mio lavoro",
       "empty": "Niente assegnato a te.",
+      "emptyState": {
+        "title": "Niente assegnato a te",
+        "description": "Il mio lavoro mostra le segnalazioni assegnate a te e le tue voci di checklist aperte. Quando qualcuno ti assegna qualcosa, compare qui, raggruppato per scadenza.",
+        "triageInDepartment": "{count, plural, one {# richiesta in {department} è da smistare.} other {# richieste in {department} sono da smistare.}}",
+        "triageInDepartments": "{count, plural, one {# richiesta è da smistare nei tuoi dipartimenti.} other {# richieste sono da smistare nei tuoi dipartimenti.}}",
+        "triageAbout": "Qui aspettano le richieste dei clienti con campi obbligatori mancanti.",
+        "browseTitle": "Sfoglia tutte le segnalazioni",
+        "browseDescription": "Cerchi qualcosa di cui occuparti? Guarda cosa c'è di aperto nella tua organizzazione.",
+        "browseAction": "Apri tutte",
+        "openTriage": "Apri da smistare",
+        "createTitle": "Crea una segnalazione",
+        "createDescription": "Qualcosa da seguire? Inizia da qui."
+      },
       "due": "Scadenza {relative}",
       "groups": {
         "sources": "Fonti da rivedere",
@@ -2040,7 +2053,6 @@
     "priorityAny": "Priorità: qualsiasi",
     "assigneeAnyone": "Assegnatario: chiunque",
     "typeAll": "Tipo: tutti",
-    "columns": "Colonne",
     "groupStatus": "Raggruppa: Stato",
     "sortDue": "Ordina: Scadenza",
     "department": "Reparto: {department}",
@@ -2067,8 +2079,20 @@
     "checklist": "Checklist {done}/{total}",
     "shared": "Condivisa · {count}"
   },
+  "boardLayoutModal": {
+    "trigger": "Layout",
+    "title": "Layout di {board}",
+    "description": "Scegli le colonne da mostrare e il loro ordine.",
+    "reset": "Ripristina predefinito",
+    "done": "Fatto",
+    "moveUp": "Sposta {lane} su",
+    "moveDown": "Sposta {lane} giù",
+    "laneLabel": "{lane} ({count})",
+    "hidden": "“{column}” ora è in Layout."
+  },
   "issueBoard": {
-    "emptyColumn": "Nessuna segnalazione"
+    "emptyColumn": "Nessuna segnalazione",
+    "hideColumn": "Nascondi {column}"
   },
   "issueTable": {
     "columns": {
