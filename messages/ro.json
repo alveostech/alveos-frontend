@@ -152,6 +152,19 @@
       "label": "Munca mea",
       "boardLabel": "Board cu munca mea",
       "empty": "Nu ai nimic asignat.",
+      "emptyState": {
+        "title": "Nu ai nimic asignat",
+        "description": "Munca mea arată problemele asignate ție și elementele tale deschise din checklist. Când cineva îți asignează ceva, apare aici, grupat după termen.",
+        "triageInDepartment": "{count, plural, one {# cerere din {department} așteaptă triajul.} few {# cereri din {department} așteaptă triajul.} other {# de cereri din {department} așteaptă triajul.}}",
+        "triageInDepartments": "{count, plural, one {# cerere din departamentele tale așteaptă triajul.} few {# cereri din departamentele tale așteaptă triajul.} other {# de cereri din departamentele tale așteaptă triajul.}}",
+        "triageAbout": "Aici așteaptă cererile clienților cu câmpuri obligatorii lipsă.",
+        "browseTitle": "Răsfoiește toate problemele",
+        "browseDescription": "Cauți ceva de preluat? Vezi ce este deschis în organizația ta.",
+        "browseAction": "Deschide toate",
+        "openTriage": "Deschide triajul",
+        "createTitle": "Creează o problemă",
+        "createDescription": "Ai ceva de urmărit? Începe de aici."
+      },
       "due": "Termen {relative}",
       "groups": {
         "sources": "Surse de revizuit",
@@ -2040,7 +2053,6 @@
     "priorityAny": "Prioritate: oricare",
     "assigneeAnyone": "Responsabil: oricine",
     "typeAll": "Tip: toate",
-    "columns": "Coloane",
     "groupStatus": "Grupare: Status",
     "sortDue": "Sortare: Termen",
     "department": "Departament: {department}",
@@ -2067,8 +2079,20 @@
     "checklist": "Checklist {done}/{total}",
     "shared": "Partajată · {count}"
   },
+  "boardLayoutModal": {
+    "trigger": "Layout",
+    "title": "Aranjamentul {board}",
+    "description": "Alege coloanele afișate și ordinea lor.",
+    "reset": "Revino la implicit",
+    "done": "Gata",
+    "moveUp": "Mută {lane} în sus",
+    "moveDown": "Mută {lane} în jos",
+    "laneLabel": "{lane} ({count})",
+    "hidden": "„{column}” este acum în Layout."
+  },
   "issueBoard": {
-    "emptyColumn": "Nicio problemă"
+    "emptyColumn": "Nicio problemă",
+    "hideColumn": "Ascunde {column}"
   },
   "issueTable": {
     "columns": {

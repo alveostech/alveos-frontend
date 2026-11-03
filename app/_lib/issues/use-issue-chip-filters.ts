@@ -42,15 +42,15 @@ export const toIssueChipApiFilters = ({ department, priority, assignee = null, t
 /**
  * The chips of a page of issues from several departments, built from what's picked (kept by the
  * page, e.g. in the URL). Assignee and type belong to one department, so with `perDepartment`
- * their chips show once a department is picked (with `alwaysShow`, from the start, offering no
- * choice until then); changing department clears them. Their options come from the department's
- * own lists, or from `departmentOptions` when given: someone outside a department can't read its lists.
+ * their chips show once a department is picked; changing department clears them. Their options
+ * come from the department's own lists, or from `departmentOptions` when given: someone outside a
+ * department can't read its lists.
  */
 export const useIssueChipFilters = (
   values: IssueChipValues,
   onChange: (next: Partial<IssueChipValues>) => void,
   departments: { id: number, name: string }[],
-  { perDepartment = false, alwaysShow = false, departmentOptions }: { perDepartment?: boolean, alwaysShow?: boolean, departmentOptions?: DepartmentChipOptions[] } = {},
+  { perDepartment = false, departmentOptions }: { perDepartment?: boolean, departmentOptions?: DepartmentChipOptions[] } = {},
 ) => {
   const t = useTranslations("issueFilters")
   const tPriority = useTranslations("issuePriority.values")
@@ -79,7 +79,7 @@ export const useIssueChipFilters = (
         })),
       ],
     },
-    ...(perDepartment && (pickedDepartment || alwaysShow)
+    ...(perDepartment && pickedDepartment
       ? [
           {
             id: "assignee",

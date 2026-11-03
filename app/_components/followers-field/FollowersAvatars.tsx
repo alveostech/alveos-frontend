@@ -1,9 +1,10 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { Plus, Users, X } from "lucide-react"
+import { Plus, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
+import { CornerRemoveButton } from "@/app/_components/corner-remove-button/CornerRemoveButton"
 import {
   FollowersNotes,
   FollowersPicker,
@@ -44,20 +45,11 @@ type RemovableDotProps = {
 /**
  * A dot with a small remove button on its corner, shown under the mouse or the keyboard's focus. Without
  * a mouse the button takes no taps, so touching a dot can't remove it by accident: the add button's panel can.
- * `after` grows the target past the 12px button, short of the next dot.
  */
 const RemovableDot = ({ children, label, onRemove }: RemovableDotProps) => (
-  <span className="group/dot relative inline-grid shrink-0">
+  <span className="group/corner relative inline-grid shrink-0">
     {children}
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={onRemove}
-      className="pointer-events-none absolute -top-1 -right-1 grid size-3 cursor-pointer place-items-center rounded-full bg-zinc-800 text-white opacity-0 ring-1 ring-white transition-opacity after:absolute after:-inset-0.5 group-hover/dot:pointer-events-auto group-hover/dot:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:bg-zinc-50 dark:text-black dark:ring-zinc-950 dark:focus-visible:outline-zinc-50"
-    >
-      <X aria-hidden size={8} strokeWidth={3} />
-    </button>
+    <CornerRemoveButton label={label} onClick={onRemove} />
   </span>
 )
 
