@@ -16,15 +16,15 @@ export const ProgressMeter = ({ value, max, label }: ProgressMeterProps) => {
       aria-valuemax={max}
       aria-valuenow={value}
       aria-label={label}
-      className="relative h-16 overflow-hidden rounded-2xl bg-[#232327]"
+      className="relative h-11 overflow-hidden rounded-xl bg-[#232327]"
     >
       <div
-        className="h-full rounded-2xl bg-[repeating-linear-gradient(90deg,#f6e04a_0_3px,#f3df3c_3px_6px)]"
+        className="h-full rounded-xl bg-[repeating-linear-gradient(90deg,#f6e04a_0_3px,#f3df3c_3px_6px)]"
         style={{ width: `${share * 100}%` }}
       />
       <span
         aria-hidden
-        className="absolute top-1/2 right-[12%] -translate-y-1/2 rounded-full bg-[#232327] px-3 py-1.5 text-[13px] font-medium whitespace-nowrap text-[#e4e4e7]"
+        className="absolute top-1/2 right-[12%] -translate-y-1/2 rounded-full bg-[#232327] px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap text-[#e4e4e7]"
       >
         {label}
       </span>

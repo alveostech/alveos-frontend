@@ -17,6 +17,11 @@ type DashboardPageProps = {
   headerActions?: ReactNode
   /** Renders below the title row, still inside the header — e.g. a tabs nav. Supplies its own top/bottom spacing. */
   headerBottom?: ReactNode
+  /**
+   * Draws the rule under the header. Off where the content sits right on the page ground, e.g. the home's cards:
+   * the content then starts closer to the header, since there is no rule to keep clear of.
+   */
+  headerDivider?: boolean
   /** Fixes the page to the viewport's height, so the content scrolls inside itself (e.g. a board's columns) instead of the page. */
   fillViewport?: boolean
   children: ReactNode
@@ -32,13 +37,14 @@ export const DashboardPage = ({
   headerCenter,
   headerActions,
   headerBottom,
+  headerDivider = true,
   fillViewport = false,
   children,
 }: DashboardPageProps) => {
   return (
     <div className={`flex min-w-0 flex-1 flex-col bg-zinc-50 font-sans dark:bg-black ${fillViewport ? "h-dvh" : ""}`}>
       <header
-        className={`border-b border-black/8 px-6 pt-3 dark:border-white/[.145] ${
+        className={`px-6 pt-3 ${headerDivider ? "border-b border-black/8 dark:border-white/[.145]" : ""} ${
           headerBottom ? "" : "pb-3"
         }`}
       >
@@ -64,7 +70,7 @@ export const DashboardPage = ({
       </header>
 
       {/* A flex column, so content that asks for `flex-1` fills the page height. */}
-      <main className={`flex flex-1 flex-col p-8 ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
+      <main className={`flex flex-1 flex-col ${headerDivider ? "p-8" : "px-8 pt-3 pb-8"} ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
     </div>
   )
 }
