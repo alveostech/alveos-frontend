@@ -1,7 +1,7 @@
 "use client"
 
 import { FormEvent, useState } from "react"
-import { ArrowUp, Mic, Paperclip, Sparkle } from "lucide-react"
+import { ArrowUp, Mic, Paperclip, Sparkles } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 
@@ -29,17 +29,17 @@ export const AskBar = ({ placeholder, onAsk, onAttach }: AskBarProps) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-[#232327] pr-1.5 pl-4 text-[13.5px] focus-within:ring-2 focus-within:ring-[#f6e04a]/40"
+      className="flex h-14 shrink-0 items-center gap-2.5 rounded-full bg-[#1f1f22] pr-2.5 pl-[18px] text-[14.5px] focus-within:ring-2 focus-within:ring-[#f6e04a]/40"
     >
-      <Sparkle size={17} strokeWidth={1.8} className="shrink-0 text-[#a16207]" aria-hidden />
+      <Sparkles size={18} strokeWidth={1.8} className="shrink-0 text-[#E3B400]" aria-hidden />
       <input
         value={question}
         onChange={(event) => setQuestion(event.target.value)}
         placeholder={placeholder ?? t("placeholder")}
         aria-label={placeholder ?? t("placeholder")}
-        className="min-w-0 flex-1 bg-transparent text-[#e4e4e7] outline-none placeholder:text-[#71717a]"
+        className="min-w-0 flex-1 bg-transparent text-[#e4e4e7] outline-none placeholder:text-[#a1a1aa]"
       />
-      <Mic size={17} strokeWidth={1.8} className="shrink-0 text-[#71717a]" aria-hidden />
+      <Mic size={18} strokeWidth={1.8} className="shrink-0 text-[#a1a1aa]" aria-hidden />
       <Button
         variant="outline"
         size="md"
@@ -48,7 +48,7 @@ export const AskBar = ({ placeholder, onAsk, onAttach }: AskBarProps) => {
         icon={Paperclip}
         aria-label={t("attach")}
         onClick={onAttach}
-        className="shrink-0 border-transparent! text-[#71717a]! hover:text-[#d4d4d8]!"
+        className="shrink-0 border-transparent! text-[#a1a1aa]! hover:text-[#d4d4d8]!"
       />
       {question.trim() && (
         <Button type="submit" variant="accent" size="sm" pill aria-label={t("send")} className="size-7! shrink-0 p-0!">

@@ -18,16 +18,6 @@ export const NeedsYouCard = ({ className }: { className?: string }) => {
 
   return (
     <DashboardCard className={className} title={t("title")} icon={<ListChecks size={18} strokeWidth={1.8} />}>
-      <p className="text-[14.5px] leading-[1.55] text-[#ececec]">
-        {t.rich("summary", {
-          calls: ASSISTANT.calls,
-          emails: ASSISTANT.emails,
-          needs: ASSISTANT.needsYou,
-          time: ASSISTANT.deadline,
-          strong: (chunks) => <strong className="font-semibold">{chunks}</strong>,
-        })}
-      </p>
-
       <div className="flex flex-col gap-2">
         {ASSISTANT.actions.map((action) => {
           const Icon = ACTION_ICONS[action.icon]

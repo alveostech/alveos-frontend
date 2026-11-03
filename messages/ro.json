@@ -73,16 +73,22 @@
     },
     "assistant": {
       "title": "Asistentul Alveos",
+      "greeting": "Salut, {name} 👋 Sunt <alvy>Alvy</alvy><muted>, asistentul Alveos.</muted>",
+      "heading": "Cum te pot ajuta<br></br>astăzi?",
+      "context": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. {needs, plural, one {Un lucru are nevoie} few {# lucruri au nevoie} other {# de lucruri au nevoie}} de tine înainte de {time}.",
+      "stats": {
+        "calls": "{count, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
+        "emails": "{count, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}",
+        "needsYou": "{count, plural, one {# are nevoie de tine} other {# au nevoie de tine}}"
+      },
       "tryAsking": "Încearcă să întrebi",
       "suggestions": {
-        "weekSummary": "Rezumă-mi săptămâna asta",
-        "sameCause": "Care tichete au aceeași cauză?",
-        "topQuestions": "Ce întreabă clienții cel mai des?"
+        "showThings": "{count, plural, one {Arată-mi acel lucru} few {Arată-mi cele # lucruri} other {Arată-mi cele # de lucruri}}",
+        "weekSummary": "Rezumă-mi săptămâna asta"
       }
     },
     "needsYou": {
       "title": "Are nevoie de tine",
-      "summary": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. {needs, plural, one {Un lucru are nevoie} few {# lucruri au nevoie} other {# de lucruri au nevoie}} de tine înainte de {time}.",
       "reviewAll": "Revizuiește tot cu Alveos"
     },
     "openedVsSolved": {

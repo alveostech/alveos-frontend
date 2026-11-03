@@ -73,16 +73,22 @@
     },
     "assistant": {
       "title": "Alveos assistant",
+      "greeting": "Hi {name} 👋 I'm <alvy>Alvy</alvy><muted>, the Alveos assistant.</muted>",
+      "heading": "How can I help<br></br>you today?",
+      "context": "Since last night I read <strong>{calls, plural, one {# call} other {# calls}} and {emails, plural, one {# email} other {# emails}}</strong>. {needs, plural, one {One thing needs} other {# things need}} you before {time}.",
+      "stats": {
+        "calls": "{count, plural, one {# call} other {# calls}}",
+        "emails": "{count, plural, one {# email} other {# emails}}",
+        "needsYou": "{count, plural, one {# needs you} other {# need you}}"
+      },
       "tryAsking": "Try asking",
       "suggestions": {
-        "weekSummary": "Summarize this week for me",
-        "sameCause": "Which issues share the same cause?",
-        "topQuestions": "What are customers asking most?"
+        "showThings": "{count, plural, one {Show me that one thing} other {Show me the # things}}",
+        "weekSummary": "Summarize this week for me"
       }
     },
     "needsYou": {
       "title": "Needs you",
-      "summary": "Since last night I read <strong>{calls, plural, one {# call} other {# calls}} and {emails, plural, one {# email} other {# emails}}</strong>. {needs, plural, one {One thing needs} other {# things need}} you before {time}.",
       "reviewAll": "Review all with Alveos"
     },
     "openedVsSolved": {
