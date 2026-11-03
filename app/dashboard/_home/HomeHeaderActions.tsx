@@ -1,27 +1,34 @@
-import { Bell, Calendar } from "lucide-react"
+"use client"
+
+import { useState } from "react"
+import { Calendar } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
-import { UNREAD_NOTIFICATIONS } from "./mockData"
+import { NotificationsPopover } from "@/app/_components/notifications-popover/NotificationsPopover"
+import { NOTIFICATIONS, NOTIFICATIONS_NOW } from "./mockData"
 
 export const HomeHeaderActions = () => {
   const t = useTranslations("home.greeting")
+  const [notifications, setNotifications] = useState(NOTIFICATIONS)
+
+  const markRead = (id: string) =>
+    setNotifications((current) =>
+      current.map((notification) => (notification.id === id ? { ...notification, read: true } : notification)),
+    )
+
+  const markAllRead = () =>
+    setNotifications((current) => current.map((notification) => ({ ...notification, read: true })))
 
   return (
     <>
       <Button variant="surface" size="sm" square pill icon={Calendar} aria-label={t("calendar")} />
-      <span className="relative flex">
-        <Button
-          variant="surface"
-          size="sm"
-          square
-          pill
-          icon={Bell}
-          aria-label={t("notifications", { count: UNREAD_NOTIFICATIONS })}
-        />
-        {UNREAD_NOTIFICATIONS > 0 && (
-          <span aria-hidden className="pointer-events-none absolute top-0.5 right-0.5 size-2 rounded-full bg-[#ef4444]" />
-        )}
-      </span>
+      <NotificationsPopover
+        id="home-notifications"
+        notifications={notifications}
+        now={NOTIFICATIONS_NOW}
+        onMarkRead={markRead}
+        onMarkAllRead={markAllRead}
+      />
     </>
   )
 }

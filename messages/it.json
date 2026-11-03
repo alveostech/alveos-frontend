@@ -31,13 +31,34 @@
   "organizationSwitcher": {
     "noOrganization": "Nessuna organizzazione"
   },
+  "notifications": {
+    "trigger": "{count, plural, =0 {Notifiche} one {Notifiche, # non letta} other {Notifiche, # non lette}}",
+    "title": "Notifiche",
+    "filterLabel": "Filtra le notifiche",
+    "tabs": {
+      "unread": "Non lette",
+      "all": "Tutte"
+    },
+    "unreadDot": "Non letta",
+    "markAllRead": "Segna tutte come lette",
+    "emptyUnread": "Nessuna notifica non letta.",
+    "emptyAll": "Ancora nessuna notifica.",
+    "emailed": "{time}, inviata anche via email",
+    "items": {
+      "mention": "<b>{actor}</b> ti ha menzionato su {title}: “{quote}”",
+      "aiProcessed": "<b>{title}</b> è stata elaborata: {count, plural, one {# modifica attende} other {# modifiche attendono}} la tua revisione.",
+      "overdue": "<b>Promessa scaduta:</b> {title}, scadenza {relative}.",
+      "shared": "<b>{actor}</b> ha condiviso {title} con te.",
+      "assigned": "<b>{actor}</b> ti ha assegnato {title}.",
+      "followedChange": "<b>{actor}</b> ha aggiornato {title}, che segui."
+    }
+  },
   "home": {
     "searchPlaceholder": "Cerca o chiedi",
     "greeting": {
       "title": "Buongiorno, {name}",
       "subtitle": "{date} · {team}",
-      "calendar": "Calendario",
-      "notifications": "{count, plural, =0 {Notifiche} one {Notifiche, # non letta} other {Notifiche, # non lette}}"
+      "calendar": "Calendario"
     },
     "card": {
       "expand": "Espandi",
