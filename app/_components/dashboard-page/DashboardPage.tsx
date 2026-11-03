@@ -10,6 +10,8 @@ type DashboardPageProps = {
   breadcrumbItems?: BreadcrumbItem[]
   /** Renders right after the title, on its row — e.g. pill tabs. At most h-8, like the header controls. */
   titleAside?: ReactNode
+  /** Sits `titleAside` on the title's baseline instead of centring it, e.g. a line of text next to a large title. */
+  titleAsideOnBaseline?: boolean
   /** Renders between the title and the actions, centred in the leftover header space — e.g. a global SearchBar. */
   headerCenter?: ReactNode
   headerActions?: ReactNode
@@ -26,6 +28,7 @@ export const DashboardPage = ({
   hideTitle = false,
   breadcrumbItems,
   titleAside,
+  titleAsideOnBaseline = false,
   headerCenter,
   headerActions,
   headerBottom,
@@ -43,19 +46,19 @@ export const DashboardPage = ({
           {breadcrumbItems && <Breadcrumb items={breadcrumbItems} leadAsTitle={breadcrumbLeadAsTitle} />}
         </div>
         {/* Always reserves the header controls' height (h-8), so the title sits in the same spot on every page. */}
-        <div className="flex min-h-8 items-center justify-between gap-4">
+        <div className={`flex min-h-8 justify-between gap-4 ${titleAsideOnBaseline ? "items-baseline" : "items-center"}`}>
           <h1 className={hideTitle ? "sr-only" : "text-base font-semibold tracking-tight text-black dark:text-zinc-50"}>
             {title}
           </h1>
           {/* mr-auto keeps it next to the title when there are no actions to push against. */}
           {titleAside && <div className="mr-auto flex min-w-0 items-center">{titleAside}</div>}
           {headerCenter && (
-            <div className="flex flex-1 justify-center">
+            <div className="flex flex-1 justify-center self-center">
               <div className="w-full max-w-2xl">{headerCenter}</div>
             </div>
           )}
           {/* ml-auto keeps the actions on the right when the title is hidden. */}
-          {headerActions && <div className="ml-auto flex items-center gap-2">{headerActions}</div>}
+          {headerActions && <div className="ml-auto flex items-center gap-2 self-center">{headerActions}</div>}
         </div>
         {headerBottom}
       </header>

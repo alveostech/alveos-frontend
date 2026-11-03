@@ -60,8 +60,7 @@ export const useIssueManageActions = ({ issue, idPrefix, compact = false, onShar
           key={shareKey}
           open
           onClose={() => setShareKey(null)}
-          issueId={issue.id}
-          sharedWith={issue.visibility.sharedWith}
+          issue={issue}
           onChange={() => {
             onShared()
             notifyIssuesChanged()

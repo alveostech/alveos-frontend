@@ -12,6 +12,7 @@ const Page = () => {
     <DashboardPage
       title={<HomeGreetingTitle />}
       titleAside={<HomeGreetingSubtitle />}
+      titleAsideOnBaseline
       headerActions={
         <>
           <SearchBar id="dashboard-search" size="sm" className="w-56" placeholder={t("searchPlaceholder")} />
