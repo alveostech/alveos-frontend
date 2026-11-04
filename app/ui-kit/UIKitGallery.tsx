@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
 import {
   Check,
   Trash2,
@@ -274,6 +275,14 @@ export const UIKitGallery = () => {
         <SubHeading>Share (copies the page link)</SubHeading>
         <div className="flex flex-wrap items-end gap-4">
           <ShareButton href="/ui-kit" />
+        </div>
+      </Section>
+
+      <Section title="Alvy orb">
+        <div className="flex flex-wrap items-center gap-4 rounded-lg bg-black p-4">
+          <AlvyOrb state="idle" />
+          <AlvyOrb state="thinking" />
+          <AlvyOrb state="done" />
         </div>
       </Section>
 
