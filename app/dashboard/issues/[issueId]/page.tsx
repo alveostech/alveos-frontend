@@ -3,6 +3,7 @@
 import { use } from "react"
 import { notFound, useRouter } from "next/navigation"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { PinIssueButton } from "@/app/_components/issue-detail/PinIssueButton"
 import { useIssueManageActions } from "@/app/_components/issue-detail/use-issue-manage-actions"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
@@ -38,7 +39,12 @@ const IssuePage = ({ params }: PageProps<"/dashboard/issues/[issueId]">) => {
           { href: `/dashboard/issues/${issue.id}`, label: issue.title },
         ]
       }
-      headerActions={actions.buttons}
+      headerActions={
+        <>
+          {issue && <PinIssueButton issueId={issue.id} title={issue.title} />}
+          {actions.buttons}
+        </>
+      }
     >
       {data ? (
         <IssueDetailView data={data} onManageAccess={actions.openShare} />

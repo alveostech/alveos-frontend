@@ -6,8 +6,8 @@
     }
   },
   "sidebar": {
-    "pin": "Fixează bara laterală deschisă",
-    "unpin": "Detașează bara laterală",
+    "openSidebar": "Deschide bara laterală",
+    "closeSidebar": "Închide bara laterală",
     "yourDepartments": "Departamentele tale",
     "nav": {
       "home": "Acasă",
@@ -18,13 +18,19 @@
       "organization": "Organizație",
       "staffTools": "Instrumente staff"
     },
-    "showViews": "Arată vizualizările fixate la {name}",
-    "hideViews": "Ascunde vizualizările fixate la {name}",
+    "mainNavigation": "Navigare principală",
+    "workspace": "Spațiu de lucru",
+    "admin": "Admin",
+    "seeMorePinned": "Vezi mai multe ({count})",
+    "pinActions": "Acțiuni pentru „{name}”",
+    "removePin": "Elimină din fixate",
     "projects": "Proiecte",
     "allProjects": "Toate proiectele"
   },
   "userMenu": {
     "profile": "Profil",
+    "switchOrganization": "Schimbă organizația",
+    "devBadge": "DEV",
     "logOut": "Deconectare",
     "loggingOut": "Se deconectează…"
   },

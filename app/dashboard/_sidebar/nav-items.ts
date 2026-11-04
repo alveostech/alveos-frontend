@@ -17,6 +17,8 @@ export type NavItem = {
   icon: LucideIcon
   allowedGlobalRoles?: GlobalRole[]
   allowedOrgRoles?: OrgRole[]
+  /** Listed under the sidebar's "Admin" label rather than at its top. */
+  section?: "admin"
 }
 
 // Mock items — replace with real destinations once the corresponding pages exist.
@@ -51,12 +53,14 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/dashboard/organization",
     icon: Building2,
     allowedOrgRoles: ["ADMIN"],
+    section: "admin",
   },
   {
     labelKey: "staffTools",
     href: "/dashboard/staff",
     icon: Wrench,
     allowedGlobalRoles: ["STAFF"],
+    section: "admin",
   },
 ]
 

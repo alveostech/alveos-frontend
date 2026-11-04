@@ -18,6 +18,21 @@
   --text-page-title: 24px;
   --text-page-title--line-height: 2rem;
   --text-card-title: 15px;
+  /* The dashboard sidebar's palette. */
+  --color-sidebar-bg: #000000;
+  --color-sidebar-hover: #141417;
+  --color-sidebar-active: #18181b;
+  --color-sidebar-text: #b4b4bc;
+  --color-sidebar-label: #5c5c66;
+  --color-sidebar-meta: #71717a;
+  --color-sidebar-accent: #f5d33b;
+  --color-sidebar-card: #0c0c0e;
+  --color-sidebar-card-border: #1f1f24;
+  --color-sidebar-tree: #44444c;
+  --color-sidebar-scrollbar: #2a2a2f;
+  --color-sidebar-divider: #1f1f23;
+  --color-sidebar-user-name: #f4f4f5;
+  --color-sidebar-user-meta: #8b8b94;
 }
 
 :root {
@@ -60,7 +75,7 @@ html:has(dialog:modal) {
 }
 
 :root {
-  --sidebar-width-expanded: 14rem;
+  --sidebar-width-expanded: 17.5rem;
   --sidebar-width-collapsed: 4rem;
 }
 

@@ -6,8 +6,8 @@
     }
   },
   "sidebar": {
-    "pin": "Seitenleiste angeheftet lassen",
-    "unpin": "Seitenleiste lösen",
+    "openSidebar": "Seitenleiste öffnen",
+    "closeSidebar": "Seitenleiste schließen",
     "yourDepartments": "Deine Abteilungen",
     "nav": {
       "home": "Startseite",
@@ -18,13 +18,19 @@
       "organization": "Organisation",
       "staffTools": "Staff-Tools"
     },
-    "showViews": "Unter {name} angeheftete Ansichten anzeigen",
-    "hideViews": "Unter {name} angeheftete Ansichten ausblenden",
+    "mainNavigation": "Hauptnavigation",
+    "workspace": "Arbeitsbereich",
+    "admin": "Admin",
+    "seeMorePinned": "Mehr anzeigen ({count})",
+    "pinActions": "Aktionen für „{name}“",
+    "removePin": "Von den Pins entfernen",
     "projects": "Projekte",
     "allProjects": "Alle Projekte"
   },
   "userMenu": {
     "profile": "Profil",
+    "switchOrganization": "Organisation wechseln",
+    "devBadge": "DEV",
     "logOut": "Abmelden",
     "loggingOut": "Abmeldung läuft…"
   },

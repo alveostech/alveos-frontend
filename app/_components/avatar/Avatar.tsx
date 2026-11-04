@@ -16,12 +16,13 @@ export const AVATAR_COLOR_CLASSES: Record<AvatarColor, string> = {
 
 export const AVATAR_COLORS = Object.keys(AVATAR_COLOR_CLASSES) as AvatarColor[]
 
-export type AvatarSize = "sm" | "md" | "lg" | "xl" | "2xl"
+export type AvatarSize = "sm" | "md" | "trigger" | "lg" | "xl" | "2xl"
 
 const SIZE_CLASSES: Record<AvatarSize, string> = {
   sm: "size-5 text-[9px]",
   md: "size-7 text-[11px]",
   // e.g. the user menu's trigger
+  trigger: "size-[30px] text-[11px] font-bold!",
   lg: "size-8 text-xs",
   // e.g. the user menu's header
   xl: "size-10 text-sm",

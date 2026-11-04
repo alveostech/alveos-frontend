@@ -33,7 +33,8 @@ const mergeMessages = (base: Messages, override: Messages): Messages =>
   Object.fromEntries(
     Object.entries(base).map(([key, baseValue]) => {
       const value = override[key]
-      if (typeof baseValue === "object" && typeof value === "object") {
+      // A list (read with `t.raw`) is one value: merged by key, it would come out an object.
+      if (typeof baseValue === "object" && typeof value === "object" && !Array.isArray(baseValue)) {
         return [key, mergeMessages(baseValue, value)]
       }
       return [key, value ?? baseValue]

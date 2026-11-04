@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ChevronsUpDown, LogOut, User } from "lucide-react"
+import { ArrowLeftRight, Check, ChevronRight, ChevronsUpDown, Languages, LogOut, User } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
+import { Chip } from "@/app/_components/chip/Chip"
 import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
+import type { OrganizationSwitcherItem } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 
 type UserMenuProps = {
   id: string
@@ -17,10 +19,20 @@ type UserMenuProps = {
   onLogout: () => void
   collapsed?: boolean
   loggingOut?: boolean
+  /** Development only: with two or more, the menu offers switching between them. */
+  devOrganizations?: OrganizationSwitcherItem[]
+  activeOrganizationId?: number | null
+  onOrganizationChange?: (organizationId: number) => void
 }
 
+type Panel = "language" | "organization"
+
 const ITEM_CLASSES =
-  "flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-black hover:bg-black/5 dark:text-zinc-50 dark:hover:bg-white/10"
+  "flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left text-sm text-black hover:bg-black/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-50 dark:text-zinc-50 dark:hover:bg-white/10"
+
+// A small panel beside the menu, level with the entry that opens it.
+const PANEL_CLASSES =
+  "absolute bottom-0 left-full z-20 ml-1 w-56 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black"
 
 export const UserMenu = ({
   id,
@@ -31,10 +43,22 @@ export const UserMenu = ({
   onLogout,
   collapsed = false,
   loggingOut = false,
+  devOrganizations = [],
+  activeOrganizationId,
+  onOrganizationChange,
 }: UserMenuProps) => {
   const t = useTranslations("userMenu")
+  const tLocale = useTranslations("localeSwitcher")
   const [open, setOpen] = useState(false)
+  const [panel, setPanel] = useState<Panel | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+
+  const closeMenu = () => {
+    setOpen(false)
+    setPanel(null)
+  }
+
+  const togglePanel = (target: Panel) => setPanel((current) => (current === target ? null : target))
 
   useEffect(() => {
     if (!open) {
@@ -44,11 +68,18 @@ export const UserMenu = ({
     const handlePointerDown = (e: PointerEvent) => {
       if (!containerRef.current?.contains(e.target as Node)) {
         setOpen(false)
+        setPanel(null)
       }
     }
 
+    // Escape closes the panel first, then the menu.
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key !== "Escape") {
+        return
+      }
+      if (panel) {
+        setPanel(null)
+      } else {
         setOpen(false)
       }
     }
@@ -59,7 +90,7 @@ export const UserMenu = ({
       document.removeEventListener("pointerdown", handlePointerDown)
       document.removeEventListener("keydown", handleKeyDown)
     }
-  }, [open])
+  }, [open, panel])
 
   return (
     <div ref={containerRef} className="relative">
@@ -69,23 +100,23 @@ export const UserMenu = ({
         aria-haspopup="menu"
         aria-expanded={open}
         title={collapsed ? name : undefined}
-        onClick={() => setOpen((v) => !v)}
-        className={`flex items-center rounded text-sm hover:bg-black/5 dark:hover:bg-white/10 ${
-          collapsed ? "size-10 justify-center" : "h-12 w-full gap-3 px-2"
+        onClick={() => (open ? closeMenu() : setOpen(true))}
+        className={`flex cursor-pointer items-center rounded-lg hover:bg-sidebar-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sidebar-user-name ${
+          collapsed ? "size-10 justify-center" : "w-full gap-2.5 p-2"
         }`}
       >
-        <Avatar name={name} color={avatarColor} size="lg" decorative />
+        <Avatar name={name} color={avatarColor} size="trigger" decorative />
         {!collapsed && (
           <>
             <span className="flex min-w-0 flex-1 flex-col text-left">
-              <span className="truncate font-medium text-black dark:text-zinc-50">
+              <span className="truncate text-[13px] font-semibold text-sidebar-user-name">
                 {name}
               </span>
-              <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <span className="truncate text-xs text-sidebar-user-meta">
                 {email}
               </span>
             </span>
-            <ChevronsUpDown className="size-4 shrink-0 text-zinc-400 dark:text-zinc-600" />
+            <ChevronsUpDown aria-hidden className="size-3.5 shrink-0 text-sidebar-user-meta" />
           </>
         )}
       </button>
@@ -96,31 +127,80 @@ export const UserMenu = ({
           aria-labelledby={id}
           className="absolute bottom-full left-0 z-20 mb-2 w-64 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black"
         >
-          <div className="m-1 flex items-center gap-3 rounded-lg bg-black/5 px-3 py-3 dark:bg-white/10">
-            <Avatar name={name} color={avatarColor} size="xl" decorative />
-            <span className="flex min-w-0 flex-col">
-              <span className="truncate font-medium text-black dark:text-zinc-50">
-                {name}
-              </span>
-              <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
-                {email}
-              </span>
-            </span>
-          </div>
-
           <Link
             href={profileHref}
             role="menuitem"
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
             className={ITEM_CLASSES}
           >
-            <User className="size-4 shrink-0" />
+            <User aria-hidden className="size-4 shrink-0" />
             {t("profile")}
           </Link>
 
-          <div className="my-1 border-t border-black/8 dark:border-white/[.145]" />
+          <div className="relative">
+            <button
+              type="button"
+              role="menuitem"
+              aria-haspopup="menu"
+              aria-expanded={panel === "language"}
+              onClick={() => togglePanel("language")}
+              className={ITEM_CLASSES}
+            >
+              <Languages aria-hidden className="size-4 shrink-0" />
+              {tLocale("label")}
+              <ChevronRight aria-hidden className="ml-auto size-4 shrink-0 text-zinc-500" />
+            </button>
+            {panel === "language" && (
+              <div className={PANEL_CLASSES}>
+                <LocaleSwitcher itemClassName={ITEM_CLASSES} onChange={closeMenu} />
+              </div>
+            )}
+          </div>
 
-          <LocaleSwitcher itemClassName={ITEM_CLASSES} onChange={() => setOpen(false)} />
+          {devOrganizations.length > 1 && (
+            <div className="relative">
+              <button
+                type="button"
+                role="menuitem"
+                aria-haspopup="menu"
+                aria-expanded={panel === "organization"}
+                onClick={() => togglePanel("organization")}
+                className={ITEM_CLASSES}
+              >
+                <ArrowLeftRight aria-hidden className="size-4 shrink-0" />
+                <span className="min-w-0 truncate">{t("switchOrganization")}</span>
+                <span className="ml-auto shrink-0">
+                  <Chip tone="warning">{t("devBadge")}</Chip>
+                </span>
+              </button>
+              {panel === "organization" && (
+                <div role="menu" aria-label={t("switchOrganization")} className={PANEL_CLASSES}>
+                  {devOrganizations.map((organization) => {
+                    const selected = organization.id === activeOrganizationId
+                    return (
+                      <button
+                        key={organization.id}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={selected}
+                        onClick={() => {
+                          closeMenu()
+                          onOrganizationChange?.(organization.id)
+                        }}
+                        className={ITEM_CLASSES}
+                      >
+                        <Check aria-hidden className={`size-4 shrink-0 ${selected ? "" : "invisible"}`} />
+                        <span className="flex min-w-0 flex-col">
+                          <span className="truncate">{organization.name}</span>
+                          <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">{organization.role}</span>
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="my-1 border-t border-black/8 dark:border-white/[.145]" />
 
@@ -129,12 +209,12 @@ export const UserMenu = ({
             role="menuitem"
             disabled={loggingOut}
             onClick={() => {
-              setOpen(false)
+              closeMenu()
               onLogout()
             }}
             className={`${ITEM_CLASSES} disabled:cursor-not-allowed disabled:text-zinc-400 dark:disabled:text-zinc-600`}
           >
-            <LogOut className="size-4 shrink-0" />
+            <LogOut aria-hidden className="size-4 shrink-0" />
             {loggingOut ? t("loggingOut") : t("logOut")}
           </button>
         </div>

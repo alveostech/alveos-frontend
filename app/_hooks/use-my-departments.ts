@@ -4,6 +4,8 @@ import { useSession } from "@/app/_providers/session-provider"
 export type MyDepartment = {
   id: number
   name: string
+  /** What its issues' numbers start with, e.g. SUP. */
+  issuePrefix: string
   /** ISO date-time the department was created. */
   createdAt: string
   role: "ADMIN" | "MEMBER"
@@ -18,6 +20,7 @@ export const useMyDepartments = (): MyDepartment[] => {
     .map(({ role, department }) => ({
       id: department.id,
       name: department.name,
+      issuePrefix: department.issuePrefix,
       createdAt: department.creationTimestamp,
       role,
     }))
@@ -35,7 +38,7 @@ export const useReachableDepartments = (): DepartmentOption[] | null => {
     memberships.find((m) => m.organizationId === activeOrganizationId)?.role === "ADMIN"
   const { departments } = useOrganizationDepartments(isOrganizationAdmin, activeOrganizationId ?? 0)
 
-  return isOrganizationAdmin ? departments : myDepartments.map(({ id, name }) => ({ id, name }))
+  return isOrganizationAdmin ? departments : myDepartments.map(({ id, name, issuePrefix }) => ({ id, name, issuePrefix }))
 }
 
 /**

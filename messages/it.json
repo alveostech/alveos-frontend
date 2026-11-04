@@ -6,8 +6,8 @@
     }
   },
   "sidebar": {
-    "pin": "Fissa la barra laterale aperta",
-    "unpin": "Sblocca la barra laterale",
+    "openSidebar": "Apri la barra laterale",
+    "closeSidebar": "Chiudi la barra laterale",
     "yourDepartments": "I tuoi reparti",
     "nav": {
       "home": "Home",
@@ -18,13 +18,19 @@
       "organization": "Organizzazione",
       "staffTools": "Strumenti staff"
     },
-    "showViews": "Mostra le viste fissate in {name}",
-    "hideViews": "Nascondi le viste fissate in {name}",
+    "mainNavigation": "Navigazione principale",
+    "workspace": "Workspace",
+    "admin": "Admin",
+    "seeMorePinned": "Vedi altri ({count})",
+    "pinActions": "Azioni per “{name}”",
+    "removePin": "Rimuovi dai pin",
     "projects": "Progetti",
     "allProjects": "Tutti i progetti"
   },
   "userMenu": {
     "profile": "Profilo",
+    "switchOrganization": "Cambia organizzazione",
+    "devBadge": "DEV",
     "logOut": "Esci",
     "loggingOut": "Uscita in corso…"
   },
