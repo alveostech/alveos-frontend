@@ -19,6 +19,7 @@ import { ISSUE_STATUS_KINDS, type IssueStatusKind, type KindPaging } from "@/app
 import { useAllIssues } from "@/app/_lib/issues/use-all-issues"
 import { useBoardLayout } from "@/app/_lib/issues/use-board-layout"
 import { useIssueChipFilters } from "@/app/_lib/issues/use-issue-chip-filters"
+import { useProjectChipOptions } from "@/app/_lib/issues/use-project-chip-options"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { useActiveSavedView, useSaveIssuesView } from "@/app/_providers/saved-views-provider"
 
@@ -32,7 +33,8 @@ const AllIssues = () => {
   const tLayout = useTranslations("boardLayoutModal")
   const [{ layout, ...chips }, setQueryState] = useAllIssuesQueryState()
   const departments = useReachableDepartments()
-  const { filters, activeFilters, apiFilters } = useIssueChipFilters(chips, setQueryState, departments ?? [], { perDepartment: true })
+  const projectOptions = useProjectChipOptions(chips.project)
+  const { filters, activeFilters, apiFilters } = useIssueChipFilters(chips, setQueryState, departments ?? [], { projectOptions })
   const { data, byKind, loading, error, loadMore, moveIssue } = useAllIssues(apiFilters)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()

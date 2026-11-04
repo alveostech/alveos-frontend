@@ -7,6 +7,7 @@ export const useMyWorkQueryState = () => {
     {
       layout: parseAsStringLiteral(ISSUE_LAYOUTS).withDefault("list"),
       department: parseAsInteger,
+      project: parseAsInteger,
       priority: parseAsStringLiteral(ISSUE_PRIORITIES),
     },
     { history: "replace" },

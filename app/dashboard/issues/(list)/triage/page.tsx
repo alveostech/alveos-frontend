@@ -64,14 +64,15 @@ const NeedsTriagePage = () => {
           {
             id: "department",
             label: department ? tFilters("department", { department: department.name }) : tFilters("departmentAll"),
-            items: [
-              { id: "all", label: t("allDepartments"), onSelect: () => setQueryState({ department: null }) },
-              ...departments.map((item) => ({
-                id: String(item.id),
-                label: item.name,
-                onSelect: () => setQueryState({ department: item.id }),
-              })),
-            ],
+            items: departments.map((item) => ({
+              id: String(item.id),
+              label: item.name,
+              onSelect: () => setQueryState({ department: item.id }),
+            })),
+            search: {
+              placeholder: tFilters("departmentSearch"),
+              allItem: { id: "all", label: t("allDepartments"), onSelect: () => setQueryState({ department: null }) },
+            },
           },
         ]}
       />

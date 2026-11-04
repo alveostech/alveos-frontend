@@ -2076,6 +2076,10 @@
   },
   "issueFilters": {
     "departmentAll": "Reparto: tutti",
+    "departmentSearch": "Cerca reparti",
+    "projectAll": "Progetto: tutti",
+    "projectSearch": "Cerca progetti",
+    "project": "Progetto: {project}",
     "priorityAny": "Priorità: qualsiasi",
     "assigneeAnyone": "Assegnatario: chiunque",
     "typeAll": "Tipo: tutti",

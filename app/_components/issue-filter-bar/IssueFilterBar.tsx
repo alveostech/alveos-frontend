@@ -3,6 +3,7 @@
 import type { ReactNode } from "react"
 import { AddFilterPopover } from "@/app/_components/add-filter-popover/AddFilterPopover"
 import { FilterChip } from "@/app/_components/filter-chip/FilterChip"
+import { SearchableFilterChip } from "@/app/_components/filter-chip/SearchableFilterChip"
 import type { MenuItem } from "@/app/_components/menu/Menu"
 import { useIssueFilterFields } from "@/app/_lib/issues/use-issue-filter-fields"
 import { useIssueFilters } from "@/app/_providers/issue-filters-provider"
@@ -12,6 +13,13 @@ export type IssueFilter = {
   /** The filter and its current value, e.g. "Priority: any". */
   label: string
   items: MenuItem[]
+  /** For long lists: a search field above the options, with what clears the filter kept out of `items`. */
+  search?: {
+    placeholder: string
+    allItem: MenuItem
+    /** Follows what's typed, for options loaded from a server. */
+    onChange?: (query: string) => void
+  }
 }
 
 type IssueFilterBarProps = {
@@ -46,7 +54,17 @@ export const IssueFilterBar = ({ id, filters, leading, actions, canAddFilter = t
           <span aria-hidden="true" className="mx-1 h-5 w-px bg-black/10 dark:bg-white/15" />
         </>
       )}
-      {filters.map((filter) => (
+      {filters.map((filter) => filter.search ? (
+        <SearchableFilterChip
+          key={filter.id}
+          id={`${id}-${filter.id}`}
+          label={filter.label}
+          items={filter.items}
+          allItem={filter.search.allItem}
+          searchPlaceholder={filter.search.placeholder}
+          onSearch={filter.search.onChange}
+        />
+      ) : (
         <FilterChip key={filter.id} id={`${id}-${filter.id}`} label={filter.label} items={filter.items} />
       ))}
       {canAddFilter && <AddFilterPopover id={`${id}-add`} groups={fieldGroups} applied={applied} onApply={apply} />}
