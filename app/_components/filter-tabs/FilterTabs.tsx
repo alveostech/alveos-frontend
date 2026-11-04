@@ -21,6 +21,8 @@ const SIZE_CLASSES: Record<FilterTabsSize, string> = {
   md: "py-2",
 }
 
+type FilterTabsVariant = "underline" | "browser"
+
 type FilterTabsProps<Value extends string> = {
   items: FilterTabItem<Value>[]
   value: Value
@@ -29,7 +31,13 @@ type FilterTabsProps<Value extends string> = {
   label: string
   /** id of the element the tabs filter, which must carry `role="tabpanel"`. */
   controls?: string
+  /** Ignored by the browser variant, which has its own height. */
   size?: FilterTabsSize
+  /**
+   * `browser` looks like `PageTabs`' browser variant, for tabs that switch state instead of routes:
+   * it sits in `DashboardPage`'s `headerBottom`, its active tab a raised card that opens onto the content below.
+   */
+  variant?: FilterTabsVariant
   className?: string
 }
 
@@ -40,8 +48,10 @@ export const FilterTabs = <Value extends string>({
   label,
   controls,
   size = "md",
+  variant = "underline",
   className,
 }: FilterTabsProps<Value>) => {
+  const browser = variant === "browser"
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([])
 
   // Arrow keys move between tabs and select as they go, per the WAI-ARIA tabs
@@ -78,7 +88,7 @@ export const FilterTabs = <Value extends string>({
       role="tablist"
       aria-label={label}
       onKeyDown={handleKeyDown}
-      className={`flex gap-1 ${className ?? ""}`}
+      className={`flex gap-1 ${browser ? "mt-4 -mb-px overflow-x-auto" : ""} ${className ?? ""}`}
     >
       {items.map((item, index) => {
         const selected = item.value === value
@@ -89,11 +99,19 @@ export const FilterTabs = <Value extends string>({
           <div
             key={item.value}
             role="presentation"
-            className={`group flex items-center border-b-2 ${item.action ? "pr-1" : ""} ${
-              selected
-                ? "border-black dark:border-zinc-50"
-                : "border-transparent"
-            }`}
+            className={
+              browser
+                ? `group flex h-10 shrink-0 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${item.action ? "pr-2" : ""} ${
+                    selected
+                      ? "border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/[.145] dark:border-t-white dark:bg-black"
+                      : "border-transparent hover:bg-black/5 dark:hover:bg-white/5"
+                  }`
+                : `group flex items-center border-b-2 ${item.action ? "pr-1" : ""} ${
+                    selected
+                      ? "border-black dark:border-zinc-50"
+                      : "border-transparent"
+                  }`
+            }
           >
             <button
               ref={(element) => {
@@ -105,14 +123,22 @@ export const FilterTabs = <Value extends string>({
               aria-controls={controls}
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(item.value)}
-              className={`flex cursor-pointer items-center gap-2 px-3 ${item.action ? "pr-1" : ""} ${SIZE_CLASSES[size]} text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
-                selected
-                  ? "font-medium text-black dark:text-zinc-50"
-                  : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-              }`}
+              className={
+                browser
+                  ? `flex h-full cursor-pointer items-center gap-2 rounded-t-xl pl-3.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${item.action ? "pr-1.5" : "pr-3.5"} ${
+                      selected
+                        ? "font-medium text-black dark:text-zinc-50"
+                        : "text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+                    }`
+                  : `flex cursor-pointer items-center gap-2 px-3 ${item.action ? "pr-1" : ""} ${SIZE_CLASSES[size]} text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+                      selected
+                        ? "font-medium text-black dark:text-zinc-50"
+                        : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+                    }`
+              }
             >
               {Icon && (
-                <Icon size={15} className="shrink-0" aria-hidden="true" />
+                <Icon size={browser ? 16 : 15} className="shrink-0" aria-hidden="true" />
               )}
               {item.label}
               {item.count !== undefined && (

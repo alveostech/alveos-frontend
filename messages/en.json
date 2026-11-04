@@ -626,6 +626,8 @@
   },
   "organization": {
     "title": "Organization",
+    "tabsLabel": "Organization sections",
+    "activePlan": "{plan} plan",
     "tabs": {
       "overview": "Overview",
       "billing": "Billing",

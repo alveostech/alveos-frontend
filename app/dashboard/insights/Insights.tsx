@@ -5,9 +5,12 @@ import { useFormatter, useTranslations } from "next-intl"
 import {
   ArrowDownToLine,
   ArrowUpRight,
+  Building2,
   ChartNoAxesCombined,
   CircleAlert,
   Clock3,
+  Gauge,
+  LayoutGrid,
   Sparkles,
   Tickets,
   X,
@@ -285,15 +288,16 @@ export const Insights = () => {
       }
       headerBottom={
         <FilterTabs
-          className="mt-3 -mb-px overflow-x-auto"
+          variant="browser"
           label={t("reports")}
           controls="insights-report"
           value={report}
           onChange={setReport}
-          items={(["overview", "service", "teams"] as const).map((value) => ({
-            value,
-            label: t(value),
-          }))}
+          items={[
+            { value: "overview", label: t("overview"), icon: LayoutGrid },
+            { value: "service", label: t("service"), icon: Gauge },
+            { value: "teams", label: t("teams"), icon: Building2 },
+          ]}
         />
       }
     >
