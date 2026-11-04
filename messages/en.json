@@ -6,8 +6,8 @@
     }
   },
   "sidebar": {
-    "pin": "Pin the sidebar open",
-    "unpin": "Unpin the sidebar",
+    "openSidebar": "Open the sidebar",
+    "closeSidebar": "Close the sidebar",
     "yourDepartments": "Your departments",
     "nav": {
       "home": "Home",
@@ -18,13 +18,19 @@
       "organization": "Organisation",
       "staffTools": "Staff tools"
     },
-    "showViews": "Show the views pinned under {name}",
-    "hideViews": "Hide the views pinned under {name}",
+    "mainNavigation": "Main navigation",
+    "workspace": "Workspace",
+    "admin": "Admin",
+    "seeMorePinned": "See more ({count})",
+    "pinActions": "Actions for “{name}”",
+    "removePin": "Remove from pins",
     "projects": "Projects",
     "allProjects": "All projects"
   },
   "userMenu": {
     "profile": "Profile",
+    "switchOrganization": "Switch organization",
+    "devBadge": "DEV",
     "logOut": "Log out",
     "loggingOut": "Logging out…"
   },

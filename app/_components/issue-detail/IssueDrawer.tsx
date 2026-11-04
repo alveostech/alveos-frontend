@@ -10,6 +10,7 @@ import { useIssueDetail, type IssueDetailData } from "@/app/_lib/issues/use-issu
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 import { IssueComposer } from "./IssueComposer"
 import { CopyLinkButton, IssueQuickViewBody, OpenFullPageButton, openIssuePage } from "./IssueQuickView"
+import { PinIssueButton } from "./PinIssueButton"
 import { useIssueManageActions } from "./use-issue-manage-actions"
 import { useSourceReviewDrawer } from "./use-source-review-drawer"
 
@@ -88,6 +89,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
         headerActions={
           issue && (
             <>
+              <PinIssueButton issueId={issue.id} title={issue.title} />
               <OpenFullPageButton issueId={issue.id} />
               <CopyLinkButton issueId={issue.id} />
               {actions.buttons}
