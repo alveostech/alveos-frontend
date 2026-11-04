@@ -1,9 +1,9 @@
 "use client"
 
 import { use, type ReactNode } from "react"
-import { notFound, usePathname } from "next/navigation"
-import { Archive, ArchiveRestore, CircleDot, Folder, LayoutGrid, Settings, Users } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { notFound, usePathname, useRouter } from "next/navigation"
+import { Archive, ArchiveRestore, ArrowUpRight, Folder, LayoutGrid, Settings, Users } from "lucide-react"
+import { useFormatter, useTranslations } from "next-intl"
 import { Banner } from "@/app/_components/banner/Banner"
 import { Button } from "@/app/_components/button/Button"
 import { Chip } from "@/app/_components/chip/Chip"
@@ -34,8 +34,10 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
   const t = useTranslations("project")
   const tProjects = useTranslations("projects")
   const tStatusKind = useTranslations("statusKind")
+  const format = useFormatter()
   const { isPinned, togglePin } = usePinnedViews()
   const pathname = usePathname()
+  const router = useRouter()
   const [issuesQuery, setIssuesQuery] = useProjectIssuesQueryState()
   const { activeFilters } = useIssueChipFilters(issuesQuery, setIssuesQuery, project.departments, { perDepartment: true })
   const canManage = useCanManageProject(project)
@@ -82,7 +84,7 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
               name={project.name}
               pinned={isPinned("projects", pinId)}
               onToggle={() => togglePin("projects", pinId)}
-              revealOnHover={false}
+              boxed
             />
             {/* On the Issues tab only: saves its filters and layout as a view. */}
             {issuesTab && (
@@ -94,6 +96,20 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
               />
             )}
             <ShareButton href={baseHref} />
+            {/* To the organization's issues, with this project picked. */}
+            <Button
+              variant="secondary"
+              size="sm"
+              // Filled on hover: white on the dark theme.
+              className="group/open hover:border-black! hover:bg-black! hover:text-white! dark:hover:border-zinc-50! dark:hover:bg-zinc-50! dark:hover:text-black!"
+              onClick={() => router.push(`/dashboard/issues/all?project=${project.id}`)}
+            >
+              {t("openIssues")}
+              <span className="rounded-md bg-black/5 px-1.5 text-xs leading-[18px] font-normal tabular-nums group-hover/open:bg-white/15 dark:bg-white/10 dark:group-hover/open:bg-black/10">
+                {format.number(issueCount)}
+              </span>
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+            </Button>
             {issuesTab && <NewIssueButton departmentId={project.leadDepartment.id} project={project} />}
           </>
         }
@@ -104,7 +120,6 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
             label={t("tabsLabel")}
             items={[
               { href: baseHref, label: t("tabs.overview"), icon: LayoutGrid, exact: true },
-              { href: `${baseHref}/issues`, label: t("tabs.issues"), icon: CircleDot, count: issueCount },
               { href: `${baseHref}/members`, label: t("tabs.members"), icon: Users, count: project.members.length },
               ...(canManage ? [{ href: `${baseHref}/settings`, label: t("tabs.settings"), icon: Settings, badge: t("adminBadge") }] : []),
             ]}

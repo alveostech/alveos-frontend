@@ -8,15 +8,33 @@ type PinButtonProps = {
   name: string
   /** Off: always shown, e.g. alone in a page header with no row to hover. */
   revealOnHover?: boolean
+  /** Sized like a small square `Button`, to sit beside others in a page header: its square fills on hover, white on the dark theme. The icon is filled when pinned; always shown. */
+  boxed?: boolean
 }
 
 /**
  * Pins something (e.g. a view) to the sidebar. Unpinned, it shows only while
  * its `group` parent is hovered or focused within; pinned, it stays visible, filled.
  */
-export const PinButton = ({ pinned, onToggle, name, revealOnHover = true }: PinButtonProps) => {
+export const PinButton = ({ pinned, onToggle, name, revealOnHover = true, boxed = false }: PinButtonProps) => {
   const t = useTranslations("pinButton")
   const label = pinned ? t("unpin", { name }) : t("pin", { name })
+
+  if (boxed) {
+    return (
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-pressed={pinned}
+        aria-label={label}
+        title={label}
+        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-transparent text-black transition-colors duration-150 ease-in-out hover:border-black hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-black active:bg-zinc-800 dark:text-zinc-50 dark:hover:border-zinc-50 dark:hover:bg-zinc-50 dark:hover:text-black dark:focus-visible:outline-zinc-50 dark:active:bg-zinc-200"
+      >
+        <Pin aria-hidden className={`size-4 rotate-45 ${pinned ? "fill-current" : ""}`} />
+      </button>
+    )
+  }
+
   return (
     <button
       type="button"

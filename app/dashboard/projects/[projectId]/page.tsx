@@ -21,6 +21,8 @@ const ProjectOverviewPage = () => {
   const { data: issues } = useProjectIssues(project)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
+  // The organization's issues, with this project picked.
+  const issuesHref = `/dashboard/issues/all?project=${project.id}`
 
   if (!data) {
     return showLoadingSkeleton ? <Skeleton count={4} /> : null
@@ -33,7 +35,7 @@ const ProjectOverviewPage = () => {
         <AttentionSection
           items={data.attention}
           more={data.moreAttention}
-          moreHref={`/dashboard/projects/${project.id}/issues`}
+          moreHref={issuesHref}
           now={data.now}
           today={data.today}
           onOpenIssue={openIssue}
@@ -41,6 +43,7 @@ const ProjectOverviewPage = () => {
         {/* Side by side, as the department's "Work by status" and sources. */}
         <div className="grid items-start gap-4 md:grid-cols-2">
           <ProgressSection
+            issuesHref={issuesHref}
             statuses={issues?.departments[0]?.statuses ?? []}
             leadDepartmentId={project.leadDepartment.id}
             issues={issues?.issues ?? []}

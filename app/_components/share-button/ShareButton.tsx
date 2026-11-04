@@ -12,7 +12,7 @@ type ShareButtonProps = {
   href: string
 }
 
-/** "Share" in a page header: copies the page's link, then confirms it for a moment. */
+/** An icon-only "Share" in a page header, its square filled on hover (white on the dark theme): copies the page's link, then confirms it for a moment. */
 export const ShareButton = ({ href }: ShareButtonProps) => {
   const t = useTranslations("shareButton")
   const [copied, setCopied] = useState(false)
@@ -27,9 +27,18 @@ export const ShareButton = ({ href }: ShareButtonProps) => {
 
   const copy = () => void navigator.clipboard.writeText(`${window.location.origin}${href}`).then(() => setCopied(true))
 
+  const label = copied ? t("linkCopied") : t("share")
+
   return (
-    <Button variant="secondary" size="sm" icon={copied ? Check : Share2} onClick={copy}>
-      {copied ? t("linkCopied") : t("share")}
-    </Button>
+    <Button
+      variant="ghost"
+      size="sm"
+      square
+      icon={copied ? Check : Share2}
+      aria-label={label}
+      title={label}
+      onClick={copy}
+      className="hover:border-black! hover:bg-black! hover:text-white! dark:hover:border-zinc-50! dark:hover:bg-zinc-50! dark:hover:text-black!"
+    />
   )
 }

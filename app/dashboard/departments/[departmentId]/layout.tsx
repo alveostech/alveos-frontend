@@ -2,17 +2,20 @@
 
 import { use, useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { Users } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { ArrowUpRight, Users } from "lucide-react"
+import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useDepartmentHealth } from "@/app/_lib/issues/use-department-health"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
+import { Button } from "@/app/_components/button/Button"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
 import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
+import { PinButton } from "@/app/_components/pin-button/PinButton"
+import { usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import type { DepartmentSchema } from "@/sdk/api"
 import type { OrganizationMembership } from "@/app/_types/session"
 import { DepartmentProvider } from "./department-context"
@@ -46,6 +49,8 @@ const DepartmentLayout = ({
 }: LayoutProps<"/dashboard/departments/[departmentId]">) => {
   const t = useTranslations("department")
   const tDepartments = useTranslations("departments")
+  const format = useFormatter()
+  const { isPinned, togglePin } = usePinnedViews()
   const { departmentId } = use(params)
   const targetDepartmentId = Number(departmentId)
   const router = useRouter()
@@ -152,8 +157,8 @@ const DepartmentLayout = ({
   ]
 
   const tabs = getDepartmentTabs(department.id)
-  // The issues board scrolls inside its columns, so that tab fills the viewport.
-  const onIssuesTab = tabs.some((tab) => tab.labelKey === "issues" && tab.href === pathname)
+  // The issues board scrolls inside its columns, so that page fills the viewport. It has no tab: pinned views lead to it.
+  const onIssuesPage = pathname === `/dashboard/departments/${department.id}/issues`
 
   return (
     // Shares "+ Filter"'s filters between the Issues tab's filter bar and its "Save view".
@@ -167,30 +172,49 @@ const DepartmentLayout = ({
           </span>
         }
         breadcrumbItems={breadcrumbItems}
-        fillViewport={onIssuesTab}
-        // "New issue" on the Issues tab only.
-        headerActions={onIssuesTab && <NewIssueButton departmentId={department.id} />}
+        fillViewport={onIssuesPage}
+        headerActions={
+          <>
+            {/* "New issue" on the department's issues page only. */}
+            {onIssuesPage && <NewIssueButton departmentId={department.id} />}
+            <PinButton
+              name={department.name}
+              pinned={isPinned("departments", String(department.id))}
+              onToggle={() => togglePin("departments", String(department.id))}
+              boxed
+            />
+            {/* To the organization's issues, with this department picked. */}
+            <Button
+              variant="secondary"
+              size="sm"
+              // Filled on hover: white on the dark theme.
+              className="group/open hover:border-black! hover:bg-black! hover:text-white! dark:hover:border-zinc-50! dark:hover:bg-zinc-50! dark:hover:text-black!"
+              onClick={() => router.push(`/dashboard/issues/all?department=${department.id}`)}
+            >
+              {t("openIssues")}
+              {health && (
+                <span className="rounded-md bg-black/5 px-1.5 text-xs leading-[18px] font-normal tabular-nums group-hover/open:bg-white/15 dark:bg-white/10 dark:group-hover/open:bg-black/10">
+                  {format.number(health.open)}
+                </span>
+              )}
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+            </Button>
+          </>
+        }
         // The tabs sit on the title's row, as on a project.
         titleAside={
           <PageTabs
             variant="pill"
             label={t("tabsLabel")}
-            items={tabs.map((tab) => {
-              // Open issues and team members.
-              const count =
-                tab.labelKey === "issues" ? health?.open ?? null
-                  : tab.labelKey === "members" ? memberCount
-                    : null
-              return {
-                href: tab.href,
-                label: t(`tabs.${tab.labelKey}`),
-                icon: tab.icon,
-                // Overview is the others' parent, so it's active on its own path only.
-                exact: tab.labelKey === "overview",
-                count: count ?? undefined,
-                badge: tab.labelKey === "settings" ? t("adminBadge") : undefined,
-              }
-            })}
+            items={tabs.map((tab) => ({
+              href: tab.href,
+              label: t(`tabs.${tab.labelKey}`),
+              icon: tab.icon,
+              // Overview is the others' parent, so it's active on its own path only.
+              exact: tab.labelKey === "overview",
+              count: tab.labelKey === "members" ? memberCount ?? undefined : undefined,
+              badge: tab.labelKey === "settings" ? t("adminBadge") : undefined,
+            }))}
           />
         }
       >

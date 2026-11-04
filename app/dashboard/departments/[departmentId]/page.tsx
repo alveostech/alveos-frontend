@@ -23,6 +23,8 @@ const DepartmentOverviewPage = () => {
   const data = useDepartmentOverview(department.id)
   const showLoadingSkeleton = useDelayedFlag(data === null, 1000)
   const base = `/dashboard/departments/${department.id}`
+  // The organization's issues, with this department picked.
+  const issuesHref = `/dashboard/issues/all?department=${department.id}`
 
   if (!data) {
     return showLoadingSkeleton ? <Skeleton count={4} /> : null
@@ -37,6 +39,7 @@ const DepartmentOverviewPage = () => {
               label: t("stats.open"),
               value: format.number(data.open),
               footnote: t("stats.openSinceYesterday", { count: data.openSinceYesterday }),
+              href: `${issuesHref}&open=true`,
             },
             {
               // this week's, on the SLA clock; nothing yet without SLA or new issues
@@ -62,12 +65,12 @@ const DepartmentOverviewPage = () => {
         <AttentionSection
           items={data.attention}
           more={data.moreAttention}
-          href={`${base}/issues`}
+          href={issuesHref}
           triageHref={`/dashboard/issues/triage?department=${department.id}`}
           now={data.now}
         />
         <div className="grid items-start gap-4 md:grid-cols-2">
-          <StatusSection issuesHref={`${base}/issues`} statuses={data.statuses} types={data.types}>
+          <StatusSection issuesHref={issuesHref} statuses={data.statuses} types={data.types}>
             <RecurringProblems problems={data.recurring} />
           </StatusSection>
           <SourcesSection channels={data.channels} projects={data.projects} />
