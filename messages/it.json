@@ -1020,6 +1020,7 @@
     "actionError": "Qualcosa è andato storto. Riprova.",
     "tabsLabel": "Sezioni del dipartimento",
     "adminBadge": "Admin",
+    "openIssues": "Apri le issue",
     "tabs": {
       "overview": "Panoramica",
       "issues": "Segnalazioni",
@@ -1356,7 +1357,7 @@
         "title": "Lavoro per stato",
         "byType": "Per tipo",
         "noTypes": "Ancora nessuna issue.",
-        "issues": "Issue"
+        "viewAll": "Vedi tutte le issue"
       },
       "sources": {
         "title": "Da dove arrivano le richieste",
@@ -2105,7 +2106,10 @@
     "department": "Reparto: {department}",
     "assignee": "Assegnatario: {assignee}",
     "type": "Tipo: {type}",
-    "priority": "Priorità: {priority}"
+    "priority": "Priorità: {priority}",
+    "statusAll": "Stato: tutti",
+    "statusOpen": "Stato: aperti",
+    "status": "Stato: {status}"
   },
   "statusKind": {
     "OPEN": "Aperto",
@@ -2314,6 +2318,7 @@
   "project": {
     "visibility": "Guida: {department} · visibile ai suoi {count, plural, one {# membro} other {# membri}}, agli admin di {department} e agli admin dell’organizzazione",
     "tabsLabel": "Sezioni del progetto",
+    "openIssues": "Apri le issue",
     "tabs": {
       "overview": "Panoramica",
       "issues": "Segnalazioni",

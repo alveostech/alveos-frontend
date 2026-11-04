@@ -18,7 +18,7 @@ import { MOCK_SAVED_VIEW_AUDIENCE } from "@/app/_lib/issues/saved-views-mock"
 import { ISSUE_STATUS_KINDS, type IssueStatusKind, type KindPaging } from "@/app/_lib/issues/types"
 import { useAllIssues } from "@/app/_lib/issues/use-all-issues"
 import { useBoardLayout } from "@/app/_lib/issues/use-board-layout"
-import { useIssueChipFilters } from "@/app/_lib/issues/use-issue-chip-filters"
+import { useIssueChipFilters, type IssueChipValues, type OrganizationIssueFilter } from "@/app/_lib/issues/use-issue-chip-filters"
 import { useProjectChipOptions } from "@/app/_lib/issues/use-project-chip-options"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
 import { useActiveSavedView, useSaveIssuesView } from "@/app/_providers/saved-views-provider"
@@ -31,16 +31,47 @@ const AllIssues = () => {
   const tDepartment = useTranslations("department.issues")
   const tStatusKind = useTranslations("statusKind")
   const tLayout = useTranslations("boardLayoutModal")
-  const [{ layout, ...chips }, setQueryState] = useAllIssuesQueryState()
+  const tFilters = useTranslations("issueFilters")
+  const [{ layout, status, open, ...chips }, setQueryState] = useAllIssuesQueryState()
   const departments = useReachableDepartments()
   const projectOptions = useProjectChipOptions(chips.project)
-  const { filters, activeFilters, apiFilters } = useIssueChipFilters(chips, setQueryState, departments ?? [], { projectOptions })
-  const { data, byKind, loading, error, loadMore, moveIssue } = useAllIssues(apiFilters)
+  // Statuses belong to one department, so changing department clears them.
+  const setChips = (next: Partial<IssueChipValues>) =>
+    setQueryState("department" in next ? { ...next, status: null, open: null } : next)
+  const { filters, activeFilters, apiFilters } = useIssueChipFilters(chips, setChips, departments ?? [], { projectOptions })
+  // Only with a department picked, where the Status chip shows what's applied.
+  const statusFilters: OrganizationIssueFilter[] =
+    chips.department === null ? []
+      : status !== null ? [{ field: "status", operator: "IS_ANY_OF", values: [String(status)] }]
+        : open ? [{ field: "statusKind", operator: "IS_NONE_OF", values: ["DONE"] }]
+          : []
+  const { data, byKind, loading, error, loadMore, moveIssue } = useAllIssues([...apiFilters, ...statusFilters])
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
   const { toast, show: showToast, dismiss: dismissToast } = useToast()
   const saveView = useSaveIssuesView()
   const boardLayout = useBoardLayout("all-issues", ISSUE_STATUS_KINDS)
+
+  const departmentStatuses = data?.departments.find(({ department }) => department.id === chips.department)?.statuses ?? []
+  const pickedStatus = departmentStatuses.find((candidate) => candidate.id === status)
+  const statusLabel = pickedStatus ? tFilters("status", { status: pickedStatus.name }) : open ? tFilters("statusOpen") : tFilters("statusAll")
+  const statusChip = {
+    id: "status",
+    label: statusLabel,
+    items: [
+      { id: "all", label: tFilters("statusAll"), onSelect: () => void setQueryState({ status: null, open: null }) },
+      { id: "open", label: tFilters("statusOpen"), onSelect: () => void setQueryState({ status: null, open: true }) },
+      ...departmentStatuses.map(({ id, name }) => ({
+        id: String(id),
+        label: name,
+        onSelect: () => void setQueryState({ status: id, open: null }),
+      })),
+    ],
+  }
+  const allFilters = chips.department === null
+    ? filters
+    : filters.flatMap((filter) => (filter.id === "department" ? [filter, statusChip] : [filter]))
+  const allActiveFilters = chips.department !== null && (pickedStatus || open) ? [...activeFilters, statusLabel] : activeFilters
 
   const sentinel = (kind: IssueStatusKind, className?: string) => (
     <ScrollSentinel
@@ -68,7 +99,7 @@ const AllIssues = () => {
       id="all-issues"
       layout={layout}
       onLayoutChange={(nextLayout) => setQueryState({ layout: nextLayout })}
-      filters={filters}
+      filters={allFilters}
       actions={
         <>
           {layout === "board" && (
@@ -85,7 +116,7 @@ const AllIssues = () => {
             layout={layout}
             columns={ISSUE_STATUS_KINDS.map((kind) => ({ id: kind, label: tStatusKind(kind) }))}
             audience={MOCK_SAVED_VIEW_AUDIENCE}
-            activeFilters={activeFilters}
+            activeFilters={allActiveFilters}
           />
         </>
       }

@@ -1020,6 +1020,7 @@
     "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
     "tabsLabel": "Abteilungsbereiche",
     "adminBadge": "Admin",
+    "openIssues": "Issues öffnen",
     "tabs": {
       "overview": "Übersicht",
       "issues": "Probleme",
@@ -1356,7 +1357,7 @@
         "title": "Arbeit nach Status",
         "byType": "Nach Typ",
         "noTypes": "Noch keine Issues.",
-        "issues": "Issues"
+        "viewAll": "Alle Issues ansehen"
       },
       "sources": {
         "title": "Woher Anfragen kommen",
@@ -2105,7 +2106,10 @@
     "department": "Abteilung: {department}",
     "assignee": "Zuständig: {assignee}",
     "type": "Typ: {type}",
-    "priority": "Priorität: {priority}"
+    "priority": "Priorität: {priority}",
+    "statusAll": "Status: alle",
+    "statusOpen": "Status: offen",
+    "status": "Status: {status}"
   },
   "statusKind": {
     "OPEN": "Offen",
@@ -2314,6 +2318,7 @@
   "project": {
     "visibility": "Leitung: {department} · sichtbar für {count, plural, one {# Mitglied} other {# Mitglieder}}, {department}-Admins und Organisations-Admins",
     "tabsLabel": "Projektbereiche",
+    "openIssues": "Issues öffnen",
     "tabs": {
       "overview": "Übersicht",
       "issues": "Probleme",

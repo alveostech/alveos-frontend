@@ -1020,6 +1020,7 @@
     "actionError": "Ceva n-a mers. Încearcă din nou.",
     "tabsLabel": "Secțiunile departamentului",
     "adminBadge": "Admin",
+    "openIssues": "Deschide issue-urile",
     "tabs": {
       "overview": "Prezentare",
       "issues": "Probleme",
@@ -1356,7 +1357,7 @@
         "title": "Lucru pe stări",
         "byType": "Pe tip",
         "noTypes": "Încă niciun issue.",
-        "issues": "Issue-uri"
+        "viewAll": "Vezi toate issue-urile"
       },
       "sources": {
         "title": "De unde vin cererile",
@@ -2105,7 +2106,10 @@
     "department": "Departament: {department}",
     "assignee": "Responsabil: {assignee}",
     "type": "Tip: {type}",
-    "priority": "Prioritate: {priority}"
+    "priority": "Prioritate: {priority}",
+    "statusAll": "Status: toate",
+    "statusOpen": "Status: deschise",
+    "status": "Status: {status}"
   },
   "statusKind": {
     "OPEN": "Deschis",
@@ -2314,6 +2318,7 @@
   "project": {
     "visibility": "Coordonator: {department} · vizibil pentru {count, plural, one {# membru} few {# membri} other {# de membri}} ai săi, adminii {department} și adminii organizației",
     "tabsLabel": "Secțiunile proiectului",
+    "openIssues": "Deschide issue-urile",
     "tabs": {
       "overview": "Prezentare",
       "issues": "Probleme",

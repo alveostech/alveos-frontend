@@ -1020,6 +1020,7 @@
     "actionError": "Something went wrong. Try again.",
     "tabsLabel": "Department sections",
     "adminBadge": "Admin",
+    "openIssues": "Open issues",
     "tabs": {
       "overview": "Overview",
       "issues": "Issues",
@@ -1356,7 +1357,7 @@
         "title": "Work by status",
         "byType": "By type",
         "noTypes": "No issues yet.",
-        "issues": "Issues"
+        "viewAll": "View all issues"
       },
       "sources": {
         "title": "Where requests come from",
@@ -2105,7 +2106,10 @@
     "department": "Department: {department}",
     "assignee": "Assignee: {assignee}",
     "type": "Type: {type}",
-    "priority": "Priority: {priority}"
+    "priority": "Priority: {priority}",
+    "statusAll": "Status: all",
+    "statusOpen": "Status: open",
+    "status": "Status: {status}"
   },
   "statusKind": {
     "OPEN": "Open",
@@ -2314,6 +2318,7 @@
   "project": {
     "visibility": "Lead: {department} · visible to its {count, plural, one {# member} other {# members}}, {department} admins and org admins",
     "tabsLabel": "Project sections",
+    "openIssues": "Open issues",
     "tabs": {
       "overview": "Overview",
       "issues": "Issues",
