@@ -1,3 +1,4 @@
+import { AssistantProvider } from "@/app/_providers/assistant-provider"
 import { PinnedViewsProvider } from "@/app/_providers/pinned-views-provider"
 import { SavedViewsProvider } from "@/app/_providers/saved-views-provider"
 import { SessionProvider } from "@/app/_providers/session-provider"
@@ -8,10 +9,12 @@ const DashboardLayout = ({ children }: LayoutProps<"/dashboard">) => {
     <SessionProvider>
       <PinnedViewsProvider>
         <SavedViewsProvider>
-          <div className="dashboard-theme flex min-h-screen bg-black text-zinc-50">
-            <Sidebar />
-            {children}
-          </div>
+          <AssistantProvider>
+            <div className="dashboard-theme flex min-h-screen bg-black text-zinc-50">
+              <Sidebar />
+              {children}
+            </div>
+          </AssistantProvider>
         </SavedViewsProvider>
       </PinnedViewsProvider>
     </SessionProvider>

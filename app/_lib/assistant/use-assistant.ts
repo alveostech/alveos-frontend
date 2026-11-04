@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import client from "@/sdk/client"
 import { askAssistantStream } from "./ask-assistant-stream"
@@ -99,6 +99,12 @@ export const useAssistant = () => {
     pending.current = new AbortController()
     setExchanges([])
   }
+
+  // The conversation outlives the page, so it must not follow the user into another organization.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    reset()
+  }, [activeOrganizationId])
 
   return { exchanges, ask, reset }
 }

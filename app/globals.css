@@ -99,3 +99,72 @@ html:has(dialog:modal) {
   width: var(--sidebar-width-collapsed) !important;
 }
 
+/* AlvyOrb. It changes the playback rates of these animations while thinking. */
+.alvy-orb-curves,
+.alvy-orb-ellipse {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.alvy-orb-curves {
+  animation: alvy-orb-spin 18s linear infinite;
+}
+
+.alvy-orb-ellipse {
+  animation: alvy-orb-spin 26s linear infinite reverse;
+}
+
+.alvy-orb-core,
+.alvy-orb-flash {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.alvy-orb-core {
+  animation: alvy-orb-breathe 4s ease-in-out infinite;
+}
+
+.alvy-orb[data-state="done"] .alvy-orb-flash {
+  animation: alvy-orb-flash 400ms ease-out;
+}
+
+.alvy-orb-halo {
+  opacity: 0.769;
+  transition: opacity 300ms ease-out;
+}
+
+.alvy-orb[data-state="thinking"] .alvy-orb-halo {
+  opacity: 1;
+}
+
+@keyframes alvy-orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes alvy-orb-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes alvy-orb-flash {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alvy-orb * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

@@ -1418,6 +1418,33 @@
     "inputLabel": "Nachricht an den Assistenten schreiben",
     "send": "Senden"
   },
+  "aiTag": {
+    "label": "KI"
+  },
+  "alvyPage": {
+    "greeting": "Hallo {name} 👋 Ich bin <alvy>Alvy</alvy>, die Assistenz von Alveos.",
+    "heading": "Wie kann ich dir heute helfen?",
+    "status": "Seit gestern Abend habe ich <strong>{calls, plural, one {# Anruf} other {# Anrufe}} und {emails, plural, one {# E-Mail} other {# E-Mails}}</strong> gelesen. <strong>{needs, plural, one {# Sache braucht} other {# Sachen brauchen}}</strong> dich vor {time}.",
+    "suggestions": {
+      "callToTicket": "Mach aus einem Anruf ein Ticket",
+      "attention": "Was braucht meine Aufmerksamkeit?",
+      "recurring": "Was wiederholt sich?",
+      "weekSummary": "Fasse die Woche zusammen"
+    },
+    "dropFiles": "Loslassen, damit Alvy es analysiert"
+  },
+  "alvyComposer": {
+    "permissions": "Alvy handelt mit deinen Berechtigungen",
+    "autoCreate": "Tickets selbst erstellen",
+    "placeholder": "Frag etwas oder zieh Audio, Video, E-Mail hierher…",
+    "importFile": "Datei importieren",
+    "cite": "Zitieren",
+    "department": "Abteilung: {name}",
+    "dictate": "Diktieren",
+    "removeFile": "{name} entfernen",
+    "filesNotSent": "Alvy kann noch keine Dateien lesen: Nur dein Text wird gesendet.",
+    "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt oder über 500 MB."
+  },
   "assistantChat": {
     "title": "Alvy",
     "description": "Antworten aus deinen Issues, deinen Abteilungen und der Wissensdatenbank.",

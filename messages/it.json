@@ -1418,6 +1418,33 @@
     "inputLabel": "Scrivi un messaggio all'assistente",
     "send": "Invia"
   },
+  "aiTag": {
+    "label": "AI"
+  },
+  "alvyPage": {
+    "greeting": "Ciao {name} 👋 Sono <alvy>Alvy</alvy>, l'assistente di Alveos.",
+    "heading": "Come posso aiutarti oggi?",
+    "status": "Da ieri sera ho letto <strong>{calls, plural, one {# chiamata} other {# chiamate}} e {emails, plural, one {# email} other {# email}}</strong>. <strong>{needs, plural, one {# cosa} other {# cose}}</strong> {needs, plural, one {ha} other {hanno}} bisogno di te prima delle {time}.",
+    "suggestions": {
+      "callToTicket": "Trasforma una chiamata in ticket",
+      "attention": "Cosa richiede la mia attenzione?",
+      "recurring": "Cosa si ripete?",
+      "weekSummary": "Riassumi la settimana"
+    },
+    "dropFiles": "Rilascia per far analizzare ad Alvy"
+  },
+  "alvyComposer": {
+    "permissions": "Alvy agisce con i tuoi permessi",
+    "autoCreate": "Crea i ticket da solo",
+    "placeholder": "Chiedi qualsiasi cosa o trascina qui audio, video, email…",
+    "importFile": "Importa file",
+    "cite": "Cita",
+    "department": "Reparto: {name}",
+    "dictate": "Detta",
+    "removeFile": "Rimuovi {name}",
+    "filesNotSent": "Alvy non legge ancora i file: viene inviato solo il testo.",
+    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o oltre 500 MB."
+  },
   "assistantChat": {
     "title": "Alvy",
     "description": "Risposte dai tuoi issue, dai tuoi reparti e dalla knowledge base.",

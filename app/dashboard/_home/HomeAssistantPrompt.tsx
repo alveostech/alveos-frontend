@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 import { AskBar } from "@/app/_components/ask-bar/AskBar"
 import { AssistantChat } from "@/app/_components/assistant-chat/AssistantChat"
 import { Button } from "@/app/_components/button/Button"
-import { useAssistant } from "@/app/_lib/assistant/use-assistant"
+import { useAssistantConversation } from "@/app/_providers/assistant-provider"
 
 const FOCUS_RING_CLASSES = "outline-none focus-visible:ring-2 focus-visible:ring-[#E3B400]/60"
 
@@ -17,7 +17,7 @@ const SUGGESTION_CLASSES = `h-auto! border-white/8! bg-[#1f1f22]! px-4! py-[9px]
  */
 export const HomeAssistantPrompt = () => {
   const t = useTranslations("home.assistant")
-  const { exchanges, ask, reset } = useAssistant()
+  const { exchanges, ask, reset } = useAssistantConversation()
   const [chatOpen, setChatOpen] = useState(false)
 
   const askInChat = (question: string) => {

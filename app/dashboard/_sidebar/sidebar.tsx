@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, type ReactNode } from "react"
+import { Fragment, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Folders, Users, type LucideIcon } from "lucide-react"
@@ -8,7 +8,8 @@ import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
-import { SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
+import { SIDEBAR_FOCUS_RING, sidebarActiveBar, sidebarEntryColors } from "./sidebar-classes"
+import { ALVY_HREF, SidebarAlvy } from "./SidebarAlvy"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
 import { SidebarIssuesFlyout, SidebarIssuesTree } from "./SidebarIssuesTree"
 import { SidebarToggleIcon } from "./SidebarToggleIcon"
@@ -55,14 +56,7 @@ const SidebarLink = ({
       aria-current={active ? "page" : undefined}
       className={`relative flex shrink-0 items-center rounded-lg text-sm ${SIDEBAR_FOCUS_RING} ${
         collapsed ? "size-9 justify-center" : "h-9 gap-3 px-2.5"
-      } ${sidebarEntryColors(active)} ${
-        // The bar touches the sidebar's edge, past its padding.
-        active
-          ? `before:absolute before:top-2 before:bottom-2 before:w-[3px] before:rounded-r-[3px] before:bg-sidebar-accent ${
-              collapsed ? "before:-left-3.5" : "before:-left-3"
-            }`
-          : ""
-      }`}
+      } ${sidebarEntryColors(active)} ${active ? sidebarActiveBar(collapsed) : ""}`}
     >
       <Icon aria-hidden className="size-[18px] shrink-0" strokeWidth={1.8} />
       {!collapsed && <span className="truncate">{label}</span>}
@@ -98,10 +92,14 @@ export const Sidebar = () => {
   const tRoles = useTranslations("common.roles")
   const myDepartments = useMyDepartments()
   const { pins, openIssues, allIssuesActive } = usePinnedSidebarItems(useReachableDepartments() ?? [])
-  const { collapsed, toggleCollapsed } = useSidebarCollapsed()
+  const { collapsed: preferredCollapsed, toggleCollapsed } = useSidebarCollapsed()
   const { open: issuesOpen, toggleOpen: toggleIssuesOpen } = useSidebarIssuesOpen()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
+  // Alvy's page starts with the sidebar closed, whatever the preference, and only opens on request.
+  const [openedOnAlvy, setOpenedOnAlvy] = useState(false)
+  const onAlvy = pathname === ALVY_HREF
+  const collapsed = onAlvy ? !openedOnAlvy : preferredCollapsed
   const router = useRouter()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const [loggingOut, setLoggingOut] = useState(false)
@@ -144,7 +142,15 @@ export const Sidebar = () => {
 
   // Opening and closing swap one toggle for the other: keyboard users stay on it.
   const handleToggle = () => {
-    toggleCollapsed()
+    if (!onAlvy) {
+      toggleCollapsed()
+    } else {
+      // Opening has to clear a closed preference too: its pre-hydration rule would keep the sidebar narrow.
+      if (collapsed && preferredCollapsed) {
+        toggleCollapsed()
+      }
+      setOpenedOnAlvy(collapsed)
+    }
     requestAnimationFrame(() => toggleRef.current?.focus())
   }
 
@@ -215,27 +221,27 @@ export const Sidebar = () => {
                 if (item.labelKey !== "issues") {
                   return navLink(item)
                 }
-                // A collapsed sidebar has no room for the tree: it opens beside the entry.
-                if (collapsed) {
-                  return (
-                    <SidebarIssuesFlyout
-                      key={item.href}
-                      name={tNav(item.labelKey)}
-                      link={navLink(item, false)}
-                      allIssues={allIssues}
-                      pins={pins}
-                    />
-                  )
-                }
                 return (
-                  <SidebarIssuesTree
-                    key={item.href}
-                    name={tNav(item.labelKey)}
-                    open={issuesOpen}
-                    onToggle={toggleIssuesOpen}
-                    allIssues={allIssues}
-                    pins={pins}
-                  />
+                  <Fragment key={item.href}>
+                    {/* A collapsed sidebar has no room for the tree: it opens beside the entry. */}
+                    {collapsed ? (
+                      <SidebarIssuesFlyout
+                        name={tNav(item.labelKey)}
+                        link={navLink(item, false)}
+                        allIssues={allIssues}
+                        pins={pins}
+                      />
+                    ) : (
+                      <SidebarIssuesTree
+                        name={tNav(item.labelKey)}
+                        open={issuesOpen}
+                        onToggle={toggleIssuesOpen}
+                        allIssues={allIssues}
+                        pins={pins}
+                      />
+                    )}
+                    <SidebarAlvy collapsed={collapsed} />
+                  </Fragment>
                 )
               })}
           </nav>

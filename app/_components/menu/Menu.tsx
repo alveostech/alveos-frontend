@@ -27,6 +27,8 @@ type MenuProps = {
   trigger: Omit<ComponentProps<typeof Button>, "id" | "onClick">
   /** Which edge of the trigger the menu lines up with. */
   align?: "start" | "end"
+  /** Which side of the trigger the menu opens on: `top` for a trigger near the bottom of the screen. */
+  side?: "top" | "bottom"
 }
 
 const ITEM_CLASSES =
@@ -37,7 +39,7 @@ const ITEM_CLASSES =
  * Escape (returning focus to the trigger) and Tab; arrow keys move between
  * items, following the WAI-ARIA menu button pattern.
  */
-export const Menu = ({ id, items, trigger, align = "start" }: MenuProps) => {
+export const Menu = ({ id, items, trigger, align = "start", side = "bottom" }: MenuProps) => {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const itemsRef = useRef<(HTMLButtonElement | null)[]>([])
@@ -117,9 +119,9 @@ export const Menu = ({ id, items, trigger, align = "start" }: MenuProps) => {
           role="menu"
           aria-labelledby={id}
           onKeyDown={handleKeyDown}
-          className={`absolute top-full z-30 mt-1 min-w-44 rounded-lg border border-black/8 bg-white p-1 shadow-lg dark:border-line dark:bg-surface ${
-            align === "end" ? "right-0" : "left-0"
-          }`}
+          className={`absolute z-30 min-w-44 rounded-lg border border-black/8 bg-white p-1 shadow-lg dark:border-line dark:bg-surface ${
+            side === "top" ? "bottom-full mb-1" : "top-full mt-1"
+          } ${align === "end" ? "right-0" : "left-0"}`}
         >
           {items.map((item, index) => {
             const Icon = item.icon

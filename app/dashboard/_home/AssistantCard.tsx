@@ -1,31 +1,26 @@
-import type { CSSProperties, ReactNode } from "react"
+"use client"
+
+import type { ReactNode } from "react"
+import { useRouter } from "next/navigation"
 import { Maximize2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
+import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { LogoMark } from "@/app/_components/logo/Logo"
 import { AutoDraftToggle } from "./AutoDraftToggle"
 import { HomeAssistantPrompt } from "./HomeAssistantPrompt"
 import { ASSISTANT, HOME_GREETING } from "./mockData"
 
-// A tile of the pointy-top hex grid (radius 22): one full cell plus the sides of the offset row below it.
-const HONEYCOMB_TILE =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38.1' height='66'%3E%3Cpath d='M19.05 0 38.1 11V33L19.05 44 0 33V11ZM19.05 44V66' fill='none' stroke='rgba(227,180,0,.17)'/%3E%3C/svg%3E"
-
 // Strongest in the bottom-right corner and gone by the height of the pills, so the text above stays on a clean background.
 const HONEYCOMB_MASK = "linear-gradient(335deg, #000 0%, #000 22%, transparent 52%)"
-
-const HONEYCOMB_STYLE: CSSProperties = {
-  backgroundImage: `url("${HONEYCOMB_TILE}")`,
-  maskImage: HONEYCOMB_MASK,
-  WebkitMaskImage: HONEYCOMB_MASK,
-}
 
 const FOCUS_RING_CLASSES = "outline-none focus-visible:ring-2 focus-visible:ring-[#E3B400]/60"
 
 export const AssistantCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.assistant")
   const tCard = useTranslations("home.card")
+  const router = useRouter()
 
   const hasNews = ASSISTANT.calls + ASSISTANT.emails + ASSISTANT.needsYou > 0
 
@@ -42,11 +37,12 @@ export const AssistantCard = ({ className }: { className?: string }) => {
           pill
           icon={Maximize2}
           aria-label={tCard("expand")}
+          onClick={() => router.push("/dashboard/alvy")}
           className={`size-[42px]! border-white/14! hover:bg-white/10! ${FOCUS_RING_CLASSES}`}
         />
       }
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={HONEYCOMB_STYLE} />
+      <HoneycombTexture stroke="rgba(227,180,0,.17)" mask={HONEYCOMB_MASK} />
 
       <p className="mt-3 text-[14px] text-[#f4f4f5]">
         {t.rich("greeting", {

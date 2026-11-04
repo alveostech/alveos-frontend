@@ -1418,6 +1418,33 @@
     "inputLabel": "Scrie un mesaj asistentului",
     "send": "Trimite"
   },
+  "aiTag": {
+    "label": "AI"
+  },
+  "alvyPage": {
+    "greeting": "Salut {name} 👋 Sunt <alvy>Alvy</alvy>, asistentul Alveos.",
+    "heading": "Cum te pot ajuta astăzi?",
+    "status": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. <strong>{needs, plural, one {# lucru are} few {# lucruri au} other {# de lucruri au}}</strong> nevoie de tine înainte de {time}.",
+    "suggestions": {
+      "callToTicket": "Transformă un apel în tichet",
+      "attention": "Ce necesită atenția mea?",
+      "recurring": "Ce se repetă?",
+      "weekSummary": "Rezumă săptămâna"
+    },
+    "dropFiles": "Eliberează pentru ca Alvy să analizeze"
+  },
+  "alvyComposer": {
+    "permissions": "Alvy acționează cu permisiunile tale",
+    "autoCreate": "Creează tichetele singur",
+    "placeholder": "Întreabă orice sau trage aici audio, video, e-mail…",
+    "importFile": "Importă fișier",
+    "cite": "Citează",
+    "department": "Departament: {name}",
+    "dictate": "Dictează",
+    "removeFile": "Elimină {name}",
+    "filesNotSent": "Alvy nu poate citi încă fișiere: se trimite doar textul.",
+    "rejected": "{count, plural, one {# fișier neadăugat} few {# fișiere neadăugate} other {# de fișiere neadăugate}}: tip neacceptat sau peste 500 MB."
+  },
   "assistantChat": {
     "title": "Alvy",
     "description": "Răspunsuri din issue-urile tale, din departamentele tale și din baza de cunoștințe.",
