@@ -626,6 +626,8 @@
   },
   "organization": {
     "title": "Organisation",
+    "tabsLabel": "Organisationsbereiche",
+    "activePlan": "{plan}-Tarif",
     "tabs": {
       "overview": "Übersicht",
       "billing": "Abrechnung",

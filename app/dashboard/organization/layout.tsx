@@ -8,8 +8,11 @@ import { useTranslations } from "next-intl"
 import { useSession } from "@/app/_providers/session-provider"
 import { ORGANIZATION_SPACE_PARAM } from "@/app/_lib/knowledge/spaces"
 import { Button } from "@/app/_components/button/Button"
+import { Chip } from "@/app/_components/chip/Chip"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
 import { ORGANIZATION_TABS } from "./_tabs/tab-items"
+import { SUBSCRIPTION } from "./billing/billing-data"
 import { OrganizationSummaryProvider } from "./_summary/summary-context"
 import { useSummaryCounts } from "./_summary/use-summary-counts"
 
@@ -18,6 +21,7 @@ const OrganizationLayout = ({
 }: LayoutProps<"/dashboard/organization">) => {
   const t = useTranslations("organization")
   const tRoles = useTranslations("organization.roles")
+  const tBilling = useTranslations("billing")
   const { loading, memberships, activeOrganizationId } = useSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -48,8 +52,18 @@ const OrganizationLayout = ({
 
   return (
     <DashboardPage
-      // Kept for screen readers only: the tabs already say where you are.
-      title={<span className="sr-only">{organizationName}</span>}
+      // The header's px-6 plus 8px: on the left edge of the page content (main's p-8).
+      title={<span className="pl-2">{organizationName}</span>}
+      titleAside={
+        <Link
+          href="/dashboard/organization/billing"
+          className="inline-flex rounded transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50"
+        >
+          <Chip tone="accent">
+            {t("activePlan", { plan: tBilling(`plans.names.${SUBSCRIPTION.planId}`) })}
+          </Chip>
+        </Link>
+      }
       headerActions={activeTab?.labelKey === "roles" ? (
         // no role history in the API yet
         <Button variant="secondary" size="sm" icon={History} disabled title={tRoles("history.comingSoon")}>
@@ -67,25 +81,16 @@ const OrganizationLayout = ({
         </Link>
       )}
       headerBottom={
-        <nav className="mt-4 -mb-px flex gap-1">
-          {ORGANIZATION_TABS.map((tab) => {
-            const active = tab === activeTab
-            return (
-              <Link
-                key={tab.href}
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2 border-b-2 px-3 py-2 text-sm ${
-                  active
-                    ? "border-black font-medium text-black dark:border-white dark:text-zinc-50"
-                    : "border-transparent text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-                }`}
-              >
-                {t(`tabs.${tab.labelKey}`)}
-              </Link>
-            )
-          })}
-        </nav>
+        <PageTabs
+          variant="browser"
+          className="ml-2" // On the content's left edge, like the title.
+          label={t("tabsLabel")}
+          items={ORGANIZATION_TABS.map((tab) => ({
+            href: tab.href,
+            label: t(`tabs.${tab.labelKey}`),
+            icon: tab.icon,
+          }))}
+        />
       }
     >
       <OrganizationSummaryProvider

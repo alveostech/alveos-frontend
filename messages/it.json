@@ -626,6 +626,8 @@
   },
   "organization": {
     "title": "Organizzazione",
+    "tabsLabel": "Sezioni dell'organizzazione",
+    "activePlan": "Piano {plan}",
     "tabs": {
       "overview": "Panoramica",
       "billing": "Fatturazione",

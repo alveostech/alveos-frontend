@@ -626,6 +626,8 @@
   },
   "organization": {
     "title": "Organizație",
+    "tabsLabel": "Secțiunile organizației",
+    "activePlan": "Plan {plan}",
     "tabs": {
       "overview": "Prezentare generală",
       "billing": "Facturare",
