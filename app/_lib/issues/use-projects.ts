@@ -63,11 +63,14 @@ export const useProjects = (scope: "mine" | "visible" | "organization", { search
   return { projects, error, reload: useCallback(() => setVersion((current) => current + 1), []) }
 }
 
-/** One project; `notFound` also covers one the user can't reach, since the API doesn't tell them apart. */
-export const useProjectDetail = (projectId: number) => {
-  const [state, setState] = useState<{ projectId: number, project: ProjectSummary | null } | null>(null)
+/** One project, or none to load for `null`; `notFound` also covers one the user can't reach, since the API doesn't tell them apart. */
+export const useProjectDetail = (projectId: number | null) => {
+  const [state, setState] = useState<{ projectId: number | null, project: ProjectSummary | null } | null>(null)
 
   useEffect(() => {
+    if (projectId === null) {
+      return
+    }
     let cancelled = false
 
     void client.projects.getProject({ handler: { targetProjectId: projectId } })

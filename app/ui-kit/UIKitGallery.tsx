@@ -57,6 +57,7 @@ import { SupervisionCard, WhoSeesItCard } from "@/app/_components/project-audien
 import { DepartmentChip } from "@/app/_components/department-chip/DepartmentChip"
 import { StatCard } from "@/app/_components/stat-card/StatCard"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
+import { SearchableFilterChip } from "@/app/_components/filter-chip/SearchableFilterChip"
 import { Chip } from "@/app/_components/chip/Chip"
 import { StatusDot } from "@/app/_components/status-dot/StatusDot"
 import { AssistantPanel } from "@/app/_components/assistant-panel/AssistantPanel"
@@ -392,6 +393,16 @@ export const UIKitGallery = () => {
             ]}
           />
         </div>
+      </Section>
+
+      <Section title="Searchable filter chip">
+        <SearchableFilterChip
+          id="searchable-filter-chip"
+          label="Project: all"
+          searchPlaceholder="Search projects"
+          allItem={{ id: "all", label: "Project: all", onSelect: () => {} }}
+          items={["Apollo", "Atlas", "Borealis", "Website redesign"].map((name) => ({ id: name, label: name, onSelect: () => {} }))}
+        />
       </Section>
 
       <Section title="Modal">

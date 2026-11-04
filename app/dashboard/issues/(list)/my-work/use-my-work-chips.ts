@@ -2,6 +2,7 @@
 
 import { useMyWorkQueryState } from "@/app/_hooks/use-my-work-query-state"
 import { useIssueChipFilters, type IssueChipValues } from "@/app/_lib/issues/use-issue-chip-filters"
+import { useProjectChipOptions } from "@/app/_lib/issues/use-project-chip-options"
 import { useSession } from "@/app/_providers/session-provider"
 
 /**
@@ -24,9 +25,12 @@ const useMyDepartmentsEverywhere = () => {
 export const useMyWorkChips = () => {
   const [values, setValues] = useMyWorkQueryState()
   // Only what changed: a key sent as undefined would count as a change.
-  const onChange = ({ department, priority }: Partial<IssueChipValues>) => setValues({
+  const onChange = ({ department, priority, project }: Partial<IssueChipValues>) => setValues({
     ...(department !== undefined && { department }),
     ...(priority !== undefined && { priority }),
+    ...(project !== undefined && { project }),
   })
-  return useIssueChipFilters(values, onChange, useMyDepartmentsEverywhere())
+  // The projects of the active organization only, though My work spans them all.
+  const projectOptions = useProjectChipOptions(values.project)
+  return useIssueChipFilters(values, onChange, useMyDepartmentsEverywhere(), { projectOptions })
 }

@@ -18,7 +18,6 @@ import { ISSUE_STATUS_KINDS, type ChecklistItem, type KindPaging } from "@/app/_
 import { saveChecklistItemDone, type useMyWork } from "@/app/_lib/issues/use-my-work"
 import { useIssueFilters } from "@/app/_providers/issue-filters-provider"
 import { MyWorkEmpty } from "./MyWorkEmpty"
-import { useMyWorkChips } from "./use-my-work-chips"
 
 type MyWorkListProps = Pick<ComponentProps<typeof MultiDepartmentBoard>, "kinds" | "onHideColumn"> & {
   /** Loaded by the page, whose "Layout" counts the same issues. */
@@ -28,9 +27,9 @@ type MyWorkListProps = Pick<ComponentProps<typeof MultiDepartmentBoard>, "kinds"
 export const MyWorkList = ({ work, kinds, onHideColumn }: MyWorkListProps) => {
   const t = useTranslations("issues.myWork")
   const format = useFormatter()
-  const { workFilters } = useMyWorkChips()
   const { applied } = useIssueFilters()
-  const [{ layout }] = useMyWorkQueryState()
+  const [{ layout, department, priority, project }] = useMyWorkQueryState()
+  const chipPicked = department !== null || priority !== null || project !== null
   const { groups, issues, now, today, loading, error } = work
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   // A ticked item stays on the list, struck through, until the next load: a misclick can be undone.
@@ -48,7 +47,7 @@ export const MyWorkList = ({ work, kinds, onHideColumn }: MyWorkListProps) => {
 
   // With a filter on, the list stays: it's the filter that left it empty.
   const nothingAssigned = !issues.length && Object.values(groups).every((group) => !group.length)
-  if (nothingAssigned && !workFilters.length && !applied.length) {
+  if (nothingAssigned && !chipPicked && !applied.length) {
     return <MyWorkEmpty />
   }
 

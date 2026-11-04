@@ -7,9 +7,8 @@ export const useAllIssuesQueryState = () => {
     {
       layout: parseAsStringLiteral(ISSUE_LAYOUTS).withDefault("list"),
       department: parseAsInteger,
+      project: parseAsInteger,
       priority: parseAsStringLiteral(ISSUE_PRIORITIES),
-      assignee: parseAsInteger,
-      type: parseAsInteger,
     },
     { history: "replace" },
   )

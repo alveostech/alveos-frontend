@@ -2076,6 +2076,10 @@
   },
   "issueFilters": {
     "departmentAll": "Departament: toate",
+    "departmentSearch": "Caută departamente",
+    "projectAll": "Proiect: toate",
+    "projectSearch": "Caută proiecte",
+    "project": "Proiect: {project}",
     "priorityAny": "Prioritate: oricare",
     "assigneeAnyone": "Responsabil: oricine",
     "typeAll": "Tip: toate",

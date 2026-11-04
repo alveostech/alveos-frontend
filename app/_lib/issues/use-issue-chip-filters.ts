@@ -6,6 +6,7 @@ import type client from "@/sdk/client"
 import { ISSUE_PRIORITIES, type IssuePriority } from "./types"
 import { useDepartmentFilterOptions } from "./use-department-filter-options"
 import { useDepartmentIssueTypes } from "./use-department-issue-types"
+import type { ProjectChipOptions } from "./use-project-chip-options"
 
 /** What the chips can narrow every kind of work by; My work's checklist items take these too. */
 export type WorkFilter = NonNullable<Parameters<typeof client.issues.listMyChecklistItems>[0]["filters"]>[number]
@@ -18,6 +19,7 @@ export type IssueChipValues = {
   priority: IssuePriority | null
   assignee?: number | null
   type?: number | null
+  project?: number | null
 }
 
 const isAny = (field: WorkFilter["field"], value: string | number | null): WorkFilter[] =>
@@ -32,9 +34,10 @@ type Named = { id: number, name: string }
 export type DepartmentChipOptions = { department: { id: number }, assignees: Named[], issueTypes: Named[] }
 
 /** The API filters for what's picked; a page that needs them before the chips (e.g. to load their options) builds them here. */
-export const toIssueChipApiFilters = ({ department, priority, assignee = null, type = null }: IssueChipValues): OrganizationIssueFilter[] => [
+export const toIssueChipApiFilters = ({ department, priority, assignee = null, type = null, project = null }: IssueChipValues): OrganizationIssueFilter[] => [
   ...isAny("department", department),
   ...isAny("priority", priority),
+  ...(project === null ? [] : [{ field: "project" as const, operator: "IS_ANY_OF" as const, values: [String(project)] }]),
   ...(assignee === null ? [] : [{ field: "assignee" as const, operator: "IS_ANY_OF" as const, values: [String(assignee)] }]),
   ...(type === null ? [] : [{ field: "type" as const, operator: "IS_ANY_OF" as const, values: [String(type)] }]),
 ]
@@ -44,13 +47,14 @@ export const toIssueChipApiFilters = ({ department, priority, assignee = null, t
  * page, e.g. in the URL). Assignee and type belong to one department, so with `perDepartment`
  * their chips show once a department is picked; changing department clears them. Their options
  * come from the department's own lists, or from `departmentOptions` when given: someone outside a
- * department can't read its lists.
+ * department can't read its lists. With `projectOptions`, a searchable Project chip follows the
+ * department's: a project spans departments, so changing department keeps it.
  */
 export const useIssueChipFilters = (
   values: IssueChipValues,
   onChange: (next: Partial<IssueChipValues>) => void,
   departments: { id: number, name: string }[],
-  { perDepartment = false, departmentOptions }: { perDepartment?: boolean, departmentOptions?: DepartmentChipOptions[] } = {},
+  { perDepartment = false, departmentOptions, projectOptions }: { perDepartment?: boolean, departmentOptions?: DepartmentChipOptions[], projectOptions?: ProjectChipOptions } = {},
 ) => {
   const t = useTranslations("issueFilters")
   const tPriority = useTranslations("issuePriority.values")
@@ -65,20 +69,40 @@ export const useIssueChipFilters = (
   const { members, types } = departmentOptions ? { members: given?.assignees ?? [], types: given?.issueTypes ?? [] } : loaded
   const pickedAssignee = members.find((member) => member.id === assignee)
   const pickedType = types.find((issueType) => issueType.id === type)
+  const pickedProject = projectOptions?.picked
 
   const filters: IssueFilter[] = [
     {
       id: "department",
       label: pickedDepartment ? t("department", { department: pickedDepartment.name }) : t("departmentAll"),
-      items: [
-        { id: "all", label: t("departmentAll"), onSelect: () => onChange({ department: null, assignee: null, type: null }) },
-        ...departments.map(({ id, name }) => ({
-          id: String(id),
-          label: name,
-          onSelect: () => onChange({ department: id, assignee: null, type: null }),
-        })),
-      ],
+      items: departments.map(({ id, name }) => ({
+        id: String(id),
+        label: name,
+        onSelect: () => onChange({ department: id, assignee: null, type: null }),
+      })),
+      search: {
+        placeholder: t("departmentSearch"),
+        allItem: { id: "all", label: t("departmentAll"), onSelect: () => onChange({ department: null, assignee: null, type: null }) },
+      },
     },
+    ...(projectOptions
+      ? [
+          {
+            id: "project",
+            label: pickedProject ? t("project", { project: pickedProject.name }) : t("projectAll"),
+            items: projectOptions.projects.map(({ id, name }) => ({
+              id: String(id),
+              label: name,
+              onSelect: () => onChange({ project: id }),
+            })),
+            search: {
+              placeholder: t("projectSearch"),
+              allItem: { id: "all", label: t("projectAll"), onSelect: () => onChange({ project: null }) },
+              onChange: projectOptions.onSearch,
+            },
+          },
+        ]
+      : []),
     ...(perDepartment && pickedDepartment
       ? [
           {
@@ -109,7 +133,7 @@ export const useIssueChipFilters = (
     },
   ]
 
-  const picked: Record<string, unknown> = { department: pickedDepartment, assignee: pickedAssignee, type: pickedType, priority }
+  const picked: Record<string, unknown> = { department: pickedDepartment, project: pickedProject, assignee: pickedAssignee, type: pickedType, priority }
   const activeFilters = filters.filter(({ id }) => picked[id]).map(({ label }) => label)
 
   const workFilters: WorkFilter[] = [...isAny("department", department), ...isAny("priority", priority)]
