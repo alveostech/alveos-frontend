@@ -1424,7 +1424,7 @@
   "alvyPage": {
     "greeting": "Hallo {name} 👋 Ich bin <alvy>Alvy</alvy>, die Assistenz von Alveos.",
     "heading": "Wie kann ich dir heute helfen?",
-    "status": "Seit gestern Abend habe ich <strong>{calls, plural, one {# Anruf} other {# Anrufe}} und {emails, plural, one {# E-Mail} other {# E-Mails}}</strong> gelesen. <strong>{needs, plural, one {# Sache braucht} other {# Sachen brauchen}}</strong> dich vor {time}.",
+    "intro": "Gib mir einen Anruf, ein Video oder eine E-Mail:<br></br>Ich transkribiere, verstehe das Problem und erstelle die Tickets für dich.",
     "suggestions": {
       "callToTicket": "Mach aus einem Anruf ein Ticket",
       "attention": "Was braucht meine Aufmerksamkeit?",

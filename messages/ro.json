@@ -1424,7 +1424,7 @@
   "alvyPage": {
     "greeting": "Salut {name} 👋 Sunt <alvy>Alvy</alvy>, asistentul Alveos.",
     "heading": "Cum te pot ajuta astăzi?",
-    "status": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. <strong>{needs, plural, one {# lucru are} few {# lucruri au} other {# de lucruri au}}</strong> nevoie de tine înainte de {time}.",
+    "intro": "Dă-mi un apel, un videoclip sau un e-mail:<br></br>transcriu, înțeleg problema și deschid tichetele pentru tine.",
     "suggestions": {
       "callToTicket": "Transformă un apel în tichet",
       "attention": "Ce necesită atenția mea?",

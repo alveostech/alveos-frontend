@@ -12,7 +12,6 @@ import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOve
 import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { useAssistantConversation } from "@/app/_providers/assistant-provider"
 import { useSession } from "@/app/_providers/session-provider"
-import { ASSISTANT } from "../_home/mockData"
 import { ALVY_CITATIONS, ALVY_DEPARTMENTS } from "./mockData"
 
 // Full on the right at mid height, fading to the left and to the top.
@@ -25,8 +24,6 @@ const SUGGESTIONS: { key: "callToTicket" | "attention" | "recurring" | "weekSumm
   { key: "weekSummary", icon: AlignLeft },
 ]
 
-const strong = (chunks: ReactNode) => <strong className="font-semibold text-[#f4f4f5]">{chunks}</strong>
-
 /** The Alvy page: a welcome with the sphere until the first question, then the conversation. */
 export const AlvyScreen = () => {
   const t = useTranslations("alvyPage")
@@ -37,7 +34,6 @@ export const AlvyScreen = () => {
   const { exchanges, ask, reset } = useAssistantConversation()
   const { files, rejected, add, remove, clear } = useAlvyFiles()
   const started = exchanges.length > 0
-  const hasNews = ASSISTANT.calls + ASSISTANT.emails + ASSISTANT.needsYou > 0
 
   const handleAsk = (question: string) => {
     clear()
@@ -103,17 +99,9 @@ export const AlvyScreen = () => {
                 })}
               </p>
               <h2 className="mt-2 text-center text-[40px] leading-tight font-bold tracking-[-0.03em] text-[#f4f4f5]">{t("heading")}</h2>
-              {hasNews && (
-                <p className="mt-2.5 text-center text-[15px] text-[#a1a1aa]">
-                  {t.rich("status", {
-                    calls: ASSISTANT.calls,
-                    emails: ASSISTANT.emails,
-                    needs: ASSISTANT.needsYou,
-                    time: ASSISTANT.deadline,
-                    strong,
-                  })}
-                </p>
-              )}
+              <p className="mt-2.5 text-center text-[15px] text-[#a1a1aa]">
+                {t.rich("intro", { br: () => <br /> })}
+              </p>
 
               <div className="mt-[26px] w-full max-w-[740px]">{composer(false)}</div>
 
