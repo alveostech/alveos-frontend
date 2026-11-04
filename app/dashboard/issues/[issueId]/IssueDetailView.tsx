@@ -18,6 +18,7 @@ import { useSourceReviewDrawer } from "@/app/_components/issue-detail/use-source
 import { Button } from "@/app/_components/button/Button"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
+import { draftIssueReply } from "@/app/_lib/issues/issue-ai"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
@@ -148,6 +149,7 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
                 people={data.options.people}
                 onSend={local.send}
                 onUpload={(file) => uploadIssueAttachment(issue.id, file)}
+                onDraft={data.readOnly ? undefined : () => draftIssueReply(issue.id)}
               />
             </IssueConversation>
           </section>

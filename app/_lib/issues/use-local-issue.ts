@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import type { IssueChecklistItemSchema } from "@/sdk/api"
 import client from "@/sdk/client"
+import { reviewIssueSource } from "./issue-ai"
 import { toChecklistEntry, toIssueField, toMessageEntry } from "./issue-detail-api"
 import { notifyIssuesChanged } from "./issue-events"
 import { mockSourceReview } from "./source-review-mock"
@@ -19,6 +20,7 @@ import type {
   IssueSource,
   IssueSourceKind,
   OutgoingMessage,
+  ProposedChange,
 } from "./types"
 
 /** How long an attached file shows as processing before its change set is ready. */
@@ -132,9 +134,9 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
 
   const processing = state?.issue.sources.some((source) => source.state === "processing") ?? false
 
-  // Attached files get their change set after a moment, as if processed.
+  // A mock issue's attached files get their change set after a moment, as if processed; a live issue's go to the API.
   useEffect(() => {
-    if (!processing) {
+    if (!processing || live) {
       return
     }
     const timeout = setTimeout(
@@ -155,7 +157,7 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
       PROCESSING_MS,
     )
     return () => clearTimeout(timeout)
-  }, [processing])
+  }, [processing, live])
 
   /** Adds a message to the conversation, posted to the API for a live issue; resolves to whether it went. */
   const send = async({ body, internal, mentionedUserIds, attachments }: OutgoingMessage) => {
@@ -314,23 +316,40 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     })
   }
 
-  const attach = (files: File[]) =>
-    updateIssue((issue) => {
-      const firstId = nextId(issue.sources)
-      return {
-        ...issue,
-        sources: [
-          ...issue.sources,
-          ...files.map((file, index): IssueSource => ({
-            id: firstId + index,
-            title: file.name,
-            kind: kindOf(file),
-            uploadedBy: actor,
-            state: "processing",
-          })),
-        ],
-      }
-    })
+  /**
+   * Adds files as sources, processing. A live issue's are uploaded and read by the language model, each
+   * becoming ready to review (or failed) on its own; a mock issue's get a mock change set after a moment.
+   */
+  const attach = (files: File[]) => {
+    const issue = state?.issue
+    if (!issue) {
+      return
+    }
+    const firstId = nextId(issue.sources)
+    const added = files.map((file, index) => ({
+      file,
+      source: { id: firstId + index, title: file.name, kind: kindOf(file), uploadedBy: actor, state: "processing" } satisfies IssueSource,
+    }))
+    updateIssue((current) => ({ ...current, sources: [...current.sources, ...added.map(({ source }) => source)] }))
+    if (!live) {
+      return
+    }
+    for (const { file, source } of added) {
+      void reviewIssueSource(issue, file).then((result) =>
+        updateIssueById(issue.id, (current) => ({
+          ...current,
+          sources: current.sources.map((item): IssueSource => {
+            if (item.id !== source.id) {
+              return item
+            }
+            return "review" in result
+              ? { ...item, state: "toReview", proposedChanges: result.review.changes.length, review: result.review }
+              : { ...item, state: "failed", reason: result.failure }
+          }),
+        })),
+      )
+    }
+  }
 
   /** The issue with one property changed by hand and logged; the same issue when the value doesn't change. */
   const withEdit = (change: IssueEdit) =>
@@ -472,14 +491,81 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
   const saveDraft = (sourceId: number, decisions: ChangeDecision[]) =>
     update((current) => ({ ...current, drafts: { ...current.drafts, [sourceId]: decisions } }))
 
+  /** Saves the accepted changes of a live issue's source review, which the issue already shows; a refusal shows the warning. */
+  const saveReviewChanges = async(issue: IssueDetail, changes: ProposedChange[]) => {
+    const handler = { targetIssueId: issue.id }
+    const issueId = issue.id
+    const properties: { statusId?: number, assigneeId?: number, priority?: IssueDetail["priority"] } = {}
+    const requests: Promise<{ status: number }>[] = []
+    for (const change of changes) {
+      switch (change.kind) {
+        case "note":
+          requests.push(client.issues.postIssueMessage({ handler, issueId, body: change.body, internal: true, mentionedUserIds: [], attachmentIds: [] }))
+          break
+        case "field":
+          requests.push(client.issues.setIssueFieldValue({
+            handler,
+            issueId,
+            fieldId: change.fieldId,
+            ...(change.optionIds ? { optionIds: change.optionIds } : { value: change.to }),
+          }))
+          break
+        case "checklistItem":
+          requests.push(client.issues.createIssueChecklistItem({
+            handler,
+            issueId,
+            text: change.text,
+            assigneeId: change.assignee?.id ?? null,
+            due: change.due,
+            reminder: change.due !== null && change.reminder,
+          }))
+          break
+        case "status":
+          properties.statusId = change.to.id
+          break
+        case "assignee":
+          properties.assigneeId = change.to.id
+          break
+        case "priority":
+          properties.priority = change.to
+          break
+        case "newIssue":
+          requests.push(client.issues.createIssue({
+            handler: { targetDepartmentId: issue.department.id },
+            title: change.title,
+            description: change.title,
+            typeId: issue.type.id,
+            priority: issue.priority,
+          }))
+          break
+        case "otherIssue":
+          // the API doesn't propose these
+          break
+      }
+    }
+    if (Object.keys(properties).length > 0) {
+      requests.push(client.issues.updateIssue({ handler, issueId, ...properties }))
+    }
+
+    setEditFailed(false)
+    const saved = await Promise.all(requests.map((request) => request.then(({ status }) => status === 200, () => false)))
+    if (saved.includes(false)) {
+      setEditFailed(true)
+    }
+    notifyIssuesChanged()
+  }
+
   /**
    * Applies the accepted changes of `source`'s review to the issue, each logged
    * as coming from the source at its moment (`timed` sources only), and marks
-   * the source processed. Rejected changes are dropped.
+   * the source processed. Rejected changes are dropped. A live issue's are saved too.
    */
-  const applyReview = (source: IssueSource, decisions: ChangeDecision[], timed: boolean) =>
+  const applyReview = (source: IssueSource, decisions: ChangeDecision[], timed: boolean) => {
+    const accepted = decisions.filter((decision) => decision.accepted).map((decision) => decision.change)
+    if (live && state) {
+      void saveReviewChanges(state.issue, accepted)
+    }
     update(({ issue, source: loaded, drafts }) => {
-      const accepted = decisions.filter((decision) => decision.accepted).map((decision) => decision.change)
       const now = new Date().toISOString()
       let next = { ...issue }
       const entries: IssueConversationEntry[] = []
@@ -540,6 +626,7 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
         },
       }
     })
+  }
 
   return {
     /** `null` until an issue comes in. */

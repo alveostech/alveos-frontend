@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from "react"
-import { Paperclip } from "lucide-react"
+import { Paperclip, Sparkles } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { MentionMenu } from "@/app/_components/mention-menu/MentionMenu"
@@ -10,6 +10,8 @@ import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedC
 import type { MessageAttachment, OutgoingMessage, PersonRef } from "@/app/_lib/issues/types"
 
 type ComposerMode = "reply" | "note"
+
+const ERROR_MESSAGES = { send: "sendError", attach: "attachError", draft: "draftError" } as const
 
 // Enough to pick from while typing; more letters narrow it down.
 const MAX_SUGGESTIONS = 5
@@ -27,6 +29,8 @@ type IssueComposerProps = {
   onSend: (message: OutgoingMessage) => Promise<boolean>
   /** Uploads a file to send with the message; without it, there's no attach button. */
   onUpload?: (file: File) => Promise<MessageAttachment | null>
+  /** Drafts a reply with the language model, `null` when it can't; without it, there's no draft button. */
+  onDraft?: () => Promise<string | null>
 }
 
 /** What's typed after an "@" right before the caret, and where that "@" is; `null` when the caret isn't in a mention. */
@@ -39,14 +43,15 @@ const mentionAt = (value: string, caret: number) => {
  * Writes on an issue: a reply the requester sees, or an internal note only the team sees.
  * "@" suggests people to mention; files can go with the message.
  */
-export const IssueComposer = ({ id, requester, variant = "full", people = [], onSend, onUpload }: IssueComposerProps) => {
+export const IssueComposer = ({ id, requester, variant = "full", people = [], onSend, onUpload, onDraft }: IssueComposerProps) => {
   const t = useTranslations("issueDetail.composer")
   const [mode, setMode] = useState<ComposerMode>("reply")
   const [body, setBody] = useState("")
   const [attachments, setAttachments] = useState<MessageAttachment[]>([])
   const [uploading, setUploading] = useState(0)
   const [sending, setSending] = useState(false)
-  const [error, setError] = useState<"send" | "attach" | null>(null)
+  const [drafting, setDrafting] = useState(false)
+  const [error, setError] = useState<"send" | "attach" | "draft" | null>(null)
   const [mention, setMention] = useState<{ start: number, query: string } | null>(null)
   const fieldRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -118,6 +123,25 @@ export const IssueComposer = ({ id, requester, variant = "full", people = [], on
     void attach(files)
   }
 
+  /** Puts a drafted reply in the field, replacing what was typed, as a reply to the requester. */
+  const draft = async() => {
+    if (!onDraft || drafting) {
+      return
+    }
+    setDrafting(true)
+    setError(null)
+    const drafted = await onDraft()
+    setDrafting(false)
+    if (drafted === null) {
+      setError("draft")
+      return
+    }
+    setMode("reply")
+    setBody(drafted)
+    setMention(null)
+    requestAnimationFrame(() => fieldRef.current?.focus())
+  }
+
   const handleSubmit = async(event: FormEvent) => {
     event.preventDefault()
     const trimmed = body.trim()
@@ -181,19 +205,34 @@ export const IssueComposer = ({ id, requester, variant = "full", people = [], on
     </>
   )
 
+  const draftButton = onDraft && (
+    <Button
+      variant="ghost"
+      size={variant === "compact" ? "md" : "sm"}
+      square={variant === "compact"}
+      icon={Sparkles}
+      aria-label={t("draftReply")}
+      title={t("draftReply")}
+      loading={drafting}
+      onClick={() => void draft()}
+    >
+      {t("draftReply")}
+    </Button>
+  )
+
   const extras = (attachments.length > 0 || error) && (
     <div className="flex flex-col gap-1.5">
       <MessageAttachments attachments={attachments} onRemove={(removed) => setAttachments((current) => current.filter((item) => item.id !== removed.id))} />
       {error && (
         <p aria-live="polite" className="text-xs text-red-600 dark:text-red-400">
-          {t(error === "send" ? "sendError" : "attachError")}
+          {t(ERROR_MESSAGES[error])}
         </p>
       )}
     </div>
   )
 
   const menu = <MentionMenu id={menuId} people={suggestions} onPick={pick} />
-  const busy = sending || uploading > 0
+  const busy = sending || uploading > 0 || drafting
 
   if (variant === "compact") {
     return (
@@ -212,6 +251,7 @@ export const IssueComposer = ({ id, requester, variant = "full", people = [], on
             />
             {menu}
           </div>
+          {draftButton}
           {attachButton}
           <Button type="submit" size="md" loading={sending} disabled={busy}>
             {t("send")}
@@ -242,6 +282,7 @@ export const IssueComposer = ({ id, requester, variant = "full", people = [], on
       </div>
       {extras && <div className="px-3 pb-2">{extras}</div>}
       <div className="flex items-center justify-end gap-2 border-t border-black/5 px-3 py-2 dark:border-white/10">
+        {draftButton && <div className="mr-auto">{draftButton}</div>}
         {attachButton}
         <Button type="submit" size="sm" loading={sending} disabled={busy}>
           {internal ? t("addNote") : t("sendReply")}

@@ -1,0 +1,75 @@
+import client from "@/sdk/client"
+
+type AskAssistantBody = Parameters<typeof client.assistant.askAssistant>[0]
+type AskAssistantAnswer = Awaited<ReturnType<typeof client.assistant.askAssistant>>["data"]
+
+export type AssistantStreamResult = { answer: AskAssistantAnswer } | { failure: "unavailable" | "failed" }
+
+/** One Server-Sent Event: its name and its JSON data. */
+const parseEvent = (block: string) => {
+  let event = "message"
+  let data = ""
+  for (const line of block.split("\n")) {
+    if (line.startsWith("event:")) {
+      event = line.slice(6).trim()
+    } else if (line.startsWith("data:")) {
+      data += line.slice(5).trim()
+    }
+  }
+  try {
+    return { event, data: JSON.parse(data) as unknown }
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Asks Alvy through `askAssistantStream`, passing each piece of the answer to `onText` as it's written.
+ * The SDK client can't read a stream, so this is a plain `fetch` with the same base URL, cookies and language.
+ */
+export const askAssistantStream = async(body: AskAssistantBody, onText: (text: string) => void, signal?: AbortSignal): Promise<AssistantStreamResult> => {
+  let response: Response
+  try {
+    response = await fetch(`${client.instance.defaults.baseURL}/assistant/ask/stream`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        ...(document.documentElement.lang && { "Accept-Language": document.documentElement.lang }),
+      },
+      body: JSON.stringify(body),
+      signal,
+    })
+  } catch {
+    return { failure: "failed" }
+  }
+  if (!response.ok || !response.body) {
+    return { failure: response.status === 503 ? "unavailable" : "failed" }
+  }
+
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let buffered = ""
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) {
+        return { failure: "failed" }
+      }
+      buffered += value
+      const blocks = buffered.split("\n\n")
+      buffered = blocks.pop() ?? ""
+      for (const block of blocks) {
+        const parsed = parseEvent(block)
+        if (parsed?.event === "delta") {
+          onText((parsed.data as { text: string }).text)
+        } else if (parsed?.event === "done") {
+          return { answer: parsed.data as AskAssistantAnswer }
+        } else if (parsed?.event === "error") {
+          return { failure: (parsed.data as { reason: "unavailable" | "failed" }).reason }
+        }
+      }
+    }
+  } catch {
+    return { failure: "failed" }
+  }
+}

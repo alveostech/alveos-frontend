@@ -4,6 +4,7 @@ import type { KeyboardEvent } from "react"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { draftIssueReply } from "@/app/_lib/issues/issue-ai"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import { useIssueDetail } from "@/app/_lib/issues/use-issue-detail"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
@@ -93,6 +94,7 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
           people={data.options.people}
           onSend={local.send}
           onUpload={(file) => uploadIssueAttachment(issue.id, file)}
+          onDraft={data.readOnly ? undefined : () => draftIssueReply(issue.id)}
         />
       </footer>
       <SourceReviewDrawer {...sourceReview.drawerProps} />

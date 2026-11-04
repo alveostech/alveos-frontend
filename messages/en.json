@@ -82,7 +82,7 @@
       "autoDraftHint": "Alveos writes, you send",
       "tryAsking": "Try asking",
       "suggestions": {
-        "showThings": "{count, plural, one {Show me that one thing} other {Show me the # things}}",
+        "needsMe": "What needs me today?",
         "recurringProblems": "Which problems keep coming back?",
         "weekSummary": "Summarize this week for me"
       }
@@ -1411,6 +1411,23 @@
     "inputLabel": "Write a message to the assistant",
     "send": "Send"
   },
+  "assistantChat": {
+    "title": "Alvy",
+    "description": "Answers from your issues, your departments and the knowledge base.",
+    "newChat": "New chat",
+    "placeholder": "Ask a follow-up…",
+    "you": "You:",
+    "thinking": "Alvy is thinking",
+    "unavailable": "Alvy isn't available right now. Try again in a moment.",
+    "failed": "Something went wrong. Try again.",
+    "sources": {
+      "label": "From the knowledge base",
+      "cited": "Cited",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "titleMatch": "Matched by its title, no passage."
+    }
+  },
   "breadcrumb": {
     "label": "Breadcrumb"
   },
@@ -2613,6 +2630,12 @@
       "review": "Review",
       "open": "Open",
       "processing": "Processing…",
+      "failed": "Not processed",
+      "failures": {
+        "unsupported": "Can’t be read yet: attach a PDF, Word or text file (e.g. a call transcript)",
+        "unavailable": "The AI review isn’t available right now. Attach it again later.",
+        "failed": "Something went wrong while processing it. Attach it again."
+      },
       "attachShort": "Attach",
       "allSources": "All sources ({count})"
     },
@@ -2681,7 +2704,9 @@
       "send": "Send",
       "attach": "Attach files",
       "sendError": "Couldn’t send the message. Try again.",
-      "attachError": "Couldn’t attach a file. Check its type and size (25 MB at most)."
+      "attachError": "Couldn’t attach a file. Check its type and size (25 MB at most).",
+      "draftReply": "Draft with AI",
+      "draftError": "Couldn’t draft a reply right now. Try again or write it yourself."
     },
     "properties": {
       "label": "Properties",

@@ -82,7 +82,7 @@
       "autoDraftHint": "Alveos scrive, tu invii",
       "tryAsking": "Prova a chiedere",
       "suggestions": {
-        "showThings": "{count, plural, one {Mostrami quella cosa} other {Mostrami le # cose}}",
+        "needsMe": "Cosa richiede la mia attenzione oggi?",
         "recurringProblems": "Quali problemi continuano a ripresentarsi?",
         "weekSummary": "Riassumimi questa settimana"
       }
@@ -1411,6 +1411,23 @@
     "inputLabel": "Scrivi un messaggio all'assistente",
     "send": "Invia"
   },
+  "assistantChat": {
+    "title": "Alvy",
+    "description": "Risposte dai tuoi issue, dai tuoi reparti e dalla knowledge base.",
+    "newChat": "Nuova chat",
+    "placeholder": "Fai un'altra domanda…",
+    "you": "Tu:",
+    "thinking": "Alvy sta pensando",
+    "unavailable": "Alvy non è disponibile in questo momento. Riprova tra poco.",
+    "failed": "Qualcosa è andato storto. Riprova.",
+    "sources": {
+      "label": "Dalla knowledge base",
+      "cited": "Citata",
+      "showMore": "Mostra tutto",
+      "showLess": "Mostra meno",
+      "titleMatch": "Trovata dal titolo, nessun passaggio."
+    }
+  },
   "breadcrumb": {
     "label": "Percorso di navigazione"
   },
@@ -2613,6 +2630,12 @@
       "review": "Rivedi",
       "open": "Apri",
       "processing": "In elaborazione…",
+      "failed": "Non elaborata",
+      "failures": {
+        "unsupported": "Non si può ancora leggere: allega un PDF, un file Word o di testo (per esempio la trascrizione di una chiamata)",
+        "unavailable": "La revisione AI non è disponibile in questo momento. Allegala di nuovo più tardi.",
+        "failed": "Qualcosa è andato storto durante l’elaborazione. Allegala di nuovo."
+      },
       "attachShort": "Allega",
       "allSources": "Tutte le fonti ({count})"
     },
@@ -2681,7 +2704,9 @@
       "send": "Invia",
       "attach": "Allega file",
       "sendError": "Non è stato possibile inviare il messaggio. Riprova.",
-      "attachError": "Non è stato possibile allegare un file. Controlla tipo e dimensione (massimo 25 MB)."
+      "attachError": "Non è stato possibile allegare un file. Controlla tipo e dimensione (massimo 25 MB).",
+      "draftReply": "Bozza con AI",
+      "draftError": "Non è stato possibile scrivere una bozza ora. Riprova o scrivila tu."
     },
     "properties": {
       "label": "Proprietà",

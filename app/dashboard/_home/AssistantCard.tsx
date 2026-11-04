@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react"
 import { Maximize2 } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { AskBar } from "@/app/_components/ask-bar/AskBar"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
 import { LogoMark } from "@/app/_components/logo/Logo"
 import { AutoDraftToggle } from "./AutoDraftToggle"
+import { HomeAssistantPrompt } from "./HomeAssistantPrompt"
 import { ASSISTANT, HOME_GREETING } from "./mockData"
 
 // A tile of the pointy-top hex grid (radius 22): one full cell plus the sides of the offset row below it.
@@ -22,8 +22,6 @@ const HONEYCOMB_STYLE: CSSProperties = {
 }
 
 const FOCUS_RING_CLASSES = "outline-none focus-visible:ring-2 focus-visible:ring-[#E3B400]/60"
-
-const SUGGESTION_CLASSES = `h-auto! border-white/8! bg-[#1f1f22]! px-4! py-[9px]! text-[13px]! text-[#f4f4f5]! hover:bg-white/10! ${FOCUS_RING_CLASSES}`
 
 export const AssistantCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.assistant")
@@ -76,24 +74,7 @@ export const AssistantCard = ({ className }: { className?: string }) => {
 
       <AutoDraftToggle initialChecked={ASSISTANT.autoDraft} />
 
-      <div className="mt-auto flex flex-col gap-3 pt-3">
-        <div className="flex flex-col items-start gap-2">
-          <span className="text-[13px] text-[#a1a1aa]">{t("tryAsking")}</span>
-          {ASSISTANT.needsYou > 0 && (
-            <Button variant="surface" size="sm" pill className={SUGGESTION_CLASSES}>
-              {t("suggestions.showThings", { count: ASSISTANT.needsYou })}
-            </Button>
-          )}
-          <Button variant="surface" size="sm" pill className={SUGGESTION_CLASSES}>
-            {t("suggestions.recurringProblems")}
-          </Button>
-          <Button variant="surface" size="sm" pill className={SUGGESTION_CLASSES}>
-            {t("suggestions.weekSummary")}
-          </Button>
-        </div>
-
-        <AskBar />
-      </div>
+      <HomeAssistantPrompt />
     </DashboardCard>
   )
 }

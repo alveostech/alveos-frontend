@@ -82,7 +82,7 @@
       "autoDraftHint": "Alveos schreibt, du sendest",
       "tryAsking": "Frag zum Beispiel",
       "suggestions": {
-        "showThings": "{count, plural, one {Zeig mir die eine Sache} other {Zeig mir die # Sachen}}",
+        "needsMe": "Was braucht heute meine Aufmerksamkeit?",
         "recurringProblems": "Welche Probleme treten immer wieder auf?",
         "weekSummary": "Fass diese Woche für mich zusammen"
       }
@@ -1411,6 +1411,23 @@
     "inputLabel": "Nachricht an den Assistenten schreiben",
     "send": "Senden"
   },
+  "assistantChat": {
+    "title": "Alvy",
+    "description": "Antworten aus deinen Issues, deinen Abteilungen und der Wissensdatenbank.",
+    "newChat": "Neuer Chat",
+    "placeholder": "Stell eine Anschlussfrage…",
+    "you": "Du:",
+    "thinking": "Alvy denkt nach",
+    "unavailable": "Alvy ist gerade nicht verfügbar. Versuch es gleich noch einmal.",
+    "failed": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "sources": {
+      "label": "Aus der Wissensdatenbank",
+      "cited": "Zitiert",
+      "showMore": "Mehr anzeigen",
+      "showLess": "Weniger anzeigen",
+      "titleMatch": "Über den Titel gefunden, keine Textstelle."
+    }
+  },
   "breadcrumb": {
     "label": "Brotkrümelnavigation"
   },
@@ -2613,6 +2630,12 @@
       "review": "Prüfen",
       "open": "Öffnen",
       "processing": "Wird verarbeitet …",
+      "failed": "Nicht verarbeitet",
+      "failures": {
+        "unsupported": "Kann noch nicht gelesen werden: Häng eine PDF-, Word- oder Textdatei an (z. B. das Transkript eines Anrufs)",
+        "unavailable": "Die KI-Prüfung ist gerade nicht verfügbar. Häng die Datei später noch einmal an.",
+        "failed": "Bei der Verarbeitung ist etwas schiefgelaufen. Häng die Datei noch einmal an."
+      },
       "attachShort": "Anhängen",
       "allSources": "Alle Quellen ({count})"
     },
@@ -2681,7 +2704,9 @@
       "send": "Senden",
       "attach": "Dateien anhängen",
       "sendError": "Die Nachricht konnte nicht gesendet werden. Versuch es noch einmal.",
-      "attachError": "Eine Datei konnte nicht angehängt werden. Prüf Typ und Größe (höchstens 25 MB)."
+      "attachError": "Eine Datei konnte nicht angehängt werden. Prüf Typ und Größe (höchstens 25 MB).",
+      "draftReply": "Entwurf mit KI",
+      "draftError": "Gerade konnte kein Entwurf erstellt werden. Versuch es noch einmal oder schreib selbst."
     },
     "properties": {
       "label": "Eigenschaften",

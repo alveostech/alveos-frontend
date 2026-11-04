@@ -43,6 +43,10 @@ const IssueSourceRow = ({ source, compact = false, onOpen }: IssueSourceRowProps
       detail = t("uploaded", { kind, name: source.uploadedBy })
       status = <span className={`${PILL_CLASSES} bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300`}>{t("processing")}</span>
       break
+    case "failed":
+      detail = t(`failures.${source.reason}`)
+      status = <span className={`${PILL_CLASSES} bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300`}>{t("failed")}</span>
+      break
     case "toReview":
       detail = t("uploaded", { kind, name: source.uploadedBy })
       status = (

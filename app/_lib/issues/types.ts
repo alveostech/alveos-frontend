@@ -297,14 +297,20 @@ export type IssueChecklistEntry = {
 
 export type IssueSourceKind = SourceKind | "email"
 
+/** Why a source couldn't be processed: a file it can't read (e.g. a recording), the language model off, or anything else. */
+export type SourceFailure = "unsupported" | "unavailable" | "failed"
+
 /** Evidence attached to an issue: still being processed, its change set waiting for review, or already processed. */
 export type IssueSource = {
   id: number
   title: string
   kind: IssueSourceKind
   uploadedBy: string
+  /** What the language model produced, for a live issue's source; mock sources build theirs when opened. */
+  review?: SourceReview
 } & (
   | { state: "processing" }
+  | { state: "failed", reason: SourceFailure }
   | { state: "toReview", proposedChanges: number }
   /** The changes its review applied to the issue, as accepted (and maybe edited). */
   | { state: "processed", appliedChanges: ProposedChange[] }
@@ -404,7 +410,8 @@ export type ProposedChange = {
 } & (
   /** The summary, added as an internal note. */
   | { kind: "note", body: string }
-  | { kind: "field", fieldId: number, name: string, from: string | null, to: string }
+  /** `optionIds` for a select field, as proposed: `to` holds their names. */
+  | { kind: "field", fieldId: number, name: string, from: string | null, to: string, optionIds?: number[] }
   | { kind: "checklistItem", text: string, assignee: PersonRef | null, due: string | null, reminder: boolean }
   /** Never to a Done status: closing stays a deliberate action of the home department. */
   | { kind: "status", from: IssueStatus, to: IssueStatus }

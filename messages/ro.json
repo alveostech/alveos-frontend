@@ -82,7 +82,7 @@
       "autoDraftHint": "Alveos scrie, tu trimiți",
       "tryAsking": "Încearcă să întrebi",
       "suggestions": {
-        "showThings": "{count, plural, one {Arată-mi acel lucru} few {Arată-mi cele # lucruri} other {Arată-mi cele # de lucruri}}",
+        "needsMe": "Ce are nevoie de mine azi?",
         "recurringProblems": "Ce probleme tot revin?",
         "weekSummary": "Rezumă-mi săptămâna asta"
       }
@@ -1411,6 +1411,23 @@
     "inputLabel": "Scrie un mesaj asistentului",
     "send": "Trimite"
   },
+  "assistantChat": {
+    "title": "Alvy",
+    "description": "Răspunsuri din issue-urile tale, din departamentele tale și din baza de cunoștințe.",
+    "newChat": "Chat nou",
+    "placeholder": "Pune o întrebare suplimentară…",
+    "you": "Tu:",
+    "thinking": "Alvy se gândește",
+    "unavailable": "Alvy nu este disponibil acum. Încearcă din nou peste puțin timp.",
+    "failed": "Ceva n-a mers. Încearcă din nou.",
+    "sources": {
+      "label": "Din baza de cunoștințe",
+      "cited": "Citată",
+      "showMore": "Arată tot",
+      "showLess": "Arată mai puțin",
+      "titleMatch": "Găsită după titlu, fără pasaj."
+    }
+  },
   "breadcrumb": {
     "label": "Cale de navigare"
   },
@@ -2613,6 +2630,12 @@
       "review": "Revizuiește",
       "open": "Deschide",
       "processing": "Se procesează…",
+      "failed": "Neprocesată",
+      "failures": {
+        "unsupported": "Nu poate fi citită încă: atașează un PDF, un fișier Word sau text (de exemplu, transcrierea unui apel)",
+        "unavailable": "Revizuirea AI nu este disponibilă acum. Atașeaz-o din nou mai târziu.",
+        "failed": "Ceva n-a mers la procesare. Atașeaz-o din nou."
+      },
       "attachShort": "Atașează",
       "allSources": "Toate sursele ({count})"
     },
@@ -2681,7 +2704,9 @@
       "send": "Trimite",
       "attach": "Atașează fișiere",
       "sendError": "Mesajul nu a putut fi trimis. Încearcă din nou.",
-      "attachError": "Un fișier nu a putut fi atașat. Verifică tipul și dimensiunea (maximum 25 MB)."
+      "attachError": "Un fișier nu a putut fi atașat. Verifică tipul și dimensiunea (maximum 25 MB).",
+      "draftReply": "Ciornă cu AI",
+      "draftError": "Nu am putut scrie o ciornă acum. Încearcă din nou sau scrie-o tu."
     },
     "properties": {
       "label": "Proprietăți",

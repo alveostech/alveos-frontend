@@ -3,6 +3,7 @@
 import { useEffect, useState, type KeyboardEvent } from "react"
 import { Drawer } from "@/app/_components/dialog/Drawer"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
+import { draftIssueReply } from "@/app/_lib/issues/issue-ai"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetail } from "@/app/_lib/issues/types"
 import { useIssueDetail, type IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
@@ -104,6 +105,7 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
                 people={shown?.options.people}
                 onSend={local.send}
                 onUpload={(file) => uploadIssueAttachment(issue.id, file)}
+                onDraft={shown?.readOnly ? undefined : () => draftIssueReply(issue.id)}
               />
             </div>
           )

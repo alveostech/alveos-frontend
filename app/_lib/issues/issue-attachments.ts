@@ -7,6 +7,13 @@ type AttachmentMimeType = Parameters<typeof client.issues.createIssueAttachment>
  * Uploads a file for a message on the issue: declares it, PUTs it to the URL the API signs, then
  * confirms it. `null` when any step fails, e.g. a type or size the API doesn't take.
  */
+// Browsers often give no type for these
+const TYPES_BY_EXTENSION: Record<string, string> = { md: "text/markdown", markdown: "text/markdown", txt: "text/plain" }
+
+/** The file's type, or the one its extension implies when the browser gives none. */
+const mimeTypeOf = (file: File) =>
+  (file.type || TYPES_BY_EXTENSION[file.name.split(".").pop()?.toLowerCase() ?? ""] || "") as AttachmentMimeType
+
 export const uploadIssueAttachment = async(issueId: number, file: File): Promise<MessageAttachment | null> => {
   const handler = { targetIssueId: issueId }
   try {
@@ -15,14 +22,14 @@ export const uploadIssueAttachment = async(issueId: number, file: File): Promise
       issueId,
       fileName: file.name,
       // the API answers 400 for a type it doesn't take
-      mimeType: file.type as AttachmentMimeType,
+      mimeType: mimeTypeOf(file),
       size: file.size,
     })
     if (created.status !== 200) {
       return null
     }
     // Content-Type is signed: it must match what was declared
-    const upload = await fetch(created.data.uploadUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file })
+    const upload = await fetch(created.data.uploadUrl, { method: "PUT", headers: { "Content-Type": mimeTypeOf(file) }, body: file })
     if (!upload.ok) {
       return null
     }
