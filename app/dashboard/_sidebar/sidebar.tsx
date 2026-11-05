@@ -48,7 +48,7 @@ const SidebarLink = ({
   exact?: boolean
   /** Off where something else shows its name on hover. */
   tooltip?: boolean
-  /** The experimental look: no outline, a yellow light rising from inside its bottom edge (see .sidebar-glow-entry). */
+  /** The experimental look: invisible at rest, lit from below by a soft yellow light (see .sidebar-glow-entry). */
   glow?: boolean
 }) => {
   const active = pathname === href || (!exact && pathname.startsWith(`${href}/`))
@@ -58,8 +58,8 @@ const SidebarLink = ({
       href={href}
       aria-label={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
-      className={`relative flex shrink-0 items-center text-sm ${glow ? "" : "rounded-xl"} ${SIDEBAR_FOCUS_RING} ${
-        collapsed ? "size-9 justify-center" : `h-9 gap-2 ${glow ? "px-3.5" : "px-2.5"}`
+      className={`relative flex shrink-0 items-center rounded-xl text-sm ${SIDEBAR_FOCUS_RING} ${
+        collapsed ? "size-9 justify-center" : "h-9 gap-2 px-2.5"
       } ${glow ? "sidebar-glow-entry border border-transparent" : sidebarEntryColors(active)}`}
     >
       <Icon aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
