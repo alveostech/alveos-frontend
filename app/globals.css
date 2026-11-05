@@ -177,3 +177,61 @@ html:has(dialog:modal) {
   }
 }
 
+
+/*
+ * Experimental sidebar entry (Knowledge Base only, for now). No outline: a faint pill of surface, and a yellow light
+ * that rises from inside its bottom edge. A hint of it on hover, fully on (and spilling a little beneath) for the current page.
+ */
+.sidebar-glow-entry {
+  --glow-accent: 245 211 59;
+  position: relative;
+  isolation: isolate;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-sidebar-text);
+  transition: color 250ms ease, background-color 250ms ease, box-shadow 400ms ease;
+}
+
+/* The light, kept inside the pill. */
+.sidebar-glow-entry::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(70% 120% at 50% 135%, rgb(var(--glow-accent) / 0.32), rgb(var(--glow-accent) / 0) 70%);
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.sidebar-glow-entry:hover {
+  background: rgb(255 255 255 / 0.05);
+  color: #ffffff;
+}
+
+.sidebar-glow-entry:hover::before {
+  opacity: 0.6;
+}
+
+.sidebar-glow-entry[aria-current="page"] {
+  background: rgb(255 255 255 / 0.05);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -10px rgb(var(--glow-accent) / 0.45);
+}
+
+.sidebar-glow-entry[aria-current="page"]::before {
+  opacity: 1;
+}
+
+.sidebar-glow-entry[aria-current="page"] svg {
+  color: rgb(var(--glow-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-glow-entry,
+  .sidebar-glow-entry::before {
+    transition: none;
+  }
+}
