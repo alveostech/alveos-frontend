@@ -1441,10 +1441,14 @@
     "department": "Abteilung: {name}",
     "dictate": "Diktieren",
     "removeFile": "{name} entfernen",
-    "filesNotSent": "Alvy kann noch keine Dateien lesen: Nur dein Text wird gesendet.",
-    "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt oder über 500 MB."
+    "uploading": "Dateien werden hochgeladen…",
+    "uploadFailed": "{count, plural, one {# Datei konnte nicht hochgeladen werden} other {# Dateien konnten nicht hochgeladen werden}}: entfernen und erneut hinzufügen.",
+    "fileUploading": "wird hochgeladen",
+    "fileFailed": "Hochladen fehlgeschlagen",
+    "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt oder zu groß (max. 25 MB, 5 MB für Bilder)."
   },
   "assistantChat": {
+    "files": "Gesendete Dateien",
     "title": "Alvy",
     "description": "Antworten aus deinen Issues, deinen Abteilungen und der Wissensdatenbank.",
     "newChat": "Neuer Chat",
@@ -1459,6 +1463,48 @@
       "showMore": "Mehr anzeigen",
       "showLess": "Weniger anzeigen",
       "titleMatch": "Über den Titel gefunden, keine Textstelle."
+    },
+    "actionsLabel": "Vorgeschlagene Aktionen",
+    "actions": {
+      "types": {
+        "CREATE_ISSUE": "Neues Issue",
+        "UPDATE_ISSUE": "Issue-Änderung",
+        "CREATE_ARTICLE_DRAFT": "Artikelentwurf",
+        "UPDATE_ARTICLE": "Artikeländerung",
+        "SAVE_FILE_TO_KNOWLEDGE": "Zur Wissensdatenbank hinzufügen"
+      },
+      "fields": {
+        "department": "Abteilung",
+        "type": "Typ",
+        "priority": "Priorität",
+        "assignee": "Zuständig",
+        "due": "Fällig",
+        "labels": "Labels",
+        "status": "Status",
+        "space": "Bereich",
+        "file": "Datei",
+        "title": "Titel"
+      },
+      "unassigned": "Nicht zugewiesen",
+      "none": "keine",
+      "showContent": "Inhalt anzeigen",
+      "whatChanges": "Was sich ändert",
+      "confirm": "Bestätigen",
+      "dismiss": "Verwerfen",
+      "done": "Erledigt",
+      "failed": "Konnte nicht ausgeführt werden",
+      "dismissed": "Verworfen",
+      "requestFailed": "Alveos ist nicht erreichbar: bitte erneut versuchen.",
+      "openIssue": "{key} öffnen",
+      "openItem": "In der Wissensdatenbank öffnen"
+    },
+    "tools": {
+      "search_knowledge": "Durchsuche die Wissensdatenbank…",
+      "read_knowledge_item": "Lese die Wissensdatenbank…",
+      "get_issue": "Sehe mir das Issue an…",
+      "get_department_options": "Prüfe die Abteilung…",
+      "proposing": "Bereite einen Vorschlag vor…",
+      "working": "Arbeite daran…"
     }
   },
   "breadcrumb": {

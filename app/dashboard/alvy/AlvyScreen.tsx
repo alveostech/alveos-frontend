@@ -29,13 +29,14 @@ export const AlvyScreen = () => {
   const tHome = useTranslations("home.assistant")
   const tChat = useTranslations("assistantChat")
   const { user } = useSession()
-  const { exchanges, ask, reset } = useAssistantConversation()
-  const { files, rejected, add, remove, clear } = useAlvyFiles()
+  const { exchanges, ask, reset, confirm, dismiss } = useAssistantConversation()
+  const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
   const started = exchanges.length > 0
 
+  // the composer only sends once every file is uploaded; failed ones stay behind
   const handleAsk = (question: string) => {
     clear()
-    void ask(question)
+    void ask(question, ready)
   }
 
   const composer = (autoFocus: boolean) => (
@@ -110,7 +111,7 @@ export const AlvyScreen = () => {
                 </Button>
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-2 pb-6">
-                <AssistantConversation exchanges={exchanges} active />
+                <AssistantConversation exchanges={exchanges} active onConfirmAction={confirm} onDismissAction={dismiss} />
               </div>
               <div className="mx-auto w-full max-w-[788px] shrink-0 px-6 pb-4">{composer(true)}</div>
             </div>

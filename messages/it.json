@@ -1441,10 +1441,14 @@
     "department": "Reparto: {name}",
     "dictate": "Detta",
     "removeFile": "Rimuovi {name}",
-    "filesNotSent": "Alvy non legge ancora i file: viene inviato solo il testo.",
-    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o oltre 500 MB."
+    "uploading": "Caricamento dei file…",
+    "uploadFailed": "{count, plural, one {# file non caricato} other {# file non caricati}}: rimuovi e aggiungi di nuovo.",
+    "fileUploading": "in caricamento",
+    "fileFailed": "caricamento non riuscito",
+    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o troppo grande (max 25 MB, 5 MB per le immagini)."
   },
   "assistantChat": {
+    "files": "File inviati",
     "title": "Alvy",
     "description": "Risposte dai tuoi issue, dai tuoi reparti e dalla knowledge base.",
     "newChat": "Nuova chat",
@@ -1459,6 +1463,48 @@
       "showMore": "Mostra tutto",
       "showLess": "Mostra meno",
       "titleMatch": "Trovata dal titolo, nessun passaggio."
+    },
+    "actionsLabel": "Azioni proposte",
+    "actions": {
+      "types": {
+        "CREATE_ISSUE": "Nuova issue",
+        "UPDATE_ISSUE": "Modifica issue",
+        "CREATE_ARTICLE_DRAFT": "Bozza di articolo",
+        "UPDATE_ARTICLE": "Modifica articolo",
+        "SAVE_FILE_TO_KNOWLEDGE": "Aggiunta alla knowledge base"
+      },
+      "fields": {
+        "department": "Reparto",
+        "type": "Tipo",
+        "priority": "Priorità",
+        "assignee": "Assegnatario",
+        "due": "Scadenza",
+        "labels": "Etichette",
+        "status": "Stato",
+        "space": "Spazio",
+        "file": "File",
+        "title": "Titolo"
+      },
+      "unassigned": "Non assegnata",
+      "none": "nessuno",
+      "showContent": "Mostra il contenuto",
+      "whatChanges": "Cosa cambia",
+      "confirm": "Conferma",
+      "dismiss": "Scarta",
+      "done": "Fatto",
+      "failed": "Non è stato possibile farlo",
+      "dismissed": "Scartata",
+      "requestFailed": "Impossibile raggiungere Alveos: riprova.",
+      "openIssue": "Apri {key}",
+      "openItem": "Apri nella knowledge base"
+    },
+    "tools": {
+      "search_knowledge": "Cerco nella knowledge base…",
+      "read_knowledge_item": "Leggo la knowledge base…",
+      "get_issue": "Guardo l'issue…",
+      "get_department_options": "Controllo il reparto…",
+      "proposing": "Preparo una proposta…",
+      "working": "Ci sto lavorando…"
     }
   },
   "breadcrumb": {

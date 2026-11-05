@@ -1441,10 +1441,14 @@
     "department": "Departament: {name}",
     "dictate": "Dictează",
     "removeFile": "Elimină {name}",
-    "filesNotSent": "Alvy nu poate citi încă fișiere: se trimite doar textul.",
-    "rejected": "{count, plural, one {# fișier neadăugat} few {# fișiere neadăugate} other {# de fișiere neadăugate}}: tip neacceptat sau peste 500 MB."
+    "uploading": "Se încarcă fișierele…",
+    "uploadFailed": "{count, plural, one {# fișier nu a putut fi încărcat} few {# fișiere nu au putut fi încărcate} other {# de fișiere nu au putut fi încărcate}}: elimină și adaugă din nou.",
+    "fileUploading": "se încarcă",
+    "fileFailed": "încărcare eșuată",
+    "rejected": "{count, plural, one {# fișier neadăugat} few {# fișiere neadăugate} other {# de fișiere neadăugate}}: tip neacceptat sau prea mare (max. 25 MB, 5 MB pentru imagini)."
   },
   "assistantChat": {
+    "files": "Fișiere trimise",
     "title": "Alvy",
     "description": "Răspunsuri din issue-urile tale, din departamentele tale și din baza de cunoștințe.",
     "newChat": "Chat nou",
@@ -1459,6 +1463,48 @@
       "showMore": "Arată tot",
       "showLess": "Arată mai puțin",
       "titleMatch": "Găsită după titlu, fără pasaj."
+    },
+    "actionsLabel": "Acțiuni propuse",
+    "actions": {
+      "types": {
+        "CREATE_ISSUE": "Issue nou",
+        "UPDATE_ISSUE": "Modificare issue",
+        "CREATE_ARTICLE_DRAFT": "Ciornă de articol",
+        "UPDATE_ARTICLE": "Modificare articol",
+        "SAVE_FILE_TO_KNOWLEDGE": "Adăugare în baza de cunoștințe"
+      },
+      "fields": {
+        "department": "Departament",
+        "type": "Tip",
+        "priority": "Prioritate",
+        "assignee": "Responsabil",
+        "due": "Termen",
+        "labels": "Etichete",
+        "status": "Stare",
+        "space": "Spațiu",
+        "file": "Fișier",
+        "title": "Titlu"
+      },
+      "unassigned": "Neatribuit",
+      "none": "nimic",
+      "showContent": "Arată conținutul",
+      "whatChanges": "Ce se schimbă",
+      "confirm": "Confirmă",
+      "dismiss": "Renunță",
+      "done": "Gata",
+      "failed": "Nu s-a putut face",
+      "dismissed": "Respinsă",
+      "requestFailed": "Alveos nu poate fi contactat: încearcă din nou.",
+      "openIssue": "Deschide {key}",
+      "openItem": "Deschide în baza de cunoștințe"
+    },
+    "tools": {
+      "search_knowledge": "Caut în baza de cunoștințe…",
+      "read_knowledge_item": "Citesc baza de cunoștințe…",
+      "get_issue": "Mă uit la issue…",
+      "get_department_options": "Verific departamentul…",
+      "proposing": "Pregătesc o propunere…",
+      "working": "Lucrez la asta…"
     }
   },
   "breadcrumb": {

@@ -3,6 +3,17 @@ import client from "@/sdk/client"
 type AskAssistantBody = Parameters<typeof client.assistant.askAssistant>[0]
 type AskAssistantAnswer = Awaited<ReturnType<typeof client.assistant.askAssistant>>["data"]
 
+/** Something Alvy proposed to do, waiting for the person to confirm it, and where it stands. */
+export type AssistantAction = AskAssistantAnswer["actions"][number]
+
+/** What happens while Alvy answers, besides the text: what it looks up and what it proposes. */
+export type AssistantStreamHandlers = {
+  onText: (text: string) => void
+  /** A tool's name, e.g. `search_knowledge`, as Alvy calls it. */
+  onTool?: (name: string) => void
+  onAction?: (action: AssistantAction) => void
+}
+
 export type AssistantStreamResult = { answer: AskAssistantAnswer } | { failure: "unavailable" | "failed" }
 
 /** One Server-Sent Event: its name and its JSON data. */
@@ -24,10 +35,15 @@ const parseEvent = (block: string) => {
 }
 
 /**
- * Asks Alvy through `askAssistantStream`, passing each piece of the answer to `onText` as it's written.
- * The SDK client can't read a stream, so this is a plain `fetch` with the same base URL, cookies and language.
+ * Asks Alvy through `askAssistantStream`, passing each piece of the answer to `onText` as it's written,
+ * and what it looks up and proposes as it does. The SDK client can't read a stream, so this is a plain
+ * `fetch` with the same base URL, cookies and language.
  */
-export const askAssistantStream = async(body: AskAssistantBody, onText: (text: string) => void, signal?: AbortSignal): Promise<AssistantStreamResult> => {
+export const askAssistantStream = async(
+  body: AskAssistantBody,
+  { onText, onTool, onAction }: AssistantStreamHandlers,
+  signal?: AbortSignal,
+): Promise<AssistantStreamResult> => {
   let response: Response
   try {
     response = await fetch(`${client.instance.defaults.baseURL}/assistant/ask/stream`, {
@@ -62,6 +78,10 @@ export const askAssistantStream = async(body: AskAssistantBody, onText: (text: s
         const parsed = parseEvent(block)
         if (parsed?.event === "delta") {
           onText((parsed.data as { text: string }).text)
+        } else if (parsed?.event === "tool") {
+          onTool?.((parsed.data as { name: string }).name)
+        } else if (parsed?.event === "action") {
+          onAction?.(parsed.data as AssistantAction)
         } else if (parsed?.event === "done") {
           return { answer: parsed.data as AskAssistantAnswer }
         } else if (parsed?.event === "error") {

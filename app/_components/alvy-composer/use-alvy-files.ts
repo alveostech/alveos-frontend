@@ -1,38 +1,67 @@
-import { useCallback, useState } from "react"
+import { useCallback, useRef, useState } from "react"
+import { type AssistantFile, uploadAssistantFile } from "@/app/_lib/assistant/assistant-files"
+import { useSession } from "@/app/_providers/session-provider"
 
-const ACCEPTED_EXTENSIONS = [
-  "mp3", "m4a", "wav",
-  "mp4", "mov",
-  "eml", "msg",
-  "pdf", "doc", "docx",
-  "png", "jpg", "jpeg", "gif", "webp", "heic",
-]
+// what the API reads: documents as text, images as images. Audio and video need a transcription first
+const DOCUMENT_EXTENSIONS = ["pdf", "docx", "txt", "md"]
+const IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp"]
+const ACCEPTED_EXTENSIONS = [...DOCUMENT_EXTENSIONS, ...IMAGE_EXTENSIONS]
 
-const MAX_FILE_BYTES = 500 * 1024 * 1024
+// as the API's MAX_ASSISTANT_FILE_SIZE and MAX_ASSISTANT_IMAGE_SIZE
+const MAX_FILE_BYTES = 25 * 1024 * 1024
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 /** For a file input's `accept`. */
 export const ALVY_FILE_ACCEPT = ACCEPTED_EXTENSIONS.map((extension) => `.${extension}`).join(",")
 
-const isAccepted = (file: File) =>
-  file.size <= MAX_FILE_BYTES && ACCEPTED_EXTENSIONS.includes(file.name.split(".").pop()?.toLowerCase() ?? "")
+const isAccepted = (file: File) => {
+  const extension = file.name.split(".").pop()?.toLowerCase() ?? ""
+  return ACCEPTED_EXTENSIONS.includes(extension) && file.size <= (IMAGE_EXTENSIONS.includes(extension) ? MAX_IMAGE_BYTES : MAX_FILE_BYTES)
+}
 
-/** The files waiting to go with the next question, and how many of the last ones added were refused. */
+/** A file added to the composer, uploaded as soon as it's added; `file` once Alvy can read it. */
+export type AlvyFile = { key: number, name: string } & (
+  | { status: "uploading" }
+  | { status: "ready", file: AssistantFile }
+  | { status: "failed" }
+)
+
+/**
+ * The files waiting to go with the next question, uploaded as they're added, and how many of the last
+ * ones added were refused. `ready` are the ones to send; nothing should be sent while `uploading`.
+ */
 export const useAlvyFiles = () => {
-  const [files, setFiles] = useState<File[]>([])
+  const { activeOrganizationId } = useSession()
+  const [files, setFiles] = useState<AlvyFile[]>([])
   const [rejected, setRejected] = useState(0)
+  const nextKey = useRef(1)
 
   const add = useCallback((added: File[]) => {
     const accepted = added.filter(isAccepted)
-    setFiles((current) => [...current, ...accepted])
     setRejected(added.length - accepted.length)
-  }, [])
+    if (activeOrganizationId === null) {
+      return
+    }
+    for (const file of accepted) {
+      const key = nextKey.current++
+      setFiles((current) => [...current, { key, name: file.name, status: "uploading" }])
+      void uploadAssistantFile(activeOrganizationId, file).then((uploaded) =>
+        // gone if removed meanwhile
+        setFiles((current) => current.map((item) => item.key !== key
+          ? item
+          : uploaded ? { key, name: file.name, status: "ready", file: uploaded } : { key, name: file.name, status: "failed" })))
+    }
+  }, [activeOrganizationId])
 
-  const remove = (index: number) => setFiles((current) => current.filter((_, position) => position !== index))
+  const remove = (key: number) => setFiles((current) => current.filter((item) => item.key !== key))
 
   const clear = () => {
     setFiles([])
     setRejected(0)
   }
 
-  return { files, rejected, add, remove, clear }
+  const ready = files.flatMap((item) => (item.status === "ready" ? [item.file] : []))
+  const uploading = files.some((item) => item.status === "uploading")
+
+  return { files, ready, uploading, rejected, add, remove, clear }
 }

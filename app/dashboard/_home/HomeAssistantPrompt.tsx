@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useTranslations } from "next-intl"
+import { useAlvyFiles } from "@/app/_components/alvy-composer/use-alvy-files"
 import { AskBar } from "@/app/_components/ask-bar/AskBar"
 import { AssistantChat } from "@/app/_components/assistant-chat/AssistantChat"
 import { Button } from "@/app/_components/button/Button"
@@ -17,12 +18,21 @@ const SUGGESTION_CLASSES = `h-auto! border-white/8! bg-[#1f1f22]! px-4! py-[9px]
  */
 export const HomeAssistantPrompt = () => {
   const t = useTranslations("home.assistant")
-  const { exchanges, ask, reset } = useAssistantConversation()
+  const { exchanges, ask, reset, confirm, dismiss } = useAssistantConversation()
   const [chatOpen, setChatOpen] = useState(false)
+  // one set for both bars: only one is on screen at a time
+  const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
+  const attachments = { files, rejected, onAdd: add, onRemove: remove }
+
+  // the bars only send once every file is uploaded; failed ones stay behind
+  const askWithFiles = (question: string) => {
+    clear()
+    void ask(question, ready)
+  }
 
   const askInChat = (question: string) => {
     setChatOpen(true)
-    void ask(question)
+    askWithFiles(question)
   }
 
   const suggestions = [t("suggestions.needsMe"), t("suggestions.recurringProblems"), t("suggestions.weekSummary")]
@@ -38,14 +48,17 @@ export const HomeAssistantPrompt = () => {
         ))}
       </div>
 
-      <AskBar onAsk={askInChat} />
+      <AskBar onAsk={askInChat} attachments={attachments} />
 
       <AssistantChat
         open={chatOpen}
         onClose={() => setChatOpen(false)}
         exchanges={exchanges}
-        onAsk={(question) => void ask(question)}
+        onAsk={askWithFiles}
         onNewChat={reset}
+        attachments={attachments}
+        onConfirmAction={confirm}
+        onDismissAction={dismiss}
       />
     </div>
   )

@@ -1441,10 +1441,14 @@
     "department": "Department: {name}",
     "dictate": "Dictate",
     "removeFile": "Remove {name}",
-    "filesNotSent": "Alvy can't read files yet: only your text will be sent.",
-    "rejected": "{count, plural, one {# file wasn't added} other {# files weren't added}}: unsupported type or over 500 MB."
+    "uploading": "Uploading files…",
+    "uploadFailed": "{count, plural, one {# file couldn't be uploaded} other {# files couldn't be uploaded}}: remove and add again.",
+    "fileUploading": "uploading",
+    "fileFailed": "upload failed",
+    "rejected": "{count, plural, one {# file wasn't added} other {# files weren't added}}: unsupported type or too large (max 25 MB, 5 MB for images)."
   },
   "assistantChat": {
+    "files": "Files sent",
     "title": "Alvy",
     "description": "Answers from your issues, your departments and the knowledge base.",
     "newChat": "New chat",
@@ -1459,6 +1463,48 @@
       "showMore": "Show more",
       "showLess": "Show less",
       "titleMatch": "Matched by its title, no passage."
+    },
+    "actionsLabel": "Proposed actions",
+    "actions": {
+      "types": {
+        "CREATE_ISSUE": "New issue",
+        "UPDATE_ISSUE": "Issue update",
+        "CREATE_ARTICLE_DRAFT": "Article draft",
+        "UPDATE_ARTICLE": "Article update",
+        "SAVE_FILE_TO_KNOWLEDGE": "Add to the knowledge base"
+      },
+      "fields": {
+        "department": "Department",
+        "type": "Type",
+        "priority": "Priority",
+        "assignee": "Assignee",
+        "due": "Due",
+        "labels": "Labels",
+        "status": "Status",
+        "space": "Space",
+        "file": "File",
+        "title": "Title"
+      },
+      "unassigned": "Unassigned",
+      "none": "none",
+      "showContent": "Show the content",
+      "whatChanges": "What changes",
+      "confirm": "Confirm",
+      "dismiss": "Dismiss",
+      "done": "Done",
+      "failed": "Couldn't be done",
+      "dismissed": "Dismissed",
+      "requestFailed": "Couldn't reach Alveos: try again.",
+      "openIssue": "Open {key}",
+      "openItem": "Open in the knowledge base"
+    },
+    "tools": {
+      "search_knowledge": "Searching the knowledge base…",
+      "read_knowledge_item": "Reading the knowledge base…",
+      "get_issue": "Looking at the issue…",
+      "get_department_options": "Checking the department…",
+      "proposing": "Preparing a proposal…",
+      "working": "Working…"
     }
   },
   "breadcrumb": {

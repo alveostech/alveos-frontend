@@ -1,11 +1,12 @@
 "use client"
 
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react"
-import { ArrowUp, AtSign, BookOpen, ChevronDown, CircleAlert, FileText, Folders, Mic, Paperclip, Users, X, Zap, type LucideIcon } from "lucide-react"
+import { ArrowUp, AtSign, BookOpen, ChevronDown, CircleAlert, Folders, Mic, Paperclip, Users, Zap, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { SwitchButton } from "@/app/_components/input/Switch"
 import { Menu } from "@/app/_components/menu/Menu"
-import { ALVY_FILE_ACCEPT } from "./use-alvy-files"
+import { AlvyFileChips } from "./AlvyFileChips"
+import { ALVY_FILE_ACCEPT, type AlvyFile } from "./use-alvy-files"
 import { useAutoCreateTickets } from "./use-auto-create-tickets"
 
 export type AlvyCitationKind = "issue" | "department" | "project" | "article"
@@ -21,11 +22,12 @@ const CITATION_ICONS: Record<AlvyCitationKind, LucideIcon> = {
 
 type AlvyComposerProps = {
   onSend: (question: string) => void
-  files: File[]
+  /** Uploaded as they're added: there's no sending while one is still uploading. */
+  files: AlvyFile[]
   /** How many of the last files added were refused. */
   rejected: number
   onAddFiles: (files: File[]) => void
-  onRemoveFile: (index: number) => void
+  onRemoveFile: (key: number) => void
   departments: string[]
   citations: AlvyCitation[]
   autoFocus?: boolean
@@ -53,7 +55,9 @@ export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile
   const autoCreateLabelId = useId()
   const citeMenuId = useId()
   const departmentMenuId = useId()
-  const canSend = question.trim().length > 0
+  const uploading = files.some((file) => file.status === "uploading")
+  const failed = files.filter((file) => file.status === "failed").length
+  const canSend = question.trim().length > 0 && !uploading
 
   // Grows with the text, up to the height in its classes.
   useLayoutEffect(() => {
@@ -97,24 +101,7 @@ export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile
       </div>
 
       <div className="rounded-[17px] border border-[#26262c] bg-[#0a0a0c] px-3.5 pt-3.5 pb-3 focus-within:border-[#f5d33b]/40">
-        {files.length > 0 && (
-          <ul className="mb-3 flex flex-wrap gap-2">
-            {files.map((file, index) => (
-              <li key={`${file.name}-${index}`} className="flex h-9 max-w-60 items-center gap-2 rounded-lg border border-[#2a2a30] bg-[#0e0e10] pr-1 pl-2.5 text-[12.5px] text-[#d4d4d8]">
-                <FileText aria-hidden size={14} className="shrink-0 text-[#f5d33b]" />
-                <span className="truncate">{file.name}</span>
-                <button
-                  type="button"
-                  aria-label={t("removeFile", { name: file.name })}
-                  onClick={() => onRemoveFile(index)}
-                  className={`flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#a1a1aa] hover:bg-white/10 ${FOCUS_RING}`}
-                >
-                  <X aria-hidden size={14} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        <AlvyFileChips files={files} onRemove={onRemoveFile} className="mb-3" />
 
         <textarea
           ref={textareaRef}
@@ -129,7 +116,8 @@ export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile
           className="block max-h-48 min-h-[42px] w-full resize-none bg-transparent text-[15px] leading-[1.45] text-[#f4f4f5] outline-none placeholder:text-[#5c5c66]"
         />
 
-        {files.length > 0 && <p className="mt-1 text-[12.5px] text-[#a1a1aa]">{t("filesNotSent")}</p>}
+        {uploading && <p role="status" className="mt-1 text-[12.5px] text-[#a1a1aa]">{t("uploading")}</p>}
+        {failed > 0 && <p role="alert" className="mt-1 text-[12.5px] text-red-300">{t("uploadFailed", { count: failed })}</p>}
         {rejected > 0 && <p role="alert" className="mt-1 text-[12.5px] text-red-300">{t("rejected", { count: rejected })}</p>}
 
         <div className="mt-2 flex items-center gap-2">
