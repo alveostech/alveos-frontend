@@ -1,6 +1,6 @@
 "use client"
 
-import { KeyboardEvent, useRef, type ReactNode } from "react"
+import { KeyboardEvent, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import type { LucideIcon } from "lucide-react"
 
 export type FilterTabItem<Value extends string> = {
@@ -23,7 +23,8 @@ const SIZE_CLASSES: Record<FilterTabsSize, string> = {
 
 type FilterTabsVariant = "underline" | "browser"
 
-// The sidebar's gradient and light. Yellow only along the top of the selected tab.
+// The sidebar's gradient and light. Yellow only along the top of the selected tab. On the
+// highlight that slides behind the tabs, rather than on the selected tab itself.
 const FILL_SELECTED =
   "border-x-white/12 border-t-sidebar-accent bg-[linear-gradient(180deg,#2a2a2e_0%,#141416_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]"
 const FILL_UNSELECTED = "border-transparent hover:border-x-white/12 hover:bg-[linear-gradient(180deg,#313136,#18181b)]"
@@ -43,7 +44,10 @@ type FilterTabsProps<Value extends string> = {
    * it sits in `DashboardPage`'s `headerBottom`, its active tab a raised card that opens onto the content below.
    */
   variant?: FilterTabsVariant
-  /** Browser variant only: the tabs share the available width, touching and without scrolling, with the sidebar's gradient. For a narrow dark panel with few tabs. */
+  /**
+   * Browser variant only: the tabs share the available width, touching and without scrolling, with the sidebar's
+   * gradient and a highlight that slides to the selected one. For a narrow dark panel with few tabs.
+   */
   fill?: boolean
   className?: string
 }
@@ -62,6 +66,31 @@ export const FilterTabs = <Value extends string>({
   const browser = variant === "browser"
   const filling = browser && fill
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([])
+  const wrappersRef = useRef<(HTMLDivElement | null)[]>([])
+  const [highlight, setHighlight] = useState<{ left: number, width: number } | null>(null)
+  // Off for the first placement, so the highlight appears in place instead of sliding in from the left.
+  const [animated, setAnimated] = useState(false)
+  const selectedIndex = items.findIndex((item) => item.value === value)
+
+  useLayoutEffect(() => {
+    if (!filling) {
+      return
+    }
+    const place = () => {
+      const wrapper = wrappersRef.current[selectedIndex]
+      setHighlight(wrapper ? { left: wrapper.offsetLeft, width: wrapper.offsetWidth } : null)
+    }
+    place()
+    window.addEventListener("resize", place)
+    return () => window.removeEventListener("resize", place)
+  }, [filling, selectedIndex, items.length])
+
+  useEffect(() => {
+    if (highlight && !animated) {
+      const frame = requestAnimationFrame(() => setAnimated(true))
+      return () => cancelAnimationFrame(frame)
+    }
+  }, [highlight, animated])
 
   // Arrow keys move between tabs and select as they go, per the WAI-ARIA tabs
   // pattern; only the selected tab is in the tab order.
@@ -97,8 +126,17 @@ export const FilterTabs = <Value extends string>({
       role="tablist"
       aria-label={label}
       onKeyDown={handleKeyDown}
-      className={`flex ${filling ? "" : "gap-1"} ${browser ? "mt-4 -mb-px" : ""} ${browser && !filling ? "overflow-x-auto" : ""} ${className ?? ""}`}
+      className={`flex ${filling ? "relative" : "gap-1"} ${browser ? "mt-4 -mb-px" : ""} ${browser && !filling ? "overflow-x-auto" : ""} ${className ?? ""}`}
     >
+      {filling && highlight && (
+        <span
+          aria-hidden
+          style={{ transform: `translateX(${highlight.left}px)`, width: highlight.width }}
+          className={`absolute inset-y-0 left-0 rounded-t-xl border-x border-t-2 ${FILL_SELECTED} ${
+            animated ? "transition-[transform,width] duration-[500ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none" : ""
+          }`}
+        />
+      )}
       {items.map((item, index) => {
         const selected = item.value === value
         const Icon = item.icon
@@ -107,12 +145,15 @@ export const FilterTabs = <Value extends string>({
           // action on hover or focus. `presentation` keeps the tabs the tablist's only children.
           <div
             key={item.value}
+            ref={(element) => {
+              wrappersRef.current[index] = element
+            }}
             role="presentation"
             className={
               browser
-                ? `group flex h-10 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${filling ? "min-w-0 flex-auto" : "shrink-0"} ${item.action ? "pr-2" : ""} ${
+                ? `group flex h-10 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${filling ? "relative min-w-0 flex-auto" : "shrink-0"} ${item.action ? "pr-2" : ""} ${
                     filling
-                      ? selected ? FILL_SELECTED : FILL_UNSELECTED
+                      ? selected ? "border-transparent" : FILL_UNSELECTED
                       : selected
                         ? "border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/[.145] dark:border-t-white dark:bg-black"
                         : "border-transparent hover:bg-black/5 dark:hover:bg-white/5"
@@ -137,7 +178,7 @@ export const FilterTabs = <Value extends string>({
               className={
                 browser
                   ? `flex h-full cursor-pointer items-center gap-2 rounded-t-xl text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
-                      filling ? "w-full min-w-0 justify-center px-1.5" : `pl-3.5 ${item.action ? "pr-1.5" : "pr-3.5"}`
+                      filling ? "w-full min-w-0 justify-center px-1.5 transition-colors duration-[500ms]" : `pl-3.5 ${item.action ? "pr-1.5" : "pr-3.5"}`
                     } ${
                       selected
                         ? "font-medium text-black dark:text-zinc-50"
