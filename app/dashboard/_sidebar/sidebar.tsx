@@ -58,7 +58,7 @@ const SidebarLink = ({
       aria-label={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
       className={`relative flex shrink-0 items-center rounded-xl text-sm ${SIDEBAR_FOCUS_RING} ${
-        collapsed ? "size-10 justify-center" : "h-10 gap-3 px-2.5"
+        collapsed ? "size-10 justify-center" : "h-10 gap-2 px-2.5"
       } ${sidebarEntryColors(active)}`}
     >
       <Icon aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
@@ -74,7 +74,7 @@ const SidebarLink = ({
 const SidebarSection = ({ label, compact, children }: { label: string, compact: boolean, children: ReactNode }) => (
   <nav aria-label={label} className={`flex flex-col gap-1 ${compact ? "mt-2.5 items-center border-t border-sidebar-divider pt-2.5" : ""}`}>
     {!compact && (
-      <p aria-hidden className="px-2.5 pt-[18px] pb-1.5 text-[11px] tracking-[.08em] text-sidebar-label uppercase">
+      <p aria-hidden className="px-[11px] pt-[18px] pb-1.5 text-[11px] tracking-[.08em] text-sidebar-label uppercase">
         {label}
       </p>
     )}
@@ -111,7 +111,7 @@ export const Sidebar = () => {
   if (loading) {
     return (
       <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
-        <aside className={`${SIDEBAR_CARD} gap-2 px-3 py-4`}>
+        <aside className={`${SIDEBAR_CARD} gap-2 px-[15px] py-4`}>
           {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
         </aside>
       </div>
@@ -181,9 +181,11 @@ export const Sidebar = () => {
   // Above the page, for the user menu's panels.
   return (
     <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
+      {/* Sideways, 15px of padding plus the card's border: everything sits 16px from its edge, and the icons
+          don't move between open and closed, each centred 37px from the edge. */}
       <aside className={`${SIDEBAR_CARD} py-4`}>
         {collapsed ? (
-          <div className="flex shrink-0 justify-center px-2.5">
+          <div className="flex shrink-0 justify-center px-[15px]">
             {/* Closed, the logo is what opens it: hovering or focusing it shows so. */}
             <SidebarHoverLabel label={t("openSidebar")}>
               <button
@@ -200,7 +202,7 @@ export const Sidebar = () => {
           </div>
         ) : (
           // Clipped: while the sidebar widens, the logo and the button don't spill over the page.
-          <div className="flex h-10 shrink-0 items-center justify-between gap-2 overflow-hidden pr-3 pl-4">
+          <div className="flex h-10 shrink-0 items-center justify-between gap-2 overflow-hidden pr-[15px] pl-[22px]">
             <Logo href="/dashboard" />
             <button
               ref={toggleRef}
@@ -208,7 +210,7 @@ export const Sidebar = () => {
               onClick={handleToggle}
               aria-label={t("closeSidebar")}
               title={t("closeSidebar")}
-              className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-sidebar-text hover:bg-sidebar-hover ${SIDEBAR_FOCUS_RING}`}
+              className={`flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-sidebar-text hover:bg-sidebar-hover ${SIDEBAR_FOCUS_RING}`}
             >
               <SidebarToggleIcon className="size-[18px]" />
             </button>
@@ -217,18 +219,14 @@ export const Sidebar = () => {
 
         {/* Whoever can reach the issues can reach Alvy. */}
         {items.some((item) => item.labelKey === "issues") && (
-          <div className={`mt-3 flex shrink-0 ${collapsed ? "justify-center px-2.5" : "px-3"}`}>
+          <div className={`mt-3 flex shrink-0 px-[15px] ${collapsed ? "justify-center" : ""}`}>
             <SidebarAlvy collapsed={collapsed} />
           </div>
         )}
 
         {/* Scrolls on its own, so a long list of pins leaves the logo and the user in place.
             The vertical padding leaves room for the current entry's glow, which scrolling would clip. */}
-        <div
-          className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto py-3 [scrollbar-color:var(--color-sidebar-scrollbar)_transparent] [scrollbar-width:thin] ${
-            collapsed ? "px-2.5" : "px-3"
-          }`}
-        >
+        <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-[15px] py-3 [scrollbar-color:var(--color-sidebar-scrollbar)_transparent] [scrollbar-width:thin]">
           <nav aria-label={t("mainNavigation")} className={`flex flex-col gap-1 ${collapsed ? "items-center" : ""}`}>
             {items
               .filter((item) => item.section !== "admin")
@@ -286,8 +284,8 @@ export const Sidebar = () => {
         </div>
 
         <div
-          className={`mt-auto flex shrink-0 flex-col gap-1 border-t border-sidebar-divider pt-2.5 ${
-            collapsed ? "mx-2.5 items-center" : "mx-3"
+          className={`mx-[15px] mt-auto flex shrink-0 flex-col gap-1 border-t border-sidebar-divider pt-2.5 ${
+            collapsed ? "items-center" : ""
           }`}
         >
           <UserMenu

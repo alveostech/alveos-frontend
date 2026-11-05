@@ -261,7 +261,7 @@ export const SidebarIssuesTree = ({ name, open, onToggle, allIssues, pins }: Sid
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={LIST_ID}
-        className={`flex h-10 w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 text-sm ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
+        className={`flex h-10 w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 text-sm ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
       >
         <CircleAlert aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
         <span className="min-w-0 truncate">{name}</span>

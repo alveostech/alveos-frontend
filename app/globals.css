@@ -75,9 +75,9 @@ html:has(dialog:modal) {
 }
 
 :root {
-  /* Include the card's 0.5rem margins. */
-  --sidebar-width-expanded: 18.5rem;
-  --sidebar-width-collapsed: 5rem;
+  /* Include the card's 0.5rem margins: the card itself is 240px open and 74px closed (16 + 42 + 16). */
+  --sidebar-width-expanded: 16rem;
+  --sidebar-width-collapsed: 5.625rem;
 }
 
 .sidebar {

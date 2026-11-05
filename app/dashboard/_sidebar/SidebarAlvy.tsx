@@ -30,10 +30,10 @@ export const SidebarAlvy = ({ collapsed }: { collapsed: boolean }) => {
       aria-label={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
       className={`${BASE_CLASSES} ${active ? `${SIDEBAR_CURRENT} ${CURRENT_PAGE_HOVER_GLOW}` : OTHER_PAGE_CLASSES} ${
-        collapsed ? "size-[42px] justify-center" : "h-11 w-full gap-2.5 px-3"
+        collapsed ? "size-[42px] justify-center" : "h-11 w-full gap-2 px-2.5"
       }`}
     >
-      <AlvyIcon className={`shrink-0 text-sidebar-accent ${collapsed ? "size-5" : "size-[18px]"}`} />
+      <AlvyIcon className="size-5 shrink-0 text-sidebar-accent" />
       {!collapsed && <span className="truncate text-sm font-semibold text-sidebar-user-name">{label}</span>}
     </Link>
   )
