@@ -210,7 +210,7 @@ const PillTabs = ({ items, label, className }: Pick<PageTabsProps, "items" | "la
           style={{ transform: `translateX(${highlight.left}px)`, width: highlight.width }}
           className={`absolute top-0.5 bottom-0.5 left-0 rounded-md border border-black/8 bg-black/5 dark:border-white/10 dark:bg-white/10 ${
             animated
-              ? "transition-[transform,width] duration-[500ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none"
+              ? "transition-[transform,width] duration-[250ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none"
               : ""
           }`}
         />
@@ -226,7 +226,7 @@ const PillTabs = ({ items, label, className }: Pick<PageTabsProps, "items" | "la
             }}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex h-[26px] shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm whitespace-nowrap transition-colors duration-[500ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+            className={`relative flex h-[26px] shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm whitespace-nowrap transition-colors duration-[250ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
               active
                 ? "font-semibold text-black dark:text-zinc-50"
                 : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"

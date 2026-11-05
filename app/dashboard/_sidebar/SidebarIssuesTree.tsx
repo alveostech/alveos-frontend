@@ -31,11 +31,11 @@ const LIST_ID = "sidebar-issues-tree"
 
 // The curve joining a row to the tree's line, and the line running on to the next row.
 const ROW_CURVE =
-  "before:pointer-events-none before:absolute before:-top-0.5 before:-left-4 before:h-[19px] before:w-3 before:rounded-bl-[9px] before:border-b-[1.5px] before:border-l-[1.5px] before:border-sidebar-tree"
+  "before:pointer-events-none before:absolute before:-top-0.5 before:-left-4 before:h-[18px] before:w-3 before:rounded-bl-[9px] before:border-b-[1.5px] before:border-l-[1.5px] before:border-sidebar-tree"
 const ROW_LINE =
   "after:pointer-events-none after:absolute after:top-0 after:-bottom-0.5 after:-left-4 after:border-l-[1.5px] after:border-sidebar-tree"
 
-const ENTRY_CLASSES = `flex h-[34px] items-center gap-2.5 rounded-lg px-2 text-[13.5px] ${SIDEBAR_FOCUS_RING}`
+const ENTRY_CLASSES = `flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13.5px] ${SIDEBAR_FOCUS_RING}`
 
 const ICON_CLASSES = "size-4 shrink-0"
 
@@ -261,7 +261,7 @@ export const SidebarIssuesTree = ({ name, open, onToggle, allIssues, pins }: Sid
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={LIST_ID}
-        className={`flex h-10 w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 text-sm ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
+        className={`flex h-9 w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 text-sm ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
       >
         <CircleAlert aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
         <span className="min-w-0 truncate">{name}</span>

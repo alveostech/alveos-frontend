@@ -133,7 +133,7 @@ export const FilterTabs = <Value extends string>({
           aria-hidden
           style={{ transform: `translateX(${highlight.left}px)`, width: highlight.width }}
           className={`absolute inset-y-0 left-0 rounded-t-xl border-x border-t-2 ${FILL_SELECTED} ${
-            animated ? "transition-[transform,width] duration-[500ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none" : ""
+            animated ? "transition-[transform,width] duration-[250ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none" : ""
           }`}
         />
       )}
@@ -178,7 +178,7 @@ export const FilterTabs = <Value extends string>({
               className={
                 browser
                   ? `flex h-full cursor-pointer items-center gap-2 rounded-t-xl text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
-                      filling ? "w-full min-w-0 justify-center px-1.5 transition-colors duration-[500ms]" : `pl-3.5 ${item.action ? "pr-1.5" : "pr-3.5"}`
+                      filling ? "w-full min-w-0 justify-center px-1.5 transition-colors duration-[250ms]" : `pl-3.5 ${item.action ? "pr-1.5" : "pr-3.5"}`
                     } ${
                       selected
                         ? "font-medium text-black dark:text-zinc-50"

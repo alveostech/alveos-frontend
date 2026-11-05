@@ -58,12 +58,12 @@ const SidebarLink = ({
       aria-label={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
       className={`relative flex shrink-0 items-center rounded-xl text-sm ${SIDEBAR_FOCUS_RING} ${
-        collapsed ? "size-10 justify-center" : "h-10 gap-2 px-2.5"
+        collapsed ? "size-9 justify-center" : "h-9 gap-2 px-2.5"
       } ${sidebarEntryColors(active)}`}
     >
       <Icon aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
       {!collapsed && <span className="truncate">{label}</span>}
-      {dot && <span aria-hidden className="absolute top-[7px] right-[7px] size-2 rounded-full bg-sidebar-accent ring-2 ring-sidebar-card" />}
+      {dot && <span aria-hidden className="absolute top-[5px] right-[5px] size-2 rounded-full bg-sidebar-accent ring-2 ring-sidebar-card" />}
     </Link>
   )
 
@@ -72,9 +72,9 @@ const SidebarLink = ({
 
 /** A labelled group of entries. Icons alone have no room for the label. */
 const SidebarSection = ({ label, compact, children }: { label: string, compact: boolean, children: ReactNode }) => (
-  <nav aria-label={label} className={`flex flex-col gap-1 ${compact ? "mt-2.5 items-center border-t border-sidebar-divider pt-2.5" : ""}`}>
+  <nav aria-label={label} className={`flex flex-col gap-0.5 ${compact ? "mt-2.5 items-center border-t border-sidebar-divider pt-2.5" : ""}`}>
     {!compact && (
-      <p aria-hidden className="px-[11px] pt-[18px] pb-1.5 text-[11px] tracking-[.08em] text-sidebar-label uppercase">
+      <p aria-hidden className="px-[11px] pt-[18px] pb-1.5 text-xs text-sidebar-label">
         {label}
       </p>
     )}
@@ -227,7 +227,7 @@ export const Sidebar = () => {
         {/* Scrolls on its own, so a long list of pins leaves the logo and the user in place.
             The vertical padding leaves room for the current entry's glow, which scrolling would clip. */}
         <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-[15px] py-3 [scrollbar-color:var(--color-sidebar-scrollbar)_transparent] [scrollbar-width:thin]">
-          <nav aria-label={t("mainNavigation")} className={`flex flex-col gap-1 ${collapsed ? "items-center" : ""}`}>
+          <nav aria-label={t("mainNavigation")} className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
             {items
               .filter((item) => item.section !== "admin")
               .map((item) => {
