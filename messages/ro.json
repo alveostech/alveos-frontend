@@ -1426,7 +1426,6 @@
     "heading": "Cum te pot ajuta astăzi?",
     "intro": "Dă-mi un apel, un videoclip sau un e-mail:<br></br>transcriu, înțeleg problema și deschid tichetele pentru tine.",
     "suggestions": {
-      "callToTicket": "Transformă un apel în tichet",
       "attention": "Ce necesită atenția mea?",
       "recurring": "Ce se repetă?",
       "weekSummary": "Rezumă săptămâna"
@@ -1438,7 +1437,7 @@
     "autoCreate": "Creează tichetele singur",
     "placeholder": "Întreabă orice sau trage aici audio, video, e-mail…",
     "importFile": "Importă fișier",
-    "cite": "Citează",
+    "cite": "Menționează",
     "department": "Departament: {name}",
     "dictate": "Dictează",
     "removeFile": "Elimină {name}",

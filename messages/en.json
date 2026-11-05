@@ -1426,7 +1426,6 @@
     "heading": "How can I help you today?",
     "intro": "Give me a call, a video or an email:<br></br>I transcribe it, understand the problem and open the tickets for you.",
     "suggestions": {
-      "callToTicket": "Turn a call into a ticket",
       "attention": "What needs my attention?",
       "recurring": "What keeps coming back?",
       "weekSummary": "Summarise the week"
@@ -1438,7 +1437,7 @@
     "autoCreate": "Create tickets on its own",
     "placeholder": "Ask anything or drag audio, video, email here…",
     "importFile": "Import file",
-    "cite": "Cite",
+    "cite": "Mention",
     "department": "Department: {name}",
     "dictate": "Dictate",
     "removeFile": "Remove {name}",

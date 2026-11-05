@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react"
-import { ArrowUp, BookOpen, ChevronDown, CircleAlert, FileText, Folders, Hash, Mic, Paperclip, Users, X, Zap, type LucideIcon } from "lucide-react"
+import { ArrowUp, AtSign, BookOpen, ChevronDown, CircleAlert, FileText, Folders, Mic, Paperclip, Users, X, Zap, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { SwitchButton } from "@/app/_components/input/Switch"
 import { Menu } from "@/app/_components/menu/Menu"
@@ -79,7 +79,7 @@ export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile
   }
 
   const cite = (label: string) => {
-    setQuestion((current) => `${current}${current && !current.endsWith(" ") ? " " : ""}#${label} `)
+    setQuestion((current) => `${current}${current && !current.endsWith(" ") ? " " : ""}@${label} `)
     textareaRef.current?.focus()
   }
 
@@ -151,7 +151,7 @@ export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile
           <Menu
             id={citeMenuId}
             side="top"
-            trigger={{ variant: "outline", pill: true, icon: Hash, className: PILL_BUTTON, children: t("cite") }}
+            trigger={{ variant: "outline", pill: true, icon: AtSign, className: PILL_BUTTON, children: t("cite") }}
             items={citations.map((citation) => ({
               id: citation.id,
               label: citation.label,

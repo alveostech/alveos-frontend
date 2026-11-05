@@ -1426,7 +1426,6 @@
     "heading": "Wie kann ich dir heute helfen?",
     "intro": "Gib mir einen Anruf, ein Video oder eine E-Mail:<br></br>Ich transkribiere, verstehe das Problem und erstelle die Tickets für dich.",
     "suggestions": {
-      "callToTicket": "Mach aus einem Anruf ein Ticket",
       "attention": "Was braucht meine Aufmerksamkeit?",
       "recurring": "Was wiederholt sich?",
       "weekSummary": "Fasse die Woche zusammen"
@@ -1438,7 +1437,7 @@
     "autoCreate": "Tickets selbst erstellen",
     "placeholder": "Frag etwas oder zieh Audio, Video, E-Mail hierher…",
     "importFile": "Datei importieren",
-    "cite": "Zitieren",
+    "cite": "Erwähnen",
     "department": "Abteilung: {name}",
     "dictate": "Diktieren",
     "removeFile": "{name} entfernen",
