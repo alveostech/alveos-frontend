@@ -8,6 +8,7 @@ import { Button } from "@/app/_components/button/Button"
 import { FilterTabs, type FilterTabItem } from "@/app/_components/filter-tabs/FilterTabs"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
 import { isAssistantRecording } from "@/app/_lib/assistant/file-kind"
+import { ALVY_PANEL_CARD } from "@/app/_lib/assistant/panel-card"
 import type { AssistantActivity, AssistantTicket } from "@/app/_lib/assistant/use-assistant"
 import { AlvyTranscript } from "./AlvyTranscript"
 
@@ -81,7 +82,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
 
   if (!open) {
     return (
-      <aside aria-label={t("label")} className="relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-2 border-l border-[#1f1f23] bg-[#0a0a0c] py-3">
+      <aside aria-label={t("label")} className={`relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-2 py-3 ${ALVY_PANEL_CARD}`}>
         <Tooltip label={t("openPanel")} side="left">
           <Button variant="ghost" size="sm" square icon={PanelRightOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className="text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60" />
         </Tooltip>
@@ -116,9 +117,9 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
   return (
     <aside
       aria-label={t("label")}
-      className="relative flex h-full w-[380px] max-w-full shrink-0 flex-col border-l border-[#1f1f23] bg-[#0a0a0c] max-xl:absolute max-xl:inset-y-0 max-xl:right-0 max-xl:z-20"
+      className={`relative flex w-[380px] max-w-full shrink-0 flex-col max-xl:absolute max-xl:inset-y-0 max-xl:right-0 max-xl:z-20 ${ALVY_PANEL_CARD}`}
     >
-      <div className="flex shrink-0 items-center justify-between gap-1 border-b border-[#1f1f23] px-2 pt-2">
+      <div className="flex shrink-0 items-center justify-between gap-1 border-b border-[#1f1f23] px-3 pt-3">
         <FilterTabs items={tabs} value={tab} onChange={setChosenTab} label={t("label")} controls={panelId} className="min-w-0" />
         {/* The header's toggle is underneath when the panel covers the page. */}
         <Button

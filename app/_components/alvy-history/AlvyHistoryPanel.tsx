@@ -7,6 +7,7 @@ import { AlvyIcon } from "@/app/_components/alvy-icon/AlvyIcon"
 import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
+import { ALVY_PANEL_CARD } from "@/app/_lib/assistant/panel-card"
 import type { AssistantActivity } from "@/app/_lib/assistant/use-assistant"
 import { NUMERIC_DATE } from "@/i18n/config"
 import { groupActivities, matchesActivity, type ActivityGroupKey } from "./group-activities"
@@ -96,7 +97,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
 
   if (!open) {
     return (
-      <aside aria-label={t("label")} className="relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-2 border-r border-[#1f1f23] bg-[#0a0a0c] py-3">
+      <aside aria-label={t("label")} className={`relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-2 py-3 ${ALVY_PANEL_CARD}`}>
         <Tooltip label={t("openPanel")}>
           <Button variant="ghost" size="sm" square icon={PanelLeftOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={ICON_BUTTON} />
         </Tooltip>
@@ -132,7 +133,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
   return (
     <aside
       aria-label={t("label")}
-      className="relative flex h-full w-[260px] shrink-0 flex-col gap-3 border-r border-[#1f1f23] bg-[#0a0a0c] px-3 pt-3 pb-3 max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-20"
+      className={`relative flex w-[260px] shrink-0 flex-col gap-3 px-3 pt-3 pb-3 max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-20 ${ALVY_PANEL_CARD}`}
     >
       <div className="flex items-center justify-between gap-2 pl-1">
         <span className="flex min-w-0 items-center gap-2 text-[14px] font-semibold text-[#f4f4f5]">
