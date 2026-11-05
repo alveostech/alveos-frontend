@@ -129,7 +129,7 @@ const IssuesTree = ({ id, allIssues, pins }: IssuesTreeContent & { id?: string }
 
   return (
     // The line starts under the middle of the entry's icon.
-    <ul id={id} className="relative mt-0.5 mb-1.5 ml-[18px] flex flex-col gap-0.5 pl-4">
+    <ul id={id} className="relative mt-0.5 mb-1.5 ml-5 flex flex-col gap-0.5 pl-4">
       <TreeRow line={pins.length > 0}>
         <Link
           href={allIssues.href}
@@ -151,7 +151,7 @@ const IssuesTree = ({ id, allIssues, pins }: IssuesTreeContent & { id?: string }
           <button
             type="button"
             onClick={() => setShowAll(true)}
-            className={`${ENTRY_CLASSES} w-full cursor-pointer text-sidebar-meta hover:bg-sidebar-hover`}
+            className={`${ENTRY_CLASSES} ${sidebarEntryColors(false)} w-full cursor-pointer`}
           >
             {t("seeMorePinned", { count: pins.length - shownPins.length })}
           </button>
@@ -229,7 +229,7 @@ export const SidebarIssuesFlyout = ({ name, link, allIssues, pins }: IssuesTreeC
       onFocus={handleFocus}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
-      className={`rounded-lg ${position ? "bg-sidebar-hover" : ""}`}
+      className={`rounded-xl ${position ? "bg-sidebar-hover" : ""}`}
     >
       {link}
       {position && (
@@ -261,13 +261,18 @@ export const SidebarIssuesTree = ({ name, open, onToggle, allIssues, pins }: Sid
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={LIST_ID}
-        className={`flex h-9 w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 text-sm text-sidebar-text hover:bg-sidebar-hover ${SIDEBAR_FOCUS_RING}`}
+        className={`flex h-10 w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 text-sm ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
       >
-        <CircleAlert aria-hidden className="size-[18px] shrink-0" strokeWidth={1.8} />
+        <CircleAlert aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
         <span className="min-w-0 truncate">{name}</span>
+        {Boolean(allIssues.count) && (
+          <span className="ml-auto shrink-0 rounded-full bg-sidebar-accent px-2 py-0.5 text-xs font-semibold text-black tabular-nums">
+            {allIssues.count}
+          </span>
+        )}
         <ChevronDown
           aria-hidden
-          className={`ml-auto size-3.5 shrink-0 text-sidebar-meta transition-transform ${open ? "" : "-rotate-90"}`}
+          className={`size-3.5 shrink-0 text-sidebar-meta transition-transform ${allIssues.count ? "" : "ml-auto"} ${open ? "" : "-rotate-90"}`}
         />
       </button>
 
