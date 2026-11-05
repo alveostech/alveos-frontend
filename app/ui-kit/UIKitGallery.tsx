@@ -283,6 +283,7 @@ export const UIKitGallery = () => {
           <AlvyOrb state="idle" />
           <AlvyOrb state="thinking" />
           <AlvyOrb state="done" />
+          <AlvyOrb state="still" />
         </div>
       </Section>
 

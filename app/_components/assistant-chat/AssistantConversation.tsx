@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
+import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
 import type { AssistantExchange } from "@/app/_lib/assistant/use-assistant"
 import { AssistantActionCard } from "./AssistantActionCard"
@@ -11,17 +12,14 @@ import { AssistantSources } from "./AssistantSources"
 /** The source numbers an answer cites, e.g. "[2]". */
 const citedIn = (answer: string) => new Set([...answer.matchAll(/\[(\d+)\]/g)].map((match) => Number(match[1])))
 
-const ThinkingDots = ({ label }: { label: string }) => (
-  <span className="flex h-6 items-center gap-1" role="status" aria-label={label}>
-    {[0, 1, 2].map((dot) => (
-      <span
-        key={dot}
-        className="size-1.5 animate-pulse rounded-full bg-[#E3B400] motion-reduce:animate-none"
-        style={{ animationDelay: `${dot * 150}ms` }}
-      />
-    ))}
-  </span>
-)
+const isWorking = (status: AssistantExchange["status"]) => status === "thinking" || status === "streaming"
+
+/** Moves only while Alvy works. Only an answer seen being written flashes when done, not one already there on opening a conversation. */
+const ExchangeOrb = ({ status }: { status: AssistantExchange["status"] }) => {
+  const [seenWorking] = useState(isWorking(status))
+  const finished = seenWorking && status === "answered" ? "done" : "still"
+  return <AlvyOrb state={isWorking(status) ? "thinking" : finished} size={36} />
+}
 
 const TOOL_LABELS = ["search_knowledge", "read_knowledge_item", "get_issue", "get_department_options"] as const
 
@@ -65,33 +63,37 @@ export const AssistantConversation = ({ exchanges, active, onConfirmAction, onDi
               <span className="sr-only">{t("you")}</span>
               {exchange.question}
             </p>
-            <div className="flex w-full flex-col gap-4 self-start">
-              {exchange.status === "thinking" && <ThinkingDots label={t("thinking")} />}
-              {(exchange.status === "thinking" || exchange.status === "streaming") && exchange.tool && (
-                <p role="status" className="text-[12.5px] text-[#a1a1aa]">{t(`tools.${toolLabel(exchange.tool)}`)}</p>
-              )}
-              {exchange.status === "streaming" && (
-                <div aria-busy="true">
-                  <MarkdownPreview className="prose-invert text-[14px]">{exchange.partial}</MarkdownPreview>
-                  <span aria-hidden className="inline-block h-4 w-1.5 animate-pulse bg-[#E3B400] align-middle motion-reduce:animate-none" />
-                </div>
-              )}
-              {exchange.status === "answered" && (
-                <>
-                  <MarkdownPreview className="prose-invert text-[14px] prose-a:text-[#E3B400]">{exchange.answer}</MarkdownPreview>
-                  <AssistantSources exchangeId={exchange.id} sources={exchange.sources} cited={citedIn(exchange.raw)} />
-                </>
-              )}
-              {exchange.status === "error" && (
-                <p className="text-[14px] text-red-300">{exchange.reason === "unavailable" ? t("unavailable") : t("failed")}</p>
-              )}
-              {exchange.actions.length > 0 && (
-                <section aria-label={t("actionsLabel")} className="flex flex-col gap-2">
-                  {exchange.actions.map((action) => (
-                    <AssistantActionCard key={action.id} action={action} onConfirm={onConfirmAction} onDismiss={onDismissAction} />
-                  ))}
-                </section>
-              )}
+            <div className="flex w-full gap-1 self-start">
+              <ExchangeOrb status={exchange.status} />
+              <div className="flex min-w-0 flex-1 flex-col gap-4">
+                <p className="-mb-3 flex h-9 items-center text-[13px] font-semibold text-[#E3B400]">{t("title")}</p>
+                {exchange.status === "thinking" && <span role="status" className="sr-only">{t("thinking")}</span>}
+                {isWorking(exchange.status) && "tool" in exchange && exchange.tool && (
+                  <p role="status" className="text-[12.5px] text-[#a1a1aa]">{t(`tools.${toolLabel(exchange.tool)}`)}</p>
+                )}
+                {exchange.status === "streaming" && (
+                  <div aria-busy="true">
+                    <MarkdownPreview className="prose-invert text-[14px]">{exchange.partial}</MarkdownPreview>
+                    <span aria-hidden className="inline-block h-4 w-1.5 animate-pulse bg-[#E3B400] align-middle motion-reduce:animate-none" />
+                  </div>
+                )}
+                {exchange.status === "answered" && (
+                  <>
+                    <MarkdownPreview className="prose-invert text-[14px] prose-a:text-[#E3B400]">{exchange.answer}</MarkdownPreview>
+                    <AssistantSources exchangeId={exchange.id} sources={exchange.sources} cited={citedIn(exchange.raw)} />
+                  </>
+                )}
+                {exchange.status === "error" && (
+                  <p className="text-[14px] text-red-300">{exchange.reason === "unavailable" ? t("unavailable") : t("failed")}</p>
+                )}
+                {exchange.actions.length > 0 && (
+                  <section aria-label={t("actionsLabel")} className="flex flex-col gap-2">
+                    {exchange.actions.map((action) => (
+                      <AssistantActionCard key={action.id} action={action} onConfirm={onConfirmAction} onDismiss={onDismissAction} />
+                    ))}
+                  </section>
+                )}
+              </div>
             </div>
           </li>
         ))}
