@@ -2,8 +2,12 @@ import client from "@/sdk/client"
 
 type AssistantFileMimeType = Parameters<typeof client.assistant.createAssistantFile>[0]["mimeType"]
 
-/** A file Alvy can read, uploaded and confirmed. */
-export type AssistantFile = { id: number, fileName: string }
+/**
+ * A file that went with a question. `id` when it was uploaded, so Alvy can read it: the API doesn't take
+ * audio, video or emails yet, and the mock activities' files were never uploaded. `url` plays a
+ * recording in this browser, until the page reloads.
+ */
+export type AssistantFile = { id?: number, name: string, size: number, url?: string }
 
 // Browsers often give no type for these
 const TYPES_BY_EXTENSION: Record<string, string> = { md: "text/markdown", markdown: "text/markdown", txt: "text/plain" }
@@ -38,7 +42,7 @@ export const uploadAssistantFile = async(organizationId: number, file: File): Pr
     if (confirmed.status !== 200) {
       return null
     }
-    return { id: confirmed.data.id, fileName: confirmed.data.fileName }
+    return { id: confirmed.data.id, name: confirmed.data.fileName, size: file.size }
   } catch {
     return null
   }

@@ -1,11 +1,11 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { FileText } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
 import type { AssistantExchange } from "@/app/_lib/assistant/use-assistant"
 import { AssistantActionCard } from "./AssistantActionCard"
+import { AssistantFiles } from "./AssistantFiles"
 import { AssistantSources } from "./AssistantSources"
 
 /** The source numbers an answer cites, e.g. "[2]". */
@@ -60,16 +60,7 @@ export const AssistantConversation = ({ exchanges, active, onConfirmAction, onDi
       <ol className="mx-auto flex w-full max-w-3xl flex-col gap-6" aria-live="polite">
         {exchanges.map((exchange) => (
           <li key={exchange.id} className="flex flex-col gap-3">
-            {exchange.files.length > 0 && (
-              <ul className="flex max-w-[85%] flex-wrap justify-end gap-2 self-end" aria-label={t("files")}>
-                {exchange.files.map((file) => (
-                  <li key={file.id} className="flex h-8 max-w-60 items-center gap-2 rounded-lg border border-[#2a2a30] bg-[#0e0e10] px-2.5 text-[12.5px] text-[#d4d4d8]">
-                    <FileText aria-hidden size={14} className="shrink-0 text-[#f5d33b]" />
-                    <span className="truncate">{file.fileName}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {exchange.files.length > 0 && <AssistantFiles files={exchange.files} />}
             <p className="max-w-[85%] self-end rounded-2xl bg-[#1f1f22] px-4 py-2.5 text-[14px] whitespace-pre-wrap text-[#f4f4f5]">
               <span className="sr-only">{t("you")}</span>
               {exchange.question}
