@@ -1482,15 +1482,17 @@
     "playbackFailed": "Dieser Browser kann die Datei nicht abspielen.",
     "noTickets": "Noch keine Tickets.",
     "source": "Quelle: {source}",
-    "priority": {
-      "high": "Hoch",
-      "medium": "Mittel",
-      "low": "Niedrig"
-    },
     "status": {
       "created": "Erstellt",
-      "toConfirm": "Zu bestätigen"
-    }
+      "toConfirm": "Zu bestätigen",
+      "dismissed": "Verworfen",
+      "failed": "Fehlgeschlagen",
+      "updated": "Aktualisiert"
+    },
+    "newTicket": "Neu",
+    "confirm": "Bestätigen",
+    "dismiss": "Verwerfen",
+    "requestFailed": "Das hat nicht geklappt: bitte erneut versuchen."
   },
   "alvyComposer": {
     "permissions": "Alvy handelt mit deinen Berechtigungen",

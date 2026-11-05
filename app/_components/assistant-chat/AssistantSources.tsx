@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { BookOpen, FileText, Globe, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { assistantSourceId, type AssistantSource } from "@/app/_lib/assistant/use-assistant"
+import { assistantSourceId, type AssistantSource } from "@/app/_lib/assistant/assistant-exchange"
 import { knowledgeItemHref } from "@/app/_lib/knowledge/spaces"
 
 const TYPE_ICONS: Record<AssistantSource["type"], LucideIcon> = {

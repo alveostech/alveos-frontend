@@ -5,7 +5,7 @@ import { useAssistant } from "@/app/_lib/assistant/use-assistant"
 
 const AssistantContext = createContext<ReturnType<typeof useAssistant> | null>(null)
 
-/** The conversation with Alvy, shared across the dashboard: the home's panel and the Alvy page continue the same one. */
+/** Alvy's saved conversations and the one on the Alvy page, kept across the dashboard's pages. The home's quick questions are apart (`useQuickAssistant`). */
 export const AssistantProvider = ({ children }: { children: ReactNode }) => (
   <AssistantContext.Provider value={useAssistant()}>{children}</AssistantContext.Provider>
 )

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 import { AskBar, type AskBarProps } from "@/app/_components/ask-bar/AskBar"
 import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
-import type { AssistantExchange } from "@/app/_lib/assistant/use-assistant"
+import type { AssistantExchange } from "@/app/_lib/assistant/assistant-exchange"
 import { AssistantConversation } from "./AssistantConversation"
 
 type AssistantChatProps = {

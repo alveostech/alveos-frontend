@@ -8,7 +8,7 @@ import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
 import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD, ALVY_RAIL_ENTRY, ALVY_RAIL_LARGE } from "@/app/_lib/assistant/panel-card"
-import type { AssistantActivity } from "@/app/_lib/assistant/use-assistant"
+import type { AssistantActivitySummary } from "@/app/_lib/assistant/assistant-exchange"
 import { sidebarEntryColors } from "@/app/_lib/entry-colors"
 import { NUMERIC_DATE } from "@/i18n/config"
 import { groupActivities, matchesActivity, type ActivityGroupKey } from "./group-activities"
@@ -18,7 +18,7 @@ const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33
 const ICON_BUTTON = `text-[#a1a1aa]! ${ALVY_PANEL_BUTTON} ${FOCUS_RING}`
 
 type ActivityRowProps = {
-  activity: AssistantActivity
+  activity: AssistantActivitySummary
   group: ActivityGroupKey
   active: boolean
   onSelect: () => void
@@ -28,9 +28,8 @@ type ActivityRowProps = {
 const ActivityRow = ({ activity, group, active, onSelect }: ActivityRowProps) => {
   const t = useTranslations("alvyHistory")
   const format = useFormatter()
-  const fileCount = activity.exchanges.reduce((total, exchange) => total + (exchange.files?.length ?? 0), 0)
-  const ticketCount = activity.tickets.length
-  const toConfirmCount = activity.tickets.filter((ticket) => ticket.status === "toConfirm").length
+  const fileCount = activity.fileNames.length
+  const { ticketCount, toConfirmCount } = activity
   const hasOutcome = fileCount > 0 || ticketCount > 0
 
   const when = () => {
@@ -69,9 +68,9 @@ const ActivityRow = ({ activity, group, active, onSelect }: ActivityRowProps) =>
 
 type AlvyHistoryPanelProps = {
   /** Null until loaded. */
-  activities: AssistantActivity[] | null
-  activeId: string | null
-  onSelect: (id: string) => void
+  activities: AssistantActivitySummary[] | null
+  activeId: number | null
+  onSelect: (id: number) => void
   onNew: () => void
   open: boolean
   onToggle: () => void

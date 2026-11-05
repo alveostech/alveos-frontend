@@ -37,7 +37,9 @@ export const AlvyScreen = () => {
   const historyPanel = useAlvyPanel({ storageName: "alvyHistoryOpen", narrowQuery: "(width < 64rem)" })
   const activityPanel = useAlvyPanel({ storageName: "alvyActivityPanelOpen", narrowQuery: "(width < 80rem)" })
   const started = exchanges.length > 0
-  const hasFiles = exchanges.some((exchange) => exchange.files.length > 0)
+  // the panel beside the conversation shows its files and the tickets Alvy proposed
+  const hasDetails = exchanges.some((exchange) => exchange.files.length > 0) || (active?.tickets.length ?? 0) > 0
+  const savedId = active?.id ?? null
 
   // the composer only sends once every file is uploaded; failed ones stay behind
   const handleAsk = (question: string) => {
@@ -52,7 +54,7 @@ export const AlvyScreen = () => {
     activityPanel.dismiss()
   }
 
-  const handleSelect = (id: string) => {
+  const handleSelect = (id: number) => {
     open(id)
     historyPanel.dismiss()
     activityPanel.dismiss()
@@ -134,13 +136,13 @@ export const AlvyScreen = () => {
           {started && (
             <div className="absolute inset-0 flex">
               <div className="flex min-w-0 flex-1 flex-col">
-                {active && (
+                {active && savedId !== null && (
                   <AlvyActivityHeader
-                    key={active.id}
+                    key={savedId}
                     title={active.title}
-                    onRename={(title) => rename(active.id, title)}
-                    onDelete={() => removeActivity(active.id)}
-                    onTogglePanel={hasFiles && activityPanel.open ? activityPanel.toggle : undefined}
+                    onRename={(title) => rename(savedId, title)}
+                    onDelete={() => removeActivity(savedId)}
+                    onTogglePanel={hasDetails && activityPanel.open ? activityPanel.toggle : undefined}
                     panelOpen={activityPanel.open}
                   />
                 )}
@@ -150,8 +152,15 @@ export const AlvyScreen = () => {
                 </div>
                 <div className="mx-auto w-full max-w-[788px] shrink-0 px-6 pb-4">{composer(true)}</div>
               </div>
-              {active && hasFiles && (
-                <AlvyActivityPanel key={active.id} activity={active} open={activityPanel.open} onToggle={activityPanel.toggle} />
+              {active && hasDetails && (
+                <AlvyActivityPanel
+                  key={savedId ?? "new"}
+                  activity={active}
+                  open={activityPanel.open}
+                  onToggle={activityPanel.toggle}
+                  onConfirmTicket={confirm}
+                  onDismissTicket={dismiss}
+                />
               )}
             </div>
           )}

@@ -1,37 +1,26 @@
 import { useCallback, useRef, useState } from "react"
 import { type AssistantFile, uploadAssistantFile } from "@/app/_lib/assistant/assistant-files"
-import { isAssistantRecording } from "@/app/_lib/assistant/file-kind"
 import { useSession } from "@/app/_providers/session-provider"
 
 // what the API reads: documents as text, images as images
 const DOCUMENT_EXTENSIONS = ["pdf", "docx", "txt", "md"]
 const IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp"]
-// what it doesn't take yet: these stay in this browser, and Alvy can't read them
-const LOCAL_EXTENSIONS = ["mp3", "m4a", "wav", "mp4", "mov", "eml", "msg"]
-const ACCEPTED_EXTENSIONS = [...DOCUMENT_EXTENSIONS, ...IMAGE_EXTENSIONS, ...LOCAL_EXTENSIONS]
+const ACCEPTED_EXTENSIONS = [...DOCUMENT_EXTENSIONS, ...IMAGE_EXTENSIONS]
 
 // as the API's MAX_ASSISTANT_FILE_SIZE and MAX_ASSISTANT_IMAGE_SIZE
 const MAX_FILE_BYTES = 25 * 1024 * 1024
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
-const MAX_LOCAL_BYTES = 500 * 1024 * 1024
 
 /** For a file input's `accept`. */
 export const ALVY_FILE_ACCEPT = ACCEPTED_EXTENSIONS.map((extension) => `.${extension}`).join(",")
 
 const extensionOf = (file: File) => file.name.split(".").pop()?.toLowerCase() ?? ""
 
-const isLocal = (file: File) => LOCAL_EXTENSIONS.includes(extensionOf(file))
-
-const maxBytesOf = (file: File) => {
-  if (isLocal(file)) {
-    return MAX_LOCAL_BYTES
-  }
-  return IMAGE_EXTENSIONS.includes(extensionOf(file)) ? MAX_IMAGE_BYTES : MAX_FILE_BYTES
-}
+const maxBytesOf = (file: File) => (IMAGE_EXTENSIONS.includes(extensionOf(file)) ? MAX_IMAGE_BYTES : MAX_FILE_BYTES)
 
 const isAccepted = (file: File) => ACCEPTED_EXTENSIONS.includes(extensionOf(file)) && file.size <= maxBytesOf(file)
 
-/** A file added to the composer, uploaded as soon as it's added if the API takes it; `file` once it can go with a question. */
+/** A file added to the composer, uploaded as soon as it's added; `file` once it can go with a question. */
 export type AlvyFile = { key: number, name: string } & (
   | { status: "uploading" }
   | { status: "ready", file: AssistantFile }
@@ -39,9 +28,8 @@ export type AlvyFile = { key: number, name: string } & (
 )
 
 /**
- * The files waiting to go with the next question, uploaded as they're added when the API takes them, and
- * how many of the last ones added were refused. `ready` are the ones to send; nothing should be sent
- * while `uploading`.
+ * The files waiting to go with the next question, uploaded as they're added, and how many of the last
+ * ones added were refused. `ready` are the ones to send; nothing should be sent while `uploading`.
  */
 export const useAlvyFiles = () => {
   const { activeOrganizationId } = useSession()
@@ -57,12 +45,6 @@ export const useAlvyFiles = () => {
     }
     for (const file of accepted) {
       const key = nextKey.current++
-      if (isLocal(file)) {
-        // Not revoked once sent: the history can play the recording again until the page reloads.
-        const url = isAssistantRecording(file.name) ? URL.createObjectURL(file) : undefined
-        setFiles((current) => [...current, { key, name: file.name, status: "ready", file: { name: file.name, size: file.size, url } }])
-        continue
-      }
       setFiles((current) => [...current, { key, name: file.name, status: "uploading" }])
       void uploadAssistantFile(activeOrganizationId, file).then((uploaded) =>
         // gone if removed meanwhile
@@ -72,13 +54,7 @@ export const useAlvyFiles = () => {
     }
   }, [activeOrganizationId])
 
-  const remove = (key: number) => {
-    const removed = files.find((item) => item.key === key)
-    if (removed?.status === "ready" && removed.file.url) {
-      URL.revokeObjectURL(removed.file.url)
-    }
-    setFiles((current) => current.filter((item) => item.key !== key))
-  }
+  const remove = (key: number) => setFiles((current) => current.filter((item) => item.key !== key))
 
   const clear = () => {
     setFiles([])

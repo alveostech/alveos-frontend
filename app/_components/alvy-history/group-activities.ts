@@ -1,4 +1,4 @@
-import type { AssistantActivity } from "@/app/_lib/assistant/use-assistant"
+import type { AssistantActivitySummary as AssistantActivity } from "@/app/_lib/assistant/assistant-exchange"
 
 export type ActivityGroupKey = "today" | "yesterday" | "thisWeek" | "older"
 
@@ -33,5 +33,5 @@ export const matchesActivity = (activity: AssistantActivity, search: string) => 
   const term = search.trim().toLowerCase()
   return term === ""
     || activity.title.toLowerCase().includes(term)
-    || activity.exchanges.some((exchange) => exchange.files?.some((file) => file.name.toLowerCase().includes(term)))
+    || activity.fileNames.some((name) => name.toLowerCase().includes(term))
 }

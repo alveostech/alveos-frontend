@@ -1,31 +1,89 @@
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
-import { AudioLines, CircleAlert, PanelRightOpen, Paperclip, X } from "lucide-react"
+import Link from "next/link"
+import { AudioLines, Check, CircleAlert, PanelRightOpen, Paperclip, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AssistantFileCard } from "@/app/_components/assistant-chat/AssistantFiles"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs, type FilterTabItem } from "@/app/_components/filter-tabs/FilterTabs"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
-import { isAssistantRecording } from "@/app/_lib/assistant/file-kind"
+import { assistantFileKind, isAssistantRecording } from "@/app/_lib/assistant/file-kind"
 import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD, ALVY_RAIL_ENTRY, ALVY_RAIL_LARGE } from "@/app/_lib/assistant/panel-card"
-import type { AssistantActivity, AssistantTicket } from "@/app/_lib/assistant/use-assistant"
+import { formatTimestamp } from "@/app/_lib/issues/timestamp"
+import type { AssistantActivity, AssistantTicket } from "@/app/_lib/assistant/assistant-exchange"
 import { AlvyTranscript } from "./AlvyTranscript"
 
 type PanelTab = "transcript" | "tickets" | "files"
 
 const RAIL_BUTTON = `text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`
 
+const FOCUS_RING = "rounded outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+
 const TAG = "rounded-full border border-[#2a2a30] px-2 py-0.5 text-[11.5px] text-[#a1a1aa]"
 
 const STATUS_CLASSES: Record<AssistantTicket["status"], string> = {
-  created: "bg-emerald-500/15 text-emerald-300",
+  done: "bg-emerald-500/15 text-emerald-300",
   toConfirm: "bg-[#f5d33b]/15 text-[#f5d33b]",
+  dismissed: "bg-white/5 text-[#a1a1aa]",
+  failed: "bg-red-500/15 text-red-300",
 }
 
-const TicketCard = ({ ticket, focused }: { ticket: AssistantTicket, focused: boolean }) => {
+const PRIORITIES = ["URGENT", "HIGH", "MEDIUM", "LOW"] as const
+
+const isPriority = (value: string | null): value is typeof PRIORITIES[number] => PRIORITIES.some((priority) => priority === value)
+
+/** The status as the card says it: a done change is "Updated", a done creation "Created". */
+const statusKey = ({ kind, status }: AssistantTicket) => {
+  if (status === "done") {
+    return kind === "create" ? "created" : "updated"
+  }
+  return status
+}
+
+/** What a proposed change does to the issue, one line per property: "Priority: High → Low". */
+const TicketChanges = ({ changes }: { changes: AssistantTicket["changes"] }) => {
+  const tFields = useTranslations("assistantChat.actions.fields")
+  const tActions = useTranslations("assistantChat.actions")
+  const tPriority = useTranslations("issuePriority.values")
+  const value = (field: string, raw: string | null) => {
+    if (raw === null) {
+      return tActions("none")
+    }
+    return field === "priority" && isPriority(raw) ? tPriority(raw) : raw
+  }
+  return (
+    <ul className="flex flex-col gap-0.5 text-[12.5px] text-[#d4d4d8]">
+      {changes.map((change) => (
+        <li key={change.field}>
+          <span className="text-[#a1a1aa]">{tFields(change.field)}:</span> {value(change.field, change.from)} → {value(change.field, change.to)}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Where a ticket comes from: a recording's kind and moment ("Audio 1:38"), otherwise the file's name. */
+const useEvidenceLabel = () => {
+  const tKinds = useTranslations("assistantChat.files.kinds")
+  return ({ fileName, at }: NonNullable<AssistantTicket["evidence"]>) =>
+    (isAssistantRecording(fileName) && at !== null ? `${tKinds(assistantFileKind(fileName))} ${formatTimestamp(at)}` : fileName)
+}
+
+type TicketCardProps = {
+  ticket: AssistantTicket
+  focused: boolean
+  onConfirm: (actionId: number) => Promise<boolean>
+  onDismiss: (actionId: number) => Promise<boolean>
+}
+
+const TicketCard = ({ ticket, focused, onConfirm, onDismiss }: TicketCardProps) => {
   const t = useTranslations("alvyActivity")
+  const tPriority = useTranslations("issuePriority.values")
+  const evidenceLabel = useEvidenceLabel()
   const ref = useRef<HTMLLIElement>(null)
+  const [busy, setBusy] = useState<"confirm" | "dismiss" | null>(null)
+  const [requestFailed, setRequestFailed] = useState(false)
 
   useEffect(() => {
     if (focused) {
@@ -33,18 +91,48 @@ const TicketCard = ({ ticket, focused }: { ticket: AssistantTicket, focused: boo
     }
   }, [focused])
 
+  const settle = async(how: "confirm" | "dismiss") => {
+    setBusy(how)
+    setRequestFailed(false)
+    const settled = await (how === "confirm" ? onConfirm : onDismiss)(ticket.actionId)
+    setBusy(null)
+    setRequestFailed(!settled)
+  }
+
   return (
-    <li ref={ref} className={`flex flex-col gap-2 rounded-xl border bg-[#161618] p-3 ${focused ? "border-[#f5d33b]/60" : "border-[#26262a]"}`}>
+    <li
+      ref={ref}
+      className={`flex flex-col gap-2 rounded-xl border bg-[#161618] p-3 ${focused ? "border-[#f5d33b]/60" : "border-[#26262a]"} ${ticket.status === "dismissed" ? "opacity-60" : ""}`}
+    >
       <div className="flex items-start justify-between gap-2">
-        <span className="font-mono text-[11.5px] leading-5 text-[#a1a1aa]">{ticket.key}</span>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-medium ${STATUS_CLASSES[ticket.status]}`}>{t(`status.${ticket.status}`)}</span>
+        <span className="font-mono text-[11.5px] leading-5 text-[#a1a1aa]">{ticket.key ?? t("newTicket")}</span>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-medium ${STATUS_CLASSES[ticket.status]}`}>{t(`status.${statusKey(ticket)}`)}</span>
       </div>
-      <p className="text-[13.5px] font-medium text-[#f4f4f5]">{ticket.title}</p>
+      {ticket.issueId === null
+        ? <p className="text-[13.5px] font-medium text-[#f4f4f5]">{ticket.title}</p>
+        : (
+          <Link href={`/dashboard/issues/${ticket.issueId}`} className={`text-[13.5px] font-medium text-[#f4f4f5] hover:underline ${FOCUS_RING}`}>
+            {ticket.title}
+          </Link>
+        )}
+      {ticket.kind === "update" && ticket.changes.length > 0 && <TicketChanges changes={ticket.changes} />}
       <div className="flex flex-wrap gap-1.5">
-        <span className={TAG}>{ticket.department}</span>
-        <span className={TAG}>{t(`priority.${ticket.priority}`)}</span>
-        <span className={TAG}>{t("source", { source: ticket.source })}</span>
+        {ticket.department && <span className={TAG}>{ticket.department}</span>}
+        {isPriority(ticket.priority) && <span className={TAG}>{tPriority(ticket.priority)}</span>}
+        {ticket.evidence && <span className={TAG} title={ticket.evidence.quote ?? undefined}>{t("source", { source: evidenceLabel(ticket.evidence) })}</span>}
       </div>
+      {ticket.status === "failed" && ticket.error && <p className="text-[12.5px] text-red-300">{ticket.error}</p>}
+      {ticket.status === "toConfirm" && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="accent" size="sm" icon={Check} loading={busy === "confirm"} disabled={busy !== null} onClick={() => void settle("confirm")}>
+            {t("confirm")}
+          </Button>
+          <Button variant="ghost" size="sm" icon={X} loading={busy === "dismiss"} disabled={busy !== null} onClick={() => void settle("dismiss")}>
+            {t("dismiss")}
+          </Button>
+          {requestFailed && <p role="alert" className="text-[12.5px] text-red-300">{t("requestFailed")}</p>}
+        </div>
+      )}
     </li>
   )
 }
@@ -53,6 +141,9 @@ type AlvyActivityPanelProps = {
   activity: AssistantActivity
   open: boolean
   onToggle: () => void
+  /** Settle a ticket still to confirm: `false` when the API refused. */
+  onConfirmTicket: (actionId: number) => Promise<boolean>
+  onDismissTicket: (actionId: number) => Promise<boolean>
 }
 
 /**
@@ -60,7 +151,7 @@ type AlvyActivityPanelProps = {
  * its files. The tabs stay mounted, so that a recording keeps playing behind the others. Closed, it's a
  * thin rail with a shortcut to each tab, and whatever was playing stops. Dark-only.
  */
-export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPanelProps) => {
+export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, onDismissTicket }: AlvyActivityPanelProps) => {
   const t = useTranslations("alvyActivity")
   const panelId = useId()
   const files = activity.exchanges.flatMap((exchange) => exchange.files ?? [])
@@ -143,7 +234,15 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
           activity.tickets.length > 0
             ? (
               <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4">
-                {activity.tickets.map((ticket) => <TicketCard key={ticket.key} ticket={ticket} focused={ticket.key === focusedTicket} />)}
+                {activity.tickets.map((ticket) => (
+                  <TicketCard
+                    key={ticket.actionId}
+                    ticket={ticket}
+                    focused={ticket.key !== null && ticket.key === focusedTicket}
+                    onConfirm={onConfirmTicket}
+                    onDismiss={onDismissTicket}
+                  />
+                ))}
               </ul>
             )
             : <p className="p-4 text-[13px] text-[#a1a1aa]">{t("noTickets")}</p>

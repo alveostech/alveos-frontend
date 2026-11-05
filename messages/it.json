@@ -1482,15 +1482,17 @@
     "playbackFailed": "Questo browser non riesce a riprodurre il file.",
     "noTickets": "Ancora nessun ticket.",
     "source": "Fonte: {source}",
-    "priority": {
-      "high": "Alta",
-      "medium": "Media",
-      "low": "Bassa"
-    },
     "status": {
       "created": "Creato",
-      "toConfirm": "Da confermare"
-    }
+      "toConfirm": "Da confermare",
+      "dismissed": "Scartato",
+      "failed": "Non riuscito",
+      "updated": "Aggiornato"
+    },
+    "newTicket": "Nuovo",
+    "confirm": "Conferma",
+    "dismiss": "Scarta",
+    "requestFailed": "Non è andata: riprova."
   },
   "alvyComposer": {
     "permissions": "Alvy agisce con i tuoi permessi",

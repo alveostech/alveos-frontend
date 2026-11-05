@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import { useTranslations } from "next-intl"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
-import type { AssistantExchange } from "@/app/_lib/assistant/use-assistant"
+import type { AssistantExchange } from "@/app/_lib/assistant/assistant-exchange"
 import { AssistantActionCard } from "./AssistantActionCard"
 import { AssistantFiles } from "./AssistantFiles"
 import { AssistantSources } from "./AssistantSources"

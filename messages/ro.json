@@ -1482,15 +1482,17 @@
     "playbackFailed": "Acest browser nu poate reda fișierul.",
     "noTickets": "Niciun tichet încă.",
     "source": "Sursă: {source}",
-    "priority": {
-      "high": "Ridicată",
-      "medium": "Medie",
-      "low": "Scăzută"
-    },
     "status": {
       "created": "Creat",
-      "toConfirm": "De confirmat"
-    }
+      "toConfirm": "De confirmat",
+      "dismissed": "Renunțat",
+      "failed": "Nereușit",
+      "updated": "Actualizat"
+    },
+    "newTicket": "Nou",
+    "confirm": "Confirmă",
+    "dismiss": "Renunță",
+    "requestFailed": "Nu a mers: încearcă din nou."
   },
   "alvyComposer": {
     "permissions": "Alvy acționează cu permisiunile tale",

@@ -7,7 +7,7 @@ import { Button } from "@/app/_components/button/Button"
 import { Select } from "@/app/_components/input/Select"
 import type { AssistantFile } from "@/app/_lib/assistant/assistant-files"
 import { assistantFileKind } from "@/app/_lib/assistant/file-kind"
-import type { AssistantTranscript, AssistantTranscriptLine } from "@/app/_lib/assistant/use-assistant"
+import type { AssistantTranscript, AssistantTranscriptLine } from "@/app/_lib/assistant/assistant-exchange"
 import { formatTimestamp } from "@/app/_lib/issues/timestamp"
 import { useMediaPlayback } from "./use-media-playback"
 

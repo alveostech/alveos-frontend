@@ -9,9 +9,9 @@ const activity = (id, updatedAt, files = []) => ({
   id,
   title: `Activity ${id}`,
   updatedAt: updatedAt.toISOString(),
-  tickets: [],
-  transcripts: [],
-  exchanges: [{ id: 1, question: "?", files, status: "thinking" }],
+  fileNames: files,
+  ticketCount: 0,
+  toConfirmCount: 0,
 })
 
 test("activityGroupOf goes by calendar day, with weeks starting on Monday", () => {
@@ -42,7 +42,7 @@ test("groupActivities sorts by most recent and leaves out empty groups", () => {
 })
 
 test("matchesActivity looks in the title and the file names, ignoring case", () => {
-  const withFile = activity("a", NOW, [{ name: "Grinder.mp4", size: 1 }])
+  const withFile = activity("a", NOW, ["Grinder.mp4"])
   assert.equal(matchesActivity(withFile, "  "), true)
   assert.equal(matchesActivity(withFile, "ACTIVITY"), true)
   assert.equal(matchesActivity(withFile, "grinder"), true)

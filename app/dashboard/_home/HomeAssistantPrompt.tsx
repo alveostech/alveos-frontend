@@ -6,19 +6,20 @@ import { useAlvyFiles } from "@/app/_components/alvy-composer/use-alvy-files"
 import { AskBar } from "@/app/_components/ask-bar/AskBar"
 import { AssistantChat } from "@/app/_components/assistant-chat/AssistantChat"
 import { Button } from "@/app/_components/button/Button"
-import { useAssistantConversation } from "@/app/_providers/assistant-provider"
+import { useQuickAssistant } from "@/app/_lib/assistant/use-quick-assistant"
 
 const FOCUS_RING_CLASSES = "outline-none focus-visible:ring-2 focus-visible:ring-[#E3B400]/60"
 
 const SUGGESTION_CLASSES = `h-auto! border-white/8! bg-[#1f1f22]! px-4! py-[9px]! text-[13px]! text-[#f4f4f5]! hover:bg-white/10! ${FOCUS_RING_CLASSES}`
 
 /**
- * The bottom of the home's assistant card: suggested questions and the ask bar. Asking opens the
- * conversation full screen; closing it keeps the conversation, the next question continues it.
+ * The bottom of the home's assistant card: suggested questions and the ask bar. Asking opens a quick
+ * conversation full screen, not saved in Alvy's history; closing it keeps the conversation while the
+ * home is open, the next question continues it.
  */
 export const HomeAssistantPrompt = () => {
   const t = useTranslations("home.assistant")
-  const { exchanges, ask, reset, confirm, dismiss } = useAssistantConversation()
+  const { exchanges, ask, reset, confirm, dismiss } = useQuickAssistant()
   const [chatOpen, setChatOpen] = useState(false)
   // one set for both bars: only one is on screen at a time
   const { files, ready, rejected, add, remove, clear } = useAlvyFiles()

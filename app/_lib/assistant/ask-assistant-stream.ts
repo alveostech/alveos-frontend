@@ -12,7 +12,12 @@ export type AssistantStreamHandlers = {
   /** A tool's name, e.g. `search_knowledge`, as Alvy calls it. */
   onTool?: (name: string) => void
   onAction?: (action: AssistantAction) => void
+  /** A saved conversation's question: where it was saved, before the answer. */
+  onConversation?: (conversation: AssistantConversationRef) => void
 }
+
+/** The saved conversation a question went in: its id and title, and the question's own id. */
+export type AssistantConversationRef = { id: number, title: string, exchangeId: number }
 
 export type AssistantStreamResult = { answer: AskAssistantAnswer } | { failure: "unavailable" | "failed" }
 
@@ -41,7 +46,7 @@ const parseEvent = (block: string) => {
  */
 export const askAssistantStream = async(
   body: AskAssistantBody,
-  { onText, onTool, onAction }: AssistantStreamHandlers,
+  { onText, onTool, onAction, onConversation }: AssistantStreamHandlers,
   signal?: AbortSignal,
 ): Promise<AssistantStreamResult> => {
   let response: Response
@@ -76,7 +81,9 @@ export const askAssistantStream = async(
       buffered = blocks.pop() ?? ""
       for (const block of blocks) {
         const parsed = parseEvent(block)
-        if (parsed?.event === "delta") {
+        if (parsed?.event === "conversation") {
+          onConversation?.(parsed.data as AssistantConversationRef)
+        } else if (parsed?.event === "delta") {
           onText((parsed.data as { text: string }).text)
         } else if (parsed?.event === "tool") {
           onTool?.((parsed.data as { name: string }).name)
