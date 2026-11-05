@@ -36,7 +36,6 @@ const SidebarLink = ({
   collapsed,
   exact = false,
   tooltip = true,
-  dot = false,
 }: {
   href: string
   label: string
@@ -47,8 +46,6 @@ const SidebarLink = ({
   exact?: boolean
   /** Off where something else shows its name on hover. */
   tooltip?: boolean
-  /** A yellow dot on the icon: something here waits for the user. */
-  dot?: boolean
 }) => {
   const active = pathname === href || (!exact && pathname.startsWith(`${href}/`))
 
@@ -63,7 +60,6 @@ const SidebarLink = ({
     >
       <Icon aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
       {!collapsed && <span className="truncate">{label}</span>}
-      {dot && <span aria-hidden className="absolute top-[5px] right-[5px] size-2 rounded-full bg-sidebar-accent ring-2 ring-sidebar-card" />}
     </Link>
   )
 
@@ -157,7 +153,7 @@ export const Sidebar = () => {
     requestAnimationFrame(() => toggleRef.current?.focus())
   }
 
-  const navLink = (item: (typeof items)[number], { tooltip = true, dot = false } = {}) => (
+  const navLink = (item: (typeof items)[number], tooltip = true) => (
     <SidebarLink
       key={item.href}
       href={item.href}
@@ -167,7 +163,6 @@ export const Sidebar = () => {
       collapsed={collapsed}
       exact={item.href === "/dashboard"}
       tooltip={tooltip}
-      dot={dot}
     />
   )
 
@@ -239,7 +234,7 @@ export const Sidebar = () => {
                   <SidebarIssuesFlyout
                     key={item.href}
                     name={tNav(item.labelKey)}
-                    link={navLink(item, { tooltip: false, dot: Boolean(openIssues) })}
+                    link={navLink(item, false)}
                     allIssues={allIssues}
                     pins={pins}
                   />
