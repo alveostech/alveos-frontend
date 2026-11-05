@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { AlignLeft, History, Mic, Repeat, RotateCcw, Zap, type LucideIcon } from "lucide-react"
+import { AlignLeft, Repeat, RotateCcw, Zap, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AlvyComposer } from "@/app/_components/alvy-composer/AlvyComposer"
 import { useAlvyFiles } from "@/app/_components/alvy-composer/use-alvy-files"
@@ -17,8 +17,7 @@ import { ALVY_CITATIONS, ALVY_DEPARTMENTS } from "./mockData"
 // Full on the right at mid height, fading to the left and to the top.
 const HONEYCOMB_MASK = "radial-gradient(ellipse 70% 80% at 85% 55%, #000 0%, transparent 70%)"
 
-const SUGGESTIONS: { key: "callToTicket" | "attention" | "recurring" | "weekSummary", icon: LucideIcon }[] = [
-  { key: "callToTicket", icon: Mic },
+const SUGGESTIONS: { key: "attention" | "recurring" | "weekSummary", icon: LucideIcon }[] = [
   { key: "attention", icon: Zap },
   { key: "recurring", icon: Repeat },
   { key: "weekSummary", icon: AlignLeft },
@@ -28,7 +27,6 @@ const SUGGESTIONS: { key: "callToTicket" | "attention" | "recurring" | "weekSumm
 export const AlvyScreen = () => {
   const t = useTranslations("alvyPage")
   const tHome = useTranslations("home.assistant")
-  const tCard = useTranslations("home.card")
   const tChat = useTranslations("assistantChat")
   const { user } = useSession()
   const { exchanges, ask, reset } = useAssistantConversation()
@@ -58,26 +56,8 @@ export const AlvyScreen = () => {
       <main className="relative isolate flex h-screen min-w-0 flex-1 flex-col overflow-hidden bg-black text-[#f4f4f5]">
         <HoneycombTexture stroke="rgba(245,211,59,.09)" mask={HONEYCOMB_MASK} />
 
-        <header className="flex h-14 shrink-0 items-center justify-end gap-3 px-4">
-          {/* No visible title: the sidebar's logo is right beside it. Screen readers still get the page's name. */}
-          <h1 className="sr-only">{tHome("title")}</h1>
-          <div className="flex shrink-0 items-center gap-2">
-            {started && (
-              <Button variant="ghost" size="sm" icon={RotateCcw} onClick={reset}>
-                {tChat("newChat")}
-              </Button>
-            )}
-            {/* Off until there's the conversation history. */}
-            <button
-              type="button"
-              disabled
-              aria-label={tCard("history")}
-              className="flex size-8 cursor-not-allowed items-center justify-center rounded-lg text-[#a1a1aa]"
-            >
-              <History aria-hidden size={18} />
-            </button>
-          </div>
-        </header>
+        {/* No visible title: the sidebar's logo is right beside it. Screen readers still get the page's name. */}
+        <h1 className="sr-only">{tHome("title")}</h1>
 
         <div className="relative min-h-0 flex-1">
           {/* Stays through its fade, under the conversation that replaces it. */}
@@ -124,6 +104,11 @@ export const AlvyScreen = () => {
 
           {started && (
             <div className="absolute inset-0 flex flex-col">
+              <div className="absolute top-3 right-6 z-10">
+                <Button variant="ghost" size="sm" icon={RotateCcw} onClick={reset}>
+                  {tChat("newChat")}
+                </Button>
+              </div>
               <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-2 pb-6">
                 <AssistantConversation exchanges={exchanges} active />
               </div>
