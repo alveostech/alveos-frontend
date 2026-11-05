@@ -1432,6 +1432,64 @@
     },
     "dropFiles": "Rilascia per far analizzare ad Alvy"
   },
+  "alvyHistory": {
+    "label": "Attività di Alvy",
+    "new": "Nuova attività",
+    "search": "Cerca attività",
+    "history": "Storico",
+    "openPanel": "Mostra attività",
+    "closePanel": "Nascondi attività",
+    "groups": {
+      "today": "Oggi",
+      "yesterday": "Ieri",
+      "thisWeek": "Questa settimana",
+      "older": "Precedenti"
+    },
+    "files": "{count, plural, one {# file} other {# file}}",
+    "tickets": "{count, plural, one {# ticket} other {# ticket}}",
+    "toConfirm": "{count} da confermare",
+    "empty": "Ancora nessuna attività.",
+    "noResults": "Nessuna attività trovata.",
+    "privacy": "Tutte le attività sono visibili solo a te"
+  },
+  "alvyActivity": {
+    "label": "Dettagli dell'attività",
+    "openPanel": "Mostra i dettagli",
+    "closePanel": "Nascondi i dettagli",
+    "tabCount": "{name}: {count}",
+    "actions": "Azioni dell'attività",
+    "rename": "Rinomina",
+    "renameLabel": "Nome dell'attività",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare questa attività?",
+    "deleteBody": "\"{title}\" verrà rimossa dalle tue attività.",
+    "tabs": {
+      "transcript": "Trascrizione",
+      "tickets": "Ticket",
+      "files": "File"
+    },
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "seek": "Posizione nella registrazione",
+    "jumpTo": "Vai a {time}",
+    "copy": "Copia la trascrizione",
+    "copied": "Copiata",
+    "chooseRecording": "Registrazione",
+    "showTicket": "Mostra il ticket {key}",
+    "transcriptUnavailable": "La trascrizione non è ancora disponibile.",
+    "playbackFailed": "Questo browser non riesce a riprodurre il file.",
+    "noTickets": "Ancora nessun ticket.",
+    "source": "Fonte: {source}",
+    "priority": {
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Bassa"
+    },
+    "status": {
+      "created": "Creato",
+      "toConfirm": "Da confermare"
+    }
+  },
   "alvyComposer": {
     "permissions": "Alvy agisce con i tuoi permessi",
     "autoCreate": "Crea i ticket da solo",
@@ -1445,10 +1503,20 @@
     "uploadFailed": "{count, plural, one {# file non caricato} other {# file non caricati}}: rimuovi e aggiungi di nuovo.",
     "fileUploading": "in caricamento",
     "fileFailed": "caricamento non riuscito",
-    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o troppo grande (max 25 MB, 5 MB per le immagini)."
+    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o troppo grande (max 25 MB, 5 MB per le immagini, 500 MB per audio, video ed email)."
   },
   "assistantChat": {
-    "files": "File inviati",
+    "files": {
+      "label": "File allegati",
+      "meta": "{kind} · {size}",
+      "kinds": {
+        "audio": "Audio",
+        "video": "Video",
+        "email": "Email",
+        "image": "Immagine",
+        "document": "Documento"
+      }
+    },
     "title": "Alvy",
     "description": "Risposte dai tuoi issue, dai tuoi reparti e dalla knowledge base.",
     "newChat": "Nuova chat",
