@@ -13,11 +13,11 @@ const SIZE_CLASSES: Record<IconCircleSize, string> = {
   md: "size-[38px]",
 }
 
-/** A round, outlined holder for an icon in front of a row — not clickable. Dark-only for now. */
+/** A round, outlined holder for an icon in front of a row — not clickable. */
 export const IconCircle = ({ children, size = "md" }: IconCircleProps) => (
   <span
     aria-hidden
-    className={`flex shrink-0 items-center justify-center rounded-full border border-[#333333] bg-[#232327] text-[#d4d4d8] ${SIZE_CLASSES[size]}`}
+    className={`flex shrink-0 items-center justify-center rounded-full border border-black/8 bg-black/[.03] text-zinc-600 dark:border-[#333333] dark:bg-[#232327] dark:text-[#d4d4d8] ${SIZE_CLASSES[size]}`}
   >
     {children}
   </span>

@@ -124,18 +124,6 @@
       "atRisk": "A rischio ora",
       "draftReady": "bozza pronta"
     },
-    "requestSources": {
-      "title": "Da dove arrivano le richieste",
-      "channels": {
-        "form": "Modulo pubblico",
-        "email": "Email",
-        "calls": "Chiamate"
-      },
-      "uploadedRecordings": "registrazioni caricate",
-      "thisWeek": "Questa settimana",
-      "live": "Attivo",
-      "manual": "Manuale"
-    },
     "weeklyProposals": {
       "title": "Alveos questa settimana",
       "proposals": "{count, plural, one {# proposta} other {# proposte}}",
@@ -232,6 +220,17 @@
     "deleteView": "Elimina la vista {name}"
   },
   "insights": {
+    "requestSources": {
+      "title": "Da dove arrivano le richieste",
+      "channels": {
+        "form": "Modulo pubblico",
+        "email": "Email",
+        "calls": "Chiamate"
+      },
+      "uploadedRecordings": "registrazioni caricate",
+      "live": "Attivo",
+      "manual": "Manuale"
+    },
     "title": "Analisi",
     "intro": "Comprendi il carico di lavoro. Trova spazio per migliorare.",
     "description": "Una vista condivisa su richieste, qualità del servizio e team.",

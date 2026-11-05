@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import {
   FIRST_DAY,
+  channelTotals,
   chartTotals,
   dailyTotals,
   dateForDay,
@@ -104,6 +105,30 @@ test("chart shows days up to a month, calendar months beyond", () => {
     chartTotals(SAMPLE_TICKETS, periodRanges("all").current).series.length,
     21,
   )
+})
+
+test("channel totals add up to the selected tickets", () => {
+  for (const department of DEPARTMENTS) {
+    for (const project of ["all", ...PROJECTS]) {
+      const tickets = selectTickets(
+        SAMPLE_TICKETS,
+        RANGE_30,
+        department,
+        project,
+      )
+      const totals = channelTotals(tickets)
+      assert.deepEqual(
+        totals.map((row) => row.channel),
+        ["form", "email", "calls"],
+      )
+      assert.ok(totals.every((row) => row.count > 0))
+      assert.equal(
+        totals.reduce((sum, row) => sum + row.count, 0),
+        tickets.length,
+      )
+    }
+  }
+  assert.ok(channelTotals([]).every((row) => row.count === 0))
 })
 
 test("project filter combines with the department filter", () => {

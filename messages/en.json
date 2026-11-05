@@ -124,18 +124,6 @@
       "atRisk": "At risk now",
       "draftReady": "draft ready"
     },
-    "requestSources": {
-      "title": "Where requests come from",
-      "channels": {
-        "form": "Public form",
-        "email": "Email",
-        "calls": "Calls"
-      },
-      "uploadedRecordings": "uploaded recordings",
-      "thisWeek": "This week",
-      "live": "Live",
-      "manual": "Manual"
-    },
     "weeklyProposals": {
       "title": "Alveos this week",
       "proposals": "{count, plural, one {# proposal} other {# proposals}}",
@@ -232,6 +220,17 @@
     "deleteView": "Delete view {name}"
   },
   "insights": {
+    "requestSources": {
+      "title": "Where requests come from",
+      "channels": {
+        "form": "Public form",
+        "email": "Email",
+        "calls": "Calls"
+      },
+      "uploadedRecordings": "uploaded recordings",
+      "live": "Live",
+      "manual": "Manual"
+    },
     "title": "Insights",
     "intro": "Understand your workload. Find room to improve.",
     "description": "A shared view of ticket demand, service quality, and the teams behind it.",

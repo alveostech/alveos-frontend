@@ -124,18 +124,6 @@
       "atRisk": "În pericol acum",
       "draftReady": "ciornă gata"
     },
-    "requestSources": {
-      "title": "De unde vin cererile",
-      "channels": {
-        "form": "Formular public",
-        "email": "E-mail",
-        "calls": "Apeluri"
-      },
-      "uploadedRecordings": "înregistrări încărcate",
-      "thisWeek": "Săptămâna aceasta",
-      "live": "Activ",
-      "manual": "Manual"
-    },
     "weeklyProposals": {
       "title": "Alveos săptămâna aceasta",
       "proposals": "{count, plural, one {# propunere} few {# propuneri} other {# de propuneri}}",
@@ -232,6 +220,17 @@
     "deleteView": "Șterge vizualizarea {name}"
   },
   "insights": {
+    "requestSources": {
+      "title": "De unde vin cererile",
+      "channels": {
+        "form": "Formular public",
+        "email": "E-mail",
+        "calls": "Apeluri"
+      },
+      "uploadedRecordings": "înregistrări încărcate",
+      "live": "Activ",
+      "manual": "Manual"
+    },
     "title": "Analize",
     "intro": "Înțelege volumul de lucru. Descoperă ce poți îmbunătăți.",
     "description": "O perspectivă comună asupra tichetelor, calității serviciilor și echipelor.",

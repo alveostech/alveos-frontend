@@ -8,12 +8,25 @@ export const CATEGORIES = [
   "onboarding",
 ] as const
 export type Category = (typeof CATEGORIES)[number]
+export type RequestChannel = "form" | "email" | "calls"
+export const REQUEST_SOURCES = [
+  { channel: "form", detail: "acme.alveos.io/support", live: true },
+  { channel: "email", detail: "support@acme.alveos.io", live: true },
+  { channel: "calls", detail: null, live: false },
+] satisfies { channel: RequestChannel; detail: string | null; live: boolean }[]
+// Half of the sample comes through the form, a third by email, the rest from calls.
+// Scrambled, so every department and project gets all three channels.
+const sampleChannel = (seed: number): RequestChannel => {
+  const share = (seed * 7) % 100
+  return share < 50 ? "form" : share < 83 ? "email" : "calls"
+}
 export type InsightTicket = {
   id: number
   day: number
   department: number
   project: number | null
   category: Category
+  channel: RequestChannel
   resolved: boolean
   responseMinutes: number
   resolutionMinutes: number | null
@@ -103,6 +116,7 @@ export const sampleTickets = (
               (item * 5 + index) % (projectIds.length + 1)
             ],
             category: CATEGORIES[(item * 3 + index) % CATEGORIES.length],
+            channel: sampleChannel(seed),
             resolved,
             responseMinutes: 5 + (seed % (day < -30 ? 83 : 65)),
             resolutionMinutes: resolved ? 40 + (seed % 920) : null,
@@ -151,6 +165,13 @@ export const selectTickets = (
       (department === "all" || ticket.department === department) &&
       (project === "all" || ticket.project === project),
   )
+
+/** Every request channel with how many of the tickets came through it. */
+export const channelTotals = (tickets: InsightTicket[]) =>
+  REQUEST_SOURCES.map((source) => ({
+    ...source,
+    count: tickets.filter((ticket) => ticket.channel === source.channel).length,
+  }))
 
 /** Tickets received and resolved on each day of the range, in one pass. */
 export const dailyTotals = (tickets: InsightTicket[], range: DayRange) => {
