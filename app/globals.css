@@ -29,7 +29,6 @@
   --color-sidebar-card: #0c0c0e;
   --color-sidebar-card-border: #1f1f24;
   --color-sidebar-tree: #44444c;
-  --color-sidebar-scrollbar: #2a2a2f;
   --color-sidebar-divider: #1f1f23;
   --color-sidebar-user-name: #f4f4f5;
   --color-sidebar-user-meta: #8b8b94;
@@ -68,6 +67,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* No native scrollbars anywhere: ScrollLine shows where you are instead. */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 /* A modal <dialog> (Modal, Drawer) blocks the page, so the page must not
  * scroll behind it either. */
 html:has(dialog:modal) {
@@ -75,8 +83,9 @@ html:has(dialog:modal) {
 }
 
 :root {
-  --sidebar-width-expanded: 17.5rem;
-  --sidebar-width-collapsed: 4rem;
+  /* Include the card's 0.5rem margins: the card itself is 240px open and 74px closed (16 + 42 + 16). */
+  --sidebar-width-expanded: 16rem;
+  --sidebar-width-collapsed: 5.625rem;
 }
 
 .sidebar {

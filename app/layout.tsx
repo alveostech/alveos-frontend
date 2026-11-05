@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale } from "next-intl/server"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
+import { ScrollLine } from "./_components/scroll-line/ScrollLine"
 import "./globals.css"
 
 const geistSans = Geist({
@@ -44,6 +45,7 @@ const RootLayout = async ({ children }: LayoutProps<"/">) => {
         <NextIntlClientProvider>
           <NuqsAdapter>{children}</NuqsAdapter>
         </NextIntlClientProvider>
+        <ScrollLine />
       </body>
     </html>
   )

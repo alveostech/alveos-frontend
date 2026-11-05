@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowLeftRight, Check, ChevronRight, ChevronsUpDown, Languages, LogOut, User } from "lucide-react"
+import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, User } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
 import { Chip } from "@/app/_components/chip/Chip"
@@ -102,7 +102,8 @@ export const UserMenu = ({
         title={collapsed ? name : undefined}
         onClick={() => (open ? closeMenu() : setOpen(true))}
         className={`flex cursor-pointer items-center rounded-lg hover:bg-sidebar-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sidebar-user-name ${
-          collapsed ? "size-10 justify-center" : "w-full gap-2.5 p-2"
+          // The left padding centres the avatar under the sidebar's icons.
+          collapsed ? "size-10 justify-center" : "w-full gap-2.5 py-2 pr-2 pl-1.5"
         }`}
       >
         <Avatar name={name} color={avatarColor} size="trigger" decorative />
@@ -116,7 +117,6 @@ export const UserMenu = ({
                 {email}
               </span>
             </span>
-            <ChevronsUpDown aria-hidden className="size-3.5 shrink-0 text-sidebar-user-meta" />
           </>
         )}
       </button>

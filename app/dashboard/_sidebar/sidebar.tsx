@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useRef, useState, type ReactNode } from "react"
+import { useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Folders, Users, type LucideIcon } from "lucide-react"
@@ -8,10 +8,11 @@ import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
-import { SIDEBAR_FOCUS_RING, sidebarActiveBar, sidebarEntryColors } from "./sidebar-classes"
+import { SIDEBAR_CARD, SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
 import { ALVY_HREF, SidebarAlvy } from "./SidebarAlvy"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
 import { SidebarIssuesFlyout, SidebarIssuesTree } from "./SidebarIssuesTree"
+import { SidebarNotifications } from "./SidebarNotifications"
 import { SidebarToggleIcon } from "./SidebarToggleIcon"
 import { ALL_ISSUES_HREF, usePinnedSidebarItems } from "./use-pinned-sidebar-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
@@ -54,11 +55,11 @@ const SidebarLink = ({
       href={href}
       aria-label={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
-      className={`relative flex shrink-0 items-center rounded-lg text-sm ${SIDEBAR_FOCUS_RING} ${
-        collapsed ? "size-9 justify-center" : "h-9 gap-3 px-2.5"
-      } ${sidebarEntryColors(active)} ${active ? sidebarActiveBar(collapsed) : ""}`}
+      className={`relative flex shrink-0 items-center rounded-xl text-sm ${SIDEBAR_FOCUS_RING} ${
+        collapsed ? "size-9 justify-center" : "h-9 gap-2 px-2.5"
+      } ${sidebarEntryColors(active)}`}
     >
-      <Icon aria-hidden className="size-[18px] shrink-0" strokeWidth={1.8} />
+      <Icon aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
       {!collapsed && <span className="truncate">{label}</span>}
     </Link>
   )
@@ -68,9 +69,9 @@ const SidebarLink = ({
 
 /** A labelled group of entries. Icons alone have no room for the label. */
 const SidebarSection = ({ label, compact, children }: { label: string, compact: boolean, children: ReactNode }) => (
-  <nav aria-label={label} className={`flex flex-col gap-0.5 ${compact ? "mt-2 items-center" : ""}`}>
+  <nav aria-label={label} className={`flex flex-col gap-0.5 ${compact ? "mt-2.5 items-center border-t border-sidebar-divider pt-2.5" : ""}`}>
     {!compact && (
-      <p aria-hidden className="px-2.5 pt-[18px] pb-1.5 text-[11px] tracking-[.08em] text-sidebar-label uppercase">
+      <p aria-hidden className="px-[11px] pt-[18px] pb-1.5 text-xs text-sidebar-label">
         {label}
       </p>
     )}
@@ -106,12 +107,11 @@ export const Sidebar = () => {
 
   if (loading) {
     return (
-      <aside
-        data-collapsed={collapsed}
-        className="sidebar sticky top-0 flex h-screen shrink-0 flex-col gap-2 border-r border-black/8 bg-sidebar-bg px-3 py-4 dark:border-line"
-      >
-        {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
-      </aside>
+      <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
+        <aside className={`${SIDEBAR_CARD} gap-2 px-[15px] py-4`}>
+          {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
+        </aside>
+      </div>
     )
   }
 
@@ -177,9 +177,11 @@ export const Sidebar = () => {
   // Above the page, for the user menu's panels.
   return (
     <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
-      <aside className="sticky top-0 flex h-screen flex-col border-r border-black/8 bg-sidebar-bg py-4 dark:border-line">
+      {/* Sideways, 15px of padding plus the card's border: everything sits 16px from its edge, and the icons
+          don't move between open and closed, each centred 37px from the edge. */}
+      <aside className={`${SIDEBAR_CARD} py-4`}>
         {collapsed ? (
-          <div className="flex shrink-0 justify-center px-3">
+          <div className="flex shrink-0 justify-center px-[15px]">
             {/* Closed, the logo is what opens it: hovering or focusing it shows so. */}
             <SidebarHoverLabel label={t("openSidebar")}>
               <button
@@ -187,16 +189,16 @@ export const Sidebar = () => {
                 type="button"
                 onClick={handleToggle}
                 aria-label={t("openSidebar")}
-                className={`group/logo flex size-9 cursor-pointer items-center justify-center rounded-lg text-sidebar-user-name hover:bg-sidebar-active ${SIDEBAR_FOCUS_RING}`}
+                className={`group/logo flex size-10 cursor-pointer items-center justify-center rounded-xl ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
               >
                 <LogoMark className="size-7 group-hover/logo:hidden group-focus-visible/logo:hidden" />
-                <SidebarToggleIcon className="hidden size-[18px] group-hover/logo:block group-focus-visible/logo:block" />
+                <SidebarToggleIcon className="hidden size-5 group-hover/logo:block group-focus-visible/logo:block" />
               </button>
             </SidebarHoverLabel>
           </div>
         ) : (
           // Clipped: while the sidebar widens, the logo and the button don't spill over the page.
-          <div className="flex h-10 shrink-0 items-center justify-between gap-2 overflow-hidden pr-3 pl-4">
+          <div className="flex h-10 shrink-0 items-center justify-between gap-2 overflow-hidden pr-[15px] pl-[22px]">
             <Logo href="/dashboard" />
             <button
               ref={toggleRef}
@@ -204,16 +206,23 @@ export const Sidebar = () => {
               onClick={handleToggle}
               aria-label={t("closeSidebar")}
               title={t("closeSidebar")}
-              className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-sidebar-active text-sidebar-user-name hover:bg-white/10 ${SIDEBAR_FOCUS_RING}`}
+              className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
             >
-              <SidebarToggleIcon className="size-[18px]" />
+              <SidebarToggleIcon className="size-4" />
             </button>
           </div>
         )}
 
-        {/* Scrolls on its own, so a long list of pins leaves the logo and the user in place. The
-            padding is here rather than on the sidebar, or scrolling would clip the active entry's bar. */}
-        <div className="mt-2 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-3 [scrollbar-color:var(--color-sidebar-scrollbar)_transparent] [scrollbar-width:thin]">
+        {/* Whoever can reach the issues can reach Alvy. */}
+        {items.some((item) => item.labelKey === "issues") && (
+          <div className={`mt-3 flex shrink-0 px-[15px] ${collapsed ? "justify-center" : ""}`}>
+            <SidebarAlvy collapsed={collapsed} />
+          </div>
+        )}
+
+        {/* Scrolls on its own, so a long list of pins leaves the logo and the user in place.
+            The vertical padding leaves room for the current entry's glow, which scrolling would clip. */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-[15px] py-3">
           <nav aria-label={t("mainNavigation")} className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
             {items
               .filter((item) => item.section !== "admin")
@@ -221,27 +230,24 @@ export const Sidebar = () => {
                 if (item.labelKey !== "issues") {
                   return navLink(item)
                 }
-                return (
-                  <Fragment key={item.href}>
-                    {/* A collapsed sidebar has no room for the tree: it opens beside the entry. */}
-                    {collapsed ? (
-                      <SidebarIssuesFlyout
-                        name={tNav(item.labelKey)}
-                        link={navLink(item, false)}
-                        allIssues={allIssues}
-                        pins={pins}
-                      />
-                    ) : (
-                      <SidebarIssuesTree
-                        name={tNav(item.labelKey)}
-                        open={issuesOpen}
-                        onToggle={toggleIssuesOpen}
-                        allIssues={allIssues}
-                        pins={pins}
-                      />
-                    )}
-                    <SidebarAlvy collapsed={collapsed} />
-                  </Fragment>
+                // A collapsed sidebar has no room for the tree: it opens beside the entry.
+                return collapsed ? (
+                  <SidebarIssuesFlyout
+                    key={item.href}
+                    name={tNav(item.labelKey)}
+                    link={navLink(item, false)}
+                    allIssues={allIssues}
+                    pins={pins}
+                  />
+                ) : (
+                  <SidebarIssuesTree
+                    key={item.href}
+                    name={tNav(item.labelKey)}
+                    open={issuesOpen}
+                    onToggle={toggleIssuesOpen}
+                    allIssues={allIssues}
+                    pins={pins}
+                  />
                 )
               })}
           </nav>
@@ -274,10 +280,11 @@ export const Sidebar = () => {
         </div>
 
         <div
-          className={`mx-3 mt-auto flex shrink-0 flex-col gap-1 border-t border-sidebar-divider pt-2.5 ${
+          className={`mx-[15px] mt-auto flex shrink-0 flex-col gap-1 pt-2.5 ${
             collapsed ? "items-center" : ""
           }`}
         >
+          <SidebarNotifications collapsed={collapsed} />
           <UserMenu
             id="sidebar-user-menu"
             name={user?.name ?? PLACEHOLDER_USER.name}

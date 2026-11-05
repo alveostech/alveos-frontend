@@ -7,13 +7,15 @@ import { AlvyIcon } from "@/app/_components/alvy-icon/AlvyIcon"
 import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
+import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD, ALVY_RAIL_ENTRY, ALVY_RAIL_LARGE } from "@/app/_lib/assistant/panel-card"
 import type { AssistantActivity } from "@/app/_lib/assistant/use-assistant"
+import { sidebarEntryColors } from "@/app/_lib/entry-colors"
 import { NUMERIC_DATE } from "@/i18n/config"
 import { groupActivities, matchesActivity, type ActivityGroupKey } from "./group-activities"
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
 
-const ICON_BUTTON = `text-[#a1a1aa]! ${FOCUS_RING}`
+const ICON_BUTTON = `text-[#a1a1aa]! ${ALVY_PANEL_BUTTON} ${FOCUS_RING}`
 
 type ActivityRowProps = {
   activity: AssistantActivity
@@ -44,11 +46,8 @@ const ActivityRow = ({ activity, group, active, onSelect }: ActivityRowProps) =>
       type="button"
       onClick={onSelect}
       aria-current={active ? "true" : undefined}
-      className={`relative flex w-full cursor-pointer flex-col gap-1 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 ${FOCUS_RING} ${
-        active ? "bg-[#1a1a1e]" : "hover:bg-[#141416]"
-      }`}
+      className={`flex w-full cursor-pointer flex-col gap-1 rounded-xl px-2.5 py-2 text-left ${sidebarEntryColors(active)} ${FOCUS_RING}`}
     >
-      {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[#f5d33b]" />}
       <span className="truncate text-[13px] text-[#f4f4f5]">{activity.title}</span>
       {hasOutcome ? (
         <span className="flex min-w-0 items-center gap-1.5 truncate text-[11.5px] text-[#71717a]">
@@ -96,31 +95,34 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
 
   if (!open) {
     return (
-      <aside aria-label={t("label")} className="relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-2 border-r border-[#1f1f23] bg-[#0a0a0c] py-3">
+      // A short card next to the sidebar, which sets its rows: the toggle beside the logo, the new button
+      // beside Ask Alvy, then search and history beside its first two entries.
+      <aside aria-label={t("label")} className={`relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-3 self-start py-4 ${ALVY_PANEL_CARD}`}>
         <Tooltip label={t("openPanel")}>
-          <Button variant="ghost" size="sm" square icon={PanelLeftOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={ICON_BUTTON} />
+          <Button variant="ghost" size="sm" square icon={PanelLeftOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={`${ICON_BUTTON} ${ALVY_RAIL_LARGE}`} />
         </Tooltip>
         <Tooltip label={t("new")}>
-          <Button variant="accent" square pill icon={Plus} aria-label={t("new")} onClick={onNew} className={FOCUS_RING} />
+          <Button variant="accent" size="sm" square icon={Plus} aria-label={t("new")} onClick={onNew} className={`rounded-xl! ${FOCUS_RING} ${ALVY_RAIL_LARGE}`} />
         </Tooltip>
-        <Tooltip label={t("search")}>
-          <Button
-            variant="ghost"
-            size="sm"
-            square
-            icon={Search}
-            aria-label={t("search")}
-            onClick={() => {
-              focusSearchOnOpen.current = true
-              onToggle()
-            }}
-            className={ICON_BUTTON}
-          />
-        </Tooltip>
-        <span aria-hidden className="my-1 h-px w-6 bg-[#2a2a30]" />
-        <Tooltip label={t("history")}>
-          <Button variant="ghost" size="sm" square icon={History} aria-label={t("history")} onClick={onToggle} className={ICON_BUTTON} />
-        </Tooltip>
+        <div className="flex flex-col items-center gap-0.5">
+          <Tooltip label={t("search")}>
+            <Button
+              variant="ghost"
+              size="sm"
+              square
+              icon={Search}
+              aria-label={t("search")}
+              onClick={() => {
+                focusSearchOnOpen.current = true
+                onToggle()
+              }}
+              className={`${ICON_BUTTON} ${ALVY_RAIL_ENTRY}`}
+            />
+          </Tooltip>
+          <Tooltip label={t("history")}>
+            <Button variant="ghost" size="sm" square icon={History} aria-label={t("history")} onClick={onToggle} className={`${ICON_BUTTON} ${ALVY_RAIL_ENTRY}`} />
+          </Tooltip>
+        </div>
       </aside>
     )
   }
@@ -132,9 +134,10 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
   return (
     <aside
       aria-label={t("label")}
-      className="relative flex h-full w-[260px] shrink-0 flex-col gap-3 border-r border-[#1f1f23] bg-[#0a0a0c] px-3 pt-3 pb-3 max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-20"
+      className={`relative flex w-[260px] shrink-0 flex-col gap-3 px-3 pt-4 pb-3 max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-20 ${ALVY_PANEL_CARD}`}
     >
-      <div className="flex items-center justify-between gap-2 pl-1">
+      {/* These three rows line up with the sidebar's: its logo, Ask Alvy and first entry. */}
+      <div className="flex h-10 shrink-0 items-center justify-between gap-2 pl-1">
         <span className="flex min-w-0 items-center gap-2 text-[14px] font-semibold text-[#f4f4f5]">
           <AlvyIcon className="size-[18px] shrink-0 text-[#f5d33b]" />
           {tChat("title")}
@@ -142,13 +145,20 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
         <Button variant="ghost" size="sm" square icon={PanelLeft} aria-label={t("closePanel")} aria-expanded onClick={onToggle} className={ICON_BUTTON} />
       </div>
 
-      <Button variant="accent" pill icon={Plus} onClick={onNew} className={`w-full shrink-0 ${FOCUS_RING}`}>
+      {/* Its + sits above the search's lens. The `!`: `Button` sets these too, and its classes aren't merged. */}
+      <Button
+        variant="accent"
+        icon={Plus}
+        onClick={onNew}
+        className={`h-10! w-full shrink-0 justify-start! rounded-xl! px-2.5! font-semibold! transition-[background-color,border-color,scale]! duration-[120ms]! ease-out! hover:border-[#e8d232]! hover:bg-[#e8d232]! motion-safe:active:scale-[0.98] ${FOCUS_RING}`}
+      >
         {t("new")}
       </Button>
 
-      <SearchBar id={searchId} size="sm" shortcut={false} placeholder={t("search")} value={search} onChange={setSearch} />
+      <SearchBar id={searchId} size="md" shortcut={false} placeholder={t("search")} value={search} onChange={setSearch} />
 
-      <div className="-mx-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1">
+      {/* The negative margins leave room for the selected row's glow, which scrolling would clip. */}
+      <div className="-mx-3 -my-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 py-1">
         {activities !== null && groups.length === 0 && (
           <p className="px-2.5 py-2 text-[12.5px] text-[#71717a]">{search.trim() ? t("noResults") : t("empty")}</p>
         )}
