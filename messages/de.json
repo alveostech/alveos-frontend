@@ -1432,6 +1432,64 @@
     },
     "dropFiles": "Loslassen, damit Alvy es analysiert"
   },
+  "alvyHistory": {
+    "label": "Alvy-Aktivitäten",
+    "new": "Neue Aktivität",
+    "search": "Aktivitäten suchen",
+    "history": "Verlauf",
+    "openPanel": "Aktivitäten anzeigen",
+    "closePanel": "Aktivitäten ausblenden",
+    "groups": {
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "thisWeek": "Diese Woche",
+      "older": "Älter"
+    },
+    "files": "{count, plural, one {# Datei} other {# Dateien}}",
+    "tickets": "{count, plural, one {# Ticket} other {# Tickets}}",
+    "toConfirm": "{count} zu bestätigen",
+    "empty": "Noch keine Aktivitäten.",
+    "noResults": "Keine Aktivitäten gefunden.",
+    "privacy": "Alle Aktivitäten sind nur für dich sichtbar"
+  },
+  "alvyActivity": {
+    "label": "Details der Aktivität",
+    "openPanel": "Details anzeigen",
+    "closePanel": "Details ausblenden",
+    "tabCount": "{name}: {count}",
+    "actions": "Aktionen der Aktivität",
+    "rename": "Umbenennen",
+    "renameLabel": "Name der Aktivität",
+    "delete": "Löschen",
+    "deleteTitle": "Diese Aktivität löschen?",
+    "deleteBody": "„{title}“ wird aus deinen Aktivitäten entfernt.",
+    "tabs": {
+      "transcript": "Transkript",
+      "tickets": "Tickets",
+      "files": "Dateien"
+    },
+    "play": "Abspielen",
+    "pause": "Pause",
+    "seek": "Position in der Aufnahme",
+    "jumpTo": "Zu {time} springen",
+    "copy": "Transkript kopieren",
+    "copied": "Kopiert",
+    "chooseRecording": "Aufnahme",
+    "showTicket": "Ticket {key} anzeigen",
+    "transcriptUnavailable": "Das Transkript ist noch nicht verfügbar.",
+    "playbackFailed": "Dieser Browser kann die Datei nicht abspielen.",
+    "noTickets": "Noch keine Tickets.",
+    "source": "Quelle: {source}",
+    "priority": {
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig"
+    },
+    "status": {
+      "created": "Erstellt",
+      "toConfirm": "Zu bestätigen"
+    }
+  },
   "alvyComposer": {
     "permissions": "Alvy handelt mit deinen Berechtigungen",
     "autoCreate": "Tickets selbst erstellen",
@@ -1445,6 +1503,17 @@
     "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt oder über 500 MB."
   },
   "assistantChat": {
+    "files": {
+      "label": "Angehängte Dateien",
+      "meta": "{kind} · {size}",
+      "kinds": {
+        "audio": "Audio",
+        "video": "Video",
+        "email": "E-Mail",
+        "image": "Bild",
+        "document": "Dokument"
+      }
+    },
     "title": "Alvy",
     "description": "Antworten aus deinen Issues, deinen Abteilungen und der Wissensdatenbank.",
     "newChat": "Neuer Chat",

@@ -4,12 +4,41 @@ import { useEffect, useRef, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import client from "@/sdk/client"
 import { askAssistantStream } from "./ask-assistant-stream"
+import { mockActivities } from "./mock-activities"
 
 /** A knowledge base item the answer could draw on, with its passages (chunks); `number` is how the answer cites it. */
 export type AssistantSource = Awaited<ReturnType<typeof client.assistant.askAssistant>>["data"]["sources"][number]
 
+/** A file that went with a question. `url` plays a recording in this browser, until the page reloads. */
+export type AssistantFile = { name: string, size: number, url?: string }
+
+/** One line of a recording's transcript. `at` is in seconds. */
+export type AssistantTranscriptLine = {
+  at: number
+  speaker: string
+  text: string
+  /** The part of `text` that matters: must appear in it as is. */
+  highlight?: string
+  /** The ticket this line led to. */
+  ticketKey?: string
+}
+
+/** What was said in a recording, which is told apart by its file's name. */
+export type AssistantTranscript = { fileName: string, durationSeconds: number, lines: AssistantTranscriptLine[] }
+
+/** A ticket that came out of an activity. */
+export type AssistantTicket = {
+  key: string
+  title: string
+  department: string
+  priority: "high" | "medium" | "low"
+  /** Where it comes from, e.g. "call 1:38". */
+  source: string
+  status: "created" | "toConfirm"
+}
+
 /** One question to Alvy and where its answer stands. */
-export type AssistantExchange = { id: number, question: string } & (
+export type AssistantExchange = { id: number, question: string, files?: AssistantFile[] } & (
   | { status: "thinking" }
   /** The answer so far, as it's written; links come with the whole answer. */
   | { status: "streaming", partial: string }
@@ -18,6 +47,18 @@ export type AssistantExchange = { id: number, question: string } & (
   /** `unavailable`: the language model is off or didn't answer (503); `failed`: anything else. */
   | { status: "error", reason: "unavailable" | "failed" }
 )
+
+/** A conversation in Alvy's history. */
+export type AssistantActivity = {
+  id: string
+  title: string
+  /** ISO date of the last question. */
+  updatedAt: string
+  tickets: AssistantTicket[]
+  transcripts: AssistantTranscript[]
+  /** Oldest first. */
+  exchanges: AssistantExchange[]
+}
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
@@ -43,68 +84,96 @@ export const linkCitations = (answer: string, exchangeId: number, sources: Assis
 }
 
 /**
- * A conversation with Alvy in the active organization: each question goes with the answered ones before
- * it, so follow-ups have their context, and its answer shows as it's written. `reset` starts a new
- * conversation and stops answers still on their way.
+ * The conversations with Alvy in the active organization, and the one on screen: each question goes with
+ * the answered ones before it, so follow-ups have their context, and its answer shows as it's written.
+ * `reset` starts a new conversation and `open` goes back to an older one: either way the one left stays
+ * in `activities`, and an answer still on its way lands there. `activities` is null until loaded.
  */
 export const useAssistant = () => {
   const { activeOrganizationId } = useSession()
-  const [exchanges, setExchanges] = useState<AssistantExchange[]>([])
-  // answers to an older conversation are dropped
-  const conversation = useRef(0)
+  const [activities, setActivities] = useState<AssistantActivity[] | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  // answers from another organization are dropped
+  const organizationGeneration = useRef(0)
   const nextId = useRef(1)
   const pending = useRef(new AbortController())
 
-  const settle = (id: number, settled: AssistantExchange) =>
-    setExchanges((current) => current.map((exchange) => (exchange.id === id ? settled : exchange)))
+  const active = activities?.find((activity) => activity.id === activeId) ?? null
+  const exchanges = active?.exchanges ?? []
 
-  const ask = async(question: string) => {
+  const settle = (activityId: string, settled: AssistantExchange) =>
+    setActivities((current) => current && current.map((activity) => (activity.id === activityId
+      ? { ...activity, exchanges: activity.exchanges.map((exchange) => (exchange.id === settled.id ? settled : exchange)) }
+      : activity)))
+
+  const ask = async(question: string, files: AssistantFile[] = []) => {
     if (activeOrganizationId === null) {
       return
     }
-    const current = conversation.current
+    const generation = organizationGeneration.current
     const id = nextId.current++
-    const history = exchanges.flatMap((exchange) => (exchange.status === "answered" ? [{ question: exchange.question, answer: exchange.raw }] : []))
-    setExchanges((previous) => [...previous, { id, question, status: "thinking" }])
+    const activityId = activeId ?? `local-${id}`
+    const exchange = { id, question, files }
+    const updatedAt = new Date().toISOString()
+    const history = exchanges.flatMap((previous) => (previous.status === "answered" ? [{ question: previous.question, answer: previous.raw }] : []))
+    setActiveId(activityId)
+    // The latest activity goes first.
+    setActivities((current) => {
+      const others = (current ?? []).filter((activity) => activity.id !== activityId)
+      const existing = current?.find((activity) => activity.id === activityId)
+      const asked: AssistantExchange = { ...exchange, status: "thinking" }
+      return [
+        existing
+          ? { ...existing, updatedAt, exchanges: [...existing.exchanges, asked] }
+          : { id: activityId, title: question, updatedAt, tickets: [], transcripts: [], exchanges: [asked] },
+        ...others,
+      ]
+    })
 
     let partial = ""
     const result = await askAssistantStream(
       { handler: { targetOrganizationId: activeOrganizationId }, question, history },
       (text) => {
         partial += text
-        if (current === conversation.current) {
-          settle(id, { id, question, status: "streaming", partial })
+        if (generation === organizationGeneration.current) {
+          settle(activityId, { ...exchange, status: "streaming", partial })
         }
       },
       pending.current.signal,
     )
-    if (current !== conversation.current) {
+    if (generation !== organizationGeneration.current) {
       return
     }
-    settle(id, "answer" in result
+    settle(activityId, "answer" in result
       ? {
-        id,
-        question,
+        ...exchange,
         status: "answered",
         answer: linkCitations(linkIssueKeys(result.answer.answer, result.answer.links), id, result.answer.sources),
         raw: result.answer.answer,
         sources: result.answer.sources,
       }
-      : { id, question, status: "error", reason: result.failure })
+      : { ...exchange, status: "error", reason: result.failure })
   }
 
-  const reset = () => {
-    conversation.current++
+  const reset = () => setActiveId(null)
+
+  const rename = (id: string, title: string) =>
+    setActivities((current) => current && current.map((activity) => (activity.id === id ? { ...activity, title } : activity)))
+
+  const remove = (id: string) => {
+    setActivities((current) => current && current.filter((activity) => activity.id !== id))
+    setActiveId((current) => (current === id ? null : current))
+  }
+
+  // The history outlives the page, so it must not follow the user into another organization.
+  useEffect(() => {
+    organizationGeneration.current++
     pending.current.abort()
     pending.current = new AbortController()
-    setExchanges([])
-  }
-
-  // The conversation outlives the page, so it must not follow the user into another organization.
-  useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    reset()
+    setActiveId(null)
+    setActivities(activeOrganizationId === null ? null : mockActivities())
   }, [activeOrganizationId])
 
-  return { exchanges, ask, reset }
+  return { activities, activeId, active, exchanges, ask, open: setActiveId, reset, rename, remove }
 }

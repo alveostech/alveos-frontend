@@ -1,16 +1,20 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { AlignLeft, Repeat, RotateCcw, Zap, type LucideIcon } from "lucide-react"
+import { AlignLeft, Repeat, Zap, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AlvyComposer } from "@/app/_components/alvy-composer/AlvyComposer"
 import { useAlvyFiles } from "@/app/_components/alvy-composer/use-alvy-files"
+import { AlvyActivityHeader } from "@/app/_components/alvy-activity-panel/AlvyActivityHeader"
+import { AlvyActivityPanel } from "@/app/_components/alvy-activity-panel/AlvyActivityPanel"
+import { AlvyHistoryPanel } from "@/app/_components/alvy-history/AlvyHistoryPanel"
+import { useAlvyPanel } from "@/app/_components/alvy-history/use-alvy-panel"
 import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
 import { AssistantConversation } from "@/app/_components/assistant-chat/AssistantConversation"
-import { Button } from "@/app/_components/button/Button"
 import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOverlay"
 import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { useAssistantConversation } from "@/app/_providers/assistant-provider"
+import { isAssistantRecording } from "@/app/_lib/assistant/file-kind"
 import { useSession } from "@/app/_providers/session-provider"
 import { ALVY_CITATIONS, ALVY_DEPARTMENTS } from "./mockData"
 
@@ -23,19 +27,41 @@ const SUGGESTIONS: { key: "attention" | "recurring" | "weekSummary", icon: Lucid
   { key: "weekSummary", icon: AlignLeft },
 ]
 
-/** The Alvy page: a welcome with the sphere until the first question, then the conversation. */
+/** The Alvy page: its history on the left; a welcome with the sphere until the first question, then the conversation. */
 export const AlvyScreen = () => {
   const t = useTranslations("alvyPage")
   const tHome = useTranslations("home.assistant")
-  const tChat = useTranslations("assistantChat")
   const { user } = useSession()
-  const { exchanges, ask, reset } = useAssistantConversation()
+  const { activities, activeId, active, exchanges, ask, open, reset, rename, remove: removeActivity } = useAssistantConversation()
   const { files, rejected, add, remove, clear } = useAlvyFiles()
+  // `lg` and `xl`: the `max-*` classes of the panels.
+  const historyPanel = useAlvyPanel({ storageName: "alvyHistoryOpen", narrowQuery: "(width < 64rem)" })
+  const activityPanel = useAlvyPanel({ storageName: "alvyActivityPanelOpen", narrowQuery: "(width < 80rem)" })
   const started = exchanges.length > 0
+  const hasFiles = exchanges.some((exchange) => exchange.files && exchange.files.length > 0)
 
   const handleAsk = (question: string) => {
+    // Not revoked: the history can play the recording again until the page reloads.
+    const attached = files.map((file) => ({
+      name: file.name,
+      size: file.size,
+      url: isAssistantRecording(file.name) ? URL.createObjectURL(file) : undefined,
+    }))
     clear()
-    void ask(question)
+    void ask(question, attached)
+  }
+
+  const handleNew = () => {
+    clear()
+    reset()
+    historyPanel.dismiss()
+    activityPanel.dismiss()
+  }
+
+  const handleSelect = (id: string) => {
+    open(id)
+    historyPanel.dismiss()
+    activityPanel.dismiss()
   }
 
   const composer = (autoFocus: boolean) => (
@@ -53,13 +79,22 @@ export const AlvyScreen = () => {
 
   return (
     <>
-      <main className="relative isolate flex h-screen min-w-0 flex-1 flex-col overflow-hidden bg-black text-[#f4f4f5]">
+      <main className="relative isolate flex h-screen min-w-0 flex-1 overflow-hidden bg-black text-[#f4f4f5]">
         <HoneycombTexture stroke="rgba(245,211,59,.09)" mask={HONEYCOMB_MASK} />
 
         {/* No visible title: the sidebar's logo is right beside it. Screen readers still get the page's name. */}
         <h1 className="sr-only">{tHome("title")}</h1>
 
-        <div className="relative min-h-0 flex-1">
+        <AlvyHistoryPanel
+          activities={activities}
+          activeId={activeId}
+          onSelect={handleSelect}
+          onNew={handleNew}
+          open={historyPanel.open}
+          onToggle={historyPanel.toggle}
+        />
+
+        <div className="relative min-h-0 min-w-0 flex-1">
           {/* Stays through its fade, under the conversation that replaces it. */}
           <div
             inert={started}
@@ -103,16 +138,27 @@ export const AlvyScreen = () => {
           </div>
 
           {started && (
-            <div className="absolute inset-0 flex flex-col">
-              <div className="absolute top-3 right-6 z-10">
-                <Button variant="ghost" size="sm" icon={RotateCcw} onClick={reset}>
-                  {tChat("newChat")}
-                </Button>
+            <div className="absolute inset-0 flex">
+              <div className="flex min-w-0 flex-1 flex-col">
+                {active && (
+                  <AlvyActivityHeader
+                    key={active.id}
+                    title={active.title}
+                    onRename={(title) => rename(active.id, title)}
+                    onDelete={() => removeActivity(active.id)}
+                    onTogglePanel={hasFiles && activityPanel.open ? activityPanel.toggle : undefined}
+                    panelOpen={activityPanel.open}
+                  />
+                )}
+                <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-6">
+                  {/* Remounted per activity, so that opening one scrolls to its end. */}
+                  <AssistantConversation key={activeId} exchanges={exchanges} active />
+                </div>
+                <div className="mx-auto w-full max-w-[788px] shrink-0 px-6 pb-4">{composer(true)}</div>
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-2 pb-6">
-                <AssistantConversation exchanges={exchanges} active />
-              </div>
-              <div className="mx-auto w-full max-w-[788px] shrink-0 px-6 pb-4">{composer(true)}</div>
+              {active && hasFiles && (
+                <AlvyActivityPanel key={active.id} activity={active} open={activityPanel.open} onToggle={activityPanel.toggle} />
+              )}
             </div>
           )}
         </div>

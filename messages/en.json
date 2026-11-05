@@ -1432,6 +1432,64 @@
     },
     "dropFiles": "Drop to have Alvy analyse it"
   },
+  "alvyHistory": {
+    "label": "Alvy activities",
+    "new": "New activity",
+    "search": "Search activities",
+    "history": "History",
+    "openPanel": "Show activities",
+    "closePanel": "Hide activities",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "thisWeek": "This week",
+      "older": "Older"
+    },
+    "files": "{count, plural, one {# file} other {# files}}",
+    "tickets": "{count, plural, one {# ticket} other {# tickets}}",
+    "toConfirm": "{count} to confirm",
+    "empty": "No activities yet.",
+    "noResults": "No activities found.",
+    "privacy": "All activities are visible only to you"
+  },
+  "alvyActivity": {
+    "label": "Activity details",
+    "openPanel": "Show details",
+    "closePanel": "Hide details",
+    "tabCount": "{name}: {count}",
+    "actions": "Activity actions",
+    "rename": "Rename",
+    "renameLabel": "Activity name",
+    "delete": "Delete",
+    "deleteTitle": "Delete this activity?",
+    "deleteBody": "\"{title}\" will be removed from your activities.",
+    "tabs": {
+      "transcript": "Transcript",
+      "tickets": "Tickets",
+      "files": "Files"
+    },
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Position in the recording",
+    "jumpTo": "Jump to {time}",
+    "copy": "Copy the transcript",
+    "copied": "Copied",
+    "chooseRecording": "Recording",
+    "showTicket": "Show ticket {key}",
+    "transcriptUnavailable": "The transcript isn't available yet.",
+    "playbackFailed": "This browser can't play this file.",
+    "noTickets": "No tickets yet.",
+    "source": "Source: {source}",
+    "priority": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "status": {
+      "created": "Created",
+      "toConfirm": "To confirm"
+    }
+  },
   "alvyComposer": {
     "permissions": "Alvy acts with your permissions",
     "autoCreate": "Create tickets on its own",
@@ -1445,6 +1503,17 @@
     "rejected": "{count, plural, one {# file wasn't added} other {# files weren't added}}: unsupported type or over 500 MB."
   },
   "assistantChat": {
+    "files": {
+      "label": "Attached files",
+      "meta": "{kind} · {size}",
+      "kinds": {
+        "audio": "Audio",
+        "video": "Video",
+        "email": "Email",
+        "image": "Image",
+        "document": "Document"
+      }
+    },
     "title": "Alvy",
     "description": "Answers from your issues, your departments and the knowledge base.",
     "newChat": "New chat",

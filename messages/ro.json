@@ -1432,6 +1432,64 @@
     },
     "dropFiles": "Eliberează pentru ca Alvy să analizeze"
   },
+  "alvyHistory": {
+    "label": "Activitățile Alvy",
+    "new": "Activitate nouă",
+    "search": "Caută activități",
+    "history": "Istoric",
+    "openPanel": "Arată activitățile",
+    "closePanel": "Ascunde activitățile",
+    "groups": {
+      "today": "Astăzi",
+      "yesterday": "Ieri",
+      "thisWeek": "Săptămâna aceasta",
+      "older": "Mai vechi"
+    },
+    "files": "{count, plural, one {# fișier} few {# fișiere} other {# de fișiere}}",
+    "tickets": "{count, plural, one {# tichet} few {# tichete} other {# de tichete}}",
+    "toConfirm": "{count} de confirmat",
+    "empty": "Nicio activitate încă.",
+    "noResults": "Nicio activitate găsită.",
+    "privacy": "Toate activitățile sunt vizibile doar pentru tine"
+  },
+  "alvyActivity": {
+    "label": "Detaliile activității",
+    "openPanel": "Arată detaliile",
+    "closePanel": "Ascunde detaliile",
+    "tabCount": "{name}: {count}",
+    "actions": "Acțiunile activității",
+    "rename": "Redenumește",
+    "renameLabel": "Numele activității",
+    "delete": "Șterge",
+    "deleteTitle": "Ștergi această activitate?",
+    "deleteBody": "„{title}” va fi eliminată din activitățile tale.",
+    "tabs": {
+      "transcript": "Transcriere",
+      "tickets": "Tichete",
+      "files": "Fișiere"
+    },
+    "play": "Redă",
+    "pause": "Pauză",
+    "seek": "Poziția în înregistrare",
+    "jumpTo": "Mergi la {time}",
+    "copy": "Copiază transcrierea",
+    "copied": "Copiată",
+    "chooseRecording": "Înregistrare",
+    "showTicket": "Arată tichetul {key}",
+    "transcriptUnavailable": "Transcrierea nu este încă disponibilă.",
+    "playbackFailed": "Acest browser nu poate reda fișierul.",
+    "noTickets": "Niciun tichet încă.",
+    "source": "Sursă: {source}",
+    "priority": {
+      "high": "Ridicată",
+      "medium": "Medie",
+      "low": "Scăzută"
+    },
+    "status": {
+      "created": "Creat",
+      "toConfirm": "De confirmat"
+    }
+  },
   "alvyComposer": {
     "permissions": "Alvy acționează cu permisiunile tale",
     "autoCreate": "Creează tichetele singur",
@@ -1445,6 +1503,17 @@
     "rejected": "{count, plural, one {# fișier neadăugat} few {# fișiere neadăugate} other {# de fișiere neadăugate}}: tip neacceptat sau peste 500 MB."
   },
   "assistantChat": {
+    "files": {
+      "label": "Fișiere atașate",
+      "meta": "{kind} · {size}",
+      "kinds": {
+        "audio": "Audio",
+        "video": "Video",
+        "email": "E-mail",
+        "image": "Imagine",
+        "document": "Document"
+      }
+    },
     "title": "Alvy",
     "description": "Răspunsuri din issue-urile tale, din departamentele tale și din baza de cunoștințe.",
     "newChat": "Chat nou",
