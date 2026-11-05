@@ -100,7 +100,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
           <Button variant="ghost" size="sm" square icon={PanelLeftOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={ICON_BUTTON} />
         </Tooltip>
         <Tooltip label={t("new")}>
-          <Button variant="accent" square pill icon={Plus} aria-label={t("new")} onClick={onNew} className={FOCUS_RING} />
+          <Button variant="accent" size="sm" square icon={Plus} aria-label={t("new")} onClick={onNew} className={`rounded-xl! ${FOCUS_RING}`} />
         </Tooltip>
         <Tooltip label={t("search")}>
           <Button
@@ -140,7 +140,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
         <Button variant="ghost" size="sm" square icon={PanelLeft} aria-label={t("closePanel")} aria-expanded onClick={onToggle} className={ICON_BUTTON} />
       </div>
 
-      <Button variant="accent" pill icon={Plus} onClick={onNew} className={`w-full shrink-0 ${FOCUS_RING}`}>
+      <Button variant="accent" icon={Plus} onClick={onNew} className={`w-full shrink-0 rounded-xl! ${FOCUS_RING}`}>
         {t("new")}
       </Button>
 
