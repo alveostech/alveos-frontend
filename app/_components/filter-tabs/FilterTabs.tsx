@@ -23,6 +23,11 @@ const SIZE_CLASSES: Record<FilterTabsSize, string> = {
 
 type FilterTabsVariant = "underline" | "browser"
 
+// The sidebar's gradient and light. Yellow only along the top of the selected tab.
+const FILL_SELECTED =
+  "border-x-white/12 border-t-sidebar-accent bg-[linear-gradient(180deg,#2a2a2e_0%,#141416_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]"
+const FILL_UNSELECTED = "border-transparent hover:border-x-white/12 hover:bg-[linear-gradient(180deg,#313136,#18181b)]"
+
 type FilterTabsProps<Value extends string> = {
   items: FilterTabItem<Value>[]
   value: Value
@@ -38,6 +43,8 @@ type FilterTabsProps<Value extends string> = {
    * it sits in `DashboardPage`'s `headerBottom`, its active tab a raised card that opens onto the content below.
    */
   variant?: FilterTabsVariant
+  /** Browser variant only: the tabs share the available width, touching and without scrolling, with the sidebar's gradient. For a narrow dark panel with few tabs. */
+  fill?: boolean
   className?: string
 }
 
@@ -49,9 +56,11 @@ export const FilterTabs = <Value extends string>({
   controls,
   size = "md",
   variant = "underline",
+  fill = false,
   className,
 }: FilterTabsProps<Value>) => {
   const browser = variant === "browser"
+  const filling = browser && fill
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([])
 
   // Arrow keys move between tabs and select as they go, per the WAI-ARIA tabs
@@ -88,7 +97,7 @@ export const FilterTabs = <Value extends string>({
       role="tablist"
       aria-label={label}
       onKeyDown={handleKeyDown}
-      className={`flex gap-1 ${browser ? "mt-4 -mb-px overflow-x-auto" : ""} ${className ?? ""}`}
+      className={`flex ${filling ? "" : "gap-1"} ${browser ? "mt-4 -mb-px" : ""} ${browser && !filling ? "overflow-x-auto" : ""} ${className ?? ""}`}
     >
       {items.map((item, index) => {
         const selected = item.value === value
@@ -101,10 +110,12 @@ export const FilterTabs = <Value extends string>({
             role="presentation"
             className={
               browser
-                ? `group flex h-10 shrink-0 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${item.action ? "pr-2" : ""} ${
-                    selected
-                      ? "border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/[.145] dark:border-t-white dark:bg-black"
-                      : "border-transparent hover:bg-black/5 dark:hover:bg-white/5"
+                ? `group flex h-10 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${filling ? "min-w-0 flex-auto" : "shrink-0"} ${item.action ? "pr-2" : ""} ${
+                    filling
+                      ? selected ? FILL_SELECTED : FILL_UNSELECTED
+                      : selected
+                        ? "border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/[.145] dark:border-t-white dark:bg-black"
+                        : "border-transparent hover:bg-black/5 dark:hover:bg-white/5"
                   }`
                 : `group flex items-center border-b-2 ${item.action ? "pr-1" : ""} ${
                     selected
@@ -125,7 +136,9 @@ export const FilterTabs = <Value extends string>({
               onClick={() => onChange(item.value)}
               className={
                 browser
-                  ? `flex h-full cursor-pointer items-center gap-2 rounded-t-xl pl-3.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${item.action ? "pr-1.5" : "pr-3.5"} ${
+                  ? `flex h-full cursor-pointer items-center gap-2 rounded-t-xl text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+                      filling ? "w-full min-w-0 justify-center px-1.5" : `pl-3.5 ${item.action ? "pr-1.5" : "pr-3.5"}`
+                    } ${
                       selected
                         ? "font-medium text-black dark:text-zinc-50"
                         : "text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"

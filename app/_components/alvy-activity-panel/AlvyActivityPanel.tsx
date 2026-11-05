@@ -111,8 +111,8 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
       aria-label={t("label")}
       className={`relative ml-2 flex w-[380px] max-w-full shrink-0 flex-col max-xl:absolute max-xl:inset-y-0 max-xl:right-0 max-xl:z-20 ${ALVY_PANEL_CARD}`}
     >
-      <div className="flex shrink-0 items-center justify-between gap-1 border-b border-[#1f1f23] px-3 pt-3">
-        <FilterTabs items={tabs} value={tab} onChange={setChosenTab} label={t("label")} controls={panelId} className="min-w-0" />
+      <div className="flex shrink-0 items-end justify-between gap-1 border-b border-[#1f1f23] px-2">
+        <FilterTabs variant="browser" fill items={tabs} value={tab} onChange={setChosenTab} label={t("label")} controls={panelId} className="min-w-0 flex-1" />
         {/* The header's toggle is underneath when the panel covers the page. */}
         <Button
           variant="ghost"
