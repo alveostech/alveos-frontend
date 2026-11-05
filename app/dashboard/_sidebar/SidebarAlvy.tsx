@@ -10,13 +10,13 @@ import { SidebarHoverLabel } from "./SidebarHoverLabel"
 export const ALVY_HREF = "/dashboard/alvy"
 
 const BASE_CLASSES =
-  "flex shrink-0 items-center rounded-[13px] border bg-[linear-gradient(180deg,#2a2a2e_0%,#141416_100%)] [transition:border-color_150ms_ease-out,box-shadow_150ms_ease-out,transform_120ms_ease-out] hover:bg-[linear-gradient(180deg,#313136,#18181b)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-accent motion-safe:active:scale-[0.98]"
+  "flex shrink-0 items-center rounded-[13px] border [transition:border-color_150ms_ease-out,box-shadow_150ms_ease-out,transform_120ms_ease-out] hover:bg-[linear-gradient(180deg,#313136,#18181b)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-accent motion-safe:active:scale-[0.98]"
 
 // Only Ask Alvy lights up on hover, not the other entries.
 const CURRENT_PAGE_HOVER_GLOW = "hover:shadow-[0_0_0_3px_rgb(245_211_59/0.10),0_0_26px_rgb(245_211_59/0.26)]"
 
-// On every other page the border is neutral and, until hovered, there's no glow.
-const OTHER_PAGE_CLASSES = "border-white/12 hover:shadow-[0_0_26px_rgb(245_211_59/0.26)]"
+// On every other page only the yellow symbol shows, until hovered.
+const OTHER_PAGE_CLASSES = "border-transparent hover:border-white/12 hover:shadow-[0_0_26px_rgb(245_211_59/0.26)]"
 
 /** The sidebar's button for Alvy's page. */
 export const SidebarAlvy = ({ collapsed }: { collapsed: boolean }) => {
