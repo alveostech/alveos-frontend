@@ -8,7 +8,7 @@ import { Button } from "@/app/_components/button/Button"
 import { FilterTabs, type FilterTabItem } from "@/app/_components/filter-tabs/FilterTabs"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
 import { isAssistantRecording } from "@/app/_lib/assistant/file-kind"
-import { ALVY_PANEL_CARD } from "@/app/_lib/assistant/panel-card"
+import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD } from "@/app/_lib/assistant/panel-card"
 import type { AssistantActivity, AssistantTicket } from "@/app/_lib/assistant/use-assistant"
 import { AlvyTranscript } from "./AlvyTranscript"
 
@@ -84,7 +84,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
     return (
       <aside aria-label={t("label")} className={`relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-2 py-3 ${ALVY_PANEL_CARD}`}>
         <Tooltip label={t("openPanel")} side="left">
-          <Button variant="ghost" size="sm" square icon={PanelRightOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className="text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60" />
+          <Button variant="ghost" size="sm" square icon={PanelRightOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={`text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`} />
         </Tooltip>
         <span aria-hidden className="my-1 h-px w-6 bg-[#2a2a30]" />
         {tabs.map((item) => (
@@ -100,7 +100,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
                   setChosenTab(item.value)
                   onToggle()
                 }}
-                className={`outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${item.value === tab ? "bg-[#1f1f23]! text-[#f4f4f5]!" : "text-[#a1a1aa]!"}`}
+                className={`text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`}
               />
               {item.count !== undefined && item.count > 0 && (
                 <span aria-hidden className="pointer-events-none absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#f5d33b] px-1 text-[10px] font-semibold text-black tabular-nums">
@@ -129,7 +129,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
           icon={X}
           aria-label={t("closePanel")}
           onClick={onToggle}
-          className="mb-1 shrink-0 text-[#a1a1aa]! xl:hidden"
+          className={`mb-1 shrink-0 text-[#a1a1aa]! xl:hidden ${ALVY_PANEL_BUTTON}`}
         />
       </div>
 

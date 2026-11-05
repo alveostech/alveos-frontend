@@ -7,14 +7,15 @@ import { AlvyIcon } from "@/app/_components/alvy-icon/AlvyIcon"
 import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
-import { ALVY_PANEL_CARD } from "@/app/_lib/assistant/panel-card"
+import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD } from "@/app/_lib/assistant/panel-card"
 import type { AssistantActivity } from "@/app/_lib/assistant/use-assistant"
+import { sidebarEntryColors } from "@/app/_lib/entry-colors"
 import { NUMERIC_DATE } from "@/i18n/config"
 import { groupActivities, matchesActivity, type ActivityGroupKey } from "./group-activities"
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
 
-const ICON_BUTTON = `text-[#a1a1aa]! ${FOCUS_RING}`
+const ICON_BUTTON = `text-[#a1a1aa]! ${ALVY_PANEL_BUTTON} ${FOCUS_RING}`
 
 type ActivityRowProps = {
   activity: AssistantActivity
@@ -45,11 +46,8 @@ const ActivityRow = ({ activity, group, active, onSelect }: ActivityRowProps) =>
       type="button"
       onClick={onSelect}
       aria-current={active ? "true" : undefined}
-      className={`relative flex w-full cursor-pointer flex-col gap-1 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 ${FOCUS_RING} ${
-        active ? "bg-[#1a1a1e]" : "hover:bg-[#141416]"
-      }`}
+      className={`flex w-full cursor-pointer flex-col gap-1 rounded-xl px-2.5 py-2 text-left ${sidebarEntryColors(active)} ${FOCUS_RING}`}
     >
-      {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[#f5d33b]" />}
       <span className="truncate text-[13px] text-[#f4f4f5]">{activity.title}</span>
       {hasOutcome ? (
         <span className="flex min-w-0 items-center gap-1.5 truncate text-[11.5px] text-[#71717a]">
@@ -149,7 +147,8 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
 
       <SearchBar id={searchId} size="sm" shortcut={false} placeholder={t("search")} value={search} onChange={setSearch} />
 
-      <div className="-mx-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1">
+      {/* The negative margins leave room for the selected row's glow, which scrolling would clip. */}
+      <div className="-mx-3 -my-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 py-1">
         {activities !== null && groups.length === 0 && (
           <p className="px-2.5 py-2 text-[12.5px] text-[#71717a]">{search.trim() ? t("noResults") : t("empty")}</p>
         )}
