@@ -7,8 +7,10 @@ import { Button } from "@/app/_components/button/Button"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { Input } from "@/app/_components/input/Input"
 import { Menu } from "@/app/_components/menu/Menu"
+import { ALVY_PANEL_BUTTON } from "@/app/_lib/assistant/panel-card"
 
-const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+// Like the toggle of Alvy's open history panel.
+const ICON_BUTTON = `text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`
 
 const MAX_TITLE_LENGTH = 120
 
@@ -70,7 +72,7 @@ export const AlvyActivityHeader = ({ title, onRename, onDelete, onTogglePanel, p
         <Menu
           id={menuId}
           align="end"
-          trigger={{ variant: "ghost", size: "sm", square: true, icon: MoreHorizontal, "aria-label": t("actions"), className: `text-[#a1a1aa]! ${FOCUS_RING}` }}
+          trigger={{ variant: "ghost", size: "sm", square: true, icon: MoreHorizontal, "aria-label": t("actions"), className: ICON_BUTTON }}
           items={[
             { id: "rename", label: t("rename"), icon: Pencil, onSelect: () => setEditing(true) },
             { id: "delete", label: t("delete"), icon: Trash2, danger: true, onSelect: () => setConfirmingDelete(true) },
@@ -85,7 +87,7 @@ export const AlvyActivityHeader = ({ title, onRename, onDelete, onTogglePanel, p
             aria-label={panelOpen ? t("closePanel") : t("openPanel")}
             aria-expanded={panelOpen}
             onClick={onTogglePanel}
-            className={`text-[#a1a1aa]! ${FOCUS_RING}`}
+            className={ICON_BUTTON}
           />
         )}
       </div>

@@ -8,11 +8,13 @@ import { Button } from "@/app/_components/button/Button"
 import { FilterTabs, type FilterTabItem } from "@/app/_components/filter-tabs/FilterTabs"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
 import { isAssistantRecording } from "@/app/_lib/assistant/file-kind"
-import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD } from "@/app/_lib/assistant/panel-card"
+import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD, ALVY_RAIL_ENTRY, ALVY_RAIL_LARGE } from "@/app/_lib/assistant/panel-card"
 import type { AssistantActivity, AssistantTicket } from "@/app/_lib/assistant/use-assistant"
 import { AlvyTranscript } from "./AlvyTranscript"
 
 type PanelTab = "transcript" | "tickets" | "files"
+
+const RAIL_BUTTON = `text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`
 
 const TAG = "rounded-full border border-[#2a2a30] px-2 py-0.5 text-[11.5px] text-[#a1a1aa]"
 
@@ -81,27 +83,32 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
   ]
 
   if (!open) {
+    const railTab = (item: FilterTabItem<PanelTab>) => (
+      <Tooltip key={item.value} label={item.label} side="left">
+        <Button
+          variant="ghost"
+          size="md"
+          square
+          icon={item.icon}
+          aria-label={item.count === undefined ? item.label : t("tabCount", { name: item.label, count: item.count })}
+          onClick={() => {
+            setChosenTab(item.value)
+            onToggle()
+          }}
+          className={`${RAIL_BUTTON} ${ALVY_RAIL_ENTRY}`}
+        />
+      </Tooltip>
+    )
+
     return (
-      <aside aria-label={t("label")} className={`relative z-20 ml-2 flex w-[52px] shrink-0 flex-col items-center gap-2 py-3 ${ALVY_PANEL_CARD}`}>
+      // The same short card as the history's, on the same rows: the toggle beside its toggle, the first
+      // tab beside its new button, the others beside its search and history.
+      <aside aria-label={t("label")} className={`relative z-20 ml-2 flex w-[52px] shrink-0 flex-col items-center gap-3 self-start py-4 ${ALVY_PANEL_CARD}`}>
         <Tooltip label={t("openPanel")} side="left">
-          <Button variant="ghost" size="sm" square icon={PanelRightOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={`text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`} />
+          <Button variant="ghost" size="sm" square icon={PanelRightOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={`${RAIL_BUTTON} ${ALVY_RAIL_LARGE}`} />
         </Tooltip>
-        {tabs.map((item) => (
-          <Tooltip key={item.value} label={item.label} side="left">
-            <Button
-              variant="ghost"
-              size="md"
-              square
-              icon={item.icon}
-              aria-label={item.count === undefined ? item.label : t("tabCount", { name: item.label, count: item.count })}
-              onClick={() => {
-                setChosenTab(item.value)
-                onToggle()
-              }}
-              className={`text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`}
-            />
-          </Tooltip>
-        ))}
+        <div className="flex h-10 items-center">{railTab(tabs[0])}</div>
+        <div className="flex flex-col items-center gap-0.5">{tabs.slice(1).map(railTab)}</div>
       </aside>
     )
   }

@@ -144,7 +144,7 @@ export const IssueBoard = ({ label, columns, onDropIssue, onHideColumn }: IssueB
                 // The padding keeps the cards' focus ring, shadow and drop line clear of the scroll edge.
                 // `relative` makes the list contain its absolutely positioned bits (e.g. `sr-only`
                 // text): otherwise they escape its scroll and stretch the page below the board.
-                <ul className="relative -mx-1 -my-1.5 flex min-h-0 flex-col gap-2 overflow-y-auto px-1 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <ul className="relative -mx-1 -my-1.5 flex min-h-0 flex-col gap-2 overflow-y-auto px-1 py-1.5">
                   {column.cards.map((card) => {
                     const dragged = card.id === draggingId
                     const position = otherCards.indexOf(card)

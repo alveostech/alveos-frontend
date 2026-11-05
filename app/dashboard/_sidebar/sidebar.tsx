@@ -193,10 +193,10 @@ export const Sidebar = () => {
                 type="button"
                 onClick={handleToggle}
                 aria-label={t("openSidebar")}
-                className={`group/logo flex size-10 cursor-pointer items-center justify-center rounded-xl text-sidebar-user-name hover:bg-sidebar-active ${SIDEBAR_FOCUS_RING}`}
+                className={`group/logo flex size-10 cursor-pointer items-center justify-center rounded-xl ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
               >
                 <LogoMark className="size-7 group-hover/logo:hidden group-focus-visible/logo:hidden" />
-                <SidebarToggleIcon className="hidden size-[18px] group-hover/logo:block group-focus-visible/logo:block" />
+                <SidebarToggleIcon className="hidden size-5 group-hover/logo:block group-focus-visible/logo:block" />
               </button>
             </SidebarHoverLabel>
           </div>
@@ -210,9 +210,9 @@ export const Sidebar = () => {
               onClick={handleToggle}
               aria-label={t("closeSidebar")}
               title={t("closeSidebar")}
-              className={`flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-sidebar-text hover:bg-sidebar-hover ${SIDEBAR_FOCUS_RING}`}
+              className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
             >
-              <SidebarToggleIcon className="size-[18px]" />
+              <SidebarToggleIcon className="size-4" />
             </button>
           </div>
         )}
@@ -226,7 +226,7 @@ export const Sidebar = () => {
 
         {/* Scrolls on its own, so a long list of pins leaves the logo and the user in place.
             The vertical padding leaves room for the current entry's glow, which scrolling would clip. */}
-        <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-[15px] py-3 [scrollbar-color:var(--color-sidebar-scrollbar)_transparent] [scrollbar-width:thin]">
+        <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-[15px] py-3">
           <nav aria-label={t("mainNavigation")} className={`flex flex-col gap-0.5 ${collapsed ? "items-center" : ""}`}>
             {items
               .filter((item) => item.section !== "admin")
