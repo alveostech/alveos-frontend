@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from "react"
 
-export type AlvyOrbState = "idle" | "thinking" | "done"
+export type AlvyOrbState = "idle" | "thinking" | "done" | "still"
 
 type AlvyOrbProps = {
   state?: AlvyOrbState
@@ -18,7 +18,8 @@ const THINKING_RATES: Record<string, number> = {
 
 /**
  * Alvy's sphere: a yellow core in a grey globe crossed by energy lines. They turn slowly and the core
- * breathes; `thinking` speeds them up, `done` flashes the core once. Static with reduced motion. Decorative.
+ * breathes; `thinking` speeds them up, `done` stops them where they are and flashes the core once, `still`
+ * stops them without the flash. Static with reduced motion. Decorative.
  */
 export const AlvyOrb = ({ state = "idle", size = 240 }: AlvyOrbProps) => {
   const svgRef = useRef<SVGSVGElement>(null)

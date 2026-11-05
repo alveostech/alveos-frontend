@@ -137,6 +137,11 @@ html:has(dialog:modal) {
   animation: alvy-orb-flash 400ms ease-out;
 }
 
+/* Paused, not removed: the lines stay where they are instead of jumping back. */
+.alvy-orb:is([data-state="done"], [data-state="still"]) :is(.alvy-orb-curves, .alvy-orb-ellipse, .alvy-orb-core) {
+  animation-play-state: paused;
+}
+
 .alvy-orb-halo {
   opacity: 0.769;
   transition: opacity 300ms ease-out;
