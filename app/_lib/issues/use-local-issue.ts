@@ -1,15 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import type { IssueChecklistItemSchema } from "@/sdk/api"
 import client from "@/sdk/client"
-import { reviewIssueSource } from "./issue-ai"
 import { toChecklistEntry, toIssueField, toMessageEntry } from "./issue-detail-api"
 import { notifyIssuesChanged } from "./issue-events"
-import { mockSourceReview } from "./source-review-mock"
 import type {
-  ChangeDecision,
   ChecklistEdit,
   ChecklistItemChange,
   ChecklistItemDetails,
@@ -17,27 +14,8 @@ import type {
   IssueChecklistEntry,
   IssueDetail,
   IssueEdit,
-  IssueSource,
-  IssueSourceKind,
   OutgoingMessage,
-  ProposedChange,
 } from "./types"
-
-/** How long an attached file shows as processing before its change set is ready. */
-const PROCESSING_MS = 3000
-
-const kindOf = (file: File): IssueSourceKind => {
-  if (file.type.startsWith("video/")) {
-    return "video"
-  }
-  if (file.type.startsWith("audio/")) {
-    return "audio"
-  }
-  if (file.type === "message/rfc822" || file.name.toLowerCase().endsWith(".eml")) {
-    return "email"
-  }
-  return "document"
-}
 
 const nextId = (items: { id: number }[]) => Math.max(0, ...items.map((item) => item.id)) + 1
 
@@ -45,8 +23,6 @@ type LocalIssueState = {
   issue: IssueDetail
   /** What it started from: new data coming in starts it over. */
   source: IssueDetail
-  /** Reviews saved for later, by source id. */
-  drafts: Record<number, ChangeDecision[]>
 }
 
 /** The `updateIssue` fields for an edit; `null` for a custom field, saved by its own route. */
@@ -111,19 +87,18 @@ const checklistChanges = (item: IssueChecklistEntry, details: ChecklistItemDetai
 }
 
 /**
- * A local copy of an issue that the page or drawer changes: messages sent,
- * checklist edits, attached sources, and the changes applied from a source's
- * review. Starts over when another issue, or the same one loaded again, comes in. For a `live` issue (from the API) property edits, messages and
- * checklist edits are saved; everything else stays local until the API has it.
+ * A local copy of an issue that the page or drawer changes: property edits, messages sent and
+ * checklist edits, shown at once. Starts over when another issue, or the same one loaded again,
+ * comes in. For a `live` issue (from the API) they're saved too. Sources live apart, in `useIssueSources`.
  */
 export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Issue, live = false) => {
   const { user } = useSession()
   const actor = user?.name ?? ""
-  const [state, setState] = useState<LocalIssueState | null>(initialIssue && { issue: initialIssue, source: initialIssue, drafts: {} })
+  const [state, setState] = useState<LocalIssueState | null>(initialIssue && { issue: initialIssue, source: initialIssue })
   /** The API refused the last property edit, which was put back. */
   const [editFailed, setEditFailed] = useState(false)
   if (initialIssue && state?.source !== initialIssue) {
-    setState({ issue: initialIssue, source: initialIssue, drafts: {} })
+    setState({ issue: initialIssue, source: initialIssue })
     setEditFailed(false)
   }
 
@@ -131,33 +106,6 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     setState((current) => current && change(current))
   const updateIssue = (change: (issue: IssueDetail) => IssueDetail) =>
     update((current) => ({ ...current, issue: change(current.issue) }))
-
-  const processing = state?.issue.sources.some((source) => source.state === "processing") ?? false
-
-  // A mock issue's attached files get their change set after a moment, as if processed; a live issue's go to the API.
-  useEffect(() => {
-    if (!processing || live) {
-      return
-    }
-    const timeout = setTimeout(
-      () =>
-        setState((current) =>
-          current && {
-            ...current,
-            issue: {
-              ...current.issue,
-              sources: current.issue.sources.map((source) =>
-                source.state === "processing"
-                  ? { ...source, state: "toReview", proposedChanges: mockSourceReview(current.issue, source).changes.length }
-                  : source,
-              ),
-            },
-          },
-        ),
-      PROCESSING_MS,
-    )
-    return () => clearTimeout(timeout)
-  }, [processing, live])
 
   /** Adds a message to the conversation, posted to the API for a live issue; resolves to whether it went. */
   const send = async({ body, internal, mentionedUserIds, attachments }: OutgoingMessage) => {
@@ -316,41 +264,6 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     })
   }
 
-  /**
-   * Adds files as sources, processing. A live issue's are uploaded and read by the language model, each
-   * becoming ready to review (or failed) on its own; a mock issue's get a mock change set after a moment.
-   */
-  const attach = (files: File[]) => {
-    const issue = state?.issue
-    if (!issue) {
-      return
-    }
-    const firstId = nextId(issue.sources)
-    const added = files.map((file, index) => ({
-      file,
-      source: { id: firstId + index, title: file.name, kind: kindOf(file), uploadedBy: actor, state: "processing" } satisfies IssueSource,
-    }))
-    updateIssue((current) => ({ ...current, sources: [...current.sources, ...added.map(({ source }) => source)] }))
-    if (!live) {
-      return
-    }
-    for (const { file, source } of added) {
-      void reviewIssueSource(issue, file).then((result) =>
-        updateIssueById(issue.id, (current) => ({
-          ...current,
-          sources: current.sources.map((item): IssueSource => {
-            if (item.id !== source.id) {
-              return item
-            }
-            return "review" in result
-              ? { ...item, state: "toReview", proposedChanges: result.review.changes.length, review: result.review }
-              : { ...item, state: "failed", reason: result.failure }
-          }),
-        })),
-      )
-    }
-  }
-
   /** The issue with one property changed by hand and logged; the same issue when the value doesn't change. */
   const withEdit = (change: IssueEdit) =>
     ((issue: IssueDetail): IssueDetail => {
@@ -488,156 +401,12 @@ export const useLocalIssue = <Issue extends IssueDetail | null>(initialIssue: Is
     }
   }
 
-  const saveDraft = (sourceId: number, decisions: ChangeDecision[]) =>
-    update((current) => ({ ...current, drafts: { ...current.drafts, [sourceId]: decisions } }))
-
-  /** Saves the accepted changes of a live issue's source review, which the issue already shows; a refusal shows the warning. */
-  const saveReviewChanges = async(issue: IssueDetail, changes: ProposedChange[]) => {
-    const handler = { targetIssueId: issue.id }
-    const issueId = issue.id
-    const properties: { statusId?: number, assigneeId?: number, priority?: IssueDetail["priority"] } = {}
-    const requests: Promise<{ status: number }>[] = []
-    for (const change of changes) {
-      switch (change.kind) {
-        case "note":
-          requests.push(client.issues.postIssueMessage({ handler, issueId, body: change.body, internal: true, mentionedUserIds: [], attachmentIds: [] }))
-          break
-        case "field":
-          requests.push(client.issues.setIssueFieldValue({
-            handler,
-            issueId,
-            fieldId: change.fieldId,
-            ...(change.optionIds ? { optionIds: change.optionIds } : { value: change.to }),
-          }))
-          break
-        case "checklistItem":
-          requests.push(client.issues.createIssueChecklistItem({
-            handler,
-            issueId,
-            text: change.text,
-            assigneeId: change.assignee?.id ?? null,
-            due: change.due,
-            reminder: change.due !== null && change.reminder,
-          }))
-          break
-        case "status":
-          properties.statusId = change.to.id
-          break
-        case "assignee":
-          properties.assigneeId = change.to.id
-          break
-        case "priority":
-          properties.priority = change.to
-          break
-        case "newIssue":
-          requests.push(client.issues.createIssue({
-            handler: { targetDepartmentId: issue.department.id },
-            title: change.title,
-            description: change.title,
-            typeId: issue.type.id,
-            priority: issue.priority,
-          }))
-          break
-        case "otherIssue":
-          // the API doesn't propose these
-          break
-      }
-    }
-    if (Object.keys(properties).length > 0) {
-      requests.push(client.issues.updateIssue({ handler, issueId, ...properties }))
-    }
-
-    setEditFailed(false)
-    const saved = await Promise.all(requests.map((request) => request.then(({ status }) => status === 200, () => false)))
-    if (saved.includes(false)) {
-      setEditFailed(true)
-    }
-    notifyIssuesChanged()
-  }
-
-  /**
-   * Applies the accepted changes of `source`'s review to the issue, each logged
-   * as coming from the source at its moment (`timed` sources only), and marks
-   * the source processed. Rejected changes are dropped. A live issue's are saved too.
-   */
-  const applyReview = (source: IssueSource, decisions: ChangeDecision[], timed: boolean) => {
-    const accepted = decisions.filter((decision) => decision.accepted).map((decision) => decision.change)
-    if (live && state) {
-      void saveReviewChanges(state.issue, accepted)
-    }
-    update(({ issue, source: loaded, drafts }) => {
-      const now = new Date().toISOString()
-      let next = { ...issue }
-      const entries: IssueConversationEntry[] = []
-      const log = (entry: IssueConversationEntry) => entries.push(entry)
-
-      for (const change of accepted) {
-        const base = { id: nextId([...issue.conversation, ...entries]), at: now, source: { title: source.title, at: timed ? change.at : null } }
-        switch (change.kind) {
-          case "note":
-            log({ ...base, kind: "message", author: actor, fromCustomer: false, internal: true, body: change.body })
-            break
-          case "field":
-            next = { ...next, fields: next.fields.map((field) => (field.id === change.fieldId ? { ...field, value: change.to } : field)) }
-            log({ ...base, kind: "fieldsSet", actor, fields: [{ name: change.name, value: change.to }] })
-            break
-          case "checklistItem":
-            next = {
-              ...next,
-              checklistItems: [
-                ...next.checklistItems,
-                { id: nextId(next.checklistItems), text: change.text, assignee: change.assignee, due: change.due, doneAt: null, reminder: change.reminder },
-              ],
-            }
-            log({ ...base, kind: "checklistItemAdded", actor, text: change.text })
-            break
-          case "status":
-            next = { ...next, status: change.to }
-            log({ ...base, kind: "statusChanged", actor, status: change.to.name })
-            break
-          case "assignee":
-            next = { ...next, assignee: change.to }
-            log({ ...base, kind: "assigneeChanged", actor, assignee: change.to.name })
-            break
-          case "priority":
-            next = { ...next, priority: change.to }
-            log({ ...base, kind: "priorityChanged", actor, priority: change.to })
-            break
-          case "otherIssue":
-            log({ ...base, kind: "otherIssueUpdated", actor, issueTitle: change.issue.title, department: change.department })
-            break
-          case "newIssue":
-            log({ ...base, kind: "issueCreated", actor, title: change.title, type: change.type, department: change.department })
-            break
-        }
-      }
-
-      const remainingDrafts = { ...drafts }
-      delete remainingDrafts[source.id]
-      return {
-        drafts: remainingDrafts,
-        source: loaded,
-        issue: {
-          ...next,
-          conversation: [...next.conversation, ...entries],
-          sources: next.sources.map((item) =>
-            item.id === source.id ? { ...item, state: "processed", appliedChanges: accepted } : item,
-          ),
-        },
-      }
-    })
-  }
-
   return {
     /** `null` until an issue comes in. */
     issue: (state?.issue ?? initialIssue) as Issue,
-    drafts: state?.drafts ?? {},
     editFailed,
     send,
     editChecklist,
     edit,
-    attach,
-    saveDraft,
-    applyReview,
   }
 }

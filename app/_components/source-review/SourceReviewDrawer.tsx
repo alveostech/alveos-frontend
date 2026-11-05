@@ -22,8 +22,12 @@ type SourceReviewDrawerProps = {
   draft?: ChangeDecision[]
   /** "Save for later": keeps the decisions without applying anything. */
   onSaveDraft: (decisions: ChangeDecision[]) => void
-  /** Applies the accepted changes; the parent closes the drawer. */
+  /** Applies the accepted changes; the parent closes the drawer once they are. */
   onApply: (decisions: ChangeDecision[]) => void
+  /** The accepted changes are being applied. */
+  applying?: boolean
+  /** The last apply was refused: nothing was applied. */
+  applyFailed?: boolean
 }
 
 /**
@@ -40,6 +44,8 @@ export const SourceReviewDrawer = ({
   draft,
   onSaveDraft,
   onApply,
+  applying = false,
+  applyFailed = false,
 }: SourceReviewDrawerProps) => {
   const t = useTranslations("sourceReview")
   const [decisions, setDecisions] = useState<ChangeDecision[]>([])
@@ -116,9 +122,13 @@ export const SourceReviewDrawer = ({
         !readOnly &&
         source && (
           <div className="flex w-full flex-wrap items-center gap-2">
-            <p className="mr-auto text-xs text-zinc-500 dark:text-zinc-400">
-              {t("footerSummary", { accepted: acceptedCount, rejected: rejectedCount, source: source.title })}
-            </p>
+            {applyFailed ? (
+              <p role="alert" className="mr-auto text-xs text-red-700 dark:text-red-400">{t("applyFailed")}</p>
+            ) : (
+              <p className="mr-auto text-xs text-zinc-500 dark:text-zinc-400">
+                {t("footerSummary", { accepted: acceptedCount, rejected: rejectedCount, source: source.title })}
+              </p>
+            )}
             <Button
               variant="secondary"
               onClick={() => {
@@ -128,7 +138,7 @@ export const SourceReviewDrawer = ({
             >
               {t("saveForLater")}
             </Button>
-            <Button onClick={() => onApply(decisions)}>{t("apply", { count: acceptedCount })}</Button>
+            <Button loading={applying} onClick={() => onApply(decisions)}>{t("apply", { count: acceptedCount })}</Button>
           </div>
         )
       }
@@ -140,12 +150,12 @@ export const SourceReviewDrawer = ({
           </aside>
           {source?.state === "processed" ? (
             <section className="flex flex-col gap-2.5" aria-label={t("appliedLabel")}>
-              <h3 className="text-sm font-semibold">{t("applied", { count: source.appliedChanges.length })}</h3>
-              {source.appliedChanges.length === 0 ? (
+              <h3 className="text-sm font-semibold">{t("applied", { count: review.applied.length })}</h3>
+              {review.applied.length === 0 ? (
                 <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("noneApplied")}</p>
               ) : (
                 <ul className="flex flex-col gap-2.5">
-                  {source.appliedChanges.map((change) => (
+                  {review.applied.map((change) => (
                     <AppliedChangeItem key={change.id} change={change} timed={duration !== null} onSeek={seek} />
                   ))}
                 </ul>

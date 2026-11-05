@@ -47,7 +47,7 @@ const IssuePage = ({ params }: PageProps<"/dashboard/issues/[issueId]">) => {
       }
     >
       {data ? (
-        <IssueDetailView data={data} onManageAccess={actions.openShare} />
+        <IssueDetailView data={data} onManageAccess={actions.openShare} onReload={reload} />
       ) : (
         showLoadingSkeleton && <Skeleton count={6} />
       )}

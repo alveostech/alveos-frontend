@@ -7,6 +7,7 @@ import { draftIssueReply } from "@/app/_lib/issues/issue-ai"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetail } from "@/app/_lib/issues/types"
 import { useIssueDetail, type IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
+import { useIssueSources } from "@/app/_lib/issues/use-issue-sources"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 import { IssueComposer } from "./IssueComposer"
 import { CopyLinkButton, IssueQuickViewBody, OpenFullPageButton, openIssuePage } from "./IssueQuickView"
@@ -28,8 +29,8 @@ type IssueDrawerProps = {
 
 /**
  * An issue at a glance, over the board or list it was opened from. Opens once
- * its data is loaded, and keeps showing it while it slides out. Property edits
- * messages and the checklist are saved; sources and their reviews stay local.
+ * its data is loaded, and keeps showing it while it slides out. Property edits,
+ * messages, the checklist and sources (reviewed in the background) are saved.
  * Share and move are there with department access; a move closes the drawer.
  * ⌘/Ctrl + Enter opens the full page in a new tab.
  */
@@ -45,7 +46,8 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
   // Lives here rather than in the body: the composer is in the drawer's footer.
   const local = useLocalIssue(shown?.issue ?? null, true)
   const { issue } = local
-  const sourceReview = useSourceReviewDrawer(local)
+  const sources = useIssueSources(shown && !shown.readOnly ? issue : null, reload)
+  const sourceReview = useSourceReviewDrawer(issue, sources)
   const actions = useIssueManageActions({
     issue: open && shown?.departmentAccess ? shown.issue : null,
     idPrefix: "issue-drawer",
@@ -54,17 +56,17 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
     onMoved: onClose,
   })
 
-  // A source asked for in the URL opens its review once the issue is in.
+  // A source asked for in the URL opens its review once the issue and its sources are in.
+  const requested = sourceId === null ? undefined : sources.sources.find((item) => item.id === sourceId)
   useEffect(() => {
-    if (sourceId === null || !open || !issue) {
+    if (sourceId === null || !open || !sources.loaded) {
       return
     }
-    const source = issue.sources.find((item) => item.id === sourceId)
-    if (source) {
-      sourceReview.openReview(source)
+    if (requested) {
+      sourceReview.openReview(requested)
     }
     onSourceHandled?.()
-  }, [sourceId, open, issue, sourceReview, onSourceHandled])
+  }, [sourceId, open, sources.loaded, requested, sourceReview, onSourceHandled])
 
   useEffect(() => {
     if (issue) {
@@ -125,8 +127,11 @@ export const IssueDrawer = ({ issueId, onClose, sourceId = null, onSourceHandled
               today={shown.today}
               onEdit={local.edit}
               onChecklistEdit={local.editChecklist}
-              onAttach={local.attach}
+              sources={sources.sources}
+              sourcesRefused={sources.refused}
+              onAttach={(files) => void sources.attach(files)}
               onOpenSource={sourceReview.openReview}
+              onRetrySource={(source) => void sources.retry(source.id)}
               editFailed={local.editFailed}
               readOnly={shown.readOnly}
             />

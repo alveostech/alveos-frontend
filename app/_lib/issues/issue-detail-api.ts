@@ -12,7 +12,16 @@ const CHANNELS: Record<IssueDetailSchema["channel"], IssueRequester["channel"]> 
 }
 
 /** A message from the API as an entry of its issue's conversation. Keeps the message's id, which mentions point to. */
-export const toMessageEntry = (message: IssueMessageSchema, issueId: number): IssueConversationEntry => ({
+type SourceFiles = IssueDetailSchema["sourceFiles"]
+
+/** The source a review wrote an entry from, by its file; nothing for an entry written by hand. */
+const sourceRefOf = (sourceId: number | null, sourceFiles: SourceFiles) => {
+  const file = sourceId === null ? undefined : sourceFiles.find((candidate) => candidate.id === sourceId)
+  return file ? { source: { title: file.fileName, at: null } } : {}
+}
+
+export const toMessageEntry = (message: IssueMessageSchema, issueId: number, sourceFiles: SourceFiles = []): IssueConversationEntry => ({
+  ...sourceRefOf(message.sourceId, sourceFiles),
   id: message.id,
   at: String(message.creationTimestamp),
   kind: "message",
@@ -80,7 +89,7 @@ const toChecklistChanges = (changes: ChecklistChangesPayload, people: IssueDetai
 const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversationEntry | null => {
   const { refs } = issue
   // events and messages are numbered apart: a log line's id is negative, so it never matches a message's
-  const base = { id: -event.id, at: String(event.creationTimestamp), actor: event.actor?.name ?? "" }
+  const base = { id: -event.id, at: String(event.creationTimestamp), actor: event.actor?.name ?? "", ...sourceRefOf(event.sourceId, issue.sourceFiles) }
   const payload = event.payload as Record<string, unknown>
   switch (event.kind) {
     case "CREATED":
@@ -132,7 +141,7 @@ const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversation
 
 /**
  * An API issue as its page and drawer show it, its messages and activity log merged oldest first.
- * What the API doesn't have yet starts empty: sources, SLA.
+ * Its sources come apart, from `useIssueSources`.
  */
 export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   ...toBoardIssue(issue),
@@ -144,10 +153,9 @@ export const toIssueDetail = (issue: IssueDetailSchema): IssueDetail => ({
   labels: issue.labels,
   fields: issue.fields.map(toIssueField),
   checklistItems: issue.checklistItems.map(toChecklistEntry),
-  sources: [],
   conversation: [
     ...issue.events.flatMap((event) => toEntry(event, issue) ?? []),
-    ...issue.messages.map((message) => toMessageEntry(message, issue.id)),
+    ...issue.messages.map((message) => toMessageEntry(message, issue.id, issue.sourceFiles)),
   ].sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()),
   slaDetail: issue.slaDetail,
   visibility: {

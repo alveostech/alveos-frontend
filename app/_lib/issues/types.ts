@@ -244,9 +244,10 @@ export const ISSUE_LAYOUTS = ["board", "list"] as const
 export type IssueLayout = (typeof ISSUE_LAYOUTS)[number]
 
 /** Saved filters on a department's issues: personal, or shared by its admins with the department. */
-export type SourceKind = "video" | "audio" | "document"
+/** What a source is: a document read as text (PDF, Word, text), or an image (a screenshot, a photo). */
+export type SourceKind = "document" | "image"
 
-/** Evidence uploaded to an issue (a call, an email thread), whose change set awaits review. */
+/** Evidence uploaded to an issue (a document, a screenshot), whose change set awaits review. */
 export type Source = {
   id: number
   title: string
@@ -295,25 +296,25 @@ export type IssueChecklistEntry = {
   reminder: boolean
 }
 
-export type IssueSourceKind = SourceKind | "email"
-
-/** Why a source couldn't be processed: a file it can't read (e.g. a recording), the language model off, or anything else. */
+/** Why a source couldn't be processed: a file it can't read (e.g. a scanned PDF), the language model off, or anything else. */
 export type SourceFailure = "unsupported" | "unavailable" | "failed"
 
-/** Evidence attached to an issue: still being processed, its change set waiting for review, or already processed. */
+/**
+ * Evidence attached to an issue, reviewed by the language model in the background: still being
+ * processed, its change set waiting for review, already processed, or failed.
+ */
 export type IssueSource = {
   id: number
   title: string
-  kind: IssueSourceKind
+  kind: SourceKind
+  /** Empty once their account is deleted. */
   uploadedBy: string
-  /** What the language model produced, for a live issue's source; mock sources build theirs when opened. */
-  review?: SourceReview
 } & (
   | { state: "processing" }
   | { state: "failed", reason: SourceFailure }
   | { state: "toReview", proposedChanges: number }
-  /** The changes its review applied to the issue, as accepted (and maybe edited). */
-  | { state: "processed", appliedChanges: ProposedChange[] }
+  /** How many changes its review applied; `SourceReview.applied` has them. */
+  | { state: "processed", appliedChanges: number }
 )
 
 /** The source a change came from, and the moment in it (seconds), if it has a timeline (e.g. not an email). */
@@ -389,7 +390,6 @@ export type IssueDetail = BoardIssue & {
   /** The type's custom fields, in the order its form shows them. */
   fields: IssueFieldValue[]
   checklistItems: IssueChecklistEntry[]
-  sources: IssueSource[]
   /** Oldest first. */
   conversation: IssueConversationEntry[]
   slaDetail: IssueSlaDetail | null
@@ -429,8 +429,14 @@ export type SourceReview = {
   /** `null` without a timeline, e.g. an email or a document. */
   durationSeconds: number | null
   summary: string
+  /** Short quotes from the source that back the changes. */
+  highlights: string[]
   transcript: { at: number, text: string }[]
   changes: ProposedChange[]
+  /** A processed source's: the changes it applied, as accepted (and maybe edited). */
+  applied: ProposedChange[]
+  /** Decisions saved for later, to pick the review up where it was left. */
+  draft: ChangeDecision[] | null
   /** What an edited change can pick from: the department's people, and its statuses that aren't Done. */
   options: { people: PersonRef[], statuses: IssueStatus[] }
 }

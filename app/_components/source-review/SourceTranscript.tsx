@@ -59,6 +59,19 @@ export const SourceTranscript = ({ review, time, playing, onTogglePlay, onSeek }
         <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{review.summary}</p>
       </section>
 
+      {review.highlights.length > 0 && (
+        <section className="flex flex-col gap-1.5">
+          <h3 className={SECTION_TITLE_CLASSES}>{t("highlights")}</h3>
+          <ul className="flex flex-col gap-1.5">
+            {review.highlights.map((quote, index) => (
+              <li key={index} className="border-l-2 border-zinc-300 pl-2.5 text-sm text-zinc-700 italic dark:border-white/20 dark:text-zinc-300">
+                {quote}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {review.transcript.length > 0 && (
         <section className="flex flex-col gap-2">
           <h3 className={SECTION_TITLE_CLASSES}>{t("transcript")}</h3>

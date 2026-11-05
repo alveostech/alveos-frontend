@@ -21,6 +21,7 @@ import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReview
 import { draftIssueReply } from "@/app/_lib/issues/issue-ai"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
+import { useIssueSources } from "@/app/_lib/issues/use-issue-sources"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 import { useSimilarIssues } from "@/app/_lib/issues/use-similar-issues"
 import { knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
@@ -32,14 +33,16 @@ const CARD_CLASSES = "flex min-w-0 flex-col rounded-xl border border-black/8 bg-
 
 // The body of an issue's page, once loaded: what it is, its work, its
 // conversation, and its properties on the side. Someone it was shared with can read and comment,
-// so everything else is disabled for them. Sources stay local.
-export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailData, onManageAccess?: () => void }) => {
+// so everything else is disabled for them, sources included. `onReload` loads the issue again, e.g.
+// once a source's review changed it.
+export const IssueDetailView = ({ data, onManageAccess, onReload }: { data: IssueDetailData, onManageAccess?: () => void, onReload: () => void }) => {
   const t = useTranslations("issueDetail")
   const format = useFormatter()
   const { now, today } = data
   const local = useLocalIssue(data.issue, true)
   const { issue } = local
-  const sourceReview = useSourceReviewDrawer(local)
+  const sources = useIssueSources(data.readOnly ? null : issue, onReload)
+  const sourceReview = useSourceReviewDrawer(issue, sources)
   const doneItems = issue.checklistItems.filter((item) => item.doneAt !== null).length
   const relatedKnowledge = useIssueRelatedKnowledge(issue.id, `${issue.title}\n${issue.description}`)
   const similarIssues = useSimilarIssues(issue.id, `${issue.title}\n${issue.description}`)
@@ -108,13 +111,22 @@ export const IssueDetailView = ({ data, onManageAccess }: { data: IssueDetailDat
             </fieldset>
           </SectionCard>
 
-          <SectionCard
-            title={t("sources.title")}
-            meta={issue.sources.length > 0 ? format.number(issue.sources.length) : undefined}
-            action={!data.readOnly && <IssueAttachButton onAttach={local.attach} />}
-          >
-            <IssueSourceList sources={issue.sources} onOpenSource={sourceReview.openReview} />
-          </SectionCard>
+          {!data.readOnly && (
+            <SectionCard
+              title={t("sources.title")}
+              meta={sources.sources.length > 0 ? format.number(sources.sources.length) : undefined}
+              action={<IssueAttachButton onAttach={(files) => void sources.attach(files)} />}
+            >
+              <IssueSourceList
+                sources={sources.sources}
+                onOpenSource={sourceReview.openReview}
+                onRetrySource={(source) => void sources.retry(source.id)}
+              />
+              {sources.refused > 0 && (
+                <p role="alert" className="mt-2 text-xs text-red-700 dark:text-red-400">{t("sources.refused", { count: sources.refused })}</p>
+              )}
+            </SectionCard>
+          )}
 
           <SectionCard
             title={t("relatedKnowledge")}

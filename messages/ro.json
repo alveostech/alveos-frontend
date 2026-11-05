@@ -2086,9 +2086,8 @@
     "onIssue": "pe: {title}",
     "review": "Revizuiește",
     "sourceKinds": {
-      "video": "Video",
-      "audio": "Audio",
-      "document": "Document"
+      "document": "Document",
+      "image": "Imagine"
     },
     "submitted": "{name} prin pagina publică · {relative}",
     "missing": "Lipsesc: {fields}",
@@ -2698,13 +2697,11 @@
     },
     "sources": {
       "title": "Surse",
-      "attach": "Atașează o înregistrare sau un fișier",
+      "attach": "Atașează un document sau o imagine",
       "empty": "Încă nicio sursă.",
       "kinds": {
-        "video": "Înregistrare",
-        "audio": "Audio",
         "document": "Document",
-        "email": "Email"
+        "image": "Imagine"
       },
       "uploaded": "{kind} · încărcată de {name}",
       "accepted": "{kind} · {count, plural, one {# modificare acceptată} few {# modificări acceptate} other {# de modificări acceptate}}",
@@ -2715,12 +2712,14 @@
       "processing": "Se procesează…",
       "failed": "Neprocesată",
       "failures": {
-        "unsupported": "Nu poate fi citită încă: atașează un PDF, un fișier Word sau text (de exemplu, transcrierea unui apel)",
-        "unavailable": "Revizuirea AI nu este disponibilă acum. Atașeaz-o din nou mai târziu.",
-        "failed": "Ceva n-a mers la procesare. Atașeaz-o din nou."
+        "unsupported": "Nu poate fi citit: atașează un PDF, un fișier Word sau text, ori o imagine de până la 5 MB",
+        "unavailable": "Revizuirea AI nu este disponibilă acum: încearcă mai târziu.",
+        "failed": "Ceva nu a mers la procesare: încearcă din nou."
       },
       "attachShort": "Atașează",
-      "allSources": "Toate sursele ({count})"
+      "allSources": "Toate sursele ({count})",
+      "retry": "Încearcă din nou",
+      "refused": "{count, plural, one {# fișier neadăugat} few {# fișiere neadăugate} other {# de fișiere neadăugate}}: tip neacceptat sau prea mare."
     },
     "conversation": {
       "label": "Conversație",
@@ -2919,7 +2918,9 @@
     },
     "appliedLabel": "Modificări aplicate",
     "applied": "{count, plural, one {# modificare aplicată} few {# modificări aplicate} other {# de modificări aplicate}}",
-    "noneApplied": "Nicio modificare aplicată: toate modificările propuse au fost respinse."
+    "noneApplied": "Nicio modificare aplicată: toate modificările propuse au fost respinse.",
+    "applyFailed": "Nu s-a aplicat nimic: issue-ul a refuzat o modificare sau cineva a aplicat deja această sursă.",
+    "highlights": "Citate cheie"
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "Board-ul {department}",

@@ -83,8 +83,13 @@ type IssueQuickViewBodyProps = {
   today: string
   onEdit: (edit: IssueEdit) => void
   onChecklistEdit: (edit: ChecklistEdit) => void
+  /** Its sources, from `useIssueSources`; not shown to someone it was only shared with. */
+  sources: IssueSource[]
+  /** How many of the last files attached were refused. */
+  sourcesRefused: number
   onAttach: (files: File[]) => void
   onOpenSource: (source: IssueSource) => void
+  onRetrySource: (source: IssueSource) => void
   /** Prefixes the controls' ids, e.g. "issue-drawer". */
   idPrefix: string
   /** A message to point out in the conversation, e.g. the one that mentioned the user. */
@@ -103,15 +108,18 @@ export const IssueQuickViewBody = ({
   today,
   onEdit,
   onChecklistEdit,
+  sources,
+  sourcesRefused,
   onAttach,
   onOpenSource,
+  onRetrySource,
   idPrefix,
   highlightEntryId,
   editFailed = false,
   readOnly = false,
 }: IssueQuickViewBodyProps) => {
   const t = useTranslations("issueDetail")
-  const { checklistItems: checklist, sources } = issue
+  const { checklistItems: checklist } = issue
   const openItems = checklist.filter((item) => item.doneAt === null)
   const href = issueHref(issue.id)
 
@@ -134,21 +142,24 @@ export const IssueQuickViewBody = ({
         </Link>
       </div>
 
-      <section className="flex flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <SectionTitle>
-            {t("sources.title")}
-            {sources.length > 0 && <span className="font-normal tracking-normal">{sources.length}</span>}
-          </SectionTitle>
-          <IssueAttachButton compact onAttach={onAttach} />
-        </div>
-        <IssueSourceList sources={sources} limit={RECENT_SOURCES} onOpenSource={onOpenSource} />
-        {sources.length > RECENT_SOURCES && (
-          <Link href={href} className={LINK_CLASSES}>
-            {t("sources.allSources", { count: sources.length })}
-          </Link>
-        )}
-      </section>
+      {!readOnly && (
+        <section className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <SectionTitle>
+              {t("sources.title")}
+              {sources.length > 0 && <span className="font-normal tracking-normal">{sources.length}</span>}
+            </SectionTitle>
+            <IssueAttachButton compact onAttach={onAttach} />
+          </div>
+          <IssueSourceList sources={sources} limit={RECENT_SOURCES} onOpenSource={onOpenSource} onRetrySource={onRetrySource} />
+          {sourcesRefused > 0 && <p role="alert" className="text-xs text-red-700 dark:text-red-400">{t("sources.refused", { count: sourcesRefused })}</p>}
+          {sources.length > RECENT_SOURCES && (
+            <Link href={href} className={LINK_CLASSES}>
+              {t("sources.allSources", { count: sources.length })}
+            </Link>
+          )}
+        </section>
+      )}
 
       <section className="flex flex-col gap-1">
         <SectionTitle>

@@ -6,11 +6,32 @@ import client from "@/sdk/client"
 import { useIssuesVersion } from "./issue-events"
 import { groupMyWork, toDateKey, type MyWorkGroups } from "./my-work"
 import type { WorkFilter } from "./use-issue-chip-filters"
-import type { BoardIssue, ChecklistItem } from "./types"
+import type { BoardIssue, ChecklistItem, Source } from "./types"
 import { toBoardIssue } from "./use-department-issues"
 
 // My work groups everything by due date, so it reads every page of the open assignments.
 const PAGE_SIZE = 100
+
+/**
+ * The sources the user uploaded whose review waits, across their issues; none on an error, so the
+ * rest of My work still shows. They ignore the chips, like before.
+ */
+const loadMySources = async(): Promise<Source[]> => {
+  try {
+    const { status, data } = await client.issues.listMySourcesToReview({})
+    return status === 200
+      ? data.map((source) => ({
+        id: source.id,
+        title: source.fileName,
+        kind: source.mimeType.startsWith("image/") ? "image" : "document",
+        proposedChanges: source.proposedChanges,
+        issue: { id: source.issue.id, title: source.issue.title },
+      }))
+      : []
+  } catch {
+    return []
+  }
+}
 
 /** The open issues assigned to the user, every page; `null` on an error. */
 const loadMyIssues = async(filters: WorkFilter[], projectId: number | null): Promise<BoardIssue[] | null> => {
@@ -127,9 +148,11 @@ export const useMyWork = (filters: WorkFilter[], projectId: number | null = null
       projectId !== null && projectOrganizationId !== null
         ? loadMyProjectChecklistItems(current, { id: projectId, organizationId: projectOrganizationId })
         : loadMyChecklistItems(current),
+      // a project's My work is about that project: the sources span every issue
+      projectId === null ? loadMySources() : [],
     ])
-      .catch(() => [null, null] as const)
-      .then(([issues, checklistItems]) => {
+      .catch(() => [null, null, []] as const)
+      .then(([issues, checklistItems, sources]) => {
         if (cancelled) {
           return
         }
@@ -140,8 +163,7 @@ export const useMyWork = (filters: WorkFilter[], projectId: number | null = null
         const today = toDateKey(new Date())
         setError(false)
         setResult({
-          // TODO: sources to review, once the API has them
-          groups: groupMyWork({ issues, checklistItems, sources: [] }, today),
+          groups: groupMyWork({ issues, checklistItems, sources }, today),
           issues,
           now: Date.now(),
           today,

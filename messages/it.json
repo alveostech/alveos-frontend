@@ -2086,9 +2086,8 @@
     "onIssue": "su: {title}",
     "review": "Rivedi",
     "sourceKinds": {
-      "video": "Video",
-      "audio": "Audio",
-      "document": "Documento"
+      "document": "Documento",
+      "image": "Immagine"
     },
     "submitted": "{name} dalla pagina pubblica · {relative}",
     "missing": "Mancano: {fields}",
@@ -2698,13 +2697,11 @@
     },
     "sources": {
       "title": "Fonti",
-      "attach": "Allega una registrazione o un file",
+      "attach": "Allega un documento o un’immagine",
       "empty": "Ancora nessuna fonte.",
       "kinds": {
-        "video": "Registrazione",
-        "audio": "Audio",
         "document": "Documento",
-        "email": "Email"
+        "image": "Immagine"
       },
       "uploaded": "{kind} · caricata da {name}",
       "accepted": "{kind} · {count, plural, one {# modifica accettata} other {# modifiche accettate}}",
@@ -2715,12 +2712,14 @@
       "processing": "In elaborazione…",
       "failed": "Non elaborata",
       "failures": {
-        "unsupported": "Non si può ancora leggere: allega un PDF, un file Word o di testo (per esempio la trascrizione di una chiamata)",
-        "unavailable": "La revisione AI non è disponibile in questo momento. Allegala di nuovo più tardi.",
-        "failed": "Qualcosa è andato storto durante l’elaborazione. Allegala di nuovo."
+        "unsupported": "Non leggibile: allega un PDF, un file Word o di testo, o un’immagine fino a 5 MB",
+        "unavailable": "La revisione AI non è disponibile ora: riprova più tardi.",
+        "failed": "Qualcosa è andato storto durante l’elaborazione: riprova."
       },
       "attachShort": "Allega",
-      "allSources": "Tutte le fonti ({count})"
+      "allSources": "Tutte le fonti ({count})",
+      "retry": "Riprova",
+      "refused": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o troppo grande."
     },
     "conversation": {
       "label": "Conversazione",
@@ -2919,7 +2918,9 @@
     },
     "appliedLabel": "Modifiche applicate",
     "applied": "{count, plural, one {# modifica applicata} other {# modifiche applicate}}",
-    "noneApplied": "Nessuna modifica applicata: tutte le modifiche proposte sono state rifiutate."
+    "noneApplied": "Nessuna modifica applicata: tutte le modifiche proposte sono state rifiutate.",
+    "applyFailed": "Non è stato applicato nulla: la issue ha rifiutato una modifica, o qualcuno ha già applicato questa source.",
+    "highlights": "Citazioni chiave"
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "Bacheca di {department}",

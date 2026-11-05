@@ -7,6 +7,7 @@ import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { draftIssueReply } from "@/app/_lib/issues/issue-ai"
 import { uploadIssueAttachment } from "@/app/_lib/issues/issue-attachments"
 import { useIssueDetail } from "@/app/_lib/issues/use-issue-detail"
+import { useIssueSources } from "@/app/_lib/issues/use-issue-sources"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 import { IssueComposer } from "./IssueComposer"
 import { CopyLinkButton, IssueQuickViewBody, OpenFullPageButton, openIssuePage } from "./IssueQuickView"
@@ -22,7 +23,7 @@ type IssueQuickViewPanelProps = {
 /**
  * The issue drawer's content as a panel in the page, e.g. the right side of a
  * split view: header with the issue's actions, scrolling body, composer at the
- * bottom. Like the drawer: everything but sources is saved, and share and move
+ * bottom. Like the drawer: everything is saved, sources included, and share and move
  * are there with department access. ⌘/Ctrl + Enter opens the full page in a new tab.
  */
 export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickViewPanelProps) => {
@@ -30,7 +31,8 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const local = useLocalIssue(data?.issue ?? null, true)
   const { issue } = local
-  const sourceReview = useSourceReviewDrawer(local)
+  const sources = useIssueSources(data && !data.readOnly ? issue : null, reload)
+  const sourceReview = useSourceReviewDrawer(issue, sources)
   const actions = useIssueManageActions({
     issue: data?.departmentAccess ? data.issue : null,
     idPrefix: "issue-panel",
@@ -78,8 +80,11 @@ export const IssueQuickViewPanel = ({ issueId, highlightEntryId }: IssueQuickVie
           today={data.today}
           onEdit={local.edit}
           onChecklistEdit={local.editChecklist}
-          onAttach={local.attach}
+          sources={sources.sources}
+          sourcesRefused={sources.refused}
+          onAttach={(files) => void sources.attach(files)}
           onOpenSource={sourceReview.openReview}
+          onRetrySource={(source) => void sources.retry(source.id)}
           highlightEntryId={highlightEntryId}
           editFailed={local.editFailed}
           readOnly={data.readOnly}

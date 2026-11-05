@@ -2086,9 +2086,8 @@
     "onIssue": "on: {title}",
     "review": "Review",
     "sourceKinds": {
-      "video": "Video",
-      "audio": "Audio",
-      "document": "Document"
+      "document": "Document",
+      "image": "Image"
     },
     "submitted": "{name} via the public page · {relative}",
     "missing": "Missing: {fields}",
@@ -2698,13 +2697,11 @@
     },
     "sources": {
       "title": "Sources",
-      "attach": "Attach a recording or file",
+      "attach": "Attach a document or image",
       "empty": "No sources yet.",
       "kinds": {
-        "video": "Recording",
-        "audio": "Audio",
         "document": "Document",
-        "email": "Email"
+        "image": "Image"
       },
       "uploaded": "{kind} · uploaded by {name}",
       "accepted": "{kind} · {count, plural, one {# change accepted} other {# changes accepted}}",
@@ -2715,12 +2712,14 @@
       "processing": "Processing…",
       "failed": "Not processed",
       "failures": {
-        "unsupported": "Can’t be read yet: attach a PDF, Word or text file (e.g. a call transcript)",
-        "unavailable": "The AI review isn’t available right now. Attach it again later.",
-        "failed": "Something went wrong while processing it. Attach it again."
+        "unsupported": "Can’t be read: attach a PDF, Word or text file, or an image up to 5 MB",
+        "unavailable": "The AI review isn’t available right now: try again later.",
+        "failed": "Something went wrong while processing it: try again."
       },
       "attachShort": "Attach",
-      "allSources": "All sources ({count})"
+      "allSources": "All sources ({count})",
+      "retry": "Try again",
+      "refused": "{count, plural, one {# file wasn’t added} other {# files weren’t added}}: unsupported type or too large."
     },
     "conversation": {
       "filtersLabel": "Filter the conversation",
@@ -2919,7 +2918,9 @@
     },
     "appliedLabel": "Applied changes",
     "applied": "{count, plural, one {# applied change} other {# applied changes}}",
-    "noneApplied": "No changes were applied: every proposed change was rejected."
+    "noneApplied": "No changes were applied: every proposed change was rejected.",
+    "applyFailed": "Nothing was applied: the issue refused a change, or someone applied this source first.",
+    "highlights": "Key quotes"
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "{department} board",

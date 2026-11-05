@@ -1,16 +1,15 @@
 "use client"
 
 import { useRef, type ReactNode } from "react"
-import { AudioLines, FileText, Mail, Upload, Video, type LucideIcon } from "lucide-react"
+import { FileText, Image, RotateCcw, Upload, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
-import type { IssueSource, IssueSourceKind } from "@/app/_lib/issues/types"
+import { SOURCE_FILE_ACCEPT } from "@/app/_lib/issues/issue-sources"
+import type { IssueSource, SourceKind } from "@/app/_lib/issues/types"
 
-const KIND_ICONS: Record<IssueSourceKind, LucideIcon> = {
-  video: Video,
-  audio: AudioLines,
+const KIND_ICONS: Record<SourceKind, LucideIcon> = {
   document: FileText,
-  email: Mail,
+  image: Image,
 }
 
 // A change set waiting for review stands out in amber.
@@ -18,19 +17,18 @@ const TO_REVIEW_CLASSES = "border-orange-300 bg-orange-50/50 dark:border-orange-
 
 const PILL_CLASSES = "rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
 
-/** What the attach button accepts: recordings, documents and saved emails. */
-const ACCEPTED_FILES = "video/*,audio/*,.pdf,.doc,.docx,.txt,.md,.eml,message/rfc822"
-
 type IssueSourceRowProps = {
   source: IssueSource
   /** One line with a short status (e.g. in the issue drawer); otherwise a second line says who uploaded it or what it changed. */
   compact?: boolean
   /** Opens the source: its review, or its summary and transcript once processed. */
   onOpen?: (source: IssueSource) => void
+  /** Reviews a failed source again; without it, a failed one has no action. */
+  onRetry?: (source: IssueSource) => void
 }
 
 /** One source of an issue: what it is, where its change set stands, and the action that fits. */
-const IssueSourceRow = ({ source, compact = false, onOpen }: IssueSourceRowProps) => {
+const IssueSourceRow = ({ source, compact = false, onOpen, onRetry }: IssueSourceRowProps) => {
   const t = useTranslations("issueDetail.sources")
   const Icon = KIND_ICONS[source.kind]
   const kind = t(`kinds.${source.kind}`)
@@ -46,6 +44,11 @@ const IssueSourceRow = ({ source, compact = false, onOpen }: IssueSourceRowProps
     case "failed":
       detail = t(`failures.${source.reason}`)
       status = <span className={`${PILL_CLASSES} bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300`}>{t("failed")}</span>
+      action = onRetry && (
+        <Button variant="secondary" size="sm" icon={RotateCcw} onClick={() => onRetry(source)}>
+          {t("retry")}
+        </Button>
+      )
       break
     case "toReview":
       detail = t("uploaded", { kind, name: source.uploadedBy })
@@ -61,7 +64,7 @@ const IssueSourceRow = ({ source, compact = false, onOpen }: IssueSourceRowProps
       )
       break
     case "processed":
-      detail = t("accepted", { kind, count: source.appliedChanges.length })
+      detail = t("accepted", { kind, count: source.appliedChanges })
       status = (
         <span className={`${PILL_CLASSES} bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300`}>
           {t("processed")}
@@ -104,10 +107,11 @@ type IssueSourceListProps = {
   limit?: number
   /** Opens a source's review, or its summary and transcript once processed. */
   onOpenSource?: (source: IssueSource) => void
+  onRetrySource?: (source: IssueSource) => void
 }
 
 /** An issue's sources, each with where its change set stands. */
-export const IssueSourceList = ({ sources, limit, onOpenSource }: IssueSourceListProps) => {
+export const IssueSourceList = ({ sources, limit, onOpenSource, onRetrySource }: IssueSourceListProps) => {
   const t = useTranslations("issueDetail.sources")
   const shown = limit === undefined ? sources : sources.slice(-limit).reverse()
 
@@ -118,7 +122,7 @@ export const IssueSourceList = ({ sources, limit, onOpenSource }: IssueSourceLis
   return (
     <ul className="flex flex-col gap-2">
       {shown.map((source) => (
-        <IssueSourceRow key={source.id} source={source} compact={limit !== undefined} onOpen={onOpenSource} />
+        <IssueSourceRow key={source.id} source={source} compact={limit !== undefined} onOpen={onOpenSource} onRetry={onRetrySource} />
       ))}
     </ul>
   )
@@ -130,7 +134,7 @@ type IssueAttachButtonProps = {
   onAttach: (files: File[]) => void
 }
 
-/** Picks one or more recordings or files to add to an issue as sources. */
+/** Picks one or more documents or images to add to an issue as sources. */
 export const IssueAttachButton = ({ compact = false, onAttach }: IssueAttachButtonProps) => {
   const t = useTranslations("issueDetail.sources")
   const inputRef = useRef<HTMLInputElement>(null)
@@ -141,7 +145,7 @@ export const IssueAttachButton = ({ compact = false, onAttach }: IssueAttachButt
         ref={inputRef}
         type="file"
         multiple
-        accept={ACCEPTED_FILES}
+        accept={SOURCE_FILE_ACCEPT}
         hidden
         onChange={(event) => {
           const files = Array.from(event.target.files ?? [])

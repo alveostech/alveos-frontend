@@ -2086,9 +2086,8 @@
     "onIssue": "zu: {title}",
     "review": "Prüfen",
     "sourceKinds": {
-      "video": "Video",
-      "audio": "Audio",
-      "document": "Dokument"
+      "document": "Dokument",
+      "image": "Bild"
     },
     "submitted": "{name} über die öffentliche Seite · {relative}",
     "missing": "Fehlt: {fields}",
@@ -2698,13 +2697,11 @@
     },
     "sources": {
       "title": "Quellen",
-      "attach": "Aufnahme oder Datei anhängen",
+      "attach": "Dokument oder Bild anhängen",
       "empty": "Noch keine Quellen.",
       "kinds": {
-        "video": "Aufnahme",
-        "audio": "Audio",
         "document": "Dokument",
-        "email": "E-Mail"
+        "image": "Bild"
       },
       "uploaded": "{kind} · hochgeladen von {name}",
       "accepted": "{kind} · {count, plural, one {# Änderung übernommen} other {# Änderungen übernommen}}",
@@ -2715,12 +2712,14 @@
       "processing": "Wird verarbeitet …",
       "failed": "Nicht verarbeitet",
       "failures": {
-        "unsupported": "Kann noch nicht gelesen werden: Häng eine PDF-, Word- oder Textdatei an (z. B. das Transkript eines Anrufs)",
-        "unavailable": "Die KI-Prüfung ist gerade nicht verfügbar. Häng die Datei später noch einmal an.",
-        "failed": "Bei der Verarbeitung ist etwas schiefgelaufen. Häng die Datei noch einmal an."
+        "unsupported": "Nicht lesbar: hänge eine PDF-, Word- oder Textdatei oder ein Bild bis 5 MB an",
+        "unavailable": "Die KI-Prüfung ist gerade nicht verfügbar: versuche es später erneut.",
+        "failed": "Bei der Verarbeitung ist etwas schiefgelaufen: versuche es erneut."
       },
       "attachShort": "Anhängen",
-      "allSources": "Alle Quellen ({count})"
+      "allSources": "Alle Quellen ({count})",
+      "retry": "Erneut versuchen",
+      "refused": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt oder zu groß."
     },
     "conversation": {
       "label": "Unterhaltung",
@@ -2919,7 +2918,9 @@
     },
     "appliedLabel": "Angewendete Änderungen",
     "applied": "{count, plural, one {# angewendete Änderung} other {# angewendete Änderungen}}",
-    "noneApplied": "Keine Änderungen angewendet: Alle vorgeschlagenen Änderungen wurden abgelehnt."
+    "noneApplied": "Keine Änderungen angewendet: Alle vorgeschlagenen Änderungen wurden abgelehnt.",
+    "applyFailed": "Nichts wurde übernommen: das Issue hat eine Änderung abgelehnt, oder jemand hat diese Quelle bereits übernommen.",
+    "highlights": "Wichtige Zitate"
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "Board von {department}",
