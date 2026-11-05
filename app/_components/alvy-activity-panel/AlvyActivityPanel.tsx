@@ -82,32 +82,24 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
 
   if (!open) {
     return (
-      <aside aria-label={t("label")} className={`relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-2 py-3 ${ALVY_PANEL_CARD}`}>
+      <aside aria-label={t("label")} className={`relative z-20 ml-2 flex w-[52px] shrink-0 flex-col items-center gap-2 py-3 ${ALVY_PANEL_CARD}`}>
         <Tooltip label={t("openPanel")} side="left">
           <Button variant="ghost" size="sm" square icon={PanelRightOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={`text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`} />
         </Tooltip>
-        <span aria-hidden className="my-1 h-px w-6 bg-[#2a2a30]" />
         {tabs.map((item) => (
           <Tooltip key={item.value} label={item.label} side="left">
-            <span className="relative inline-flex">
-              <Button
-                variant="ghost"
-                size="md"
-                square
-                icon={item.icon}
-                aria-label={item.count === undefined ? item.label : t("tabCount", { name: item.label, count: item.count })}
-                onClick={() => {
-                  setChosenTab(item.value)
-                  onToggle()
-                }}
-                className={`text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`}
-              />
-              {item.count !== undefined && item.count > 0 && (
-                <span aria-hidden className="pointer-events-none absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#f5d33b] px-1 text-[10px] font-semibold text-black tabular-nums">
-                  {item.count}
-                </span>
-              )}
-            </span>
+            <Button
+              variant="ghost"
+              size="md"
+              square
+              icon={item.icon}
+              aria-label={item.count === undefined ? item.label : t("tabCount", { name: item.label, count: item.count })}
+              onClick={() => {
+                setChosenTab(item.value)
+                onToggle()
+              }}
+              className={`text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`}
+            />
           </Tooltip>
         ))}
       </aside>
@@ -117,7 +109,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle }: AlvyActivityPane
   return (
     <aside
       aria-label={t("label")}
-      className={`relative flex w-[380px] max-w-full shrink-0 flex-col max-xl:absolute max-xl:inset-y-0 max-xl:right-0 max-xl:z-20 ${ALVY_PANEL_CARD}`}
+      className={`relative ml-2 flex w-[380px] max-w-full shrink-0 flex-col max-xl:absolute max-xl:inset-y-0 max-xl:right-0 max-xl:z-20 ${ALVY_PANEL_CARD}`}
     >
       <div className="flex shrink-0 items-center justify-between gap-1 border-b border-[#1f1f23] px-3 pt-3">
         <FilterTabs items={tabs} value={tab} onChange={setChosenTab} label={t("label")} controls={panelId} className="min-w-0" />

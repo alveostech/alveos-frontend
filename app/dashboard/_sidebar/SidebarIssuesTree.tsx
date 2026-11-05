@@ -265,14 +265,9 @@ export const SidebarIssuesTree = ({ name, open, onToggle, allIssues, pins }: Sid
       >
         <CircleAlert aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
         <span className="min-w-0 truncate">{name}</span>
-        {Boolean(allIssues.count) && (
-          <span className="ml-auto shrink-0 rounded-full bg-sidebar-accent px-2 py-0.5 text-xs font-semibold text-black tabular-nums">
-            {allIssues.count}
-          </span>
-        )}
         <ChevronDown
           aria-hidden
-          className={`size-3.5 shrink-0 text-sidebar-meta transition-transform ${allIssues.count ? "" : "ml-auto"} ${open ? "" : "-rotate-90"}`}
+          className={`ml-auto size-3.5 shrink-0 text-sidebar-meta transition-transform ${open ? "" : "-rotate-90"}`}
         />
       </button>
 

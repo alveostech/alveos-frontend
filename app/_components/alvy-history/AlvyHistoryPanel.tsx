@@ -116,7 +116,6 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
             className={ICON_BUTTON}
           />
         </Tooltip>
-        <span aria-hidden className="my-1 h-px w-6 bg-[#2a2a30]" />
         <Tooltip label={t("history")}>
           <Button variant="ghost" size="sm" square icon={History} aria-label={t("history")} onClick={onToggle} className={ICON_BUTTON} />
         </Tooltip>
