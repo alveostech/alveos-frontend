@@ -12,6 +12,7 @@ import { SIDEBAR_CARD, SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-
 import { ALVY_HREF, SidebarAlvy } from "./SidebarAlvy"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
 import { SidebarIssuesFlyout, SidebarIssuesTree } from "./SidebarIssuesTree"
+import { SidebarNotifications } from "./SidebarNotifications"
 import { SidebarToggleIcon } from "./SidebarToggleIcon"
 import { ALL_ISSUES_HREF, usePinnedSidebarItems } from "./use-pinned-sidebar-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
@@ -279,10 +280,11 @@ export const Sidebar = () => {
         </div>
 
         <div
-          className={`mx-[15px] mt-auto flex shrink-0 flex-col gap-1 border-t border-sidebar-divider pt-2.5 ${
+          className={`mx-[15px] mt-auto flex shrink-0 flex-col gap-1 pt-2.5 ${
             collapsed ? "items-center" : ""
           }`}
         >
+          <SidebarNotifications collapsed={collapsed} />
           <UserMenu
             id="sidebar-user-menu"
             name={user?.name ?? PLACEHOLDER_USER.name}

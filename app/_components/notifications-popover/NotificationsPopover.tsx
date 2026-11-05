@@ -40,6 +40,11 @@ type NotificationsPopoverProps = {
   now: Date
   onMarkRead: (id: string) => void
   onMarkAllRead: () => void
+  /** `below` for a page header; `beside` opens to the right, for the foot of a sidebar. */
+  placement?: "below" | "beside"
+  /** Replaces the bell button with a plain button with these classes and `triggerContent` inside. */
+  triggerClassName?: string
+  triggerContent?: (unreadCount: number) => ReactNode
 }
 
 const NotificationGlyph = ({
@@ -82,6 +87,9 @@ export const NotificationsPopover = ({
   now,
   onMarkRead,
   onMarkAllRead,
+  placement = "below",
+  triggerClassName,
+  triggerContent,
 }: NotificationsPopoverProps) => {
   const t = useTranslations("notifications")
   const format = useFormatter()
@@ -264,36 +272,45 @@ export const NotificationsPopover = ({
     )
   }
 
+  const triggerProps = {
+    id,
+    "aria-label": t("trigger", { count: unreadCount }),
+    "aria-haspopup": "dialog" as const,
+    "aria-expanded": open,
+    "aria-controls": open ? panelId : undefined,
+    onClick: handleTriggerClick,
+  }
+
   return (
     <div
       ref={containerRef}
-      className="relative flex"
+      className={`relative flex ${placement === "beside" ? "w-full justify-center" : ""}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
     >
-      <Button
-        id={id}
-        variant="surface"
-        size="sm"
-        square
-        pill
-        icon={Bell}
-        aria-label={t("trigger", { count: unreadCount })}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        onClick={handleTriggerClick}
-      />
-      {unreadCount > 0 && (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute top-0.5 right-0.5 size-2 rounded-full bg-[#ef4444]"
-        />
+      {triggerContent ? (
+        <button type="button" {...triggerProps} className={triggerClassName}>
+          {triggerContent(unreadCount)}
+        </button>
+      ) : (
+        <>
+          <Button variant="surface" size="sm" square pill icon={Bell} {...triggerProps} />
+          {unreadCount > 0 && (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-0.5 right-0.5 size-2 rounded-full bg-[#ef4444]"
+            />
+          )}
+        </>
       )}
 
       {open && (
-        // pt-2 instead of a margin: the gap stays part of the hover area, so moving down to the panel doesn't close it.
-        <div className="absolute top-full right-0 z-30 w-[26rem] max-w-[calc(100vw-2rem)] pt-2">
+        // Padding instead of a margin: the gap stays part of the hover area, so moving to the panel doesn't close it.
+        <div
+          className={`absolute z-30 w-[26rem] max-w-[calc(100vw-2rem)] ${
+            placement === "beside" ? "bottom-0 left-full pl-6" : "top-full right-0 pt-2"
+          }`}
+        >
           <div
             ref={panelRef}
             id={panelId}

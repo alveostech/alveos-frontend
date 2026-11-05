@@ -39,6 +39,7 @@
     "noOrganization": "Keine Organisation"
   },
   "notifications": {
+    "newCount": "{count} neu",
     "trigger": "{count, plural, =0 {Benachrichtigungen} one {Benachrichtigungen, # ungelesen} other {Benachrichtigungen, # ungelesen}}",
     "title": "Benachrichtigungen",
     "filterLabel": "Benachrichtigungen filtern",
