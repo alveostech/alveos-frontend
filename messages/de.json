@@ -84,12 +84,12 @@
     }
   },
   "issues": {
-    "title": "Probleme",
-    "searchPlaceholder": "Probleme suchen",
-    "tabsLabel": "Problemansichten",
+    "title": "Tickets",
+    "searchPlaceholder": "Tickets suchen",
+    "tabsLabel": "Ticketansichten",
     "tabs": {
       "myWork": "Meine Arbeit",
-      "all": "Alle Probleme",
+      "all": "Alle Tickets",
       "triage": "Zu sichten",
       "mentions": "Erwähnungen und geteilt"
     },
@@ -101,15 +101,15 @@
       "empty": "Dir ist nichts zugewiesen.",
       "emptyState": {
         "title": "Dir ist nichts zugewiesen",
-        "description": "Meine Arbeit zeigt dir zugewiesene Probleme und deine offenen Checklistenpunkte. Wenn dir jemand etwas zuweist, erscheint es hier, nach Fälligkeit gruppiert.",
+        "description": "Meine Arbeit zeigt dir zugewiesene Tickets und deine offenen Checklistenpunkte. Wenn dir jemand etwas zuweist, erscheint es hier, nach Fälligkeit gruppiert.",
         "triageInDepartment": "{count, plural, one {# Anfrage in {department} wartet auf Sichtung.} other {# Anfragen in {department} warten auf Sichtung.}}",
         "triageInDepartments": "{count, plural, one {# Anfrage wartet in deinen Abteilungen auf Sichtung.} other {# Anfragen warten in deinen Abteilungen auf Sichtung.}}",
         "triageAbout": "Hier warten Kundenanfragen, bei denen Pflichtfelder fehlen.",
-        "browseTitle": "Alle Probleme durchsehen",
+        "browseTitle": "Alle Tickets durchsehen",
         "browseDescription": "Suchst du etwas zum Übernehmen? Sieh dir an, was in deiner Organisation offen ist.",
         "browseAction": "Alle öffnen",
         "openTriage": "Sichtung öffnen",
-        "createTitle": "Problem erstellen",
+        "createTitle": "Ticket erstellen",
         "createDescription": "Etwas zu verfolgen? Starte hier."
       },
       "due": "Fällig {relative}",
@@ -121,9 +121,9 @@
       }
     },
     "all": {
-      "boardLabel": "Board aller Probleme",
-      "listLabel": "Alle Probleme",
-      "loadError": "Die Probleme konnten nicht geladen werden. Versuch es noch einmal."
+      "boardLabel": "Board aller Tickets",
+      "listLabel": "Alle Tickets",
+      "loadError": "Die Tickets konnten nicht geladen werden. Versuch es noch einmal."
     },
     "triage": {
       "label": "Zu sichten",
@@ -142,7 +142,7 @@
         "mentions": "Erwähnungen",
         "shared": "Mit mir geteilt"
       },
-      "pickOne": "Wähle eine Erwähnung oder ein geteiltes Problem, um es hier zu sehen."
+      "pickOne": "Wähle eine Erwähnung oder ein geteiltes Ticket, um es hier zu sehen."
     },
     "deleteView": "Ansicht {name} löschen"
   },
@@ -952,7 +952,7 @@
       },
       "deleteModal": {
         "title": "{name} löschen?",
-        "body": "Seine Issues gehen an ihre Abteilungen zurück, und seine Mitglieder verlieren den Zugriff. Das kann nicht rückgängig gemacht werden.",
+        "body": "Seine Tickets gehen an ihre Abteilungen zurück, und seine Mitglieder verlieren den Zugriff. Das kann nicht rückgängig gemacht werden.",
         "confirm": "Löschen"
       }
     }
@@ -982,10 +982,10 @@
     "actionError": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
     "tabsLabel": "Abteilungsbereiche",
     "adminBadge": "Admin",
-    "openIssues": "Issues öffnen",
+    "openIssues": "Tickets öffnen",
     "tabs": {
       "overview": "Übersicht",
-      "issues": "Probleme",
+      "issues": "Tickets",
       "members": "Team",
       "knowledge": "Wissen",
       "publicPage": "Öffentliche Seite",
@@ -998,7 +998,7 @@
         "knowledge": "Wissen",
         "members": "Mitglieder",
         "statuses": "Status",
-        "issueTypes": "Problemtypen",
+        "issueTypes": "Tickettypen",
         "customFields": "Benutzerdefinierte Felder",
         "publicPage": "Öffentliche Seite",
         "note": "Nur Admins von {department} und Organisations-Admins sehen diese Einstellungen."
@@ -1024,11 +1024,11 @@
       },
       "closing": {
         "title": "Schließen",
-        "autoClose": "Probleme automatisch schließen",
-        "rule": "Issues automatisch schließen nach <days></days> Tagen in einem Done-Status ohne Antwort",
+        "autoClose": "Tickets automatisch schließen",
+        "rule": "Tickets automatisch schließen nach <days></days> Tagen in einem Done-Status ohne Antwort",
         "days": "Tage ohne Antwort",
         "daysInvalid": "Gib eine ganze Zahl von Tagen zwischen 1 und {max} ein.",
-        "reopenHint": "Antwortet die Kundschaft vorher, öffnet sich das Issue wieder in seinem vorherigen Open-Status."
+        "reopenHint": "Antwortet die Kundschaft vorher, öffnet sich das Ticket wieder in seinem vorherigen Open-Status."
       },
       "issues": {
         "title": "Tickets",
@@ -1040,14 +1040,14 @@
         }
       },
       "setup": {
-        "title": "Issue-Einrichtung",
+        "title": "Ticket-Einrichtung",
         "statuses": "Status",
         "kindCount": {
           "OPEN": "{count} Open",
           "WAITING": "{count} Waiting",
           "DONE": "{count} Done"
         },
-        "issueTypes": "Issue-Typen",
+        "issueTypes": "Ticket-Typen",
         "sla": "{count, plural, =0 {Noch kein SLA} one {SLA bei # Typ} other {SLA bei # Typen}}",
         "customFields": "Benutzerdefinierte Felder",
         "noFields": "Noch keine benutzerdefinierten Felder",
@@ -1064,12 +1064,12 @@
       },
       "statuses": {
         "title": "Status",
-        "description": "Eine Liste für alle Probleme von {department}, in der Reihenfolge des Boards. Probleme können zwischen beliebigen Status wechseln. Die Art sagt Alveos, was ein Status bedeutet.",
+        "description": "Eine Liste für alle Tickets von {department}, in der Reihenfolge des Boards. Tickets können zwischen beliebigen Status wechseln. Die Art sagt Alveos, was ein Status bedeutet.",
         "addStatus": "Status hinzufügen",
         "columns": {
           "name": "Name",
           "kind": "Art",
-          "issues": "Probleme"
+          "issues": "Tickets"
         },
         "nameLabel": "Name des Status",
         "reorder": "{name} zum Umsortieren ziehen",
@@ -1081,9 +1081,9 @@
         "legend": {
           "OPEN": "<b>Offen</b> · zählt als offene Arbeit in Meine Arbeit, in der Übersicht und für die KI",
           "WAITING": "<b>Wartend</b> · pausiert die SLA-Uhr",
-          "DONE": "<b>Erledigt</b> · schließt das Problem: stoppt Erinnerungen und SLA, schlägt einen KB-Artikel vor"
+          "DONE": "<b>Erledigt</b> · schließt das Ticket: stoppt Erinnerungen und SLA, schlägt einen KB-Artikel vor"
         },
-        "rules": "Umbenennen ist immer sicher. Die Art eines Status lässt sich nur ändern, solange kein Problem ihn nutzt. Es braucht mindestens einen Status „Offen“ und einen „Erledigt“.",
+        "rules": "Umbenennen ist immer sicher. Die Art eines Status lässt sich nur ändern, solange kein Ticket ihn nutzt. Es braucht mindestens einen Status „Offen“ und einen „Erledigt“.",
         "loadError": "Die Status konnten nicht geladen werden. Versuch es noch einmal.",
         "saveError": "Die Änderung konnte nicht gespeichert werden. Die Status sind wieder wie gespeichert."
       },
@@ -1092,16 +1092,16 @@
         "defaultName": "Neuer Typ",
         "archivedNone": "Archivierte Typen: keine",
         "archived": "Archivierte Typen:",
-        "archivedNotice": "Dieser Typ ist archiviert: Er kann nicht für neue Probleme verwendet werden. Bestehende Probleme behalten ihn.",
+        "archivedNotice": "Dieser Typ ist archiviert: Er kann nicht für neue Tickets verwendet werden. Bestehende Tickets behalten ihn.",
         "name": "Name",
         "nameRequired": "Gib einen Namen ein.",
         "behaviour": "Verhalten",
         "requester": "Anfragende Person",
         "requesterOwn": "Das ist der Kundentyp von {department}: Die öffentliche Seite erstellt ihn. Nur ein Typ pro Abteilung kann eine anfragende Person haben.",
         "requesterTaken": "{type} hat bereits die anfragende Person. Nur ein Typ pro Abteilung kann sie haben.",
-        "requesterOff": "Probleme dieses Typs haben einen Kunden, der über die öffentliche Seite schreibt. Nur ein Typ pro Abteilung kann eine anfragende Person haben.",
+        "requesterOff": "Tickets dieses Typs haben einen Kunden, der über die öffentliche Seite schreibt. Nur ein Typ pro Abteilung kann eine anfragende Person haben.",
         "publicReplies": "Öffentliche Antworten",
-        "publicRepliesDescription": "Das Team kann der anfragenden Person aus dem Problem antworten",
+        "publicRepliesDescription": "Das Team kann der anfragenden Person aus dem Ticket antworten",
         "sla": "SLA",
         "slaDescription": "Rund um die Uhr gezählt, pausiert in Wartend-Status",
         "slaColumns": {
@@ -1125,9 +1125,9 @@
         "requiredLabel": "{field} zur Pflicht machen",
         "reorder": "{name} zum Umsortieren ziehen",
         "noFields": "Diese Abteilung hat noch keine Felder.",
-        "fieldsNote": "Ein Pflichtfeld gilt nur für neue Probleme; bestehende zeigen einen Hinweis „fehlt“.",
+        "fieldsNote": "Ein Pflichtfeld gilt nur für neue Tickets; bestehende zeigen einen Hinweis „fehlt“.",
         "archive": "Typ archivieren",
-        "archiveHint": "Archivierte Typen können nicht für neue Probleme verwendet werden; bestehende Probleme behalten sie",
+        "archiveHint": "Archivierte Typen können nicht für neue Tickets verwendet werden; bestehende Tickets behalten sie",
         "archiveLast": "Es braucht mindestens einen aktiven Typ.",
         "archiveRequester": "Die öffentliche Seite erstellt diesen Typ, daher kann er nicht archiviert werden.",
         "restore": "Typ wiederherstellen",
@@ -1139,7 +1139,7 @@
           "body": "Deine Änderungen an {name} sind noch nicht gespeichert.",
           "confirm": "Verwerfen"
         },
-        "loadError": "Die Problemtypen konnten nicht geladen werden. Versuch es noch einmal.",
+        "loadError": "Die Tickettypen konnten nicht geladen werden. Versuch es noch einmal.",
         "saveError": "Die Änderung konnte nicht gespeichert werden. Versuch es noch einmal.",
         "defaultNameNumbered": "Neuer Typ {number}"
       },
@@ -1152,7 +1152,7 @@
           "field": "Feld",
           "kind": "Art",
           "usedBy": "Verwendet von",
-          "issues": "Probleme mit Wert"
+          "issues": "Tickets mit Wert"
         },
         "nameLabel": "Name des Felds",
         "showOptions": "Optionen von {name} anzeigen",
@@ -1160,23 +1160,23 @@
         "noType": "Kein Typ",
         "noFields": "Noch keine benutzerdefinierten Felder.",
         "archive": "Archivieren",
-        "archiveHint": "Es verschwindet aus allen Typen; Probleme behalten ihren Wert, schreibgeschützt",
+        "archiveHint": "Es verschwindet aus allen Typen; Tickets behalten ihren Wert, schreibgeschützt",
         "delete": "Löschen",
         "restore": "Wiederherstellen",
         "deletableNote": "{name} wurde nie ausgefüllt und kann daher endgültig gelöscht werden.",
         "optionsTitle": "Optionen, in der Reihenfolge, in der man sie sieht",
         "optionName": "Name der Option",
         "reorderOption": "{name} zum Umsortieren ziehen",
-        "optionIssues": "{count, plural, one {# Problem} other {# Probleme}}",
-        "optionKeep": "{count, plural, one {# Problem behält sie} other {# Probleme behalten sie}}",
+        "optionIssues": "{count, plural, one {# Ticket} other {# Tickets}}",
+        "optionKeep": "{count, plural, one {# Ticket behält sie} other {# Tickets behalten sie}}",
         "archivedTag": "Archiviert",
         "addOption": "Option hinzufügen",
         "add": "Hinzufügen",
         "lastOption": "Ein Auswahlfeld braucht mindestens eine aktive Option.",
         "kindLocked": "Die Art lässt sich nicht ändern. Erstelle ein neues Feld und archiviere dieses.",
-        "renameNote": "Das Umbenennen eines Felds oder einer Option aktualisiert jedes Problem und seinen Verlauf.",
+        "renameNote": "Das Umbenennen eines Felds oder einer Option aktualisiert jedes Ticket und seinen Verlauf.",
         "archivedTitle": "Archivierte Felder · {count}",
-        "archivedRow": "<b>{name}</b> · {kind} · archiviert am {date} · {count, plural, one {# Problem behält seinen Wert} other {# Probleme behalten ihren Wert}}, schreibgeschützt",
+        "archivedRow": "<b>{name}</b> · {kind} · archiviert am {date} · {count, plural, one {# Ticket behält seinen Wert} other {# Tickets behalten ihren Wert}}, schreibgeschützt",
         "deleteModal": {
           "title": "„{name}“ löschen?",
           "body": "Es wurde nie ausgefüllt, daher geht kein Wert verloren. Es wird aus allen Typen entfernt.",
@@ -1227,7 +1227,7 @@
       "fields": {
         "title": "Formularfelder",
         "creates": "Erstellt ein <type></type>",
-        "noRequesterType": "Noch kein Issue-Typ hat eine Kundschaft: Aktiviere es für einen unter <link>Issue-Typen</link>.",
+        "noRequesterType": "Noch kein Ticket-Typ hat eine Kundschaft: Aktiviere es für einen unter <link>Ticket-Typen</link>.",
         "triageNote": "{count, plural, one {{fields} ist für das Team Pflicht, hier aber optional oder nicht abgefragt: Anfragen ohne dieses Feld landen in Needs triage.} other {{fields} sind für das Team Pflicht, hier aber optional oder nicht abgefragt: Anfragen ohne diese Felder landen in Needs triage.}}"
       },
       "routing": {
@@ -1262,19 +1262,19 @@
     },
     "issues": {
       "viewsLabel": "Gespeicherte Ansichten",
-      "allIssues": "Alle Probleme",
+      "allIssues": "Alle Tickets",
       "deleteView": "{name} löschen",
       "deleteViewTitle": "„{name}“ löschen?",
       "deleteViewConfirm": "Ansicht löschen",
       "deleteViewError": "Die Ansicht konnte nicht gelöscht werden. Versuch es noch einmal.",
-      "deleteViewShared": "Alle in {department} verlieren diese Ansicht. Die Issues bleiben, wie sie sind.",
-      "deleteViewPrivate": "Nur du hast diese Ansicht genutzt. Die Issues bleiben, wie sie sind.",
+      "deleteViewShared": "Alle in {department} verlieren diese Ansicht. Die Tickets bleiben, wie sie sind.",
+      "deleteViewPrivate": "Nur du hast diese Ansicht genutzt. Die Tickets bleiben, wie sie sind.",
       "boardLabel": "Board von {department}",
       "triage": {
-        "message": "<b>{count, plural, one {# Problem muss gesichtet werden.} other {# Probleme müssen gesichtet werden.}}</b> Über die öffentliche Seite ohne alle Pflichtfelder eingereicht; sie erscheinen erst auf dem Board, wenn sie vervollständigt sind.",
+        "message": "<b>{count, plural, one {# Ticket muss gesichtet werden.} other {# Tickets müssen gesichtet werden.}}</b> Über die öffentliche Seite ohne alle Pflichtfelder eingereicht; sie erscheinen erst auf dem Board, wenn sie vervollständigt sind.",
         "review": "Prüfen"
       },
-      "listLabel": "Probleme von {department}",
+      "listLabel": "Tickets von {department}",
       "bulk": {
         "changeStatus": "Status ändern",
         "assign": "Zuweisen",
@@ -1282,8 +1282,8 @@
         "moveToProject": "In Projekt verschieben",
         "addLabel": "Label hinzufügen"
       },
-      "loadError": "Die Probleme konnten nicht geladen werden. Versuch es noch einmal.",
-      "moveError": "Das Problem konnte nicht verschoben werden. Das Board ist wieder wie gespeichert."
+      "loadError": "Die Tickets konnten nicht geladen werden. Versuch es noch einmal.",
+      "moveError": "Das Ticket konnte nicht verschoben werden. Das Board ist wieder wie gespeichert."
     },
     "overview": {
       "stats": {
@@ -1318,8 +1318,8 @@
       "status": {
         "title": "Arbeit nach Status",
         "byType": "Nach Typ",
-        "noTypes": "Noch keine Issues.",
-        "viewAll": "Alle Issues ansehen"
+        "noTypes": "Noch keine Tickets.",
+        "viewAll": "Alle Tickets ansehen"
       },
       "sources": {
         "title": "Woher Anfragen kommen",
@@ -1331,7 +1331,7 @@
         },
         "inProjects": "In Projekten",
         "noProjects": "In keinem Projekt.",
-        "projectIssues": "{count, plural, =0 {0} one {# Issue} other {# Issues}}"
+        "projectIssues": "{count, plural, =0 {0} one {# Ticket} other {# Tickets}}"
       },
       "about": {
         "title": "Info",
@@ -1343,7 +1343,7 @@
         "membersSince": "{count, plural, one {# Person} other {# Personen}} · seit {date}",
         "since": "Seit {date}",
         "statuses": "Status",
-        "issueTypes": "Issue-Typen",
+        "issueTypes": "Ticket-Typen",
         "noTypes": "Noch keine",
         "adminsMore": "{names} <more>+{count}</more>"
       },
@@ -1351,7 +1351,7 @@
         "title": "Team-Auslastung",
         "open": "{count} offen",
         "late": "{count} verspätet",
-        "empty": "Keine offenen Issues zugewiesen."
+        "empty": "Keine offenen Tickets zugewiesen."
       },
       "projects": {
         "title": "Projekte",
@@ -1360,7 +1360,7 @@
       },
       "access": {
         "title": "Zugriff",
-        "body": "Mitglieder und Org-Admins sehen jedes Issue von {department}. Andere Abteilungen sehen nur, was du teilst."
+        "body": "Mitglieder und Org-Admins sehen jedes Ticket von {department}. Andere Abteilungen sehen nur, was du teilst."
       }
     }
   },
@@ -1488,7 +1488,7 @@
       }
     },
     "title": "Alvy",
-    "description": "Antworten aus deinen Issues, deinen Abteilungen und der Wissensdatenbank.",
+    "description": "Antworten aus deinen Tickets, deinen Abteilungen und der Wissensdatenbank.",
     "newChat": "Neuer Chat",
     "placeholder": "Stell eine Anschlussfrage…",
     "you": "Du:",
@@ -1505,8 +1505,8 @@
     "actionsLabel": "Vorgeschlagene Aktionen",
     "actions": {
       "types": {
-        "CREATE_ISSUE": "Neues Issue",
-        "UPDATE_ISSUE": "Issue-Änderung",
+        "CREATE_ISSUE": "Neues Ticket",
+        "UPDATE_ISSUE": "Ticket-Änderung",
         "CREATE_ARTICLE_DRAFT": "Artikelentwurf",
         "UPDATE_ARTICLE": "Artikeländerung",
         "SAVE_FILE_TO_KNOWLEDGE": "Zur Wissensdatenbank hinzufügen"
@@ -1539,7 +1539,7 @@
     "tools": {
       "search_knowledge": "Durchsuche die Wissensdatenbank…",
       "read_knowledge_item": "Lese die Wissensdatenbank…",
-      "get_issue": "Sehe mir das Issue an…",
+      "get_issue": "Sehe mir das Ticket an…",
       "get_department_options": "Prüfe die Abteilung…",
       "proposing": "Bereite einen Vorschlag vor…",
       "working": "Arbeite daran…"
@@ -1573,8 +1573,8 @@
     "peopleCount": "{count, plural, one {# Person} other {# Personen}}",
     "shares": "{department} · wird geteilt",
     "sharesNoDepartment": "wird geteilt",
-    "outsideNote": "{count, plural, one {{name} ist nicht in {department}: Beim Hinzufügen wird das Problem geteilt.} other {# Personen sind nicht in {department}: Beim Hinzufügen wird das Problem geteilt.}}",
-    "outsideDepartmentNote": "{count, plural, one {{name} ist eine andere Abteilung: Beim Hinzufügen wird das Problem geteilt.} other {# andere Abteilungen: Beim Hinzufügen wird das Problem geteilt.}}"
+    "outsideNote": "{count, plural, one {{name} ist nicht in {department}: Beim Hinzufügen wird das Ticket geteilt.} other {# Personen sind nicht in {department}: Beim Hinzufügen wird das Ticket geteilt.}}",
+    "outsideDepartmentNote": "{count, plural, one {{name} ist eine andere Abteilung: Beim Hinzufügen wird das Ticket geteilt.} other {# andere Abteilungen: Beim Hinzufügen wird das Ticket geteilt.}}"
   },
   "dialog": {
     "close": "Schließen",
@@ -1750,7 +1750,7 @@
   },
   "addProjectMembersModal": {
     "title": "Mitglieder hinzufügen",
-    "description": "Wähle Personen aus jeder Abteilung. Sie sehen die Issues dieses Projekts.",
+    "description": "Wähle Personen aus jeder Abteilung. Sie sehen die Tickets dieses Projekts.",
     "people": "Personen",
     "peoplePlaceholder": "Nach Name oder E-Mail suchen…",
     "peopleRequired": "Wähle mindestens eine Person oder eine Abteilung.",
@@ -1770,7 +1770,7 @@
       "meta": "nicht hier verwaltet",
       "orgAdmins": "Organisations-Admin",
       "departmentAdmins": "Abteilungs-Admin",
-      "note": "Sie sehen jedes Issue und können alles, was ein Admin kann, auch wenn du sie aus den Mitgliedern entfernst. Admins änderst du unter <link>Organisation</link>."
+      "note": "Sie sehen jedes Ticket und können alles, was ein Admin kann, auch wenn du sie aus den Mitgliedern entfernst. Admins änderst du unter <link>Organisation</link>."
     },
     "visible": {
       "title": "Wer es sieht",
@@ -1778,7 +1778,7 @@
       "ofTotal": "{visible} von {total}",
       "all": "alle {total}",
       "none": "niemand",
-      "note": "Um jemandem von außen ein Issue zu zeigen, teile dieses Issue. Die Person tritt dem Projekt nicht bei."
+      "note": "Um jemandem von außen ein Ticket zu zeigen, teile dieses Ticket. Die Person tritt dem Projekt nicht bei."
     }
   },
   "departmentMembersManager": {
@@ -1786,7 +1786,7 @@
     "adminCount": "{count, plural, one {# Admin} other {# Admins}}",
     "noAdmins": "Noch keine Admins.",
     "you": "{name} (du)",
-    "roles": "<b>Admins</b> verwalten die Einstellungen und Mitglieder der Abteilung. <b>Mitglieder</b> arbeiten an ihren Problemen.",
+    "roles": "<b>Admins</b> verwalten die Einstellungen und Mitglieder der Abteilung. <b>Mitglieder</b> arbeiten an ihren Tickets.",
     "lastAdmin": "Eine Abteilung braucht immer mindestens einen Admin: Der letzte kann nicht zum Mitglied gemacht oder entfernt werden."
   },
   "publicPagePreview": {
@@ -1850,7 +1850,7 @@
   "commandPalette": {
     "title": "Gehe zu",
     "hint": "↑ ↓ zum Auswählen · Enter zum Öffnen · Esc zum Schließen",
-    "placeholder": "Nach einem Problem, einer Ansicht oder einem Befehl suchen…",
+    "placeholder": "Nach einem Ticket, einer Ansicht oder einem Befehl suchen…",
     "results": "Ergebnisse",
     "empty": "Nichts gefunden für „{query}“."
   },
@@ -2166,7 +2166,7 @@
     "trigger": "Ansicht speichern",
     "title": "Ansicht speichern",
     "name": "Name",
-    "namePlaceholder": "z. B. Offene X200-Issues",
+    "namePlaceholder": "z. B. Offene X200-Tickets",
     "layout": "Layout",
     "filters": "Filter",
     "noFilters": "Keine Filter angewendet.",
@@ -2182,7 +2182,7 @@
     "saveError": "Die Ansicht konnte nicht gespeichert werden. Versuch es noch einmal."
   },
   "issueFilterFields": {
-    "allIssues": "Alle Issues",
+    "allIssues": "Alle Tickets",
     "departmentFields": "Felder von {department}",
     "assignee": "Zuständig",
     "type": "Typ",
@@ -2258,7 +2258,7 @@
     "hidden": "„{column}“ ist jetzt unter Layout."
   },
   "issueBoard": {
-    "emptyColumn": "Keine Probleme",
+    "emptyColumn": "Keine Tickets",
     "hideColumn": "{column} ausblenden"
   },
   "issueTable": {
@@ -2277,7 +2277,7 @@
     "selectAll": "Alle auswählen",
     "selectRow": "„{title}“ auswählen",
     "unassigned": "Nicht zugewiesen",
-    "empty": "Keine Probleme."
+    "empty": "Keine Tickets."
   },
   "bulkActionBar": {
     "label": "Sammelaktionen",
@@ -2313,8 +2313,8 @@
   "projectCard": {
     "lead": "Leitung: {department}",
     "leadUntil": "Leitung: {department} · bis {date}",
-    "empty": "Noch keine Probleme. Verschiebe welche hierher oder erstelle eines im Projekt.",
-    "issues": "{count, plural, one {# Problem} other {# Probleme}}",
+    "empty": "Noch keine Tickets. Verschiebe welche hierher oder erstelle eines im Projekt.",
+    "issues": "{count, plural, one {# Ticket} other {# Tickets}}",
     "health": {
       "atRisk": "Gefährdet",
       "onTrack": "Im Plan",
@@ -2349,33 +2349,33 @@
       },
       "MEMBER": {
         "name": "Mitglied",
-        "description": "erstellt und bearbeitet Issues"
+        "description": "erstellt und bearbeitet Tickets"
       }
     },
-    "visibility": "Issues in diesem Projekt sind für Abteilungs-Admins und Organisations-Admins sichtbar.",
-    "startsEmpty": "Startet leer · Issues verschieben oder im Projekt erstellen",
+    "visibility": "Tickets in diesem Projekt sind für Abteilungs-Admins und Organisations-Admins sichtbar.",
+    "startsEmpty": "Startet leer · Tickets verschieben oder im Projekt erstellen",
     "cancel": "Abbrechen",
     "create": "Projekt erstellen",
     "saveError": "Das Projekt konnte nicht erstellt werden. Versuch es noch einmal."
   },
   "newIssueModal": {
-    "title": "Neues Problem",
+    "title": "Neues Ticket",
     "typeStepDescription": "Schritt 1 von 2",
     "formStep": "{department} · Schritt 2 von 2",
     "continue": "Weiter",
     "back": "Zurück",
-    "create": "Problem erstellen",
+    "create": "Ticket erstellen",
     "createAnother": "Weiteres erstellen",
-    "created": "Problem erstellt: „{title}“",
+    "created": "Ticket erstellt: „{title}“",
     "open": "Öffnen",
     "missing": "{count, plural, one {# Pflichtfeld fehlt} other {# Pflichtfelder fehlen}}",
-    "noDepartments": "Tritt einer Abteilung bei, um Probleme zu erstellen",
-    "createError": "Das Problem konnte nicht erstellt werden. Versuch es noch einmal.",
+    "noDepartments": "Tritt einer Abteilung bei, um Tickets zu erstellen",
+    "createError": "Das Ticket konnte nicht erstellt werden. Versuch es noch einmal.",
     "typeStep": {
       "department": "Abteilung",
-      "departmentHint": "Das Problem gehört dauerhaft zu dieser Abteilung. Status, Felder und Typen kommen von ihr.",
+      "departmentHint": "Das Ticket gehört dauerhaft zu dieser Abteilung. Status, Felder und Typen kommen von ihr.",
       "type": "Typ",
-      "noTypes": "Diese Abteilung hat noch keine Problemtypen: Ihre Admins können sie in den Abteilungseinstellungen hinzufügen.",
+      "noTypes": "Diese Abteilung hat noch keine Tickettypen: Ihre Admins können sie in den Abteilungseinstellungen hinzufügen.",
       "tags": {
         "requester": "Anfragende Person",
         "publicReplies": "Öffentliche Antworten",
@@ -2385,7 +2385,7 @@
     },
     "form": {
       "fillFromSource": "Aus einem Anruf, einer E-Mail oder einer Datei ausfüllen",
-      "fillFromSourceHint": "Die KI entwirft die Felder, du prüfst sie. Die Datei wird die erste Quelle des Problems.",
+      "fillFromSourceHint": "Die KI entwirft die Felder, du prüfst sie. Die Datei wird die erste Quelle des Tickets.",
       "title": "Titel",
       "description": "Beschreibung",
       "requesterPlaceholder": "Für wen, z. B. der Name eines Kunden",
@@ -2397,8 +2397,8 @@
       "addAssignees": "Personen hinzufügen",
       "requiredError": "Pflichtfeld",
       "choose": "Wählen…",
-      "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Problemen schreibst, bleibt in Alveos.",
-      "possibleDuplicates": "Es gibt schon ähnliche Issues – schau sie dir an, bevor du ein neues erstellst."
+      "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Tickets schreibst, bleibt in Alveos.",
+      "possibleDuplicates": "Es gibt schon ähnliche Tickets – schau sie dir an, bevor du ein neues erstellst."
     }
   },
   "departmentCard": {
@@ -2434,10 +2434,10 @@
   "project": {
     "visibility": "Leitung: {department} · sichtbar für {count, plural, one {# Mitglied} other {# Mitglieder}}, {department}-Admins und Organisations-Admins",
     "tabsLabel": "Projektbereiche",
-    "openIssues": "Issues öffnen",
+    "openIssues": "Tickets öffnen",
     "tabs": {
       "overview": "Übersicht",
-      "issues": "Probleme",
+      "issues": "Tickets",
       "members": "Team",
       "settings": "Einstellungen"
     },
@@ -2449,7 +2449,7 @@
       "columns": {
         "department": "Abteilung",
         "role": "Rolle",
-        "issues": "Offene Issues",
+        "issues": "Offene Tickets",
         "late": "Verspätet"
       },
       "roles": {
@@ -2468,7 +2468,7 @@
       },
       "removeModal": {
         "title": "{name} aus {project} entfernen?",
-        "body": "Die Person bleibt in ihrer Abteilung und behält die ihr zugewiesenen Issues. Du kannst sie jederzeit wieder hinzufügen.",
+        "body": "Die Person bleibt in ihrer Abteilung und behält die ihr zugewiesenen Tickets. Du kannst sie jederzeit wieder hinzufügen.",
         "confirm": "Entfernen"
       },
       "noneLate": "Keine verspätet",
@@ -2482,17 +2482,17 @@
       "from": "Ab {date}",
       "range": "{start} – {end}",
       "statuses": "Status",
-      "issueTypes": "Issue-Typen",
+      "issueTypes": "Ticket-Typen",
       "noTypes": "Noch keine",
       "access": "Zugriff"
     },
     "progress": {
-      "title": "Issue-Fortschritt",
-      "empty": "Noch keine Probleme."
+      "title": "Ticket-Fortschritt",
+      "empty": "Noch keine Tickets."
     },
     "overdue": {
       "title": "Überfällig",
-      "summary": "{issues, plural, one {# Problem} other {# Probleme}}",
+      "summary": "{issues, plural, one {# Ticket} other {# Tickets}}",
       "empty": "Nichts überfällig.",
       "daysLate": "{count, plural, one {# Tag} other {# Tage}}",
       "seeMore": "+{count} weitere"
@@ -2519,13 +2519,13 @@
     },
     "issues": {
       "boardLabel": "Board von {project}",
-      "listLabel": "Probleme von {project}",
+      "listLabel": "Tickets von {project}",
       "groupLabel": "Gruppieren",
       "groups": {
         "kind": "Nach Art",
         "department": "Nach Abteilung"
       },
-      "singleDepartmentNote": "Alle Probleme sind aus {department}, daher nutzt das Board deren Status"
+      "singleDepartmentNote": "Alle Tickets sind aus {department}, daher nutzt das Board deren Status"
     },
     "settings": {
       "nav": {
@@ -2540,12 +2540,12 @@
         "subtitle": "Name, Beschreibung und Daten",
         "project": "Projekt",
         "name": "Name",
-        "nameDescription": "Erscheint in der Seitenleiste, bei Issues und in der Suche.",
+        "nameDescription": "Erscheint in der Seitenleiste, bei Tickets und in der Suche.",
         "nameRequired": "Gib einen Namen ein.",
         "description": "Beschreibung",
-        "descriptionHint": "Ein oder zwei Zeilen. Alveos nutzt sie, um passende Issues zu finden.",
+        "descriptionHint": "Ein oder zwei Zeilen. Alveos nutzt sie, um passende Tickets zu finden.",
         "dates": "Daten",
-        "datesDescription": "Das Enddatum ist optional. Überfällige Issues zählen dagegen.",
+        "datesDescription": "Das Enddatum ist optional. Überfällige Tickets zählen dagegen.",
         "start": "Startdatum",
         "end": "Enddatum",
         "startRequired": "Wähle ein Startdatum.",
@@ -2576,7 +2576,7 @@
         },
         "defaultRole": {
           "label": "Standardrolle für neue Mitglieder",
-          "description": "Admin verwaltet, wie ein Abteilungs-Admin · Member bearbeitet Issues.",
+          "description": "Admin verwaltet, wie ein Abteilungs-Admin · Member bearbeitet Tickets.",
           "options": {
             "ADMIN": "Admin",
             "MEMBER": "Member"
@@ -2587,10 +2587,10 @@
           "description": "Eine einmalige Kopie der heutigen Personen einer Abteilung. Wer später dazukommt, wird nicht hinzugefügt."
         },
         "sharing": {
-          "title": "Issues aus diesem Projekt teilen",
+          "title": "Tickets aus diesem Projekt teilen",
           "shareIssues": {
-            "label": "Ein einzelnes Issue außerhalb des Projekts teilen",
-            "description": "Die Person sieht nur dieses Issue. Sie wird kein Projektmitglied.",
+            "label": "Ein einzelnes Ticket außerhalb des Projekts teilen",
+            "description": "Die Person sieht nur dieses Ticket. Sie wird kein Projektmitglied.",
             "options": {
               "ADMINS": "Admin",
               "MEMBERS": "Member",
@@ -2598,9 +2598,9 @@
             }
           },
           "showProjectName": {
-            "label": "Projektnamen bei geteilten Issues anzeigen",
-            "on": "An: Sie sehen, zu welchem Projekt das Issue gehört.",
-            "off": "Aus: Sie sehen das Issue, ohne zu wissen, zu welchem Projekt es gehört."
+            "label": "Projektnamen bei geteilten Tickets anzeigen",
+            "on": "An: Sie sehen, zu welchem Projekt das Ticket gehört.",
+            "off": "Aus: Sie sehen das Ticket, ohne zu wissen, zu welchem Projekt es gehört."
           }
         }
       },
@@ -2618,11 +2618,11 @@
         "suggestions": {
           "title": "Alveos schlägt vor",
           "period": "aus den letzten 30 Tagen",
-          "draft": "<strong>{topic}</strong> · {count, plural, one {# geschlossenes Issue} other {# geschlossene Issues}} auf dieselbe Weise gelöst, noch kein Artikel",
+          "draft": "<strong>{topic}</strong> · {count, plural, one {# geschlossenes Ticket} other {# geschlossene Tickets}} auf dieselbe Weise gelöst, noch kein Artikel",
           "link": "<strong>{topic}</strong> · Artikel existiert in {department}, nicht verknüpft",
           "draftAction": "Artikel entwerfen",
           "linkAction": "Verknüpfen",
-          "draftError": "Der Artikel konnte nicht geschrieben werden: Das können nur Admins der Abteilung des Issues. Versuch es auf der Issue-Seite."
+          "draftError": "Der Artikel konnte nicht geschrieben werden: Das können nur Admins der Abteilung des Tickets. Versuch es auf der Ticket-Seite."
         }
       },
       "archive": {
@@ -2647,11 +2647,11 @@
         },
         "impact": {
           "title": "Was passiert, wenn du {project} archivierst",
-          "issues": "<strong>{count, plural, one {# Issue geht} other {# Issues gehen}}</strong> zurück in ihre Abteilung: {split}. Ihr Verlauf bleibt.",
+          "issues": "<strong>{count, plural, one {# Ticket geht} other {# Tickets gehen}}</strong> zurück in ihre Abteilung: {split}. Ihr Verlauf bleibt.",
           "departmentCount": "{count} {department}",
-          "open": "<strong>{count, plural, one {# offenes Issue bleibt} other {# offene Issues bleiben}}</strong> offen. Jede Abteilung sieht sie wieder auf ihrem eigenen Board.",
+          "open": "<strong>{count, plural, one {# offenes Ticket bleibt} other {# offene Tickets bleiben}}</strong> offen. Jede Abteilung sieht sie wieder auf ihrem eigenen Board.",
           "members": "Mitglieder verlieren den Projektzugriff.",
-          "membersOthers": "Mitglieder verlieren den Projektzugriff. Personen aus {departments} behalten die ihnen zugewiesenen Issues.",
+          "membersOthers": "Mitglieder verlieren den Projektzugriff. Personen aus {departments} behalten die ihnen zugewiesenen Tickets.",
           "restore": "Org-Admins können das Projekt {days} Tage lang wiederherstellen, samt Mitgliedern.",
           "cancel": "Abbrechen",
           "confirm": "{project} archivieren"
@@ -2678,16 +2678,16 @@
   },
   "deleteStatusModal": {
     "title": "„{name}“ löschen?",
-    "inUse": "{count, plural, one {<b># Problem</b> nutzt} other {<b># Probleme</b> nutzen}} diesen Status. Wähle, wohin {count, plural, one {es kommt} other {sie kommen}}; danach wird der Status vom Board entfernt.",
-    "empty": "Kein Problem nutzt diesen Status. Er wird vom Board entfernt.",
+    "inUse": "{count, plural, one {<b># Ticket</b> nutzt} other {<b># Tickets</b> nutzen}} diesen Status. Wähle, wohin {count, plural, one {es kommt} other {sie kommen}}; danach wird der Status vom Board entfernt.",
+    "empty": "Kein Ticket nutzt diesen Status. Er wird vom Board entfernt.",
     "moveTo": "Verschieben nach",
-    "slaResumes": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: Die SLA-Uhr läuft wieder.",
-    "slaPauses": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: Die SLA-Uhr pausiert.",
-    "closes": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: {count, plural, one {Es wird} other {Sie werden}} ohne KB-Vorschläge geschlossen.",
-    "reopens": "{count, plural, one {Das Problem wechselt} other {Die # Probleme wechseln}} von <b>{from}</b> zu <b>{to}</b>: {count, plural, one {Es wird} other {Sie werden}} wieder geöffnet.",
+    "slaResumes": "{count, plural, one {Das Ticket wechselt} other {Die # Tickets wechseln}} von <b>{from}</b> zu <b>{to}</b>: Die SLA-Uhr läuft wieder.",
+    "slaPauses": "{count, plural, one {Das Ticket wechselt} other {Die # Tickets wechseln}} von <b>{from}</b> zu <b>{to}</b>: Die SLA-Uhr pausiert.",
+    "closes": "{count, plural, one {Das Ticket wechselt} other {Die # Tickets wechseln}} von <b>{from}</b> zu <b>{to}</b>: {count, plural, one {Es wird} other {Sie werden}} ohne KB-Vorschläge geschlossen.",
+    "reopens": "{count, plural, one {Das Ticket wechselt} other {Die # Tickets wechseln}} von <b>{from}</b> zu <b>{to}</b>: {count, plural, one {Es wird} other {Sie werden}} wieder geöffnet.",
     "closeHint": "Mit {status} {count, plural, one {würde es} other {würden sie}} stattdessen geschlossen, ohne KB-Vorschläge.",
-    "activity": "Die Verschiebung wird in der Aktivität jedes Problems festgehalten. Gespeicherte Ansichten, die diese Spalte ausgeblendet haben, verlieren sie einfach.",
-    "confirmMove": "{count, plural, one {# Problem verschieben und löschen} other {# Probleme verschieben und löschen}}",
+    "activity": "Die Verschiebung wird in der Aktivität jedes Tickets festgehalten. Gespeicherte Ansichten, die diese Spalte ausgeblendet haben, verlieren sie einfach.",
+    "confirmMove": "{count, plural, one {# Ticket verschieben und löschen} other {# Tickets verschieben und löschen}}",
     "confirmDelete": "Löschen"
   },
   "mentionMenu": {
@@ -2700,9 +2700,9 @@
     "downloadError": "Die Datei konnte nicht heruntergeladen werden. Versuch es noch einmal."
   },
   "issueDetail": {
-    "editError": "Die Änderung konnte nicht gespeichert werden. Das Problem zeigt wieder den gespeicherten Stand.",
+    "editError": "Die Änderung konnte nicht gespeichert werden. Das Ticket zeigt wieder den gespeicherten Stand.",
     "visibility": {
-      "banner": "<b>{count, plural, one {# Person} other {# Personen}} außerhalb von {department}</b> {count, plural, one {kann} other {können}} dieses Problem sehen: {who}. Sie können interne Notizen lesen.",
+      "banner": "<b>{count, plural, one {# Person} other {# Personen}} außerhalb von {department}</b> {count, plural, one {kann} other {können}} dieses Ticket sehen: {who}. Sie können interne Notizen lesen.",
       "projectMembers": "{count, plural, one {# Mitglied} other {# Mitglieder}} von {project}",
       "sharedWith": "{count, plural, one {# Person, mit der es geteilt wurde} other {# Personen, mit denen es geteilt wurde}} ({names})",
       "manageAccess": "Zugriff verwalten",
@@ -2780,13 +2780,13 @@
       "log": {
         "field": "{name} auf {value}",
         "fieldsSet": "{actor} hat {fields} gesetzt",
-        "shared": "{actor} hat dieses Problem mit {person} ({department}) geteilt",
+        "shared": "{actor} hat dieses Ticket mit {person} ({department}) geteilt",
         "sharedWith": "{actor} hat dieses Ticket mit {person} geteilt",
         "unshared": "{actor} hat die Freigabe dieses Tickets für {person} beendet",
         "departmentChanged": "{actor} hat dieses Ticket von {from} nach {to} verschoben",
-        "movedIntoProject": "{actor} hat dieses Problem nach {project} verschoben",
+        "movedIntoProject": "{actor} hat dieses Ticket nach {project} verschoben",
         "statusChanged": "{actor} hat den Status auf {status} geändert",
-        "assigneeChanged": "{actor} hat dieses Problem {assignee} zugewiesen",
+        "assigneeChanged": "{actor} hat dieses Ticket {assignee} zugewiesen",
         "priorityChanged": "{actor} hat die Priorität auf {priority} gesetzt",
         "checklistItemAdded": "{actor} hat den Checklistenpunkt „{text}“ hinzugefügt",
         "otherIssueUpdated": "{actor} hat {issue} ({department}) eine Notiz hinzugefügt",
@@ -2807,7 +2807,7 @@
           "reminderOn": "Erinnerung an",
           "reminderOff": "Erinnerung aus"
         },
-        "movedOutOfProject": "{actor} hat dieses Issue aus {project} entfernt"
+        "movedOutOfProject": "{actor} hat dieses Ticket aus {project} entfernt"
       },
       "fromSource": "<from>aus <i>{source}</i></from>",
       "fromSourceAt": "<from>aus <i>{source}</i>, {time}</from>"
@@ -2894,7 +2894,7 @@
       "prompt": "Gelöst? Mach einen Artikel daraus, damit es nächstes Mal schneller geht.",
       "error": "Der Artikel konnte nicht geschrieben werden. Versuch es noch einmal."
     },
-    "similarIssues": "Ähnliche Issues"
+    "similarIssues": "Ähnliche Tickets"
   },
   "sourceReview": {
     "title": "Änderungen aus „{source}“ prüfen",
@@ -2920,8 +2920,8 @@
         "status": "Status",
         "assignee": "Zuständig",
         "priority": "Priorität",
-        "otherIssue": "Anderes Problem · Update",
-        "newIssue": "Neues Problem"
+        "otherIssue": "Anderes Ticket · Update",
+        "newIssue": "Neues Ticket"
       },
       "states": {
         "editing": "wird bearbeitet",
@@ -2959,7 +2959,7 @@
     "appliedLabel": "Angewendete Änderungen",
     "applied": "{count, plural, one {# angewendete Änderung} other {# angewendete Änderungen}}",
     "noneApplied": "Keine Änderungen angewendet: Alle vorgeschlagenen Änderungen wurden abgelehnt.",
-    "applyFailed": "Nichts wurde übernommen: das Issue hat eine Änderung abgelehnt, oder jemand hat diese Quelle bereits übernommen.",
+    "applyFailed": "Nichts wurde übernommen: das Ticket hat eine Änderung abgelehnt, oder jemand hat diese Quelle bereits übernommen.",
     "highlights": "Wichtige Zitate",
     "playbackFailed": "Dieser Browser kann die Datei nicht abspielen.",
     "placeholderTranscript": "Beispieltranskript: die echte Transkription ist noch nicht verfügbar, daher wurde diese Aufnahme nicht geprüft.",
@@ -2967,12 +2967,12 @@
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "Board von {department}",
-    "laneCount": "{count, plural, one {# Problem} other {# Probleme}}",
+    "laneCount": "{count, plural, one {# Ticket} other {# Tickets}}",
     "lead": "Leitung"
   },
   "inboxList": {
     "mentioned": "<b>{actor}</b> hat dich erwähnt",
-    "shared": "<b>{actor}</b> hat ein Problem mit dir geteilt",
+    "shared": "<b>{actor}</b> hat ein Ticket mit dir geteilt",
     "unread": "Ungelesen",
     "empty": "Hier ist noch nichts."
   },

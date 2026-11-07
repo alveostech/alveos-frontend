@@ -84,12 +84,12 @@
     }
   },
   "issues": {
-    "title": "Issues",
-    "searchPlaceholder": "Search issues",
-    "tabsLabel": "Issue views",
+    "title": "Tickets",
+    "searchPlaceholder": "Search tickets",
+    "tabsLabel": "Ticket views",
     "tabs": {
       "myWork": "My work",
-      "all": "All issues",
+      "all": "All tickets",
       "triage": "Needs triage",
       "mentions": "Mentions and shared"
     },
@@ -101,15 +101,15 @@
       "empty": "Nothing assigned to you.",
       "emptyState": {
         "title": "Nothing assigned to you",
-        "description": "My work shows issues assigned to you and your open checklist items. When someone assigns you something, it appears here, grouped by due date.",
+        "description": "My work shows tickets assigned to you and your open checklist items. When someone assigns you something, it appears here, grouped by due date.",
         "triageInDepartment": "{count, plural, one {# request in {department} is waiting for triage.} other {# requests in {department} are waiting for triage.}}",
         "triageInDepartments": "{count, plural, one {# request is waiting for triage in your departments.} other {# requests are waiting for triage in your departments.}}",
         "triageAbout": "Customer requests with required fields missing wait here.",
-        "browseTitle": "Browse all issues",
+        "browseTitle": "Browse all tickets",
         "browseDescription": "Looking for something to pick up? See what's open in your organization.",
-        "browseAction": "Open all issues",
+        "browseAction": "Open all tickets",
         "openTriage": "Open triage",
-        "createTitle": "Create an issue",
+        "createTitle": "Create a ticket",
         "createDescription": "Something to track? Start it here."
       },
       "due": "Due {relative}",
@@ -121,13 +121,13 @@
       }
     },
     "all": {
-      "boardLabel": "All issues board",
-      "listLabel": "All issues",
-      "loadError": "Couldn’t load the issues. Try again."
+      "boardLabel": "All tickets board",
+      "listLabel": "All tickets",
+      "loadError": "Couldn’t load the tickets. Try again."
     },
     "triage": {
       "label": "Needs triage",
-      "loadError": "Couldn’t load the issues waiting for triage. Try again.",
+      "loadError": "Couldn’t load the tickets waiting for triage. Try again.",
       "explanation": "Customer requests submitted from the public page with required fields missing. They stay off the board until the missing fields are filled in.",
       "empty": "Nothing needs triage.",
       "allDepartments": "All departments",
@@ -142,7 +142,7 @@
         "mentions": "Mentions",
         "shared": "Shared with me"
       },
-      "pickOne": "Pick a mention or a shared issue to see it here."
+      "pickOne": "Pick a mention or a shared ticket to see it here."
     },
     "deleteView": "Delete view {name}"
   },
@@ -604,7 +604,7 @@
         "departments": "Departments",
         "projects": "Projects",
         "people": "People",
-        "closedLastMonth": "Issues closed last month",
+        "closedLastMonth": "Tickets closed last month",
         "vsMonthBefore": "{change} vs the month before"
       },
       "departments": {
@@ -617,13 +617,13 @@
         "name": "Project",
         "all": "All projects"
       },
-      "footnote": "Most efficient = shortest average time to close. Most issues = most open issues right now.",
+      "footnote": "Most efficient = shortest average time to close. Most tickets = most open tickets right now.",
       "monthly": {
-        "title": "Issues created and closed per month",
+        "title": "Tickets created and closed per month",
         "created": "Created",
         "closed": "Closed",
-        "chartLabel": "Issues created and closed each month this year, up to the current month",
-        "trend": "{count, plural, =0 {Closing keeps up with incoming issues.} one {More issues came in than went out last month.} other {More issues come in than go out for # months in a row.}}"
+        "chartLabel": "Tickets created and closed each month this year, up to the current month",
+        "trend": "{count, plural, =0 {Closing keeps up with incoming tickets.} one {More tickets came in than went out last month.} other {More tickets come in than go out for # months in a row.}}"
       }
     },
     "contextLink": {
@@ -652,13 +652,13 @@
             "sunday": "Sunday",
             "saturday": "Saturday"
           },
-          "note": "People can pick their own language. AI summaries and handover notes use the language of the issue."
+          "note": "People can pick their own language. AI summaries and handover notes use the language of the ticket."
         },
         "danger": {
           "title": "Danger zone",
           "export": {
             "label": "Export all data",
-            "description": "Issues, comments, sources, knowledge and the audit log as JSON and CSV. We email the owner a link.",
+            "description": "Tickets, comments, sources, knowledge and the audit log as JSON and CSV. We email the owner a link.",
             "action": "Request export"
           },
           "delete": {
@@ -700,7 +700,7 @@
           },
           "defaultRole": {
             "label": "Default role for new members",
-            "description": "Lead manages members · Member edits issues · Viewer reads and comments.",
+            "description": "Lead manages members · Member edits tickets · Viewer reads and comments.",
             "options": {
               "lead": "Lead",
               "member": "Member",
@@ -721,7 +721,7 @@
           "meta": "One department per person",
           "departmentChange": {
             "label": "When someone changes department",
-            "description": "They stop seeing the old department's issues.",
+            "description": "They stop seeing the old department's tickets.",
             "options": {
               "keepNotify": "Keep them in projects, tell the Leads",
               "remove": "Remove them from projects"
@@ -729,17 +729,17 @@
           },
           "deactivation": {
             "label": "When someone is deactivated",
-            "description": "Their issues keep their history. Archive, never delete.",
+            "description": "Their tickets keep their history. Archive, never delete.",
             "options": {
-              "reassign": "Reassign open issues to the department admin",
-              "unassigned": "Leave open issues unassigned"
+              "reassign": "Reassign open tickets to the department admin",
+              "unassigned": "Leave open tickets unassigned"
             }
           },
           "noDepartment": {
             "label": "People without a department",
             "description": "Invited people before an admin places them.",
             "options": {
-              "sharedOnly": "See only issues shared with them",
+              "sharedOnly": "See only tickets shared with them",
               "nothing": "See nothing"
             }
           }
@@ -748,10 +748,10 @@
           "title": "Sharing",
           "meta": "No approvals",
           "scope": {
-            "label": "Share an issue outside its department",
-            "description": "The person sees that issue only, not the department or project.",
+            "label": "Share a ticket outside its department",
+            "description": "The person sees that ticket only, not the department or project.",
             "options": {
-              "anyone": "Anyone who can see the issue",
+              "anyone": "Anyone who can see the ticket",
               "departmentAdmins": "Department admins only",
               "nobody": "Nobody"
             }
@@ -781,7 +781,7 @@
         "departments": "Departments",
         "organizationRole": "Org role",
         "projects": "Projects",
-        "openIssues": "Open issues"
+        "openIssues": "Open tickets"
       },
       "allDepartments": "All (organization admin)",
       "noDepartments": "No department",
@@ -838,7 +838,7 @@
         },
         "member": {
           "title": "Member",
-          "description": "Works on issues in their departments and the projects they belong to.",
+          "description": "Works on tickets in their departments and the projects they belong to.",
           "link": "See in People"
         }
       },
@@ -864,24 +864,24 @@
         }
       },
       "areas": {
-        "issues": "Issues",
+        "issues": "Tickets",
         "projects": "Projects",
         "knowledge": "Knowledge",
         "configuration": "Department configuration",
         "organization": "Organisation"
       },
       "permissions": {
-        "workOnIssues": "See and work on issues",
-        "seeProjectIssues": "See project issues",
-        "shareIssues": "Share an issue with anyone in the organisation",
-        "closeIssues": "Close or unshare an issue",
-        "deleteIssues": "Delete an issue",
+        "workOnIssues": "See and work on tickets",
+        "seeProjectIssues": "See project tickets",
+        "shareIssues": "Share a ticket with anyone in the organisation",
+        "closeIssues": "Close or unshare a ticket",
+        "deleteIssues": "Delete a ticket",
         "acceptAiProposals": "Accept AI proposals from a source",
         "createProjects": "Create a project",
         "manageProjectMembers": "Add or remove project members",
         "writeDrafts": "Write drafts",
         "publishArticles": "Publish an article or make it public",
-        "configureDepartments": "Statuses, issue types, fields, public page",
+        "configureDepartments": "Statuses, ticket types, fields, public page",
         "sharedViews": "Shared saved views",
         "addDepartmentMembers": "Add people to a department",
         "manageDepartments": "Create or archive departments",
@@ -952,7 +952,7 @@
       },
       "deleteModal": {
         "title": "Delete {name}?",
-        "body": "Its issues go back to their departments, and its members lose access to it. This can't be undone.",
+        "body": "Its tickets go back to their departments, and its members lose access to it. This can't be undone.",
         "confirm": "Delete"
       }
     }
@@ -962,7 +962,7 @@
     "you": "You",
     "columns": {
       "role": "Department role",
-      "openIssues": "Open issues"
+      "openIssues": "Open tickets"
     },
     "toolbar": {
       "searchPlaceholder": "Search members…"
@@ -982,10 +982,10 @@
     "actionError": "Something went wrong. Try again.",
     "tabsLabel": "Department sections",
     "adminBadge": "Admin",
-    "openIssues": "Open issues",
+    "openIssues": "Open tickets",
     "tabs": {
       "overview": "Overview",
-      "issues": "Issues",
+      "issues": "Tickets",
       "members": "Team",
       "knowledge": "Knowledge",
       "publicPage": "Public page",
@@ -998,7 +998,7 @@
         "knowledge": "Knowledge",
         "members": "Members",
         "statuses": "Statuses",
-        "issueTypes": "Issue types",
+        "issueTypes": "Ticket types",
         "customFields": "Custom fields",
         "publicPage": "Public page",
         "note": "Only {department} admins and organisation admins see these settings."
@@ -1024,30 +1024,30 @@
       },
       "closing": {
         "title": "Closing",
-        "autoClose": "Close issues automatically",
-        "rule": "Close issues automatically after <days></days> days in a Done status without a reply",
+        "autoClose": "Close tickets automatically",
+        "rule": "Close tickets automatically after <days></days> days in a Done status without a reply",
         "days": "Days without a reply",
         "daysInvalid": "Enter a whole number of days between 1 and {max}.",
-        "reopenHint": "A customer reply before then reopens the issue in its previous Open status."
+        "reopenHint": "A customer reply before then reopens the ticket in its previous Open status."
       },
       "issues": {
-        "title": "Issues",
+        "title": "Tickets",
         "idPrefix": {
-          "label": "Issue ID prefix",
-          "description": "Every issue gets a number: {example}. Changing it keeps old links working.",
+          "label": "Ticket ID prefix",
+          "description": "Every ticket gets a number: {example}. Changing it keeps old links working.",
           "invalid": "Use 2 to 10 letters or digits, starting with a letter.",
           "taken": "Another department already uses this prefix."
         }
       },
       "setup": {
-        "title": "Issue setup",
+        "title": "Ticket setup",
         "statuses": "Statuses",
         "kindCount": {
           "OPEN": "{count} Open",
           "WAITING": "{count} Waiting",
           "DONE": "{count} Done"
         },
-        "issueTypes": "Issue types",
+        "issueTypes": "Ticket types",
         "sla": "{count, plural, =0 {No SLA yet} one {SLA on # type} other {SLA on # types}}",
         "customFields": "Custom fields",
         "noFields": "No custom fields yet",
@@ -1064,12 +1064,12 @@
       },
       "statuses": {
         "title": "Statuses",
-        "description": "One list for every {department} issue, in board order. Issues can move between any statuses. The kind tells Alveos what a status means.",
+        "description": "One list for every {department} ticket, in board order. Tickets can move between any statuses. The kind tells Alveos what a status means.",
         "addStatus": "Add status",
         "columns": {
           "name": "Name",
           "kind": "Kind",
-          "issues": "Issues"
+          "issues": "Tickets"
         },
         "nameLabel": "Status name",
         "reorder": "Drag to reorder {name}",
@@ -1081,9 +1081,9 @@
         "legend": {
           "OPEN": "<b>Open</b> · counted as open work in My work, the overview and the AI",
           "WAITING": "<b>Waiting</b> · pauses the SLA clock",
-          "DONE": "<b>Done</b> · closes the issue: stops reminders and SLA, proposes a KB article"
+          "DONE": "<b>Done</b> · closes the ticket: stops reminders and SLA, proposes a KB article"
         },
-        "rules": "Renaming is always safe. A status's kind can change only while no issue uses it. At least one Open and one Done status are needed.",
+        "rules": "Renaming is always safe. A status's kind can change only while no ticket uses it. At least one Open and one Done status are needed.",
         "loadError": "Couldn’t load the statuses. Try again.",
         "saveError": "Couldn’t save the change. The statuses are back to what’s saved."
       },
@@ -1092,16 +1092,16 @@
         "defaultName": "New type",
         "archivedNone": "Archived types: none",
         "archived": "Archived types:",
-        "archivedNotice": "This type is archived: it can't be used for new issues. Existing issues keep it.",
+        "archivedNotice": "This type is archived: it can't be used for new tickets. Existing tickets keep it.",
         "name": "Name",
         "nameRequired": "Enter a name.",
         "behaviour": "Behaviour",
         "requester": "Requester",
         "requesterOwn": "This is {department}'s customer type: the public page creates it. Only one type per department can have a requester.",
         "requesterTaken": "{type} already has the requester. Only one type per department can have one.",
-        "requesterOff": "Issues of this type have a customer who writes in from the public page. Only one type per department can have a requester.",
+        "requesterOff": "Tickets of this type have a customer who writes in from the public page. Only one type per department can have a requester.",
         "publicReplies": "Public replies",
-        "publicRepliesDescription": "Staff can reply to the requester from the issue",
+        "publicRepliesDescription": "Staff can reply to the requester from the ticket",
         "sla": "SLA",
         "slaDescription": "Counted 24/7, paused in Waiting statuses",
         "slaColumns": {
@@ -1125,9 +1125,9 @@
         "requiredLabel": "Make {field} required",
         "reorder": "Drag to reorder {name}",
         "noFields": "This department has no fields yet.",
-        "fieldsNote": "Making a field required applies to new issues only; existing ones show a “missing” hint.",
+        "fieldsNote": "Making a field required applies to new tickets only; existing ones show a “missing” hint.",
         "archive": "Archive type",
-        "archiveHint": "Archived types can't be used for new issues; existing issues keep them",
+        "archiveHint": "Archived types can't be used for new tickets; existing tickets keep them",
         "archiveLast": "At least one active type is needed.",
         "archiveRequester": "The public page creates this type, so it can't be archived.",
         "restore": "Restore type",
@@ -1139,7 +1139,7 @@
           "body": "Your changes to {name} aren't saved yet.",
           "confirm": "Discard"
         },
-        "loadError": "Couldn’t load the issue types. Try again.",
+        "loadError": "Couldn’t load the ticket types. Try again.",
         "saveError": "Couldn’t save the change. Try again.",
         "defaultNameNumbered": "New type {number}"
       },
@@ -1152,7 +1152,7 @@
           "field": "Field",
           "kind": "Kind",
           "usedBy": "Used by",
-          "issues": "Issues with a value"
+          "issues": "Tickets with a value"
         },
         "nameLabel": "Field name",
         "showOptions": "Show the options of {name}",
@@ -1160,23 +1160,23 @@
         "noType": "No type",
         "noFields": "No custom fields yet.",
         "archive": "Archive",
-        "archiveHint": "It leaves every type; issues keep their value, read-only",
+        "archiveHint": "It leaves every type; tickets keep their value, read-only",
         "delete": "Delete",
         "restore": "Restore",
         "deletableNote": "{name} was never filled in, so it can be deleted for good.",
         "optionsTitle": "Options, in the order people see them",
         "optionName": "Option name",
         "reorderOption": "Drag to reorder {name}",
-        "optionIssues": "{count, plural, one {# issue} other {# issues}}",
-        "optionKeep": "{count, plural, one {# issue keeps it} other {# issues keep it}}",
+        "optionIssues": "{count, plural, one {# ticket} other {# tickets}}",
+        "optionKeep": "{count, plural, one {# ticket keeps it} other {# tickets keep it}}",
         "archivedTag": "Archived",
         "addOption": "Add option",
         "add": "Add",
         "lastOption": "A select field needs at least one active option.",
         "kindLocked": "Kind can't change. Create a new field and archive this one instead.",
-        "renameNote": "Renaming a field or an option updates every issue and its history.",
+        "renameNote": "Renaming a field or an option updates every ticket and its history.",
         "archivedTitle": "Archived fields · {count}",
-        "archivedRow": "<b>{name}</b> · {kind} · archived {date} · {count, plural, one {# issue keeps its value} other {# issues keep their value}}, read-only",
+        "archivedRow": "<b>{name}</b> · {kind} · archived {date} · {count, plural, one {# ticket keeps its value} other {# tickets keep their value}}, read-only",
         "deleteModal": {
           "title": "Delete “{name}”?",
           "body": "It was never filled in, so no value is lost. It's removed from every type.",
@@ -1227,7 +1227,7 @@
       "fields": {
         "title": "Form fields",
         "creates": "Creates a <type></type>",
-        "noRequesterType": "No issue type has a customer yet: turn it on for one in <link>Issue types</link>.",
+        "noRequesterType": "No ticket type has a customer yet: turn it on for one in <link>Ticket types</link>.",
         "triageNote": "{count, plural, one {{fields} is required for staff but optional or not asked here: requests without it go to Needs triage.} other {{fields} are required for staff but optional or not asked here: requests without them go to Needs triage.}}"
       },
       "routing": {
@@ -1262,19 +1262,19 @@
     },
     "issues": {
       "viewsLabel": "Saved views",
-      "allIssues": "All issues",
+      "allIssues": "All tickets",
       "deleteView": "Delete {name}",
       "deleteViewTitle": "Delete “{name}”?",
       "deleteViewConfirm": "Delete view",
       "deleteViewError": "The view couldn't be deleted. Try again.",
-      "deleteViewShared": "Everyone in {department} loses this view. The issues stay as they are.",
-      "deleteViewPrivate": "Only you used this view. The issues stay as they are.",
+      "deleteViewShared": "Everyone in {department} loses this view. The tickets stay as they are.",
+      "deleteViewPrivate": "Only you used this view. The tickets stay as they are.",
       "boardLabel": "{department} board",
       "triage": {
-        "message": "<b>{count, plural, one {# issue needs triage.} other {# issues need triage.}}</b> Submitted from the public page with required fields missing; they stay off the board until completed.",
+        "message": "<b>{count, plural, one {# ticket needs triage.} other {# tickets need triage.}}</b> Submitted from the public page with required fields missing; they stay off the board until completed.",
         "review": "Review"
       },
-      "listLabel": "{department} issues",
+      "listLabel": "{department} tickets",
       "bulk": {
         "changeStatus": "Change status",
         "assign": "Assign",
@@ -1282,8 +1282,8 @@
         "moveToProject": "Move to project",
         "addLabel": "Add label"
       },
-      "loadError": "Couldn’t load the issues. Try again.",
-      "moveError": "Couldn’t move the issue. The board is back to what’s saved."
+      "loadError": "Couldn’t load the tickets. Try again.",
+      "moveError": "Couldn’t move the ticket. The board is back to what’s saved."
     },
     "overview": {
       "stats": {
@@ -1318,8 +1318,8 @@
       "status": {
         "title": "Work by status",
         "byType": "By type",
-        "noTypes": "No issues yet.",
-        "viewAll": "View all issues"
+        "noTypes": "No tickets yet.",
+        "viewAll": "View all tickets"
       },
       "sources": {
         "title": "Where requests come from",
@@ -1331,7 +1331,7 @@
         },
         "inProjects": "In projects",
         "noProjects": "Not in any project.",
-        "projectIssues": "{count, plural, =0 {0} one {# issue} other {# issues}}"
+        "projectIssues": "{count, plural, =0 {0} one {# ticket} other {# tickets}}"
       },
       "about": {
         "title": "About",
@@ -1343,7 +1343,7 @@
         "membersSince": "{count, plural, one {# person} other {# people}} · since {date}",
         "since": "Since {date}",
         "statuses": "Statuses",
-        "issueTypes": "Issue types",
+        "issueTypes": "Ticket types",
         "noTypes": "None yet",
         "adminsMore": "{names} <more>+{count}</more>"
       },
@@ -1351,7 +1351,7 @@
         "title": "Team load",
         "open": "{count} open",
         "late": "{count} late",
-        "empty": "No open issues assigned."
+        "empty": "No open tickets assigned."
       },
       "projects": {
         "title": "Projects",
@@ -1360,7 +1360,7 @@
       },
       "access": {
         "title": "Access",
-        "body": "Members and org admins see every {department} issue. Other departments only see what you share."
+        "body": "Members and org admins see every {department} ticket. Other departments only see what you share."
       }
     }
   },
@@ -1488,7 +1488,7 @@
       }
     },
     "title": "Alvy",
-    "description": "Answers from your issues, your departments and the knowledge base.",
+    "description": "Answers from your tickets, your departments and the knowledge base.",
     "newChat": "New chat",
     "placeholder": "Ask a follow-up…",
     "you": "You:",
@@ -1505,8 +1505,8 @@
     "actionsLabel": "Proposed actions",
     "actions": {
       "types": {
-        "CREATE_ISSUE": "New issue",
-        "UPDATE_ISSUE": "Issue update",
+        "CREATE_ISSUE": "New ticket",
+        "UPDATE_ISSUE": "Ticket update",
         "CREATE_ARTICLE_DRAFT": "Article draft",
         "UPDATE_ARTICLE": "Article update",
         "SAVE_FILE_TO_KNOWLEDGE": "Add to the knowledge base"
@@ -1539,7 +1539,7 @@
     "tools": {
       "search_knowledge": "Searching the knowledge base…",
       "read_knowledge_item": "Reading the knowledge base…",
-      "get_issue": "Looking at the issue…",
+      "get_issue": "Looking at the ticket…",
       "get_department_options": "Checking the department…",
       "proposing": "Preparing a proposal…",
       "working": "Working…"
@@ -1573,8 +1573,8 @@
     "peopleCount": "{count, plural, one {# person} other {# people}}",
     "shares": "{department} · shares",
     "sharesNoDepartment": "shares",
-    "outsideNote": "{count, plural, one {{name} is outside {department}: adding them shares the issue.} other {# people are outside {department}: adding them shares the issue.}}",
-    "outsideDepartmentNote": "{count, plural, one {{name} is another department: adding it shares the issue.} other {# other departments: adding them shares the issue.}}"
+    "outsideNote": "{count, plural, one {{name} is outside {department}: adding them shares the ticket.} other {# people are outside {department}: adding them shares the ticket.}}",
+    "outsideDepartmentNote": "{count, plural, one {{name} is another department: adding it shares the ticket.} other {# other departments: adding them shares the ticket.}}"
   },
   "dialog": {
     "close": "Close",
@@ -1591,11 +1591,11 @@
     "sees": {
       "title": "What {name} sees",
       "admin": "<b>Everything</b> · organization admin",
-      "department": "<b>{name}</b> issues · their department",
+      "department": "<b>{name}</b> tickets · their department",
       "openIssues": "{open} of {total} open",
-      "issues": "{count, plural, one {# issue} other {# issues}}",
+      "issues": "{count, plural, one {# ticket} other {# tickets}}",
       "project": "<b>{name}</b> · {role}",
-      "shared": "<b>{count, plural, one {# issue} other {# issues}}</b> shared with them from {department}",
+      "shared": "<b>{count, plural, one {# ticket} other {# tickets}}</b> shared with them from {department}",
       "notMember": "<b>{names}</b> · not a member"
     },
     "organizationRole": "Organization role",
@@ -1665,7 +1665,7 @@
     "title": "Remove {name} from {organization}?",
     "body": "{name} can no longer sign in, and MCP clients connected by {name} stop working. Comments, accepted AI changes and audit entries stay, with the name kept.",
     "moveTo": "Move open work to",
-    "issues": "{count, plural, one {# open issue in {department}} other {# open issues in {department}}}",
+    "issues": "{count, plural, one {# open ticket in {department}} other {# open tickets in {department}}}",
     "pastSla": "{count, plural, one {# past its SLA} other {# past their SLA}}",
     "procedures": "{count, plural, one {# procedure owned} other {# procedures owned}}",
     "sources": "{count, plural, one {# source waiting for review} other {# sources waiting for review}}",
@@ -1711,7 +1711,7 @@
       "title": "What will be created",
       "hint": "preview · all editable later",
       "statuses": "Statuses",
-      "types": "Issue types",
+      "types": "Ticket types",
       "fields": "Custom fields",
       "noFields": "None",
       "alsoSet": "Also set",
@@ -1750,7 +1750,7 @@
   },
   "addProjectMembersModal": {
     "title": "Add members",
-    "description": "Pick people from any department. They'll see this project's issues.",
+    "description": "Pick people from any department. They'll see this project's tickets.",
     "people": "People",
     "peoplePlaceholder": "Search by name or email…",
     "peopleRequired": "Pick at least one person or a department.",
@@ -1770,7 +1770,7 @@
       "meta": "not managed here",
       "orgAdmins": "Organisation Admin",
       "departmentAdmins": "Departments Admin",
-      "note": "They see every issue and can do what an Admin does, even if you remove them from members. Change admins in <link>Organisation</link>."
+      "note": "They see every ticket and can do what an Admin does, even if you remove them from members. Change admins in <link>Organisation</link>."
     },
     "visible": {
       "title": "Who can see it",
@@ -1778,7 +1778,7 @@
       "ofTotal": "{visible} of {total}",
       "all": "all {total}",
       "none": "none",
-      "note": "To show one issue to someone outside, share that issue. They don't join the project."
+      "note": "To show one ticket to someone outside, share that ticket. They don't join the project."
     }
   },
   "departmentMembersManager": {
@@ -1786,7 +1786,7 @@
     "adminCount": "{count, plural, one {# admin} other {# admins}}",
     "noAdmins": "No admins yet.",
     "you": "{name} (you)",
-    "roles": "<b>Admins</b> manage the department's settings and members. <b>Members</b> work on its issues.",
+    "roles": "<b>Admins</b> manage the department's settings and members. <b>Members</b> work on its tickets.",
     "lastAdmin": "A department always needs at least one admin: the last one can't be made a member or removed."
   },
   "publicPagePreview": {
@@ -1850,7 +1850,7 @@
   "commandPalette": {
     "title": "Go to",
     "hint": "↑ ↓ to pick · Enter to open · Esc to close",
-    "placeholder": "Search an issue, a view or a command…",
+    "placeholder": "Search a ticket, a view or a command…",
     "results": "Results",
     "empty": "Nothing found for “{query}”."
   },
@@ -2166,7 +2166,7 @@
     "trigger": "Save view",
     "title": "Save view",
     "name": "Name",
-    "namePlaceholder": "e.g. X200 open issues",
+    "namePlaceholder": "e.g. X200 open tickets",
     "layout": "Layout",
     "filters": "Filters",
     "noFilters": "No filters applied.",
@@ -2182,7 +2182,7 @@
     "saveError": "The view couldn't be saved. Try again."
   },
   "issueFilterFields": {
-    "allIssues": "All issues",
+    "allIssues": "All tickets",
     "departmentFields": "{department} fields",
     "assignee": "Assignee",
     "type": "Type",
@@ -2258,7 +2258,7 @@
     "hidden": "“{column}” is now in Layout."
   },
   "issueBoard": {
-    "emptyColumn": "No issues",
+    "emptyColumn": "No tickets",
     "hideColumn": "Hide {column}"
   },
   "issueTable": {
@@ -2277,7 +2277,7 @@
     "selectAll": "Select all",
     "selectRow": "Select “{title}”",
     "unassigned": "Unassigned",
-    "empty": "No issues."
+    "empty": "No tickets."
   },
   "bulkActionBar": {
     "label": "Bulk actions",
@@ -2313,8 +2313,8 @@
   "projectCard": {
     "lead": "Lead: {department}",
     "leadUntil": "Lead: {department} · until {date}",
-    "empty": "No issues yet. Move issues in, or create one from the project.",
-    "issues": "{count, plural, one {# issue} other {# issues}}",
+    "empty": "No tickets yet. Move tickets in, or create one from the project.",
+    "issues": "{count, plural, one {# ticket} other {# tickets}}",
     "health": {
       "atRisk": "At risk",
       "onTrack": "On track",
@@ -2349,33 +2349,33 @@
       },
       "MEMBER": {
         "name": "Member",
-        "description": "creates and edits issues"
+        "description": "creates and edits tickets"
       }
     },
-    "visibility": "Issues in this project are visible to department admins and org admins.",
-    "startsEmpty": "Starts empty · move issues in or create them from the project",
+    "visibility": "Tickets in this project are visible to department admins and org admins.",
+    "startsEmpty": "Starts empty · move tickets in or create them from the project",
     "cancel": "Cancel",
     "create": "Create project",
     "saveError": "Couldn’t create the project. Try again."
   },
   "newIssueModal": {
-    "title": "New issue",
+    "title": "New ticket",
     "typeStepDescription": "Step 1 of 2",
     "formStep": "{department} · Step 2 of 2",
     "continue": "Continue",
     "back": "Back",
-    "create": "Create issue",
+    "create": "Create ticket",
     "createAnother": "Create another",
-    "created": "Issue created: “{title}”",
+    "created": "Ticket created: “{title}”",
     "open": "Open",
     "missing": "{count, plural, one {# required field missing} other {# required fields missing}}",
-    "noDepartments": "Join a department to create issues",
-    "createError": "Couldn't create the issue. Try again.",
+    "noDepartments": "Join a department to create tickets",
+    "createError": "Couldn't create the ticket. Try again.",
     "typeStep": {
       "department": "Department",
-      "departmentHint": "The issue will belong to this department for good. Statuses, fields and types come from it.",
+      "departmentHint": "The ticket will belong to this department for good. Statuses, fields and types come from it.",
       "type": "Type",
-      "noTypes": "This department has no issue types yet: its admins can add them in the department settings.",
+      "noTypes": "This department has no ticket types yet: its admins can add them in the department settings.",
       "tags": {
         "requester": "Requester",
         "publicReplies": "Public replies",
@@ -2385,7 +2385,7 @@
     },
     "form": {
       "fillFromSource": "Fill from a call, email or file",
-      "fillFromSourceHint": "The AI drafts the fields for you to check. The file becomes the issue's first source.",
+      "fillFromSourceHint": "The AI drafts the fields for you to check. The file becomes the ticket's first source.",
       "title": "Title",
       "description": "Description",
       "requesterPlaceholder": "Who it's for, e.g. a customer's name",
@@ -2397,8 +2397,8 @@
       "addAssignees": "Add people",
       "requiredError": "Required",
       "choose": "Choose…",
-      "internalNote": "This type has no requester and no public replies: everything written on its issues stays inside Alveos.",
-      "possibleDuplicates": "Similar issues already exist: check them before creating a new one."
+      "internalNote": "This type has no requester and no public replies: everything written on its tickets stays inside Alveos.",
+      "possibleDuplicates": "Similar tickets already exist: check them before creating a new one."
     }
   },
   "departmentCard": {
@@ -2434,10 +2434,10 @@
   "project": {
     "visibility": "Lead: {department} · visible to its {count, plural, one {# member} other {# members}}, {department} admins and org admins",
     "tabsLabel": "Project sections",
-    "openIssues": "Open issues",
+    "openIssues": "Open tickets",
     "tabs": {
       "overview": "Overview",
-      "issues": "Issues",
+      "issues": "Tickets",
       "members": "Team",
       "settings": "Settings"
     },
@@ -2449,7 +2449,7 @@
       "columns": {
         "department": "Department",
         "role": "Role",
-        "issues": "Open issues",
+        "issues": "Open tickets",
         "late": "Late"
       },
       "roles": {
@@ -2468,7 +2468,7 @@
       },
       "removeModal": {
         "title": "Remove {name} from {project}?",
-        "body": "They stay in their department and keep the issues assigned to them. You can add them back at any time.",
+        "body": "They stay in their department and keep the tickets assigned to them. You can add them back at any time.",
         "confirm": "Remove"
       },
       "noneLate": "None late",
@@ -2482,17 +2482,17 @@
       "from": "From {date}",
       "range": "{start} – {end}",
       "statuses": "Statuses",
-      "issueTypes": "Issue types",
+      "issueTypes": "Ticket types",
       "noTypes": "None yet",
       "access": "Access"
     },
     "progress": {
-      "title": "Progress issues",
-      "empty": "No issues yet."
+      "title": "Progress tickets",
+      "empty": "No tickets yet."
     },
     "overdue": {
       "title": "Overdue",
-      "summary": "{issues, plural, one {# issue} other {# issues}}",
+      "summary": "{issues, plural, one {# ticket} other {# tickets}}",
       "empty": "Nothing overdue.",
       "daysLate": "{count, plural, one {# day} other {# days}}",
       "seeMore": "+{count} more"
@@ -2519,13 +2519,13 @@
     },
     "issues": {
       "boardLabel": "{project} board",
-      "listLabel": "{project} issues",
+      "listLabel": "{project} tickets",
       "groupLabel": "Group",
       "groups": {
         "kind": "By kind",
         "department": "By department"
       },
-      "singleDepartmentNote": "All issues are from {department}, so the board uses its statuses"
+      "singleDepartmentNote": "All tickets are from {department}, so the board uses its statuses"
     },
     "settings": {
       "nav": {
@@ -2540,12 +2540,12 @@
         "subtitle": "name, description and dates",
         "project": "Project",
         "name": "Name",
-        "nameDescription": "Shown in the sidebar, on issues and in search.",
+        "nameDescription": "Shown in the sidebar, on tickets and in search.",
         "nameRequired": "Enter a name.",
         "description": "Description",
-        "descriptionHint": "One or two lines. Alveos uses it to find issues that belong here.",
+        "descriptionHint": "One or two lines. Alveos uses it to find tickets that belong here.",
         "dates": "Dates",
-        "datesDescription": "End date is optional. Overdue issues count against it.",
+        "datesDescription": "End date is optional. Overdue tickets count against it.",
         "start": "Start date",
         "end": "End date",
         "startRequired": "Pick a start date.",
@@ -2576,7 +2576,7 @@
         },
         "defaultRole": {
           "label": "Default role for new members",
-          "description": "Admin manages, like a department admin · Member edits issues.",
+          "description": "Admin manages, like a department admin · Member edits tickets.",
           "options": {
             "ADMIN": "Admin",
             "MEMBER": "Member"
@@ -2587,10 +2587,10 @@
           "description": "A one-time copy of the people in a department today. People who join later are not added."
         },
         "sharing": {
-          "title": "Sharing issues from this project",
+          "title": "Sharing tickets from this project",
           "shareIssues": {
-            "label": "Share a single issue outside the project",
-            "description": "The person sees only that issue. They don't join the project.",
+            "label": "Share a single ticket outside the project",
+            "description": "The person sees only that ticket. They don't join the project.",
             "options": {
               "ADMINS": "Admin",
               "MEMBERS": "Member",
@@ -2598,9 +2598,9 @@
             }
           },
           "showProjectName": {
-            "label": "Show the project name to people with a shared issue",
-            "on": "On: they see which project the issue is in.",
-            "off": "Off: they see the issue without knowing which project it's in."
+            "label": "Show the project name to people with a shared ticket",
+            "on": "On: they see which project the ticket is in.",
+            "off": "Off: they see the ticket without knowing which project it's in."
           }
         }
       },
@@ -2618,11 +2618,11 @@
         "suggestions": {
           "title": "Alveos suggests",
           "period": "from the last 30 days",
-          "draft": "<strong>{topic}</strong> · {count, plural, one {# closed issue} other {# closed issues}} solved the same way, no article yet",
+          "draft": "<strong>{topic}</strong> · {count, plural, one {# closed ticket} other {# closed tickets}} solved the same way, no article yet",
           "link": "<strong>{topic}</strong> · article exists in {department}, not linked",
           "draftAction": "Draft article",
           "linkAction": "Link",
-          "draftError": "Couldn’t write the article: only the issue’s department admins can. Try from the issue page."
+          "draftError": "Couldn’t write the article: only the ticket’s department admins can. Try from the ticket page."
         }
       },
       "archive": {
@@ -2647,11 +2647,11 @@
         },
         "impact": {
           "title": "What happens when you archive {project}",
-          "issues": "<strong>{count, plural, one {# issue} other {# issues}}</strong> go back to their home department: {split}. Their history stays.",
+          "issues": "<strong>{count, plural, one {# ticket} other {# tickets}}</strong> go back to their home department: {split}. Their history stays.",
           "departmentCount": "{count} {department}",
-          "open": "<strong>{count, plural, one {# open issue} other {# open issues}}</strong> stay open. Each department sees them again in its own board.",
+          "open": "<strong>{count, plural, one {# open ticket} other {# open tickets}}</strong> stay open. Each department sees them again in its own board.",
           "members": "Members lose project access.",
-          "membersOthers": "Members lose project access. People from {departments} keep the issues assigned to them.",
+          "membersOthers": "Members lose project access. People from {departments} keep the tickets assigned to them.",
           "restore": "Org admins can restore the project for {days} days, members included.",
           "cancel": "Cancel",
           "confirm": "Archive {project}"
@@ -2678,16 +2678,16 @@
   },
   "deleteStatusModal": {
     "title": "Delete “{name}”?",
-    "inUse": "{count, plural, one {<b># issue</b> uses} other {<b># issues</b> use}} this status. Choose where {count, plural, one {it goes} other {they go}}; the status is then removed from the board.",
-    "empty": "No issue uses this status. It's removed from the board.",
+    "inUse": "{count, plural, one {<b># ticket</b> uses} other {<b># tickets</b> use}} this status. Choose where {count, plural, one {it goes} other {they go}}; the status is then removed from the board.",
+    "empty": "No ticket uses this status. It's removed from the board.",
     "moveTo": "{count, plural, one {Move it to} other {Move them to}}",
-    "slaResumes": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: the SLA clock starts running again.",
-    "slaPauses": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: the SLA clock pauses.",
-    "closes": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: {count, plural, one {it closes} other {they close}}, without KB proposals.",
-    "reopens": "{count, plural, one {The issue moves} other {The # issues move}} from <b>{from}</b> to <b>{to}</b>: {count, plural, one {it reopens} other {they reopen}}.",
+    "slaResumes": "{count, plural, one {The ticket moves} other {The # tickets move}} from <b>{from}</b> to <b>{to}</b>: the SLA clock starts running again.",
+    "slaPauses": "{count, plural, one {The ticket moves} other {The # tickets move}} from <b>{from}</b> to <b>{to}</b>: the SLA clock pauses.",
+    "closes": "{count, plural, one {The ticket moves} other {The # tickets move}} from <b>{from}</b> to <b>{to}</b>: {count, plural, one {it closes} other {they close}}, without KB proposals.",
+    "reopens": "{count, plural, one {The ticket moves} other {The # tickets move}} from <b>{from}</b> to <b>{to}</b>: {count, plural, one {it reopens} other {they reopen}}.",
     "closeHint": "Picking {status} would close {count, plural, one {it} other {them}} instead, without KB proposals.",
-    "activity": "The move is recorded in each issue's activity. Saved views that hid this column simply lose it.",
-    "confirmMove": "{count, plural, one {Move # issue and delete} other {Move # issues and delete}}",
+    "activity": "The move is recorded in each ticket's activity. Saved views that hid this column simply lose it.",
+    "confirmMove": "{count, plural, one {Move # ticket and delete} other {Move # tickets and delete}}",
     "confirmDelete": "Delete"
   },
   "mentionMenu": {
@@ -2700,9 +2700,9 @@
     "downloadError": "Couldn’t download the file. Try again."
   },
   "issueDetail": {
-    "editError": "Couldn’t save that change. The issue is back to what’s saved.",
+    "editError": "Couldn’t save that change. The ticket is back to what’s saved.",
     "visibility": {
-      "banner": "<b>{count, plural, one {# person} other {# people}} outside {department}</b> can see this issue: {who}. They can read internal notes.",
+      "banner": "<b>{count, plural, one {# person} other {# people}} outside {department}</b> can see this ticket: {who}. They can read internal notes.",
       "projectMembers": "{count} {project} {count, plural, one {member} other {members}}",
       "sharedWith": "{count, plural, one {# person} other {# people}} it was shared with ({names})",
       "manageAccess": "Manage access",
@@ -2779,13 +2779,13 @@
       "log": {
         "field": "{name} to {value}",
         "fieldsSet": "{actor} set {fields}",
-        "shared": "{actor} shared this issue with {person} ({department})",
-        "sharedWith": "{actor} shared this issue with {person}",
-        "unshared": "{actor} stopped sharing this issue with {person}",
-        "departmentChanged": "{actor} moved this issue from {from} to {to}",
-        "movedIntoProject": "{actor} moved this issue into {project}",
+        "shared": "{actor} shared this ticket with {person} ({department})",
+        "sharedWith": "{actor} shared this ticket with {person}",
+        "unshared": "{actor} stopped sharing this ticket with {person}",
+        "departmentChanged": "{actor} moved this ticket from {from} to {to}",
+        "movedIntoProject": "{actor} moved this ticket into {project}",
         "statusChanged": "{actor} changed the status to {status}",
-        "assigneeChanged": "{actor} assigned this issue to {assignee}",
+        "assigneeChanged": "{actor} assigned this ticket to {assignee}",
         "priorityChanged": "{actor} set the priority to {priority}",
         "checklistItemAdded": "{actor} added the checklist item “{text}”",
         "otherIssueUpdated": "{actor} added a note to {issue} ({department})",
@@ -2806,7 +2806,7 @@
           "reminderOn": "reminder on",
           "reminderOff": "reminder off"
         },
-        "movedOutOfProject": "{actor} moved this issue out of {project}"
+        "movedOutOfProject": "{actor} moved this ticket out of {project}"
       },
       "label": "Conversation",
       "fromSource": "<from>from <i>{source}</i></from>",
@@ -2894,7 +2894,7 @@
       "prompt": "Solved? Turn it into an article so the next one goes faster.",
       "error": "Couldn’t write the article. Try again."
     },
-    "similarIssues": "Similar issues"
+    "similarIssues": "Similar tickets"
   },
   "sourceReview": {
     "title": "Review changes from “{source}”",
@@ -2920,8 +2920,8 @@
         "status": "Status",
         "assignee": "Assignee",
         "priority": "Priority",
-        "otherIssue": "Another issue · update",
-        "newIssue": "New issue"
+        "otherIssue": "Another ticket · update",
+        "newIssue": "New ticket"
       },
       "states": {
         "editing": "editing",
@@ -2959,7 +2959,7 @@
     "appliedLabel": "Applied changes",
     "applied": "{count, plural, one {# applied change} other {# applied changes}}",
     "noneApplied": "No changes were applied: every proposed change was rejected.",
-    "applyFailed": "Nothing was applied: the issue refused a change, or someone applied this source first.",
+    "applyFailed": "Nothing was applied: the ticket refused a change, or someone applied this source first.",
     "highlights": "Key quotes",
     "playbackFailed": "This browser can't play this file.",
     "placeholderTranscript": "Example transcript: real transcription isn't available yet, so this recording wasn't reviewed.",
@@ -2967,12 +2967,12 @@
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "{department} board",
-    "laneCount": "{count, plural, one {# issue} other {# issues}}",
+    "laneCount": "{count, plural, one {# ticket} other {# tickets}}",
     "lead": "Lead"
   },
   "inboxList": {
     "mentioned": "<b>{actor}</b> mentioned you",
-    "shared": "<b>{actor}</b> shared an issue with you",
+    "shared": "<b>{actor}</b> shared a ticket with you",
     "unread": "Unread",
     "empty": "Nothing here yet."
   },
@@ -2984,15 +2984,15 @@
     "people": "People",
     "toClose": "To close",
     "days": "{days} d",
-    "mostIssues": "Most issues",
+    "mostIssues": "Most tickets",
     "mostEfficient": "Most efficient",
-    "openIssues": "{count, plural, one {open issue} other {open issues}}",
+    "openIssues": "{count, plural, one {open ticket} other {open tickets}}",
     "segment": "{name} · {share}",
     "other": "Other",
-    "viewLabel": "Show open or closed issues",
+    "viewLabel": "Show open or closed tickets",
     "closedIssues": "closed in 30 days",
-    "openChartLabel": "{title}: {count, plural, one {# open issue} other {# open issues}}, split by share",
-    "closedChartLabel": "{title}: {count, plural, one {# issue} other {# issues}} closed in the last 30 days, split by share"
+    "openChartLabel": "{title}: {count, plural, one {# open ticket} other {# open tickets}}, split by share",
+    "closedChartLabel": "{title}: {count, plural, one {# ticket} other {# tickets}} closed in the last 30 days, split by share"
   },
   "departmentTemplates": {
     "statuses": {
@@ -3043,16 +3043,16 @@
       "becomesOrgAdmin": "Gets full control of the organisation, every department and billing",
       "losesOrgAdmin": "Loses full control of the organisation: rights come from their departments",
       "configures": "Configures statuses, types, fields and public page in {name}",
-      "deletesPublishes": "Can delete issues and publish articles in {name}",
+      "deletesPublishes": "Can delete tickets and publish articles in {name}",
       "managesPeople": "Adds people to {name} and manages its projects",
       "losesAdmin": "No longer configures or manages {name}",
-      "joins": "Sees and works on issues in {name}",
+      "joins": "Sees and works on tickets in {name}",
       "noChange": "No change in {name}",
       "leaves": "Leaves {name}"
     }
   },
   "shareIssueModal": {
-    "title": "Share issue",
+    "title": "Share ticket",
     "subtitle": "{title} · {department}",
     "search": "Search people by name or email",
     "add": "Add",
@@ -3078,14 +3078,14 @@
   },
   "moveIssueModal": {
     "title": "Move to another department",
-    "description": "Pick where this issue goes and which type it becomes there.",
+    "description": "Pick where this ticket goes and which type it becomes there.",
     "department": "Department",
     "chooseDepartment": "Choose a department",
     "type": "Type",
     "chooseType": "Choose a type",
-    "confirm": "Move issue",
+    "confirm": "Move ticket",
     "noTargets": "There’s no other department to move it to.",
-    "error": "Couldn’t move the issue. Try again.",
+    "error": "Couldn’t move the ticket. Try again.",
     "effects": {
       "access": "This department loses access, unless someone shares it back.",
       "fields": "Its custom field values are deleted.",
