@@ -3,29 +3,46 @@
 import { useState } from "react"
 import { Bell } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { NotificationsPopover } from "@/app/_components/notifications-popover/NotificationsPopover"
-import { NOTIFICATIONS, NOTIFICATIONS_NOW } from "./notifications-mock"
+import { NotificationsPopover, type NotificationItem } from "@/app/_components/notifications-popover/NotificationsPopover"
+import type { InboxItem } from "@/app/_lib/issues/types"
+import { useMentionsAndShared } from "@/app/_lib/issues/use-mentions-and-shared"
 import { SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
 
-/** The sidebar's notifications entry, above the user. Its panel opens beside the sidebar, and names the entry when closed too. */
+// A mention's id and a share's (negative) never collide, so the inbox id names the notification.
+const toNotification = (item: InboxItem, read: boolean): NotificationItem => {
+  const base = { id: String(item.id), at: item.at, read, href: `/dashboard/issues/${item.issue.id}` }
+  return item.kind === "mention"
+    ? { ...base, kind: "mention", actor: item.actor, title: item.issue.title, quote: item.excerpt }
+    : { ...base, kind: "shared", actor: item.actor, title: item.issue.title }
+}
+
+/**
+ * The sidebar's notifications entry, above the user: the user's mentions and the issues shared with them.
+ * Its panel opens beside the sidebar, and names the entry when closed too. Clicking one opens its issue.
+ */
 export const SidebarNotifications = ({ collapsed }: { collapsed: boolean }) => {
   const t = useTranslations("notifications")
-  const [notifications, setNotifications] = useState(NOTIFICATIONS)
+  const { data, markRead } = useMentionsAndShared()
+  // Read in this session, on top of what the data says was read.
+  const [readIds, setReadIds] = useState<ReadonlySet<string>>(new Set())
 
-  const markRead = (id: string) =>
-    setNotifications((current) =>
-      current.map((notification) => (notification.id === id ? { ...notification, read: true } : notification)),
-    )
+  const notifications = (data?.items ?? []).map((item) => toNotification(item, item.read || readIds.has(String(item.id))))
 
-  const markAllRead = () =>
-    setNotifications((current) => current.map((notification) => ({ ...notification, read: true })))
+  const read = (ids: string[]) => {
+    // Only mentions have a read state to save; shares always show as read.
+    markRead(ids.map(Number).filter((id) => id > 0))
+    setReadIds((current) => new Set([...current, ...ids]))
+  }
+
+  const markAllRead = () => read(notifications.filter((notification) => !notification.read).map((notification) => notification.id))
 
   return (
     <NotificationsPopover
       id="sidebar-notifications"
       notifications={notifications}
-      now={NOTIFICATIONS_NOW}
-      onMarkRead={markRead}
+      // Before the data loads there's nothing to date, so any moment will do.
+      now={new Date(data?.now ?? 0)}
+      onMarkRead={(id) => read([id])}
       onMarkAllRead={markAllRead}
       placement="beside"
       triggerClassName={`relative flex shrink-0 cursor-pointer items-center rounded-xl text-sm ${SIDEBAR_FOCUS_RING} ${

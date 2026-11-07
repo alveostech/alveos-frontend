@@ -589,7 +589,7 @@ export const KnowledgeExplorer = ({
                   id="knowledge-new-menu"
                   align="end"
                   items={newMenuItems}
-                  trigger={{ size: "sm", icon: Plus, children: t("new") }}
+                  trigger={{ size: "sm", variant: "accent", icon: Plus, children: t("new") }}
                 />
               )}
             </div>

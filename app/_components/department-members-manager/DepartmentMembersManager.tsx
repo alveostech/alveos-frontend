@@ -363,6 +363,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
         />
         <Button
           size="sm"
+          variant="accent"
           icon={Plus}
           onClick={() => setAddOpen(true)}
           loading={candidates === null}

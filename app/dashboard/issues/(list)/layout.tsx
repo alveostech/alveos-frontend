@@ -26,7 +26,7 @@ const IssuesLayout = ({ children }: LayoutProps<"/dashboard/issues">) => {
           placeholder={t("searchPlaceholder")}
         />
       }
-      headerActions={<NewIssueButton />}
+      headerActions={<NewIssueButton variant="accent" />}
       headerBottom={<IssuesTabs />}
     >
       {children}
