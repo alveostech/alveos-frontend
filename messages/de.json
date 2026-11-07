@@ -1391,7 +1391,8 @@
     },
     "dropFiles": "Loslassen, damit Alvy es analysiert",
     "assistantTitle": "Alveos-Assistent",
-    "tryAsking": "Frag zum Beispiel"
+    "tryAsking": "Frag zum Beispiel",
+    "analyzeRecording": "Das Transkript von {name} ist fertig: geh es durch und sag mir, was sich daraus ergibt."
   },
   "alvyHistory": {
     "label": "Alvy-Aktivitäten",
@@ -1454,7 +1455,13 @@
     "expandRecording": "{name} anzeigen",
     "collapseRecording": "{name} ausblenden",
     "ticketCount": "{count, plural, one {# Ticket} other {# Tickets}} aus dieser Aufnahme",
-    "openFile": "{name} öffnen"
+    "openFile": "{name} öffnen",
+    "placeholderTranscript": "Beispieltranskript: die echte Transkription ist noch nicht verfügbar.",
+    "recordingProcessing": "wird transkribiert…",
+    "recordingFailed": "nicht transkribiert",
+    "transcriptProcessing": "Wird transkribiert: das Transkript erscheint hier, sobald es fertig ist. Anhören kannst du sie schon jetzt.",
+    "transcriptFailed": "Diese Aufnahme konnte nicht transkribiert werden.",
+    "nameSpeakers": "Benenne die Sprechenden in {name}"
   },
   "alvyComposer": {
     "permissions": "Alvy handelt mit deinen Berechtigungen",
@@ -1469,7 +1476,7 @@
     "uploadFailed": "{count, plural, one {# Datei konnte nicht hochgeladen werden} other {# Dateien konnten nicht hochgeladen werden}}: entfernen und erneut hinzufügen.",
     "fileUploading": "wird hochgeladen",
     "fileFailed": "Hochladen fehlgeschlagen",
-    "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt oder zu groß (max. 25 MB, 5 MB für Bilder, 500 MB für Audio, Video und E-Mails)."
+    "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt, zu groß (max. 25 MB, 5 MB für Bilder, 300 MB für Audio, 2 GB für Video) oder eine Aufnahme länger als 2 Stunden."
   },
   "assistantChat": {
     "files": {
@@ -2121,7 +2128,8 @@
     "review": "Prüfen",
     "sourceKinds": {
       "document": "Dokument",
-      "image": "Bild"
+      "image": "Bild",
+      "recording": "Aufnahme"
     },
     "submitted": "{name} über die öffentliche Seite · {relative}",
     "missing": "Fehlt: {fields}",
@@ -2731,11 +2739,12 @@
     },
     "sources": {
       "title": "Quellen",
-      "attach": "Dokument oder Bild anhängen",
+      "attach": "Dokument, Bild oder Aufnahme anhängen",
       "empty": "Noch keine Quellen.",
       "kinds": {
         "document": "Dokument",
-        "image": "Bild"
+        "image": "Bild",
+        "recording": "Aufnahme"
       },
       "uploaded": "{kind} · hochgeladen von {name}",
       "accepted": "{kind} · {count, plural, one {# Änderung übernommen} other {# Änderungen übernommen}}",
@@ -2746,14 +2755,14 @@
       "processing": "Wird verarbeitet …",
       "failed": "Nicht verarbeitet",
       "failures": {
-        "unsupported": "Nicht lesbar: hänge eine PDF-, Word- oder Textdatei oder ein Bild bis 5 MB an",
+        "unsupported": "Nicht lesbar: hänge eine PDF-, Word- oder Textdatei, ein Bild bis 5 MB oder eine Aufnahme mit Ton an",
         "unavailable": "Die KI-Prüfung ist gerade nicht verfügbar: versuche es später erneut.",
         "failed": "Bei der Verarbeitung ist etwas schiefgelaufen: versuche es erneut."
       },
       "attachShort": "Anhängen",
       "allSources": "Alle Quellen ({count})",
       "retry": "Erneut versuchen",
-      "refused": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt oder zu groß."
+      "refused": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt, zu groß oder eine Aufnahme länger als 2 Stunden."
     },
     "conversation": {
       "label": "Unterhaltung",
@@ -2954,7 +2963,10 @@
     "applied": "{count, plural, one {# angewendete Änderung} other {# angewendete Änderungen}}",
     "noneApplied": "Keine Änderungen angewendet: Alle vorgeschlagenen Änderungen wurden abgelehnt.",
     "applyFailed": "Nichts wurde übernommen: das Issue hat eine Änderung abgelehnt, oder jemand hat diese Quelle bereits übernommen.",
-    "highlights": "Wichtige Zitate"
+    "highlights": "Wichtige Zitate",
+    "playbackFailed": "Dieser Browser kann die Datei nicht abspielen.",
+    "placeholderTranscript": "Beispieltranskript: die echte Transkription ist noch nicht verfügbar, daher wurde diese Aufnahme nicht geprüft.",
+    "nameSpeakers": "Sprechende benennen"
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "Board von {department}",
@@ -3091,5 +3103,18 @@
   },
   "similarIssues": {
     "solved": "Gelöst"
+  },
+  "speakerNames": {
+    "title": "Wer spricht?",
+    "description": "In {name}. Alvy verwendet diese Namen, wenn es das Transkript liest; lass ein Feld leer, um den Vorschlag zu behalten.",
+    "speaker": "Person {number}",
+    "placeholder": "Person {number}",
+    "save": "Namen speichern",
+    "saveFailed": "Die Namen konnten nicht gespeichert werden: versuch es noch einmal."
+  },
+  "alvyTranscribedNotice": {
+    "ready": "Das Transkript von <strong>{name}</strong> ist fertig.",
+    "analyze": "Analysieren",
+    "dismiss": "Schließen"
   }
 }

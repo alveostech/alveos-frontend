@@ -1,6 +1,7 @@
 // Issue domain types, modelled on the design decisions document. Enums come from the
 // generated SDK; the API has no issue endpoints yet, so the rest stands in for them until then.
 import type { ReactNode } from "react"
+import type { RecordingSpeaker } from "@/app/_lib/recordings/recordings"
 import type { IssueStatusSchema, IssueTypeSchema, ProjectSummarySchema, UserPublicSchema } from "@/sdk/api"
 import type client from "@/sdk/client"
 
@@ -245,7 +246,7 @@ export type IssueLayout = (typeof ISSUE_LAYOUTS)[number]
 
 /** Saved filters on a department's issues: personal, or shared by its admins with the department. */
 /** What a source is: a document read as text (PDF, Word, text), or an image (a screenshot, a photo). */
-export type SourceKind = "document" | "image"
+export type SourceKind = "document" | "image" | "recording"
 
 /** Evidence uploaded to an issue (a document, a screenshot), whose change set awaits review. */
 export type Source = {
@@ -431,7 +432,13 @@ export type SourceReview = {
   summary: string
   /** Short quotes from the source that back the changes. */
   highlights: string[]
-  transcript: { at: number, text: string }[]
+  /** A recording's lines, each with the name its speaker goes by. */
+  transcript: { at: number, speaker: string, text: string }[]
+  /**
+   * A recording's: its attachment (to play it), its speakers to name, and whether its transcript is only
+   * example lines (real transcription is off). `null` for documents and images.
+   */
+  recording: { attachmentId: number, placeholder: boolean, speakers: RecordingSpeaker[] } | null
   changes: ProposedChange[]
   /** A processed source's: the changes it applied, as accepted (and maybe edited). */
   applied: ProposedChange[]

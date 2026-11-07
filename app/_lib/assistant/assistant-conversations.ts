@@ -4,6 +4,7 @@ import {
   type AssistantActivitySummary,
   type AssistantExchange,
   type AssistantTicket,
+  type AssistantTranscript,
   answeredExchange,
 } from "./assistant-exchange"
 import { MOCK_ACTIVITY, MOCK_ACTIVITY_ID, MOCK_ACTIVITY_SUMMARY, mockActivityEnabled } from "./mock-activity"
@@ -11,6 +12,7 @@ import { MOCK_ACTIVITY, MOCK_ACTIVITY_ID, MOCK_ACTIVITY_SUMMARY, mockActivityEna
 type ApiConversation = Awaited<ReturnType<typeof client.assistant.getAssistantConversation>>["data"]
 type ApiExchange = ApiConversation["exchanges"][number]
 type ApiTicket = ApiConversation["tickets"][number]
+type ApiTranscript = ApiConversation["transcripts"][number]
 
 const TICKET_STATUSES: Record<ApiTicket["status"], AssistantTicket["status"]> = {
   PROPOSED: "toConfirm",
@@ -19,11 +21,12 @@ const TICKET_STATUSES: Record<ApiTicket["status"], AssistantTicket["status"]> = 
   FAILED: "failed",
 }
 
-const toExchange = (exchange: ApiExchange): AssistantExchange => {
+/** `urls`: the recordings' player URLs, by file id. */
+const toExchange = (exchange: ApiExchange, urls: Map<number, string>): AssistantExchange => {
   const base = {
     id: exchange.id,
     question: exchange.question,
-    files: exchange.files.map((file) => ({ id: file.id, name: file.fileName, size: file.size })),
+    files: exchange.files.map((file) => ({ id: file.id, name: file.fileName, size: file.size, url: urls.get(file.id) })),
   }
   switch (exchange.status) {
     case "ANSWERED":
@@ -50,15 +53,33 @@ const toTicket = (ticket: ApiTicket): AssistantTicket => ({
   evidence: ticket.evidence && { fileName: ticket.evidence.fileName, at: ticket.evidence.at, quote: ticket.evidence.quote },
 })
 
-/** A saved conversation as the Alvy page shows it. */
-export const toActivity = (conversation: ApiConversation): AssistantActivity => ({
-  id: conversation.id,
-  title: conversation.title,
-  exchanges: conversation.exchanges.map(toExchange),
-  tickets: conversation.tickets.map(toTicket),
-  // the API doesn't transcribe recordings yet
-  transcripts: [],
+const toTranscript = (transcript: ApiTranscript): AssistantTranscript => ({
+  fileId: transcript.fileId,
+  fileName: transcript.fileName,
+  status: transcript.status,
+  durationSeconds: transcript.durationSeconds,
+  placeholder: transcript.provider === "MOCK",
+  speakers: transcript.speakers,
+  lines: transcript.lines.map((line) => ({
+    at: line.at,
+    speaker: line.speakerName,
+    text: line.text,
+    highlight: line.highlight ?? undefined,
+    ticketKey: line.ticketKey ?? undefined,
+  })),
 })
+
+/** A saved conversation as the Alvy page shows it; its recordings play from URLs that last 15 minutes (open it again for new ones). */
+export const toActivity = (conversation: ApiConversation): AssistantActivity => {
+  const urls = new Map(conversation.transcripts.map((transcript) => [transcript.fileId, transcript.url]))
+  return {
+    id: conversation.id,
+    title: conversation.title,
+    exchanges: conversation.exchanges.map((exchange) => toExchange(exchange, urls)),
+    tickets: conversation.tickets.map(toTicket),
+    transcripts: conversation.transcripts.map(toTranscript),
+  }
+}
 
 /** The person's saved conversations, the latest first; `null` when the API didn't answer. */
 export const fetchConversations = async(organizationId: number, search?: string): Promise<AssistantActivitySummary[] | null> => {

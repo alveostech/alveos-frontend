@@ -1,13 +1,14 @@
 import { useCallback, useRef, useState } from "react"
 import { type AssistantFile, uploadAssistantFile } from "@/app/_lib/assistant/assistant-files"
+import { RECORDING_EXTENSIONS, checkRecording, isRecordingFile } from "@/app/_lib/recordings/recordings"
 import { useSession } from "@/app/_providers/session-provider"
 
-// what the API reads: documents as text, images as images
+// what the API reads: documents as text, images as images, recordings as their transcripts
 const DOCUMENT_EXTENSIONS = ["pdf", "docx", "txt", "md"]
 const IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp"]
-const ACCEPTED_EXTENSIONS = [...DOCUMENT_EXTENSIONS, ...IMAGE_EXTENSIONS]
+const ACCEPTED_EXTENSIONS = [...DOCUMENT_EXTENSIONS, ...IMAGE_EXTENSIONS, ...RECORDING_EXTENSIONS]
 
-// as the API's MAX_ASSISTANT_FILE_SIZE and MAX_ASSISTANT_IMAGE_SIZE
+// as the API's MAX_ASSISTANT_FILE_SIZE and MAX_ASSISTANT_IMAGE_SIZE; recordings are checked by checkRecording
 const MAX_FILE_BYTES = 25 * 1024 * 1024
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
@@ -18,9 +19,13 @@ const extensionOf = (file: File) => file.name.split(".").pop()?.toLowerCase() ??
 
 const maxBytesOf = (file: File) => (IMAGE_EXTENSIONS.includes(extensionOf(file)) ? MAX_IMAGE_BYTES : MAX_FILE_BYTES)
 
-const isAccepted = (file: File) => ACCEPTED_EXTENSIONS.includes(extensionOf(file)) && file.size <= maxBytesOf(file)
+/** A document or image the API takes; recordings have their own check. */
+const isAccepted = (file: File) => ACCEPTED_EXTENSIONS.includes(extensionOf(file)) && (isRecordingFile(file) || file.size <= maxBytesOf(file))
 
-/** A file added to the composer, uploaded as soon as it's added; `file` once it can go with a question. */
+/**
+ * A file added to the composer, uploaded as soon as it's added; `file` once it can go with a question.
+ * A recording can go once uploaded: it's transcribed in the background, and the activity panel follows it.
+ */
 export type AlvyFile = { key: number, name: string } & (
   | { status: "uploading" }
   | { status: "ready", file: AssistantFile }
@@ -37,16 +42,27 @@ export const useAlvyFiles = () => {
   const [rejected, setRejected] = useState(0)
   const nextKey = useRef(1)
 
-  const add = useCallback((added: File[]) => {
+  const add = useCallback(async(added: File[]) => {
     const accepted = added.filter(isAccepted)
-    setRejected(added.length - accepted.length)
     if (activeOrganizationId === null) {
+      setRejected(added.length - accepted.length)
       return
     }
-    for (const file of accepted) {
+    // a recording's duration is read before it's uploaded: too long, or unreadable, it's refused here
+    const checked = await Promise.all(accepted.map(async(file) => {
+      if (!isRecordingFile(file)) {
+        return { file, durationSeconds: undefined }
+      }
+      const check = await checkRecording(file)
+      return "refusal" in check ? null : { file, durationSeconds: check.durationSeconds }
+    }))
+    const toUpload = checked.flatMap((item) => item ?? [])
+    setRejected(added.length - toUpload.length)
+
+    for (const { file, durationSeconds } of toUpload) {
       const key = nextKey.current++
       setFiles((current) => [...current, { key, name: file.name, status: "uploading" }])
-      void uploadAssistantFile(activeOrganizationId, file).then((uploaded) =>
+      void uploadAssistantFile(activeOrganizationId, file, durationSeconds).then((uploaded) =>
         // gone if removed meanwhile
         setFiles((current) => current.map((item) => item.key !== key
           ? item

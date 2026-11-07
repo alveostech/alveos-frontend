@@ -4,18 +4,19 @@ import { useEffect, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { Drawer } from "@/app/_components/dialog/Drawer"
+import { fetchRecordingUrl } from "@/app/_lib/issues/issue-sources"
 import { formatTimestamp } from "@/app/_lib/issues/timestamp"
 import type { ChangeDecision, IssueSource, SourceReview } from "@/app/_lib/issues/types"
 import { AppliedChangeItem, ProposedChangeItem } from "./ProposedChangeItem"
 import { SourceTranscript } from "./SourceTranscript"
-
-const SECOND = 1000
 
 type SourceReviewDrawerProps = {
   open: boolean
   onClose: () => void
   source: IssueSource | null
   review: SourceReview | null
+  /** The issue the source is on: its recording plays through it. */
+  issueId: number | null
   /** The issue the source is on, named under the title. */
   issueTitle: string
   /** A review saved for later, to pick up where it was left. */
@@ -28,6 +29,8 @@ type SourceReviewDrawerProps = {
   applying?: boolean
   /** The last apply was refused: nothing was applied. */
   applyFailed?: boolean
+  /** Names the speakers of the source's recording; whether they were saved. */
+  onNameSpeakers?: (names: { label: string, name: string | null }[]) => Promise<boolean>
 }
 
 /**
@@ -40,17 +43,24 @@ export const SourceReviewDrawer = ({
   onClose,
   source,
   review,
+  issueId,
   issueTitle,
   draft,
   onSaveDraft,
   onApply,
   applying = false,
   applyFailed = false,
+  onNameSpeakers,
 }: SourceReviewDrawerProps) => {
   const t = useTranslations("sourceReview")
   const [decisions, setDecisions] = useState<ChangeDecision[]>([])
-  const [time, setTime] = useState(0)
-  const [playing, setPlaying] = useState(false)
+  // a recording plays from a URL the API signs for a few minutes, asked for on each opening
+  const [recordingUrl, setRecordingUrl] = useState<{ attachmentId: number, url: string } | null>(null)
+  const attachmentId = review?.recording?.attachmentId ?? null
+  const url = recordingUrl?.attachmentId === attachmentId ? recordingUrl?.url : undefined
+  const duration = review?.durationSeconds ?? null
+  // each opening mounts a new player: it starts over, from the beginning
+  const [openings, setOpenings] = useState(0)
 
   // Starts over on each opening: the drawer stays mounted between them.
   const [wasOpen, setWasOpen] = useState(open)
@@ -58,35 +68,31 @@ export const SourceReviewDrawer = ({
     setWasOpen(open)
     if (open && review) {
       setDecisions(draft ?? review.changes.map((change) => ({ change, accepted: true })))
-      setTime(0)
-      setPlaying(false)
+      setOpenings((current) => current + 1)
     }
   }
 
-  const duration = review?.durationSeconds ?? null
-
-  // Keeps time while "playing", up to the end.
   useEffect(() => {
-    if (!playing || duration === null) {
+    if (!open || issueId === null || attachmentId === null) {
       return
     }
-    const interval = setInterval(() => {
-      setTime((current) => {
-        if (current + 1 >= duration) {
-          setPlaying(false)
-          return duration
-        }
-        return current + 1
-      })
-    }, SECOND)
-    return () => clearInterval(interval)
-  }, [playing, duration])
+    let cancelled = false
+    void fetchRecordingUrl(issueId, attachmentId).then((fetched) => {
+      if (!cancelled && fetched) {
+        setRecordingUrl({ attachmentId, url: fetched })
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [open, issueId, attachmentId])
 
   const readOnly = source?.state === "processed"
   const acceptedCount = decisions.filter((decision) => decision.accepted).length
   const rejectedCount = decisions.length - acceptedCount
 
-  const seek = (at: number) => setTime(at)
+  // the API's changes don't say the moment of the recording they come from yet: none is timed, so none seeks
+  const seek = () => {}
   const updateDecision = (index: number, decision: ChangeDecision) =>
     setDecisions((current) => current.map((item, itemIndex) => (itemIndex === index ? decision : item)))
 
@@ -103,11 +109,11 @@ export const SourceReviewDrawer = ({
 
   const transcript = review && (
     <SourceTranscript
+      key={openings}
       review={review}
-      time={time}
-      playing={playing}
-      onTogglePlay={() => setPlaying((current) => !current)}
-      onSeek={seek}
+      fileName={source?.title ?? ""}
+      url={open ? url : undefined}
+      onNameSpeakers={onNameSpeakers}
     />
   )
 
@@ -156,7 +162,7 @@ export const SourceReviewDrawer = ({
               ) : (
                 <ul className="flex flex-col gap-2.5">
                   {review.applied.map((change) => (
-                    <AppliedChangeItem key={change.id} change={change} timed={duration !== null} onSeek={seek} />
+                    <AppliedChangeItem key={change.id} change={change} timed={false} onSeek={seek} />
                   ))}
                 </ul>
               )}
@@ -181,7 +187,7 @@ export const SourceReviewDrawer = ({
                     id={`source-review-change-${decision.change.id}`}
                     decision={decision}
                     options={review.options}
-                    timed={duration !== null}
+                    timed={false}
                     onChange={(next) => updateDecision(index, next)}
                     onSeek={seek}
                   />

@@ -1,11 +1,12 @@
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
-import { Check, ChevronDown, CircleDot, Copy, Maximize2, Pause, Play } from "lucide-react"
+import { Check, ChevronDown, CircleDot, Copy, LoaderCircle, Maximize2, Pause, Play, UsersRound } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { ASSISTANT_FILE_KIND_ICONS } from "@/app/_components/assistant-chat/AssistantFiles"
 import { Button } from "@/app/_components/button/Button"
 import { Modal } from "@/app/_components/dialog/Modal"
+import { SpeakerNamesModal } from "@/app/_components/speaker-names-modal/SpeakerNamesModal"
 import type { AssistantFile } from "@/app/_lib/assistant/assistant-files"
 import { assistantFileKind } from "@/app/_lib/assistant/file-kind"
 import type { AssistantTicket, AssistantTranscript, AssistantTranscriptLine } from "@/app/_lib/assistant/assistant-exchange"
@@ -157,14 +158,16 @@ type AlvyRecordingCardProps = {
   tickets: AssistantTicket[]
   defaultOpen?: boolean
   onShowTicket: (key: string) => void
+  /** Names the recording's speakers, once transcribed; whether they were saved. */
+  onNameSpeakers?: (names: { label: string, name: string | null }[]) => Promise<boolean>
 }
 
 /**
- * A recording among the activity's files: its name, length and tickets; open, its player and the lines
- * around where it is, with the whole transcript a click away, in a modal sharing the same player. It keeps
- * playing while closed. Dark-only.
+ * A recording among the activity's files: its name, length, transcription state and tickets; open, its player
+ * and the lines around where it is, with the whole transcript a click away, in a modal sharing the same player.
+ * Once transcribed, its speakers can be named. It keeps playing while closed. Dark-only.
  */
-export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = false, onShowTicket }: AlvyRecordingCardProps) => {
+export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = false, onShowTicket, onNameSpeakers }: AlvyRecordingCardProps) => {
   const t = useTranslations("alvyActivity")
   const bodyId = useId()
   const playback = useMediaPlayback(file.url, transcript?.durationSeconds ?? 0)
@@ -172,6 +175,9 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
   const [open, setOpen] = useState(defaultOpen)
   const [fullOpen, setFullOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [naming, setNaming] = useState(false)
+  const status = transcript?.status ?? "ready"
+  const speakers = transcript?.speakers ?? []
 
   const kind = assistantFileKind(file.name)
   const { icon: Icon, classes } = ASSISTANT_FILE_KIND_ICONS[kind]
@@ -211,6 +217,13 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
           <span className="truncate text-[13px] font-medium text-[#f4f4f5]">{file.name}</span>
           <span className="flex items-center gap-2 text-[12px] text-[#a1a1aa]">
             <span className="font-mono tabular-nums">{formatTimestamp(duration)}</span>
+            {status === "processing" && (
+              <span className="inline-flex items-center gap-1 text-[#a1a1aa]">
+                <LoaderCircle aria-hidden size={11} className="animate-spin motion-reduce:animate-none" />
+                {t("recordingProcessing")}
+              </span>
+            )}
+            {status === "failed" && <span className="text-red-300">{t("recordingFailed")}</span>}
             {fromHere.length > 0 && (
               <span className="inline-flex items-center gap-1 rounded-md border border-[#f5d33b]/30 bg-[#f5d33b]/10 px-1.5 font-mono text-[11px] leading-[18px] text-[#f5d33b]">
                 <CircleDot aria-hidden size={11} />
@@ -220,6 +233,21 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
             )}
           </span>
         </span>
+        {onNameSpeakers && status === "ready" && speakers.length > 0 && (
+          <Button
+            variant="ghost"
+            size="sm"
+            square
+            icon={UsersRound}
+            aria-label={t("nameSpeakers", { name: file.name })}
+            title={t("nameSpeakers", { name: file.name })}
+            onClick={(event) => {
+              event.stopPropagation()
+              setNaming(true)
+            }}
+            className={ICON_BUTTON}
+          />
+        )}
         {lines.length > 0 && (
           <Button
             variant="ghost"
@@ -262,6 +290,9 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
             )}
             {(file.url || transcript) && <div className="px-1"><Player playback={playback} marks={marks} /></div>}
             {failed && <p role="alert" className="px-1 text-[12.5px] text-red-300">{t("playbackFailed")}</p>}
+            {transcript?.placeholder && (
+              <p className="rounded-lg border border-amber-400/25 bg-amber-400/10 px-2.5 py-1.5 text-[12.5px] text-amber-200">{t("placeholderTranscript")}</p>
+            )}
 
             {lines.length > 0
               ? (
@@ -271,7 +302,11 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
                   ))}
                 </ol>
               )
-              : <p className="px-1 py-2 text-[13px] text-[#a1a1aa]">{t("transcriptUnavailable")}</p>}
+              : (
+                <p className={`px-1 py-2 text-[13px] ${status === "failed" ? "text-red-300" : "text-[#a1a1aa]"}`}>
+                  {t(status === "processing" ? "transcriptProcessing" : status === "failed" ? "transcriptFailed" : "transcriptUnavailable")}
+                </p>
+              )}
 
             {lines.length > 0 && (
               <Button
@@ -316,6 +351,10 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
           </ol>
         </div>
       </Modal>
+
+      {onNameSpeakers && (
+        <SpeakerNamesModal open={naming} onClose={() => setNaming(false)} fileName={file.name} speakers={speakers} onSave={onNameSpeakers} />
+      )}
     </div>
   )
 }

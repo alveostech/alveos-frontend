@@ -1,4 +1,5 @@
 import client from "@/sdk/client"
+import { recordingMimeType } from "@/app/_lib/recordings/recordings"
 import type { MessageAttachment } from "./types"
 
 type AttachmentMimeType = Parameters<typeof client.issues.createIssueAttachment>[0]["mimeType"]
@@ -10,11 +11,12 @@ type AttachmentMimeType = Parameters<typeof client.issues.createIssueAttachment>
 // Browsers often give no type for these
 const TYPES_BY_EXTENSION: Record<string, string> = { md: "text/markdown", markdown: "text/markdown", txt: "text/plain" }
 
-/** The file's type, or the one its extension implies when the browser gives none. */
+/** The file's type: a recording's as the API names it, otherwise the browser's, or the one its extension implies when it gives none. */
 const mimeTypeOf = (file: File) =>
-  (file.type || TYPES_BY_EXTENSION[file.name.split(".").pop()?.toLowerCase() ?? ""] || "") as AttachmentMimeType
+  (recordingMimeType(file) || file.type || TYPES_BY_EXTENSION[file.name.split(".").pop()?.toLowerCase() ?? ""] || "") as AttachmentMimeType
 
-export const uploadIssueAttachment = async(issueId: number, file: File): Promise<MessageAttachment | null> => {
+/** `durationSeconds`: a recording's, which the API needs (see checkRecording). */
+export const uploadIssueAttachment = async(issueId: number, file: File, durationSeconds?: number): Promise<MessageAttachment | null> => {
   const handler = { targetIssueId: issueId }
   try {
     const created = await client.issues.createIssueAttachment({
@@ -24,6 +26,7 @@ export const uploadIssueAttachment = async(issueId: number, file: File): Promise
       // the API answers 400 for a type it doesn't take
       mimeType: mimeTypeOf(file),
       size: file.size,
+      durationSeconds,
     })
     if (created.status !== 200) {
       return null

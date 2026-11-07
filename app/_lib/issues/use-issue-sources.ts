@@ -8,6 +8,7 @@ import {
   createIssueSource,
   fetchIssueSources,
   loadSourceReview,
+  nameIssueSourceSpeakers,
   retryIssueSource,
   saveIssueSourceDraft,
   toIssueSource,
@@ -105,6 +106,19 @@ export const useIssueSources = (issue: IssueDetail | null, onApplied: () => void
     }
   }
 
+  /** Names the speakers of a source's recording; its review as it then shows, or `null` when the API refused. */
+  const nameSpeakers = async(sourceId: number, names: { label: string, name: string | null }[]) => {
+    if (issueId === null || !issue) {
+      return null
+    }
+    const saved = await nameIssueSourceSpeakers({ issueId, sourceId }, names)
+    if (!saved) {
+      return null
+    }
+    replace(saved)
+    return loadSourceReview(issue, saved)
+  }
+
   return {
     /** Oldest first, as the issue's list shows them. */
     sources: sources.map(toIssueSource) as IssueSource[],
@@ -116,5 +130,6 @@ export const useIssueSources = (issue: IssueDetail | null, onApplied: () => void
     saveDraft,
     apply,
     retry,
+    nameSpeakers,
   }
 }

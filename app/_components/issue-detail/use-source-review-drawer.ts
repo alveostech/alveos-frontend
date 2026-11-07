@@ -43,6 +43,18 @@ export const useSourceReviewDrawer = (issue: IssueDetail | null, sources: IssueS
     }
   }
 
+  /** Names the speakers of the open source's recording, then shows its review with the new names. */
+  const nameSpeakers = async(names: { label: string, name: string | null }[]) => {
+    if (!target) {
+      return false
+    }
+    const review = await sources.nameSpeakers(target.source.id, names)
+    if (review) {
+      setTarget((current) => current && current.source.id === target.source.id ? { ...current, review } : current)
+    }
+    return review !== null
+  }
+
   return {
     openReview,
     drawerProps: {
@@ -50,6 +62,7 @@ export const useSourceReviewDrawer = (issue: IssueDetail | null, sources: IssueS
       onClose: close,
       source: target?.source ?? null,
       review: target?.review ?? null,
+      issueId: issue?.id ?? null,
       issueTitle: issue?.title ?? "",
       draft: target?.review.draft ?? undefined,
       applying,
@@ -60,6 +73,7 @@ export const useSourceReviewDrawer = (issue: IssueDetail | null, sources: IssueS
         }
       },
       onApply: (decisions: ChangeDecision[]) => void apply(decisions),
+      onNameSpeakers: nameSpeakers,
     },
   }
 }

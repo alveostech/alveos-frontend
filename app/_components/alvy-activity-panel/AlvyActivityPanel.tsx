@@ -145,6 +145,8 @@ type AlvyActivityPanelProps = {
   /** Settle a ticket still to confirm: `false` when the API refused. */
   onConfirmTicket: (actionId: number) => Promise<boolean>
   onDismissTicket: (actionId: number) => Promise<boolean>
+  /** Names the speakers of one of its recordings, once transcribed; whether they were saved. */
+  onNameSpeakers: (fileId: number, names: { label: string, name: string | null }[]) => Promise<boolean>
 }
 
 /**
@@ -152,7 +154,7 @@ type AlvyActivityPanelProps = {
  * player and transcript. The files stay mounted, so that a recording keeps playing behind the tickets.
  * Closed, it's a thin rail with a shortcut to each tab, and whatever was playing stops. Dark-only.
  */
-export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, onDismissTicket }: AlvyActivityPanelProps) => {
+export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, onDismissTicket, onNameSpeakers }: AlvyActivityPanelProps) => {
   const t = useTranslations("alvyActivity")
   const panelId = useId()
   const files = activity.exchanges.flatMap((exchange) => exchange.files ?? [])
@@ -261,6 +263,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
                 tickets={activity.tickets}
                 defaultOpen={index === 0}
                 onShowTicket={showTicket}
+                onNameSpeakers={(names) => onNameSpeakers(file.id, names)}
               />
             </li>
           ))}

@@ -2,11 +2,35 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
-import type { AssistantFile } from "./assistant-files"
+import { type AssistantFile, nameAssistantFileSpeakers } from "./assistant-files"
 import { settleAssistantAction, withAction } from "./assistant-actions"
 import { deleteConversation, fetchConversation, fetchConversations, renameConversation } from "./assistant-conversations"
-import { type AssistantActivity, type AssistantActivitySummary, type AssistantExchange, answeredExchange } from "./assistant-exchange"
+import {
+  type AssistantActivity,
+  type AssistantActivitySummary,
+  type AssistantExchange,
+  type AssistantTranscript,
+  answeredExchange,
+} from "./assistant-exchange"
 import { type AssistantAction, askAssistantStream } from "./ask-assistant-stream"
+
+// while one of the conversation's recordings is transcribed, the conversation is loaded again this often
+const TRANSCRIPTION_POLL_MS = 5000
+
+/** A recording whose transcript came in while its conversation was on screen. */
+export type TranscribedRecording = { fileId: number, fileName: string }
+
+/**
+ * Notes where each recording of a loaded conversation stands, in `statuses`, and returns those that went from
+ * processing to ready since it was last loaded.
+ */
+const noteTranscripts = (statuses: Map<number, AssistantTranscript["status"]>, loaded: AssistantActivity): TranscribedRecording[] => {
+  const ready = loaded.transcripts.filter(({ fileId, status }) => status === "ready" && statuses.get(fileId) === "processing")
+  for (const { fileId, status } of loaded.transcripts) {
+    statuses.set(fileId, status)
+  }
+  return ready.map(({ fileId, fileName }) => ({ fileId, fileName }))
+}
 
 /**
  * Alvy's saved conversations in the active organization (the Alvy page's history) and the one on screen.
@@ -28,6 +52,9 @@ export const useAssistant = () => {
   // negative: they can't clash with the ids of saved questions
   const nextLocalId = useRef(-1)
   const pending = useRef(new AbortController())
+  // where the on-screen conversation's recordings stood when last loaded, to tell which just got their transcript
+  const transcriptStatuses = useRef(new Map<number, AssistantTranscript["status"]>())
+  const [transcribed, setTranscribed] = useState<TranscribedRecording[]>([])
 
   const exchanges = active?.exchanges ?? []
 
@@ -49,7 +76,11 @@ export const useAssistant = () => {
     }
     const loaded = await fetchConversation(activeOrganizationId, conversationId)
     if (loaded && token === screen.current) {
+      const ready = noteTranscripts(transcriptStatuses.current, loaded)
       setActive((current) => (current?.id === conversationId ? loaded : current))
+      if (ready.length > 0) {
+        setTranscribed((current) => [...current, ...ready])
+      }
     }
   }
 
@@ -59,11 +90,14 @@ export const useAssistant = () => {
     }
     const token = ++screen.current
     setSelectedId(conversationId)
+    setTranscribed([])
+    transcriptStatuses.current = new Map()
     const loaded = await fetchConversation(activeOrganizationId, conversationId)
     if (token !== screen.current) {
       return
     }
     if (loaded) {
+      noteTranscripts(transcriptStatuses.current, loaded)
       setActive(loaded)
     } else {
       // gone meanwhile (deleted in another tab)
@@ -77,6 +111,8 @@ export const useAssistant = () => {
     screen.current++
     setSelectedId(null)
     setActive(null)
+    setTranscribed([])
+    transcriptStatuses.current = new Map()
   }
 
   const ask = async(question: string, files: AssistantFile[] = []) => {
@@ -212,7 +248,9 @@ export const useAssistant = () => {
     setSelectedId(null)
     setActive(null)
     setActivities(null)
+    setTranscribed([])
     /* eslint-enable react-hooks/set-state-in-effect */
+    transcriptStatuses.current = new Map()
     if (activeOrganizationId === null) {
       return
     }
@@ -223,6 +261,41 @@ export const useAssistant = () => {
       }
     })
   }, [activeOrganizationId])
+
+  // follows the recordings still being transcribed, until each is ready or failed
+  const transcribingIn = active?.id != null && active.transcripts.some(({ status }) => status === "processing") ? active.id : null
+  useEffect(() => {
+    if (activeOrganizationId === null || transcribingIn === null) {
+      return
+    }
+    const token = screen.current
+    const interval = setInterval(() => void fetchConversation(activeOrganizationId, transcribingIn).then((loaded) => {
+      if (!loaded || token !== screen.current) {
+        return
+      }
+      const ready = noteTranscripts(transcriptStatuses.current, loaded)
+      setActive((current) => (current?.id === transcribingIn ? loaded : current))
+      if (ready.length > 0) {
+        setTranscribed((current) => [...current, ...ready])
+      }
+    }), TRANSCRIPTION_POLL_MS)
+    return () => clearInterval(interval)
+  }, [activeOrganizationId, transcribingIn])
+
+  /** Names the speakers of one of the conversation's recordings; whether they were saved. */
+  const nameSpeakers = async(fileId: number, names: { label: string, name: string | null }[]) => {
+    if (activeOrganizationId === null || active?.id == null) {
+      return false
+    }
+    const saved = await nameAssistantFileSpeakers(activeOrganizationId, fileId, names)
+    if (saved) {
+      void reloadActive(active.id)
+    }
+    return saved !== null
+  }
+
+  /** Stops telling that a recording's transcript came in, e.g. once it's been asked about. */
+  const dismissTranscribed = (fileId: number) => setTranscribed((current) => current.filter((recording) => recording.fileId !== fileId))
 
   const confirm = (actionId: number) => settleAction(actionId, "confirm")
   const dismiss = (actionId: number) => settleAction(actionId, "dismiss")
@@ -240,5 +313,9 @@ export const useAssistant = () => {
     remove: (conversationId: number) => void remove(conversationId),
     confirm,
     dismiss,
+    /** Recordings whose transcript came in while the conversation was on screen: Alvy hasn't read them yet. */
+    transcribed,
+    dismissTranscribed,
+    nameSpeakers,
   }
 }

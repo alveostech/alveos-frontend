@@ -1391,7 +1391,8 @@
     },
     "dropFiles": "Rilascia per far analizzare ad Alvy",
     "assistantTitle": "Assistente Alveos",
-    "tryAsking": "Prova a chiedere"
+    "tryAsking": "Prova a chiedere",
+    "analyzeRecording": "La trascrizione di {name} è pronta: analizzala e dimmi cosa emerge."
   },
   "alvyHistory": {
     "label": "Attività di Alvy",
@@ -1454,7 +1455,13 @@
     "expandRecording": "Mostra {name}",
     "collapseRecording": "Nascondi {name}",
     "ticketCount": "{count, plural, one {# ticket} other {# ticket}} da questa registrazione",
-    "openFile": "Apri {name}"
+    "openFile": "Apri {name}",
+    "placeholderTranscript": "Trascrizione di esempio: la trascrizione reale non è ancora disponibile.",
+    "recordingProcessing": "in trascrizione…",
+    "recordingFailed": "non trascritta",
+    "transcriptProcessing": "Trascrizione in corso: il testo compare qui quando è pronto. Intanto puoi già ascoltarla.",
+    "transcriptFailed": "Non è stato possibile trascrivere questa registrazione.",
+    "nameSpeakers": "Dai un nome a chi parla in {name}"
   },
   "alvyComposer": {
     "permissions": "Alvy agisce con i tuoi permessi",
@@ -1469,7 +1476,7 @@
     "uploadFailed": "{count, plural, one {# file non caricato} other {# file non caricati}}: rimuovi e aggiungi di nuovo.",
     "fileUploading": "in caricamento",
     "fileFailed": "caricamento non riuscito",
-    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o troppo grande (max 25 MB, 5 MB per le immagini, 500 MB per audio, video ed email)."
+    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato, troppo grande (max 25 MB, 5 MB per le immagini, 300 MB per l’audio, 2 GB per i video) o registrazione più lunga di 2 ore."
   },
   "assistantChat": {
     "files": {
@@ -2121,7 +2128,8 @@
     "review": "Rivedi",
     "sourceKinds": {
       "document": "Documento",
-      "image": "Immagine"
+      "image": "Immagine",
+      "recording": "Registrazione"
     },
     "submitted": "{name} dalla pagina pubblica · {relative}",
     "missing": "Mancano: {fields}",
@@ -2731,11 +2739,12 @@
     },
     "sources": {
       "title": "Fonti",
-      "attach": "Allega un documento o un’immagine",
+      "attach": "Allega un documento, un’immagine o una registrazione",
       "empty": "Ancora nessuna fonte.",
       "kinds": {
         "document": "Documento",
-        "image": "Immagine"
+        "image": "Immagine",
+        "recording": "Registrazione"
       },
       "uploaded": "{kind} · caricata da {name}",
       "accepted": "{kind} · {count, plural, one {# modifica accettata} other {# modifiche accettate}}",
@@ -2746,14 +2755,14 @@
       "processing": "In elaborazione…",
       "failed": "Non elaborata",
       "failures": {
-        "unsupported": "Non leggibile: allega un PDF, un file Word o di testo, o un’immagine fino a 5 MB",
+        "unsupported": "Non leggibile: allega un PDF, un file Word o di testo, un’immagine fino a 5 MB o una registrazione con audio",
         "unavailable": "La revisione AI non è disponibile ora: riprova più tardi.",
         "failed": "Qualcosa è andato storto durante l’elaborazione: riprova."
       },
       "attachShort": "Allega",
       "allSources": "Tutte le fonti ({count})",
       "retry": "Riprova",
-      "refused": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato o troppo grande."
+      "refused": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato, troppo grande o registrazione più lunga di 2 ore."
     },
     "conversation": {
       "label": "Conversazione",
@@ -2954,7 +2963,10 @@
     "applied": "{count, plural, one {# modifica applicata} other {# modifiche applicate}}",
     "noneApplied": "Nessuna modifica applicata: tutte le modifiche proposte sono state rifiutate.",
     "applyFailed": "Non è stato applicato nulla: la issue ha rifiutato una modifica, o qualcuno ha già applicato questa source.",
-    "highlights": "Citazioni chiave"
+    "highlights": "Citazioni chiave",
+    "playbackFailed": "Questo browser non riesce a riprodurre il file.",
+    "placeholderTranscript": "Trascrizione di esempio: la trascrizione reale non è ancora disponibile, quindi questa registrazione non è stata analizzata.",
+    "nameSpeakers": "Dai un nome a chi parla"
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "Bacheca di {department}",
@@ -3091,5 +3103,18 @@
   },
   "similarIssues": {
     "solved": "Risolto"
+  },
+  "speakerNames": {
+    "title": "Chi sta parlando?",
+    "description": "In {name}. Alvy usa questi nomi quando legge la trascrizione; lascia un campo vuoto per tenere il suggerimento.",
+    "speaker": "Persona {number}",
+    "placeholder": "Persona {number}",
+    "save": "Salva i nomi",
+    "saveFailed": "Non è stato possibile salvare i nomi: riprova."
+  },
+  "alvyTranscribedNotice": {
+    "ready": "La trascrizione di <strong>{name}</strong> è pronta.",
+    "analyze": "Analizza",
+    "dismiss": "Chiudi"
   }
 }

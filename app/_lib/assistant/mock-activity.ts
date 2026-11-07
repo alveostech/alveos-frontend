@@ -88,8 +88,13 @@ export const MOCK_ACTIVITY: AssistantActivity = {
   ],
   transcripts: [
     {
+      fileId: -201,
       fileName: RECORDING,
+      status: "ready",
+      speakers: [],
       durationSeconds: 342,
+      // a made-up conversation, shown as a real transcript would be
+      placeholder: false,
       lines: [
         { at: 0, speaker: "Giulia", text: "Buongiorno, grazie per il tempo. Partiamo dai rimborsi?" },
         { at: 12, speaker: "Marco (Rossi Srl)", text: "Sì, da due settimane abbiamo problemi con il portale." },

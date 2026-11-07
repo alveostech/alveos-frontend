@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import client from "@/sdk/client"
 import { useIssuesVersion } from "./issue-events"
+import { sourceKindOf } from "./issue-sources"
 import { groupMyWork, toDateKey, type MyWorkGroups } from "./my-work"
 import type { WorkFilter } from "./use-issue-chip-filters"
 import type { BoardIssue, ChecklistItem, Source } from "./types"
@@ -23,7 +24,7 @@ const loadMySources = async(): Promise<Source[]> => {
       ? data.map((source) => ({
         id: source.id,
         title: source.fileName,
-        kind: source.mimeType.startsWith("image/") ? "image" : "document",
+        kind: sourceKindOf(source.mimeType),
         proposedChanges: source.proposedChanges,
         issue: { id: source.issue.id, title: source.issue.title },
       }))

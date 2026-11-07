@@ -1,4 +1,4 @@
-import { FileText, Image, type LucideIcon } from "lucide-react"
+import { AudioLines, FileText, Image, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import type { Source, SourceKind } from "@/app/_lib/issues/types"
@@ -7,6 +7,7 @@ import { WorkItemMeta, WorkItemRow } from "./WorkItemRow"
 const KIND_ICONS: Record<SourceKind, LucideIcon> = {
   document: FileText,
   image: Image,
+  recording: AudioLines,
 }
 
 type SourceRowProps = {

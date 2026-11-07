@@ -10,6 +10,7 @@ import { AlvyActivityPanel } from "@/app/_components/alvy-activity-panel/AlvyAct
 import { AlvyHistoryPanel } from "@/app/_components/alvy-history/AlvyHistoryPanel"
 import { useAlvyPanel } from "@/app/_components/alvy-history/use-alvy-panel"
 import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
+import { AlvyTranscribedNotice } from "@/app/_components/alvy-transcribed-notice/AlvyTranscribedNotice"
 import { AssistantConversation } from "@/app/_components/assistant-chat/AssistantConversation"
 import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOverlay"
 import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
@@ -30,7 +31,10 @@ const SUGGESTIONS: { key: "attention" | "recurring" | "weekSummary", icon: Lucid
 export const AlvyScreen = () => {
   const t = useTranslations("alvyPage")
   const { user } = useSession()
-  const { activities, activeId, active, exchanges, ask, open, reset, rename, remove: removeActivity, confirm, dismiss } = useAssistantConversation()
+  const {
+    activities, activeId, active, exchanges, ask, open, reset, rename, remove: removeActivity, confirm, dismiss,
+    transcribed, dismissTranscribed, nameSpeakers,
+  } = useAssistantConversation()
   const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
   // `lg` and `xl`: the `max-*` classes of the panels.
   const historyPanel = useAlvyPanel({ storageName: "alvyHistoryOpen", narrowQuery: "(width < 64rem)" })
@@ -40,10 +44,16 @@ export const AlvyScreen = () => {
   const hasDetails = exchanges.some((exchange) => exchange.files.length > 0) || (active?.tickets.length ?? 0) > 0
   const savedId = active?.id ?? null
 
-  // the composer only sends once every file is uploaded; failed ones stay behind
+  // the composer only sends once every file is uploaded (recordings are transcribed after); failed ones stay behind
   const handleAsk = (question: string) => {
     clear()
     void ask(question, ready)
+  }
+
+  // the recording is already in the conversation: the question only asks Alvy to read it, leaving the composer as it is
+  const handleAnalyze = (recording: { fileId: number, fileName: string }) => {
+    dismissTranscribed(recording.fileId)
+    void ask(t("analyzeRecording", { name: recording.fileName }))
   }
 
   const handleNew = () => {
@@ -64,7 +74,7 @@ export const AlvyScreen = () => {
       onSend={handleAsk}
       files={files}
       rejected={rejected}
-      onAddFiles={add}
+      onAddFiles={(added) => void add(added)}
       onRemoveFile={remove}
       departments={ALVY_DEPARTMENTS}
       citations={ALVY_CITATIONS}
@@ -149,7 +159,10 @@ export const AlvyScreen = () => {
                   {/* Remounted per activity, so that opening one scrolls to its end. */}
                   <AssistantConversation key={activeId} exchanges={exchanges} active onConfirmAction={confirm} onDismissAction={dismiss} />
                 </div>
-                <div className="mx-auto w-full max-w-[788px] shrink-0 px-6 pb-4">{composer(true)}</div>
+                <div className="mx-auto w-full max-w-[788px] shrink-0 px-6 pb-4">
+                  <AlvyTranscribedNotice recordings={transcribed} onAnalyze={handleAnalyze} onDismiss={dismissTranscribed} />
+                  {composer(true)}
+                </div>
               </div>
               {active && hasDetails && (
                 <AlvyActivityPanel
@@ -159,6 +172,7 @@ export const AlvyScreen = () => {
                   onToggle={activityPanel.toggle}
                   onConfirmTicket={confirm}
                   onDismissTicket={dismiss}
+                  onNameSpeakers={nameSpeakers}
                 />
               )}
             </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, type ReactNode } from "react"
-import { FileText, Image, RotateCcw, Upload, type LucideIcon } from "lucide-react"
+import { AudioLines, FileText, Image, RotateCcw, Upload, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { SOURCE_FILE_ACCEPT } from "@/app/_lib/issues/issue-sources"
@@ -10,6 +10,7 @@ import type { IssueSource, SourceKind } from "@/app/_lib/issues/types"
 const KIND_ICONS: Record<SourceKind, LucideIcon> = {
   document: FileText,
   image: Image,
+  recording: AudioLines,
 }
 
 // A change set waiting for review stands out in amber.

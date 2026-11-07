@@ -1,5 +1,6 @@
 import client from "@/sdk/client"
 import type { IssueSourceSchema } from "@/sdk/api"
+import { RECORDING_EXTENSIONS, checkRecording, isRecordingFile } from "@/app/_lib/recordings/recordings"
 import { uploadIssueAttachment } from "./issue-attachments"
 import type {
   ChangeDecision,
@@ -18,10 +19,17 @@ type EditOptions = { people: PersonRef[], statuses: IssueStatus[] }
 
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"]
 
-/** For a file input's `accept`: the documents and images the review reads. */
-export const SOURCE_FILE_ACCEPT = ".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.gif,.webp"
+/** For a file input's `accept`: the documents, images and recordings the review reads. */
+export const SOURCE_FILE_ACCEPT = [".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.gif,.webp", ...RECORDING_EXTENSIONS.map((extension) => `.${extension}`)].join(",")
 
-const kindOf = (mimeType: string): SourceKind => (IMAGE_TYPES.includes(mimeType) ? "image" : "document")
+const RECORDING_TYPES = ["audio/", "video/"]
+
+export const sourceKindOf = (mimeType: string): SourceKind => {
+  if (IMAGE_TYPES.includes(mimeType)) {
+    return "image"
+  }
+  return RECORDING_TYPES.some((prefix) => mimeType.startsWith(prefix)) ? "recording" : "document"
+}
 
 const FAILURES: Record<NonNullable<IssueSourceSchema["failure"]>, SourceFailure> = {
   UNSUPPORTED: "unsupported",
@@ -31,7 +39,7 @@ const FAILURES: Record<NonNullable<IssueSourceSchema["failure"]>, SourceFailure>
 
 /** An API source as the issue's list shows it. */
 export const toIssueSource = (source: IssueSourceSchema): IssueSource => {
-  const base = { id: source.id, title: source.fileName, kind: kindOf(source.mimeType), uploadedBy: source.uploader?.name ?? "" }
+  const base = { id: source.id, title: source.fileName, kind: sourceKindOf(source.mimeType), uploadedBy: source.uploader?.name ?? "" }
   switch (source.status) {
     case "PROCESSING":
       return { ...base, state: "processing" }
@@ -124,12 +132,14 @@ export const loadSourceReview = async(issue: IssueDetail, source: IssueSourceSch
     // the drawer still shows the review, with nothing to pick from when editing a change
   }
   const proposed = (changes: ApiChange[]) => changes.flatMap((change) => toProposedChange(change, issue, options) ?? [])
+  const { transcript } = source
   return {
     format: fileFormat(source.fileName),
-    durationSeconds: null,
+    durationSeconds: source.durationSeconds,
     summary: source.review.summary,
     highlights: source.review.highlights,
-    transcript: [],
+    transcript: transcript?.lines.map((line) => ({ at: line.at, speaker: line.speakerName, text: line.text })) ?? [],
+    recording: transcript && { attachmentId: source.attachmentId, placeholder: transcript.provider === "MOCK", speakers: transcript.speakers },
     changes: proposed(source.review.changes),
     applied: proposed(source.appliedChanges ?? []),
     draft: source.draft?.flatMap((decision) => {
@@ -140,9 +150,20 @@ export const loadSourceReview = async(issue: IssueDetail, source: IssueSourceSch
   }
 }
 
-/** Uploads `file` to the issue and makes it a source: the API reviews it in the background. `null` when it's refused. */
+/**
+ * Uploads `file` to the issue and makes it a source: the API reviews it in the background (a recording
+ * once transcribed). `null` when it's refused, e.g. a recording too long or whose duration can't be read.
+ */
 export const createIssueSource = async(issueId: number, file: File): Promise<IssueSourceSchema | null> => {
-  const attachment = await uploadIssueAttachment(issueId, file)
+  let durationSeconds: number | undefined
+  if (isRecordingFile(file)) {
+    const check = await checkRecording(file)
+    if ("refusal" in check) {
+      return null
+    }
+    durationSeconds = check.durationSeconds
+  }
+  const attachment = await uploadIssueAttachment(issueId, file, durationSeconds)
   if (!attachment) {
     return null
   }
@@ -188,3 +209,17 @@ export const applyIssueSource = ({ issueId, sourceId }: SourceAction, decisions:
 
 export const retryIssueSource = ({ issueId, sourceId }: SourceAction) =>
   sourceOrNull(client.issues.retryIssueSource({ handler: { targetIssueId: issueId }, issueId, sourceId }))
+
+/** Names the speakers of a source's recording (`null`: back to the suggestion). */
+export const nameIssueSourceSpeakers = ({ issueId, sourceId }: SourceAction, speakers: { label: string, name: string | null }[]) =>
+  sourceOrNull(client.issues.nameIssueSourceSpeakers({ handler: { targetIssueId: issueId }, issueId, sourceId, speakers }))
+
+/** A URL to play a source's recording, for a few minutes; `null` when the API doesn't give it. */
+export const fetchRecordingUrl = async(issueId: number, attachmentId: number) => {
+  try {
+    const { status, data } = await client.issues.getIssueAttachmentDownloadUrl({ handler: { targetIssueId: issueId }, attachmentId })
+    return status === 200 ? data.url : null
+  } catch {
+    return null
+  }
+}

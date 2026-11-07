@@ -1,4 +1,5 @@
 import type client from "@/sdk/client"
+import type { RecordingSpeaker } from "@/app/_lib/recordings/recordings"
 import type { AssistantFile } from "./assistant-files"
 import type { AssistantAction } from "./ask-assistant-stream"
 
@@ -16,8 +17,20 @@ export type AssistantTranscriptLine = {
   ticketKey?: string
 }
 
-/** What was said in a recording, which is told apart by its file's name. */
-export type AssistantTranscript = { fileName: string, durationSeconds: number, lines: AssistantTranscriptLine[] }
+/**
+ * What was said in a recording, which is told apart by its file's name: still `processing` (no lines yet),
+ * `ready`, or `failed`. `placeholder`: example lines, not what's said (real transcription is off). Once
+ * ready, its speakers can be named.
+ */
+export type AssistantTranscript = {
+  fileId: number
+  fileName: string
+  status: "processing" | "ready" | "failed"
+  durationSeconds: number
+  placeholder: boolean
+  speakers: RecordingSpeaker[]
+  lines: AssistantTranscriptLine[]
+}
 
 /** A change to an issue's property, names not ids: as it was when proposed. */
 export type AssistantTicketChange = { field: "status" | "priority" | "assignee" | "due" | "labels", from: string | null, to: string | null }
