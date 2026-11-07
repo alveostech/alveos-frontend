@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 import type { StatCardDeltaTone } from "@/app/_components/stat-card/StatCard"
+import type { ReportCardSurface } from "@/app/_components/report-card/ReportCard"
 
 export type StatStripItem = {
   label: string
@@ -19,10 +20,23 @@ const DELTA_TONE_CLASSES: Record<StatCardDeltaTone, string> = {
  * Peer figures in one container split by thin lines, smaller than a row of `StatCard`s:
  * for a few headline numbers that sit above the chart they summarise.
  */
-export const StatStrip = ({ items, className }: { items: StatStripItem[], className?: string }) => (
+export const StatStrip = ({
+  items,
+  className,
+  surface = "default",
+}: {
+  items: StatStripItem[]
+  className?: string
+  /** As on `ReportCard`: `dashboard` takes the home's card grey on dark. */
+  surface?: ReportCardSurface
+}) => (
   <dl
     // Two per row on a phone, one column per figure from `sm` up.
-    className={`grid grid-cols-2 rounded-lg border border-black/8 bg-white sm:grid-cols-[repeat(var(--stat-columns),minmax(0,1fr))] sm:divide-x sm:divide-black/8 dark:border-white/[.145] dark:bg-white/[.03] sm:dark:divide-white/10 ${className ?? ""}`}
+    className={`grid grid-cols-2 rounded-lg border sm:grid-cols-[repeat(var(--stat-columns),minmax(0,1fr))] sm:divide-x sm:divide-black/8 sm:dark:divide-white/10 ${
+      surface === "dashboard"
+        ? "border-black/8 bg-white dark:border-[#26262a] dark:bg-[#1a1a1d]"
+        : "border-black/8 bg-white dark:border-white/[.145] dark:bg-white/[.03]"
+    } ${className ?? ""}`}
     style={{ "--stat-columns": items.length } as CSSProperties}
   >
     {items.map((item) => (

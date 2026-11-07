@@ -24,6 +24,12 @@ type DashboardPageProps = {
   headerDivider?: boolean
   /** Fixes the page to the viewport's height, so the content scrolls inside itself (e.g. a board's columns) instead of the page. */
   fillViewport?: boolean
+  /**
+   * Opt-in, for a page with no breadcrumb whose `titleAside` is taller than one line (e.g. a heading over a sentence):
+   * drops the empty breadcrumb row, puts the actions on the aside's last line, and starts the content closer to the
+   * header. The title then no longer sits in the same spot as on the other pages; leave it off everywhere else.
+   */
+  compact?: boolean
   children: ReactNode
 }
 
@@ -39,6 +45,7 @@ export const DashboardPage = ({
   headerBottom,
   headerDivider = true,
   fillViewport = false,
+  compact = false,
   children,
 }: DashboardPageProps) => {
   return (
@@ -48,9 +55,12 @@ export const DashboardPage = ({
           headerBottom ? "" : "pb-3"
         }`}
       >
-        <div className="mb-0.5 h-4">
-          {breadcrumbItems && <Breadcrumb items={breadcrumbItems} leadAsTitle={breadcrumbLeadAsTitle} />}
-        </div>
+        {/* Reserved even when empty, so titles line up across pages; a compact page with no breadcrumb drops it. */}
+        {!(compact && !breadcrumbItems) && (
+          <div className="mb-0.5 h-4">
+            {breadcrumbItems && <Breadcrumb items={breadcrumbItems} leadAsTitle={breadcrumbLeadAsTitle} />}
+          </div>
+        )}
         {/* Always reserves the header controls' height (h-8), so the title sits in the same spot on every page. */}
         <div className={`flex min-h-8 justify-between gap-4 ${titleAsideOnBaseline ? "items-baseline" : "items-center"}`}>
           <h1 className={hideTitle ? "sr-only" : "text-page-title font-medium tracking-[-0.02em] text-black dark:text-zinc-50"}>
@@ -64,13 +74,13 @@ export const DashboardPage = ({
             </div>
           )}
           {/* ml-auto keeps the actions on the right when the title is hidden. */}
-          {headerActions && <div className="ml-auto flex items-center gap-2 self-center">{headerActions}</div>}
+          {headerActions && <div className={`ml-auto flex items-center gap-2 ${compact ? "self-end" : "self-center"}`}>{headerActions}</div>}
         </div>
         {headerBottom}
       </header>
 
       {/* A flex column, so content that asks for `flex-1` fills the page height. */}
-      <main className={`flex flex-1 flex-col ${headerDivider ? "p-8" : "px-6 pt-3 pb-8"} ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
+      <main className={`flex flex-1 flex-col ${headerDivider ? (compact ? "px-8 pt-5 pb-8" : "p-8") : "px-6 pt-3 pb-8"} ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
     </div>
   )
 }

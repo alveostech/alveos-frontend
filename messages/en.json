@@ -263,6 +263,11 @@
       "byDepartment": "By department",
       "showAll": "Show all ({count})",
       "showLess": "Show less"
+    },
+    "filters": {
+      "periodPrefix": "Period:",
+      "departmentPrefix": "Department:",
+      "projectPrefix": "Project:"
     }
   },
   "knowledgeBase": {

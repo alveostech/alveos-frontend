@@ -18,6 +18,7 @@ import { StatStrip } from "@/app/_components/stat-strip/StatStrip"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
+import { Select } from "@/app/_components/input/Select"
 import { SwitchButton } from "@/app/_components/input/Switch"
 import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useProjects } from "@/app/_lib/issues/use-projects"
@@ -170,8 +171,10 @@ export const Insights = () => {
     },
   ] as const
 
+  // Above the chart, on the overview only, in the home's card grey like the cards around it.
   const kpis = (
     <StatStrip
+      surface="dashboard"
       items={[
         {
           label: t("received"),
@@ -310,6 +313,8 @@ export const Insights = () => {
       }
       // Not shown: the intro under it says what the page is. Still the page's h1 for screen readers.
       hideTitle
+      // No breadcrumb row above the intro, the tabs and Export on its second line, the filters closer under it.
+      compact
       // The tabs, a divider, then Export: all h-8, so the header row keeps its height.
       headerActions={
         <>
@@ -352,73 +357,67 @@ export const Insights = () => {
         </div>
       }
     >
-      <div className="flex min-w-0 flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-5">
         {/* The filters open the page; the tabs are in the header. */}
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-              {t("period")}
-              <select
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          {/* The KB's Select at the toolbar size (h-8), its name inside as a prefix, as on the Users page. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="w-52">
+              <Select
+                id="insights-period"
+                size="sm"
+                prefix={t("filters.periodPrefix")}
                 value={period}
-                onChange={(event) => {
-                  setPeriod(event.target.value as Period)
+                onChange={(value) => {
+                  setPeriod(value as Period)
                   setExported(false)
                 }}
-                className={selectClass}
-              >
-                {PERIODS.map((value) => (
-                  <option key={value} value={value}>
-                    {t(`periods.${value}`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-              {t("department")}
-              <select
-                value={department}
-                onChange={(event) => {
-                  setDepartment(
-                    event.target.value === "all"
-                      ? "all"
-                      : Number(event.target.value),
-                  )
+                options={PERIODS.map((value) => ({
+                  value,
+                  label: t(`periods.${value}`),
+                }))}
+              />
+            </div>
+            <div className="w-60">
+              <Select
+                id="insights-department"
+                size="sm"
+                prefix={t("filters.departmentPrefix")}
+                value={String(department)}
+                onChange={(value) => {
+                  setDepartment(value === "all" ? "all" : Number(value))
                   setExported(false)
                 }}
-                className={selectClass}
-              >
-                <option value="all">{t("all")}</option>
-                {departments?.map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-              {t("project")}
-              <select
-                value={project}
-                onChange={(event) => {
-                  setProject(
-                    event.target.value === "all"
-                      ? "all"
-                      : Number(event.target.value),
-                  )
+                options={[
+                  { value: "all", label: t("all") },
+                  ...(departments ?? []).map(({ id, name }) => ({
+                    value: String(id),
+                    label: name,
+                  })),
+                ]}
+              />
+            </div>
+            <div className="w-56">
+              <Select
+                id="insights-project"
+                size="sm"
+                prefix={t("filters.projectPrefix")}
+                value={String(project)}
+                onChange={(value) => {
+                  setProject(value === "all" ? "all" : Number(value))
                   setExported(false)
                 }}
-                className={selectClass}
-              >
-                <option value="all">{t("allProjects")}</option>
-                {myProjects.map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
+                options={[
+                  { value: "all", label: t("allProjects") },
+                  ...myProjects.map(({ id, name }) => ({
+                    value: String(id),
+                    label: name,
+                  })),
+                ]}
+              />
+            </div>
             {/* The KB's switch, toggle first and its words after, on the filters' line. */}
-            <div className="flex min-h-9 items-center gap-2 sm:ml-2">
+            <div className="flex min-h-8 items-center gap-2 sm:ml-2">
               <SwitchButton
                 size="sm"
                 checked={comparing}
@@ -437,13 +436,13 @@ export const Insights = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="flex min-h-9 cursor-pointer items-center rounded text-sm text-zinc-500 underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
+              className="flex min-h-8 cursor-pointer items-center rounded text-sm text-zinc-500 underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
             >
               {t("reset")}
             </button>
           </div>
-          {/* The range the figures cover, in the top right corner under the header. */}
-          <p className="self-start text-xs text-zinc-400 sm:ml-auto">
+          {/* The range the figures cover, on the filters' line, at its right end. */}
+          <p className="text-xs text-zinc-400 sm:ml-auto">
             {date(ranges.current.from)} – {date(ranges.current.to)}
           </p>
         </div>
@@ -453,10 +452,8 @@ export const Insights = () => {
           aria-label={t(report)}
           className="flex flex-col gap-5"
         >
-          {/* On the overview the figures sit above the chart instead, as wide as it. */}
-          {(report !== "overview" || !tickets.length) && kpis}
           {!tickets.length ? (
-            <ReportCard title={t("empty")}>
+            <ReportCard surface="dashboard" title={t("empty")}>
               <Button variant="secondary" onClick={resetFilters}>
                 {t("reset")}
               </Button>
@@ -486,6 +483,7 @@ export const Insights = () => {
                     </div>
                     <div className="flex min-w-0 flex-col gap-5">
                       <ReportCard
+                        surface="dashboard"
                         title={t("snapshot")}
                         description={t("snapshotDescription")}
                       >
@@ -566,6 +564,7 @@ export const Insights = () => {
                   </p>
                   <div className="grid gap-5 lg:grid-cols-2">
                     <ReportCard
+                      surface="dashboard"
                       title={t("responseDistribution")}
                       description={t("responseDistributionDescription")}
                     >
@@ -592,6 +591,7 @@ export const Insights = () => {
                       </div>
                     </ReportCard>
                     <ReportCard
+                      surface="dashboard"
                       title={t("sla")}
                       description={t("slaDescription")}
                     >
@@ -627,6 +627,7 @@ export const Insights = () => {
               )}
               {report === "teams" && (
                 <ReportCard
+                  surface="dashboard"
                   title={t("teamTitle")}
                   description={t("teamDescription")}
                   action={

@@ -33,7 +33,9 @@ export const VolumeCard = ({
   ]
 
   return (
+    // The overview's cards share the home's grey.
     <ReportCard
+      surface="dashboard"
       title={t("volume")}
       action={
         <div className="flex flex-wrap items-center gap-4">

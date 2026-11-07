@@ -263,6 +263,11 @@
       "byDepartment": "Pe departamente",
       "showAll": "Arată toate ({count})",
       "showLess": "Arată mai puține"
+    },
+    "filters": {
+      "periodPrefix": "Perioadă:",
+      "departmentPrefix": "Departament:",
+      "projectPrefix": "Proiect:"
     }
   },
   "knowledgeBase": {

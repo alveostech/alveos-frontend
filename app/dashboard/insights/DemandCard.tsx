@@ -194,7 +194,9 @@ export const DemandCard = ({
   }
 
   return (
+    // The overview's cards share the home's grey.
     <ReportCard
+      surface="dashboard"
       title={t("demand.title")}
       description={t("demand.description")}
       action={
