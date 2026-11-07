@@ -15,7 +15,7 @@ export const KnowledgeBase = () => {
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   return (
-    <DashboardPage title={t("title")}>
+    <DashboardPage title={t("title")} fillViewport>
       <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">{t("intro")}</p>
 
       {loading || activeOrganizationId === null ? (
@@ -25,6 +25,7 @@ export const KnowledgeBase = () => {
           organizationId={activeOrganizationId}
           spaces={spaces}
           membership={membership}
+          fill
         />
       )}
     </DashboardPage>

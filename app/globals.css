@@ -67,6 +67,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* A control's label is not text to copy: a drag or select-all across the page leaves buttons and tabs alone. */
+@layer base {
+  button,
+  [role="button"],
+  [role="tab"] {
+    user-select: none;
+  }
+}
+
 /* No native scrollbars anywhere: ScrollLine shows where you are instead. */
 * {
   scrollbar-width: none;

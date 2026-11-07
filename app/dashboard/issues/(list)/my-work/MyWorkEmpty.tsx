@@ -33,7 +33,7 @@ export const MyWorkEmpty = () => {
   }
 
   return (
-    <EmptyState icon={SquareCheck} title={t("title")} description={t("description")}>
+    <EmptyState fill icon={SquareCheck} title={t("title")} description={t("description")}>
       <EmptyStateCard
         icon={Inbox}
         title={tTabs("triage")}
