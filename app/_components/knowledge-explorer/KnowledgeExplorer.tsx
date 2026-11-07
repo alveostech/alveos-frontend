@@ -58,6 +58,8 @@ type KnowledgeExplorerProps = {
   membership: OrganizationMembership | undefined
   /** Rendered under the space tree, e.g. a link to another section. */
   treeFooter?: ReactNode
+  /** From md up, grows to the height it's given (a `fillViewport` page's content) instead of a viewport estimate. */
+  fill?: boolean
 }
 
 /** Where a dialog acts: the space, and the folder new content goes into. */
@@ -89,6 +91,7 @@ export const KnowledgeExplorer = ({
   spaces,
   membership,
   treeFooter,
+  fill = false,
 }: KnowledgeExplorerProps) => {
   const t = useTranslations("knowledgeExplorer")
   const pathname = usePathname()
@@ -499,8 +502,12 @@ export const KnowledgeExplorer = ({
 
   return (
     // From md up the explorer fits the viewport (12rem ≈ the page chrome around it):
-    // the trees and the content scroll inside it, never the page.
-    <div className="flex min-h-[36rem] flex-1 flex-col rounded-xl border border-black/8 bg-white text-black md:h-[calc(100dvh-12rem)] md:min-h-112 md:flex-none md:flex-row md:overflow-hidden dark:border-white/[.145] dark:bg-black dark:text-zinc-50">
+    // the trees and the content scroll inside it, never the page. With `fill`, it takes the page's remaining height.
+    <div
+      className={`flex min-h-[36rem] flex-1 flex-col rounded-xl border border-black/8 bg-white text-black md:min-h-112 md:flex-row md:overflow-hidden dark:border-white/[.145] dark:bg-black dark:text-zinc-50 ${
+        fill ? "" : "md:h-[calc(100dvh-12rem)] md:flex-none"
+      }`}
+    >
       <aside className="flex max-h-64 shrink-0 flex-col gap-1 overflow-y-auto border-b border-black/8 p-2 md:max-h-none md:w-64 md:overflow-y-visible md:border-r md:border-b-0 dark:border-white/[.145]">
         {/* Each tree scrolls on its own; when both overflow they share the height. */}
         {organizationSpace && (

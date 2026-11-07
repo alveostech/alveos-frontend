@@ -7,11 +7,17 @@ type EmptyStateProps = {
   description: string
   /** What the user can do instead, e.g. `EmptyStateCard`s. */
   children?: ReactNode
+  /** Grows to the height it's given (e.g. a `fillViewport` page's content), with its content centred in it. */
+  fill?: boolean
 }
 
 /** Takes the place of a list or board with nothing in it: says why, and where to go from here. */
-export const EmptyState = ({ icon: Icon, title, description, children }: EmptyStateProps) => (
-  <div className="flex flex-col items-center gap-6 rounded-xl border border-black/8 bg-white px-6 py-10 text-center dark:border-white/[.145] dark:bg-black">
+export const EmptyState = ({ icon: Icon, title, description, children, fill = false }: EmptyStateProps) => (
+  <div
+    className={`flex flex-col items-center gap-6 rounded-xl border border-black/8 bg-white px-6 py-10 text-center dark:border-white/[.145] dark:bg-black ${
+      fill ? "flex-1 justify-center" : ""
+    }`}
+  >
     <div className="flex flex-col items-center gap-3">
       <span className="flex size-12 items-center justify-center rounded-xl border border-black/8 bg-black/[.02] dark:border-white/10 dark:bg-white/[.06]">
         <Icon aria-hidden className="size-5 text-emerald-600 dark:text-emerald-400" />
