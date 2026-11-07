@@ -242,25 +242,28 @@ export const Sidebar = () => {
               })}
           </nav>
 
-          <SidebarSection label={t("workspace")} compact={collapsed}>
-            <SidebarLink
-              href="/dashboard/projects"
-              label={t("projects")}
-              icon={Folders}
-              pathname={pathname}
-              collapsed={collapsed}
-            />
-            {/* Org admins see every department; the rest, those they belong to. */}
-            {(isOrganizationAdmin || myDepartments.length > 0) && (
+          {/* Projects and departments live in an organization: nothing to show to someone in none (e.g. staff). */}
+          {activeMembership && (
+            <SidebarSection label={t("workspace")} compact={collapsed}>
               <SidebarLink
-                href="/dashboard/departments"
-                label={t("yourDepartments")}
-                icon={Users}
+                href="/dashboard/projects"
+                label={t("projects")}
+                icon={Folders}
                 pathname={pathname}
                 collapsed={collapsed}
               />
-            )}
-          </SidebarSection>
+              {/* Org admins see every department; the rest, those they belong to. */}
+              {(isOrganizationAdmin || myDepartments.length > 0) && (
+                <SidebarLink
+                  href="/dashboard/departments"
+                  label={t("yourDepartments")}
+                  icon={Users}
+                  pathname={pathname}
+                  collapsed={collapsed}
+                />
+              )}
+            </SidebarSection>
+          )}
 
           {adminItems.length > 0 && (
             <SidebarSection label={t("admin")} compact={collapsed}>

@@ -1,6 +1,7 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useEffect, type ReactNode } from "react"
+import { useRouter } from "next/navigation"
 import { AlignLeft, Repeat, Zap, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AlvyComposer } from "@/app/_components/alvy-composer/AlvyComposer"
@@ -33,7 +34,15 @@ const SUGGESTIONS: { key: "attention" | "recurring" | "weekSummary", icon: Lucid
 /** The Alvy page: its history on the left; a welcome with the sphere until the first question, then the conversation. */
 export const AlvyScreen = () => {
   const t = useTranslations("alvyPage")
-  const { user } = useSession()
+  const { user, loading, activeOrganizationId } = useSession()
+  const router = useRouter()
+  // Alvy works inside an organization: staff in none land on their own dashboard instead
+  const staffHome = !loading && user?.role === "STAFF" && activeOrganizationId === null
+  useEffect(() => {
+    if (staffHome) {
+      router.replace("/dashboard/staff")
+    }
+  }, [staffHome, router])
   const {
     activities, activeId, active, exchanges, ask, open, reset, rename, remove: removeActivity, confirm, dismiss,
     transcribed, dismissTranscribed, nameSpeakers, stoppable, stop,

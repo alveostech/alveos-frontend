@@ -2023,6 +2023,82 @@
       "mismatch": "The passwords don’t match.",
       "tooMany": "Too many attempts. Wait a few minutes and try again.",
       "failed": "Couldn’t create your account. Try again."
+    },
+    "staffDescription": "You’re invited to the Alveos staff. Set your name and password to get started.",
+    "staffAndOrganizationsDescription": "You’re invited to the Alveos staff and to {organizations}. Set your name and password to get started."
+  },
+  "staff": {
+    "title": "Staff",
+    "tabsLabel": "Staff sections",
+    "tabs": {
+      "team": "Staff",
+      "audit": "Audit log"
+    },
+    "team": {
+      "invite": "Invite staff",
+      "you": "You",
+      "empty": "No staff yet.",
+      "loadError": "Couldn’t load the staff. Reload the page to try again.",
+      "actionError": "That didn’t work. Try again.",
+      "inviteSent": "Invite sent to {email}.",
+      "staffAdded": "{email} is now staff.",
+      "inviteResent": "New invite sent to {email}.",
+      "columns": {
+        "person": "Person",
+        "since": "Since"
+      },
+      "actions": {
+        "label": "Actions for {name}",
+        "resendInvite": "Resend invite",
+        "withdrawInvite": "Withdraw invite",
+        "revoke": "Remove from staff"
+      },
+      "revokeModal": {
+        "title": "Remove {name} from the staff?",
+        "body": "They keep their account and their organizations, but lose the staff dashboard and are signed out everywhere.",
+        "confirm": "Remove from staff"
+      },
+      "withdrawModal": {
+        "title": "Withdraw the invite to {name}?",
+        "body": "Their invite link stops working. If they’re in no organization, their pending account is deleted.",
+        "confirm": "Withdraw invite"
+      }
+    },
+    "audit": {
+      "empty": "Nothing logged yet.",
+      "loadError": "Couldn’t load the audit log. Reload the page to try again.",
+      "deletedAccount": "Deleted account",
+      "columns": {
+        "when": "When",
+        "who": "Who",
+        "action": "Action",
+        "target": "About"
+      },
+      "toolbar": {
+        "actionPrefix": "Action:",
+        "any": "Any"
+      },
+      "actions": {
+        "STAFF_INVITED": "Invited to the staff",
+        "STAFF_INVITE_RESENT": "Resent a staff invite",
+        "STAFF_REVOKED": "Removed from the staff"
+      }
+    }
+  },
+  "inviteStaffModal": {
+    "title": "Invite to the staff",
+    "description": "Staff see every organization on the platform and manage it from this dashboard.",
+    "name": "Name",
+    "nameCaption": "Used only for a new account: they can change it.",
+    "email": "Email",
+    "cancel": "Cancel",
+    "send": "Send invite",
+    "errors": {
+      "nameRequired": "Enter a name.",
+      "emailRequired": "Enter an email.",
+      "invalidEmail": "Enter a valid email.",
+      "alreadyStaff": "This person is already staff or invited, or their account is blocked.",
+      "failed": "Couldn’t send the invite. Try again."
     }
   },
   "forgotPassword": {

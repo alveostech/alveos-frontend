@@ -2023,6 +2023,82 @@
       "mismatch": "Die Passwörter stimmen nicht überein.",
       "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
       "failed": "Konto konnte nicht erstellt werden. Versuch es noch einmal."
+    },
+    "staffDescription": "Du bist ins Alveos-Staff eingeladen. Lege Namen und Passwort fest, um loszulegen.",
+    "staffAndOrganizationsDescription": "Du bist ins Alveos-Staff und zu {organizations} eingeladen. Lege Namen und Passwort fest, um loszulegen."
+  },
+  "staff": {
+    "title": "Staff",
+    "tabsLabel": "Staff-Bereiche",
+    "tabs": {
+      "team": "Staff",
+      "audit": "Audit-Log"
+    },
+    "team": {
+      "invite": "Ins Staff einladen",
+      "you": "Du",
+      "empty": "Noch niemand im Staff.",
+      "loadError": "Das Staff konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+      "actionError": "Das hat nicht geklappt. Versuch es noch einmal.",
+      "inviteSent": "Einladung an {email} gesendet.",
+      "staffAdded": "{email} ist jetzt im Staff.",
+      "inviteResent": "Neue Einladung an {email} gesendet.",
+      "columns": {
+        "person": "Person",
+        "since": "Seit"
+      },
+      "actions": {
+        "label": "Aktionen für {name}",
+        "resendInvite": "Einladung erneut senden",
+        "withdrawInvite": "Einladung zurückziehen",
+        "revoke": "Aus dem Staff entfernen"
+      },
+      "revokeModal": {
+        "title": "{name} aus dem Staff entfernen?",
+        "body": "Konto und Organisationen bleiben, aber das Staff-Dashboard geht verloren, und alle Sitzungen werden beendet.",
+        "confirm": "Aus dem Staff entfernen"
+      },
+      "withdrawModal": {
+        "title": "Einladung an {name} zurückziehen?",
+        "body": "Der Einladungslink funktioniert nicht mehr. Ohne Organisation wird das ausstehende Konto gelöscht.",
+        "confirm": "Einladung zurückziehen"
+      }
+    },
+    "audit": {
+      "empty": "Noch nichts protokolliert.",
+      "loadError": "Das Audit-Log konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+      "deletedAccount": "Gelöschtes Konto",
+      "columns": {
+        "when": "Wann",
+        "who": "Wer",
+        "action": "Aktion",
+        "target": "Betrifft"
+      },
+      "toolbar": {
+        "actionPrefix": "Aktion:",
+        "any": "Alle"
+      },
+      "actions": {
+        "STAFF_INVITED": "Ins Staff eingeladen",
+        "STAFF_INVITE_RESENT": "Staff-Einladung erneut gesendet",
+        "STAFF_REVOKED": "Aus dem Staff entfernt"
+      }
+    }
+  },
+  "inviteStaffModal": {
+    "title": "Ins Staff einladen",
+    "description": "Das Staff sieht alle Organisationen der Plattform und verwaltet sie in diesem Dashboard.",
+    "name": "Name",
+    "nameCaption": "Nur für ein neues Konto: Der Name lässt sich später ändern.",
+    "email": "E-Mail",
+    "cancel": "Abbrechen",
+    "send": "Einladung senden",
+    "errors": {
+      "nameRequired": "Gib einen Namen ein.",
+      "emailRequired": "Gib eine E-Mail-Adresse ein.",
+      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+      "alreadyStaff": "Diese Person ist schon im Staff oder eingeladen, oder ihr Konto ist gesperrt.",
+      "failed": "Die Einladung konnte nicht gesendet werden. Versuch es noch einmal."
     }
   },
   "forgotPassword": {

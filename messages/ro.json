@@ -2023,6 +2023,82 @@
       "mismatch": "Parolele nu coincid.",
       "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
       "failed": "Contul nu a putut fi creat. Încearcă din nou."
+    },
+    "staffDescription": "Ai o invitație în echipa staff Alveos. Setează-ți numele și parola ca să începi.",
+    "staffAndOrganizationsDescription": "Ai o invitație în echipa staff Alveos și în {organizations}. Setează-ți numele și parola ca să începi."
+  },
+  "staff": {
+    "title": "Staff",
+    "tabsLabel": "Secțiuni staff",
+    "tabs": {
+      "team": "Staff",
+      "audit": "Jurnal de audit"
+    },
+    "team": {
+      "invite": "Invită în staff",
+      "you": "Tu",
+      "empty": "Încă nu e nimeni în staff.",
+      "loadError": "Nu am putut încărca echipa staff. Reîncarcă pagina ca să încerci din nou.",
+      "actionError": "Nu a funcționat. Încearcă din nou.",
+      "inviteSent": "Invitație trimisă către {email}.",
+      "staffAdded": "{email} face acum parte din staff.",
+      "inviteResent": "Invitație nouă trimisă către {email}.",
+      "columns": {
+        "person": "Persoană",
+        "since": "Din"
+      },
+      "actions": {
+        "label": "Acțiuni pentru {name}",
+        "resendInvite": "Retrimite invitația",
+        "withdrawInvite": "Retrage invitația",
+        "revoke": "Scoate din staff"
+      },
+      "revokeModal": {
+        "title": "Scoți persoana {name} din staff?",
+        "body": "Își păstrează contul și organizațiile, dar pierde dashboard-ul staff și e deconectată peste tot.",
+        "confirm": "Scoate din staff"
+      },
+      "withdrawModal": {
+        "title": "Retragi invitația pentru {name}?",
+        "body": "Linkul de invitație nu mai funcționează. Dacă persoana nu e în nicio organizație, contul în așteptare e șters.",
+        "confirm": "Retrage invitația"
+      }
+    },
+    "audit": {
+      "empty": "Nimic înregistrat încă.",
+      "loadError": "Nu am putut încărca jurnalul de audit. Reîncarcă pagina ca să încerci din nou.",
+      "deletedAccount": "Cont șters",
+      "columns": {
+        "when": "Când",
+        "who": "Cine",
+        "action": "Acțiune",
+        "target": "Despre"
+      },
+      "toolbar": {
+        "actionPrefix": "Acțiune:",
+        "any": "Oricare"
+      },
+      "actions": {
+        "STAFF_INVITED": "Invitație în staff",
+        "STAFF_INVITE_RESENT": "Invitație staff retrimisă",
+        "STAFF_REVOKED": "Scoatere din staff"
+      }
+    }
+  },
+  "inviteStaffModal": {
+    "title": "Invită în staff",
+    "description": "Echipa staff vede toate organizațiile de pe platformă și le gestionează din acest dashboard.",
+    "name": "Nume",
+    "nameCaption": "Folosit doar pentru un cont nou: îl poate schimba.",
+    "email": "Email",
+    "cancel": "Anulează",
+    "send": "Trimite invitația",
+    "errors": {
+      "nameRequired": "Introdu un nume.",
+      "emailRequired": "Introdu un email.",
+      "invalidEmail": "Introdu un email valid.",
+      "alreadyStaff": "Persoana e deja în staff sau invitată, ori contul ei e blocat.",
+      "failed": "Nu am putut trimite invitația. Încearcă din nou."
     }
   },
   "forgotPassword": {

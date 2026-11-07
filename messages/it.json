@@ -2023,6 +2023,82 @@
       "mismatch": "Le password non coincidono.",
       "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
       "failed": "Impossibile creare l’account. Riprova."
+    },
+    "staffDescription": "Hai un invito nello staff di Alveos. Imposta nome e password per iniziare.",
+    "staffAndOrganizationsDescription": "Hai un invito nello staff di Alveos e in {organizations}. Imposta nome e password per iniziare."
+  },
+  "staff": {
+    "title": "Staff",
+    "tabsLabel": "Sezioni dello staff",
+    "tabs": {
+      "team": "Staff",
+      "audit": "Registro attività"
+    },
+    "team": {
+      "invite": "Invita nello staff",
+      "you": "Tu",
+      "empty": "Ancora nessuno nello staff.",
+      "loadError": "Impossibile caricare lo staff. Ricarica la pagina per riprovare.",
+      "actionError": "Non ha funzionato. Riprova.",
+      "inviteSent": "Invito inviato a {email}.",
+      "staffAdded": "{email} ora fa parte dello staff.",
+      "inviteResent": "Nuovo invito inviato a {email}.",
+      "columns": {
+        "person": "Persona",
+        "since": "Dal"
+      },
+      "actions": {
+        "label": "Azioni per {name}",
+        "resendInvite": "Reinvia invito",
+        "withdrawInvite": "Ritira invito",
+        "revoke": "Togli dallo staff"
+      },
+      "revokeModal": {
+        "title": "Togliere {name} dallo staff?",
+        "body": "Mantiene il suo account e le sue organizzazioni, ma perde la dashboard staff e viene disconnesso ovunque.",
+        "confirm": "Togli dallo staff"
+      },
+      "withdrawModal": {
+        "title": "Ritirare l’invito a {name}?",
+        "body": "Il link d’invito smette di funzionare. Se non fa parte di nessuna organizzazione, il suo account in attesa viene eliminato.",
+        "confirm": "Ritira invito"
+      }
+    },
+    "audit": {
+      "empty": "Ancora nessuna attività registrata.",
+      "loadError": "Impossibile caricare il registro. Ricarica la pagina per riprovare.",
+      "deletedAccount": "Account eliminato",
+      "columns": {
+        "when": "Quando",
+        "who": "Chi",
+        "action": "Azione",
+        "target": "Riguarda"
+      },
+      "toolbar": {
+        "actionPrefix": "Azione:",
+        "any": "Tutte"
+      },
+      "actions": {
+        "STAFF_INVITED": "Invito nello staff",
+        "STAFF_INVITE_RESENT": "Invito staff reinviato",
+        "STAFF_REVOKED": "Rimozione dallo staff"
+      }
+    }
+  },
+  "inviteStaffModal": {
+    "title": "Invita nello staff",
+    "description": "Lo staff vede tutte le organizzazioni della piattaforma e le gestisce da questa dashboard.",
+    "name": "Nome",
+    "nameCaption": "Usato solo per un nuovo account: potrà cambiarlo.",
+    "email": "Email",
+    "cancel": "Annulla",
+    "send": "Invia invito",
+    "errors": {
+      "nameRequired": "Inserisci un nome.",
+      "emailRequired": "Inserisci un’email.",
+      "invalidEmail": "Inserisci un’email valida.",
+      "alreadyStaff": "Questa persona è già nello staff o invitata, oppure il suo account è bloccato.",
+      "failed": "Impossibile inviare l’invito. Riprova."
     }
   },
   "forgotPassword": {

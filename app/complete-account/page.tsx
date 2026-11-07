@@ -13,7 +13,7 @@ import { PasswordInput } from "@/app/_components/input/PasswordInput"
 // Same rule as the API (completeAccount)
 const MIN_PASSWORD_LENGTH = 8
 
-type Invite = { email: string, name: string, organizations: { id: number, name: string }[] }
+type Invite = { email: string, name: string, organizations: { id: number, name: string }[], staff: boolean }
 
 // Why a link can't be used, as the API says (`getInvite`/`completeAccount` 404)
 type InvalidReason = "NOT_FOUND" | "EXPIRED" | "ALREADY_USED"
@@ -83,6 +83,15 @@ const CompleteAccountPage = () => {
   }
 
   const { code, invite } = state
+  // what they're invited to: organizations, the Alveos staff, or both
+  const description = ({ organizations, staff }: Invite) => {
+    const names = organizations.map((organization) => organization.name).join(", ")
+    if (!staff) {
+      return t("description", { organizations: names })
+    }
+    return organizations.length > 0 ? t("staffAndOrganizationsDescription", { organizations: names }) : t("staffDescription")
+  }
+
   const nameError = showErrors && !name.trim() && t("errors.nameRequired")
   const passwordError = showErrors && password.length < MIN_PASSWORD_LENGTH && t("errors.tooShort", { min: MIN_PASSWORD_LENGTH })
   const confirmationError = showErrors && confirmation !== password && t("errors.mismatch")
@@ -114,15 +123,16 @@ const CompleteAccountPage = () => {
       return
     }
 
-    // signed in by completing: stays "submitting" while the dashboard loads
-    router.push("/dashboard")
+    // signed in by completing: stays "submitting" while the dashboard loads.
+    // Staff in no organization have nothing to do on the organization dashboard
+    router.push(invite.staff && invite.organizations.length === 0 ? "/dashboard/staff" : "/dashboard")
     router.refresh()
   }
 
   return (
     <AuthLayout
       title={t("title")}
-      description={t("description", { organizations: invite.organizations.map((organization) => organization.name).join(", ") })}
+      description={description(invite)}
     >
       <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
         <Input id="complete-account-email" type="email" size="lg" label={t("email")} value={invite.email} readOnly disabled />

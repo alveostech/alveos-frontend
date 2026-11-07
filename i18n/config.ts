@@ -23,5 +23,12 @@ export const NUMERIC_DATE: DateTimeFormatOptions = {
   day: "numeric",
 }
 
+// NUMERIC_DATE with the time, e.g. 9/23/2026, 2:05 PM in en — for logs, where the hour matters.
+export const NUMERIC_DATE_TIME: DateTimeFormatOptions = {
+  ...NUMERIC_DATE,
+  hour: "numeric",
+  minute: "2-digit",
+}
+
 export const hasLocale =(value: string | undefined): value is Locale =>
   locales.includes(value as Locale)
