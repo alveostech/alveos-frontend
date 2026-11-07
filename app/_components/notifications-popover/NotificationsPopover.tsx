@@ -7,6 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react"
+import Link from "next/link"
 import { Bell, CircleAlert, Sparkles } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
@@ -18,6 +19,8 @@ type NotificationBase = {
   /** ISO date of when the notification arrived. */
   at: string
   read: boolean
+  /** What the notification is about, e.g. its issue's page: clicking the row goes there. */
+  href?: string
 }
 
 export type NotificationItem = NotificationBase &
@@ -76,8 +79,9 @@ const NotificationGlyph = ({
 }
 
 /**
- * The bell and the panel it opens: unread or all notifications, each marked as
- * read on click, and "Mark all as read". With a mouse it opens on hover and
+ * The bell and the panel it opens: unread or all notifications, and "Mark all as
+ * read". Clicking one with an `href` goes there and marks it read; one without
+ * is only marked read. With a mouse it opens on hover and
  * closes when the pointer leaves; touch and keyboard toggle it with the bell and
  * close it on click outside. Escape always closes it.
  */
@@ -170,6 +174,14 @@ export const NotificationsPopover = ({
     }
   }
 
+  // Going to what the notification is about reads it, and closes the panel over the new page.
+  const openNotification = (notification: NotificationItem) => {
+    if (!notification.read) {
+      onMarkRead(notification.id)
+    }
+    setOpen(false)
+  }
+
   const markAllRead = () => {
     onMarkAllRead()
     panelRef.current?.focus()
@@ -258,15 +270,20 @@ export const NotificationsPopover = ({
       </>
     )
     const rowClasses = "flex w-full items-start gap-2.5 px-4 py-3 text-left"
+    const clickableClasses = `${rowClasses} cursor-pointer outline-none hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50`
+
+    if (notification.href) {
+      return (
+        <Link href={notification.href} onClick={() => openNotification(notification)} className={clickableClasses}>
+          {content}
+        </Link>
+      )
+    }
 
     return notification.read ? (
       <div className={rowClasses}>{content}</div>
     ) : (
-      <button
-        type="button"
-        onClick={() => markRead(notification.id)}
-        className={`${rowClasses} cursor-pointer outline-none hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50`}
-      >
+      <button type="button" onClick={() => markRead(notification.id)} className={clickableClasses}>
         {content}
       </button>
     )
