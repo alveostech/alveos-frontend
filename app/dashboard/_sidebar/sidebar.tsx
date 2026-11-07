@@ -161,7 +161,6 @@ export const Sidebar = () => {
       icon={item.icon}
       pathname={pathname}
       collapsed={collapsed}
-      exact={item.href === "/dashboard"}
       tooltip={tooltip}
     />
   )

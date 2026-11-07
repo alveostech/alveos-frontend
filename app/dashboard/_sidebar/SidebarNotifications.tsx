@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Bell } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { NotificationsPopover } from "@/app/_components/notifications-popover/NotificationsPopover"
-import { NOTIFICATIONS, NOTIFICATIONS_NOW } from "../_home/mockData"
+import { NOTIFICATIONS, NOTIFICATIONS_NOW } from "./notifications-mock"
 import { SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
 
 /** The sidebar's notifications entry, above the user. Its panel opens beside the sidebar, and names the entry when closed too. */

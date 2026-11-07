@@ -12,7 +12,6 @@
     "askAlvy": "Ask Alvy",
     "yourDepartments": "Departamentele tale",
     "nav": {
-      "home": "Acasă",
       "issues": "Probleme",
       "knowledgeBase": "Bază de cunoștințe",
       "insights": "Analize",
@@ -60,78 +59,6 @@
       "shared": "<b>{actor}</b> a partajat {title} cu tine.",
       "assigned": "<b>{actor}</b> ți-a atribuit {title}.",
       "followedChange": "<b>{actor}</b> a actualizat {title}, pe care îl urmărești."
-    }
-  },
-  "home": {
-    "searchPlaceholder": "Caută sau întreabă",
-    "greeting": {
-      "morning": "Bună dimineața, {name}",
-      "afternoon": "Bună ziua, {name}",
-      "evening": "Bună seara, {name}",
-      "subtitle": "{date} · {team}"
-    },
-    "card": {
-      "expand": "Extinde",
-      "open": "Deschide",
-      "history": "Istoric"
-    },
-    "tags": {
-      "review": "De revizuit",
-      "send": "De trimis",
-      "breached": "Depășit",
-      "dueIn": "{minutes} min"
-    },
-    "assistant": {
-      "title": "Asistentul Alveos",
-      "greeting": "Salut, {name} 👋 Sunt <alvy>Alvy</alvy><muted>, asistentul Alveos.</muted>",
-      "heading": "Cum te pot ajuta<br></br>astăzi?",
-      "context": "De aseară am citit <strong>{calls, plural, one {# apel} few {# apeluri} other {# de apeluri}} și {emails, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}</strong>. {needs, plural, one {Un lucru are nevoie} few {# lucruri au nevoie} other {# de lucruri au nevoie}} de tine înainte de {time}.",
-      "autoDraft": "Pregătește răspunsurile automat",
-      "autoDraftHint": "Alveos scrie, tu trimiți",
-      "tryAsking": "Încearcă să întrebi",
-      "suggestions": {
-        "needsMe": "Ce are nevoie de mine azi?",
-        "recurringProblems": "Ce probleme tot revin?",
-        "weekSummary": "Rezumă-mi săptămâna asta"
-      }
-    },
-    "needsYou": {
-      "title": "Are nevoie de tine",
-      "reviewAll": "Revizuiește tot cu Alveos"
-    },
-    "openedVsSolved": {
-      "title": "Deschise vs rezolvate",
-      "period": "Ultimele {days} zile",
-      "legendOpened": "deschise",
-      "legendSolved": "rezolvate",
-      "opened": "Deschise",
-      "solved": "Rezolvate",
-      "chartLabel": "Tichete deschise și rezolvate pe zi în ultimele {days} zile: {opened} deschise, {solved} rezolvate",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "Restanțele au crescut în {days, plural, one {# zi} few {# zile} other {# de zile}}"
-    },
-    "openIssues": {
-      "title": "Tichete deschise",
-      "open": "deschise",
-      "sinceYesterday": "De ieri",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# privește} few {# privesc} other {# privesc}} aceeași problemă: {cause}"
-    },
-    "firstReplies": {
-      "title": "Primele răspunsuri la timp",
-      "onTimeThisWeek": "<figure>{onTime} din {total}</figure> la timp săptămâna aceasta",
-      "onTime": "{onTime} din {total} la timp",
-      "atRisk": "În pericol acum",
-      "draftReady": "ciornă gata"
-    },
-    "weeklyProposals": {
-      "title": "Alveos săptămâna aceasta",
-      "proposals": "{count, plural, one {# propunere} few {# propuneri} other {# de propuneri}}",
-      "fromSources": "din {count, plural, one {# sursă} few {# surse} other {# de surse}}",
-      "accepted": "Acceptate {count}",
-      "edited": "Editate {count}",
-      "rejected": "Respinse {count}",
-      "chartLabel": "{accepted} acceptate, {edited} editate, {rejected} respinse"
     }
   },
   "askBar": {
@@ -313,6 +240,37 @@
       "access": "Acces și conturi",
       "bugs": "Probleme de produs",
       "onboarding": "Integrare inițială"
+    },
+    "openedVsSolved": {
+      "title": "Deschise vs rezolvate",
+      "period": "Ultimele {days} zile",
+      "legendOpened": "deschise",
+      "legendSolved": "rezolvate",
+      "opened": "Deschise",
+      "solved": "Rezolvate",
+      "chartLabel": "Tichete deschise și rezolvate pe zi în ultimele {days} zile: {opened} deschise, {solved} rezolvate",
+      "backlogDelta": "+{count}",
+      "backlogGrew": "Restanțele au crescut în {days, plural, one {# zi} few {# zile} other {# de zile}}"
+    },
+    "openIssues": {
+      "title": "Tichete deschise",
+      "open": "deschise",
+      "sinceYesterday": "De ieri",
+      "delta": "+{count}",
+      "sameCause": "· {count, plural, one {# privește} few {# privesc} other {# privesc}} aceeași problemă: {cause}"
+    },
+    "weeklyProposals": {
+      "title": "Alveos săptămâna aceasta",
+      "proposals": "{count, plural, one {# propunere} few {# propuneri} other {# de propuneri}}",
+      "fromSources": "din {count, plural, one {# sursă} few {# surse} other {# de surse}}",
+      "accepted": "Acceptate {count}",
+      "edited": "Editate {count}",
+      "rejected": "Respinse {count}",
+      "chartLabel": "{accepted} acceptate, {edited} editate, {rejected} respinse"
+    },
+    "card": {
+      "expand": "Extinde",
+      "open": "Deschide"
     }
   },
   "knowledgeBase": {
@@ -1431,7 +1389,9 @@
       "recurring": "Ce se repetă?",
       "weekSummary": "Rezumă săptămâna"
     },
-    "dropFiles": "Eliberează pentru ca Alvy să analizeze"
+    "dropFiles": "Eliberează pentru ca Alvy să analizeze",
+    "assistantTitle": "Asistentul Alveos",
+    "tryAsking": "Încearcă să întrebi"
   },
   "alvyHistory": {
     "label": "Activitățile Alvy",

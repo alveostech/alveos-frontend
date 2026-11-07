@@ -7,8 +7,8 @@ import { SemiGauge } from "@/app/_components/semi-gauge/SemiGauge"
 import { WEEKLY_PROPOSALS } from "./overview-cards-data"
 
 export const WeeklyProposalsCard = ({ className }: { className?: string }) => {
-  const t = useTranslations("home.weeklyProposals")
-  const tCard = useTranslations("home.card")
+  const t = useTranslations("insights.weeklyProposals")
+  const tCard = useTranslations("insights.card")
   const { accepted, edited, rejected, sources } = WEEKLY_PROPOSALS
 
   const segments = [

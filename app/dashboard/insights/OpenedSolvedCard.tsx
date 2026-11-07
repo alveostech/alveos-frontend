@@ -17,8 +17,8 @@ const LABEL_EVERY_DAYS = 7
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
 
 export const OpenedSolvedCard = ({ className }: { className?: string }) => {
-  const t = useTranslations("home.openedVsSolved")
-  const tCard = useTranslations("home.card")
+  const t = useTranslations("insights.openedVsSolved")
+  const tCard = useTranslations("insights.card")
   const format = useFormatter()
   const { endDate, days, opened, solved } = OPENED_VS_SOLVED
   const openedTotal = sum(opened)

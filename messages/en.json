@@ -12,7 +12,6 @@
     "askAlvy": "Ask Alvy",
     "yourDepartments": "Your departments",
     "nav": {
-      "home": "Home",
       "issues": "Issues",
       "knowledgeBase": "Knowledge base",
       "insights": "Insights",
@@ -60,78 +59,6 @@
       "shared": "<b>{actor}</b> shared {title} with you.",
       "assigned": "<b>{actor}</b> assigned you {title}.",
       "followedChange": "<b>{actor}</b> updated {title}, which you follow."
-    }
-  },
-  "home": {
-    "searchPlaceholder": "Search or ask",
-    "greeting": {
-      "morning": "Good morning, {name}",
-      "afternoon": "Good afternoon, {name}",
-      "evening": "Good evening, {name}",
-      "subtitle": "{date} · {team}"
-    },
-    "card": {
-      "expand": "Expand",
-      "open": "Open",
-      "history": "History"
-    },
-    "tags": {
-      "review": "Review",
-      "send": "Send",
-      "breached": "Breached",
-      "dueIn": "{minutes} min"
-    },
-    "assistant": {
-      "title": "Alveos assistant",
-      "greeting": "Hi {name} 👋 I'm <alvy>Alvy</alvy><muted>, the Alveos assistant.</muted>",
-      "heading": "How can I help<br></br>you today?",
-      "context": "Since last night I read <strong>{calls, plural, one {# call} other {# calls}} and {emails, plural, one {# email} other {# emails}}</strong>. {needs, plural, one {One thing needs} other {# things need}} you before {time}.",
-      "autoDraft": "Draft replies automatically",
-      "autoDraftHint": "Alveos writes, you send",
-      "tryAsking": "Try asking",
-      "suggestions": {
-        "needsMe": "What needs me today?",
-        "recurringProblems": "Which problems keep coming back?",
-        "weekSummary": "Summarize this week for me"
-      }
-    },
-    "needsYou": {
-      "title": "Needs you",
-      "reviewAll": "Review all with Alveos"
-    },
-    "openedVsSolved": {
-      "title": "Opened vs solved",
-      "period": "Last {days} days",
-      "legendOpened": "opened",
-      "legendSolved": "solved",
-      "opened": "Opened",
-      "solved": "Solved",
-      "chartLabel": "Issues opened and solved per day over the last {days} days: {opened} opened, {solved} solved",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "The backlog grew over {days} days"
-    },
-    "openIssues": {
-      "title": "Open issues",
-      "open": "open",
-      "sinceYesterday": "Since yesterday",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# is} other {# are}} the same {cause}"
-    },
-    "firstReplies": {
-      "title": "First replies on time",
-      "onTimeThisWeek": "<figure>{onTime} of {total}</figure> on time this week",
-      "onTime": "{onTime} of {total} on time",
-      "atRisk": "At risk now",
-      "draftReady": "draft ready"
-    },
-    "weeklyProposals": {
-      "title": "Alveos this week",
-      "proposals": "{count, plural, one {# proposal} other {# proposals}}",
-      "fromSources": "from {count, plural, one {# source} other {# sources}}",
-      "accepted": "Accepted {count}",
-      "edited": "Edited {count}",
-      "rejected": "Rejected {count}",
-      "chartLabel": "{accepted} accepted, {edited} edited, {rejected} rejected"
     }
   },
   "askBar": {
@@ -313,6 +240,37 @@
       "access": "Access & accounts",
       "bugs": "Product issues",
       "onboarding": "Onboarding"
+    },
+    "openedVsSolved": {
+      "title": "Opened vs solved",
+      "period": "Last {days} days",
+      "legendOpened": "opened",
+      "legendSolved": "solved",
+      "opened": "Opened",
+      "solved": "Solved",
+      "chartLabel": "Issues opened and solved per day over the last {days} days: {opened} opened, {solved} solved",
+      "backlogDelta": "+{count}",
+      "backlogGrew": "The backlog grew over {days} days"
+    },
+    "openIssues": {
+      "title": "Open issues",
+      "open": "open",
+      "sinceYesterday": "Since yesterday",
+      "delta": "+{count}",
+      "sameCause": "· {count, plural, one {# is} other {# are}} the same {cause}"
+    },
+    "weeklyProposals": {
+      "title": "Alveos this week",
+      "proposals": "{count, plural, one {# proposal} other {# proposals}}",
+      "fromSources": "from {count, plural, one {# source} other {# sources}}",
+      "accepted": "Accepted {count}",
+      "edited": "Edited {count}",
+      "rejected": "Rejected {count}",
+      "chartLabel": "{accepted} accepted, {edited} edited, {rejected} rejected"
+    },
+    "card": {
+      "expand": "Expand",
+      "open": "Open"
     }
   },
   "knowledgeBase": {
@@ -1431,7 +1389,9 @@
       "recurring": "What keeps coming back?",
       "weekSummary": "Summarise the week"
     },
-    "dropFiles": "Drop to have Alvy analyse it"
+    "dropFiles": "Drop to have Alvy analyse it",
+    "assistantTitle": "Alveos assistant",
+    "tryAsking": "Try asking"
   },
   "alvyHistory": {
     "label": "Alvy activities",

@@ -6,8 +6,8 @@ import { StatusTag } from "@/app/_components/status-tag/StatusTag"
 import { OPEN_ISSUES } from "./overview-cards-data"
 
 export const OpenIssuesCard = ({ className }: { className?: string }) => {
-  const t = useTranslations("home.openIssues")
-  const tCard = useTranslations("home.card")
+  const t = useTranslations("insights.openIssues")
+  const tCard = useTranslations("insights.card")
   const format = useFormatter()
 
   return (
