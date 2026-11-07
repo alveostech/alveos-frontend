@@ -6,6 +6,7 @@
     }
   },
   "sidebar": {
+    "calendar": "Kalender",
     "openSidebar": "Seitenleiste öffnen",
     "closeSidebar": "Seitenleiste schließen",
     "askAlvy": "Ask Alvy",
@@ -67,8 +68,7 @@
       "morning": "Guten Morgen, {name}",
       "afternoon": "Guten Tag, {name}",
       "evening": "Guten Abend, {name}",
-      "subtitle": "{date} · {team}",
-      "calendar": "Kalender"
+      "subtitle": "{date} · {team}"
     },
     "card": {
       "expand": "Vergrößern",

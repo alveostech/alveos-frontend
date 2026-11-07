@@ -3,7 +3,7 @@ import { useFormatter, useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
 import { StatusTag } from "@/app/_components/status-tag/StatusTag"
-import { OPEN_ISSUES } from "./mockData"
+import { OPEN_ISSUES } from "./overview-cards-data"
 
 export const OpenIssuesCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.openIssues")

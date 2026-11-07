@@ -13,6 +13,7 @@ import { SIDEBAR_CARD, SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-
 import { ALVY_HREF, SidebarAlvy } from "./SidebarAlvy"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
 import { SidebarIssuesFlyout, SidebarIssuesTree } from "./SidebarIssuesTree"
+import { SidebarCalendar } from "./SidebarCalendar"
 import { SidebarNotifications } from "./SidebarNotifications"
 import { ALL_ISSUES_HREF, usePinnedSidebarItems } from "./use-pinned-sidebar-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
@@ -274,6 +275,7 @@ export const Sidebar = () => {
           }`}
         >
           <SidebarNotifications collapsed={collapsed} />
+          <SidebarCalendar collapsed={collapsed} />
           <UserMenu
             id="sidebar-user-menu"
             name={user?.name ?? PLACEHOLDER_USER.name}

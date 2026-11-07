@@ -4,7 +4,7 @@ import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
 import { LegendDot } from "@/app/_components/legend-dot/LegendDot"
 import { SemiGauge } from "@/app/_components/semi-gauge/SemiGauge"
-import { WEEKLY_PROPOSALS } from "./mockData"
+import { WEEKLY_PROPOSALS } from "./overview-cards-data"
 
 export const WeeklyProposalsCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.weeklyProposals")

@@ -1,9 +1,9 @@
 import { AssistantCard } from "./AssistantCard"
 import { FirstRepliesCard } from "./FirstRepliesCard"
 import { NeedsYouCard } from "./NeedsYouCard"
-import { OpenedSolvedCard } from "./OpenedSolvedCard"
-import { OpenIssuesCard } from "./OpenIssuesCard"
-import { WeeklyProposalsCard } from "./WeeklyProposalsCard"
+import { OpenedSolvedCard } from "../insights/OpenedSolvedCard"
+import { OpenIssuesCard } from "../insights/OpenIssuesCard"
+import { WeeklyProposalsCard } from "../insights/WeeklyProposalsCard"
 
 // Three columns on wide screens, grouped by meaning:
 //   needs you        | first replies | assistant         <- what to do now

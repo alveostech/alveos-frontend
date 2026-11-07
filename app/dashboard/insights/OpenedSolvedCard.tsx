@@ -5,7 +5,7 @@ import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
 import { DivergingBarChart } from "@/app/_components/diverging-bar-chart/DivergingBarChart"
 import { LegendDot } from "@/app/_components/legend-dot/LegendDot"
 import { StatusTag } from "@/app/_components/status-tag/StatusTag"
-import { HOME_GREETING, OPENED_VS_SOLVED } from "./mockData"
+import { OPENED_VS_SOLVED } from "./overview-cards-data"
 
 // Solving is the good news, so it takes the brand yellow; what comes in stays neutral.
 const SOLVED_DOT = "bg-[#f6e04a]"
@@ -20,7 +20,7 @@ export const OpenedSolvedCard = ({ className }: { className?: string }) => {
   const t = useTranslations("home.openedVsSolved")
   const tCard = useTranslations("home.card")
   const format = useFormatter()
-  const { days, opened, solved } = OPENED_VS_SOLVED
+  const { endDate, days, opened, solved } = OPENED_VS_SOLVED
   const openedTotal = sum(opened)
   const solvedTotal = sum(solved)
   const backlogGrowth = openedTotal - solvedTotal
@@ -31,7 +31,7 @@ export const OpenedSolvedCard = ({ className }: { className?: string }) => {
   ]
 
   const dayLabel = (index: number) =>
-    format.dateTime(new Date(new Date(HOME_GREETING.date).getTime() - (days - 1 - index) * DAY_MS), {
+    format.dateTime(new Date(new Date(endDate).getTime() - (days - 1 - index) * DAY_MS), {
       day: "numeric",
       month: "short",
     })

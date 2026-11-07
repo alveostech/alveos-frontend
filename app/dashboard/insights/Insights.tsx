@@ -23,7 +23,10 @@ import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useProjects } from "@/app/_lib/issues/use-projects"
+import { OpenedSolvedCard } from "./OpenedSolvedCard"
+import { OpenIssuesCard } from "./OpenIssuesCard"
 import { RequestSourcesCard } from "./RequestSourcesCard"
+import { WeeklyProposalsCard } from "./WeeklyProposalsCard"
 import { VolumeChart, VolumeLegend } from "./VolumeChart"
 import {
   CATEGORIES,
@@ -617,6 +620,14 @@ export const Insights = () => {
                       </div>
                     )}
                   </ReportCard>
+                  {/* Moved from the home, mock data: not filtered by period, department or project yet. */}
+                  <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
+                    <OpenedSolvedCard className="min-h-[420px]" />
+                    <div className="flex flex-col gap-4">
+                      <OpenIssuesCard />
+                      <WeeklyProposalsCard />
+                    </div>
+                  </div>
                 </>
               )}
               {report === "service" && (

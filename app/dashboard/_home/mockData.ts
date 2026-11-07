@@ -40,19 +40,6 @@ export const ASSISTANT = {
   ] satisfies { id: string, icon: HomeActionIcon, label: string, tag: HomeTag, href: string }[],
 }
 
-export const OPENED_VS_SOLVED = {
-  days: 30,
-  opened: [4, 3, 7, 5, 2, 6, 4, 5, 6, 3, 8, 4, 9, 3, 5, 7, 11, 4, 8, 12, 6, 3, 4, 9, 6, 10, 14, 8, 5, 6],
-  solved: [3, 4, 5, 4, 2, 5, 3, 4, 5, 3, 6, 5, 7, 3, 5, 6, 8, 5, 6, 9, 6, 3, 4, 7, 6, 8, 10, 7, 5, 10],
-}
-
-export const OPEN_ISSUES = {
-  open: 24,
-  sinceYesterday: 3,
-  sameCauseCount: 3,
-  sameCause: "grinder click",
-}
-
 export const FIRST_REPLIES = {
   onTime: 21,
   total: 23,
@@ -60,11 +47,4 @@ export const FIRST_REPLIES = {
     { id: "r1", label: "Descaling light stays on", tag: { kind: "breached" }, assignee: "Marco R." },
     { id: "r2", label: "Grinder makes a loud noise", tag: { kind: "dueIn", minutes: 25 }, draftReady: true },
   ] satisfies { id: string, label: string, tag: HomeTag, assignee?: string, draftReady?: boolean }[],
-}
-
-export const WEEKLY_PROPOSALS = {
-  accepted: 9,
-  edited: 3,
-  rejected: 2,
-  sources: 6,
 }

@@ -4,7 +4,6 @@ import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { HomeGreetingSubtitle } from "./_home/HomeGreeting"
 import { HomeGreetingTitle } from "./_home/HomeGreetingTitle"
 import { HomeGrid } from "./_home/HomeGrid"
-import { HomeHeaderActions } from "./_home/HomeHeaderActions"
 
 const Page = () => {
   const t = useTranslations("home")
@@ -15,12 +14,7 @@ const Page = () => {
       titleAside={<HomeGreetingSubtitle />}
       titleAsideOnBaseline
       headerDivider={false}
-      headerActions={
-        <>
-          <SearchBar id="dashboard-search" size="sm" className="w-56" placeholder={t("searchPlaceholder")} />
-          <HomeHeaderActions />
-        </>
-      }
+      headerActions={<SearchBar id="dashboard-search" size="sm" className="w-56" placeholder={t("searchPlaceholder")} />}
     >
       <div className="flex flex-1 flex-col">
         <HomeGrid />

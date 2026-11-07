@@ -6,6 +6,7 @@
     }
   },
   "sidebar": {
+    "calendar": "Calendario",
     "openSidebar": "Apri la barra laterale",
     "closeSidebar": "Chiudi la barra laterale",
     "askAlvy": "Ask Alvy",
@@ -67,8 +68,7 @@
       "morning": "Buongiorno, {name}",
       "afternoon": "Buon pomeriggio, {name}",
       "evening": "Buonasera, {name}",
-      "subtitle": "{date} · {team}",
-      "calendar": "Calendario"
+      "subtitle": "{date} · {team}"
     },
     "card": {
       "expand": "Espandi",

@@ -6,6 +6,7 @@
     }
   },
   "sidebar": {
+    "calendar": "Calendar",
     "openSidebar": "Deschide bara laterală",
     "closeSidebar": "Închide bara laterală",
     "askAlvy": "Ask Alvy",
@@ -67,8 +68,7 @@
       "morning": "Bună dimineața, {name}",
       "afternoon": "Bună ziua, {name}",
       "evening": "Bună seara, {name}",
-      "subtitle": "{date} · {team}",
-      "calendar": "Calendar"
+      "subtitle": "{date} · {team}"
     },
     "card": {
       "expand": "Extinde",
