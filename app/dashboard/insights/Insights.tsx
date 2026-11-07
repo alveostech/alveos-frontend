@@ -517,6 +517,8 @@ export const Insights = () => {
                       </div>
                     </ReportCard>
                   </div>
+                  {/* Sources on the left, demand on the right, each half wide. */}
+                  <div className="grid items-start gap-5 xl:grid-cols-2">
                   <RequestSourcesCard sources={sourceRows} />
                   <ReportCard
                     title={t("topics")}
@@ -537,7 +539,7 @@ export const Insights = () => {
                       />
                     }
                   >
-                    <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2">
+                    <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2 xl:grid-cols-1">
                       {demandRows.map((row) => (
                         <button
                           type="button"
@@ -620,13 +622,14 @@ export const Insights = () => {
                       </div>
                     )}
                   </ReportCard>
+                  </div>
                   {/* Moved from the home, mock data: not filtered by period, department or project yet. */}
-                  <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
+                  {/* The home's columns: the chart and the open issues share the space, the proposals take 360px.
+                      The chart and the open issues fill the row's height, the proposals keep their own, at the bottom, as on the home. */}
+                  <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr_360px]">
                     <OpenedSolvedCard className="min-h-[420px]" />
-                    <div className="flex flex-col gap-4">
-                      <OpenIssuesCard />
-                      <WeeklyProposalsCard />
-                    </div>
+                    <OpenIssuesCard />
+                    <WeeklyProposalsCard className="xl:self-end" />
                   </div>
                 </>
               )}
