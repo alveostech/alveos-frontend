@@ -213,8 +213,8 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
       <button type="button" onClick={onToggle} aria-label={t("closePanel")} title={t("closePanel")} aria-expanded className={`${EDGE_TOGGLE_START} max-xl:hidden`}>
         <ChevronsRight aria-hidden className="size-4" />
       </button>
-      {/* The line under the tabs stops short of the card's sides, like the conversation header's. */}
-      <div className="relative flex shrink-0 items-end justify-center px-2 pb-px after:pointer-events-none after:absolute after:inset-x-4 after:bottom-0 after:h-px after:bg-[#1f1f23]">
+      {/* The line under the tabs stops 24px short of the card's sides, as the conversation header's does. */}
+      <div className="relative flex shrink-0 items-end justify-center px-2 pb-px after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-[#1f1f23]">
         {/* The tabs' line is level with the conversation header's (h-14): 8px of card margin, 1px of border,
             7px here and 40px of tabs. The `!`: the browser variant sets its own top margin. Centred, and no
             wider than two tabs need. Above the line, so the selected tab still opens onto the content. */}
