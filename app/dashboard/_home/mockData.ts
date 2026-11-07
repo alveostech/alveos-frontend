@@ -62,14 +62,6 @@ export const FIRST_REPLIES = {
   ] satisfies { id: string, label: string, tag: HomeTag, assignee?: string, draftReady?: boolean }[],
 }
 
-export type RequestChannel = "form" | "email" | "calls"
-
-export const REQUEST_SOURCES = [
-  { channel: "form", detail: "acme.alveos.io/support", count: 12, live: true },
-  { channel: "email", detail: "support@acme.alveos.io", count: 8, live: true },
-  { channel: "calls", detail: null, count: 4, live: false },
-] satisfies { channel: RequestChannel, detail: string | null, count: number, live: boolean }[]
-
 export const WEEKLY_PROPOSALS = {
   accepted: 9,
   edited: 3,

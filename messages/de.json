@@ -124,18 +124,6 @@
       "atRisk": "Jetzt gefährdet",
       "draftReady": "Entwurf bereit"
     },
-    "requestSources": {
-      "title": "Woher die Anfragen kommen",
-      "channels": {
-        "form": "Öffentliches Formular",
-        "email": "E-Mail",
-        "calls": "Anrufe"
-      },
-      "uploadedRecordings": "hochgeladene Aufnahmen",
-      "thisWeek": "Diese Woche",
-      "live": "Live",
-      "manual": "Manuell"
-    },
     "weeklyProposals": {
       "title": "Alveos diese Woche",
       "proposals": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
@@ -232,6 +220,17 @@
     "deleteView": "Ansicht {name} löschen"
   },
   "insights": {
+    "requestSources": {
+      "title": "Woher die Anfragen kommen",
+      "channels": {
+        "form": "Öffentliches Formular",
+        "email": "E-Mail",
+        "calls": "Anrufe"
+      },
+      "uploadedRecordings": "hochgeladene Aufnahmen",
+      "live": "Live",
+      "manual": "Manuell"
+    },
     "title": "Analysen",
     "intro": "Arbeitsaufkommen verstehen. Verbesserungen erkennen.",
     "description": "Tickets, Servicequalität und Teams gemeinsam im Blick.",

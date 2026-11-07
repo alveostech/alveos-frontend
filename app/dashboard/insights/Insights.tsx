@@ -23,11 +23,13 @@ import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useProjects } from "@/app/_lib/issues/use-projects"
+import { RequestSourcesCard } from "./RequestSourcesCard"
 import { VolumeChart, VolumeLegend } from "./VolumeChart"
 import {
   CATEGORIES,
   PERIODS,
   PREVIEW_END,
+  channelTotals,
   dailyTotals,
   dateForDay,
   periodRanges,
@@ -126,6 +128,7 @@ export const Insights = () => {
     category,
     ...summarize(tickets.filter((ticket) => ticket.category === category)),
   })).sort((a, b) => b.received - a.received)
+  const sourceRows = channelTotals(tickets)
   const teamRows = (departments ?? [])
     .filter(({ id }) => department === "all" || id === department)
     .map(({ id, name }) => ({
@@ -255,6 +258,12 @@ export const Insights = () => {
         row.resolved,
         row.response ?? "",
         row.sla === null ? "" : Number(row.sla.toFixed(1)),
+      ]),
+      [],
+      [t("requestSources.title"), t("received")],
+      ...sourceRows.map((row) => [
+        t(`requestSources.channels.${row.channel}`),
+        row.count,
       ]),
       [],
       [t("responseDistribution"), t("received")],
@@ -505,6 +514,7 @@ export const Insights = () => {
                       </div>
                     </ReportCard>
                   </div>
+                  <RequestSourcesCard sources={sourceRows} />
                   <ReportCard
                     title={t("topics")}
                     description={t("topicsDescription")}
