@@ -371,6 +371,7 @@ const OrganizationUsersPage = () => {
         </div>
         <Button
           size="sm"
+          variant="accent"
           icon={Plus}
           onClick={() => setAddOpen(true)}
           loading={departmentOptions === null && !departmentOptionsError}

@@ -169,7 +169,7 @@ const OrganizationDepartmentsPage = () => {
           onChange={setSearch}
           className="w-72"
         />
-        <Button size="sm" icon={Plus} onClick={() => setCreateModalOpen(true)} className="ml-auto">
+        <Button size="sm" variant="accent" icon={Plus} onClick={() => setCreateModalOpen(true)} className="ml-auto">
           {t("newDepartment")}
         </Button>
       </div>

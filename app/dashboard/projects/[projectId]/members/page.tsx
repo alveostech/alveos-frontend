@@ -184,7 +184,7 @@ const ProjectMembersPage = () => {
           className="w-72"
         />
         {canChangeMembers && (
-          <Button size="sm" icon={Plus} loading={people === null} onClick={() => setAddOpen(true)} className="ml-auto">
+          <Button size="sm" variant="accent" icon={Plus} loading={people === null} onClick={() => setAddOpen(true)} className="ml-auto">
             {t("addMembers")}
           </Button>
         )}

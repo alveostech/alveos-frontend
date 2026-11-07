@@ -180,7 +180,7 @@ const DepartmentsPage = () => {
           className="w-72"
         />
         {canCreateDepartments && (
-          <Button size="sm" icon={Plus} onClick={() => setCreateModalOpen(true)} className="ml-auto">
+          <Button size="sm" variant="accent" icon={Plus} onClick={() => setCreateModalOpen(true)} className="ml-auto">
             {tOrganization("newDepartment")}
           </Button>
         )}

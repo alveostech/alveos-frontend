@@ -88,6 +88,7 @@ const ProjectsPage = () => {
         {(leadable === null || leadable.length > 0) && (
           <Button
             size="sm"
+            variant="accent"
             icon={Plus}
             loading={departments === null || people === null || leadable === null}
             onClick={() => setNewProjectOpen(true)}

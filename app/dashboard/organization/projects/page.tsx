@@ -131,7 +131,7 @@ const OrganizationProjectsPage = () => {
               })),
             ]}
           />
-          <Button size="sm" icon={Plus} loading={departments === null || people === null} onClick={() => setNewProjectOpen(true)}>
+          <Button size="sm" variant="accent" icon={Plus} loading={departments === null || people === null} onClick={() => setNewProjectOpen(true)}>
             {tProjects("newProject")}
           </Button>
         </div>
