@@ -6,8 +6,7 @@ import { useTranslations } from "next-intl"
 import { AlvyIcon } from "@/app/_components/alvy-icon/AlvyIcon"
 import { sidebarEntryColors } from "./sidebar-classes"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
-
-export const ALVY_HREF = "/dashboard/alvy"
+import { ALVY_HREF } from "./alvyHref"
 
 const BASE_CLASSES =
   "flex shrink-0 items-center rounded-[13px] text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-accent"
