@@ -179,7 +179,7 @@
     "all": "All departments",
     "project": "Project",
     "allProjects": "All projects",
-    "compare": "Compare with previous period",
+    "compare": "vs previous period",
     "comparison": "vs. previous {count} days",
     "comparisonMonth": "vs. same days last month",
     "comparisonYear": "vs. same days last year",

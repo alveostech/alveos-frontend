@@ -179,7 +179,7 @@
     "all": "Toate departamentele",
     "project": "Proiect",
     "allProjects": "Toate proiectele",
-    "compare": "Compară cu perioada anterioară",
+    "compare": "vs. perioada anterioară",
     "comparison": "față de cele {count} zile anterioare",
     "comparisonMonth": "față de aceleași zile de luna trecută",
     "comparisonYear": "față de aceleași zile de anul trecut",

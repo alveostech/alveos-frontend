@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useId, useMemo, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import {
   ArrowDownToLine,
@@ -18,6 +18,7 @@ import { StatStrip } from "@/app/_components/stat-strip/StatStrip"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
+import { SwitchButton } from "@/app/_components/input/Switch"
 import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useProjects } from "@/app/_lib/issues/use-projects"
 import { DemandCard } from "./DemandCard"
@@ -54,6 +55,14 @@ export const Insights = () => {
   const [compare, setCompare] = useState(true)
   const [sort, setSort] = useState("volume")
   const [exported, setExported] = useState(false)
+  const compareLabelId = useId()
+  // Back to the filters' defaults: the last 30 days, all departments, all projects.
+  const resetFilters = () => {
+    setPeriod("30d")
+    setDepartment("all")
+    setProject("all")
+    setExported(false)
+  }
   const departmentIds = (departments ?? []).map(({ id }) => id).join()
   const projectIds = myProjects.map(({ id }) => id).join()
   const allTickets = useMemo(
@@ -408,16 +417,30 @@ export const Insights = () => {
                 ))}
               </select>
             </label>
-            <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-zinc-600 sm:ml-2 dark:text-zinc-400">
-              <input
-                type="checkbox"
+            {/* The KB's switch, toggle first and its words after, on the filters' line. */}
+            <div className="flex min-h-9 items-center gap-2 sm:ml-2">
+              <SwitchButton
+                size="sm"
                 checked={comparing}
                 disabled={!ranges.previous}
-                onChange={(event) => setCompare(event.target.checked)}
-                className="size-3.5 accent-black dark:accent-white"
+                onChange={setCompare}
+                labelledBy={compareLabelId}
               />
-              {t("compare")}
-            </label>
+              <span
+                id={compareLabelId}
+                className="text-sm text-zinc-700 dark:text-zinc-300"
+              >
+                {t("compare")}
+              </span>
+            </div>
+            {/* Always there: back to the last 30 days, all departments, all projects. */}
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="flex min-h-9 cursor-pointer items-center rounded text-sm text-zinc-500 underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
+            >
+              {t("reset")}
+            </button>
           </div>
           {/* The range the figures cover, in the top right corner under the header. */}
           <p className="self-start text-xs text-zinc-400 sm:ml-auto">
@@ -434,14 +457,7 @@ export const Insights = () => {
           {(report !== "overview" || !tickets.length) && kpis}
           {!tickets.length ? (
             <ReportCard title={t("empty")}>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setPeriod("30d")
-                  setDepartment("all")
-                  setProject("all")
-                }}
-              >
+              <Button variant="secondary" onClick={resetFilters}>
                 {t("reset")}
               </Button>
             </ReportCard>

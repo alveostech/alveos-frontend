@@ -179,7 +179,7 @@
     "all": "Tutti i reparti",
     "project": "Progetto",
     "allProjects": "Tutti i progetti",
-    "compare": "Confronta con il periodo precedente",
+    "compare": "vs periodo precedente",
     "comparison": "rispetto ai {count} giorni precedenti",
     "comparisonMonth": "rispetto agli stessi giorni del mese scorso",
     "comparisonYear": "rispetto agli stessi giorni dell’anno scorso",
