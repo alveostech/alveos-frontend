@@ -299,116 +299,128 @@ export const Insights = () => {
           {t("title")}
         </span>
       }
+      // Not shown: the intro under it says what the page is. Still the page's h1 for screen readers.
+      hideTitle
+      // The tabs, a divider, then Export: all h-8, so the header row keeps its height.
       headerActions={
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={ArrowDownToLine}
-          onClick={exportReport}
-        >
-          {t("export")}
-        </Button>
+        <>
+          <FilterTabs
+            variant="pill"
+            label={t("reports")}
+            controls="insights-report"
+            value={report}
+            onChange={setReport}
+            items={[
+              { value: "overview", label: t("overview"), icon: LayoutGrid },
+              { value: "service", label: t("service"), icon: Gauge },
+              { value: "teams", label: t("teams"), icon: Building2 },
+            ]}
+          />
+          <span
+            aria-hidden
+            className="mx-1 h-5 w-px bg-black/10 dark:bg-white/15"
+          />
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={ArrowDownToLine}
+            onClick={exportReport}
+          >
+            {t("export")}
+          </Button>
+        </>
       }
-      // The tabs sit on the title's row, as on a department.
+      // In the hidden title's place, on Export's row: what Insights is for, the same on every tab.
       titleAside={
-        <FilterTabs
-          variant="pill"
-          label={t("reports")}
-          controls="insights-report"
-          value={report}
-          onChange={setReport}
-          items={[
-            { value: "overview", label: t("overview"), icon: LayoutGrid },
-            { value: "service", label: t("service"), icon: Gauge },
-            { value: "teams", label: t("teams"), icon: Building2 },
-          ]}
-        />
+        <div className="min-w-0">
+          {/* The size and weight the "Insights" title had in this spot. */}
+          <p className="text-xl font-medium tracking-[-0.02em] text-black dark:text-zinc-50">
+            {t("intro")}
+          </p>
+          <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+            {t("description")}
+          </p>
+        </div>
       }
     >
       <div className="flex min-w-0 flex-col gap-6">
-        {report === "overview" && (
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50">
-              {t("intro")}
-            </h2>
-            <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
-              {t("description")}
-            </p>
+        {/* The filters open the page; the tabs are in the header. */}
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
+              {t("period")}
+              <select
+                value={period}
+                onChange={(event) => {
+                  setPeriod(event.target.value as Period)
+                  setExported(false)
+                }}
+                className={selectClass}
+              >
+                {PERIODS.map((value) => (
+                  <option key={value} value={value}>
+                    {t(`periods.${value}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
+              {t("department")}
+              <select
+                value={department}
+                onChange={(event) => {
+                  setDepartment(
+                    event.target.value === "all"
+                      ? "all"
+                      : Number(event.target.value),
+                  )
+                  setExported(false)
+                }}
+                className={selectClass}
+              >
+                <option value="all">{t("all")}</option>
+                {departments?.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
+              {t("project")}
+              <select
+                value={project}
+                onChange={(event) => {
+                  setProject(
+                    event.target.value === "all"
+                      ? "all"
+                      : Number(event.target.value),
+                  )
+                  setExported(false)
+                }}
+                className={selectClass}
+              >
+                <option value="all">{t("allProjects")}</option>
+                {myProjects.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-zinc-600 sm:ml-2 dark:text-zinc-400">
+              <input
+                type="checkbox"
+                checked={comparing}
+                disabled={!ranges.previous}
+                onChange={(event) => setCompare(event.target.checked)}
+                className="size-3.5 accent-black dark:accent-white"
+              />
+              {t("compare")}
+            </label>
           </div>
-        )}
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-            {t("period")}
-            <select
-              value={period}
-              onChange={(event) => {
-                setPeriod(event.target.value as Period)
-                setExported(false)
-              }}
-              className={selectClass}
-            >
-              {PERIODS.map((value) => (
-                <option key={value} value={value}>
-                  {t(`periods.${value}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-            {t("department")}
-            <select
-              value={department}
-              onChange={(event) => {
-                setDepartment(
-                  event.target.value === "all"
-                    ? "all"
-                    : Number(event.target.value),
-                )
-                setExported(false)
-              }}
-              className={selectClass}
-            >
-              <option value="all">{t("all")}</option>
-              {departments?.map(({ id, name }) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-            {t("project")}
-            <select
-              value={project}
-              onChange={(event) => {
-                setProject(
-                  event.target.value === "all"
-                    ? "all"
-                    : Number(event.target.value),
-                )
-                setExported(false)
-              }}
-              className={selectClass}
-            >
-              <option value="all">{t("allProjects")}</option>
-              {myProjects.map(({ id, name }) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-zinc-600 sm:ml-2 dark:text-zinc-400">
-            <input
-              type="checkbox"
-              checked={comparing}
-              disabled={!ranges.previous}
-              onChange={(event) => setCompare(event.target.checked)}
-              className="size-3.5 accent-black dark:accent-white"
-            />
-            {t("compare")}
-          </label>
-          <p className="py-2 text-xs text-zinc-400 sm:ml-auto">
+          {/* The range the figures cover, in the top right corner under the header. */}
+          <p className="self-start text-xs text-zinc-400 sm:ml-auto">
             {date(ranges.current.from)} – {date(ranges.current.to)}
           </p>
         </div>
