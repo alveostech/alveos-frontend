@@ -18,7 +18,7 @@ export const SidebarCalendar = ({ collapsed }: { collapsed: boolean }) => {
       } ${sidebarEntryColors(false)}`}
     >
       <Calendar aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
-      {!collapsed && <span className="min-w-0 truncate">{t("calendar")}</span>}
+      {!collapsed && <span className="sidebar-reveal min-w-0 truncate">{t("calendar")}</span>}
     </button>
   )
 

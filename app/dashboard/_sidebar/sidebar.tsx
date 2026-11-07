@@ -61,7 +61,7 @@ const SidebarLink = ({
       } ${sidebarEntryColors(active)}`}
     >
       <Icon aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
-      {!collapsed && <span className="truncate">{label}</span>}
+      {!collapsed && <span className="sidebar-reveal truncate">{label}</span>}
     </Link>
   )
 
@@ -70,9 +70,9 @@ const SidebarLink = ({
 
 /** A labelled group of entries. Icons alone have no room for the label. */
 const SidebarSection = ({ label, compact, children }: { label: string, compact: boolean, children: ReactNode }) => (
-  <nav aria-label={label} className={`flex flex-col gap-0.5 ${compact ? "mt-2.5 items-center border-t border-sidebar-divider pt-2.5" : ""}`}>
+  <nav aria-label={label} className={`flex flex-col gap-0.5 ${compact ? "mt-0.5 items-center" : ""}`}>
     {!compact && (
-      <p aria-hidden className="px-[11px] pt-[18px] pb-1.5 text-xs text-sidebar-label">
+      <p aria-hidden className="sidebar-reveal px-[11px] pt-[18px] pb-1.5 text-xs text-sidebar-label">
         {label}
       </p>
     )}
@@ -197,7 +197,7 @@ export const Sidebar = () => {
           </div>
         ) : (
           // Clipped: while the sidebar widens, the logo doesn't spill over the page.
-          <div className="flex h-10 shrink-0 items-center overflow-hidden pr-[15px] pl-[22px]">
+          <div className="sidebar-reveal flex h-10 shrink-0 items-center overflow-hidden pr-[15px] pl-[22px]">
             <Logo href="/dashboard" />
           </div>
         )}

@@ -34,9 +34,9 @@ export const SidebarNotifications = ({ collapsed }: { collapsed: boolean }) => {
       triggerContent={(unreadCount) => (
         <>
           <Bell aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
-          {!collapsed && <span className="min-w-0 truncate">{t("title")}</span>}
+          {!collapsed && <span className="sidebar-reveal min-w-0 truncate">{t("title")}</span>}
           {!collapsed && unreadCount > 0 && (
-            <span className="ml-auto shrink-0 text-xs font-medium text-sidebar-accent">{t("newCount", { count: unreadCount })}</span>
+            <span className="sidebar-reveal ml-auto shrink-0 text-xs font-medium text-sidebar-accent">{t("newCount", { count: unreadCount })}</span>
           )}
           {collapsed && unreadCount > 0 && (
             <span aria-hidden className="pointer-events-none absolute top-[5px] right-[5px] size-2 rounded-full bg-[#ef4444]" />

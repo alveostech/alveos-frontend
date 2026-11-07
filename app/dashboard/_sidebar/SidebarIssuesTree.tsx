@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import {
   Ban,
   ChevronDown,
-  CircleAlert,
+  Inbox,
   CircleCheck,
   Contrast,
   Folder,
@@ -151,7 +151,7 @@ const IssuesTree = ({ id, allIssues, pins }: IssuesTreeContent & { id?: string }
 
   return (
     // The line starts under the middle of the entry's icon.
-    <ul id={id} className="relative mt-0.5 mb-1.5 ml-5 flex flex-col gap-0.5 pl-4">
+    <ul id={id} className="sidebar-reveal relative mt-0.5 mb-1.5 ml-5 flex flex-col gap-0.5 pl-4">
       <TreeRow line={pins.length > 0} path={pathStateOf(0, currentIndex)}>
         <Link
           href={allIssues.href}
@@ -285,11 +285,11 @@ export const SidebarIssuesTree = ({ name, open, onToggle, allIssues, pins }: Sid
         aria-controls={LIST_ID}
         className={`flex h-9 w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 text-sm ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
       >
-        <CircleAlert aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
-        <span className="min-w-0 truncate">{name}</span>
+        <Inbox aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
+        <span className="sidebar-reveal min-w-0 truncate">{name}</span>
         <ChevronDown
           aria-hidden
-          className={`ml-auto size-3.5 shrink-0 text-sidebar-meta transition-transform ${open ? "" : "-rotate-90"}`}
+          className={`sidebar-reveal ml-auto size-3.5 shrink-0 text-sidebar-meta transition-transform ${open ? "" : "-rotate-90"}`}
         />
       </button>
 
