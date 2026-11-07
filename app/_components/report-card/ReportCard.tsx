@@ -1,17 +1,27 @@
 import type { ReactNode } from "react"
 
+export type ReportCardSurface = "default" | "dashboard"
+
+// `dashboard` takes the home's card grey on dark (`DashboardCard`'s #1a1a1d and #26262a), for a page that mixes the two.
+const SURFACE_CLASSES: Record<ReportCardSurface, string> = {
+  default: "border-black/8 bg-white dark:border-white/[.145] dark:bg-white/[.03]",
+  dashboard: "border-black/8 bg-white dark:border-[#26262a] dark:bg-[#1a1a1d]",
+}
+
 export const ReportCard = ({
   title,
   description,
   action,
+  surface = "default",
   children,
 }: {
   title: string
   description?: string
   action?: ReactNode
+  surface?: ReportCardSurface
   children: ReactNode
 }) => (
-  <section className="min-w-0 rounded-lg border border-black/8 bg-white dark:border-white/[.145] dark:bg-white/[.03]">
+  <section className={`min-w-0 rounded-lg border ${SURFACE_CLASSES[surface]}`}>
     <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5">
       <div>
         <h2 className="text-sm font-semibold text-black dark:text-zinc-50">

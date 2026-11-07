@@ -179,7 +179,7 @@
     "all": "Alle Abteilungen",
     "project": "Projekt",
     "allProjects": "Alle Projekte",
-    "compare": "Mit vorherigem Zeitraum vergleichen",
+    "compare": "vs. vorheriger Zeitraum",
     "comparison": "ggü. den vorherigen {count} Tagen",
     "comparisonMonth": "ggü. denselben Tagen im Vormonat",
     "comparisonYear": "ggü. denselben Tagen im Vorjahr",
@@ -199,14 +199,15 @@
     "viewData": "Diagrammdaten anzeigen",
     "volumeChart": {
       "received": "Eingegangen",
-      "resolved": "Gelöst"
+      "resolved": "Gelöst",
+      "view": "Diagrammansicht",
+      "lines": "Linien",
+      "bars": "Balken"
     },
     "date": "Datum",
     "topics": "Gründe für Anfragen",
-    "topicsDescription": "Ticketaufkommen nach Abteilung oder Projekt. Wähle eines aus, um seine Kennzahlen zu sehen.",
     "groupBy": "Gruppieren nach",
     "topicDetails": "Themendetails",
-    "close": "Details schließen",
     "share": "{count}% der ausgewählten Tickets",
     "snapshot": "Auf einen Blick",
     "snapshotDescription": "Signale aus dem gewählten Zeitraum",
@@ -241,24 +242,6 @@
       "bugs": "Produktprobleme",
       "onboarding": "Onboarding"
     },
-    "openedVsSolved": {
-      "title": "Eröffnet vs. gelöst",
-      "period": "Letzte {days} Tage",
-      "legendOpened": "eröffnet",
-      "legendSolved": "gelöst",
-      "opened": "Eröffnet",
-      "solved": "Gelöst",
-      "chartLabel": "Eröffnete und gelöste Tickets pro Tag in den letzten {days} Tagen: {opened} eröffnet, {solved} gelöst",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "Der Rückstand ist in {days} Tagen gewachsen"
-    },
-    "openIssues": {
-      "title": "Offene Tickets",
-      "open": "offen",
-      "sinceYesterday": "Seit gestern",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# betrifft} other {# betreffen}} dasselbe Problem: {cause}"
-    },
     "weeklyProposals": {
       "title": "Alveos diese Woche",
       "proposals": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
@@ -266,11 +249,25 @@
       "accepted": "Angenommen {count}",
       "edited": "Bearbeitet {count}",
       "rejected": "Abgelehnt {count}",
-      "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt"
+      "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt",
+      "assisted": "Die KI hat bei <b>{count, plural, one {# Ticket} other {# Tickets}}</b> ({percent}) geholfen – keine autonomen Lösungen."
     },
     "card": {
-      "expand": "Vergrößern",
       "open": "Öffnen"
+    },
+    "demand": {
+      "title": "Woher die Anfragen kommen",
+      "description": "Ticketaufkommen nach Abteilung, Projekt oder Kanal. Wähle eines aus, um es zu erkunden.",
+      "channel": "Kanal",
+      "byChannel": "Nach Kanal",
+      "byDepartment": "Nach Abteilung",
+      "showAll": "Alle anzeigen ({count})",
+      "showLess": "Weniger anzeigen"
+    },
+    "filters": {
+      "periodPrefix": "Zeitraum:",
+      "departmentPrefix": "Abteilung:",
+      "projectPrefix": "Projekt:"
     }
   },
   "knowledgeBase": {

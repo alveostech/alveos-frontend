@@ -1,14 +1,21 @@
 import { ArrowUpRight, Sparkle } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useFormatter, useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardCard } from "@/app/_components/dashboard-card/DashboardCard"
 import { LegendDot } from "@/app/_components/legend-dot/LegendDot"
 import { SemiGauge } from "@/app/_components/semi-gauge/SemiGauge"
 import { WEEKLY_PROPOSALS } from "./overview-cards-data"
 
-export const WeeklyProposalsCard = ({ className }: { className?: string }) => {
+type WeeklyProposalsCardProps = {
+  className?: string
+  /** The selected tickets AI helped with, and how many were selected: a closing line under the legend. */
+  assisted?: { count: number; total: number }
+}
+
+export const WeeklyProposalsCard = ({ className, assisted }: WeeklyProposalsCardProps) => {
   const t = useTranslations("insights.weeklyProposals")
   const tCard = useTranslations("insights.card")
+  const format = useFormatter()
   const { accepted, edited, rejected, sources } = WEEKLY_PROPOSALS
 
   const segments = [
@@ -37,6 +44,15 @@ export const WeeklyProposalsCard = ({ className }: { className?: string }) => {
           </LegendDot>
         ))}
       </div>
+      {assisted && assisted.total > 0 && (
+        <p className="border-t border-[#2a2a2e] pt-3 text-xs leading-relaxed text-[#a1a1aa]">
+          {t.rich("assisted", {
+            count: assisted.count,
+            percent: format.number(assisted.count / assisted.total, { style: "percent", maximumFractionDigits: 0 }),
+            b: (chunks) => <strong className="font-medium text-[#ececec]">{chunks}</strong>,
+          })}
+        </p>
+      )}
     </DashboardCard>
   )
 }

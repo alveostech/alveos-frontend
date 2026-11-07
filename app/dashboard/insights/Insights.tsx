@@ -1,33 +1,30 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useId, useMemo, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import {
   ArrowDownToLine,
   ArrowUpRight,
   Building2,
-  ChartNoAxesCombined,
+  ChartLine,
   CircleAlert,
-  Clock3,
   Gauge,
   LayoutGrid,
   Sparkles,
   Tickets,
-  X,
 } from "lucide-react"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
-import { StatCard } from "@/app/_components/stat-card/StatCard"
+import { StatStrip } from "@/app/_components/stat-strip/StatStrip"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
-import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
+import { Select } from "@/app/_components/input/Select"
+import { SwitchButton } from "@/app/_components/input/Switch"
 import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useProjects } from "@/app/_lib/issues/use-projects"
-import { OpenedSolvedCard } from "./OpenedSolvedCard"
-import { OpenIssuesCard } from "./OpenIssuesCard"
-import { RequestSourcesCard } from "./RequestSourcesCard"
+import { DemandCard } from "./DemandCard"
 import { WeeklyProposalsCard } from "./WeeklyProposalsCard"
-import { VolumeChart, VolumeLegend } from "./VolumeChart"
+import { VolumeCard } from "./VolumeCard"
 import {
   CATEGORIES,
   PERIODS,
@@ -44,7 +41,6 @@ import {
 } from "./insights-data"
 
 type Report = "overview" | "service" | "teams"
-type GroupBy = "department" | "project"
 const selectClass =
   "h-9 rounded-lg border border-black/8 bg-white px-3 text-sm text-black outline-offset-2 focus-visible:outline-indigo-500 dark:border-white/[.145] dark:bg-zinc-950 dark:text-zinc-50"
 
@@ -58,10 +54,16 @@ export const Insights = () => {
   const [department, setDepartment] = useState<number | "all">("all")
   const [project, setProject] = useState<number | "all">("all")
   const [compare, setCompare] = useState(true)
-  const [groupBy, setGroupBy] = useState<GroupBy>("department")
-  const [selected, setSelected] = useState<number | null>(null)
   const [sort, setSort] = useState("volume")
   const [exported, setExported] = useState(false)
+  const compareLabelId = useId()
+  // Back to the filters' defaults: the last 30 days, all departments, all projects.
+  const resetFilters = () => {
+    setPeriod("30d")
+    setDepartment("all")
+    setProject("all")
+    setExported(false)
+  }
   const departmentIds = (departments ?? []).map(({ id }) => id).join()
   const projectIds = myProjects.map(({ id }) => id).join()
   const allTickets = useMemo(
@@ -144,26 +146,6 @@ export const Insights = () => {
         ? b.received - a.received
         : (b.response ?? 0) - (a.response ?? 0),
     )
-  const demandRows = (
-    groupBy === "department"
-      ? (departments ?? []).filter(
-          ({ id }) => department === "all" || id === department,
-        )
-      : myProjects.filter(({ id }) => project === "all" || id === project)
-  )
-    .map(({ id, name }) => ({
-      id,
-      name,
-      ...summarize(
-        tickets.filter(
-          (ticket) =>
-            (groupBy === "department" ? ticket.department : ticket.project) ===
-            id,
-        ),
-      ),
-    }))
-    .sort((a, b) => b.received - a.received)
-  const selectedRow = demandRows.find((row) => row.id === selected)
   const missed = tickets.filter((ticket) => !ticket.slaMet).length
   const buckets = [
     {
@@ -188,6 +170,41 @@ export const Insights = () => {
       count: tickets.filter((ticket) => ticket.responseMinutes > 60).length,
     },
   ] as const
+
+  // Above the chart, on the overview only, in the home's card grey like the cards around it.
+  const kpis = (
+    <StatStrip
+      surface="dashboard"
+      items={[
+        {
+          label: t("received"),
+          value: number(current.received),
+          delta: change(current.received, previous.received),
+          deltaTone: tone(current.received, previous.received),
+        },
+        {
+          label: t("resolved"),
+          value: number(current.resolved),
+          delta: change(current.resolved, previous.resolved),
+          deltaTone: tone(current.resolved, previous.resolved),
+        },
+        {
+          label: t("response"),
+          value: duration(current.response),
+          delta: change(current.response, previous.response),
+          deltaTone: tone(current.response, previous.response),
+          // The change alone, without "vs previous…"; "median" only when there's no change to show.
+          footnote: comparing ? undefined : t("median"),
+        },
+        {
+          label: t("sla"),
+          value: percent(current.sla),
+          delta: change(current.sla, previous.sla, true),
+          deltaTone: tone(current.sla, previous.sla),
+        },
+      ]}
+    />
+  )
 
   const exportReport = () => {
     const rows: (string | number)[][] = [
@@ -287,116 +304,146 @@ export const Insights = () => {
 
   return (
     <DashboardPage
-      title={t("title")}
-      headerActions={
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={ArrowDownToLine}
-          onClick={exportReport}
-        >
-          {t("export")}
-        </Button>
+      title={
+        // As on a department: the sidebar's icon before the title.
+        <span className="flex items-center gap-2.5 text-xl">
+          <ChartLine aria-hidden className="size-5 shrink-0" />
+          {t("title")}
+        </span>
       }
-      headerBottom={
-        <FilterTabs
-          variant="browser"
-          label={t("reports")}
-          controls="insights-report"
-          value={report}
-          onChange={setReport}
-          items={[
-            { value: "overview", label: t("overview"), icon: LayoutGrid },
-            { value: "service", label: t("service"), icon: Gauge },
-            { value: "teams", label: t("teams"), icon: Building2 },
-          ]}
-        />
+      // Not shown: the intro under it says what the page is. Still the page's h1 for screen readers.
+      hideTitle
+      // No breadcrumb row above the intro, the tabs and Export on its second line, the filters closer under it.
+      compact
+      // The tabs, a divider, then Export: all h-8, so the header row keeps its height.
+      headerActions={
+        // Buttons, not text: none of it is selectable.
+        <div className="flex items-center gap-2 select-none">
+          <FilterTabs
+            variant="pill"
+            label={t("reports")}
+            controls="insights-report"
+            value={report}
+            onChange={setReport}
+            items={[
+              { value: "overview", label: t("overview"), icon: LayoutGrid },
+              { value: "service", label: t("service"), icon: Gauge },
+              { value: "teams", label: t("teams"), icon: Building2 },
+            ]}
+          />
+          <span
+            aria-hidden
+            className="mx-1 h-5 w-px bg-black/10 dark:bg-white/15"
+          />
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={ArrowDownToLine}
+            onClick={exportReport}
+          >
+            {t("export")}
+          </Button>
+        </div>
+      }
+      // In the hidden title's place, on Export's row: what Insights is for, the same on every tab.
+      titleAside={
+        <div className="min-w-0">
+          {/* The size and weight the "Insights" title had in this spot. */}
+          <p className="text-xl font-medium tracking-[-0.02em] text-black dark:text-zinc-50">
+            {t("intro")}
+          </p>
+          <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+            {t("description")}
+          </p>
+        </div>
       }
     >
-      <div className="flex min-w-0 flex-col gap-6">
-        {report === "overview" && (
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50">
-              {t("intro")}
-            </h2>
-            <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
-              {t("description")}
-            </p>
+      <div className="flex min-w-0 flex-col gap-5">
+        {/* The filters open the page; the tabs are in the header. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          {/* The KB's Select at the toolbar size (h-8), its name inside as a prefix, as on the Users page. */}
+          <div className="flex flex-wrap items-center gap-2 select-none">
+            <div className="w-52">
+              <Select
+                id="insights-period"
+                size="sm"
+                prefix={t("filters.periodPrefix")}
+                value={period}
+                onChange={(value) => {
+                  setPeriod(value as Period)
+                  setExported(false)
+                }}
+                options={PERIODS.map((value) => ({
+                  value,
+                  label: t(`periods.${value}`),
+                }))}
+              />
+            </div>
+            <div className="w-60">
+              <Select
+                id="insights-department"
+                size="sm"
+                prefix={t("filters.departmentPrefix")}
+                value={String(department)}
+                onChange={(value) => {
+                  setDepartment(value === "all" ? "all" : Number(value))
+                  setExported(false)
+                }}
+                options={[
+                  { value: "all", label: t("all") },
+                  ...(departments ?? []).map(({ id, name }) => ({
+                    value: String(id),
+                    label: name,
+                  })),
+                ]}
+              />
+            </div>
+            <div className="w-56">
+              <Select
+                id="insights-project"
+                size="sm"
+                prefix={t("filters.projectPrefix")}
+                value={String(project)}
+                onChange={(value) => {
+                  setProject(value === "all" ? "all" : Number(value))
+                  setExported(false)
+                }}
+                options={[
+                  { value: "all", label: t("allProjects") },
+                  ...myProjects.map(({ id, name }) => ({
+                    value: String(id),
+                    label: name,
+                  })),
+                ]}
+              />
+            </div>
+            {/* The KB's switch, toggle first and its words after, on the filters' line. */}
+            <div className="flex min-h-8 items-center gap-2 sm:ml-2">
+              <SwitchButton
+                size="sm"
+                checked={comparing}
+                disabled={!ranges.previous}
+                onChange={setCompare}
+                labelledBy={compareLabelId}
+              />
+              <span
+                id={compareLabelId}
+                className="text-sm text-zinc-700 dark:text-zinc-300"
+              >
+                {t("compare")}
+              </span>
+            </div>
+            {/* Always there: back to the last 30 days, all departments, all projects. */}
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="flex min-h-8 cursor-pointer items-center rounded text-sm select-none text-zinc-500 underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
+            >
+              {t("reset")}
+            </button>
           </div>
-        )}
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-            {t("period")}
-            <select
-              value={period}
-              onChange={(event) => {
-                setPeriod(event.target.value as Period)
-                setExported(false)
-              }}
-              className={selectClass}
-            >
-              {PERIODS.map((value) => (
-                <option key={value} value={value}>
-                  {t(`periods.${value}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-            {t("department")}
-            <select
-              value={department}
-              onChange={(event) => {
-                setDepartment(
-                  event.target.value === "all"
-                    ? "all"
-                    : Number(event.target.value),
-                )
-                setExported(false)
-              }}
-              className={selectClass}
-            >
-              <option value="all">{t("all")}</option>
-              {departments?.map(({ id, name }) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1.5 text-xs text-zinc-500">
-            {t("project")}
-            <select
-              value={project}
-              onChange={(event) => {
-                setProject(
-                  event.target.value === "all"
-                    ? "all"
-                    : Number(event.target.value),
-                )
-                setExported(false)
-              }}
-              className={selectClass}
-            >
-              <option value="all">{t("allProjects")}</option>
-              {myProjects.map(({ id, name }) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-zinc-600 sm:ml-2 dark:text-zinc-400">
-            <input
-              type="checkbox"
-              checked={comparing}
-              disabled={!ranges.previous}
-              onChange={(event) => setCompare(event.target.checked)}
-              className="size-3.5 accent-black dark:accent-white"
-            />
-            {t("compare")}
-          </label>
-          <p className="py-2 text-xs text-zinc-400 sm:ml-auto">
+          {/* The range the figures cover, on the filters' line, at its right end. */}
+          <p className="text-xs text-zinc-400 sm:ml-auto">
             {date(ranges.current.from)} – {date(ranges.current.to)}
           </p>
         </div>
@@ -406,50 +453,9 @@ export const Insights = () => {
           aria-label={t(report)}
           className="flex flex-col gap-5"
         >
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard
-              label={t("received")}
-              value={number(current.received)}
-              icon={<Tickets size={14} />}
-              delta={change(current.received, previous.received)}
-              deltaTone={tone(current.received, previous.received)}
-              footnote={comparison}
-            />
-            <StatCard
-              label={t("resolved")}
-              value={number(current.resolved)}
-              icon={<ChartNoAxesCombined size={14} />}
-              delta={change(current.resolved, previous.resolved)}
-              deltaTone={tone(current.resolved, previous.resolved)}
-              footnote={comparison}
-            />
-            <StatCard
-              label={t("response")}
-              value={duration(current.response)}
-              icon={<Clock3 size={14} />}
-              delta={change(current.response, previous.response)}
-              deltaTone={tone(current.response, previous.response)}
-              footnote={comparison ?? t("median")}
-            />
-            <StatCard
-              label={t("sla")}
-              value={percent(current.sla)}
-              icon={<CircleAlert size={14} />}
-              delta={change(current.sla, previous.sla, true)}
-              deltaTone={tone(current.sla, previous.sla)}
-              footnote={comparison}
-            />
-          </div>
           {!tickets.length ? (
-            <ReportCard title={t("empty")}>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setPeriod("30d")
-                  setDepartment("all")
-                  setProject("all")
-                }}
-              >
+            <ReportCard surface="dashboard" title={t("empty")}>
+              <Button variant="secondary" onClick={resetFilters}>
                 {t("reset")}
               </Button>
             </ReportCard>
@@ -457,179 +463,98 @@ export const Insights = () => {
             <>
               {report === "overview" && (
                 <>
-                  <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
-                    <ReportCard title={t("volume")} action={<VolumeLegend />}>
-                      <VolumeChart tickets={tickets} range={ranges.current} />
-                    </ReportCard>
-                    <ReportCard
-                      title={t("snapshot")}
-                      description={t("snapshotDescription")}
-                    >
-                      <div className="divide-y divide-black/5 dark:divide-white/10">
-                        {[
-                          {
-                            key: "open",
-                            description: "openDescription",
-                            value: current.received - current.resolved,
-                            icon: Tickets,
-                            color: "text-indigo-500",
-                          },
-                          {
-                            key: "missed",
-                            description: "missedDescription",
-                            value: missed,
-                            icon: CircleAlert,
-                            color: "text-amber-600",
-                          },
-                          {
-                            key: "assisted",
-                            description: "assistedDescription",
-                            value: current.assisted,
-                            icon: Sparkles,
-                            color: "text-violet-500",
-                          },
-                        ].map(
-                          ({ key, description, value, icon: Icon, color }) => (
-                            <div
-                              key={key}
-                              className="py-4 first:pt-0 last:pb-0"
-                            >
-                              <div className="flex items-center gap-2 text-sm">
-                                <Icon size={15} className={color} />
-                                <span className="text-zinc-600 dark:text-zinc-300">
-                                  {t(key as "open" | "missed" | "assisted")}
-                                </span>
-                                <strong className="ml-auto text-lg font-semibold tabular-nums">
-                                  {number(value)}
-                                </strong>
-                              </div>
-                              <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
-                                {t(
-                                  description as
-                                    | "openDescription"
-                                    | "missedDescription"
-                                    | "assistedDescription",
-                                )}
-                              </p>
-                            </div>
-                          ),
+                  {/* Two independent columns, each card at its own height: the figures, the chart and the demand on
+                      the left, one under the other at one width; the signals and the proposals in the home's 360px. */}
+                  <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+                    <div className="flex min-w-0 flex-col gap-5">
+                      {kpis}
+                      <VolumeCard tickets={tickets} range={ranges.current} />
+                      <DemandCard
+                        tickets={tickets}
+                        departments={(departments ?? []).filter(
+                          ({ id }) => department === "all" || id === department,
                         )}
-                      </div>
-                    </ReportCard>
-                  </div>
-                  {/* Sources on the left, demand on the right, each half wide. */}
-                  <div className="grid items-start gap-5 xl:grid-cols-2">
-                  <RequestSourcesCard sources={sourceRows} />
-                  <ReportCard
-                    title={t("topics")}
-                    description={t("topicsDescription")}
-                    action={
-                      <SegmentedControl<GroupBy>
-                        label={t("groupBy")}
-                        size="md"
-                        value={groupBy}
-                        onChange={(value) => {
-                          setGroupBy(value)
-                          setSelected(null)
-                        }}
-                        items={[
-                          { value: "department", label: t("department") },
-                          { value: "project", label: t("project") },
-                        ]}
+                        projects={myProjects.filter(
+                          ({ id }) => project === "all" || id === project,
+                        )}
+                        number={number}
+                        percent={percent}
+                        duration={duration}
                       />
-                    }
-                  >
-                    <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2 xl:grid-cols-1">
-                      {demandRows.map((row) => (
-                        <button
-                          type="button"
-                          key={row.id}
-                          aria-pressed={selected === row.id}
-                          onClick={() =>
-                            setSelected(selected === row.id ? null : row.id)
-                          }
-                          className="group rounded-lg p-3 text-left hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:bg-white/5"
-                        >
-                          <span className="mb-2 flex items-center gap-2 text-sm">
-                            <span>{row.name}</span>
-                            <ArrowUpRight size={13} className="text-zinc-400" />
-                            <span className="ml-auto font-medium tabular-nums">
-                              {number(row.received)}
-                            </span>
-                            <span className="w-12 text-right text-xs text-zinc-400">
-                              {percent((row.received / current.received) * 100)}
-                            </span>
-                          </span>
-                          <span className="block h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10">
-                            <span
-                              className="block h-full rounded-full bg-indigo-400 group-hover:bg-indigo-500"
-                              style={{
-                                width: `${(row.received / current.received) * 100}%`,
-                              }}
-                            />
-                          </span>
-                        </button>
-                      ))}
                     </div>
-                    {selectedRow && (
-                      <div
-                        className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/20"
-                        role="region"
-                        aria-label={selectedRow.name}
+                    <div className="flex min-w-0 flex-col gap-5">
+                      <ReportCard
+                        surface="dashboard"
+                        title={t("snapshot")}
+                        description={t("snapshotDescription")}
                       >
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-semibold">
-                            {selectedRow.name}
-                          </h3>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            square
-                            icon={X}
-                            aria-label={t("close")}
-                            onClick={() => setSelected(null)}
-                          />
-                        </div>
-                        <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                        <div className="divide-y divide-black/5 dark:divide-white/10">
                           {[
                             {
-                              label: t("received"),
-                              value: number(selectedRow.received),
+                              key: "open",
+                              description: "openDescription",
+                              value: current.received - current.resolved,
+                              icon: Tickets,
+                              color: "text-indigo-500",
                             },
                             {
-                              label: t("resolved"),
-                              value: number(selectedRow.resolved),
+                              key: "missed",
+                              description: "missedDescription",
+                              value: missed,
+                              icon: CircleAlert,
+                              color: "text-amber-600",
                             },
                             {
-                              label: t("response"),
-                              value: duration(selectedRow.response),
+                              key: "assisted",
+                              description: "assistedDescription",
+                              value: current.assisted,
+                              icon: Sparkles,
+                              color: "text-violet-500",
                             },
-                            {
-                              label: t("sla"),
-                              value: percent(selectedRow.sla),
-                            },
-                          ].map((item) => (
-                            <div key={item.label}>
-                              <dt className="text-xs text-zinc-500">
-                                {item.label}
-                              </dt>
-                              <dd className="mt-1 text-lg font-semibold">
-                                {item.value}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </div>
-                    )}
-                  </ReportCard>
-                  </div>
-                  {/* Moved from the home, mock data: not filtered by period, department or project yet. */}
-                  {/* The home's columns: the chart and the open issues share the space, the proposals take 360px.
-                      The chart and the open issues fill the row's height, the proposals keep their own, at the bottom, as on the home. */}
-                  <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr_360px]">
-                    <OpenedSolvedCard className="min-h-[420px]" />
-                    <OpenIssuesCard />
-                    <WeeklyProposalsCard className="xl:self-end" />
+                          ].map(
+                            ({
+                              key,
+                              description,
+                              value,
+                              icon: Icon,
+                              color,
+                            }) => (
+                              <div
+                                key={key}
+                                className="py-4 first:pt-0 last:pb-0"
+                              >
+                                <div className="flex items-center gap-2 text-sm">
+                                  <Icon size={15} className={color} />
+                                  <span className="text-zinc-600 dark:text-zinc-300">
+                                    {t(key as "open" | "missed" | "assisted")}
+                                  </span>
+                                  <strong className="ml-auto text-lg font-semibold tabular-nums">
+                                    {number(value)}
+                                  </strong>
+                                </div>
+                                <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
+                                  {t(
+                                    description as
+                                      | "openDescription"
+                                      | "missedDescription"
+                                      | "assistedDescription",
+                                  )}
+                                </p>
+                              </div>
+                            ),
+                          )}
+                        </div>
+                      </ReportCard>
+                      {/* Under "At a glance", in the room beside the chart. Moved from the home, mock data:
+                        not filtered by period, department or project yet. */}
+                      <WeeklyProposalsCard
+                        // The same figure as "At a glance", out of the tickets received.
+                        assisted={{
+                          count: current.assisted,
+                          total: current.received,
+                        }}
+                      />
+                    </div>
                   </div>
                 </>
               )}
@@ -640,6 +565,7 @@ export const Insights = () => {
                   </p>
                   <div className="grid gap-5 lg:grid-cols-2">
                     <ReportCard
+                      surface="dashboard"
                       title={t("responseDistribution")}
                       description={t("responseDistributionDescription")}
                     >
@@ -666,6 +592,7 @@ export const Insights = () => {
                       </div>
                     </ReportCard>
                     <ReportCard
+                      surface="dashboard"
                       title={t("sla")}
                       description={t("slaDescription")}
                     >
@@ -701,6 +628,7 @@ export const Insights = () => {
               )}
               {report === "teams" && (
                 <ReportCard
+                  surface="dashboard"
                   title={t("teamTitle")}
                   description={t("teamDescription")}
                   action={
@@ -790,7 +718,7 @@ export const Insights = () => {
           )}
         </div>
         <details className="rounded-lg border border-black/8 px-4 py-3 text-xs text-zinc-500 dark:border-white/[.145] dark:text-zinc-400">
-          <summary className="w-fit cursor-pointer font-medium">
+          <summary className="w-fit cursor-pointer font-medium select-none">
             {t("definitions")}
           </summary>
           <p className="mt-3 max-w-4xl leading-relaxed">

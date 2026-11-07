@@ -179,7 +179,7 @@
     "all": "All departments",
     "project": "Project",
     "allProjects": "All projects",
-    "compare": "Compare with previous period",
+    "compare": "vs previous period",
     "comparison": "vs. previous {count} days",
     "comparisonMonth": "vs. same days last month",
     "comparisonYear": "vs. same days last year",
@@ -199,14 +199,15 @@
     "viewData": "View chart data",
     "volumeChart": {
       "received": "Received",
-      "resolved": "Resolved"
+      "resolved": "Resolved",
+      "view": "Chart view",
+      "lines": "Lines",
+      "bars": "Bars"
     },
     "date": "Date",
     "topics": "What drives demand",
-    "topicsDescription": "Ticket volume by department or project. Select one to explore its metrics.",
     "groupBy": "Group by",
     "topicDetails": "Topic details",
-    "close": "Close details",
     "share": "{count}% of selected tickets",
     "snapshot": "At a glance",
     "snapshotDescription": "Signals from the selected period",
@@ -241,24 +242,6 @@
       "bugs": "Product issues",
       "onboarding": "Onboarding"
     },
-    "openedVsSolved": {
-      "title": "Opened vs solved",
-      "period": "Last {days} days",
-      "legendOpened": "opened",
-      "legendSolved": "solved",
-      "opened": "Opened",
-      "solved": "Solved",
-      "chartLabel": "Issues opened and solved per day over the last {days} days: {opened} opened, {solved} solved",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "The backlog grew over {days} days"
-    },
-    "openIssues": {
-      "title": "Open issues",
-      "open": "open",
-      "sinceYesterday": "Since yesterday",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# is} other {# are}} the same {cause}"
-    },
     "weeklyProposals": {
       "title": "Alveos this week",
       "proposals": "{count, plural, one {# proposal} other {# proposals}}",
@@ -266,11 +249,25 @@
       "accepted": "Accepted {count}",
       "edited": "Edited {count}",
       "rejected": "Rejected {count}",
-      "chartLabel": "{accepted} accepted, {edited} edited, {rejected} rejected"
+      "chartLabel": "{accepted} accepted, {edited} edited, {rejected} rejected",
+      "assisted": "AI helped on <b>{count, plural, one {# ticket} other {# tickets}}</b> ({percent}) — not autonomous resolutions."
     },
     "card": {
-      "expand": "Expand",
       "open": "Open"
+    },
+    "demand": {
+      "title": "Where demand comes from",
+      "description": "Ticket volume by department, project or channel. Select one to explore it.",
+      "channel": "Channel",
+      "byChannel": "By channel",
+      "byDepartment": "By department",
+      "showAll": "Show all ({count})",
+      "showLess": "Show less"
+    },
+    "filters": {
+      "periodPrefix": "Period:",
+      "departmentPrefix": "Department:",
+      "projectPrefix": "Project:"
     }
   },
   "knowledgeBase": {
