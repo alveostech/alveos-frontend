@@ -7,7 +7,6 @@ import {
   type AssistantTranscript,
   answeredExchange,
 } from "./assistant-exchange"
-import { MOCK_ACTIVITY, MOCK_ACTIVITY_ID, MOCK_ACTIVITY_SUMMARY, mockActivityEnabled } from "./mock-activity"
 
 type ApiConversation = Awaited<ReturnType<typeof client.assistant.getAssistantConversation>>["data"]
 type ApiExchange = ApiConversation["exchanges"][number]
@@ -34,8 +33,10 @@ const toExchange = (exchange: ApiExchange, urls: Map<number, string>): Assistant
     case "FAILED":
       return { ...base, actions: exchange.actions, status: "error", reason: "failed" }
     case "ANSWERING":
-      // still being answered elsewhere (another tab): it shows once it's done
-      return { ...base, actions: exchange.actions, status: "thinking", tool: null }
+      // still being written (e.g. before a reload): what's written so far, until it's followed again (useAssistant)
+      return exchange.answer
+        ? { ...base, actions: exchange.actions, status: "streaming", partial: exchange.answer, tool: null }
+        : { ...base, actions: exchange.actions, status: "thinking", tool: null }
   }
 }
 
@@ -85,8 +86,7 @@ export const toActivity = (conversation: ApiConversation): AssistantActivity => 
 export const fetchConversations = async(organizationId: number, search?: string): Promise<AssistantActivitySummary[] | null> => {
   try {
     const { status, data } = await client.assistant.listAssistantConversations({ handler: { targetOrganizationId: organizationId }, search })
-    // TEMPORARY: see mock-activity.ts
-    return status === 200 ? (mockActivityEnabled && !search ? [MOCK_ACTIVITY_SUMMARY, ...data] : data) : null
+    return status === 200 ? data : null
   } catch {
     return null
   }
@@ -94,10 +94,6 @@ export const fetchConversations = async(organizationId: number, search?: string)
 
 /** One of the person's saved conversations; `null` when it's gone or the API didn't answer. */
 export const fetchConversation = async(organizationId: number, conversationId: number): Promise<AssistantActivity | null> => {
-  // TEMPORARY: see mock-activity.ts
-  if (mockActivityEnabled && conversationId === MOCK_ACTIVITY_ID) {
-    return MOCK_ACTIVITY
-  }
   try {
     const { status, data } = await client.assistant.getAssistantConversation({ handler: { targetOrganizationId: organizationId }, conversationId })
     return status === 200 ? toActivity(data) : null

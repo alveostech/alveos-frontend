@@ -1473,7 +1473,8 @@
     "uploadFailed": "{count, plural, one {# fișier nu a putut fi încărcat} few {# fișiere nu au putut fi încărcate} other {# de fișiere nu au putut fi încărcate}}: elimină și adaugă din nou.",
     "fileUploading": "se încarcă",
     "fileFailed": "încărcare eșuată",
-    "rejected": "{count, plural, one {# fișier neadăugat} few {# fișiere neadăugate} other {# de fișiere neadăugate}}: tip neacceptat, prea mare (max. 25 MB, 5 MB pentru imagini, 300 MB pentru audio, 2 GB pentru video) sau o înregistrare mai lungă de 2 ore."
+    "rejected": "{count, plural, one {# fișier neadăugat} few {# fișiere neadăugate} other {# de fișiere neadăugate}}: tip neacceptat, prea mare (max. 25 MB, 5 MB pentru imagini, 300 MB pentru audio, 2 GB pentru video) sau o înregistrare mai lungă de 2 ore.",
+    "stop": "Oprește"
   },
   "assistantChat": {
     "files": {

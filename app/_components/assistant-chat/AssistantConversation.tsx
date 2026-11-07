@@ -14,6 +14,20 @@ const citedIn = (answer: string) => new Set([...answer.matchAll(/\[(\d+)\]/g)].m
 
 const isWorking = (status: AssistantExchange["status"]) => status === "thinking" || status === "streaming"
 
+// this close to the end, the view still counts as at the end: it follows what's written
+const FOLLOW_THRESHOLD_PX = 80
+
+/** The nearest ancestor that scrolls: the conversation's own scroll box. */
+const scrollParentOf = (element: HTMLElement | null) => {
+  for (let parent = element?.parentElement ?? null; parent; parent = parent.parentElement) {
+    const { overflowY } = getComputedStyle(parent)
+    if (overflowY === "auto" || overflowY === "scroll") {
+      return parent
+    }
+  }
+  return null
+}
+
 /** Moves only while Alvy works. Only an answer seen being written flashes when done, not one already there on opening a conversation. */
 const ExchangeOrb = ({ status }: { status: AssistantExchange["status"] }) => {
   const [seenWorking] = useState(isWorking(status))
@@ -45,13 +59,36 @@ export const AssistantConversation = ({ exchanges, active, onConfirmAction, onDi
   const streamed = last?.status === "streaming" ? last.partial.length : 0
 
   const proposed = last?.actions.length ?? 0
+  // Whether the view follows the conversation: until the person scrolls up from the end, again once they're back at it.
+  const following = useRef(true)
 
-  // Follows the conversation: a new question, then its answer as it's written (without easing, which lags behind).
+  useEffect(() => {
+    const scroller = scrollParentOf(endRef.current)
+    if (!scroller) {
+      return
+    }
+    const onScroll = () => {
+      following.current = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < FOLLOW_THRESHOLD_PX
+    }
+    scroller.addEventListener("scroll", onScroll, { passive: true })
+    return () => scroller.removeEventListener("scroll", onScroll)
+  }, [])
+
+  // A new question always brings the view to the end. Without easing: its scroll events, on the way, would read as
+  // the person scrolling up.
   useEffect(() => {
     if (active) {
-      endRef.current?.scrollIntoView({ block: "end", behavior: streamed > 0 ? "auto" : "smooth" })
+      following.current = true
+      endRef.current?.scrollIntoView({ block: "end" })
     }
-  }, [active, exchanges.length, last?.status, streamed, proposed])
+  }, [active, exchanges.length])
+
+  // Then its answer, as it's written, only while the view follows it: scrolling up to read stays put.
+  useEffect(() => {
+    if (active && following.current) {
+      endRef.current?.scrollIntoView({ block: "end" })
+    }
+  }, [active, last?.status, streamed, proposed])
 
   return (
     <>

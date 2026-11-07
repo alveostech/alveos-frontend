@@ -76,9 +76,11 @@ type TicketCardProps = {
   focused: boolean
   onConfirm: (actionId: number) => Promise<boolean>
   onDismiss: (actionId: number) => Promise<boolean>
+  /** Opens the ticket's issue beside the conversation, in the drawer. */
+  onOpenIssue: (issueId: number) => void
 }
 
-const TicketCard = ({ ticket, focused, onConfirm, onDismiss }: TicketCardProps) => {
+const TicketCard = ({ ticket, focused, onConfirm, onDismiss, onOpenIssue }: TicketCardProps) => {
   const t = useTranslations("alvyActivity")
   const tPriority = useTranslations("issuePriority.values")
   const evidenceLabel = useEvidenceLabel()
@@ -112,7 +114,17 @@ const TicketCard = ({ ticket, focused, onConfirm, onDismiss }: TicketCardProps) 
       {ticket.issueId === null
         ? <p className="text-[13.5px] font-medium text-[#f4f4f5]">{ticket.title}</p>
         : (
-          <Link href={`/dashboard/issues/${ticket.issueId}`} className={`text-[13.5px] font-medium text-[#f4f4f5] hover:underline ${FOCUS_RING}`}>
+          // a click opens the drawer, keeping the conversation; ⌘/Ctrl-click (or middle click) still opens its page in a new tab
+          <Link
+            href={`/dashboard/issues/${ticket.issueId}`}
+            onClick={(event) => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0 && ticket.issueId !== null) {
+                event.preventDefault()
+                onOpenIssue(ticket.issueId)
+              }
+            }}
+            className={`text-[13.5px] font-medium text-[#f4f4f5] hover:underline ${FOCUS_RING}`}
+          >
             {ticket.title}
           </Link>
         )}
@@ -147,6 +159,8 @@ type AlvyActivityPanelProps = {
   onDismissTicket: (actionId: number) => Promise<boolean>
   /** Names the speakers of one of its recordings, once transcribed; whether they were saved. */
   onNameSpeakers: (fileId: number, names: { label: string, name: string | null }[]) => Promise<boolean>
+  /** Opens a ticket's issue in the drawer. */
+  onOpenIssue: (issueId: number) => void
 }
 
 /**
@@ -154,7 +168,7 @@ type AlvyActivityPanelProps = {
  * player and transcript. The files stay mounted, so that a recording keeps playing behind the tickets.
  * Closed, it's a thin rail with a shortcut to each tab, and whatever was playing stops. Dark-only.
  */
-export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, onDismissTicket, onNameSpeakers }: AlvyActivityPanelProps) => {
+export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, onDismissTicket, onNameSpeakers, onOpenIssue }: AlvyActivityPanelProps) => {
   const t = useTranslations("alvyActivity")
   const panelId = useId()
   const files = activity.exchanges.flatMap((exchange) => exchange.files ?? [])
@@ -246,6 +260,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
                     focused={ticket.key !== null && ticket.key === focusedTicket}
                     onConfirm={onConfirmTicket}
                     onDismiss={onDismissTicket}
+                    onOpenIssue={onOpenIssue}
                   />
                 ))}
               </ul>

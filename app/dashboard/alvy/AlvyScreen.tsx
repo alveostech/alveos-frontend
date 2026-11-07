@@ -13,10 +13,13 @@ import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
 import { AlvyTranscribedNotice } from "@/app/_components/alvy-transcribed-notice/AlvyTranscribedNotice"
 import { AssistantConversation } from "@/app/_components/assistant-chat/AssistantConversation"
 import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOverlay"
+import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
+import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { useAssistantConversation } from "@/app/_providers/assistant-provider"
 import { useSession } from "@/app/_providers/session-provider"
 import { ALVY_CITATIONS, ALVY_DEPARTMENTS } from "./mockData"
+import { useConversationQueryState } from "./use-conversation-query-state"
 
 // Full on the right at mid height, fading to the left and to the top.
 const HONEYCOMB_MASK = "radial-gradient(ellipse 70% 80% at 85% 55%, #000 0%, transparent 70%)"
@@ -33,13 +36,17 @@ export const AlvyScreen = () => {
   const { user } = useSession()
   const {
     activities, activeId, active, exchanges, ask, open, reset, rename, remove: removeActivity, confirm, dismiss,
-    transcribed, dismissTranscribed, nameSpeakers,
+    transcribed, dismissTranscribed, nameSpeakers, stoppable, stop,
   } = useAssistantConversation()
   const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
+  const conversationUrl = useConversationQueryState({ ready: activities !== null, activeId, open })
+  const { openIssue } = useIssueDrawerQueryState()
   // `lg` and `xl`: the `max-*` classes of the panels.
   const historyPanel = useAlvyPanel({ storageName: "alvyHistoryOpen", narrowQuery: "(width < 64rem)" })
   const activityPanel = useAlvyPanel({ storageName: "alvyActivityPanelOpen", narrowQuery: "(width < 80rem)" })
-  const started = exchanges.length > 0
+  // the URL names a conversation not on screen yet (e.g. right after a reload): its layout shows, not the welcome
+  const opening = conversationUrl.conversationId !== null && active?.id !== conversationUrl.conversationId
+  const started = exchanges.length > 0 || opening
   // the panel beside the conversation shows its files and the tickets Alvy proposed
   const hasDetails = exchanges.some((exchange) => exchange.files.length > 0) || (active?.tickets.length ?? 0) > 0
   const savedId = active?.id ?? null
@@ -59,12 +66,13 @@ export const AlvyScreen = () => {
   const handleNew = () => {
     clear()
     reset()
+    conversationUrl.clear()
     historyPanel.dismiss()
     activityPanel.dismiss()
   }
 
   const handleSelect = (id: number) => {
-    open(id)
+    conversationUrl.select(id)
     historyPanel.dismiss()
     activityPanel.dismiss()
   }
@@ -76,6 +84,7 @@ export const AlvyScreen = () => {
       rejected={rejected}
       onAddFiles={(added) => void add(added)}
       onRemoveFile={remove}
+      onStop={stoppable ? () => void stop() : undefined}
       departments={ALVY_DEPARTMENTS}
       citations={ALVY_CITATIONS}
       autoFocus={autoFocus}
@@ -152,7 +161,10 @@ export const AlvyScreen = () => {
                     key={savedId}
                     title={active.title}
                     onRename={(title) => rename(savedId, title)}
-                    onDelete={() => removeActivity(savedId)}
+                    onDelete={() => {
+                      removeActivity(savedId)
+                      conversationUrl.clear()
+                    }}
                   />
                 )}
                 <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-6">
@@ -173,6 +185,7 @@ export const AlvyScreen = () => {
                   onConfirmTicket={confirm}
                   onDismissTicket={dismiss}
                   onNameSpeakers={nameSpeakers}
+                  onOpenIssue={(issueId) => openIssue(issueId)}
                 />
               )}
             </div>
@@ -180,7 +193,8 @@ export const AlvyScreen = () => {
         </div>
       </main>
 
-      {/* Outside `main`, whose isolation would keep it under the sidebar. */}
+      {/* Outside `main`, whose isolation would keep them under the sidebar. */}
+      <UrlIssueDrawer />
       <FileDropOverlay label={t("dropFiles")} onDrop={add} />
     </>
   )

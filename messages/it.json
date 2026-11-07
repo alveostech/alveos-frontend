@@ -1473,7 +1473,8 @@
     "uploadFailed": "{count, plural, one {# file non caricato} other {# file non caricati}}: rimuovi e aggiungi di nuovo.",
     "fileUploading": "in caricamento",
     "fileFailed": "caricamento non riuscito",
-    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato, troppo grande (max 25 MB, 5 MB per le immagini, 300 MB per l’audio, 2 GB per i video) o registrazione più lunga di 2 ore."
+    "rejected": "{count, plural, one {# file non aggiunto} other {# file non aggiunti}}: tipo non supportato, troppo grande (max 25 MB, 5 MB per le immagini, 300 MB per l’audio, 2 GB per i video) o registrazione più lunga di 2 ore.",
+    "stop": "Interrompi"
   },
   "assistantChat": {
     "files": {

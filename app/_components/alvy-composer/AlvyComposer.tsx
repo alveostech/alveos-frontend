@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react"
-import { ArrowUp, AtSign, BookOpen, ChevronDown, CircleAlert, Folders, Mic, Paperclip, Users, Zap, type LucideIcon } from "lucide-react"
+import { ArrowUp, AtSign, BookOpen, ChevronDown, CircleAlert, Folders, Mic, Paperclip, Square, Users, Zap, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { SwitchButton } from "@/app/_components/input/Switch"
 import { Menu } from "@/app/_components/menu/Menu"
@@ -28,6 +28,8 @@ type AlvyComposerProps = {
   rejected: number
   onAddFiles: (files: File[]) => void
   onRemoveFile: (key: number) => void
+  /** Stops the answer Alvy is writing: while it's given, Stop takes the place of Send, and nothing else is sent. */
+  onStop?: () => void
   departments: string[]
   citations: AlvyCitation[]
   autoFocus?: boolean
@@ -44,7 +46,7 @@ const PILL_BUTTON = `h-[30px]! gap-1.5! border-[#2a2a30]! bg-[#0e0e10]! px-[11px
 const MAX_QUESTION_LENGTH = 2000
 
 /** What to ask Alvy: a framed text box with attachments, citations, the department and send. Dark-only. */
-export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile, departments, citations, autoFocus = false }: AlvyComposerProps) => {
+export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile, onStop, departments, citations, autoFocus = false }: AlvyComposerProps) => {
   const t = useTranslations("alvyComposer")
   const tAskBar = useTranslations("askBar")
   const { enabled: autoCreate, change: changeAutoCreate } = useAutoCreateTickets()
@@ -57,7 +59,7 @@ export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile
   const departmentMenuId = useId()
   const uploading = files.some((file) => file.status === "uploading")
   const failed = files.filter((file) => file.status === "failed").length
-  const canSend = question.trim().length > 0 && !uploading
+  const canSend = question.trim().length > 0 && !uploading && !onStop
 
   // Grows with the text, up to the height in its classes.
   useLayoutEffect(() => {
@@ -176,15 +178,29 @@ export const AlvyComposer = ({ onSend, files, rejected, onAddFiles, onRemoveFile
             >
               <Mic aria-hidden size={16} />
             </button>
-            <button
-              type="button"
-              disabled={!canSend}
-              onClick={send}
-              aria-label={tAskBar("send")}
-              className={`flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#f5d33b] text-black transition-opacity duration-150 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${FOCUS_RING}`}
-            >
-              <ArrowUp aria-hidden size={18} />
-            </button>
+            {onStop
+              ? (
+                <button
+                  type="button"
+                  onClick={onStop}
+                  aria-label={t("stop")}
+                  title={t("stop")}
+                  className={`flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#f4f4f5] text-black transition-opacity duration-150 hover:opacity-90 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${FOCUS_RING}`}
+                >
+                  <Square aria-hidden size={14} fill="currentColor" />
+                </button>
+              )
+              : (
+                <button
+                  type="button"
+                  disabled={!canSend}
+                  onClick={send}
+                  aria-label={tAskBar("send")}
+                  className={`flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#f5d33b] text-black transition-opacity duration-150 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${FOCUS_RING}`}
+                >
+                  <ArrowUp aria-hidden size={18} />
+                </button>
+              )}
           </div>
         </div>
       </div>

@@ -1473,7 +1473,8 @@
     "uploadFailed": "{count, plural, one {# file couldn't be uploaded} other {# files couldn't be uploaded}}: remove and add again.",
     "fileUploading": "uploading",
     "fileFailed": "upload failed",
-    "rejected": "{count, plural, one {# file wasn't added} other {# files weren't added}}: unsupported type, too large (max 25 MB, 5 MB for images, 300 MB for audio, 2 GB for video) or a recording longer than 2 hours."
+    "rejected": "{count, plural, one {# file wasn't added} other {# files weren't added}}: unsupported type, too large (max 25 MB, 5 MB for images, 300 MB for audio, 2 GB for video) or a recording longer than 2 hours.",
+    "stop": "Stop"
   },
   "assistantChat": {
     "files": {

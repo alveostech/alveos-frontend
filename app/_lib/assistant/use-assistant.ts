@@ -12,10 +12,14 @@ import {
   type AssistantTranscript,
   answeredExchange,
 } from "./assistant-exchange"
-import { type AssistantAction, askAssistantStream } from "./ask-assistant-stream"
+import { type AssistantAction, askAssistantStream, followAssistantExchange, stopAssistantExchange } from "./ask-assistant-stream"
 
 // while one of the conversation's recordings is transcribed, the conversation is loaded again this often
 const TRANSCRIPTION_POLL_MS = 5000
+// and this often while its answer is written by an API instance that can't stream it here
+const ANSWER_POLL_MS = 2000
+
+const isWorking = (exchange: AssistantExchange | undefined) => exchange?.status === "thinking" || exchange?.status === "streaming"
 
 /** A recording whose transcript came in while its conversation was on screen. */
 export type TranscribedRecording = { fileId: number, fileName: string }
@@ -55,6 +59,10 @@ export const useAssistant = () => {
   // where the on-screen conversation's recordings stood when last loaded, to tell which just got their transcript
   const transcriptStatuses = useRef(new Map<number, AssistantTranscript["status"]>())
   const [transcribed, setTranscribed] = useState<TranscribedRecording[]>([])
+  // the saved question whose answer is being streamed on screen (asked, or followed again): it can be stopped
+  const [streamingExchangeId, setStreamingExchangeId] = useState<number | null>(null)
+  // answers being written by an API instance that can't stream them here: followed by loading the conversation
+  const [answeredElsewhere, setAnsweredElsewhere] = useState<number[]>([])
 
   const exchanges = active?.exchanges ?? []
 
@@ -84,27 +92,96 @@ export const useAssistant = () => {
     }
   }
 
-  const open = async(conversationId: number) => {
+  /**
+   * Follows again the answer of a saved question still being written (e.g. after a reload): what it has
+   * so far, then the rest as it's written; the conversation is loaded again at the end. When this API
+   * instance can't stream it, the conversation is loaded again every couple of seconds instead.
+   */
+  const follow = async(conversationId: number, exchangeId: number, token: number) => {
     if (activeOrganizationId === null) {
       return
+    }
+    let partial = ""
+    let tool: string | null = null
+    let actions: AssistantAction[] = []
+    const show = () => setActive((current) => (current?.id !== conversationId || token !== screen.current
+      ? current
+      : {
+        ...current,
+        exchanges: current.exchanges.map((item) => {
+          if (item.id !== exchangeId) {
+            return item
+          }
+          const base = { id: item.id, question: item.question, files: item.files, actions: [...actions] }
+          return partial ? { ...base, status: "streaming", partial, tool } : { ...base, status: "thinking", tool }
+        }),
+      }))
+
+    setStreamingExchangeId(exchangeId)
+    const result = await followAssistantExchange(activeOrganizationId, exchangeId, {
+      onSnapshot: (snapshot) => {
+        partial = snapshot.text
+        tool = snapshot.tool
+        actions = [...snapshot.actions]
+        show()
+      },
+      onText: (text) => {
+        partial += text
+        tool = null
+        show()
+      },
+      onTool: (name) => {
+        tool = name
+        show()
+      },
+      onAction: (action) => {
+        actions.push(action)
+        show()
+      },
+    }, pending.current.signal)
+    setStreamingExchangeId((current) => (current === exchangeId ? null : current))
+    if (token !== screen.current) {
+      return
+    }
+    if ("failure" in result && result.failure === "notHere") {
+      setAnsweredElsewhere((current) => [...current, exchangeId])
+      return
+    }
+    // done (or failed): as it was saved
+    void reloadActive(conversationId, token)
+  }
+
+  /** Shows a saved conversation; `false` when it's gone (or the API didn't answer). */
+  const open = async(conversationId: number) => {
+    if (activeOrganizationId === null) {
+      return false
     }
     const token = ++screen.current
     setSelectedId(conversationId)
     setTranscribed([])
+    setStreamingExchangeId(null)
+    setAnsweredElsewhere([])
     transcriptStatuses.current = new Map()
     const loaded = await fetchConversation(activeOrganizationId, conversationId)
     if (token !== screen.current) {
-      return
+      // another one came on screen meanwhile
+      return true
     }
     if (loaded) {
       noteTranscripts(transcriptStatuses.current, loaded)
       setActive(loaded)
-    } else {
-      // gone meanwhile (deleted in another tab)
-      setSelectedId(null)
-      setActive(null)
-      void reloadList()
+      // its last answer still being written: follow it again
+      const last = loaded.exchanges.at(-1)
+      if (last && isWorking(last)) {
+        void follow(conversationId, last.id, token)
+      }
+      return true
     }
+    // gone meanwhile (deleted in another tab)
+    setSelectedId(null)
+    setActive(null)
+    void reloadList()
+    return false
   }
 
   const reset = () => {
@@ -112,6 +189,8 @@ export const useAssistant = () => {
     setSelectedId(null)
     setActive(null)
     setTranscribed([])
+    setStreamingExchangeId(null)
+    setAnsweredElsewhere([])
     transcriptStatuses.current = new Map()
   }
 
@@ -124,6 +203,7 @@ export const useAssistant = () => {
     const id = nextLocalId.current--
     const exchange = { id, question, files }
     let conversationId = active?.id ?? null
+    let savedExchangeId: number | null = null
 
     const settle = (settled: AssistantExchange) => {
       if (onScreen()) {
@@ -153,7 +233,9 @@ export const useAssistant = () => {
       {
         onConversation: (saved) => {
           conversationId = saved.id
+          savedExchangeId = saved.exchangeId
           if (onScreen()) {
+            setStreamingExchangeId(saved.exchangeId)
             setSelectedId(saved.id)
             setActive((current) => current && { ...current, id: saved.id, title: current.id === null ? saved.title : current.title })
           }
@@ -183,6 +265,7 @@ export const useAssistant = () => {
       },
       pending.current.signal,
     )
+    setStreamingExchangeId((current) => (current !== null && current === savedExchangeId ? null : current))
     settle("answer" in result
       ? answeredExchange(exchange, result.answer)
       : { ...exchange, actions, status: "error", reason: result.failure })
@@ -249,6 +332,8 @@ export const useAssistant = () => {
     setActive(null)
     setActivities(null)
     setTranscribed([])
+    setStreamingExchangeId(null)
+    setAnsweredElsewhere([])
     /* eslint-enable react-hooks/set-state-in-effect */
     transcriptStatuses.current = new Map()
     if (activeOrganizationId === null) {
@@ -262,25 +347,38 @@ export const useAssistant = () => {
     })
   }, [activeOrganizationId])
 
-  // follows the recordings still being transcribed, until each is ready or failed
-  const transcribingIn = active?.id != null && active.transcripts.some(({ status }) => status === "processing") ? active.id : null
+  // Loads the conversation again while it changes on its own: an answer written by an API instance that can't
+  // stream it here (often), or a recording being transcribed, until each is done.
+  const lastExchange = active?.exchanges.at(-1)
+  const answeringElsewhere = lastExchange !== undefined && isWorking(lastExchange) && answeredElsewhere.includes(lastExchange.id)
+  const transcribing = active?.transcripts.some(({ status }) => status === "processing") ?? false
+  const pollIn = active?.id != null && (answeringElsewhere || transcribing) ? active.id : null
+  const pollMs = answeringElsewhere ? ANSWER_POLL_MS : TRANSCRIPTION_POLL_MS
   useEffect(() => {
-    if (activeOrganizationId === null || transcribingIn === null) {
+    if (activeOrganizationId === null || pollIn === null) {
       return
     }
     const token = screen.current
-    const interval = setInterval(() => void fetchConversation(activeOrganizationId, transcribingIn).then((loaded) => {
+    const interval = setInterval(() => void fetchConversation(activeOrganizationId, pollIn).then((loaded) => {
       if (!loaded || token !== screen.current) {
         return
       }
       const ready = noteTranscripts(transcriptStatuses.current, loaded)
-      setActive((current) => (current?.id === transcribingIn ? loaded : current))
+      setActive((current) => (current?.id === pollIn ? loaded : current))
       if (ready.length > 0) {
         setTranscribed((current) => [...current, ...ready])
       }
-    }), TRANSCRIPTION_POLL_MS)
+    }), pollMs)
     return () => clearInterval(interval)
-  }, [activeOrganizationId, transcribingIn])
+  }, [activeOrganizationId, pollIn, pollMs])
+
+  /** Stops the answer being written, keeping what's written so far; whether the API stopped it. */
+  const stop = async() => {
+    if (activeOrganizationId === null || streamingExchangeId === null) {
+      return false
+    }
+    return stopAssistantExchange(activeOrganizationId, streamingExchangeId)
+  }
 
   /** Names the speakers of one of the conversation's recordings; whether they were saved. */
   const nameSpeakers = async(fileId: number, names: { label: string, name: string | null }[]) => {
@@ -307,7 +405,7 @@ export const useAssistant = () => {
     active,
     exchanges,
     ask,
-    open: (conversationId: number) => void open(conversationId),
+    open,
     reset,
     rename: (conversationId: number, title: string) => void rename(conversationId, title),
     remove: (conversationId: number) => void remove(conversationId),
@@ -317,5 +415,8 @@ export const useAssistant = () => {
     transcribed,
     dismissTranscribed,
     nameSpeakers,
+    /** Whether the answer being written can be stopped (a saved question's, streamed on screen). */
+    stoppable: streamingExchangeId !== null,
+    stop,
   }
 }

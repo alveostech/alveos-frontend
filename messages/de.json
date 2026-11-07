@@ -1473,7 +1473,8 @@
     "uploadFailed": "{count, plural, one {# Datei konnte nicht hochgeladen werden} other {# Dateien konnten nicht hochgeladen werden}}: entfernen und erneut hinzufügen.",
     "fileUploading": "wird hochgeladen",
     "fileFailed": "Hochladen fehlgeschlagen",
-    "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt, zu groß (max. 25 MB, 5 MB für Bilder, 300 MB für Audio, 2 GB für Video) oder eine Aufnahme länger als 2 Stunden."
+    "rejected": "{count, plural, one {# Datei nicht hinzugefügt} other {# Dateien nicht hinzugefügt}}: Typ nicht unterstützt, zu groß (max. 25 MB, 5 MB für Bilder, 300 MB für Audio, 2 GB für Video) oder eine Aufnahme länger als 2 Stunden.",
+    "stop": "Stoppen"
   },
   "assistantChat": {
     "files": {
