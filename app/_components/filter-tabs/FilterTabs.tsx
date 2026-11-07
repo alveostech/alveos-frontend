@@ -192,20 +192,20 @@ export const FilterTabs = <Value extends string>({
               onClick={() => onChange(item.value)}
               className={
                 pill
-                  ? `flex h-[26px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm whitespace-nowrap transition-colors duration-[250ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+                  ? `flex h-[26px] cursor-pointer items-center select-none gap-1.5 rounded-md px-2.5 text-sm whitespace-nowrap transition-colors duration-[250ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
                       selected
                         ? "font-semibold text-black dark:text-zinc-50"
                         : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
                     }`
                   : browser
-                  ? `flex h-full cursor-pointer items-center gap-2 rounded-t-xl text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+                  ? `flex h-full cursor-pointer items-center select-none gap-2 rounded-t-xl text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
                       filling ? "w-full min-w-0 justify-center px-1.5 transition-colors duration-[250ms]" : `pl-3.5 ${item.action ? "pr-1.5" : "pr-3.5"}`
                     } ${
                       selected
                         ? "font-medium text-black dark:text-zinc-50"
                         : "text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
                     }`
-                  : `flex cursor-pointer items-center gap-2 px-3 ${item.action ? "pr-1" : ""} ${SIZE_CLASSES[size]} text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+                  : `flex cursor-pointer items-center gap-2 px-3 select-none ${item.action ? "pr-1" : ""} ${SIZE_CLASSES[size]} text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
                       selected
                         ? "font-medium text-black dark:text-zinc-50"
                         : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"

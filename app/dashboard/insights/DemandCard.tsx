@@ -181,7 +181,7 @@ export const DemandCard = ({
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="mt-3 cursor-pointer text-xs text-zinc-500 hover:text-black focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:text-zinc-50"
+              className="mt-3 cursor-pointer text-xs select-none text-zinc-500 hover:text-black focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:text-zinc-50"
             >
               {showAll
                 ? t("demand.showLess")
@@ -227,7 +227,7 @@ export const DemandCard = ({
                 aria-expanded={open}
                 aria-controls={open ? detailsId : undefined}
                 onClick={() => toggle(row.key)}
-                className="group flex w-full cursor-pointer items-center gap-3 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
+                className="group flex w-full cursor-pointer items-center select-none gap-3 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500"
               >
                 {Icon && (
                   <IconCircle size="sm">

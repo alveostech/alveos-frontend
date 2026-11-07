@@ -317,7 +317,8 @@ export const Insights = () => {
       compact
       // The tabs, a divider, then Export: all h-8, so the header row keeps its height.
       headerActions={
-        <>
+        // Buttons, not text: none of it is selectable.
+        <div className="flex items-center gap-2 select-none">
           <FilterTabs
             variant="pill"
             label={t("reports")}
@@ -342,7 +343,7 @@ export const Insights = () => {
           >
             {t("export")}
           </Button>
-        </>
+        </div>
       }
       // In the hidden title's place, on Export's row: what Insights is for, the same on every tab.
       titleAside={
@@ -361,7 +362,7 @@ export const Insights = () => {
         {/* The filters open the page; the tabs are in the header. */}
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           {/* The KB's Select at the toolbar size (h-8), its name inside as a prefix, as on the Users page. */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 select-none">
             <div className="w-52">
               <Select
                 id="insights-period"
@@ -436,7 +437,7 @@ export const Insights = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="flex min-h-8 cursor-pointer items-center rounded text-sm text-zinc-500 underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
+              className="flex min-h-8 cursor-pointer items-center rounded text-sm select-none text-zinc-500 underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
             >
               {t("reset")}
             </button>
@@ -717,7 +718,7 @@ export const Insights = () => {
           )}
         </div>
         <details className="rounded-lg border border-black/8 px-4 py-3 text-xs text-zinc-500 dark:border-white/[.145] dark:text-zinc-400">
-          <summary className="w-fit cursor-pointer font-medium">
+          <summary className="w-fit cursor-pointer font-medium select-none">
             {t("definitions")}
           </summary>
           <p className="mt-3 max-w-4xl leading-relaxed">

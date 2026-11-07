@@ -322,7 +322,7 @@ export const VolumeChart = ({
       )}
       {footer}
       <details className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-        <summary className="w-fit cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-indigo-500">
+        <summary className="w-fit cursor-pointer rounded select-none focus-visible:outline-2 focus-visible:outline-indigo-500">
           {t("viewData")}
         </summary>
         <div className="mt-3 max-h-60 overflow-auto">
