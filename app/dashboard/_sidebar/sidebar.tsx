@@ -8,8 +8,9 @@ import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
+import { EDGE_TOGGLE } from "@/app/_lib/entry-colors"
 import { SIDEBAR_CARD, SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
-import { SidebarAlvy } from "./SidebarAlvy"
+import { ALVY_HREF, SidebarAlvy } from "./SidebarAlvy"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
 import { SidebarIssuesFlyout, SidebarIssuesTree } from "./SidebarIssuesTree"
 import { SidebarNotifications } from "./SidebarNotifications"
@@ -78,6 +79,10 @@ const SidebarSection = ({ label, compact, children }: { label: string, compact: 
   </nav>
 )
 
+// Corners, right edge and the line fade together: 200ms, a strong ease-out, instant under reduced motion.
+const JOIN_TRANSITION =
+  "transition-[border-radius,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:after:pointer-events-none lg:after:absolute lg:after:inset-y-5 lg:after:-right-px lg:after:w-px lg:after:bg-sidebar-card-border lg:after:opacity-0 lg:after:transition-opacity lg:after:duration-200 lg:after:ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:after:transition-none"
+
 export const Sidebar = () => {
   const {
     loading,
@@ -96,6 +101,10 @@ export const Sidebar = () => {
   const { open: issuesOpen, toggleOpen: toggleIssuesOpen } = useSidebarIssuesOpen()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
+  // On Alvy's page the sidebar and the history panel are one card (Alvy's page reaches under the gap between them):
+  // the right corners square off and a line, short of the top and bottom edges, parts the two. Both ease in and
+  // out with the page, so leaving or reaching Alvy doesn't snap. The line is always there, faded out elsewhere.
+  const joined = `${JOIN_TRANSITION} ${pathname === ALVY_HREF ? "lg:rounded-r-none lg:border-r-transparent lg:after:opacity-100" : ""}`
   // Only the toggle opens or closes the sidebar: no page or link does.
   const collapsed = preferredCollapsed
   const router = useRouter()
@@ -105,7 +114,7 @@ export const Sidebar = () => {
   if (loading) {
     return (
       <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
-        <aside className={`${SIDEBAR_CARD} gap-2 px-[15px] py-4`}>
+        <aside className={`${SIDEBAR_CARD} ${joined} gap-2 px-[15px] py-4`}>
           {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
         </aside>
       </div>
@@ -168,7 +177,7 @@ export const Sidebar = () => {
     <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
       {/* Sideways, 15px of padding plus the card's border: everything sits 16px from its edge, and the icons
           don't move between open and closed, each centred 37px from the edge. */}
-      <aside className={`${SIDEBAR_CARD} py-4`}>
+      <aside className={`${SIDEBAR_CARD} ${joined} py-4`}>
         {/* Round, astride the card's right edge, level with the logo: the same button open and closed,
             so it keeps focus across the toggle. */}
         <button
@@ -177,7 +186,7 @@ export const Sidebar = () => {
           onClick={handleToggle}
           aria-label={collapsed ? t("openSidebar") : t("closeSidebar")}
           title={collapsed ? t("openSidebar") : t("closeSidebar")}
-          className="absolute top-5 -right-4 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border border-sidebar-card-border bg-sidebar-card text-sidebar-text transition-colors duration-150 hover:bg-sidebar-active hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-user-name"
+          className={EDGE_TOGGLE}
         >
           {collapsed ? <ChevronsRight aria-hidden className="size-4" /> : <ChevronsLeft aria-hidden className="size-4" />}
         </button>

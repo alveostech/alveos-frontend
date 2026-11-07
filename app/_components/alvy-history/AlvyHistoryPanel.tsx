@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
-import { History, PanelLeft, PanelLeftOpen, Paperclip, Plus, Search, Shield } from "lucide-react"
+import { ChevronsLeft, ChevronsRight, History, Paperclip, Plus, Search, Shield } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { AlvyIcon } from "@/app/_components/alvy-icon/AlvyIcon"
 import { Button } from "@/app/_components/button/Button"
@@ -9,9 +9,13 @@ import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
 import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD, ALVY_RAIL_ENTRY, ALVY_RAIL_LARGE } from "@/app/_lib/assistant/panel-card"
 import type { AssistantActivitySummary } from "@/app/_lib/assistant/assistant-exchange"
-import { sidebarEntryColors } from "@/app/_lib/entry-colors"
+import { EDGE_TOGGLE, sidebarEntryColors } from "@/app/_lib/entry-colors"
 import { NUMERIC_DATE } from "@/i18n/config"
 import { groupActivities, matchesActivity, type ActivityGroupKey } from "./group-activities"
+
+// One card with the sidebar on wide screens, which pulls the page over the gap between them: no left edge or
+// corners here, as the sidebar's right edge is the line between them.
+const JOINED = "lg:rounded-l-none lg:border-l-0"
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
 
@@ -94,12 +98,13 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
 
   if (!open) {
     return (
-      // A short card next to the sidebar, which sets its rows: the toggle beside the logo, the new button
-      // beside Ask Alvy, then search and history beside its first two entries.
-      <aside aria-label={t("label")} className={`relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-3 self-start py-4 ${ALVY_PANEL_CARD}`}>
-        <Tooltip label={t("openPanel")}>
-          <Button variant="ghost" size="sm" square icon={PanelLeftOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={`${ICON_BUTTON} ${ALVY_RAIL_LARGE}`} />
-        </Tooltip>
+      // A card next to the sidebar, which sets its rows: a gap beside the logo (the toggle sits on the edge, level
+      // with it), the new button beside Ask Alvy, then search and history beside its first two entries.
+      <aside aria-label={t("label")} className={`relative z-20 flex w-[52px] shrink-0 flex-col items-center gap-3 self-start py-4 lg:self-stretch ${ALVY_PANEL_CARD} ${JOINED}`}>
+        <button type="button" onClick={onToggle} aria-label={t("openPanel")} title={t("openPanel")} aria-expanded={false} className={EDGE_TOGGLE}>
+          <ChevronsRight aria-hidden className="size-4" />
+        </button>
+        <div aria-hidden className="size-10 shrink-0" />
         <Tooltip label={t("new")}>
           <Button variant="accent" size="sm" square icon={Plus} aria-label={t("new")} onClick={onNew} className={`rounded-xl! ${FOCUS_RING} ${ALVY_RAIL_LARGE}`} />
         </Tooltip>
@@ -133,7 +138,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
   return (
     <aside
       aria-label={t("label")}
-      className={`relative flex w-[260px] shrink-0 flex-col gap-3 px-3 pt-4 pb-3 max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-20 ${ALVY_PANEL_CARD}`}
+      className={`relative flex w-[260px] shrink-0 flex-col gap-3 px-3 pt-4 pb-3 max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-20 ${ALVY_PANEL_CARD} ${JOINED}`}
     >
       {/* These three rows line up with the sidebar's: its logo, Ask Alvy and first entry. */}
       <div className="flex h-10 shrink-0 items-center justify-between gap-2 pl-1">
@@ -141,8 +146,10 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
           <AlvyIcon className="size-[18px] shrink-0 text-[#f5d33b]" />
           {tChat("title")}
         </span>
-        <Button variant="ghost" size="sm" square icon={PanelLeft} aria-label={t("closePanel")} aria-expanded onClick={onToggle} className={ICON_BUTTON} />
       </div>
+      <button type="button" onClick={onToggle} aria-label={t("closePanel")} title={t("closePanel")} aria-expanded className={EDGE_TOGGLE}>
+        <ChevronsLeft aria-hidden className="size-4" />
+      </button>
 
       {/* Its + sits above the search's lens. The `!`: `Button` sets these too, and its classes aren't merged. */}
       <Button

@@ -75,7 +75,9 @@ export const AlvyScreen = () => {
 
   return (
     <>
-      <main className="relative isolate flex h-screen min-w-0 flex-1 overflow-hidden bg-black text-[#f4f4f5]">
+      {/* On wide screens it reaches under the gap beside the sidebar, so its history panel meets it as one card.
+          Only this page moves: leaving it, the next page simply takes its own place, without a jump. */}
+      <main className="relative isolate flex h-screen min-w-0 flex-1 overflow-hidden bg-black text-[#f4f4f5] lg:-ml-2">
         <HoneycombTexture stroke="rgba(245,211,59,.09)" mask={HONEYCOMB_MASK} />
 
         {/* No visible title: the sidebar's logo is right beside it. Screen readers still get the page's name. */}
