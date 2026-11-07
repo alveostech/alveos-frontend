@@ -7,16 +7,14 @@ import {
   ArrowUpRight,
   Building2,
   ChartLine,
-  ChartNoAxesCombined,
   CircleAlert,
-  Clock3,
   Gauge,
   LayoutGrid,
   Sparkles,
   Tickets,
 } from "lucide-react"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
-import { StatCard } from "@/app/_components/stat-card/StatCard"
+import { StatStrip } from "@/app/_components/stat-strip/StatStrip"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
@@ -162,6 +160,39 @@ export const Insights = () => {
       count: tickets.filter((ticket) => ticket.responseMinutes > 60).length,
     },
   ] as const
+
+  const kpis = (
+    <StatStrip
+      items={[
+        {
+          label: t("received"),
+          value: number(current.received),
+          delta: change(current.received, previous.received),
+          deltaTone: tone(current.received, previous.received),
+        },
+        {
+          label: t("resolved"),
+          value: number(current.resolved),
+          delta: change(current.resolved, previous.resolved),
+          deltaTone: tone(current.resolved, previous.resolved),
+        },
+        {
+          label: t("response"),
+          value: duration(current.response),
+          delta: change(current.response, previous.response),
+          deltaTone: tone(current.response, previous.response),
+          // The change alone, without "vs previous…"; "median" only when there's no change to show.
+          footnote: comparing ? undefined : t("median"),
+        },
+        {
+          label: t("sla"),
+          value: percent(current.sla),
+          delta: change(current.sla, previous.sla, true),
+          deltaTone: tone(current.sla, previous.sla),
+        },
+      ]}
+    />
+  )
 
   const exportReport = () => {
     const rows: (string | number)[][] = [
@@ -387,40 +418,8 @@ export const Insights = () => {
           aria-label={t(report)}
           className="flex flex-col gap-5"
         >
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard
-              label={t("received")}
-              value={number(current.received)}
-              icon={<Tickets size={14} />}
-              delta={change(current.received, previous.received)}
-              deltaTone={tone(current.received, previous.received)}
-              footnote={comparison}
-            />
-            <StatCard
-              label={t("resolved")}
-              value={number(current.resolved)}
-              icon={<ChartNoAxesCombined size={14} />}
-              delta={change(current.resolved, previous.resolved)}
-              deltaTone={tone(current.resolved, previous.resolved)}
-              footnote={comparison}
-            />
-            <StatCard
-              label={t("response")}
-              value={duration(current.response)}
-              icon={<Clock3 size={14} />}
-              delta={change(current.response, previous.response)}
-              deltaTone={tone(current.response, previous.response)}
-              footnote={comparison ?? t("median")}
-            />
-            <StatCard
-              label={t("sla")}
-              value={percent(current.sla)}
-              icon={<CircleAlert size={14} />}
-              delta={change(current.sla, previous.sla, true)}
-              deltaTone={tone(current.sla, previous.sla)}
-              footnote={comparison}
-            />
-          </div>
+          {/* On the overview the figures sit above the chart instead, as wide as it. */}
+          {(report !== "overview" || !tickets.length) && kpis}
           {!tickets.length ? (
             <ReportCard title={t("empty")}>
               <Button
@@ -438,80 +437,97 @@ export const Insights = () => {
             <>
               {report === "overview" && (
                 <>
-                  <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
-                    <VolumeCard tickets={tickets} range={ranges.current} />
-                    <ReportCard
-                      title={t("snapshot")}
-                      description={t("snapshotDescription")}
-                    >
-                      <div className="divide-y divide-black/5 dark:divide-white/10">
-                        {[
-                          {
-                            key: "open",
-                            description: "openDescription",
-                            value: current.received - current.resolved,
-                            icon: Tickets,
-                            color: "text-indigo-500",
-                          },
-                          {
-                            key: "missed",
-                            description: "missedDescription",
-                            value: missed,
-                            icon: CircleAlert,
-                            color: "text-amber-600",
-                          },
-                          {
-                            key: "assisted",
-                            description: "assistedDescription",
-                            value: current.assisted,
-                            icon: Sparkles,
-                            color: "text-violet-500",
-                          },
-                        ].map(
-                          ({ key, description, value, icon: Icon, color }) => (
-                            <div
-                              key={key}
-                              className="py-4 first:pt-0 last:pb-0"
-                            >
-                              <div className="flex items-center gap-2 text-sm">
-                                <Icon size={15} className={color} />
-                                <span className="text-zinc-600 dark:text-zinc-300">
-                                  {t(key as "open" | "missed" | "assisted")}
-                                </span>
-                                <strong className="ml-auto text-lg font-semibold tabular-nums">
-                                  {number(value)}
-                                </strong>
-                              </div>
-                              <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
-                                {t(
-                                  description as
-                                    | "openDescription"
-                                    | "missedDescription"
-                                    | "assistedDescription",
-                                )}
-                              </p>
-                            </div>
-                          ),
-                        )}
-                      </div>
-                    </ReportCard>
-                  </div>
-                  {/* Demand takes the room, the proposals the home's 360px beside it. */}
+                  {/* Two independent columns, each card at its own height: the figures, the chart and the demand on
+                      the left, one under the other at one width; the signals and the proposals in the home's 360px. */}
                   <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-                    <DemandCard
-                      tickets={tickets}
-                      departments={(departments ?? []).filter(
-                        ({ id }) => department === "all" || id === department,
-                      )}
-                      projects={myProjects.filter(
-                        ({ id }) => project === "all" || id === project,
-                      )}
-                      number={number}
-                      percent={percent}
-                      duration={duration}
-                    />
-                    {/* Moved from the home, mock data: not filtered by period, department or project yet. */}
-                    <WeeklyProposalsCard />
+                    <div className="flex min-w-0 flex-col gap-5">
+                      {kpis}
+                      <VolumeCard tickets={tickets} range={ranges.current} />
+                      <DemandCard
+                        tickets={tickets}
+                        departments={(departments ?? []).filter(
+                          ({ id }) => department === "all" || id === department,
+                        )}
+                        projects={myProjects.filter(
+                          ({ id }) => project === "all" || id === project,
+                        )}
+                        number={number}
+                        percent={percent}
+                        duration={duration}
+                      />
+                    </div>
+                    <div className="flex min-w-0 flex-col gap-5">
+                      <ReportCard
+                        title={t("snapshot")}
+                        description={t("snapshotDescription")}
+                      >
+                        <div className="divide-y divide-black/5 dark:divide-white/10">
+                          {[
+                            {
+                              key: "open",
+                              description: "openDescription",
+                              value: current.received - current.resolved,
+                              icon: Tickets,
+                              color: "text-indigo-500",
+                            },
+                            {
+                              key: "missed",
+                              description: "missedDescription",
+                              value: missed,
+                              icon: CircleAlert,
+                              color: "text-amber-600",
+                            },
+                            {
+                              key: "assisted",
+                              description: "assistedDescription",
+                              value: current.assisted,
+                              icon: Sparkles,
+                              color: "text-violet-500",
+                            },
+                          ].map(
+                            ({
+                              key,
+                              description,
+                              value,
+                              icon: Icon,
+                              color,
+                            }) => (
+                              <div
+                                key={key}
+                                className="py-4 first:pt-0 last:pb-0"
+                              >
+                                <div className="flex items-center gap-2 text-sm">
+                                  <Icon size={15} className={color} />
+                                  <span className="text-zinc-600 dark:text-zinc-300">
+                                    {t(key as "open" | "missed" | "assisted")}
+                                  </span>
+                                  <strong className="ml-auto text-lg font-semibold tabular-nums">
+                                    {number(value)}
+                                  </strong>
+                                </div>
+                                <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
+                                  {t(
+                                    description as
+                                      | "openDescription"
+                                      | "missedDescription"
+                                      | "assistedDescription",
+                                  )}
+                                </p>
+                              </div>
+                            ),
+                          )}
+                        </div>
+                      </ReportCard>
+                      {/* Under "At a glance", in the room beside the chart. Moved from the home, mock data:
+                        not filtered by period, department or project yet. */}
+                      <WeeklyProposalsCard
+                        // The same figure as "At a glance", out of the tickets received.
+                        assisted={{
+                          count: current.assisted,
+                          total: current.received,
+                        }}
+                      />
+                    </div>
                   </div>
                 </>
               )}

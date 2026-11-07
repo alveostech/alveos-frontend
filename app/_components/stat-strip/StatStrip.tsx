@@ -1,23 +1,42 @@
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
+import type { StatCardDeltaTone } from "@/app/_components/stat-card/StatCard"
 
 export type StatStripItem = {
   label: string
   value: ReactNode
-  /** Shown beside the value, e.g. the change vs the previous period. */
+  /** e.g. "+3.2%": coloured by `deltaTone`, before the footnote. */
+  delta?: string
+  deltaTone?: StatCardDeltaTone
   footnote?: ReactNode
 }
 
-/** Headline figures side by side in one band, split by thin dividers. */
-export const StatStrip = ({ items }: { items: StatStripItem[] }) => (
-  // the 1px gap over a border-coloured background draws the dividers, on any number of rows
-  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-black/8 bg-black/8 lg:grid-cols-4 dark:border-white/[.145] dark:bg-white/[.145]">
+const DELTA_TONE_CLASSES: Record<StatCardDeltaTone, string> = {
+  positive: "text-emerald-600 dark:text-emerald-400",
+  negative: "text-red-600 dark:text-red-400",
+}
+
+/**
+ * Peer figures in one container split by thin lines, smaller than a row of `StatCard`s:
+ * for a few headline numbers that sit above the chart they summarise.
+ */
+export const StatStrip = ({ items, className }: { items: StatStripItem[], className?: string }) => (
+  <dl
+    // Two per row on a phone, one column per figure from `sm` up.
+    className={`grid grid-cols-2 rounded-lg border border-black/8 bg-white sm:grid-cols-[repeat(var(--stat-columns),minmax(0,1fr))] sm:divide-x sm:divide-black/8 dark:border-white/[.145] dark:bg-white/[.03] sm:dark:divide-white/10 ${className ?? ""}`}
+    style={{ "--stat-columns": items.length } as CSSProperties}
+  >
     {items.map((item) => (
-      <div key={item.label} className="flex flex-col gap-1 bg-zinc-50 px-7 py-6 dark:bg-zinc-950">
-        <dt className="text-sm text-zinc-600 dark:text-zinc-400">{item.label}</dt>
-        <dd className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-4xl font-semibold tabular-nums text-black dark:text-zinc-50">{item.value}</span>
-          {item.footnote && <span className="text-sm text-zinc-600 dark:text-zinc-400">{item.footnote}</span>}
-        </dd>
+      <div key={item.label} className="flex min-w-0 flex-col gap-1 px-4 py-3">
+        <dt className="truncate text-xs text-zinc-500 dark:text-zinc-400">{item.label}</dt>
+        <dd className="text-xl leading-tight font-medium text-black tabular-nums dark:text-zinc-50">{item.value}</dd>
+        {(item.delta || item.footnote) && (
+          <dd className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+            {item.delta && (
+              <span className={`font-medium ${DELTA_TONE_CLASSES[item.deltaTone ?? "positive"]}`}>{item.delta} </span>
+            )}
+            {item.footnote}
+          </dd>
+        )}
       </div>
     ))}
   </dl>

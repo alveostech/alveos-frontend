@@ -249,7 +249,8 @@
       "accepted": "Acceptate {count}",
       "edited": "Editate {count}",
       "rejected": "Respinse {count}",
-      "chartLabel": "{accepted} acceptate, {edited} editate, {rejected} respinse"
+      "chartLabel": "{accepted} acceptate, {edited} editate, {rejected} respinse",
+      "assisted": "AI a ajutat la <b>{count, plural, one {# tichet} few {# tichete} other {# de tichete}}</b> ({percent}) — nu rezolvări autonome."
     },
     "card": {
       "open": "Deschide"

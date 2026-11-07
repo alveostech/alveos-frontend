@@ -249,7 +249,8 @@
       "accepted": "Accettate {count}",
       "edited": "Modificate {count}",
       "rejected": "Rifiutate {count}",
-      "chartLabel": "{accepted} accettate, {edited} modificate, {rejected} rifiutate"
+      "chartLabel": "{accepted} accettate, {edited} modificate, {rejected} rifiutate",
+      "assisted": "L’AI ha aiutato su <b>{count, plural, one {# ticket} other {# ticket}}</b> ({percent}) — non risoluzioni autonome."
     },
     "card": {
       "open": "Apri"

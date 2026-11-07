@@ -249,7 +249,8 @@
       "accepted": "Angenommen {count}",
       "edited": "Bearbeitet {count}",
       "rejected": "Abgelehnt {count}",
-      "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt"
+      "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt",
+      "assisted": "Die KI hat bei <b>{count, plural, one {# Ticket} other {# Tickets}}</b> ({percent}) geholfen – keine autonomen Lösungen."
     },
     "card": {
       "open": "Öffnen"
