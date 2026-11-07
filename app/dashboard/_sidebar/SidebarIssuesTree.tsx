@@ -33,10 +33,10 @@ const LIST_ID = "sidebar-issues-tree"
 // Lit in the accent, they trace the path from the tree's top to the current entry.
 const ROW_CURVE =
   "before:pointer-events-none before:absolute before:-top-0.5 before:-left-4 before:h-[18px] before:w-3 before:rounded-bl-[9px] before:border-b-[1.5px] before:border-l-[1.5px] before:transition-colors before:duration-200 motion-reduce:before:transition-none"
-const ROW_CURVE_COLOR = { lit: "before:border-sidebar-accent", unlit: "before:border-sidebar-tree" }
+const ROW_CURVE_COLOR = { lit: "before:border-white", unlit: "before:border-sidebar-tree" }
 const ROW_LINE =
   "after:pointer-events-none after:absolute after:-bottom-0.5 after:-left-4 after:border-l-[1.5px] after:transition-colors after:duration-200 motion-reduce:after:transition-none"
-const ROW_LINE_COLOR = { lit: "after:border-sidebar-accent", unlit: "after:border-sidebar-tree" }
+const ROW_LINE_COLOR = { lit: "after:border-white", unlit: "after:border-sidebar-tree" }
 
 const ENTRY_CLASSES = `flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13.5px] ${SIDEBAR_FOCUS_RING}`
 
