@@ -80,7 +80,7 @@ export const DashboardPage = ({
       </header>
 
       {/* A flex column, so content that asks for `flex-1` fills the page height. */}
-      <main className={`flex flex-1 flex-col ${headerDivider ? (compact ? "px-8 pt-5 pb-8" : "p-8") : "px-6 pt-3 pb-8"} ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
+      <main className={`flex flex-1 flex-col ${headerDivider ? (compact ? "px-8 pt-7 pb-8" : "p-8") : "px-6 pt-3 pb-8"} ${fillViewport ? "min-h-0" : ""}`}>{children}</main>
     </div>
   )
 }
