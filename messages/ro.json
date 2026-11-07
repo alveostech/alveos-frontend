@@ -84,12 +84,12 @@
     }
   },
   "issues": {
-    "title": "Probleme",
-    "searchPlaceholder": "Caută probleme",
-    "tabsLabel": "Vizualizări probleme",
+    "title": "Tichete",
+    "searchPlaceholder": "Caută tichete",
+    "tabsLabel": "Vizualizări tichete",
     "tabs": {
       "myWork": "Munca mea",
-      "all": "Toate problemele",
+      "all": "Toate tichetele",
       "triage": "De triat",
       "mentions": "Mențiuni și partajate"
     },
@@ -101,15 +101,15 @@
       "empty": "Nu ai nimic asignat.",
       "emptyState": {
         "title": "Nu ai nimic asignat",
-        "description": "Munca mea arată problemele asignate ție și elementele tale deschise din checklist. Când cineva îți asignează ceva, apare aici, grupat după termen.",
+        "description": "Munca mea arată tichetele asignate ție și elementele tale deschise din checklist. Când cineva îți asignează ceva, apare aici, grupat după termen.",
         "triageInDepartment": "{count, plural, one {# cerere din {department} așteaptă triajul.} few {# cereri din {department} așteaptă triajul.} other {# de cereri din {department} așteaptă triajul.}}",
         "triageInDepartments": "{count, plural, one {# cerere din departamentele tale așteaptă triajul.} few {# cereri din departamentele tale așteaptă triajul.} other {# de cereri din departamentele tale așteaptă triajul.}}",
         "triageAbout": "Aici așteaptă cererile clienților cu câmpuri obligatorii lipsă.",
-        "browseTitle": "Răsfoiește toate problemele",
+        "browseTitle": "Răsfoiește toate tichetele",
         "browseDescription": "Cauți ceva de preluat? Vezi ce este deschis în organizația ta.",
         "browseAction": "Deschide toate",
         "openTriage": "Deschide triajul",
-        "createTitle": "Creează o problemă",
+        "createTitle": "Creează un tichet",
         "createDescription": "Ai ceva de urmărit? Începe de aici."
       },
       "due": "Termen {relative}",
@@ -121,9 +121,9 @@
       }
     },
     "all": {
-      "boardLabel": "Board cu toate problemele",
-      "listLabel": "Toate problemele",
-      "loadError": "Nu am putut încărca problemele. Încearcă din nou."
+      "boardLabel": "Board cu toate tichetele",
+      "listLabel": "Toate tichetele",
+      "loadError": "Nu am putut încărca tichetele. Încearcă din nou."
     },
     "triage": {
       "label": "De triat",
@@ -142,7 +142,7 @@
         "mentions": "Mențiuni",
         "shared": "Partajate cu mine"
       },
-      "pickOne": "Alege o mențiune sau o problemă partajată ca să o vezi aici."
+      "pickOne": "Alege o mențiune sau un tichet partajat ca să-l vezi aici."
     },
     "deleteView": "Șterge vizualizarea {name}"
   },
@@ -952,7 +952,7 @@
       },
       "deleteModal": {
         "title": "Ștergi {name}?",
-        "body": "Issue-urile lui revin departamentelor lor, iar membrii lui pierd accesul. Acțiunea nu poate fi anulată.",
+        "body": "Tichetele lui revin departamentelor lor, iar membrii lui pierd accesul. Acțiunea nu poate fi anulată.",
         "confirm": "Șterge"
       }
     }
@@ -982,10 +982,10 @@
     "actionError": "Ceva n-a mers. Încearcă din nou.",
     "tabsLabel": "Secțiunile departamentului",
     "adminBadge": "Admin",
-    "openIssues": "Deschide issue-urile",
+    "openIssues": "Deschide tichetele",
     "tabs": {
       "overview": "Prezentare",
-      "issues": "Probleme",
+      "issues": "Tichete",
       "members": "Echipă",
       "knowledge": "Cunoștințe",
       "publicPage": "Pagina publică",
@@ -998,7 +998,7 @@
         "knowledge": "Cunoștințe",
         "members": "Membri",
         "statuses": "Statusuri",
-        "issueTypes": "Tipuri de probleme",
+        "issueTypes": "Tipuri de tichete",
         "customFields": "Câmpuri personalizate",
         "publicPage": "Pagina publică",
         "note": "Doar adminii {department} și adminii organizației văd aceste setări."
@@ -1024,11 +1024,11 @@
       },
       "closing": {
         "title": "Închidere",
-        "autoClose": "Închide automat problemele",
-        "rule": "Închide automat problemele după <days></days> zile într-o stare Done fără răspuns",
+        "autoClose": "Închide automat tichetele",
+        "rule": "Închide automat tichetele după <days></days> zile într-o stare Done fără răspuns",
         "days": "Zile fără răspuns",
         "daysInvalid": "Introdu un număr întreg de zile între 1 și {max}.",
-        "reopenHint": "Un răspuns al clientului înainte de atunci redeschide problema în starea Open anterioară."
+        "reopenHint": "Un răspuns al clientului înainte de atunci redeschide tichetul în starea Open anterioară."
       },
       "issues": {
         "title": "Tichete",
@@ -1040,14 +1040,14 @@
         }
       },
       "setup": {
-        "title": "Configurarea problemelor",
+        "title": "Configurarea tichetelor",
         "statuses": "Stări",
         "kindCount": {
           "OPEN": "{count} Open",
           "WAITING": "{count} Waiting",
           "DONE": "{count} Done"
         },
-        "issueTypes": "Tipuri de probleme",
+        "issueTypes": "Tipuri de tichete",
         "sla": "{count, plural, =0 {Încă fără SLA} one {SLA pe # tip} few {SLA pe # tipuri} other {SLA pe # de tipuri}}",
         "customFields": "Câmpuri personalizate",
         "noFields": "Încă nu există câmpuri personalizate",
@@ -1064,12 +1064,12 @@
       },
       "statuses": {
         "title": "Statusuri",
-        "description": "O singură listă pentru toate problemele din {department}, în ordinea de pe board. Problemele pot trece între orice statusuri. Tipul îi spune lui Alveos ce înseamnă un status.",
+        "description": "O singură listă pentru toate tichetele din {department}, în ordinea de pe board. Tichetele pot trece între orice statusuri. Tipul îi spune lui Alveos ce înseamnă un status.",
         "addStatus": "Adaugă status",
         "columns": {
           "name": "Nume",
           "kind": "Tip",
-          "issues": "Probleme"
+          "issues": "Tichete"
         },
         "nameLabel": "Numele statusului",
         "reorder": "Trage pentru a reordona {name}",
@@ -1081,9 +1081,9 @@
         "legend": {
           "OPEN": "<b>Deschis</b> · contează ca muncă deschisă în Munca mea, în prezentarea generală și pentru AI",
           "WAITING": "<b>În așteptare</b> · pune pe pauză cronometrul SLA",
-          "DONE": "<b>Închis</b> · închide problema: oprește mementourile și SLA-ul, propune un articol în KB"
+          "DONE": "<b>Închis</b> · închide tichetul: oprește mementourile și SLA-ul, propune un articol în KB"
         },
-        "rules": "Redenumirea e mereu sigură. Tipul unui status se poate schimba doar cât timp nicio problemă nu-l folosește. E nevoie de cel puțin un status Deschis și unul Închis.",
+        "rules": "Redenumirea e mereu sigură. Tipul unui status se poate schimba doar cât timp niciun tichet nu-l folosește. E nevoie de cel puțin un status Deschis și unul Închis.",
         "loadError": "Nu am putut încărca statusurile. Încearcă din nou.",
         "saveError": "Nu am putut salva modificarea. Statusurile au revenit la cele salvate."
       },
@@ -1092,16 +1092,16 @@
         "defaultName": "Tip nou",
         "archivedNone": "Tipuri arhivate: niciunul",
         "archived": "Tipuri arhivate:",
-        "archivedNotice": "Acest tip e arhivat: nu poate fi folosit pentru probleme noi. Problemele existente îl păstrează.",
+        "archivedNotice": "Acest tip e arhivat: nu poate fi folosit pentru tichete noi. Tichetele existente îl păstrează.",
         "name": "Nume",
         "nameRequired": "Introdu un nume.",
         "behaviour": "Comportament",
         "requester": "Solicitant",
         "requesterOwn": "Acesta e tipul pentru clienți din {department}: îl creează pagina publică. Doar un tip pe departament poate avea un solicitant.",
         "requesterTaken": "{type} are deja solicitantul. Doar un tip pe departament îl poate avea.",
-        "requesterOff": "Problemele de acest tip au un client care scrie de pe pagina publică. Doar un tip pe departament poate avea un solicitant.",
+        "requesterOff": "Tichetele de acest tip au un client care scrie de pe pagina publică. Doar un tip pe departament poate avea un solicitant.",
         "publicReplies": "Răspunsuri publice",
-        "publicRepliesDescription": "Echipa poate răspunde solicitantului din problemă",
+        "publicRepliesDescription": "Echipa poate răspunde solicitantului din tichet",
         "sla": "SLA",
         "slaDescription": "Calculat 24/7, pe pauză în statusurile În așteptare",
         "slaColumns": {
@@ -1125,9 +1125,9 @@
         "requiredLabel": "Fă {field} obligatoriu",
         "reorder": "Trage pentru a reordona {name}",
         "noFields": "Acest departament nu are încă câmpuri.",
-        "fieldsNote": "Un câmp obligatoriu se aplică doar problemelor noi; cele existente arată un indiciu „lipsă”.",
+        "fieldsNote": "Un câmp obligatoriu se aplică doar tichetelor noi; cele existente arată un indiciu „lipsă”.",
         "archive": "Arhivează tipul",
-        "archiveHint": "Tipurile arhivate nu pot fi folosite pentru probleme noi; problemele existente le păstrează",
+        "archiveHint": "Tipurile arhivate nu pot fi folosite pentru tichete noi; tichetele existente le păstrează",
         "archiveLast": "E nevoie de cel puțin un tip activ.",
         "archiveRequester": "Pagina publică creează acest tip, așa că nu poate fi arhivat.",
         "restore": "Restaurează tipul",
@@ -1139,7 +1139,7 @@
           "body": "Modificările la {name} nu sunt încă salvate.",
           "confirm": "Renunță"
         },
-        "loadError": "Nu am putut încărca tipurile de probleme. Încearcă din nou.",
+        "loadError": "Nu am putut încărca tipurile de tichete. Încearcă din nou.",
         "saveError": "Nu am putut salva modificarea. Încearcă din nou.",
         "defaultNameNumbered": "Tip nou {number}"
       },
@@ -1152,7 +1152,7 @@
           "field": "Câmp",
           "kind": "Tip",
           "usedBy": "Folosit de",
-          "issues": "Probleme cu o valoare"
+          "issues": "Tichete cu o valoare"
         },
         "nameLabel": "Numele câmpului",
         "showOptions": "Arată opțiunile pentru {name}",
@@ -1160,23 +1160,23 @@
         "noType": "Niciun tip",
         "noFields": "Încă nu există câmpuri personalizate.",
         "archive": "Arhivează",
-        "archiveHint": "Dispare din toate tipurile; problemele își păstrează valoarea, doar pentru citire",
+        "archiveHint": "Dispare din toate tipurile; tichetele își păstrează valoarea, doar pentru citire",
         "delete": "Șterge",
         "restore": "Restaurează",
         "deletableNote": "{name} nu a fost completat niciodată, așa că poate fi șters definitiv.",
         "optionsTitle": "Opțiuni, în ordinea în care le văd oamenii",
         "optionName": "Numele opțiunii",
         "reorderOption": "Trage pentru a reordona {name}",
-        "optionIssues": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
-        "optionKeep": "{count, plural, one {# problemă o păstrează} few {# probleme o păstrează} other {# de probleme o păstrează}}",
+        "optionIssues": "{count, plural, one {# tichet} few {# tichete} other {# de tichete}}",
+        "optionKeep": "{count, plural, one {# tichet o păstrează} few {# tichete o păstrează} other {# de tichete o păstrează}}",
         "archivedTag": "Arhivată",
         "addOption": "Adaugă opțiune",
         "add": "Adaugă",
         "lastOption": "Un câmp de selecție are nevoie de cel puțin o opțiune activă.",
         "kindLocked": "Tipul nu se poate schimba. Creează un câmp nou și arhivează-l pe acesta.",
-        "renameNote": "Redenumirea unui câmp sau a unei opțiuni actualizează fiecare problemă și istoricul ei.",
+        "renameNote": "Redenumirea unui câmp sau a unei opțiuni actualizează fiecare tichet și istoricul lui.",
         "archivedTitle": "Câmpuri arhivate · {count}",
-        "archivedRow": "<b>{name}</b> · {kind} · arhivat pe {date} · {count, plural, one {# problemă își păstrează valoarea} few {# probleme își păstrează valoarea} other {# de probleme își păstrează valoarea}}, doar pentru citire",
+        "archivedRow": "<b>{name}</b> · {kind} · arhivat pe {date} · {count, plural, one {# tichet își păstrează valoarea} few {# tichete își păstrează valoarea} other {# de tichete își păstrează valoarea}}, doar pentru citire",
         "deleteModal": {
           "title": "Ștergi „{name}”?",
           "body": "Nu a fost completat niciodată, așa că nu se pierde nicio valoare. E scos din toate tipurile.",
@@ -1227,7 +1227,7 @@
       "fields": {
         "title": "Câmpurile formularului",
         "creates": "Creează o <type></type>",
-        "noRequesterType": "Niciun tip de problemă nu are încă un client: activează-l pentru unul în <link>Tipuri de probleme</link>.",
+        "noRequesterType": "Niciun tip de tichet nu are încă un client: activează-l pentru unul în <link>Tipuri de tichete</link>.",
         "triageNote": "{count, plural, one {{fields} este obligatoriu pentru echipă, dar opțional sau necerut aici: cererile fără el ajung în Needs triage.} other {{fields} sunt obligatorii pentru echipă, dar opționale sau necerute aici: cererile fără ele ajung în Needs triage.}}"
       },
       "routing": {
@@ -1262,19 +1262,19 @@
     },
     "issues": {
       "viewsLabel": "Vizualizări salvate",
-      "allIssues": "Toate problemele",
+      "allIssues": "Toate tichetele",
       "deleteView": "Șterge {name}",
       "deleteViewTitle": "Ștergi „{name}”?",
       "deleteViewConfirm": "Șterge vizualizarea",
       "deleteViewError": "Vizualizarea nu a putut fi ștearsă. Încearcă din nou.",
-      "deleteViewShared": "Toți cei din {department} pierd această vizualizare. Issue-urile rămân așa cum sunt.",
-      "deleteViewPrivate": "Doar tu foloseai această vizualizare. Issue-urile rămân așa cum sunt.",
+      "deleteViewShared": "Toți cei din {department} pierd această vizualizare. Tichetele rămân așa cum sunt.",
+      "deleteViewPrivate": "Doar tu foloseai această vizualizare. Tichetele rămân așa cum sunt.",
       "boardLabel": "Board-ul {department}",
       "triage": {
-        "message": "<b>{count, plural, one {# problemă trebuie triată.} few {# probleme trebuie triate.} other {# de probleme trebuie triate.}}</b> Trimise din pagina publică fără toate câmpurile obligatorii; rămân în afara board-ului până sunt completate.",
+        "message": "<b>{count, plural, one {# tichet trebuie triat.} few {# tichete trebuie triate.} other {# de tichete trebuie triate.}}</b> Trimise din pagina publică fără toate câmpurile obligatorii; rămân în afara board-ului până sunt completate.",
         "review": "Revizuiește"
       },
-      "listLabel": "Problemele {department}",
+      "listLabel": "Tichetele {department}",
       "bulk": {
         "changeStatus": "Schimbă statusul",
         "assign": "Asignează",
@@ -1282,8 +1282,8 @@
         "moveToProject": "Mută în proiect",
         "addLabel": "Adaugă etichetă"
       },
-      "loadError": "Nu am putut încărca problemele. Încearcă din nou.",
-      "moveError": "Nu am putut muta problema. Board-ul a revenit la starea salvată."
+      "loadError": "Nu am putut încărca tichetele. Încearcă din nou.",
+      "moveError": "Nu am putut muta tichetul. Board-ul a revenit la starea salvată."
     },
     "overview": {
       "stats": {
@@ -1318,8 +1318,8 @@
       "status": {
         "title": "Lucru pe stări",
         "byType": "Pe tip",
-        "noTypes": "Încă niciun issue.",
-        "viewAll": "Vezi toate issue-urile"
+        "noTypes": "Încă niciun tichet.",
+        "viewAll": "Vezi toate tichetele"
       },
       "sources": {
         "title": "De unde vin cererile",
@@ -1331,7 +1331,7 @@
         },
         "inProjects": "În proiecte",
         "noProjects": "În niciun proiect.",
-        "projectIssues": "{count, plural, =0 {0} one {# issue} few {# issue-uri} other {# de issue-uri}}"
+        "projectIssues": "{count, plural, =0 {0} one {# tichet} few {# tichete} other {# de tichete}}"
       },
       "about": {
         "title": "Despre",
@@ -1343,7 +1343,7 @@
         "membersSince": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}} · din {date}",
         "since": "Din {date}",
         "statuses": "Stări",
-        "issueTypes": "Tipuri de issue",
+        "issueTypes": "Tipuri de tichete",
         "noTypes": "Încă niciunul",
         "adminsMore": "{names} <more>+{count}</more>"
       },
@@ -1351,7 +1351,7 @@
         "title": "Încărcarea echipei",
         "open": "{count} deschise",
         "late": "{count} întârziate",
-        "empty": "Niciun issue deschis atribuit."
+        "empty": "Niciun tichet deschis atribuit."
       },
       "projects": {
         "title": "Proiecte",
@@ -1360,7 +1360,7 @@
       },
       "access": {
         "title": "Acces",
-        "body": "Membrii și adminii organizației văd fiecare issue din {department}. Celelalte departamente văd doar ce partajezi."
+        "body": "Membrii și adminii organizației văd fiecare tichet din {department}. Celelalte departamente văd doar ce partajezi."
       }
     }
   },
@@ -1488,7 +1488,7 @@
       }
     },
     "title": "Alvy",
-    "description": "Răspunsuri din issue-urile tale, din departamentele tale și din baza de cunoștințe.",
+    "description": "Răspunsuri din tichetele tale, din departamentele tale și din baza de cunoștințe.",
     "newChat": "Chat nou",
     "placeholder": "Pune o întrebare suplimentară…",
     "you": "Tu:",
@@ -1505,8 +1505,8 @@
     "actionsLabel": "Acțiuni propuse",
     "actions": {
       "types": {
-        "CREATE_ISSUE": "Issue nou",
-        "UPDATE_ISSUE": "Modificare issue",
+        "CREATE_ISSUE": "Tichet nou",
+        "UPDATE_ISSUE": "Modificare tichet",
         "CREATE_ARTICLE_DRAFT": "Ciornă de articol",
         "UPDATE_ARTICLE": "Modificare articol",
         "SAVE_FILE_TO_KNOWLEDGE": "Adăugare în baza de cunoștințe"
@@ -1539,7 +1539,7 @@
     "tools": {
       "search_knowledge": "Caut în baza de cunoștințe…",
       "read_knowledge_item": "Citesc baza de cunoștințe…",
-      "get_issue": "Mă uit la issue…",
+      "get_issue": "Mă uit la tichet…",
       "get_department_options": "Verific departamentul…",
       "proposing": "Pregătesc o propunere…",
       "working": "Lucrez la asta…"
@@ -1573,8 +1573,8 @@
     "peopleCount": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
     "shares": "{department} · se partajează",
     "sharesNoDepartment": "se partajează",
-    "outsideNote": "{count, plural, one {{name} nu face parte din {department}: dacă adaugi această persoană, problema se partajează.} few {# persoane nu fac parte din {department}: dacă le adaugi, problema se partajează.} other {# de persoane nu fac parte din {department}: dacă le adaugi, problema se partajează.}}",
-    "outsideDepartmentNote": "{count, plural, one {{name} este alt departament: dacă îl adaugi, problema se partajează.} few {# alte departamente: dacă le adaugi, problema se partajează.} other {# de alte departamente: dacă le adaugi, problema se partajează.}}"
+    "outsideNote": "{count, plural, one {{name} nu face parte din {department}: dacă adaugi această persoană, tichetul se partajează.} few {# persoane nu fac parte din {department}: dacă le adaugi, tichetul se partajează.} other {# de persoane nu fac parte din {department}: dacă le adaugi, tichetul se partajează.}}",
+    "outsideDepartmentNote": "{count, plural, one {{name} este alt departament: dacă îl adaugi, tichetul se partajează.} few {# alte departamente: dacă le adaugi, tichetul se partajează.} other {# de alte departamente: dacă le adaugi, tichetul se partajează.}}"
   },
   "dialog": {
     "close": "Închide",
@@ -1750,7 +1750,7 @@
   },
   "addProjectMembersModal": {
     "title": "Adaugă membri",
-    "description": "Alege persoane din orice departament. Vor vedea issue-urile acestui proiect.",
+    "description": "Alege persoane din orice departament. Vor vedea tichetele acestui proiect.",
     "people": "Persoane",
     "peoplePlaceholder": "Caută după nume sau email…",
     "peopleRequired": "Alege cel puțin o persoană sau un departament.",
@@ -1770,7 +1770,7 @@
       "meta": "nu se gestionează aici",
       "orgAdmins": "Admin organizație",
       "departmentAdmins": "Admin departamente",
-      "note": "Văd fiecare issue și pot face ce face un Admin, chiar dacă îi elimini din membri. Schimbă adminii în <link>Organizație</link>."
+      "note": "Văd fiecare tichet și pot face ce face un Admin, chiar dacă îi elimini din membri. Schimbă adminii în <link>Organizație</link>."
     },
     "visible": {
       "title": "Cine îl vede",
@@ -1778,7 +1778,7 @@
       "ofTotal": "{visible} din {total}",
       "all": "toți {total}",
       "none": "nimeni",
-      "note": "Ca să arăți un issue cuiva din afară, partajează acel issue. Persoana nu intră în proiect."
+      "note": "Ca să arăți un tichet cuiva din afară, partajează acel tichet. Persoana nu intră în proiect."
     }
   },
   "departmentMembersManager": {
@@ -1786,7 +1786,7 @@
     "adminCount": "{count, plural, one {# administrator} few {# administratori} other {# de administratori}}",
     "noAdmins": "Încă nu există administratori.",
     "you": "{name} (tu)",
-    "roles": "<b>Administratorii</b> gestionează setările și membrii departamentului. <b>Membrii</b> lucrează la problemele lui.",
+    "roles": "<b>Administratorii</b> gestionează setările și membrii departamentului. <b>Membrii</b> lucrează la tichetele lui.",
     "lastAdmin": "Un departament are mereu nevoie de cel puțin un administrator: ultimul nu poate deveni membru și nici nu poate fi eliminat."
   },
   "publicPagePreview": {
@@ -1850,7 +1850,7 @@
   "commandPalette": {
     "title": "Mergi la",
     "hint": "↑ ↓ ca să alegi · Enter ca să deschizi · Esc ca să închizi",
-    "placeholder": "Caută o problemă, o vizualizare sau o comandă…",
+    "placeholder": "Caută un tichet, o vizualizare sau o comandă…",
     "results": "Rezultate",
     "empty": "Nimic găsit pentru „{query}”."
   },
@@ -2166,7 +2166,7 @@
     "trigger": "Salvează vizualizarea",
     "title": "Salvează vizualizarea",
     "name": "Nume",
-    "namePlaceholder": "ex. Probleme deschise X200",
+    "namePlaceholder": "ex. Tichete deschise X200",
     "layout": "Aspect",
     "filters": "Filtre",
     "noFilters": "Niciun filtru aplicat.",
@@ -2182,7 +2182,7 @@
     "saveError": "Vizualizarea nu a putut fi salvată. Încearcă din nou."
   },
   "issueFilterFields": {
-    "allIssues": "Toate problemele",
+    "allIssues": "Toate tichetele",
     "departmentFields": "Câmpuri {department}",
     "assignee": "Responsabil",
     "type": "Tip",
@@ -2258,7 +2258,7 @@
     "hidden": "„{column}” este acum în Layout."
   },
   "issueBoard": {
-    "emptyColumn": "Nicio problemă",
+    "emptyColumn": "Niciun tichet",
     "hideColumn": "Ascunde {column}"
   },
   "issueTable": {
@@ -2277,7 +2277,7 @@
     "selectAll": "Selectează tot",
     "selectRow": "Selectează „{title}”",
     "unassigned": "Neasignată",
-    "empty": "Nicio problemă."
+    "empty": "Niciun tichet."
   },
   "bulkActionBar": {
     "label": "Acțiuni în masă",
@@ -2313,8 +2313,8 @@
   "projectCard": {
     "lead": "Coordonator: {department}",
     "leadUntil": "Coordonator: {department} · până pe {date}",
-    "empty": "Încă nicio problemă. Mută aici probleme sau creează una din proiect.",
-    "issues": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+    "empty": "Încă niciun tichet. Mută aici tichete sau creează unul din proiect.",
+    "issues": "{count, plural, one {# tichet} few {# tichete} other {# de tichete}}",
     "health": {
       "atRisk": "În risc",
       "onTrack": "În grafic",
@@ -2349,33 +2349,33 @@
       },
       "MEMBER": {
         "name": "Membru",
-        "description": "creează și editează issue-uri"
+        "description": "creează și editează tichete"
       }
     },
-    "visibility": "Issue-urile din acest proiect sunt vizibile pentru adminii departamentelor și adminii organizației.",
-    "startsEmpty": "Pornește gol · mută issue-uri aici sau creează-le din proiect",
+    "visibility": "Tichetele din acest proiect sunt vizibile pentru adminii departamentelor și adminii organizației.",
+    "startsEmpty": "Pornește gol · mută tichete aici sau creează-le din proiect",
     "cancel": "Anulează",
     "create": "Creează proiectul",
     "saveError": "Nu am putut crea proiectul. Încearcă din nou."
   },
   "newIssueModal": {
-    "title": "Problemă nouă",
+    "title": "Tichet nou",
     "typeStepDescription": "Pasul 1 din 2",
     "formStep": "{department} · Pasul 2 din 2",
     "continue": "Continuă",
     "back": "Înapoi",
-    "create": "Creează problema",
+    "create": "Creează tichetul",
     "createAnother": "Creează încă una",
-    "created": "Problemă creată: „{title}”",
+    "created": "Tichet creat: „{title}”",
     "open": "Deschide",
     "missing": "{count, plural, one {Lipsește # câmp obligatoriu} few {Lipsesc # câmpuri obligatorii} other {Lipsesc # de câmpuri obligatorii}}",
-    "noDepartments": "Intră într-un departament ca să creezi probleme",
-    "createError": "Problema nu a putut fi creată. Încearcă din nou.",
+    "noDepartments": "Intră într-un departament ca să creezi tichete",
+    "createError": "Tichetul nu a putut fi creat. Încearcă din nou.",
     "typeStep": {
       "department": "Departament",
-      "departmentHint": "Problema va aparține definitiv acestui departament. Statusurile, câmpurile și tipurile vin de la el.",
+      "departmentHint": "Tichetul va aparține definitiv acestui departament. Statusurile, câmpurile și tipurile vin de la el.",
       "type": "Tip",
-      "noTypes": "Acest departament nu are încă tipuri de probleme: adminii lui le pot adăuga în setările departamentului.",
+      "noTypes": "Acest departament nu are încă tipuri de tichete: adminii lui le pot adăuga în setările departamentului.",
       "tags": {
         "requester": "Solicitant",
         "publicReplies": "Răspunsuri publice",
@@ -2385,7 +2385,7 @@
     },
     "form": {
       "fillFromSource": "Completează dintr-un apel, un email sau un fișier",
-      "fillFromSourceHint": "AI-ul pregătește câmpurile, tu le verifici. Fișierul devine prima sursă a problemei.",
+      "fillFromSourceHint": "AI-ul pregătește câmpurile, tu le verifici. Fișierul devine prima sursă a tichetului.",
       "title": "Titlu",
       "description": "Descriere",
       "requesterPlaceholder": "Pentru cine e, de exemplu numele unui client",
@@ -2397,8 +2397,8 @@
       "addAssignees": "Adaugă persoane",
       "requiredError": "Obligatoriu",
       "choose": "Alege…",
-      "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe problemele lui rămâne în Alveos.",
-      "possibleDuplicates": "Există deja issue-uri similare: verifică-le înainte să creezi unul nou."
+      "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe tichetele lui rămâne în Alveos.",
+      "possibleDuplicates": "Există deja tichete similare: verifică-le înainte să creezi unul nou."
     }
   },
   "departmentCard": {
@@ -2434,10 +2434,10 @@
   "project": {
     "visibility": "Coordonator: {department} · vizibil pentru {count, plural, one {# membru} few {# membri} other {# de membri}} ai săi, adminii {department} și adminii organizației",
     "tabsLabel": "Secțiunile proiectului",
-    "openIssues": "Deschide issue-urile",
+    "openIssues": "Deschide tichetele",
     "tabs": {
       "overview": "Prezentare",
-      "issues": "Probleme",
+      "issues": "Tichete",
       "members": "Echipă",
       "settings": "Setări"
     },
@@ -2449,7 +2449,7 @@
       "columns": {
         "department": "Departament",
         "role": "Rol",
-        "issues": "Issue-uri deschise",
+        "issues": "Tichete deschise",
         "late": "Întârziate"
       },
       "roles": {
@@ -2468,7 +2468,7 @@
       },
       "removeModal": {
         "title": "Elimini pe {name} din {project}?",
-        "body": "Rămâne în departamentul său și păstrează issue-urile atribuite. Îl poți adăuga din nou oricând.",
+        "body": "Rămâne în departamentul său și păstrează tichetele atribuite. Îl poți adăuga din nou oricând.",
         "confirm": "Elimină"
       },
       "noneLate": "Niciunul întârziat",
@@ -2482,17 +2482,17 @@
       "from": "Din {date}",
       "range": "{start} – {end}",
       "statuses": "Stări",
-      "issueTypes": "Tipuri de issue",
+      "issueTypes": "Tipuri de tichete",
       "noTypes": "Încă niciunul",
       "access": "Acces"
     },
     "progress": {
-      "title": "Progres issue",
-      "empty": "Încă nicio problemă."
+      "title": "Progres tichete",
+      "empty": "Încă niciun tichet."
     },
     "overdue": {
       "title": "Întârziate",
-      "summary": "{issues, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+      "summary": "{issues, plural, one {# tichet} few {# tichete} other {# de tichete}}",
       "empty": "Nimic întârziat.",
       "daysLate": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
       "seeMore": "+încă {count}"
@@ -2519,13 +2519,13 @@
     },
     "issues": {
       "boardLabel": "Board-ul {project}",
-      "listLabel": "Problemele {project}",
+      "listLabel": "Tichetele {project}",
       "groupLabel": "Grupare",
       "groups": {
         "kind": "După tip de status",
         "department": "După departament"
       },
-      "singleDepartmentNote": "Toate problemele sunt din {department}, așa că board-ul folosește statusurile lui"
+      "singleDepartmentNote": "Toate tichetele sunt din {department}, așa că board-ul folosește statusurile lui"
     },
     "settings": {
       "nav": {
@@ -2540,12 +2540,12 @@
         "subtitle": "nume, descriere și date",
         "project": "Proiect",
         "name": "Nume",
-        "nameDescription": "Apare în bara laterală, pe issue-uri și în căutare.",
+        "nameDescription": "Apare în bara laterală, pe tichete și în căutare.",
         "nameRequired": "Introdu un nume.",
         "description": "Descriere",
-        "descriptionHint": "Unul sau două rânduri. Alveos o folosește ca să găsească issue-urile care țin de aici.",
+        "descriptionHint": "Unul sau două rânduri. Alveos o folosește ca să găsească tichetele care țin de aici.",
         "dates": "Date",
-        "datesDescription": "Data de final e opțională. Issue-urile întârziate se raportează la ea.",
+        "datesDescription": "Data de final e opțională. Tichetele întârziate se raportează la ea.",
         "start": "Data de început",
         "end": "Data de final",
         "startRequired": "Alege o dată de început.",
@@ -2576,7 +2576,7 @@
         },
         "defaultRole": {
           "label": "Rolul implicit pentru membrii noi",
-          "description": "Admin gestionează, ca un admin de departament · Member editează issue-uri.",
+          "description": "Admin gestionează, ca un admin de departament · Member editează tichete.",
           "options": {
             "ADMIN": "Admin",
             "MEMBER": "Member"
@@ -2587,10 +2587,10 @@
           "description": "O copie unică a persoanelor dintr-un departament de azi. Cei care intră mai târziu nu sunt adăugați."
         },
         "sharing": {
-          "title": "Partajarea issue-urilor din acest proiect",
+          "title": "Partajarea tichetelor din acest proiect",
           "shareIssues": {
-            "label": "Partajează un singur issue în afara proiectului",
-            "description": "Persoana vede doar acel issue. Nu intră în proiect.",
+            "label": "Partajează un singur tichet în afara proiectului",
+            "description": "Persoana vede doar acel tichet. Nu intră în proiect.",
             "options": {
               "ADMINS": "Admin",
               "MEMBERS": "Member",
@@ -2598,9 +2598,9 @@
             }
           },
           "showProjectName": {
-            "label": "Arată numele proiectului celor cu un issue partajat",
-            "on": "Activat: văd în ce proiect este issue-ul.",
-            "off": "Dezactivat: văd issue-ul fără să știe în ce proiect este."
+            "label": "Arată numele proiectului celor cu un tichet partajat",
+            "on": "Activat: văd în ce proiect este tichetul.",
+            "off": "Dezactivat: văd tichetul fără să știe în ce proiect este."
           }
         }
       },
@@ -2618,11 +2618,11 @@
         "suggestions": {
           "title": "Alveos sugerează",
           "period": "din ultimele 30 de zile",
-          "draft": "<strong>{topic}</strong> · {count, plural, one {# issue închis} few {# issue-uri închise} other {# de issue-uri închise}} la fel, încă niciun articol",
+          "draft": "<strong>{topic}</strong> · {count, plural, one {# tichet închis} few {# tichete închise} other {# de tichete închise}} la fel, încă niciun articol",
           "link": "<strong>{topic}</strong> · articolul există în {department}, nelegat",
           "draftAction": "Scrie o ciornă",
           "linkAction": "Leagă",
-          "draftError": "Articolul nu a putut fi scris: doar adminii departamentului issue-ului pot face asta. Încearcă din pagina issue-ului."
+          "draftError": "Articolul nu a putut fi scris: doar adminii departamentului tichetului pot face asta. Încearcă din pagina tichetului."
         }
       },
       "archive": {
@@ -2647,11 +2647,11 @@
         },
         "impact": {
           "title": "Ce se întâmplă când arhivezi {project}",
-          "issues": "<strong>{count, plural, one {# issue se întoarce} few {# issue-uri se întorc} other {# de issue-uri se întorc}}</strong> în departamentul lor: {split}. Istoricul rămâne.",
+          "issues": "<strong>{count, plural, one {# tichet se întoarce} few {# tichete se întorc} other {# de tichete se întorc}}</strong> în departamentul lor: {split}. Istoricul rămâne.",
           "departmentCount": "{count} {department}",
-          "open": "<strong>{count, plural, one {# issue deschis rămâne deschis} few {# issue-uri deschise rămân deschise} other {# de issue-uri deschise rămân deschise}}</strong>. Fiecare departament le vede din nou pe propriul board.",
+          "open": "<strong>{count, plural, one {# tichet deschis rămâne deschis} few {# tichete deschise rămân deschise} other {# de tichete deschise rămân deschise}}</strong>. Fiecare departament le vede din nou pe propriul board.",
           "members": "Membrii pierd accesul la proiect.",
-          "membersOthers": "Membrii pierd accesul la proiect. Persoanele din {departments} păstrează issue-urile atribuite lor.",
+          "membersOthers": "Membrii pierd accesul la proiect. Persoanele din {departments} păstrează tichetele atribuite lor.",
           "restore": "Adminii organizației pot restaura proiectul timp de {days} de zile, inclusiv membrii.",
           "cancel": "Anulează",
           "confirm": "Arhivează {project}"
@@ -2678,16 +2678,16 @@
   },
   "deleteStatusModal": {
     "title": "Ștergi „{name}”?",
-    "inUse": "{count, plural, one {<b># problemă</b> folosește} few {<b># probleme</b> folosesc} other {<b># de probleme</b> folosesc}} acest status. Alege unde {count, plural, one {merge} other {merg}}; apoi statusul e scos de pe board.",
-    "empty": "Nicio problemă nu folosește acest status. E scos de pe board.",
+    "inUse": "{count, plural, one {<b># tichet</b> folosește} few {<b># tichete</b> folosesc} other {<b># de tichete</b> folosesc}} acest status. Alege unde {count, plural, one {merge} other {merg}}; apoi statusul e scos de pe board.",
+    "empty": "Niciun tichet nu folosește acest status. E scos de pe board.",
     "moveTo": "{count, plural, one {Mut-o în} other {Mută-le în}}",
-    "slaResumes": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: cronometrul SLA pornește din nou.",
-    "slaPauses": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: cronometrul SLA intră în pauză.",
-    "closes": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: {count, plural, one {se închide} other {se închid}}, fără propuneri de articole KB.",
-    "reopens": "{count, plural, one {Problema trece} few {Cele # probleme trec} other {Cele # de probleme trec}} de la <b>{from}</b> la <b>{to}</b>: {count, plural, one {se redeschide} other {se redeschid}}.",
+    "slaResumes": "{count, plural, one {Tichetul trece} few {Cele # tichete trec} other {Cele # de tichete trec}} de la <b>{from}</b> la <b>{to}</b>: cronometrul SLA pornește din nou.",
+    "slaPauses": "{count, plural, one {Tichetul trece} few {Cele # tichete trec} other {Cele # de tichete trec}} de la <b>{from}</b> la <b>{to}</b>: cronometrul SLA intră în pauză.",
+    "closes": "{count, plural, one {Tichetul trece} few {Cele # tichete trec} other {Cele # de tichete trec}} de la <b>{from}</b> la <b>{to}</b>: {count, plural, one {se închide} other {se închid}}, fără propuneri de articole KB.",
+    "reopens": "{count, plural, one {Tichetul trece} few {Cele # tichete trec} other {Cele # de tichete trec}} de la <b>{from}</b> la <b>{to}</b>: {count, plural, one {se redeschide} other {se redeschid}}.",
     "closeHint": "Alegând {status}, {count, plural, one {s-ar închide} other {s-ar închide}} în schimb, fără propuneri de articole KB.",
-    "activity": "Mutarea apare în activitatea fiecărei probleme. Vizualizările salvate care ascundeau această coloană pur și simplu o pierd.",
-    "confirmMove": "{count, plural, one {Mută # problemă și șterge} few {Mută # probleme și șterge} other {Mută # de probleme și șterge}}",
+    "activity": "Mutarea apare în activitatea fiecărui tichet. Vizualizările salvate care ascundeau această coloană pur și simplu o pierd.",
+    "confirmMove": "{count, plural, one {Mută # tichet și șterge} few {Mută # tichete și șterge} other {Mută # de tichete și șterge}}",
     "confirmDelete": "Șterge"
   },
   "mentionMenu": {
@@ -2700,9 +2700,9 @@
     "downloadError": "Fișierul nu a putut fi descărcat. Încearcă din nou."
   },
   "issueDetail": {
-    "editError": "Modificarea nu a putut fi salvată. Problema a revenit la ce era salvat.",
+    "editError": "Modificarea nu a putut fi salvată. Tichetul a revenit la ce era salvat.",
     "visibility": {
-      "banner": "<b>{count, plural, one {# persoană} few {# persoane} other {# de persoane}} din afara {department}</b> {count, plural, one {poate} other {pot}} vedea această problemă: {who}. Pot citi notele interne.",
+      "banner": "<b>{count, plural, one {# persoană} few {# persoane} other {# de persoane}} din afara {department}</b> {count, plural, one {poate} other {pot}} vedea acest tichet: {who}. Pot citi notele interne.",
       "projectMembers": "{count, plural, one {# membru} few {# membri} other {# de membri}} din {project}",
       "sharedWith": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}} cu care a fost partajată ({names})",
       "manageAccess": "Gestionează accesul",
@@ -2780,13 +2780,13 @@
       "log": {
         "field": "{name} la {value}",
         "fieldsSet": "{actor} a setat {fields}",
-        "shared": "{actor} a partajat această problemă cu {person} ({department})",
+        "shared": "{actor} a partajat acest tichet cu {person} ({department})",
         "sharedWith": "{actor} a partajat acest tichet cu {person}",
         "unshared": "{actor} a oprit partajarea acestui tichet cu {person}",
         "departmentChanged": "{actor} a mutat acest tichet din {from} în {to}",
-        "movedIntoProject": "{actor} a mutat această problemă în {project}",
+        "movedIntoProject": "{actor} a mutat acest tichet în {project}",
         "statusChanged": "{actor} a schimbat statusul în {status}",
-        "assigneeChanged": "{actor} a asignat această problemă lui {assignee}",
+        "assigneeChanged": "{actor} a asignat acest tichet lui {assignee}",
         "priorityChanged": "{actor} a setat prioritatea la {priority}",
         "checklistItemAdded": "{actor} a adăugat elementul de checklist „{text}”",
         "otherIssueUpdated": "{actor} a adăugat o notă la {issue} ({department})",
@@ -2807,7 +2807,7 @@
           "reminderOn": "memento activ",
           "reminderOff": "memento dezactivat"
         },
-        "movedOutOfProject": "{actor} a scos această problemă din {project}"
+        "movedOutOfProject": "{actor} a scos acest tichet din {project}"
       },
       "fromSource": "<from>din <i>{source}</i></from>",
       "fromSourceAt": "<from>din <i>{source}</i>, {time}</from>"
@@ -2894,7 +2894,7 @@
       "prompt": "Rezolvat? Transformă-l într-un articol, ca data viitoare să meargă mai repede.",
       "error": "Articolul nu a putut fi scris. Încearcă din nou."
     },
-    "similarIssues": "Issue-uri similare"
+    "similarIssues": "Tichete similare"
   },
   "sourceReview": {
     "title": "Revizuiește modificările din „{source}”",
@@ -2920,8 +2920,8 @@
         "status": "Status",
         "assignee": "Responsabil",
         "priority": "Prioritate",
-        "otherIssue": "Altă problemă · actualizare",
-        "newIssue": "Problemă nouă"
+        "otherIssue": "Alt tichet · actualizare",
+        "newIssue": "Tichet nou"
       },
       "states": {
         "editing": "în editare",
@@ -2959,7 +2959,7 @@
     "appliedLabel": "Modificări aplicate",
     "applied": "{count, plural, one {# modificare aplicată} few {# modificări aplicate} other {# de modificări aplicate}}",
     "noneApplied": "Nicio modificare aplicată: toate modificările propuse au fost respinse.",
-    "applyFailed": "Nu s-a aplicat nimic: issue-ul a refuzat o modificare sau cineva a aplicat deja această sursă.",
+    "applyFailed": "Nu s-a aplicat nimic: tichetul a refuzat o modificare sau cineva a aplicat deja această sursă.",
     "highlights": "Citate cheie",
     "playbackFailed": "Acest browser nu poate reda fișierul.",
     "placeholderTranscript": "Transcriere de exemplu: transcrierea reală nu este încă disponibilă, așa că această înregistrare nu a fost analizată.",
@@ -2967,12 +2967,12 @@
   },
   "multiDepartmentIssues": {
     "laneBoardLabel": "Board-ul {department}",
-    "laneCount": "{count, plural, one {# problemă} few {# probleme} other {# de probleme}}",
+    "laneCount": "{count, plural, one {# tichet} few {# tichete} other {# de tichete}}",
     "lead": "Coordonator"
   },
   "inboxList": {
     "mentioned": "<b>{actor}</b> te-a menționat",
-    "shared": "<b>{actor}</b> a partajat o problemă cu tine",
+    "shared": "<b>{actor}</b> a partajat un tichet cu tine",
     "unread": "Necitită",
     "empty": "Încă nimic aici."
   },
