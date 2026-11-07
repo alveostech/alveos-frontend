@@ -1,7 +1,7 @@
 import {
   Building2,
   Wrench,
-  Inbox,
+  CircleDot,
   BookOpen,
   ChartLine,
   Puzzle,
@@ -25,7 +25,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     labelKey: "issues",
     href: "/dashboard/issues",
-    icon: Inbox,
+    icon: CircleDot,
     allowedOrgRoles: ["ADMIN", "MEMBER"],
   },
   {

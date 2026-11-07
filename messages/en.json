@@ -12,7 +12,7 @@
     "askAlvy": "Ask Alvy",
     "yourDepartments": "Your departments",
     "nav": {
-      "issues": "Issues",
+      "issues": "Tickets",
       "knowledgeBase": "Knowledge base",
       "insights": "Insights",
       "plugins": "Plugins",
@@ -1425,7 +1425,6 @@
     "deleteTitle": "Delete this activity?",
     "deleteBody": "\"{title}\" will be removed from your activities.",
     "tabs": {
-      "transcript": "Transcript",
       "tickets": "Tickets",
       "files": "Files"
     },
@@ -1435,7 +1434,6 @@
     "jumpTo": "Jump to {time}",
     "copy": "Copy the transcript",
     "copied": "Copied",
-    "chooseRecording": "Recording",
     "showTicket": "Show ticket {key}",
     "transcriptUnavailable": "The transcript isn't available yet.",
     "playbackFailed": "This browser can't play this file.",
@@ -1451,7 +1449,12 @@
     "newTicket": "New",
     "confirm": "Confirm",
     "dismiss": "Dismiss",
-    "requestFailed": "It didn't work: try again."
+    "requestFailed": "It didn't work: try again.",
+    "openTranscript": "Open full transcript",
+    "expandRecording": "Show {name}",
+    "collapseRecording": "Hide {name}",
+    "ticketCount": "{count, plural, one {# ticket} other {# tickets}} from this recording",
+    "openFile": "Open {name}"
   },
   "alvyComposer": {
     "permissions": "Alvy acts with your permissions",

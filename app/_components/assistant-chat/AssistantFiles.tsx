@@ -5,7 +5,8 @@ import { useFormatter, useTranslations } from "next-intl"
 import type { AssistantFile } from "@/app/_lib/assistant/assistant-files"
 import { assistantFileKind, type AssistantFileKind } from "@/app/_lib/assistant/file-kind"
 
-const KIND_ICONS: Record<AssistantFileKind, { icon: LucideIcon, classes: string }> = {
+/** Each kind of file's icon and colours, on its tile. */
+export const ASSISTANT_FILE_KIND_ICONS: Record<AssistantFileKind, { icon: LucideIcon, classes: string }> = {
   audio: { icon: Mic, classes: "bg-blue-500/15 text-blue-300" },
   video: { icon: Video, classes: "bg-violet-500/15 text-violet-300" },
   email: { icon: Mail, classes: "bg-orange-500/15 text-orange-300" },
@@ -21,7 +22,7 @@ export const AssistantFileCard = ({ file, className }: { file: AssistantFile, cl
   const t = useTranslations("assistantChat.files")
   const format = useFormatter()
   const kind = assistantFileKind(file.name)
-  const { icon: Icon, classes } = KIND_ICONS[kind]
+  const { icon: Icon, classes } = ASSISTANT_FILE_KIND_ICONS[kind]
   const size = file.size < MEGABYTE
     ? format.number(Math.max(file.size / KILOBYTE, 1), { style: "unit", unit: "kilobyte", maximumFractionDigits: 0 })
     : format.number(file.size / MEGABYTE, { style: "unit", unit: "megabyte", maximumFractionDigits: 1 })

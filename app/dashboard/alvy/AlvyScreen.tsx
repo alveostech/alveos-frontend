@@ -143,8 +143,6 @@ export const AlvyScreen = () => {
                     title={active.title}
                     onRename={(title) => rename(savedId, title)}
                     onDelete={() => removeActivity(savedId)}
-                    onTogglePanel={hasDetails && activityPanel.open ? activityPanel.toggle : undefined}
-                    panelOpen={activityPanel.open}
                   />
                 )}
                 <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-6">
