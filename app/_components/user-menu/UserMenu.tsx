@@ -109,7 +109,7 @@ export const UserMenu = ({
         <Avatar name={name} color={avatarColor} size="trigger" decorative />
         {!collapsed && (
           <>
-            <span className="flex min-w-0 flex-1 flex-col text-left">
+            <span className="sidebar-reveal flex min-w-0 flex-1 flex-col text-left">
               <span className="truncate text-[13px] font-semibold text-sidebar-user-name">
                 {name}
               </span>

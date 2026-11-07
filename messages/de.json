@@ -6,12 +6,12 @@
     }
   },
   "sidebar": {
+    "calendar": "Kalender",
     "openSidebar": "Seitenleiste öffnen",
     "closeSidebar": "Seitenleiste schließen",
     "askAlvy": "Ask Alvy",
     "yourDepartments": "Deine Abteilungen",
     "nav": {
-      "home": "Startseite",
       "issues": "Probleme",
       "knowledgeBase": "Wissensdatenbank",
       "insights": "Analysen",
@@ -59,79 +59,6 @@
       "shared": "<b>{actor}</b> hat {title} mit dir geteilt.",
       "assigned": "<b>{actor}</b> hat dir {title} zugewiesen.",
       "followedChange": "<b>{actor}</b> hat {title} aktualisiert, dem du folgst."
-    }
-  },
-  "home": {
-    "searchPlaceholder": "Suchen oder fragen",
-    "greeting": {
-      "morning": "Guten Morgen, {name}",
-      "afternoon": "Guten Tag, {name}",
-      "evening": "Guten Abend, {name}",
-      "subtitle": "{date} · {team}",
-      "calendar": "Kalender"
-    },
-    "card": {
-      "expand": "Vergrößern",
-      "open": "Öffnen",
-      "history": "Verlauf"
-    },
-    "tags": {
-      "review": "Prüfen",
-      "send": "Senden",
-      "breached": "Überschritten",
-      "dueIn": "{minutes} Min."
-    },
-    "assistant": {
-      "title": "Alveos-Assistent",
-      "greeting": "Hi {name} 👋 Ich bin <alvy>Alvy</alvy><muted>, der Alveos-Assistent.</muted>",
-      "heading": "Wie kann ich dir<br></br>heute helfen?",
-      "context": "Seit gestern Abend habe ich <strong>{calls, plural, one {# Anruf} other {# Anrufe}} und {emails, plural, one {# E-Mail} other {# E-Mails}}</strong> gelesen. {needs, plural, one {Eine Sache braucht} other {# Sachen brauchen}} dich vor {time}.",
-      "autoDraft": "Antworten automatisch entwerfen",
-      "autoDraftHint": "Alveos schreibt, du sendest",
-      "tryAsking": "Frag zum Beispiel",
-      "suggestions": {
-        "needsMe": "Was braucht heute meine Aufmerksamkeit?",
-        "recurringProblems": "Welche Probleme treten immer wieder auf?",
-        "weekSummary": "Fass diese Woche für mich zusammen"
-      }
-    },
-    "needsYou": {
-      "title": "Braucht dich",
-      "reviewAll": "Alles mit Alveos prüfen"
-    },
-    "openedVsSolved": {
-      "title": "Eröffnet vs. gelöst",
-      "period": "Letzte {days} Tage",
-      "legendOpened": "eröffnet",
-      "legendSolved": "gelöst",
-      "opened": "Eröffnet",
-      "solved": "Gelöst",
-      "chartLabel": "Eröffnete und gelöste Tickets pro Tag in den letzten {days} Tagen: {opened} eröffnet, {solved} gelöst",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "Der Rückstand ist in {days} Tagen gewachsen"
-    },
-    "openIssues": {
-      "title": "Offene Tickets",
-      "open": "offen",
-      "sinceYesterday": "Seit gestern",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# betrifft} other {# betreffen}} dasselbe Problem: {cause}"
-    },
-    "firstReplies": {
-      "title": "Erste Antworten pünktlich",
-      "onTimeThisWeek": "<figure>{onTime} von {total}</figure> pünktlich diese Woche",
-      "onTime": "{onTime} von {total} pünktlich",
-      "atRisk": "Jetzt gefährdet",
-      "draftReady": "Entwurf bereit"
-    },
-    "weeklyProposals": {
-      "title": "Alveos diese Woche",
-      "proposals": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
-      "fromSources": "aus {count, plural, one {# Quelle} other {# Quellen}}",
-      "accepted": "Angenommen {count}",
-      "edited": "Bearbeitet {count}",
-      "rejected": "Abgelehnt {count}",
-      "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt"
     }
   },
   "askBar": {
@@ -313,6 +240,37 @@
       "access": "Zugang & Konten",
       "bugs": "Produktprobleme",
       "onboarding": "Onboarding"
+    },
+    "openedVsSolved": {
+      "title": "Eröffnet vs. gelöst",
+      "period": "Letzte {days} Tage",
+      "legendOpened": "eröffnet",
+      "legendSolved": "gelöst",
+      "opened": "Eröffnet",
+      "solved": "Gelöst",
+      "chartLabel": "Eröffnete und gelöste Tickets pro Tag in den letzten {days} Tagen: {opened} eröffnet, {solved} gelöst",
+      "backlogDelta": "+{count}",
+      "backlogGrew": "Der Rückstand ist in {days} Tagen gewachsen"
+    },
+    "openIssues": {
+      "title": "Offene Tickets",
+      "open": "offen",
+      "sinceYesterday": "Seit gestern",
+      "delta": "+{count}",
+      "sameCause": "· {count, plural, one {# betrifft} other {# betreffen}} dasselbe Problem: {cause}"
+    },
+    "weeklyProposals": {
+      "title": "Alveos diese Woche",
+      "proposals": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
+      "fromSources": "aus {count, plural, one {# Quelle} other {# Quellen}}",
+      "accepted": "Angenommen {count}",
+      "edited": "Bearbeitet {count}",
+      "rejected": "Abgelehnt {count}",
+      "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt"
+    },
+    "card": {
+      "expand": "Vergrößern",
+      "open": "Öffnen"
     }
   },
   "knowledgeBase": {
@@ -1431,7 +1389,9 @@
       "recurring": "Was wiederholt sich?",
       "weekSummary": "Fasse die Woche zusammen"
     },
-    "dropFiles": "Loslassen, damit Alvy es analysiert"
+    "dropFiles": "Loslassen, damit Alvy es analysiert",
+    "assistantTitle": "Alveos-Assistent",
+    "tryAsking": "Frag zum Beispiel"
   },
   "alvyHistory": {
     "label": "Alvy-Aktivitäten",

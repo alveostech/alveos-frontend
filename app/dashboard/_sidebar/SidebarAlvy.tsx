@@ -28,7 +28,7 @@ export const SidebarAlvy = ({ collapsed }: { collapsed: boolean }) => {
       }`}
     >
       <AlvyIcon className="size-5 shrink-0 text-sidebar-accent" />
-      {!collapsed && <span className="truncate">{label}</span>}
+      {!collapsed && <span className="sidebar-reveal truncate">{label}</span>}
     </Link>
   )
 

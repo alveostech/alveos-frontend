@@ -1,8 +1,7 @@
 import {
-  House,
   Building2,
   Wrench,
-  CircleAlert,
+  Inbox,
   BookOpen,
   ChartLine,
   Puzzle,
@@ -23,11 +22,10 @@ export type NavItem = {
 
 // Mock items — replace with real destinations once the corresponding pages exist.
 export const NAV_ITEMS: NavItem[] = [
-  { labelKey: "home", href: "/dashboard", icon: House },
   {
     labelKey: "issues",
     href: "/dashboard/issues",
-    icon: CircleAlert,
+    icon: Inbox,
     allowedOrgRoles: ["ADMIN", "MEMBER"],
   },
   {

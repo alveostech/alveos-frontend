@@ -23,7 +23,10 @@ import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useProjects } from "@/app/_lib/issues/use-projects"
+import { OpenedSolvedCard } from "./OpenedSolvedCard"
+import { OpenIssuesCard } from "./OpenIssuesCard"
 import { RequestSourcesCard } from "./RequestSourcesCard"
+import { WeeklyProposalsCard } from "./WeeklyProposalsCard"
 import { VolumeChart, VolumeLegend } from "./VolumeChart"
 import {
   CATEGORIES,
@@ -514,6 +517,8 @@ export const Insights = () => {
                       </div>
                     </ReportCard>
                   </div>
+                  {/* Sources on the left, demand on the right, each half wide. */}
+                  <div className="grid items-start gap-5 xl:grid-cols-2">
                   <RequestSourcesCard sources={sourceRows} />
                   <ReportCard
                     title={t("topics")}
@@ -534,7 +539,7 @@ export const Insights = () => {
                       />
                     }
                   >
-                    <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2">
+                    <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2 xl:grid-cols-1">
                       {demandRows.map((row) => (
                         <button
                           type="button"
@@ -617,6 +622,15 @@ export const Insights = () => {
                       </div>
                     )}
                   </ReportCard>
+                  </div>
+                  {/* Moved from the home, mock data: not filtered by period, department or project yet. */}
+                  {/* The home's columns: the chart and the open issues share the space, the proposals take 360px.
+                      The chart and the open issues fill the row's height, the proposals keep their own, at the bottom, as on the home. */}
+                  <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr_360px]">
+                    <OpenedSolvedCard className="min-h-[420px]" />
+                    <OpenIssuesCard />
+                    <WeeklyProposalsCard className="xl:self-end" />
+                  </div>
                 </>
               )}
               {report === "service" && (

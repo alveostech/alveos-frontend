@@ -6,12 +6,12 @@
     }
   },
   "sidebar": {
+    "calendar": "Calendario",
     "openSidebar": "Apri la barra laterale",
     "closeSidebar": "Chiudi la barra laterale",
     "askAlvy": "Ask Alvy",
     "yourDepartments": "I tuoi reparti",
     "nav": {
-      "home": "Home",
       "issues": "Segnalazioni",
       "knowledgeBase": "Knowledge base",
       "insights": "Analisi",
@@ -59,79 +59,6 @@
       "shared": "<b>{actor}</b> ha condiviso {title} con te.",
       "assigned": "<b>{actor}</b> ti ha assegnato {title}.",
       "followedChange": "<b>{actor}</b> ha aggiornato {title}, che segui."
-    }
-  },
-  "home": {
-    "searchPlaceholder": "Cerca o chiedi",
-    "greeting": {
-      "morning": "Buongiorno, {name}",
-      "afternoon": "Buon pomeriggio, {name}",
-      "evening": "Buonasera, {name}",
-      "subtitle": "{date} · {team}",
-      "calendar": "Calendario"
-    },
-    "card": {
-      "expand": "Espandi",
-      "open": "Apri",
-      "history": "Cronologia"
-    },
-    "tags": {
-      "review": "Da rivedere",
-      "send": "Da inviare",
-      "breached": "Scaduto",
-      "dueIn": "{minutes} min"
-    },
-    "assistant": {
-      "title": "Assistente Alveos",
-      "greeting": "Ciao {name} 👋 Sono <alvy>Alvy</alvy><muted>, l'assistente di Alveos.</muted>",
-      "heading": "Come posso aiutarti<br></br>oggi?",
-      "context": "Da ieri sera ho letto <strong>{calls, plural, one {# chiamata} other {# chiamate}} e {emails, plural, one {# email} other {# email}}</strong>. {needs, plural, one {Una cosa ha bisogno} other {# cose hanno bisogno}} di te prima delle {time}.",
-      "autoDraft": "Prepara le risposte in automatico",
-      "autoDraftHint": "Alveos scrive, tu invii",
-      "tryAsking": "Prova a chiedere",
-      "suggestions": {
-        "needsMe": "Cosa richiede la mia attenzione oggi?",
-        "recurringProblems": "Quali problemi continuano a ripresentarsi?",
-        "weekSummary": "Riassumimi questa settimana"
-      }
-    },
-    "needsYou": {
-      "title": "Ha bisogno di te",
-      "reviewAll": "Rivedi tutto con Alveos"
-    },
-    "openedVsSolved": {
-      "title": "Aperte vs risolte",
-      "period": "Ultimi {days} giorni",
-      "legendOpened": "aperte",
-      "legendSolved": "risolte",
-      "opened": "Aperte",
-      "solved": "Risolte",
-      "chartLabel": "Segnalazioni aperte e risolte al giorno negli ultimi {days} giorni: {opened} aperte, {solved} risolte",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "L'arretrato è cresciuto in {days} giorni"
-    },
-    "openIssues": {
-      "title": "Segnalazioni aperte",
-      "open": "aperte",
-      "sinceYesterday": "Da ieri",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# riguarda} other {# riguardano}} lo stesso problema: {cause}"
-    },
-    "firstReplies": {
-      "title": "Prime risposte nei tempi",
-      "onTimeThisWeek": "<figure>{onTime} su {total}</figure> nei tempi questa settimana",
-      "onTime": "{onTime} su {total} nei tempi",
-      "atRisk": "A rischio ora",
-      "draftReady": "bozza pronta"
-    },
-    "weeklyProposals": {
-      "title": "Alveos questa settimana",
-      "proposals": "{count, plural, one {# proposta} other {# proposte}}",
-      "fromSources": "da {count, plural, one {# fonte} other {# fonti}}",
-      "accepted": "Accettate {count}",
-      "edited": "Modificate {count}",
-      "rejected": "Rifiutate {count}",
-      "chartLabel": "{accepted} accettate, {edited} modificate, {rejected} rifiutate"
     }
   },
   "askBar": {
@@ -313,6 +240,37 @@
       "access": "Accesso e account",
       "bugs": "Problemi del prodotto",
       "onboarding": "Onboarding"
+    },
+    "openedVsSolved": {
+      "title": "Aperte vs risolte",
+      "period": "Ultimi {days} giorni",
+      "legendOpened": "aperte",
+      "legendSolved": "risolte",
+      "opened": "Aperte",
+      "solved": "Risolte",
+      "chartLabel": "Segnalazioni aperte e risolte al giorno negli ultimi {days} giorni: {opened} aperte, {solved} risolte",
+      "backlogDelta": "+{count}",
+      "backlogGrew": "L'arretrato è cresciuto in {days} giorni"
+    },
+    "openIssues": {
+      "title": "Segnalazioni aperte",
+      "open": "aperte",
+      "sinceYesterday": "Da ieri",
+      "delta": "+{count}",
+      "sameCause": "· {count, plural, one {# riguarda} other {# riguardano}} lo stesso problema: {cause}"
+    },
+    "weeklyProposals": {
+      "title": "Alveos questa settimana",
+      "proposals": "{count, plural, one {# proposta} other {# proposte}}",
+      "fromSources": "da {count, plural, one {# fonte} other {# fonti}}",
+      "accepted": "Accettate {count}",
+      "edited": "Modificate {count}",
+      "rejected": "Rifiutate {count}",
+      "chartLabel": "{accepted} accettate, {edited} modificate, {rejected} rifiutate"
+    },
+    "card": {
+      "expand": "Espandi",
+      "open": "Apri"
     }
   },
   "knowledgeBase": {
@@ -1431,7 +1389,9 @@
       "recurring": "Cosa si ripete?",
       "weekSummary": "Riassumi la settimana"
     },
-    "dropFiles": "Rilascia per far analizzare ad Alvy"
+    "dropFiles": "Rilascia per far analizzare ad Alvy",
+    "assistantTitle": "Assistente Alveos",
+    "tryAsking": "Prova a chiedere"
   },
   "alvyHistory": {
     "label": "Attività di Alvy",

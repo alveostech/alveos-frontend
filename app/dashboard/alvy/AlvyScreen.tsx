@@ -29,7 +29,6 @@ const SUGGESTIONS: { key: "attention" | "recurring" | "weekSummary", icon: Lucid
 /** The Alvy page: its history on the left; a welcome with the sphere until the first question, then the conversation. */
 export const AlvyScreen = () => {
   const t = useTranslations("alvyPage")
-  const tHome = useTranslations("home.assistant")
   const { user } = useSession()
   const { activities, activeId, active, exchanges, ask, open, reset, rename, remove: removeActivity, confirm, dismiss } = useAssistantConversation()
   const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
@@ -81,7 +80,7 @@ export const AlvyScreen = () => {
         <HoneycombTexture stroke="rgba(245,211,59,.09)" mask={HONEYCOMB_MASK} />
 
         {/* No visible title: the sidebar's logo is right beside it. Screen readers still get the page's name. */}
-        <h1 className="sr-only">{tHome("title")}</h1>
+        <h1 className="sr-only">{t("assistantTitle")}</h1>
 
         <AlvyHistoryPanel
           activities={activities}
@@ -118,7 +117,7 @@ export const AlvyScreen = () => {
 
               <div className="mt-[26px] w-full max-w-[740px]">{composer(false)}</div>
 
-              <p className="mt-5 text-[12.5px] text-[#71717a]">{tHome("tryAsking")}</p>
+              <p className="mt-5 text-[12.5px] text-[#71717a]">{t("tryAsking")}</p>
               <div className="mt-2.5 flex max-w-[780px] flex-wrap justify-center gap-2.5">
                 {SUGGESTIONS.map(({ key, icon: Icon }) => (
                   <button

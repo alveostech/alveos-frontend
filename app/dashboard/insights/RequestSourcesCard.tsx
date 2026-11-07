@@ -23,7 +23,8 @@ export const RequestSourcesCard = ({
 
   return (
     <ReportCard title={t("title")}>
-      <div className="grid gap-x-8 xl:grid-cols-3">
+      {/* Half the page wide, beside the demand: one channel per row. */}
+      <div className="flex flex-col">
         {sources.map((source) => {
           const Icon = CHANNEL_ICONS[source.channel]
           return (

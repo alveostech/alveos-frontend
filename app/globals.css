@@ -86,11 +86,37 @@ html:has(dialog:modal) {
   /* Include the card's 0.5rem margins: the card itself is 240px open and 74px closed (16 + 42 + 16). */
   --sidebar-width-expanded: 16rem;
   --sidebar-width-collapsed: 5.625rem;
+  /* Strong ease-out, the sidebar's other transitions' curve (JOIN_TRANSITION). */
+  --sidebar-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* Width is the one layout property animated: the page beside it has to reflow, no transform can stand in. */
 .sidebar {
   width: var(--sidebar-width-expanded);
-  transition: width 0.15s ease;
+  transition: width 200ms var(--sidebar-ease-out);
+}
+
+/*
+ * What only the open sidebar shows (names, counts, the logo's wordmark) fades in once the width
+ * is under way, rather than popping in squashed. Closing removes it at once, ahead of the width.
+ */
+.sidebar[data-collapsed="false"] .sidebar-reveal {
+  transition: opacity 150ms var(--sidebar-ease-out) 60ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* No sliding width; the names still fade, which helps reading. */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+
+  .sidebar[data-collapsed="false"] .sidebar-reveal {
+    transition-delay: 0ms;
+  }
 }
 
 .sidebar[data-collapsed="true"] {

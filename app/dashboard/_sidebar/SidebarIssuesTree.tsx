@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import {
   Ban,
   ChevronDown,
-  CircleAlert,
+  Inbox,
   CircleCheck,
   Contrast,
   Folder,
@@ -30,10 +30,13 @@ const VISIBLE_PINS = 5
 const LIST_ID = "sidebar-issues-tree"
 
 // The curve joining a row to the tree's line, and the line running on to the next row.
+// Lit in the accent, they trace the path from the tree's top to the current entry.
 const ROW_CURVE =
-  "before:pointer-events-none before:absolute before:-top-0.5 before:-left-4 before:h-[18px] before:w-3 before:rounded-bl-[9px] before:border-b-[1.5px] before:border-l-[1.5px] before:border-sidebar-tree"
+  "before:pointer-events-none before:absolute before:-top-0.5 before:-left-4 before:h-[18px] before:w-3 before:rounded-bl-[9px] before:border-b-[1.5px] before:border-l-[1.5px] before:transition-colors before:duration-200 motion-reduce:before:transition-none"
+const ROW_CURVE_COLOR = { lit: "before:border-sidebar-accent", unlit: "before:border-sidebar-tree" }
 const ROW_LINE =
-  "after:pointer-events-none after:absolute after:top-0 after:-bottom-0.5 after:-left-4 after:border-l-[1.5px] after:border-sidebar-tree"
+  "after:pointer-events-none after:absolute after:-bottom-0.5 after:-left-4 after:border-l-[1.5px] after:transition-colors after:duration-200 motion-reduce:after:transition-none"
+const ROW_LINE_COLOR = { lit: "after:border-sidebar-accent", unlit: "after:border-sidebar-tree" }
 
 const ENTRY_CLASSES = `flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13.5px] ${SIDEBAR_FOCUS_RING}`
 
@@ -55,25 +58,41 @@ const pinIcon = ({ kind, status }: SidebarPin) => {
   return <Icon aria-hidden className={ICON_CLASSES} strokeWidth={1.8} />
 }
 
+/** Where a row sits on the path to the current entry: before it, on it, or off it. */
+type PathState = "before" | "current" | "off"
+
+const pathStateOf = (index: number, currentIndex: number): PathState =>
+  currentIndex < 0 || index > currentIndex ? "off" : index === currentIndex ? "current" : "before"
+
 const TreeRow = ({
   line,
+  path = "off",
   className = "",
   onContextMenu,
   children,
 }: {
   /** Off on the tree's last row: its curve closes the tree. */
   line: boolean
+  /** Rows before the current entry light their line, the current one its curve. */
+  path?: PathState
   className?: string
   onContextMenu?: (event: MouseEvent<HTMLLIElement>) => void
   children: ReactNode
-}) => (
-  <li onContextMenu={onContextMenu} className={`relative ${ROW_CURVE} ${line ? ROW_LINE : ""} ${className}`}>
-    {children}
-  </li>
-)
+}) => {
+  const curveColor = path === "current" ? ROW_CURVE_COLOR.lit : ROW_CURVE_COLOR.unlit
+  // On the current row the unlit line starts where the curve bends, or it would paint over the curve's lit top.
+  const lineColor = path === "before"
+    ? `${ROW_LINE_COLOR.lit} after:top-0`
+    : `${ROW_LINE_COLOR.unlit} ${path === "current" ? "after:top-4" : "after:top-0"}`
+  return (
+    <li onContextMenu={onContextMenu} className={`relative ${ROW_CURVE} ${curveColor} ${line ? `${ROW_LINE} ${lineColor}` : ""} ${className}`}>
+      {children}
+    </li>
+  )
+}
 
 /** A pin's row: right click, or the "⋯" shown on hover and focus, offers removing it. */
-const PinRow = ({ pin, line }: { pin: SidebarPin, line: boolean }) => {
+const PinRow = ({ pin, line, path }: { pin: SidebarPin, line: boolean, path: PathState }) => {
   const t = useTranslations("sidebar")
   const { togglePin } = usePinnedViews()
   const name = pin.reference ? `${pin.reference} ${pin.label}` : pin.detail ? `${pin.label} · ${pin.detail}` : pin.label
@@ -86,7 +105,7 @@ const PinRow = ({ pin, line }: { pin: SidebarPin, line: boolean }) => {
 
   return (
     // Above the rows after it, while its menu is open.
-    <TreeRow line={line} onContextMenu={openMenu} className="group/pin has-aria-expanded:z-20">
+    <TreeRow line={line} path={path} onContextMenu={openMenu} className="group/pin has-aria-expanded:z-20">
       <Link
         href={pin.href}
         title={name}
@@ -126,11 +145,14 @@ const IssuesTree = ({ id, allIssues, pins }: IssuesTreeContent & { id?: string }
   const [showAll, setShowAll] = useState(false)
   const shownPins = showAll ? pins : pins.slice(0, VISIBLE_PINS)
   const hasMore = shownPins.length < pins.length
+  // Row 0 is "All issues", the pins follow. A current pin hidden behind "See more" lights nothing.
+  const currentPin = shownPins.findIndex((pin) => pin.active)
+  const currentIndex = allIssues.active ? 0 : currentPin < 0 ? -1 : currentPin + 1
 
   return (
     // The line starts under the middle of the entry's icon.
-    <ul id={id} className="relative mt-0.5 mb-1.5 ml-5 flex flex-col gap-0.5 pl-4">
-      <TreeRow line={pins.length > 0}>
+    <ul id={id} className="sidebar-reveal relative mt-0.5 mb-1.5 ml-5 flex flex-col gap-0.5 pl-4">
+      <TreeRow line={pins.length > 0} path={pathStateOf(0, currentIndex)}>
         <Link
           href={allIssues.href}
           aria-current={allIssues.active ? "page" : undefined}
@@ -143,7 +165,7 @@ const IssuesTree = ({ id, allIssues, pins }: IssuesTreeContent & { id?: string }
       </TreeRow>
 
       {shownPins.map((pin, index) => (
-        <PinRow key={pin.id} pin={pin} line={hasMore || index < shownPins.length - 1} />
+        <PinRow key={pin.id} pin={pin} line={hasMore || index < shownPins.length - 1} path={pathStateOf(index + 1, currentIndex)} />
       ))}
 
       {hasMore && (
@@ -263,11 +285,11 @@ export const SidebarIssuesTree = ({ name, open, onToggle, allIssues, pins }: Sid
         aria-controls={LIST_ID}
         className={`flex h-9 w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 text-sm ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
       >
-        <CircleAlert aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
-        <span className="min-w-0 truncate">{name}</span>
+        <Inbox aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
+        <span className="sidebar-reveal min-w-0 truncate">{name}</span>
         <ChevronDown
           aria-hidden
-          className={`ml-auto size-3.5 shrink-0 text-sidebar-meta transition-transform ${open ? "" : "-rotate-90"}`}
+          className={`sidebar-reveal ml-auto size-3.5 shrink-0 text-sidebar-meta transition-transform ${open ? "" : "-rotate-90"}`}
         />
       </button>
 
