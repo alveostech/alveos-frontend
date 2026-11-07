@@ -6,6 +6,7 @@ import {
   ArrowDownToLine,
   ArrowUpRight,
   Building2,
+  ChartLine,
   ChartNoAxesCombined,
   CircleAlert,
   Clock3,
@@ -13,21 +14,17 @@ import {
   LayoutGrid,
   Sparkles,
   Tickets,
-  X,
 } from "lucide-react"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { StatCard } from "@/app/_components/stat-card/StatCard"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
-import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useProjects } from "@/app/_lib/issues/use-projects"
-import { OpenedSolvedCard } from "./OpenedSolvedCard"
-import { OpenIssuesCard } from "./OpenIssuesCard"
-import { RequestSourcesCard } from "./RequestSourcesCard"
+import { DemandCard } from "./DemandCard"
 import { WeeklyProposalsCard } from "./WeeklyProposalsCard"
-import { VolumeChart, VolumeLegend } from "./VolumeChart"
+import { VolumeCard } from "./VolumeCard"
 import {
   CATEGORIES,
   PERIODS,
@@ -44,7 +41,6 @@ import {
 } from "./insights-data"
 
 type Report = "overview" | "service" | "teams"
-type GroupBy = "department" | "project"
 const selectClass =
   "h-9 rounded-lg border border-black/8 bg-white px-3 text-sm text-black outline-offset-2 focus-visible:outline-indigo-500 dark:border-white/[.145] dark:bg-zinc-950 dark:text-zinc-50"
 
@@ -58,8 +54,6 @@ export const Insights = () => {
   const [department, setDepartment] = useState<number | "all">("all")
   const [project, setProject] = useState<number | "all">("all")
   const [compare, setCompare] = useState(true)
-  const [groupBy, setGroupBy] = useState<GroupBy>("department")
-  const [selected, setSelected] = useState<number | null>(null)
   const [sort, setSort] = useState("volume")
   const [exported, setExported] = useState(false)
   const departmentIds = (departments ?? []).map(({ id }) => id).join()
@@ -144,26 +138,6 @@ export const Insights = () => {
         ? b.received - a.received
         : (b.response ?? 0) - (a.response ?? 0),
     )
-  const demandRows = (
-    groupBy === "department"
-      ? (departments ?? []).filter(
-          ({ id }) => department === "all" || id === department,
-        )
-      : myProjects.filter(({ id }) => project === "all" || id === project)
-  )
-    .map(({ id, name }) => ({
-      id,
-      name,
-      ...summarize(
-        tickets.filter(
-          (ticket) =>
-            (groupBy === "department" ? ticket.department : ticket.project) ===
-            id,
-        ),
-      ),
-    }))
-    .sort((a, b) => b.received - a.received)
-  const selectedRow = demandRows.find((row) => row.id === selected)
   const missed = tickets.filter((ticket) => !ticket.slaMet).length
   const buckets = [
     {
@@ -287,7 +261,13 @@ export const Insights = () => {
 
   return (
     <DashboardPage
-      title={t("title")}
+      title={
+        // As on a department: the sidebar's icon before the title.
+        <span className="flex items-center gap-2.5 text-xl">
+          <ChartLine aria-hidden className="size-5 shrink-0" />
+          {t("title")}
+        </span>
+      }
       headerActions={
         <Button
           variant="secondary"
@@ -298,9 +278,10 @@ export const Insights = () => {
           {t("export")}
         </Button>
       }
-      headerBottom={
+      // The tabs sit on the title's row, as on a department.
+      titleAside={
         <FilterTabs
-          variant="browser"
+          variant="pill"
           label={t("reports")}
           controls="insights-report"
           value={report}
@@ -458,9 +439,7 @@ export const Insights = () => {
               {report === "overview" && (
                 <>
                   <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
-                    <ReportCard title={t("volume")} action={<VolumeLegend />}>
-                      <VolumeChart tickets={tickets} range={ranges.current} />
-                    </ReportCard>
+                    <VolumeCard tickets={tickets} range={ranges.current} />
                     <ReportCard
                       title={t("snapshot")}
                       description={t("snapshotDescription")}
@@ -517,119 +496,22 @@ export const Insights = () => {
                       </div>
                     </ReportCard>
                   </div>
-                  {/* Sources on the left, demand on the right, each half wide. */}
-                  <div className="grid items-start gap-5 xl:grid-cols-2">
-                  <RequestSourcesCard sources={sourceRows} />
-                  <ReportCard
-                    title={t("topics")}
-                    description={t("topicsDescription")}
-                    action={
-                      <SegmentedControl<GroupBy>
-                        label={t("groupBy")}
-                        size="md"
-                        value={groupBy}
-                        onChange={(value) => {
-                          setGroupBy(value)
-                          setSelected(null)
-                        }}
-                        items={[
-                          { value: "department", label: t("department") },
-                          { value: "project", label: t("project") },
-                        ]}
-                      />
-                    }
-                  >
-                    <div className="grid gap-x-8 gap-y-2 lg:grid-cols-2 xl:grid-cols-1">
-                      {demandRows.map((row) => (
-                        <button
-                          type="button"
-                          key={row.id}
-                          aria-pressed={selected === row.id}
-                          onClick={() =>
-                            setSelected(selected === row.id ? null : row.id)
-                          }
-                          className="group rounded-lg p-3 text-left hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:bg-white/5"
-                        >
-                          <span className="mb-2 flex items-center gap-2 text-sm">
-                            <span>{row.name}</span>
-                            <ArrowUpRight size={13} className="text-zinc-400" />
-                            <span className="ml-auto font-medium tabular-nums">
-                              {number(row.received)}
-                            </span>
-                            <span className="w-12 text-right text-xs text-zinc-400">
-                              {percent((row.received / current.received) * 100)}
-                            </span>
-                          </span>
-                          <span className="block h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10">
-                            <span
-                              className="block h-full rounded-full bg-indigo-400 group-hover:bg-indigo-500"
-                              style={{
-                                width: `${(row.received / current.received) * 100}%`,
-                              }}
-                            />
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                    {selectedRow && (
-                      <div
-                        className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/20"
-                        role="region"
-                        aria-label={selectedRow.name}
-                      >
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-semibold">
-                            {selectedRow.name}
-                          </h3>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            square
-                            icon={X}
-                            aria-label={t("close")}
-                            onClick={() => setSelected(null)}
-                          />
-                        </div>
-                        <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                          {[
-                            {
-                              label: t("received"),
-                              value: number(selectedRow.received),
-                            },
-                            {
-                              label: t("resolved"),
-                              value: number(selectedRow.resolved),
-                            },
-                            {
-                              label: t("response"),
-                              value: duration(selectedRow.response),
-                            },
-                            {
-                              label: t("sla"),
-                              value: percent(selectedRow.sla),
-                            },
-                          ].map((item) => (
-                            <div key={item.label}>
-                              <dt className="text-xs text-zinc-500">
-                                {item.label}
-                              </dt>
-                              <dd className="mt-1 text-lg font-semibold">
-                                {item.value}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </div>
-                    )}
-                  </ReportCard>
-                  </div>
-                  {/* Moved from the home, mock data: not filtered by period, department or project yet. */}
-                  {/* The home's columns: the chart and the open issues share the space, the proposals take 360px.
-                      The chart and the open issues fill the row's height, the proposals keep their own, at the bottom, as on the home. */}
-                  <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr_360px]">
-                    <OpenedSolvedCard className="min-h-[420px]" />
-                    <OpenIssuesCard />
-                    <WeeklyProposalsCard className="xl:self-end" />
+                  {/* Demand takes the room, the proposals the home's 360px beside it. */}
+                  <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+                    <DemandCard
+                      tickets={tickets}
+                      departments={(departments ?? []).filter(
+                        ({ id }) => department === "all" || id === department,
+                      )}
+                      projects={myProjects.filter(
+                        ({ id }) => project === "all" || id === project,
+                      )}
+                      number={number}
+                      percent={percent}
+                      duration={duration}
+                    />
+                    {/* Moved from the home, mock data: not filtered by period, department or project yet. */}
+                    <WeeklyProposalsCard />
                   </div>
                 </>
               )}

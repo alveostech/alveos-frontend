@@ -21,7 +21,7 @@ const SIZE_CLASSES: Record<FilterTabsSize, string> = {
   md: "py-2",
 }
 
-type FilterTabsVariant = "underline" | "browser"
+type FilterTabsVariant = "underline" | "browser" | "pill"
 
 // The sidebar's gradient and light. Yellow only along the top of the selected tab. On the
 // highlight that slides behind the tabs, rather than on the selected tab itself.
@@ -42,6 +42,8 @@ type FilterTabsProps<Value extends string> = {
   /**
    * `browser` looks like `PageTabs`' browser variant, for tabs that switch state instead of routes:
    * it sits in `DashboardPage`'s `headerBottom`, its active tab a raised card that opens onto the content below.
+   * `pill` looks like `PageTabs`' pill variant, for the same use: an outlined h-8 track next to the title
+   * (`DashboardPage`'s `titleAside`), the selected tab filled in by a highlight that slides to it.
    */
   variant?: FilterTabsVariant
   /**
@@ -65,6 +67,9 @@ export const FilterTabs = <Value extends string>({
 }: FilterTabsProps<Value>) => {
   const browser = variant === "browser"
   const filling = browser && fill
+  const pill = variant === "pill"
+  // Both draw the selected tab with one highlight that slides behind the tabs.
+  const sliding = filling || pill
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([])
   const wrappersRef = useRef<(HTMLDivElement | null)[]>([])
   const [highlight, setHighlight] = useState<{ left: number, width: number } | null>(null)
@@ -73,7 +78,7 @@ export const FilterTabs = <Value extends string>({
   const selectedIndex = items.findIndex((item) => item.value === value)
 
   useLayoutEffect(() => {
-    if (!filling) {
+    if (!sliding) {
       return
     }
     const place = () => {
@@ -83,7 +88,7 @@ export const FilterTabs = <Value extends string>({
     place()
     window.addEventListener("resize", place)
     return () => window.removeEventListener("resize", place)
-  }, [filling, selectedIndex, items.length])
+  }, [sliding, selectedIndex, items.length])
 
   useEffect(() => {
     if (highlight && !animated) {
@@ -126,13 +131,21 @@ export const FilterTabs = <Value extends string>({
       role="tablist"
       aria-label={label}
       onKeyDown={handleKeyDown}
-      className={`flex ${filling ? "relative" : "gap-1"} ${browser ? "mt-4 -mb-px" : ""} ${browser && !filling ? "overflow-x-auto" : ""} ${className ?? ""}`}
+      className={
+        pill
+          ? `relative inline-flex max-w-full gap-1 overflow-x-auto rounded-lg border border-black/8 bg-black/[.02] p-0.5 dark:border-white/10 dark:bg-white/[.03] ${className ?? ""}`
+          : `flex ${filling ? "relative" : "gap-1"} ${browser ? "mt-4 -mb-px" : ""} ${browser && !filling ? "overflow-x-auto" : ""} ${className ?? ""}`
+      }
     >
-      {filling && highlight && (
+      {sliding && highlight && (
         <span
           aria-hidden
           style={{ transform: `translateX(${highlight.left}px)`, width: highlight.width }}
-          className={`absolute inset-y-0 left-0 rounded-t-xl border-x border-t-2 ${FILL_SELECTED} ${
+          className={`absolute left-0 ${
+            pill
+              ? "top-0.5 bottom-0.5 rounded-md border border-black/8 bg-black/5 dark:border-white/10 dark:bg-white/10"
+              : `inset-y-0 rounded-t-xl border-x border-t-2 ${FILL_SELECTED}`
+          } ${
             animated ? "transition-[transform,width] duration-[250ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none" : ""
           }`}
         />
@@ -150,7 +163,9 @@ export const FilterTabs = <Value extends string>({
             }}
             role="presentation"
             className={
-              browser
+              pill
+                ? "relative flex shrink-0 items-center"
+                : browser
                 ? `group flex h-10 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${filling ? "relative min-w-0 flex-auto" : "shrink-0"} ${item.action ? "pr-2" : ""} ${
                     filling
                       ? selected ? "border-transparent" : FILL_UNSELECTED
@@ -176,7 +191,13 @@ export const FilterTabs = <Value extends string>({
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(item.value)}
               className={
-                browser
+                pill
+                  ? `flex h-[26px] cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm whitespace-nowrap transition-colors duration-[250ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
+                      selected
+                        ? "font-semibold text-black dark:text-zinc-50"
+                        : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+                    }`
+                  : browser
                   ? `flex h-full cursor-pointer items-center gap-2 rounded-t-xl text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${
                       filling ? "w-full min-w-0 justify-center px-1.5 transition-colors duration-[250ms]" : `pl-3.5 ${item.action ? "pr-1.5" : "pr-3.5"}`
                     } ${
@@ -191,9 +212,12 @@ export const FilterTabs = <Value extends string>({
                     }`
               }
             >
-              {Icon && (
-                <Icon size={browser ? 16 : 15} className="shrink-0" aria-hidden="true" />
-              )}
+              {Icon &&
+                (pill ? (
+                  <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+                ) : (
+                  <Icon size={browser ? 16 : 15} className="shrink-0" aria-hidden="true" />
+                ))}
               {item.label}
               {item.count !== undefined && (
                 <span

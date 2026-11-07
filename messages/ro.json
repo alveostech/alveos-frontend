@@ -199,14 +199,15 @@
     "viewData": "Vezi datele graficului",
     "volumeChart": {
       "received": "Primite",
-      "resolved": "Rezolvate"
+      "resolved": "Rezolvate",
+      "view": "Vizualizarea graficului",
+      "lines": "Linii",
+      "bars": "Bare"
     },
     "date": "Dată",
     "topics": "Ce generează cererea",
-    "topicsDescription": "Volumul tichetelor pe departament sau proiect. Selectează unul pentru a-i explora indicatorii.",
     "groupBy": "Grupează după",
     "topicDetails": "Detalii despre subiect",
-    "close": "Închide detaliile",
     "share": "{count}% din tichetele selectate",
     "snapshot": "Dintr-o privire",
     "snapshotDescription": "Semnale din perioada selectată",
@@ -241,24 +242,6 @@
       "bugs": "Probleme de produs",
       "onboarding": "Integrare inițială"
     },
-    "openedVsSolved": {
-      "title": "Deschise vs rezolvate",
-      "period": "Ultimele {days} zile",
-      "legendOpened": "deschise",
-      "legendSolved": "rezolvate",
-      "opened": "Deschise",
-      "solved": "Rezolvate",
-      "chartLabel": "Tichete deschise și rezolvate pe zi în ultimele {days} zile: {opened} deschise, {solved} rezolvate",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "Restanțele au crescut în {days, plural, one {# zi} few {# zile} other {# de zile}}"
-    },
-    "openIssues": {
-      "title": "Tichete deschise",
-      "open": "deschise",
-      "sinceYesterday": "De ieri",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# privește} few {# privesc} other {# privesc}} aceeași problemă: {cause}"
-    },
     "weeklyProposals": {
       "title": "Alveos săptămâna aceasta",
       "proposals": "{count, plural, one {# propunere} few {# propuneri} other {# de propuneri}}",
@@ -269,8 +252,16 @@
       "chartLabel": "{accepted} acceptate, {edited} editate, {rejected} respinse"
     },
     "card": {
-      "expand": "Extinde",
       "open": "Deschide"
+    },
+    "demand": {
+      "title": "De unde vine cererea",
+      "description": "Volumul tichetelor pe departament, proiect sau canal. Selectează unul pentru a-l explora.",
+      "channel": "Canal",
+      "byChannel": "Pe canale",
+      "byDepartment": "Pe departamente",
+      "showAll": "Arată toate ({count})",
+      "showLess": "Arată mai puține"
     }
   },
   "knowledgeBase": {

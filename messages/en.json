@@ -199,14 +199,15 @@
     "viewData": "View chart data",
     "volumeChart": {
       "received": "Received",
-      "resolved": "Resolved"
+      "resolved": "Resolved",
+      "view": "Chart view",
+      "lines": "Lines",
+      "bars": "Bars"
     },
     "date": "Date",
     "topics": "What drives demand",
-    "topicsDescription": "Ticket volume by department or project. Select one to explore its metrics.",
     "groupBy": "Group by",
     "topicDetails": "Topic details",
-    "close": "Close details",
     "share": "{count}% of selected tickets",
     "snapshot": "At a glance",
     "snapshotDescription": "Signals from the selected period",
@@ -241,24 +242,6 @@
       "bugs": "Product issues",
       "onboarding": "Onboarding"
     },
-    "openedVsSolved": {
-      "title": "Opened vs solved",
-      "period": "Last {days} days",
-      "legendOpened": "opened",
-      "legendSolved": "solved",
-      "opened": "Opened",
-      "solved": "Solved",
-      "chartLabel": "Issues opened and solved per day over the last {days} days: {opened} opened, {solved} solved",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "The backlog grew over {days} days"
-    },
-    "openIssues": {
-      "title": "Open issues",
-      "open": "open",
-      "sinceYesterday": "Since yesterday",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# is} other {# are}} the same {cause}"
-    },
     "weeklyProposals": {
       "title": "Alveos this week",
       "proposals": "{count, plural, one {# proposal} other {# proposals}}",
@@ -269,8 +252,16 @@
       "chartLabel": "{accepted} accepted, {edited} edited, {rejected} rejected"
     },
     "card": {
-      "expand": "Expand",
       "open": "Open"
+    },
+    "demand": {
+      "title": "Where demand comes from",
+      "description": "Ticket volume by department, project or channel. Select one to explore it.",
+      "channel": "Channel",
+      "byChannel": "By channel",
+      "byDepartment": "By department",
+      "showAll": "Show all ({count})",
+      "showLess": "Show less"
     }
   },
   "knowledgeBase": {

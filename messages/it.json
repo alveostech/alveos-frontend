@@ -199,14 +199,15 @@
     "viewData": "Mostra i dati del grafico",
     "volumeChart": {
       "received": "Ricevuti",
-      "resolved": "Risolti"
+      "resolved": "Risolti",
+      "view": "Vista del grafico",
+      "lines": "Linee",
+      "bars": "Barre"
     },
     "date": "Data",
     "topics": "Cosa genera le richieste",
-    "topicsDescription": "Volume dei ticket per reparto o progetto. Selezionane uno per esplorarne le metriche.",
     "groupBy": "Raggruppa per",
     "topicDetails": "Dettagli dell’argomento",
-    "close": "Chiudi dettagli",
     "share": "{count}% dei ticket selezionati",
     "snapshot": "A colpo d’occhio",
     "snapshotDescription": "Segnali dal periodo selezionato",
@@ -241,24 +242,6 @@
       "bugs": "Problemi del prodotto",
       "onboarding": "Onboarding"
     },
-    "openedVsSolved": {
-      "title": "Aperte vs risolte",
-      "period": "Ultimi {days} giorni",
-      "legendOpened": "aperte",
-      "legendSolved": "risolte",
-      "opened": "Aperte",
-      "solved": "Risolte",
-      "chartLabel": "Segnalazioni aperte e risolte al giorno negli ultimi {days} giorni: {opened} aperte, {solved} risolte",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "L'arretrato è cresciuto in {days} giorni"
-    },
-    "openIssues": {
-      "title": "Segnalazioni aperte",
-      "open": "aperte",
-      "sinceYesterday": "Da ieri",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# riguarda} other {# riguardano}} lo stesso problema: {cause}"
-    },
     "weeklyProposals": {
       "title": "Alveos questa settimana",
       "proposals": "{count, plural, one {# proposta} other {# proposte}}",
@@ -269,8 +252,16 @@
       "chartLabel": "{accepted} accettate, {edited} modificate, {rejected} rifiutate"
     },
     "card": {
-      "expand": "Espandi",
       "open": "Apri"
+    },
+    "demand": {
+      "title": "Da dove arrivano le richieste",
+      "description": "Volume dei ticket per reparto, progetto o canale. Selezionane uno per esplorarlo.",
+      "channel": "Canale",
+      "byChannel": "Per canale",
+      "byDepartment": "Per reparto",
+      "showAll": "Mostra tutti ({count})",
+      "showLess": "Mostra meno"
     }
   },
   "knowledgeBase": {

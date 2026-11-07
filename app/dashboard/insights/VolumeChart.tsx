@@ -1,7 +1,15 @@
 "use client"
 
-import { useMemo, useState, type KeyboardEvent, type MouseEvent } from "react"
+import {
+  useMemo,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import { DivergingBarChart } from "@/app/_components/diverging-bar-chart/DivergingBarChart"
+import { LegendDot } from "@/app/_components/legend-dot/LegendDot"
 import {
   chartTotals,
   dateForDay,
@@ -15,24 +23,34 @@ const LEFT = 42
 const RIGHT = 742
 const TOP = 20
 const BOTTOM = 204
-const RECEIVED = "#6366f1"
-const RESOLVED = "#34d399"
+// Resolving is the good news, so it takes the brand yellow; what comes in stays neutral, as on the home.
+const RECEIVED = "#8a8a93"
+const RESOLVED = "#f6e04a"
+// A warning tone: what's left open is the bad news.
+const GAP = "#f59e0b"
+
+export type VolumeView = "lines" | "bars"
 
 /** The chart's legend, shown in the card header next to the title. */
-export const VolumeLegend = () => {
+export const VolumeLegend = ({ gap = false }: { gap?: boolean }) => {
   const t = useTranslations("insights")
+  const items = [
+    { key: "received", label: t("received"), color: RECEIVED },
+    { key: "resolved", label: t("resolved"), color: RESOLVED },
+    // The lines view only: the bars have no area between them.
+    // Named as "At a glance" names the same tickets.
+    ...(gap ? [{ key: "gap", label: t("open"), color: GAP }] : []),
+  ]
 
   return (
     <div className="flex h-5 flex-wrap items-center gap-5 text-xs text-zinc-500 dark:text-zinc-400">
-      {(["received", "resolved"] as const).map((key) => (
-        <span key={key} className="flex items-center gap-2">
+      {items.map((item) => (
+        <span key={item.key} className="flex items-center gap-2">
           <span
             className="size-2 rounded-full"
-            style={{
-              backgroundColor: key === "received" ? RECEIVED : RESOLVED,
-            }}
+            style={{ backgroundColor: item.color }}
           />
-          {t(key)}
+          {item.label}
         </span>
       ))}
     </div>
@@ -42,9 +60,15 @@ export const VolumeLegend = () => {
 export const VolumeChart = ({
   tickets,
   range,
+  view = "lines",
+  footer,
 }: {
   tickets: InsightTicket[]
   range: DayRange
+  /** Two lines on a scale, or bars back to back: resolved above the axis, received below. */
+  view?: VolumeView
+  /** Between the chart and its data table, e.g. the totals. */
+  footer?: ReactNode
 }) => {
   const t = useTranslations("insights")
   const format = useFormatter()
@@ -140,6 +164,32 @@ export const VolumeChart = ({
 
   return (
     <>
+      {view === "bars" ? (
+        // The lines' proportions, so switching views doesn't move what's below.
+        <div className="aspect-[760/240] w-full">
+          <DivergingBarChart
+            up={series.map((row) => row.resolved)}
+            down={series.map((row) => row.received)}
+            upClass="stroke-[#f6e04a]"
+            downClass="stroke-[#8a8a93]"
+            labels={ticks}
+            ariaLabel={t("volume")}
+            details={series.map((row) => (
+              <div key={row.day} className="flex flex-col gap-1">
+                <span className="font-medium">{date(row.day)}</span>
+                {(["resolved", "received"] as const).map((key) => (
+                  <span key={key} className="flex justify-between gap-4 text-[#a1a1aa]">
+                    <LegendDot colorClass={key === "resolved" ? "bg-[#f6e04a]" : "bg-[#8a8a93]"}>
+                      {t(`volumeChart.${key}`)}
+                    </LegendDot>
+                    <span className="text-[#e4e4e7] tabular-nums">{format.number(row[key])}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          />
+        </div>
+      ) : (
       <div className="relative">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -197,6 +247,15 @@ export const VolumeChart = ({
               strokeDasharray="3 3"
             />
           )}
+          {/* The gap between the lines: what came in that day and is still open. Under the lines. */}
+          <polygon
+            points={`${line("received")} ${[...series]
+              .map((row, index) => `${x(index)},${y(row.resolved)}`)
+              .reverse()
+              .join(" ")}`}
+            fill={GAP}
+            fillOpacity=".16"
+          />
           {(["received", "resolved"] as const).map((key) => (
             <polyline
               key={key}
@@ -260,6 +319,8 @@ export const VolumeChart = ({
           </div>
         )}
       </div>
+      )}
+      {footer}
       <details className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
         <summary className="w-fit cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-indigo-500">
           {t("viewData")}

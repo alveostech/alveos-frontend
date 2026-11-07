@@ -199,14 +199,15 @@
     "viewData": "Diagrammdaten anzeigen",
     "volumeChart": {
       "received": "Eingegangen",
-      "resolved": "Gelöst"
+      "resolved": "Gelöst",
+      "view": "Diagrammansicht",
+      "lines": "Linien",
+      "bars": "Balken"
     },
     "date": "Datum",
     "topics": "Gründe für Anfragen",
-    "topicsDescription": "Ticketaufkommen nach Abteilung oder Projekt. Wähle eines aus, um seine Kennzahlen zu sehen.",
     "groupBy": "Gruppieren nach",
     "topicDetails": "Themendetails",
-    "close": "Details schließen",
     "share": "{count}% der ausgewählten Tickets",
     "snapshot": "Auf einen Blick",
     "snapshotDescription": "Signale aus dem gewählten Zeitraum",
@@ -241,24 +242,6 @@
       "bugs": "Produktprobleme",
       "onboarding": "Onboarding"
     },
-    "openedVsSolved": {
-      "title": "Eröffnet vs. gelöst",
-      "period": "Letzte {days} Tage",
-      "legendOpened": "eröffnet",
-      "legendSolved": "gelöst",
-      "opened": "Eröffnet",
-      "solved": "Gelöst",
-      "chartLabel": "Eröffnete und gelöste Tickets pro Tag in den letzten {days} Tagen: {opened} eröffnet, {solved} gelöst",
-      "backlogDelta": "+{count}",
-      "backlogGrew": "Der Rückstand ist in {days} Tagen gewachsen"
-    },
-    "openIssues": {
-      "title": "Offene Tickets",
-      "open": "offen",
-      "sinceYesterday": "Seit gestern",
-      "delta": "+{count}",
-      "sameCause": "· {count, plural, one {# betrifft} other {# betreffen}} dasselbe Problem: {cause}"
-    },
     "weeklyProposals": {
       "title": "Alveos diese Woche",
       "proposals": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
@@ -269,8 +252,16 @@
       "chartLabel": "{accepted} angenommen, {edited} bearbeitet, {rejected} abgelehnt"
     },
     "card": {
-      "expand": "Vergrößern",
       "open": "Öffnen"
+    },
+    "demand": {
+      "title": "Woher die Anfragen kommen",
+      "description": "Ticketaufkommen nach Abteilung, Projekt oder Kanal. Wähle eines aus, um es zu erkunden.",
+      "channel": "Kanal",
+      "byChannel": "Nach Kanal",
+      "byDepartment": "Nach Abteilung",
+      "showAll": "Alle anzeigen ({count})",
+      "showLess": "Weniger anzeigen"
     }
   },
   "knowledgeBase": {
