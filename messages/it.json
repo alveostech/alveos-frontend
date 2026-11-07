@@ -12,7 +12,7 @@
     "askAlvy": "Ask Alvy",
     "yourDepartments": "I tuoi reparti",
     "nav": {
-      "issues": "Segnalazioni",
+      "issues": "Ticket",
       "knowledgeBase": "Knowledge base",
       "insights": "Analisi",
       "plugins": "Plugin",
@@ -1425,7 +1425,6 @@
     "deleteTitle": "Eliminare questa attività?",
     "deleteBody": "\"{title}\" verrà rimossa dalle tue attività.",
     "tabs": {
-      "transcript": "Trascrizione",
       "tickets": "Ticket",
       "files": "File"
     },
@@ -1435,7 +1434,6 @@
     "jumpTo": "Vai a {time}",
     "copy": "Copia la trascrizione",
     "copied": "Copiata",
-    "chooseRecording": "Registrazione",
     "showTicket": "Mostra il ticket {key}",
     "transcriptUnavailable": "La trascrizione non è ancora disponibile.",
     "playbackFailed": "Questo browser non riesce a riprodurre il file.",
@@ -1451,7 +1449,12 @@
     "newTicket": "Nuovo",
     "confirm": "Conferma",
     "dismiss": "Scarta",
-    "requestFailed": "Non è andata: riprova."
+    "requestFailed": "Non è andata: riprova.",
+    "openTranscript": "Apri trascrizione completa",
+    "expandRecording": "Mostra {name}",
+    "collapseRecording": "Nascondi {name}",
+    "ticketCount": "{count, plural, one {# ticket} other {# ticket}} da questa registrazione",
+    "openFile": "Apri {name}"
   },
   "alvyComposer": {
     "permissions": "Alvy agisce con i tuoi permessi",

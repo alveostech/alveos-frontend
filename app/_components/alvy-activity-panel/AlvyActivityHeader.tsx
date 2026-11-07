@@ -1,9 +1,8 @@
 "use client"
 
 import { useId, useRef, useState } from "react"
-import { MoreHorizontal, PanelRight, Pencil, Trash2 } from "lucide-react"
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { Button } from "@/app/_components/button/Button"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { Input } from "@/app/_components/input/Input"
 import { Menu } from "@/app/_components/menu/Menu"
@@ -18,13 +17,10 @@ type AlvyActivityHeaderProps = {
   title: string
   onRename: (title: string) => void
   onDelete: () => void
-  /** Without it, there's no toggle: no panel, or a closed one, which has its own. */
-  onTogglePanel?: () => void
-  panelOpen: boolean
 }
 
-/** Above an activity's conversation: its name, its actions and the toggle of the panel beside it. Dark-only. */
-export const AlvyActivityHeader = ({ title, onRename, onDelete, onTogglePanel, panelOpen }: AlvyActivityHeaderProps) => {
+/** Above an activity's conversation: its name and its actions. The panel beside it has its own toggle. Dark-only. */
+export const AlvyActivityHeader = ({ title, onRename, onDelete }: AlvyActivityHeaderProps) => {
   const t = useTranslations("alvyActivity")
   const menuId = useId()
   const [editing, setEditing] = useState(false)
@@ -42,7 +38,9 @@ export const AlvyActivityHeader = ({ title, onRename, onDelete, onTogglePanel, p
   }
 
   return (
-    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#1f1f23] pr-3 pl-6">
+    // The line under it stops short of the panels on either side, clear of their edge toggles (16px in);
+    // the title and the menu button line up with its ends.
+    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-3 px-6 after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-[#1f1f23]">
       {editing
         ? (
           <div className="min-w-0 flex-1">
@@ -78,18 +76,6 @@ export const AlvyActivityHeader = ({ title, onRename, onDelete, onTogglePanel, p
             { id: "delete", label: t("delete"), icon: Trash2, danger: true, onSelect: () => setConfirmingDelete(true) },
           ]}
         />
-        {onTogglePanel && (
-          <Button
-            variant="ghost"
-            size="sm"
-            square
-            icon={PanelRight}
-            aria-label={panelOpen ? t("closePanel") : t("openPanel")}
-            aria-expanded={panelOpen}
-            onClick={onTogglePanel}
-            className={ICON_BUTTON}
-          />
-        )}
       </div>
 
       <ConfirmModal

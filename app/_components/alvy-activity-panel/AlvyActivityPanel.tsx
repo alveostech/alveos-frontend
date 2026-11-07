@@ -2,19 +2,20 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
-import { AudioLines, Check, CircleAlert, PanelRightOpen, Paperclip, X } from "lucide-react"
+import { ArrowUpRight, Check, ChevronsLeft, ChevronsRight, CircleDot, Paperclip, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AssistantFileCard } from "@/app/_components/assistant-chat/AssistantFiles"
 import { Button } from "@/app/_components/button/Button"
 import { FilterTabs, type FilterTabItem } from "@/app/_components/filter-tabs/FilterTabs"
 import { Tooltip } from "@/app/_components/tooltip/Tooltip"
 import { assistantFileKind, isAssistantRecording } from "@/app/_lib/assistant/file-kind"
-import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD, ALVY_RAIL_ENTRY, ALVY_RAIL_LARGE } from "@/app/_lib/assistant/panel-card"
+import { ALVY_PANEL_BUTTON, ALVY_PANEL_CARD, ALVY_RAIL_ENTRY } from "@/app/_lib/assistant/panel-card"
+import { EDGE_TOGGLE_START } from "@/app/_lib/entry-colors"
 import { formatTimestamp } from "@/app/_lib/issues/timestamp"
 import type { AssistantActivity, AssistantTicket } from "@/app/_lib/assistant/assistant-exchange"
-import { AlvyTranscript } from "./AlvyTranscript"
+import { AlvyRecordingCard } from "./AlvyTranscript"
 
-type PanelTab = "transcript" | "tickets" | "files"
+type PanelTab = "tickets" | "files"
 
 const RAIL_BUTTON = `text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`
 
@@ -147,20 +148,19 @@ type AlvyActivityPanelProps = {
 }
 
 /**
- * Beside the conversation of an activity with files: the transcript of its recordings, its tickets and
- * its files. The tabs stay mounted, so that a recording keeps playing behind the others. Closed, it's a
- * thin rail with a shortcut to each tab, and whatever was playing stops. Dark-only.
+ * Beside the conversation of an activity with files: its tickets and its files, a recording with its
+ * player and transcript. The files stay mounted, so that a recording keeps playing behind the tickets.
+ * Closed, it's a thin rail with a shortcut to each tab, and whatever was playing stops. Dark-only.
  */
 export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, onDismissTicket }: AlvyActivityPanelProps) => {
   const t = useTranslations("alvyActivity")
   const panelId = useId()
   const files = activity.exchanges.flatMap((exchange) => exchange.files ?? [])
   const recordings = files.filter((file) => isAssistantRecording(file.name))
-  const hasRecordings = recordings.length > 0
-  const [chosenTab, setChosenTab] = useState<PanelTab>(hasRecordings ? "transcript" : "files")
+  const others = files.filter((file) => !isAssistantRecording(file.name))
+  // The panel only shows with files or tickets: its files first, if any.
+  const [tab, setChosenTab] = useState<PanelTab>(files.length > 0 ? "files" : "tickets")
   const [focusedTicket, setFocusedTicket] = useState<string | null>(null)
-  // A recording can arrive with a follow-up question.
-  const tab = chosenTab === "transcript" && !hasRecordings ? "files" : chosenTab
 
   const showTicket = (key: string) => {
     setFocusedTicket(key)
@@ -168,8 +168,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
   }
 
   const tabs: FilterTabItem<PanelTab>[] = [
-    ...(hasRecordings ? [{ value: "transcript" as const, label: t("tabs.transcript"), icon: AudioLines }] : []),
-    { value: "tickets", label: t("tabs.tickets"), icon: CircleAlert, count: activity.tickets.length },
+    { value: "tickets", label: t("tabs.tickets"), icon: CircleDot, count: activity.tickets.length },
     { value: "files", label: t("tabs.files"), icon: Paperclip, count: files.length },
   ]
 
@@ -192,12 +191,13 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
     )
 
     return (
-      // The same short card as the history's, on the same rows: the toggle beside its toggle, the first
+      // The history's card mirrored, on the same rows: the toggle on the edge level with its toggle, the first
       // tab beside its new button, the others beside its search and history.
-      <aside aria-label={t("label")} className={`relative z-20 ml-2 flex w-[52px] shrink-0 flex-col items-center gap-3 self-start py-4 ${ALVY_PANEL_CARD}`}>
-        <Tooltip label={t("openPanel")} side="left">
-          <Button variant="ghost" size="sm" square icon={PanelRightOpen} aria-label={t("openPanel")} aria-expanded={false} onClick={onToggle} className={`${RAIL_BUTTON} ${ALVY_RAIL_LARGE}`} />
-        </Tooltip>
+      <aside aria-label={t("label")} className={`relative z-20 ml-2 flex w-[52px] shrink-0 flex-col items-center gap-3 self-start py-4 lg:self-stretch ${ALVY_PANEL_CARD}`}>
+        <button type="button" onClick={onToggle} aria-label={t("openPanel")} title={t("openPanel")} aria-expanded={false} className={EDGE_TOGGLE_START}>
+          <ChevronsLeft aria-hidden className="size-4" />
+        </button>
+        <div aria-hidden className="size-10 shrink-0" />
         <div className="flex h-10 items-center">{railTab(tabs[0])}</div>
         <div className="flex flex-col items-center gap-0.5">{tabs.slice(1).map(railTab)}</div>
       </aside>
@@ -209,9 +209,17 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
       aria-label={t("label")}
       className={`relative ml-2 flex w-[380px] max-w-full shrink-0 flex-col max-xl:absolute max-xl:inset-y-0 max-xl:right-0 max-xl:z-20 ${ALVY_PANEL_CARD}`}
     >
-      <div className="flex shrink-0 items-end justify-between gap-1 border-b border-[#1f1f23] px-2">
-        <FilterTabs variant="browser" fill items={tabs} value={tab} onChange={setChosenTab} label={t("label")} controls={panelId} className="min-w-0 flex-1" />
-        {/* The header's toggle is underneath when the panel covers the page. */}
+      {/* Beside the page only: covering it, the X below closes it. */}
+      <button type="button" onClick={onToggle} aria-label={t("closePanel")} title={t("closePanel")} aria-expanded className={`${EDGE_TOGGLE_START} max-xl:hidden`}>
+        <ChevronsRight aria-hidden className="size-4" />
+      </button>
+      {/* The line under the tabs stops 24px short of the card's sides, as the conversation header's does. */}
+      <div className="relative flex shrink-0 items-end justify-center px-2 pb-px after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-[#1f1f23]">
+        {/* The tabs' line is level with the conversation header's (h-14): 8px of card margin, 1px of border,
+            7px here and 40px of tabs. The `!`: the browser variant sets its own top margin. Centred, and no
+            wider than two tabs need. Above the line, so the selected tab still opens onto the content. */}
+        <FilterTabs variant="browser" fill items={tabs} value={tab} onChange={setChosenTab} label={t("label")} controls={panelId} className="z-10 mt-[7px]! w-full max-w-60 min-w-0" />
+        {/* Only while the panel covers the page: beside it, the edge toggle closes it. */}
         <Button
           variant="ghost"
           size="sm"
@@ -219,17 +227,12 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
           icon={X}
           aria-label={t("closePanel")}
           onClick={onToggle}
-          className={`mb-1 shrink-0 text-[#a1a1aa]! xl:hidden ${ALVY_PANEL_BUTTON}`}
+          className={`absolute right-2 bottom-1 text-[#a1a1aa]! xl:hidden ${ALVY_PANEL_BUTTON}`}
         />
       </div>
 
-      <div id={panelId} role="tabpanel" className="flex min-h-0 flex-1 flex-col">
-        {hasRecordings && (
-          <div hidden={tab !== "transcript"} className="min-h-0 flex-1 flex-col [&:not([hidden])]:flex">
-            <AlvyTranscript recordings={recordings} transcripts={activity.transcripts} onShowTicket={showTicket} />
-          </div>
-        )}
-
+      {/* The lists end short of the card's rounded bottom: their scroll line stops there too. */}
+      <div id={panelId} role="tabpanel" className="flex min-h-0 flex-1 flex-col pb-4">
         {tab === "tickets" && (
           activity.tickets.length > 0
             ? (
@@ -248,15 +251,39 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
             : <p className="p-4 text-[13px] text-[#a1a1aa]">{t("noTickets")}</p>
         )}
 
-        {tab === "files" && (
-          <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4">
-            {files.map((file, index) => (
-              <li key={`${file.name}-${index}`}>
-                <AssistantFileCard file={file} />
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* Kept mounted behind the tickets, so that a recording keeps playing. Recordings first, the first one open. */}
+        <ul hidden={tab !== "files"} className="min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4 [&:not([hidden])]:flex">
+          {recordings.map((file, index) => (
+            <li key={`${file.name}-${index}`}>
+              <AlvyRecordingCard
+                file={file}
+                transcript={activity.transcripts.find((transcript) => transcript.fileName === file.name)}
+                tickets={activity.tickets}
+                defaultOpen={index === 0}
+                onShowTicket={showTicket}
+              />
+            </li>
+          ))}
+          {others.map((file, index) => (
+            <li key={`${file.name}-${index}`}>
+              {file.url
+                ? (
+                  // The source itself, in a new tab.
+                  <a
+                    href={file.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("openFile", { name: file.name })}
+                    className={`group relative block rounded-xl ${FOCUS_RING}`}
+                  >
+                    <AssistantFileCard file={file} className="pr-10 transition-colors duration-150 group-hover:border-[#3f3f46]" />
+                    <ArrowUpRight aria-hidden className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-[#71717a] transition-colors duration-150 group-hover:text-white" />
+                  </a>
+                )
+                : <AssistantFileCard file={file} />}
+            </li>
+          ))}
+        </ul>
       </div>
     </aside>
   )

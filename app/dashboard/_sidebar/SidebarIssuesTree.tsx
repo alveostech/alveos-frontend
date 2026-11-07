@@ -81,8 +81,10 @@ const TreeRow = ({
 }) => {
   const curveColor = path === "current" ? ROW_CURVE_COLOR.lit : ROW_CURVE_COLOR.unlit
   // On the current row the unlit line starts where the curve bends, or it would paint over the curve's lit top.
+  // Before it, the lit line starts where the curve does, 2px above the row: it covers the unlit curve's top,
+  // which would show as a grey dot on the path (above the first row, or in the gap between two).
   const lineColor = path === "before"
-    ? `${ROW_LINE_COLOR.lit} after:top-0`
+    ? `${ROW_LINE_COLOR.lit} after:-top-0.5`
     : `${ROW_LINE_COLOR.unlit} ${path === "current" ? "after:top-4" : "after:top-0"}`
   return (
     <li onContextMenu={onContextMenu} className={`relative ${ROW_CURVE} ${curveColor} ${line ? `${ROW_LINE} ${lineColor}` : ""} ${className}`}>

@@ -12,7 +12,7 @@
     "askAlvy": "Ask Alvy",
     "yourDepartments": "Departamentele tale",
     "nav": {
-      "issues": "Probleme",
+      "issues": "Tichete",
       "knowledgeBase": "Bază de cunoștințe",
       "insights": "Analize",
       "plugins": "Pluginuri",
@@ -1425,7 +1425,6 @@
     "deleteTitle": "Ștergi această activitate?",
     "deleteBody": "„{title}” va fi eliminată din activitățile tale.",
     "tabs": {
-      "transcript": "Transcriere",
       "tickets": "Tichete",
       "files": "Fișiere"
     },
@@ -1435,7 +1434,6 @@
     "jumpTo": "Mergi la {time}",
     "copy": "Copiază transcrierea",
     "copied": "Copiată",
-    "chooseRecording": "Înregistrare",
     "showTicket": "Arată tichetul {key}",
     "transcriptUnavailable": "Transcrierea nu este încă disponibilă.",
     "playbackFailed": "Acest browser nu poate reda fișierul.",
@@ -1451,7 +1449,12 @@
     "newTicket": "Nou",
     "confirm": "Confirmă",
     "dismiss": "Renunță",
-    "requestFailed": "Nu a mers: încearcă din nou."
+    "requestFailed": "Nu a mers: încearcă din nou.",
+    "openTranscript": "Deschide transcrierea completă",
+    "expandRecording": "Arată {name}",
+    "collapseRecording": "Ascunde {name}",
+    "ticketCount": "{count, plural, one {# tichet} few {# tichete} other {# de tichete}} din această înregistrare",
+    "openFile": "Deschide {name}"
   },
   "alvyComposer": {
     "permissions": "Alvy acționează cu permisiunile tale",
