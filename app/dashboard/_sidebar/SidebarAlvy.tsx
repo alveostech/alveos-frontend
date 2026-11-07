@@ -4,21 +4,15 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { AlvyIcon } from "@/app/_components/alvy-icon/AlvyIcon"
-import { SIDEBAR_CURRENT } from "./sidebar-classes"
+import { sidebarEntryColors } from "./sidebar-classes"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
 
 export const ALVY_HREF = "/dashboard/alvy"
 
 const BASE_CLASSES =
-  "flex shrink-0 items-center rounded-[13px] border [transition:border-color_150ms_ease-out,box-shadow_150ms_ease-out,transform_120ms_ease-out] hover:bg-[linear-gradient(180deg,#313136,#18181b)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-accent motion-safe:active:scale-[0.98]"
+  "flex shrink-0 items-center rounded-[13px] text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-accent"
 
-// Only Ask Alvy lights up on hover, not the other entries.
-const CURRENT_PAGE_HOVER_GLOW = "hover:shadow-[0_0_0_3px_rgb(245_211_59/0.10),0_0_26px_rgb(245_211_59/0.26)]"
-
-// On every other page only the yellow symbol shows, until hovered.
-const OTHER_PAGE_CLASSES = "border-transparent hover:border-white/12 hover:shadow-[0_0_26px_rgb(245_211_59/0.26)]"
-
-/** The sidebar's button for Alvy's page. */
+/** The sidebar's button for Alvy's page: coloured like the other entries, only its symbol yellow. */
 export const SidebarAlvy = ({ collapsed }: { collapsed: boolean }) => {
   const t = useTranslations("sidebar")
   const active = usePathname() === ALVY_HREF
@@ -29,12 +23,12 @@ export const SidebarAlvy = ({ collapsed }: { collapsed: boolean }) => {
       href={ALVY_HREF}
       aria-label={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
-      className={`${BASE_CLASSES} ${active ? `${SIDEBAR_CURRENT} ${CURRENT_PAGE_HOVER_GLOW}` : OTHER_PAGE_CLASSES} ${
+      className={`${BASE_CLASSES} ${sidebarEntryColors(active)} ${
         collapsed ? "size-10 justify-center" : "h-10 w-full gap-2 px-2.5"
       }`}
     >
       <AlvyIcon className="size-5 shrink-0 text-sidebar-accent" />
-      {!collapsed && <span className="truncate text-sm font-semibold text-sidebar-user-name">{label}</span>}
+      {!collapsed && <span className="truncate">{label}</span>}
     </Link>
   )
 

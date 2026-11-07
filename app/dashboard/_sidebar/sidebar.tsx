@@ -3,24 +3,23 @@
 import { useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Folders, Users, type LucideIcon } from "lucide-react"
+import { ChevronsLeft, ChevronsRight, Folders, Users, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
 import { SIDEBAR_CARD, SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
-import { ALVY_HREF, SidebarAlvy } from "./SidebarAlvy"
+import { SidebarAlvy } from "./SidebarAlvy"
 import { SidebarHoverLabel } from "./SidebarHoverLabel"
 import { SidebarIssuesFlyout, SidebarIssuesTree } from "./SidebarIssuesTree"
 import { SidebarNotifications } from "./SidebarNotifications"
-import { SidebarToggleIcon } from "./SidebarToggleIcon"
 import { ALL_ISSUES_HREF, usePinnedSidebarItems } from "./use-pinned-sidebar-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
 import { useSidebarIssuesOpen } from "./use-sidebar-issues-open"
 import { useMyDepartments, useReachableDepartments } from "@/app/_hooks/use-my-departments"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Logo, LogoMark } from "@/app/_components/logo/Logo"
+import { Logo } from "@/app/_components/logo/Logo"
 import { UserMenu } from "@/app/_components/user-menu/UserMenu"
 
 // Shown until the session resolves, or when it carries no user data.
@@ -37,7 +36,6 @@ const SidebarLink = ({
   collapsed,
   exact = false,
   tooltip = true,
-  glow = false,
 }: {
   href: string
   label: string
@@ -48,8 +46,6 @@ const SidebarLink = ({
   exact?: boolean
   /** Off where something else shows its name on hover. */
   tooltip?: boolean
-  /** The experimental look: invisible at rest, lit from below by a soft yellow light (see .sidebar-glow-entry). */
-  glow?: boolean
 }) => {
   const active = pathname === href || (!exact && pathname.startsWith(`${href}/`))
 
@@ -60,7 +56,7 @@ const SidebarLink = ({
       aria-current={active ? "page" : undefined}
       className={`relative flex shrink-0 items-center rounded-xl text-sm ${SIDEBAR_FOCUS_RING} ${
         collapsed ? "size-9 justify-center" : "h-9 gap-2 px-2.5"
-      } ${glow ? "sidebar-glow-entry border border-transparent" : sidebarEntryColors(active)}`}
+      } ${sidebarEntryColors(active)}`}
     >
       <Icon aria-hidden className="size-5 shrink-0" strokeWidth={1.8} />
       {!collapsed && <span className="truncate">{label}</span>}
@@ -100,10 +96,8 @@ export const Sidebar = () => {
   const { open: issuesOpen, toggleOpen: toggleIssuesOpen } = useSidebarIssuesOpen()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
-  // Alvy's page starts with the sidebar closed, whatever the preference, and only opens on request.
-  const [openedOnAlvy, setOpenedOnAlvy] = useState(false)
-  const onAlvy = pathname === ALVY_HREF
-  const collapsed = onAlvy ? !openedOnAlvy : preferredCollapsed
+  // Only the toggle opens or closes the sidebar: no page or link does.
+  const collapsed = preferredCollapsed
   const router = useRouter()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const [loggingOut, setLoggingOut] = useState(false)
@@ -143,17 +137,9 @@ export const Sidebar = () => {
     router.refresh()
   }
 
-  // Opening and closing swap one toggle for the other: keyboard users stay on it.
+  // Keyboard users stay on the toggle.
   const handleToggle = () => {
-    if (!onAlvy) {
-      toggleCollapsed()
-    } else {
-      // Opening has to clear a closed preference too: its pre-hydration rule would keep the sidebar narrow.
-      if (collapsed && preferredCollapsed) {
-        toggleCollapsed()
-      }
-      setOpenedOnAlvy(collapsed)
-    }
+    toggleCollapsed()
     requestAnimationFrame(() => toggleRef.current?.focus())
   }
 
@@ -167,7 +153,6 @@ export const Sidebar = () => {
       collapsed={collapsed}
       exact={item.href === "/dashboard"}
       tooltip={tooltip}
-      glow={item.labelKey === "knowledgeBase"}
     />
   )
 
@@ -184,36 +169,27 @@ export const Sidebar = () => {
       {/* Sideways, 15px of padding plus the card's border: everything sits 16px from its edge, and the icons
           don't move between open and closed, each centred 37px from the edge. */}
       <aside className={`${SIDEBAR_CARD} py-4`}>
+        {/* Round, astride the card's right edge, level with the logo: the same button open and closed,
+            so it keeps focus across the toggle. */}
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={handleToggle}
+          aria-label={collapsed ? t("openSidebar") : t("closeSidebar")}
+          title={collapsed ? t("openSidebar") : t("closeSidebar")}
+          className="absolute top-5 -right-4 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border border-sidebar-card-border bg-sidebar-card text-sidebar-text transition-colors duration-150 hover:bg-sidebar-active hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-user-name"
+        >
+          {collapsed ? <ChevronsRight aria-hidden className="size-4" /> : <ChevronsLeft aria-hidden className="size-4" />}
+        </button>
+
         {collapsed ? (
-          <div className="flex shrink-0 justify-center px-[15px]">
-            {/* Closed, the logo is what opens it: hovering or focusing it shows so. */}
-            <SidebarHoverLabel label={t("openSidebar")}>
-              <button
-                ref={toggleRef}
-                type="button"
-                onClick={handleToggle}
-                aria-label={t("openSidebar")}
-                className={`group/logo flex size-10 cursor-pointer items-center justify-center rounded-xl ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
-              >
-                <LogoMark className="size-7 group-hover/logo:hidden group-focus-visible/logo:hidden" />
-                <SidebarToggleIcon className="hidden size-5 group-hover/logo:block group-focus-visible/logo:block" />
-              </button>
-            </SidebarHoverLabel>
+          <div className="flex h-10 shrink-0 items-center justify-center px-[15px]">
+            <Logo collapsed href="/dashboard" className="size-10 justify-center" />
           </div>
         ) : (
-          // Clipped: while the sidebar widens, the logo and the button don't spill over the page.
-          <div className="flex h-10 shrink-0 items-center justify-between gap-2 overflow-hidden pr-[15px] pl-[22px]">
+          // Clipped: while the sidebar widens, the logo doesn't spill over the page.
+          <div className="flex h-10 shrink-0 items-center overflow-hidden pr-[15px] pl-[22px]">
             <Logo href="/dashboard" />
-            <button
-              ref={toggleRef}
-              type="button"
-              onClick={handleToggle}
-              aria-label={t("closeSidebar")}
-              title={t("closeSidebar")}
-              className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl ${sidebarEntryColors(false)} ${SIDEBAR_FOCUS_RING}`}
-            >
-              <SidebarToggleIcon className="size-4" />
-            </button>
           </div>
         )}
 

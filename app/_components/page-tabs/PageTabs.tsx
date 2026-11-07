@@ -120,32 +120,69 @@ export const PageTabs = ({ items, label, trailing, variant = "underline", classN
 }
 
 /**
- * The browser variant: tabs like a browser's. The active one covers the header's bottom border
- * with the page's background, so it opens onto the content below.
+ * The browser variant: tabs like a browser's, touching. The active one is a raised card with the
+ * sidebar's gradient, drawn by one highlight that slides to the next tab, since the layout (and this
+ * nav) stays mounted while its tabs change. Instant under reduced motion.
  */
 const BrowserTabs = ({ items, label, className }: Pick<PageTabsProps, "items" | "label" | "className">) => {
   const pathname = usePathname()
   const format = useFormatter()
+  const tabs = useRef<(HTMLDivElement | null)[]>([])
+  const [highlight, setHighlight] = useState<Highlight | null>(null)
+  // Off for the first placement, so the highlight appears in place instead of sliding in from the left.
+  const [animated, setAnimated] = useState(false)
+  const activeIndex = items.findIndex(
+    (item) => item.active ?? (pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`))),
+  )
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const tab = tabs.current[activeIndex]
+      setHighlight(tab ? { left: tab.offsetLeft, width: tab.offsetWidth } : null)
+    }
+    place()
+    window.addEventListener("resize", place)
+    return () => window.removeEventListener("resize", place)
+  }, [activeIndex, items])
+
+  useEffect(() => {
+    if (highlight && !animated) {
+      const frame = requestAnimationFrame(() => setAnimated(true))
+      return () => cancelAnimationFrame(frame)
+    }
+  }, [highlight, animated])
 
   return (
-    <nav aria-label={label} className={`mt-4 -mb-px flex gap-1 overflow-x-auto ${className ?? ""}`}>
-      {items.map((item) => {
-        const active = item.active ?? (pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`)))
+    <nav aria-label={label} className={`relative mt-4 -mb-px flex overflow-x-auto ${className ?? ""}`}>
+      {highlight && (
+        <span
+          aria-hidden
+          style={{ transform: `translateX(${highlight.left}px)`, width: highlight.width }}
+          className={`absolute inset-y-0 left-0 rounded-t-xl border-x border-t-2 border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/12 dark:border-t-white dark:bg-[linear-gradient(180deg,#313136,#18181b)] ${
+            animated
+              ? "transition-[transform,width] duration-[250ms] ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none"
+              : ""
+          }`}
+        />
+      )}
+      {items.map((item, index) => {
+        const active = index === activeIndex
         const Icon = item.icon
         return (
           // `group` reveals the action on hover or focus, e.g. an unpinned PinButton.
           <div
             key={item.href}
-            className={`group flex h-10 shrink-0 items-center rounded-t-xl border-x border-t-2 transition-colors duration-150 ${item.action ? "pr-2" : ""} ${
-              active
-                ? "border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/[.145] dark:border-t-white dark:bg-black"
-                : "border-transparent hover:bg-black/5 dark:hover:bg-white/5"
+            ref={(element) => {
+              tabs.current[index] = element
+            }}
+            className={`group relative flex h-10 shrink-0 items-center rounded-t-xl border-x border-t-2 border-transparent transition-colors duration-150 ${item.action ? "pr-2" : ""} ${
+              active ? "" : "hover:bg-black/5 dark:hover:bg-white/5"
             }`}
           >
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex h-full items-center gap-2 rounded-t-xl pl-3.5 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${item.action ? "pr-1.5" : "pr-3.5"} ${
+              className={`flex h-full items-center gap-2 rounded-t-xl pl-3.5 text-sm whitespace-nowrap transition-colors duration-[250ms] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-zinc-50 ${item.action ? "pr-1.5" : "pr-3.5"} ${
                 active
                   ? "font-medium text-black dark:text-zinc-50"
                   : "text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
