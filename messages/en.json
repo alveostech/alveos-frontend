@@ -3114,5 +3114,17 @@
     "ready": "The transcript of <strong>{name}</strong> is ready.",
     "analyze": "Analyze",
     "dismiss": "Dismiss"
+  },
+  "alvyMentions": {
+    "label": "What to mention",
+    "search": "Search tickets, departments, projects and knowledge…",
+    "searching": "Searching…",
+    "empty": "Nothing to mention matches.",
+    "kinds": {
+      "issue": "Tickets",
+      "department": "Departments",
+      "project": "Projects",
+      "knowledge": "Knowledge"
+    }
   }
 }

@@ -3114,5 +3114,17 @@
     "ready": "Transcrierea pentru <strong>{name}</strong> este gata.",
     "analyze": "Analizează",
     "dismiss": "Închide"
+  },
+  "alvyMentions": {
+    "label": "Ce să menționezi",
+    "search": "Caută tichete, departamente, proiecte și cunoștințe…",
+    "searching": "Se caută…",
+    "empty": "Nimic de menționat nu se potrivește.",
+    "kinds": {
+      "issue": "Tichete",
+      "department": "Departamente",
+      "project": "Proiecte",
+      "knowledge": "Cunoștințe"
+    }
   }
 }

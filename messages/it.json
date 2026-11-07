@@ -3114,5 +3114,17 @@
     "ready": "La trascrizione di <strong>{name}</strong> è pronta.",
     "analyze": "Analizza",
     "dismiss": "Chiudi"
+  },
+  "alvyMentions": {
+    "label": "Cosa menzionare",
+    "search": "Cerca ticket, reparti, progetti e knowledge…",
+    "searching": "Ricerca in corso…",
+    "empty": "Nessun risultato da menzionare.",
+    "kinds": {
+      "issue": "Ticket",
+      "department": "Reparti",
+      "project": "Progetti",
+      "knowledge": "Knowledge"
+    }
   }
 }

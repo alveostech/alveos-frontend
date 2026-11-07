@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import { AlignLeft, Repeat, Zap, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AlvyComposer } from "@/app/_components/alvy-composer/AlvyComposer"
+import { useAlvyDepartment } from "@/app/_components/alvy-composer/use-alvy-department"
 import { useAlvyFiles } from "@/app/_components/alvy-composer/use-alvy-files"
 import { AlvyActivityHeader } from "@/app/_components/alvy-activity-panel/AlvyActivityHeader"
 import { AlvyActivityPanel } from "@/app/_components/alvy-activity-panel/AlvyActivityPanel"
@@ -18,7 +19,6 @@ import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-st
 import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { useAssistantConversation } from "@/app/_providers/assistant-provider"
 import { useSession } from "@/app/_providers/session-provider"
-import { ALVY_CITATIONS, ALVY_DEPARTMENTS } from "./mockData"
 import { useConversationQueryState } from "./use-conversation-query-state"
 
 // Full on the right at mid height, fading to the left and to the top.
@@ -39,6 +39,7 @@ export const AlvyScreen = () => {
     transcribed, dismissTranscribed, nameSpeakers, stoppable, stop,
   } = useAssistantConversation()
   const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
+  const { departments, department, select: selectDepartment } = useAlvyDepartment()
   const conversationUrl = useConversationQueryState({ ready: activities !== null, activeId, open })
   const { openIssue } = useIssueDrawerQueryState()
   // `lg` and `xl`: the `max-*` classes of the panels.
@@ -54,13 +55,13 @@ export const AlvyScreen = () => {
   // the composer only sends once every file is uploaded (recordings are transcribed after); failed ones stay behind
   const handleAsk = (question: string) => {
     clear()
-    void ask(question, ready)
+    void ask(question, ready, department?.id)
   }
 
   // the recording is already in the conversation: the question only asks Alvy to read it, leaving the composer as it is
   const handleAnalyze = (recording: { fileId: number, fileName: string }) => {
     dismissTranscribed(recording.fileId)
-    void ask(t("analyzeRecording", { name: recording.fileName }))
+    void ask(t("analyzeRecording", { name: recording.fileName }), [], department?.id)
   }
 
   const handleNew = () => {
@@ -85,8 +86,9 @@ export const AlvyScreen = () => {
       onAddFiles={(added) => void add(added)}
       onRemoveFile={remove}
       onStop={stoppable ? () => void stop() : undefined}
-      departments={ALVY_DEPARTMENTS}
-      citations={ALVY_CITATIONS}
+      departments={departments}
+      department={department}
+      onDepartmentChange={selectDepartment}
       autoFocus={autoFocus}
     />
   )

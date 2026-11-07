@@ -3114,5 +3114,17 @@
     "ready": "Das Transkript von <strong>{name}</strong> ist fertig.",
     "analyze": "Analysieren",
     "dismiss": "Schließen"
+  },
+  "alvyMentions": {
+    "label": "Was erwähnen",
+    "search": "Tickets, Abteilungen, Projekte und Wissen durchsuchen…",
+    "searching": "Wird gesucht…",
+    "empty": "Nichts zum Erwähnen gefunden.",
+    "kinds": {
+      "issue": "Tickets",
+      "department": "Abteilungen",
+      "project": "Projekte",
+      "knowledge": "Wissen"
+    }
   }
 }

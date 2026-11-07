@@ -194,7 +194,8 @@ export const useAssistant = () => {
     transcriptStatuses.current = new Map()
   }
 
-  const ask = async(question: string, files: AssistantFile[] = []) => {
+  /** Asks Alvy, in `departmentId` (one of the person's: the default for the tickets it proposes) when given. */
+  const ask = async(question: string, files: AssistantFile[] = [], departmentId?: number) => {
     if (activeOrganizationId === null) {
       return
     }
@@ -228,6 +229,7 @@ export const useAssistant = () => {
         handler: { targetOrganizationId: activeOrganizationId },
         question,
         fileIds: files.map((file) => file.id),
+        departmentId,
         ...conversationId === null ? { save: true } : { conversationId },
       },
       {
