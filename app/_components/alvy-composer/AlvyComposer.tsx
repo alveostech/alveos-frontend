@@ -273,7 +273,8 @@ export const AlvyComposer = ({
         {failed > 0 && <p role="alert" className="mt-1 text-[12.5px] text-red-300">{t("uploadFailed", { count: failed })}</p>}
         {rejected > 0 && <p role="alert" className="mt-1 text-[12.5px] text-red-300">{t("rejected", { count: rejected })}</p>}
 
-        <div className="mt-2 flex items-center gap-2">
+        {/* Wraps in a narrow box (Alvy's side panel), the dictation and send buttons staying on the right. */}
+        <div className="mt-2 flex flex-wrap items-center gap-2">
           <input
             ref={fileInputRef}
             type="file"

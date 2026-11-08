@@ -10,6 +10,7 @@ import { useAlvyFiles } from "@/app/_components/alvy-composer/use-alvy-files"
 import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
 import { AssistantConversation } from "@/app/_components/assistant-chat/AssistantConversation"
 import { Button } from "@/app/_components/button/Button"
+import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { useAssistantConversation } from "@/app/_providers/assistant-provider"
 import { ALVY_HREF } from "@/app/dashboard/_sidebar/alvyHref"
 import type { AlvyFocus } from "./alvy-focus"
@@ -35,7 +36,10 @@ const PAGE_SUGGESTIONS: Record<AlvyPage | "other", SuggestionKey[]> = {
   other: ["otherAttention", "otherWeek"],
 }
 
-const ICON_BUTTON = "border-transparent! text-[#8b8b94]! hover:bg-[#18181b]! hover:text-[#f4f4f5]!"
+// The home's old assistant card: strongest in the bottom-right corner, gone halfway up, so the text above stays clean.
+const HONEYCOMB_MASK = "linear-gradient(335deg, #000 0%, #000 22%, transparent 52%)"
+
+const ICON_BUTTON ="border-transparent! text-[#8b8b94]! hover:bg-[#18181b]! hover:text-[#f4f4f5]!"
 
 type AlvySidePanelProps = {
   open: boolean
@@ -99,11 +103,13 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       ref={panelRef}
       aria-label={t("panelLabel")}
       inert={!open}
-      className={`fixed top-2 right-2 bottom-2 z-40 w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-[22px] border border-sidebar-card-border bg-sidebar-card text-[#f4f4f5] shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,translate,display] transition-discrete duration-200 ease-out motion-reduce:transition-none sm:w-[460px] ${
-        open ? "flex translate-x-0 opacity-100 starting:translate-x-4 starting:opacity-0" : "hidden translate-x-4 opacity-0"
+      className={`fixed right-2 bottom-2 isolate z-40 h-[min(600px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-[22px] border border-white/12 bg-linear-to-b from-[#121212] to-[#161616] text-[#f4f4f5] shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,translate,display] transition-discrete duration-200 ease-out motion-reduce:transition-none sm:right-6 sm:bottom-6 sm:h-[min(600px,calc(100dvh-3rem))] sm:w-[360px] ${
+        open ? "flex translate-y-0 opacity-100 starting:translate-y-2 starting:opacity-0" : "hidden translate-y-2 opacity-0"
       }`}
     >
-      <header className="flex shrink-0 items-center gap-2 border-b border-sidebar-card-border py-3 pr-3 pl-2.5">
+      <HoneycombTexture stroke="rgba(227,180,0,.17)" mask={HONEYCOMB_MASK} />
+
+      <header className="flex shrink-0 items-center gap-2 border-b border-white/8 py-3 pr-3 pl-2.5">
         <AlvyOrb size={30} state={stoppable ? "thinking" : "still"} />
         <h2 className="text-sm font-semibold">{t("title")}</h2>
         {context && (
