@@ -104,8 +104,9 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       ref={panelRef}
       aria-label={t("panelLabel")}
       inert={!open}
-      className={`fixed right-2 bottom-2 isolate z-40 h-[min(600px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-[22px] border border-white/12 bg-linear-to-b from-[#121212] to-[#161616] text-[#f4f4f5] shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,translate,display] transition-discrete duration-200 ease-out motion-reduce:transition-none sm:right-6 sm:bottom-6 sm:h-[min(600px,calc(100dvh-3rem))] sm:w-[360px] ${
-        open ? "flex translate-y-0 opacity-100 starting:translate-y-2 starting:opacity-0" : "hidden translate-y-2 opacity-0"
+      // Grows out of the corner the pill sat in: scale + fade from the bottom right, a strong ease-out.
+      className={`fixed right-2 bottom-2 isolate z-40 h-[min(560px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] origin-bottom-right flex-col overflow-hidden rounded-[22px] border border-white/12 bg-linear-to-b from-[#121212] to-[#161616] text-[#f4f4f5] shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,scale,display] transition-discrete duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,display] sm:right-6 sm:bottom-6 sm:h-[min(560px,calc(100dvh-3rem))] sm:w-[392px] ${
+        open ? "flex scale-100 opacity-100 starting:scale-[0.96] starting:opacity-0" : "hidden scale-[0.96] opacity-0"
       }`}
     >
       <HoneycombTexture stroke="rgba(227,180,0,.17)" mask={HONEYCOMB_MASK} />
