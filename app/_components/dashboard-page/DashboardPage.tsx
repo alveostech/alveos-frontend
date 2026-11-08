@@ -81,10 +81,11 @@ export const DashboardPage = ({
 
       {/*
         A flex column, so content that asks for `flex-1` fills the page height. Filling the viewport, it stops
-        0.5rem short of the bottom: level with the sidebar card's bottom edge (its `m-2`).
+        0.5rem short of the bottom: level with the sidebar card's bottom edge (its `m-2`). Its side padding is the
+        header's (px-6), so the title and the content start on the same line.
       */}
       <main
-        className={`flex flex-1 flex-col ${headerDivider ? (compact ? "px-8 pt-7" : "px-8 pt-8") : "px-6 pt-3"} ${
+        className={`flex flex-1 flex-col px-6 ${headerDivider ? (compact ? "pt-7" : "pt-8") : "pt-3"} ${
           fillViewport ? "min-h-0 pb-2" : "pb-8"
         }`}
       >
