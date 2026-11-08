@@ -1516,6 +1516,7 @@
     "permissions": "Alvy handelt mit deinen Berechtigungen",
     "autoCreate": "Tickets selbst erstellen",
     "placeholder": "Frag etwas oder zieh Audio, Video, E-Mail hierher…",
+    "analyzeFiles": "{count, plural, one {Analysiere {name} und sag mir, was dabei herauskommt.} other {Analysiere diese # Dateien und sag mir, was dabei herauskommt.}}",
     "compactPlaceholder": "Frag Alvy…",
     "importFile": "Datei importieren",
     "cite": "Erwähnen",

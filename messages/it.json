@@ -1516,6 +1516,7 @@
     "permissions": "Alvy agisce con i tuoi permessi",
     "autoCreate": "Crea i ticket da solo",
     "placeholder": "Chiedi qualsiasi cosa o trascina qui audio, video, email…",
+    "analyzeFiles": "{count, plural, one {Analizza {name} e dimmi cosa emerge.} other {Analizza questi # file e dimmi cosa emerge.}}",
     "compactPlaceholder": "Chiedi ad Alvy…",
     "importFile": "Importa file",
     "cite": "Menziona",

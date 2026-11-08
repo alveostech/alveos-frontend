@@ -1516,6 +1516,7 @@
     "permissions": "Alvy acționează cu permisiunile tale",
     "autoCreate": "Creează tichetele singur",
     "placeholder": "Întreabă orice sau trage aici audio, video, e-mail…",
+    "analyzeFiles": "{count, plural, one {Analizează {name} și spune-mi ce reiese.} few {Analizează aceste # fișiere și spune-mi ce reiese.} other {Analizează aceste # de fișiere și spune-mi ce reiese.}}",
     "compactPlaceholder": "Întreabă-l pe Alvy…",
     "importFile": "Importă fișier",
     "cite": "Menționează",

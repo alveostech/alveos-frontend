@@ -91,7 +91,9 @@ export const AlvyComposer = ({
   const departmentMenuId = useId()
   const uploading = files.some((file) => file.status === "uploading")
   const failed = files.filter((file) => file.status === "failed").length
-  const canSend = question.trim().length > 0 && !uploading && !onStop
+  const readyFiles = files.filter((file) => file.status === "ready")
+  // A file alone can go, without a question: it's sent with one asking Alvy to analyze it.
+  const canSend = (question.trim().length > 0 || readyFiles.length > 0) && !uploading && !onStop
 
   // Grows with the text, up to the height in its classes.
   useLayoutEffect(() => {
@@ -104,7 +106,7 @@ export const AlvyComposer = ({
 
   const send = () => {
     if (canSend) {
-      onSend(question.trim())
+      onSend(question.trim() || t("analyzeFiles", { count: readyFiles.length, name: readyFiles[0]?.name ?? "" }))
       setQuestion("")
     }
   }
