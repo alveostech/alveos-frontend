@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { BookOpen, Copy, FilePen } from "lucide-react"
+import { BookOpen, Copy, FilePen, FolderKanban, Lock } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { IssueChecklist } from "@/app/_components/issue-detail/IssueChecklist"
@@ -16,6 +16,7 @@ import { RelatedKnowledge } from "@/app/_components/related-knowledge/RelatedKno
 import { SimilarIssueList } from "@/app/_components/similar-issues/SimilarIssueList"
 import { useSourceReviewDrawer } from "@/app/_components/issue-detail/use-source-review-drawer"
 import { Button } from "@/app/_components/button/Button"
+import { Menu } from "@/app/_components/menu/Menu"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SourceReviewDrawer } from "@/app/_components/source-review/SourceReviewDrawer"
 import { draftIssueReply } from "@/app/_lib/issues/issue-ai"
@@ -24,9 +25,10 @@ import type { IssueDetailData } from "@/app/_lib/issues/use-issue-detail"
 import { useIssueSources } from "@/app/_lib/issues/use-issue-sources"
 import { useLocalIssue } from "@/app/_lib/issues/use-local-issue"
 import { useSimilarIssues } from "@/app/_lib/issues/use-similar-issues"
-import { knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
+import { type ArticleDraftSpace, knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
 import { canWriteSpace, knowledgeArticleHref } from "@/app/_lib/knowledge/spaces"
 import { useIssueRelatedKnowledge } from "@/app/_lib/knowledge/use-issue-related-knowledge"
+import { useKnowledgeSpaces } from "@/app/_lib/knowledge/use-knowledge-spaces"
 import { useSession } from "@/app/_providers/session-provider"
 
 const CARD_CLASSES = "flex min-w-0 flex-col rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
@@ -49,17 +51,27 @@ export const IssueDetailView = ({ data, onManageAccess, onReload }: { data: Issu
   const router = useRouter()
   const { memberships, activeOrganizationId } = useSession()
   const membership = memberships.find((m) => m.organizationId === activeOrganizationId)
-  // the article goes to the department's space: offered to those who write it
-  const writesKnowledge = !data.readOnly && canWriteSpace({ departmentId: issue.department.id, name: issue.department.name }, membership)
+  // the article goes to the department's space or, for an issue in a project, the project's: offered
+  // in the ones the user writes (a project's space is listed when they read it, and written unless archived)
+  const { spaces } = useKnowledgeSpaces()
+  const departmentSpace = { departmentId: issue.department.id, projectId: null, name: issue.department.name }
+  const projectSpace = issue.project ? spaces.find((space) => space.projectId === issue.project?.id) : undefined
+  const draftTargets = data.readOnly
+    ? []
+    : [
+        ...(canWriteSpace(departmentSpace, membership) ? [{ space: "DEPARTMENT" as const, name: departmentSpace.name }] : []),
+        ...(projectSpace && canWriteSpace(projectSpace, membership) ? [{ space: "PROJECT" as const, name: projectSpace.name }] : []),
+      ]
+  const writesKnowledge = draftTargets.length > 0
   const [drafting, setDrafting] = useState(false)
   const [draftError, setDraftError] = useState(false)
 
   // opens the draft (or the article the issue already has) in the knowledge base, to finish and publish
-  const writeArticle = () => {
+  const writeArticle = (space: ArticleDraftSpace) => {
     setDrafting(true)
     setDraftError(false)
     void knowledgeApi
-      .draftArticleFromIssue(issue.id)
+      .draftArticleFromIssue(issue.id, space)
       .then((article) => router.push(knowledgeArticleHref(article)))
       .catch(() => {
         setDraftError(true)
@@ -132,10 +144,24 @@ export const IssueDetailView = ({ data, onManageAccess, onReload }: { data: Issu
             title={t("relatedKnowledge")}
             icon={<BookOpen className="size-4 text-zinc-400" aria-hidden="true" />}
             action={
-              writesKnowledge && (
-                <Button size="sm" variant="secondary" icon={FilePen} loading={drafting} onClick={writeArticle}>
-                  {t("writeArticle.action")}
-                </Button>
+              draftTargets.length > 1 ? (
+                <Menu
+                  id="issue-write-article-menu"
+                  align="end"
+                  items={draftTargets.map(({ space, name }) => ({
+                    id: space,
+                    label: t(space === "PROJECT" ? "writeArticle.inProject" : "writeArticle.inDepartment", { name }),
+                    icon: space === "PROJECT" ? FolderKanban : Lock,
+                    onSelect: () => writeArticle(space),
+                  }))}
+                  trigger={{ size: "sm", variant: "secondary", icon: FilePen, loading: drafting, children: t("writeArticle.action") }}
+                />
+              ) : (
+                draftTargets[0] && (
+                  <Button size="sm" variant="secondary" icon={FilePen} loading={drafting} onClick={() => writeArticle(draftTargets[0].space)}>
+                    {t("writeArticle.action")}
+                  </Button>
+                )
               )
             }
           >

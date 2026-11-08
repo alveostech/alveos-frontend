@@ -43,10 +43,10 @@ export const useKnowledgeItems = ({
   const pollingRef = useRef(false)
 
   const departmentId = space?.departmentId
-  const hasSpace = space !== undefined
+  const projectId = space?.projectId
 
   useEffect(() => {
-    if (!enabled || !hasSpace || departmentId === undefined) {
+    if (!enabled || departmentId === undefined || projectId === undefined) {
       return
     }
 
@@ -61,7 +61,7 @@ export const useKnowledgeItems = ({
           setError(false)
         }
         return client.knowledge.listKnowledgeItems({
-          handler: spaceHandler(organizationId, { departmentId }),
+          handler: spaceHandler(organizationId, { departmentId, projectId }),
           folderId,
           page,
           sorter,
@@ -92,7 +92,7 @@ export const useKnowledgeItems = ({
     return () => {
       cancelled = true
     }
-  }, [enabled, hasSpace, organizationId, departmentId, folderId, page, sorter, reloadKey])
+  }, [enabled, organizationId, departmentId, projectId, folderId, page, sorter, reloadKey])
 
   const indexing = items.some((item) => isIndexable(item) && item.indexStatus === "PENDING")
 

@@ -14,7 +14,6 @@ const ProjectSettingsLayout = ({ children }: { children: ReactNode }) => {
   const items: SettingsNavItem[] = [
     { label: t("general"), href: base },
     { label: t("access"), href: `${base}/access` },
-    { label: t("knowledge"), href: `${base}/knowledge` },
     { label: t("archive"), href: `${base}/archive` },
   ]
 

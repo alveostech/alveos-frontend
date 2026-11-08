@@ -277,9 +277,11 @@
   "knowledgeExplorer": {
     "treeLabel": "Wissen der Organisation",
     "departmentsHeading": "Abteilungen",
+    "projectsHeading": "Projekte",
     "visibility": {
       "organization": "Für alle in {name} sichtbar",
-      "department": "Nur für Mitglieder von {name} sichtbar"
+      "department": "Nur für Mitglieder von {name} sichtbar",
+      "project": "Nur für Mitglieder des Projekts {name} sichtbar"
     },
     "readOnly": "Nur lesen",
     "searchLabel": "Gesamtes Wissen durchsuchen",
@@ -413,6 +415,10 @@
       "submit": "Verschieben",
       "nameTaken": "Dort gibt es schon einen Ordner mit diesem Namen.",
       "saveError": "Verschieben fehlgeschlagen. Versuch es noch einmal."
+    },
+    "organizationLink": {
+      "title": "Wissen der Organisation",
+      "hint": "Mit allen Abteilungen geteilt"
     }
   },
   "plugins": {
@@ -1188,8 +1194,6 @@
         "description": "Wer in {department} arbeitet und mit welcher Rolle."
       }
     },
-    "organizationKnowledge": "Wissen der Organisation",
-    "organizationKnowledgeHint": "Mit allen Abteilungen geteilt",
     "publicPage": {
       "status": {
         "notPublished": "Nicht veröffentlicht",
@@ -2516,6 +2520,7 @@
       "overview": "Übersicht",
       "issues": "Tickets",
       "members": "Team",
+      "knowledge": "Wissen",
       "settings": "Einstellungen"
     },
     "adminBadge": "Admin",
@@ -2590,9 +2595,9 @@
       "memberAdded": "<b>{actor}</b> hat {member} ({department}) als Mitglied hinzugefügt"
     },
     "knowledge": {
-      "title": "Verknüpftes Wissen",
-      "empty": "Keine verknüpften Artikel.",
-      "hidden": "{count, plural, one {# weiterer verknüpfter Eintrag liegt} other {# weitere verknüpfte Einträge liegen}} in Bereichen, die du nicht liest."
+      "title": "Wissen",
+      "description": "Artikel, Dokumente und Links des Projekts, nur für sein Team sichtbar.",
+      "open": "Wissen des Projekts öffnen"
     },
     "issues": {
       "boardLabel": "Board von {project}",
@@ -2609,7 +2614,6 @@
         "label": "Projekteinstellungen",
         "general": "Allgemein",
         "access": "Mitglieder und Zugriff",
-        "knowledge": "Wissen",
         "archive": "Archiv"
       },
       "general": {
@@ -2681,27 +2685,6 @@
           }
         }
       },
-      "knowledge": {
-        "title": "Wissen",
-        "subtitle": "das Wissen, das das Team hier nutzt",
-        "linked": {
-          "title": "Verknüpftes Wissen",
-          "link": "Eintrag verknüpfen",
-          "empty": "Noch kein verknüpftes Wissen.",
-          "unlink": "{title} lösen",
-          "error": "Das verknüpfte Wissen konnte nicht aktualisiert werden. Versuch es noch einmal.",
-          "hidden": "{count, plural, one {# weiterer verknüpfter Eintrag liegt} other {# weitere verknüpfte Einträge liegen}} in Bereichen, die du nicht liest."
-        },
-        "suggestions": {
-          "title": "Alveos schlägt vor",
-          "period": "aus den letzten 30 Tagen",
-          "draft": "<strong>{topic}</strong> · {count, plural, one {# geschlossenes Ticket} other {# geschlossene Tickets}} auf dieselbe Weise gelöst, noch kein Artikel",
-          "link": "<strong>{topic}</strong> · Artikel existiert in {department}, nicht verknüpft",
-          "draftAction": "Artikel entwerfen",
-          "linkAction": "Verknüpfen",
-          "draftError": "Der Artikel konnte nicht geschrieben werden: Das können nur Admins der Abteilung des Tickets. Versuch es auf der Ticket-Seite."
-        }
-      },
       "archive": {
         "title": "Archiv",
         "subtitle": "archivieren, nie löschen",
@@ -2741,6 +2724,13 @@
       }
     },
     "saveError": "Deine Änderungen konnten nicht gespeichert werden. Versuch es noch einmal."
+  },
+  "projectKnowledgeSuggestions": {
+    "title": "Alveos schlägt vor",
+    "period": "aus den letzten 30 Tagen",
+    "draft": "<strong>{topic}</strong> · {count, plural, one {# geschlossenes Ticket} other {# geschlossene Tickets}} auf dieselbe Weise gelöst, noch kein Artikel",
+    "draftAction": "Artikel entwerfen",
+    "draftError": "Der Artikel konnte nicht geschrieben werden. Versuch es noch einmal."
   },
   "issueLayoutSwitch": {
     "label": "Layout",
@@ -2969,7 +2959,9 @@
     "writeArticle": {
       "action": "Artikel schreiben",
       "prompt": "Gelöst? Mach einen Artikel daraus, damit es nächstes Mal schneller geht.",
-      "error": "Der Artikel konnte nicht geschrieben werden. Versuch es noch einmal."
+      "error": "Der Artikel konnte nicht geschrieben werden. Versuch es noch einmal.",
+      "inDepartment": "In {name} (Abteilung)",
+      "inProject": "In {name} (Projekt)"
     },
     "similarIssues": "Ähnliche Tickets"
   },

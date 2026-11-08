@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import client from "@/sdk/client"
 import { spaceHandler } from "./knowledge-api"
+import { fromSpaceParam, toSpaceParam } from "./spaces"
 import type { KnowledgeFolder, KnowledgeSpace } from "./types"
 
 /**
@@ -14,23 +15,24 @@ export const useKnowledgeFolders = (organizationId: number, spaces: KnowledgeSpa
   const [error, setError] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
 
-  // `spaces` is rebuilt on every render: key the effect on the department ids instead.
-  // `String()` keeps the organization space: `join` alone would turn its `null` into "".
-  const spacesKey = spaces.map((space) => String(space.departmentId)).join(",")
+  // `spaces` is rebuilt on every render: key the effect on the spaces' params instead.
+  const spacesKey = spaces.map(toSpaceParam).join(",")
 
   useEffect(() => {
     let cancelled = false
-    const departmentIds = spacesKey
+    const refs = spacesKey
       .split(",")
-      .filter((value) => value !== "")
-      .map((value) => (value === "null" ? null : Number(value)))
+      .flatMap((param) => {
+        const ref = fromSpaceParam(param)
+        return ref ? [ref] : []
+      })
 
     void Promise.resolve()
       .then(() => {
         setError(false)
         return Promise.all(
-          departmentIds.map((departmentId) =>
-            client.knowledge.listKnowledgeFolders({ handler: spaceHandler(organizationId, { departmentId }) }),
+          refs.map((ref) =>
+            client.knowledge.listKnowledgeFolders({ handler: spaceHandler(organizationId, ref) }),
           ),
         )
       })

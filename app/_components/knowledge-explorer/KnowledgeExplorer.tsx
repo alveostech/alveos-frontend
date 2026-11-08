@@ -27,6 +27,8 @@ import { KnowledgeRequestError, knowledgeApi } from "@/app/_lib/knowledge/knowle
 import {
   canWriteSpace,
   fromSpaceParam,
+  sameSpace,
+  spaceKind,
   toSpaceParam,
 } from "@/app/_lib/knowledge/spaces"
 import type {
@@ -34,6 +36,7 @@ import type {
   KnowledgeFolder,
   KnowledgeItem,
   KnowledgeSpace,
+  KnowledgeSpaceRef,
   OpenedArticle,
   WebsiteItem,
 } from "@/app/_lib/knowledge/types"
@@ -120,16 +123,16 @@ export const KnowledgeExplorer = ({
   const [actionError, setActionError] = useState<"nameTaken" | "failed" | null>(null)
   const [downloadError, setDownloadError] = useState(false)
 
-  const requestedDepartmentId = fromSpaceParam(query.space)
+  const requestedSpace = fromSpaceParam(query.space)
   const space =
-    spaces.find((candidate) => candidate.departmentId === requestedDepartmentId) ??
+    (requestedSpace && spaces.find((candidate) => sameSpace(candidate, requestedSpace))) ||
     spaces[0]
 
   const { folders, error: foldersError, reload: reloadFolders } = useKnowledgeFolders(organizationId, spaces)
   const readableFolders = folders ?? []
 
   const spaceFolders = space
-    ? readableFolders.filter((folder) => folder.departmentId === space.departmentId)
+    ? readableFolders.filter((folder) => sameSpace(folder, space))
     : []
   const currentFolder =
     spaceFolders.find((folder) => folder.id === query.folder) ?? null
@@ -151,13 +154,13 @@ export const KnowledgeExplorer = ({
 
   // A link with `article` opens it in the drawer, in the space of the link
   const linkedArticleId = query.article
-  const linkedDepartmentId = space?.departmentId
+  const linkedSpaceParam = space ? toSpaceParam(space) : undefined
   useEffect(() => {
     if (linkedArticleId === null) {
       return
     }
     let cancelled = false
-    const linkedSpace = spaces.find((candidate) => candidate.departmentId === linkedDepartmentId)
+    const linkedSpace = spaces.find((candidate) => toSpaceParam(candidate) === linkedSpaceParam)
     if (!linkedSpace) {
       return
     }
@@ -182,14 +185,14 @@ export const KnowledgeExplorer = ({
     return () => {
       cancelled = true
     }
-  }, [linkedArticleId, linkedDepartmentId, organizationId, spaces, setQuery])
+  }, [linkedArticleId, linkedSpaceParam, organizationId, spaces, setQuery])
 
   if (!space) {
     return null
   }
 
-  const spaceOf = (entry: { departmentId: number | null }) =>
-    spaces.find((candidate) => candidate.departmentId === entry.departmentId)
+  const spaceOf = (entry: KnowledgeSpaceRef) =>
+    spaces.find((candidate) => sameSpace(candidate, entry))
 
   const writable = canWriteSpace(space, membership)
 
@@ -214,13 +217,13 @@ export const KnowledgeExplorer = ({
   const here: DialogLocation = { space, folderId: currentFolderId }
 
 
-  const navigate = (departmentId: number | null, folderId: number | null) => {
-    setQuery({ space: toSpaceParam(departmentId), folder: folderId, q: null })
+  const navigate = (target: KnowledgeSpaceRef, folderId: number | null) => {
+    setQuery({ space: toSpaceParam(target), folder: folderId, q: null })
     setTableQuery({ page: null, sorter: null })
   }
 
-  const hrefFor = (departmentId: number | null, folderId: number | null) => {
-    const params = new URLSearchParams({ space: toSpaceParam(departmentId) })
+  const hrefFor = (target: KnowledgeSpaceRef, folderId: number | null) => {
+    const params = new URLSearchParams({ space: toSpaceParam(target) })
     if (folderId !== null) {
       params.set("folder", String(folderId))
     }
@@ -231,7 +234,7 @@ export const KnowledgeExplorer = ({
 
   const folderNodes = (target: KnowledgeSpace, parentId: number | null): TreeNode[] =>
     readableFolders
-      .filter((folder) => folder.departmentId === target.departmentId && folder.parentId === parentId)
+      .filter((folder) => sameSpace(folder, target) && folder.parentId === parentId)
       .sort((a, b) => byName(a.name, b.name))
       .map((folder) => ({
         id: `${FOLDER_NODE_PREFIX}${folder.id}`,
@@ -241,7 +244,7 @@ export const KnowledgeExplorer = ({
       }))
 
   const spaceNode = (target: KnowledgeSpace): TreeNode => ({
-    id: `${SPACE_NODE_PREFIX}${toSpaceParam(target.departmentId)}`,
+    id: `${SPACE_NODE_PREFIX}${toSpaceParam(target)}`,
     label: target.name,
     icon: spaceIcon(target),
     children: folderNodes(target, null),
@@ -249,24 +252,27 @@ export const KnowledgeExplorer = ({
 
   const selectedNodeId = currentFolder
     ? `${FOLDER_NODE_PREFIX}${currentFolder.id}`
-    : `${SPACE_NODE_PREFIX}${toSpaceParam(space.departmentId)}`
+    : `${SPACE_NODE_PREFIX}${toSpaceParam(space)}`
 
   const handleTreeSelect = (nodeId: string) => {
     if (nodeId.startsWith(SPACE_NODE_PREFIX)) {
-      const departmentId = fromSpaceParam(nodeId.slice(SPACE_NODE_PREFIX.length))
-      navigate(departmentId ?? null, null)
+      const target = fromSpaceParam(nodeId.slice(SPACE_NODE_PREFIX.length))
+      if (target) {
+        navigate(target, null)
+      }
       return
     }
     const folder = readableFolders.find(
       (candidate) => `${FOLDER_NODE_PREFIX}${candidate.id}` === nodeId,
     )
     if (folder) {
-      navigate(folder.departmentId, folder.id)
+      navigate(folder, folder.id)
     }
   }
 
-  const organizationSpace = spaces.find((candidate) => candidate.departmentId === null)
-  const departmentSpaces = spaces.filter((candidate) => candidate.departmentId !== null)
+  const organizationSpace = spaces.find((candidate) => spaceKind(candidate) === "organization")
+  const departmentSpaces = spaces.filter((candidate) => spaceKind(candidate) === "department")
+  const projectSpaces = spaces.filter((candidate) => spaceKind(candidate) === "project")
 
   // --- Content --------------------------------------------------------------
 
@@ -312,7 +318,7 @@ export const KnowledgeExplorer = ({
 
   const openRow = (row: ExplorerRow) => {
     if (row.kind === "folder") {
-      navigate(row.folder.departmentId, row.folder.id)
+      navigate(row.folder, row.folder.id)
       return
     }
     const { item } = row
@@ -406,7 +412,7 @@ export const KnowledgeExplorer = ({
         // Deleting the folder on screen, or one of its ancestors, leaves
         // nothing to show: go up to where the deleted folder was.
         if (currentFolderId !== null && folderIds.has(currentFolderId)) {
-          navigate(row.folder.departmentId, row.folder.parentId)
+          navigate(row.folder, row.folder.parentId)
         }
       } else {
         await knowledgeApi.deleteItem(organizationId, rowSpaceValue, row.item.id)
@@ -479,9 +485,9 @@ export const KnowledgeExplorer = ({
   ]
 
   const breadcrumbItems = [
-    { href: hrefFor(space.departmentId, null), label: space.name },
+    { href: hrefFor(space, null), label: space.name },
     ...folderPath(spaceFolders, currentFolderId).map((folder) => ({
-      href: hrefFor(space.departmentId, folder.id),
+      href: hrefFor(space, folder.id),
       label: folder.name,
     })),
   ]
@@ -494,7 +500,7 @@ export const KnowledgeExplorer = ({
       ? readableFolders
           .filter(
             (folder) =>
-              folder.departmentId === dialog.space.departmentId &&
+              sameSpace(folder, dialog.space) &&
               folder.parentId === (dialog.folder ? dialog.folder.parentId : dialog.folderId),
           )
           .map((folder) => folder.name)
@@ -517,7 +523,7 @@ export const KnowledgeExplorer = ({
               nodes={[spaceNode(organizationSpace)]}
               selectedId={selectedNodeId}
               onSelect={handleTreeSelect}
-              defaultExpandedIds={[`${SPACE_NODE_PREFIX}${toSpaceParam(null)}`]}
+              defaultExpandedIds={[`${SPACE_NODE_PREFIX}${toSpaceParam(organizationSpace)}`]}
             />
           </div>
         )}
@@ -535,6 +541,26 @@ export const KnowledgeExplorer = ({
               <TreeView
                 label={t("departmentsHeading")}
                 nodes={departmentSpaces.map(spaceNode)}
+                selectedId={selectedNodeId}
+                onSelect={handleTreeSelect}
+              />
+            </div>
+          </>
+        )}
+        {projectSpaces.length > 0 && (
+          <>
+            {(organizationSpace || departmentSpaces.length > 0) && (
+              <p
+                aria-hidden="true"
+                className="px-2 pt-4 pb-1 text-[11px] font-medium tracking-wider text-zinc-400 uppercase"
+              >
+                {t("projectsHeading")}
+              </p>
+            )}
+            <div className="min-h-0 shrink overflow-y-auto">
+              <TreeView
+                label={t("projectsHeading")}
+                nodes={projectSpaces.map(spaceNode)}
                 selectedId={selectedNodeId}
                 onSelect={handleTreeSelect}
               />
@@ -597,7 +623,7 @@ export const KnowledgeExplorer = ({
           {!searchQuery && (
             <div
               className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${
-                space.departmentId === null
+                spaceKind(space) === "organization"
                   ? "border-blue-300 bg-blue-50 text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-blue-300"
                   : "border-black/8 bg-black/[.03] text-zinc-700 dark:border-white/[.145] dark:bg-white/[.04] dark:text-zinc-300"
               }`}
@@ -777,7 +803,7 @@ export const KnowledgeExplorer = ({
               : { kind: "item", name: dialog.row.item.title, folderId: dialog.row.item.folderId }
         }
         space={dialogSpace}
-        folders={readableFolders.filter((folder) => folder.departmentId === dialogSpace.departmentId)}
+        folders={readableFolders.filter((folder) => sameSpace(folder, dialogSpace))}
         saving={busy}
         saveError={actionError}
         onClose={closeDialog}

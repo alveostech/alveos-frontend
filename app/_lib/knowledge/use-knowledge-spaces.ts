@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import client from "@/sdk/client"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import { useSession } from "@/app/_providers/session-provider"
 import type { KnowledgeSpace } from "./types"
 
@@ -13,7 +14,9 @@ const ALL_DEPARTMENTS_PAGE_SIZE = 500
 /**
  * The knowledge spaces the current user can read in the active organization:
  * the organization's own, then one per department — every department for an
- * organization admin, the user's own departments otherwise.
+ * organization admin, the user's own departments otherwise — then one per
+ * project they're in or supervise. Archived projects aren't listed: their
+ * space is read-only, opened from the project itself.
  */
 export const useKnowledgeSpaces = () => {
   const {
@@ -25,6 +28,8 @@ export const useKnowledgeSpaces = () => {
     (m) => m.organizationId === activeOrganizationId,
   )
   const isOrgAdmin = membership?.role === "ADMIN"
+  // a failure only leaves the project spaces out
+  const { projects, error: projectsError } = useProjects("visible")
   const [allDepartments, setAllDepartments] = useState<
     DepartmentSummary[] | null
   >(null)
@@ -63,13 +68,16 @@ export const useKnowledgeSpaces = () => {
 
   const spaces: KnowledgeSpace[] = membership
     ? [
-        { departmentId: null, name: membership.organization.name },
-        ...departments.map(({ id, name }) => ({ departmentId: id, name })),
+        { departmentId: null, projectId: null, name: membership.organization.name },
+        ...departments.map(({ id, name }) => ({ departmentId: id, projectId: null, name })),
+        ...(projects ?? [])
+          .filter(({ status }) => status !== "ARCHIVED")
+          .map(({ id, name }) => ({ departmentId: null, projectId: id, name, writable: true })),
       ]
     : []
 
   return {
-    loading: sessionLoading || (isOrgAdmin && allDepartments === null),
+    loading: sessionLoading || (isOrgAdmin && allDepartments === null) || (projects === null && !projectsError),
     membership,
     spaces,
   }

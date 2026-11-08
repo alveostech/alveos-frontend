@@ -2,7 +2,7 @@
 
 import { use, type ReactNode } from "react"
 import { notFound, usePathname, useRouter } from "next/navigation"
-import { Archive, ArchiveRestore, ArrowUpRight, Folder, LayoutGrid, Settings, Users } from "lucide-react"
+import { Archive, ArchiveRestore, ArrowUpRight, BookOpen, Folder, LayoutGrid, Settings, Users } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Banner } from "@/app/_components/banner/Banner"
 import { Button } from "@/app/_components/button/Button"
@@ -121,6 +121,7 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
             items={[
               { href: baseHref, label: t("tabs.overview"), icon: LayoutGrid, exact: true },
               { href: `${baseHref}/members`, label: t("tabs.members"), icon: Users, count: project.members.length },
+              { href: `${baseHref}/knowledge`, label: t("tabs.knowledge"), icon: BookOpen },
               ...(canManage ? [{ href: `${baseHref}/settings`, label: t("tabs.settings"), icon: Settings, badge: t("adminBadge") }] : []),
             ]}
           />

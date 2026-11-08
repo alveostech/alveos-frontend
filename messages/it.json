@@ -277,9 +277,11 @@
   "knowledgeExplorer": {
     "treeLabel": "Conoscenza dell’organizzazione",
     "departmentsHeading": "Reparti",
+    "projectsHeading": "Progetti",
     "visibility": {
       "organization": "Visibile a tutte le persone di {name}",
-      "department": "Visibile solo ai membri di {name}"
+      "department": "Visibile solo ai membri di {name}",
+      "project": "Visibile solo ai membri del progetto {name}"
     },
     "readOnly": "Sola lettura",
     "searchLabel": "Cerca in tutta la knowledge base",
@@ -413,6 +415,10 @@
       "submit": "Sposta",
       "nameTaken": "Lì c’è già una cartella con questo nome.",
       "saveError": "Non è stato possibile spostare. Riprova."
+    },
+    "organizationLink": {
+      "title": "Conoscenza dell’organizzazione",
+      "hint": "Condivisa con tutti i reparti"
     }
   },
   "plugins": {
@@ -1188,8 +1194,6 @@
         "description": "Chi lavora in {department} e cosa può fare."
       }
     },
-    "organizationKnowledge": "Conoscenza dell’organizzazione",
-    "organizationKnowledgeHint": "Condivisa con tutti i reparti",
     "publicPage": {
       "status": {
         "notPublished": "Non pubblicata",
@@ -2516,6 +2520,7 @@
       "overview": "Panoramica",
       "issues": "Ticket",
       "members": "Team",
+      "knowledge": "Conoscenza",
       "settings": "Impostazioni"
     },
     "adminBadge": "Admin",
@@ -2590,9 +2595,9 @@
       "memberAdded": "<b>{actor}</b> ha aggiunto {member} ({department}) come membro"
     },
     "knowledge": {
-      "title": "Conoscenza collegata",
-      "empty": "Nessun articolo collegato.",
-      "hidden": "{count, plural, one {Un altro item collegato è} other {Altri # item collegati sono}} in spazi che non puoi leggere."
+      "title": "Conoscenza",
+      "description": "Articoli, documenti e link del progetto, visibili solo al suo team.",
+      "open": "Apri la conoscenza del progetto"
     },
     "issues": {
       "boardLabel": "Bacheca di {project}",
@@ -2609,7 +2614,6 @@
         "label": "Impostazioni del progetto",
         "general": "Generale",
         "access": "Membri e accessi",
-        "knowledge": "Knowledge",
         "archive": "Archivio"
       },
       "general": {
@@ -2681,27 +2685,6 @@
           }
         }
       },
-      "knowledge": {
-        "title": "Knowledge",
-        "subtitle": "la knowledge che il team usa qui",
-        "linked": {
-          "title": "Knowledge collegata",
-          "link": "Collega item",
-          "empty": "Nessuna knowledge collegata.",
-          "unlink": "Scollega {title}",
-          "error": "Non è stato possibile aggiornare la knowledge collegata. Riprova.",
-          "hidden": "{count, plural, one {Un altro item collegato è} other {Altri # item collegati sono}} in spazi che non puoi leggere."
-        },
-        "suggestions": {
-          "title": "Alveos suggerisce",
-          "period": "dagli ultimi 30 giorni",
-          "draft": "<strong>{topic}</strong> · {count, plural, one {# ticket chiuso} other {# ticket chiusi}} allo stesso modo, ancora nessun articolo",
-          "link": "<strong>{topic}</strong> · l'articolo esiste in {department}, non collegato",
-          "draftAction": "Scrivi bozza",
-          "linkAction": "Collega",
-          "draftError": "Non è stato possibile scrivere l’articolo: possono farlo solo gli admin del reparto del ticket. Prova dalla pagina del ticket."
-        }
-      },
       "archive": {
         "title": "Archivio",
         "subtitle": "archivia, non eliminare mai",
@@ -2741,6 +2724,13 @@
       }
     },
     "saveError": "Non è stato possibile salvare le modifiche. Riprova."
+  },
+  "projectKnowledgeSuggestions": {
+    "title": "Alveos suggerisce",
+    "period": "dagli ultimi 30 giorni",
+    "draft": "<strong>{topic}</strong> · {count, plural, one {# ticket chiuso} other {# ticket chiusi}} allo stesso modo, ancora nessun articolo",
+    "draftAction": "Scrivi bozza",
+    "draftError": "Non è stato possibile scrivere l’articolo. Riprova."
   },
   "issueLayoutSwitch": {
     "label": "Layout",
@@ -2969,7 +2959,9 @@
     "writeArticle": {
       "action": "Scrivi un articolo",
       "prompt": "Risolto? Trasformalo in un articolo, così la prossima volta si fa prima.",
-      "error": "Non è stato possibile scrivere l’articolo. Riprova."
+      "error": "Non è stato possibile scrivere l’articolo. Riprova.",
+      "inDepartment": "In {name} (reparto)",
+      "inProject": "In {name} (progetto)"
     },
     "similarIssues": "Ticket simili"
   },

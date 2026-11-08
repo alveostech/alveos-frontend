@@ -1,5 +1,5 @@
 import client from "@/sdk/client"
-import type { DocumentItem, KnowledgeSpace, OpenedArticle } from "./types"
+import type { DocumentItem, KnowledgeSpace, KnowledgeSpaceRef, OpenedArticle } from "./types"
 
 /*
  * Knowledge base calls to the API. Every call throws a `KnowledgeRequestError`
@@ -15,6 +15,9 @@ export class KnowledgeRequestError extends Error {
   }
 }
 
+/** Where an article drafted from an issue goes. */
+export type ArticleDraftSpace = "DEPARTMENT" | "PROJECT"
+
 const expectOk = <T>({ status, data }: { status: number, data: T }): T => {
   if (status !== 200) {
     throw new KnowledgeRequestError(status)
@@ -22,11 +25,15 @@ const expectOk = <T>({ status, data }: { status: number, data: T }): T => {
   return data
 }
 
-/** The `handler` targeting a space: exactly one of the two ids, as the API requires. */
-export const spaceHandler = (organizationId: number, space: Pick<KnowledgeSpace, "departmentId">) =>
-  space.departmentId === null
+/** The `handler` targeting a space: exactly one of the three ids, as the API requires. */
+export const spaceHandler = (organizationId: number, space: KnowledgeSpaceRef) => {
+  if (space.projectId !== null) {
+    return { targetProjectId: space.projectId }
+  }
+  return space.departmentId === null
     ? { targetOrganizationId: organizationId }
     : { targetDepartmentId: space.departmentId }
+}
 
 // --- Documents: accepted files ------------------------------------------------
 
@@ -76,17 +83,17 @@ export const knowledgeApi = {
     expectOk(await client.knowledge.deleteKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId })),
 
   /** Into another folder of the item's own space (`null`: its root). */
-  moveItem: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number, folderId: number | null) =>
+  moveItem: async(organizationId: number, space: KnowledgeSpaceRef, itemId: number, folderId: number | null) =>
     expectOk(await client.knowledge.moveKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId, folderId })),
 
   /** Under another folder of its own space (`null`: its root), with everything inside it. */
-  moveFolder: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, folderId: number, parentId: number | null) =>
+  moveFolder: async(organizationId: number, space: KnowledgeSpaceRef, folderId: number, parentId: number | null) =>
     expectOk(await client.knowledge.moveKnowledgeFolder({ handler: spaceHandler(organizationId, space), folderId, parentId })),
 
-  renameItem: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number, title: string) =>
+  renameItem: async(organizationId: number, space: KnowledgeSpaceRef, itemId: number, title: string) =>
     expectOk(await client.knowledge.renameKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId, title })),
 
-  updateWebsite: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number, values: { title: string, url: string }) =>
+  updateWebsite: async(organizationId: number, space: KnowledgeSpaceRef, itemId: number, values: { title: string, url: string }) =>
     expectOk(await client.knowledge.updateKnowledgeWebsite({ handler: spaceHandler(organizationId, space), itemId, ...values })),
 
   /** Queues an article or document for search indexing again (e.g. after it failed). */
@@ -120,7 +127,7 @@ export const knowledgeApi = {
     return confirmed as DocumentItem
   },
 
-  documentDownloadUrl: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number) =>
+  documentDownloadUrl: async(organizationId: number, space: KnowledgeSpaceRef, itemId: number) =>
     expectOk(await client.knowledge.getKnowledgeDocumentDownloadUrl({ handler: spaceHandler(organizationId, space), itemId })).url,
 
   createArticle: async(
@@ -131,7 +138,7 @@ export const knowledgeApi = {
   ): Promise<OpenedArticle> =>
     expectOk(await client.knowledge.createKnowledgeArticle({ handler: spaceHandler(organizationId, space), folderId, ...values })),
 
-  getArticle: async(organizationId: number, space: Pick<KnowledgeSpace, "departmentId">, itemId: number): Promise<OpenedArticle> =>
+  getArticle: async(organizationId: number, space: KnowledgeSpaceRef, itemId: number): Promise<OpenedArticle> =>
     expectOk(await client.knowledge.getKnowledgeArticle({ handler: spaceHandler(organizationId, space), itemId })),
 
   updateArticle: async(
@@ -143,8 +150,9 @@ export const knowledgeApi = {
     expectOk(await client.knowledge.updateKnowledgeArticle({ handler: spaceHandler(organizationId, space), itemId, ...values })),
 
   /** A draft article written from an issue, in its department's space; the existing one if the issue already has one. */
-  draftArticleFromIssue: async(issueId: number) =>
-    expectOk(await client.issues.createIssueArticleDraft({ handler: { targetIssueId: issueId }, issueId })).article,
+  /** In the issue's department space, or its project's (`PROJECT`): the user picks among those they write. */
+  draftArticleFromIssue: async(issueId: number, space: ArticleDraftSpace = "DEPARTMENT") =>
+    expectOk(await client.issues.createIssueArticleDraft({ handler: { targetIssueId: issueId }, issueId, space })).article,
 
   createWebsite: async(
     organizationId: number,

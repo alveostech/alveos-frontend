@@ -7,15 +7,26 @@ import type {
 
 /**
  * Knowledge base model. Every folder and item lives in exactly one space:
- * the organization's (`departmentId: null`, readable by every member) or a
- * department's (readable by its members and by organization admins). Where
- * something lives decides who can see it — there is no per-item flag.
+ * the organization's (both ids `null`, readable by every member), a
+ * department's (readable by its members and by organization admins) or a
+ * project's (readable by its members and supervision). Where something lives
+ * decides who can see it — there is no per-item flag.
  */
 
-export type KnowledgeSpace = {
-  /** `null` for the organization space. */
+/** Which space: at most one of the two is set, neither is the organization's. */
+export type KnowledgeSpaceRef = {
   departmentId: number | null
+  projectId: number | null
+}
+
+export type KnowledgeSpace = KnowledgeSpaceRef & {
   name: string
+  /**
+   * Project spaces only: whether it can be written, i.e. the project isn't
+   * archived (whoever reads a project's space writes it). Organization and
+   * department spaces go by the user's role instead.
+   */
+  writable?: boolean
 }
 
 export type KnowledgeFolder = KnowledgeFolderSchema

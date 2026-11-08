@@ -277,9 +277,11 @@
   "knowledgeExplorer": {
     "treeLabel": "Organization knowledge",
     "departmentsHeading": "Departments",
+    "projectsHeading": "Projects",
     "visibility": {
       "organization": "Visible to everyone in {name}",
-      "department": "Visible only to members of {name}"
+      "department": "Visible only to members of {name}",
+      "project": "Visible only to members of the {name} project"
     },
     "readOnly": "Read only",
     "searchLabel": "Search all knowledge",
@@ -413,6 +415,10 @@
       "submit": "Move",
       "nameTaken": "A folder with this name is already there.",
       "saveError": "Couldn’t move it. Try again."
+    },
+    "organizationLink": {
+      "title": "Organization knowledge",
+      "hint": "Shared with every department"
     }
   },
   "plugins": {
@@ -1188,8 +1194,6 @@
         "description": "Who works in {department} and what they can do."
       }
     },
-    "organizationKnowledge": "Organization knowledge",
-    "organizationKnowledgeHint": "Shared with every department",
     "publicPage": {
       "status": {
         "notPublished": "Not published",
@@ -2516,6 +2520,7 @@
       "overview": "Overview",
       "issues": "Tickets",
       "members": "Team",
+      "knowledge": "Knowledge",
       "settings": "Settings"
     },
     "adminBadge": "Admin",
@@ -2590,9 +2595,9 @@
       "memberAdded": "<b>{actor}</b> added {member} ({department}) as a member"
     },
     "knowledge": {
-      "title": "Linked knowledge",
-      "empty": "No linked articles.",
-      "hidden": "{count, plural, one {# more linked item is} other {# more linked items are}} in spaces you don’t read."
+      "title": "Knowledge",
+      "description": "Articles, documents and links of this project, visible only to its team.",
+      "open": "Open project knowledge"
     },
     "issues": {
       "boardLabel": "{project} board",
@@ -2609,7 +2614,6 @@
         "label": "Project settings",
         "general": "General",
         "access": "Members and access",
-        "knowledge": "Knowledge",
         "archive": "Archive"
       },
       "general": {
@@ -2681,27 +2685,6 @@
           }
         }
       },
-      "knowledge": {
-        "title": "Knowledge",
-        "subtitle": "the knowledge the team uses here",
-        "linked": {
-          "title": "Linked knowledge",
-          "link": "Link item",
-          "empty": "No linked knowledge yet.",
-          "unlink": "Unlink {title}",
-          "error": "Couldn’t update the linked knowledge. Try again.",
-          "hidden": "{count, plural, one {# more linked item is} other {# more linked items are}} in spaces you don’t read."
-        },
-        "suggestions": {
-          "title": "Alveos suggests",
-          "period": "from the last 30 days",
-          "draft": "<strong>{topic}</strong> · {count, plural, one {# closed ticket} other {# closed tickets}} solved the same way, no article yet",
-          "link": "<strong>{topic}</strong> · article exists in {department}, not linked",
-          "draftAction": "Draft article",
-          "linkAction": "Link",
-          "draftError": "Couldn’t write the article: only the ticket’s department admins can. Try from the ticket page."
-        }
-      },
       "archive": {
         "title": "Archive",
         "subtitle": "archive, never delete",
@@ -2741,6 +2724,13 @@
       }
     },
     "saveError": "Couldn’t save your changes. Try again."
+  },
+  "projectKnowledgeSuggestions": {
+    "title": "Alveos suggests",
+    "period": "from the last 30 days",
+    "draft": "<strong>{topic}</strong> · {count, plural, one {# closed ticket} other {# closed tickets}} solved the same way, no article yet",
+    "draftAction": "Draft article",
+    "draftError": "Couldn’t write the article. Try again."
   },
   "issueLayoutSwitch": {
     "label": "Layout",
@@ -2969,7 +2959,9 @@
     "writeArticle": {
       "action": "Write an article",
       "prompt": "Solved? Turn it into an article so the next one goes faster.",
-      "error": "Couldn’t write the article. Try again."
+      "error": "Couldn’t write the article. Try again.",
+      "inDepartment": "In {name} (department)",
+      "inProject": "In {name} (project)"
     },
     "similarIssues": "Similar tickets"
   },

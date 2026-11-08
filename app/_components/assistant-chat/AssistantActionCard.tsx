@@ -135,6 +135,7 @@ const outcomeLink = (action: AssistantAction) => {
       id: outcome.itemId,
       type: action.type === "SAVE_FILE_TO_KNOWLEDGE" ? "DOCUMENT" : "ARTICLE",
       departmentId: outcome.departmentId,
+      projectId: outcome.projectId,
       folderId: outcome.folderId,
       url: null,
     }),

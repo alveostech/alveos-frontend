@@ -277,9 +277,11 @@
   "knowledgeExplorer": {
     "treeLabel": "Cunoștințele organizației",
     "departmentsHeading": "Departamente",
+    "projectsHeading": "Proiecte",
     "visibility": {
       "organization": "Vizibil pentru toți cei din {name}",
-      "department": "Vizibil doar pentru membrii {name}"
+      "department": "Vizibil doar pentru membrii {name}",
+      "project": "Vizibil doar pentru membrii proiectului {name}"
     },
     "readOnly": "Doar citire",
     "searchLabel": "Caută în toate cunoștințele",
@@ -413,6 +415,10 @@
       "submit": "Mută",
       "nameTaken": "Acolo există deja un folder cu acest nume.",
       "saveError": "Nu a putut fi mutat. Încearcă din nou."
+    },
+    "organizationLink": {
+      "title": "Cunoștințele organizației",
+      "hint": "Partajate cu toate departamentele"
     }
   },
   "plugins": {
@@ -1188,8 +1194,6 @@
         "description": "Cine lucrează în {department} și ce poate face."
       }
     },
-    "organizationKnowledge": "Cunoștințele organizației",
-    "organizationKnowledgeHint": "Partajate cu toate departamentele",
     "publicPage": {
       "status": {
         "notPublished": "Nepublicată",
@@ -2516,6 +2520,7 @@
       "overview": "Prezentare",
       "issues": "Tichete",
       "members": "Echipă",
+      "knowledge": "Cunoștințe",
       "settings": "Setări"
     },
     "adminBadge": "Admin",
@@ -2590,9 +2595,9 @@
       "memberAdded": "<b>{actor}</b> l-a adăugat pe {member} ({department}) ca membru"
     },
     "knowledge": {
-      "title": "Cunoștințe asociate",
-      "empty": "Niciun articol asociat.",
-      "hidden": "{count, plural, one {Încă # element legat este} few {Încă # elemente legate sunt} other {Încă # de elemente legate sunt}} în spații pe care nu le citești."
+      "title": "Cunoștințe",
+      "description": "Articolele, documentele și linkurile proiectului, vizibile doar echipei sale.",
+      "open": "Deschide cunoștințele proiectului"
     },
     "issues": {
       "boardLabel": "Board-ul {project}",
@@ -2609,7 +2614,6 @@
         "label": "Setările proiectului",
         "general": "General",
         "access": "Membri și acces",
-        "knowledge": "Cunoștințe",
         "archive": "Arhivă"
       },
       "general": {
@@ -2681,27 +2685,6 @@
           }
         }
       },
-      "knowledge": {
-        "title": "Cunoștințe",
-        "subtitle": "cunoștințele pe care echipa le folosește aici",
-        "linked": {
-          "title": "Cunoștințe legate",
-          "link": "Leagă un element",
-          "empty": "Încă nu există cunoștințe legate.",
-          "unlink": "Dezleagă {title}",
-          "error": "Cunoștințele legate nu au putut fi actualizate. Încearcă din nou.",
-          "hidden": "{count, plural, one {Încă # element legat este} few {Încă # elemente legate sunt} other {Încă # de elemente legate sunt}} în spații pe care nu le citești."
-        },
-        "suggestions": {
-          "title": "Alveos sugerează",
-          "period": "din ultimele 30 de zile",
-          "draft": "<strong>{topic}</strong> · {count, plural, one {# tichet închis} few {# tichete închise} other {# de tichete închise}} la fel, încă niciun articol",
-          "link": "<strong>{topic}</strong> · articolul există în {department}, nelegat",
-          "draftAction": "Scrie o ciornă",
-          "linkAction": "Leagă",
-          "draftError": "Articolul nu a putut fi scris: doar adminii departamentului tichetului pot face asta. Încearcă din pagina tichetului."
-        }
-      },
       "archive": {
         "title": "Arhivă",
         "subtitle": "arhivează, nu șterge niciodată",
@@ -2741,6 +2724,13 @@
       }
     },
     "saveError": "Nu am putut salva modificările. Încearcă din nou."
+  },
+  "projectKnowledgeSuggestions": {
+    "title": "Alveos sugerează",
+    "period": "din ultimele 30 de zile",
+    "draft": "<strong>{topic}</strong> · {count, plural, one {# tichet închis} few {# tichete închise} other {# de tichete închise}} la fel, încă niciun articol",
+    "draftAction": "Scrie o ciornă",
+    "draftError": "Articolul nu a putut fi scris. Încearcă din nou."
   },
   "issueLayoutSwitch": {
     "label": "Aspect",
@@ -2969,7 +2959,9 @@
     "writeArticle": {
       "action": "Scrie un articol",
       "prompt": "Rezolvat? Transformă-l într-un articol, ca data viitoare să meargă mai repede.",
-      "error": "Articolul nu a putut fi scris. Încearcă din nou."
+      "error": "Articolul nu a putut fi scris. Încearcă din nou.",
+      "inDepartment": "În {name} (departament)",
+      "inProject": "În {name} (proiect)"
     },
     "similarIssues": "Tichete similare"
   },
