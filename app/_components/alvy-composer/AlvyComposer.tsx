@@ -47,14 +47,16 @@ type AlvyComposerProps = {
   department: AlvyDepartment | null
   onDepartmentChange: (departmentId: number) => void
   autoFocus?: boolean
+  /** What the question starts with, e.g. a mention of the page's project: read once, when it mounts. */
+  initialQuestion?: string
 }
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
 
-const PILL = `inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-full border border-[#2a2a30] bg-[#0e0e10] px-[11px] text-[12.5px] text-[#d4d4d8] transition-colors duration-150 hover:bg-[#1a1a1e] ${FOCUS_RING}`
+const PILL = `inline-flex h-[30px] shrink-0 cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full border border-[#2a2a30] bg-[#0e0e10] px-[11px] text-[12.5px] text-[#d4d4d8] transition-colors duration-150 hover:bg-[#1a1a1e] ${FOCUS_RING}`
 
 // The same pill on a `Button`, which brings its own classes.
-const PILL_BUTTON = `h-[30px]! gap-1.5! border-[#2a2a30]! bg-[#0e0e10]! px-[11px]! text-[12.5px]! font-normal! text-[#d4d4d8]! hover:bg-[#1a1a1e]! [&_svg]:size-3.5 ${FOCUS_RING}`
+const PILL_BUTTON = `h-[30px]! shrink-0 gap-1.5! whitespace-nowrap border-[#2a2a30]! bg-[#0e0e10]! px-[11px]! text-[12.5px]! font-normal! text-[#d4d4d8]! hover:bg-[#1a1a1e]! [&_svg]:size-3.5 ${FOCUS_RING}`
 
 /** Longest question the API takes. */
 const MAX_QUESTION_LENGTH = 2000
@@ -65,12 +67,13 @@ const MAX_QUESTION_LENGTH = 2000
  */
 export const AlvyComposer = ({
   onSend, files, rejected, onAddFiles, onRemoveFile, onStop, departments, department, onDepartmentChange, autoFocus = false,
+  initialQuestion = "",
 }: AlvyComposerProps) => {
   const t = useTranslations("alvyComposer")
   const tMentions = useTranslations("alvyMentions")
   const tAskBar = useTranslations("askBar")
   const { enabled: autoCreate, change: changeAutoCreate } = useAutoCreateTickets()
-  const [question, setQuestion] = useState("")
+  const [question, setQuestion] = useState(initialQuestion)
   const [mention, setMention] = useState<MentionDraft | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const { mentions, searching } = useMentionSearch(mention?.query ?? null)

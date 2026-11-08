@@ -1464,6 +1464,53 @@
     "transcriptFailed": "Această înregistrare nu a putut fi transcrisă.",
     "nameSpeakers": "Numește persoanele care vorbesc în {name}"
   },
+  "alvyLauncher": {
+    "ask": "Ask <alvy>Alvy</alvy>",
+    "panelLabel": "Alvy, lângă această pagină",
+    "title": "Alvy",
+    "heading": "Cum te pot ajuta aici?",
+    "contextHint": "Alvy știe pe ce pagină ești.",
+    "newConversation": "Conversație nouă",
+    "expand": "Deschide în Alvy",
+    "close": "Închide",
+    "pages": {
+      "projects": "Proiecte",
+      "departments": "Departamente",
+      "issues": "Tichete",
+      "knowledge": "Bază de cunoștințe",
+      "insights": "Analize",
+      "plugins": "Pluginuri",
+      "organization": "Organizație"
+    },
+    "focus": {
+      "project": "Proiect: {ref}",
+      "department": "Departament: {ref}",
+      "issue": "Tichet: {ref}"
+    },
+    "suggestions": {
+      "projectSummary": "Rezumă stadiul @{ref}",
+      "projectOpenIssues": "Ce tichete sunt deschise în @{ref}?",
+      "projectNextSteps": "Ce ar trebui să facem în continuare în @{ref}?",
+      "departmentWeek": "Rezumă săptămâna în @{ref}",
+      "departmentSla": "Există tichete în @{ref} cu SLA în pericol?",
+      "departmentRecurring": "Ce probleme revin în @{ref}?",
+      "issueSummary": "Rezumă tichetul @{ref}",
+      "issueSimilar": "Există tichete asemănătoare cu @{ref}?",
+      "issueSolve": "Cum pot rezolva @{ref}?",
+      "projectsOpenIssues": "Care dintre proiectele mele au tichete deschise?",
+      "projectsBehind": "Care proiect a rămas în urmă?",
+      "departmentsOpenIssues": "Care departament are cele mai multe tichete deschise?",
+      "departmentsSla": "Există SLA-uri depășite în departamentele mele?",
+      "issuesAttention": "Ce tichete au nevoie de atenția mea?",
+      "issuesOverdue": "Ce tichete sunt întârziate?",
+      "knowledgeMissing": "Ce articole lipsesc din baza de cunoștințe?",
+      "knowledgeRecent": "Ce s-a schimbat recent în baza de cunoștințe?",
+      "insightsTrends": "Ce tendințe ies în evidență luna aceasta?",
+      "insightsWeek": "Rezumă săptămâna în cifre",
+      "otherAttention": "Ce are nevoie de atenția mea?",
+      "otherWeek": "Rezumă-mi săptămâna"
+    }
+  },
   "alvyComposer": {
     "permissions": "Alvy acționează cu permisiunile tale",
     "autoCreate": "Creează tichetele singur",

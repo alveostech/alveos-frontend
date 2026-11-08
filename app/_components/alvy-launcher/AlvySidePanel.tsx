@@ -1,0 +1,165 @@
+"use client"
+
+import { useEffect, useRef } from "react"
+import { useRouter } from "next/navigation"
+import { Maximize2, Plus, X } from "lucide-react"
+import { useTranslations, type Messages } from "next-intl"
+import { AlvyComposer } from "@/app/_components/alvy-composer/AlvyComposer"
+import { useAlvyDepartment } from "@/app/_components/alvy-composer/use-alvy-department"
+import { useAlvyFiles } from "@/app/_components/alvy-composer/use-alvy-files"
+import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
+import { AssistantConversation } from "@/app/_components/assistant-chat/AssistantConversation"
+import { Button } from "@/app/_components/button/Button"
+import { useAssistantConversation } from "@/app/_providers/assistant-provider"
+import { ALVY_HREF } from "@/app/dashboard/_sidebar/alvyHref"
+import type { AlvyFocus } from "./alvy-focus"
+import type { AlvyPage } from "./use-alvy-page"
+
+type SuggestionKey = keyof Messages["alvyLauncher"]["suggestions"]
+
+// What to offer asking first, by what's on screen: a project, department or issue, else the area.
+const FOCUS_SUGGESTIONS: Record<AlvyFocus["kind"], SuggestionKey[]> = {
+  project: ["projectSummary", "projectOpenIssues", "projectNextSteps"],
+  department: ["departmentWeek", "departmentSla", "departmentRecurring"],
+  issue: ["issueSummary", "issueSimilar", "issueSolve"],
+}
+
+const PAGE_SUGGESTIONS: Record<AlvyPage | "other", SuggestionKey[]> = {
+  projects: ["projectsOpenIssues", "projectsBehind"],
+  departments: ["departmentsOpenIssues", "departmentsSla"],
+  issues: ["issuesAttention", "issuesOverdue"],
+  knowledge: ["knowledgeMissing", "knowledgeRecent"],
+  insights: ["insightsTrends", "insightsWeek"],
+  plugins: ["otherAttention", "otherWeek"],
+  organization: ["otherAttention", "otherWeek"],
+  other: ["otherAttention", "otherWeek"],
+}
+
+const ICON_BUTTON = "border-transparent! text-[#8b8b94]! hover:bg-[#18181b]! hover:text-[#f4f4f5]!"
+
+type AlvySidePanelProps = {
+  open: boolean
+  onClose: () => void
+  /** The project, department or issue on screen: mentioned in the question, and named at the top. */
+  focus: AlvyFocus | null
+  page: AlvyPage | null
+}
+
+/**
+ * Alvy beside any dashboard page: the same conversation as the Alvy page, a question box that starts with a
+ * mention of what's on screen, and questions to start from for it. Not modal: the page stays usable.
+ */
+export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps) => {
+  const t = useTranslations("alvyLauncher")
+  const router = useRouter()
+  const panelRef = useRef<HTMLElement>(null)
+  const { activeId, exchanges, ask, reset, confirm, dismiss, stoppable, stop } = useAssistantConversation()
+  const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
+  const { departments, department, select: selectDepartment } = useAlvyDepartment()
+  const mention = focus ? `@${focus.ref} ` : ""
+  const suggestions = focus ? FOCUS_SUGGESTIONS[focus.kind] : PAGE_SUGGESTIONS[page ?? "other"]
+  const context = focus ? t(`focus.${focus.kind}`, { ref: focus.ref }) : page ? t(`pages.${page}`) : null
+
+  // Opening it puts the caret in the question, after the mention.
+  useEffect(() => {
+    if (!open) {
+      return
+    }
+    const textarea = panelRef.current?.querySelector("textarea")
+    textarea?.focus()
+    textarea?.setSelectionRange(textarea.value.length, textarea.value.length)
+  }, [open])
+
+  // Escape closes it, unless something inside used it first (e.g. the mention list).
+  useEffect(() => {
+    if (!open) {
+      return
+    }
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        onClose()
+      }
+    }
+    document.addEventListener("keydown", close)
+    return () => document.removeEventListener("keydown", close)
+  }, [open, onClose])
+
+  const handleAsk = (question: string) => {
+    clear()
+    void ask(question, ready, department?.id)
+  }
+
+  const handleExpand = () => {
+    onClose()
+    router.push(activeId === null ? ALVY_HREF : `${ALVY_HREF}?c=${activeId}`)
+  }
+
+  return (
+    <aside
+      ref={panelRef}
+      aria-label={t("panelLabel")}
+      inert={!open}
+      className={`fixed top-2 right-2 bottom-2 z-40 w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-[22px] border border-sidebar-card-border bg-sidebar-card text-[#f4f4f5] shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,translate,display] transition-discrete duration-200 ease-out motion-reduce:transition-none sm:w-[460px] ${
+        open ? "flex translate-x-0 opacity-100 starting:translate-x-4 starting:opacity-0" : "hidden translate-x-4 opacity-0"
+      }`}
+    >
+      <header className="flex shrink-0 items-center gap-2 border-b border-sidebar-card-border py-3 pr-3 pl-2.5">
+        <AlvyOrb size={30} state={stoppable ? "thinking" : "still"} />
+        <h2 className="text-sm font-semibold">{t("title")}</h2>
+        {context && (
+          <span className="ml-1 min-w-0 truncate rounded-full border border-[#2a2a30] bg-[#0e0e11] px-2.5 py-0.5 text-xs text-[#b4b4bc]">
+            {context}
+          </span>
+        )}
+        <div className="ml-auto flex shrink-0 items-center">
+          {exchanges.length > 0 && (
+            <Button variant="ghost" size="sm" square icon={Plus} aria-label={t("newConversation")} title={t("newConversation")} onClick={reset} className={ICON_BUTTON} />
+          )}
+          <Button variant="ghost" size="sm" square icon={Maximize2} aria-label={t("expand")} title={t("expand")} onClick={handleExpand} className={ICON_BUTTON} />
+          <Button variant="ghost" size="sm" square icon={X} aria-label={t("close")} title={t("close")} onClick={onClose} className={ICON_BUTTON} />
+        </div>
+      </header>
+
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5">
+        {exchanges.length > 0 ? (
+          <AssistantConversation key={activeId} exchanges={exchanges} active={open} onConfirmAction={confirm} onDismissAction={dismiss} />
+        ) : (
+          <div className="flex flex-col">
+            <p className="text-lg leading-snug font-semibold tracking-[-0.01em]">{t("heading")}</p>
+            <p className="mt-1 text-[12.5px] text-[#8b8b94]">{t("contextHint")}</p>
+            <ul className="mt-4 -mx-1.5 flex flex-col gap-0.5">
+              {suggestions.map((key) => (
+                <li key={key}>
+                  <button
+                    type="button"
+                    onClick={() => handleAsk(t(`suggestions.${key}`, { ref: focus?.ref ?? "" }))}
+                    className="w-full cursor-pointer rounded-[10px] px-2.5 py-2 text-left text-[13px] text-[#d4d4d8] transition-colors duration-150 outline-none hover:bg-[#16161a] hover:text-[#f4f4f5] focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+                  >
+                    {t(`suggestions.${key}`, { ref: focus?.ref ?? "" })}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <div className="shrink-0 p-3">
+        {/* Remounted per page, so that it starts with a mention of what's on screen. */}
+        <AlvyComposer
+          key={mention}
+          initialQuestion={mention}
+          onSend={handleAsk}
+          files={files}
+          rejected={rejected}
+          onAddFiles={(added) => void add(added)}
+          onRemoveFile={remove}
+          onStop={stoppable ? () => void stop() : undefined}
+          departments={departments}
+          department={department}
+          onDepartmentChange={selectDepartment}
+        />
+      </div>
+    </aside>
+  )
+}

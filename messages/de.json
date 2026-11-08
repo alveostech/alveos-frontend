@@ -1464,6 +1464,53 @@
     "transcriptFailed": "Diese Aufnahme konnte nicht transkribiert werden.",
     "nameSpeakers": "Benenne die Sprechenden in {name}"
   },
+  "alvyLauncher": {
+    "ask": "Ask <alvy>Alvy</alvy>",
+    "panelLabel": "Alvy, neben dieser Seite",
+    "title": "Alvy",
+    "heading": "Wie kann ich dir hier helfen?",
+    "contextHint": "Alvy weiß, auf welcher Seite du bist.",
+    "newConversation": "Neue Unterhaltung",
+    "expand": "In Alvy öffnen",
+    "close": "Schließen",
+    "pages": {
+      "projects": "Projekte",
+      "departments": "Abteilungen",
+      "issues": "Tickets",
+      "knowledge": "Wissensdatenbank",
+      "insights": "Analysen",
+      "plugins": "Plugins",
+      "organization": "Organisation"
+    },
+    "focus": {
+      "project": "Projekt: {ref}",
+      "department": "Abteilung: {ref}",
+      "issue": "Ticket: {ref}"
+    },
+    "suggestions": {
+      "projectSummary": "Fasse den Stand von @{ref} zusammen",
+      "projectOpenIssues": "Welche Tickets sind in @{ref} offen?",
+      "projectNextSteps": "Was sollten wir als Nächstes in @{ref} tun?",
+      "departmentWeek": "Fasse die Woche in @{ref} zusammen",
+      "departmentSla": "Droht bei Tickets in @{ref} eine SLA-Verletzung?",
+      "departmentRecurring": "Welche Probleme kehren in @{ref} wieder?",
+      "issueSummary": "Fasse das Ticket @{ref} zusammen",
+      "issueSimilar": "Gibt es Tickets ähnlich wie @{ref}?",
+      "issueSolve": "Wie kann ich @{ref} lösen?",
+      "projectsOpenIssues": "Welche meiner Projekte haben offene Tickets?",
+      "projectsBehind": "Welches Projekt hängt hinterher?",
+      "departmentsOpenIssues": "Welche Abteilung hat die meisten offenen Tickets?",
+      "departmentsSla": "Gibt es verletzte SLAs in meinen Abteilungen?",
+      "issuesAttention": "Welche Tickets brauchen meine Aufmerksamkeit?",
+      "issuesOverdue": "Welche Tickets sind überfällig?",
+      "knowledgeMissing": "Welche Artikel fehlen in der Wissensdatenbank?",
+      "knowledgeRecent": "Was hat sich zuletzt in der Wissensdatenbank geändert?",
+      "insightsTrends": "Welche Trends fallen diesen Monat auf?",
+      "insightsWeek": "Fasse die Woche in Zahlen zusammen",
+      "otherAttention": "Was braucht meine Aufmerksamkeit?",
+      "otherWeek": "Fasse meine Woche zusammen"
+    }
+  },
   "alvyComposer": {
     "permissions": "Alvy handelt mit deinen Berechtigungen",
     "autoCreate": "Tickets selbst erstellen",

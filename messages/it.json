@@ -1464,6 +1464,53 @@
     "transcriptFailed": "Non è stato possibile trascrivere questa registrazione.",
     "nameSpeakers": "Dai un nome a chi parla in {name}"
   },
+  "alvyLauncher": {
+    "ask": "Ask <alvy>Alvy</alvy>",
+    "panelLabel": "Alvy, accanto a questa pagina",
+    "title": "Alvy",
+    "heading": "Come posso aiutarti qui?",
+    "contextHint": "Alvy sa in quale pagina ti trovi.",
+    "newConversation": "Nuova conversazione",
+    "expand": "Apri in Alvy",
+    "close": "Chiudi",
+    "pages": {
+      "projects": "Progetti",
+      "departments": "Reparti",
+      "issues": "Ticket",
+      "knowledge": "Knowledge base",
+      "insights": "Analisi",
+      "plugins": "Plugin",
+      "organization": "Organizzazione"
+    },
+    "focus": {
+      "project": "Progetto: {ref}",
+      "department": "Reparto: {ref}",
+      "issue": "Ticket: {ref}"
+    },
+    "suggestions": {
+      "projectSummary": "Riassumi a che punto è @{ref}",
+      "projectOpenIssues": "Quali ticket sono aperti in @{ref}?",
+      "projectNextSteps": "Cosa dovremmo fare dopo in @{ref}?",
+      "departmentWeek": "Riassumi la settimana di @{ref}",
+      "departmentSla": "Ci sono ticket di @{ref} a rischio SLA?",
+      "departmentRecurring": "Quali problemi si ripetono in @{ref}?",
+      "issueSummary": "Riassumi il ticket @{ref}",
+      "issueSimilar": "Ci sono ticket simili a @{ref}?",
+      "issueSolve": "Come posso risolvere @{ref}?",
+      "projectsOpenIssues": "Quali dei miei progetti hanno ticket aperti?",
+      "projectsBehind": "Quale progetto è più indietro?",
+      "departmentsOpenIssues": "Quale reparto ha più ticket aperti?",
+      "departmentsSla": "Ci sono SLA superati nei miei reparti?",
+      "issuesAttention": "Quali ticket richiedono la mia attenzione?",
+      "issuesOverdue": "Quali ticket sono in ritardo?",
+      "knowledgeMissing": "Quali articoli mancano nella knowledge base?",
+      "knowledgeRecent": "Cosa è cambiato di recente nella knowledge base?",
+      "insightsTrends": "Quali tendenze spiccano questo mese?",
+      "insightsWeek": "Riassumi la settimana in numeri",
+      "otherAttention": "Cosa richiede la mia attenzione?",
+      "otherWeek": "Riassumi la mia settimana"
+    }
+  },
   "alvyComposer": {
     "permissions": "Alvy agisce con i tuoi permessi",
     "autoCreate": "Crea i ticket da solo",
