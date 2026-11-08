@@ -10,7 +10,6 @@ import { ALVY_HREF } from "@/app/dashboard/_sidebar/alvyHref"
 import { useAlvyFocusValue } from "./alvy-focus"
 import { AlvySidePanel } from "./AlvySidePanel"
 import { useAlvyPage } from "./use-alvy-page"
-import { useLauncherHidden } from "./use-launcher-hidden"
 
 // A pill on `Button`, which brings its own classes: the sidebar card's colours, the orb at the left end.
 const PILL_CLASSES =
@@ -26,12 +25,19 @@ const HIDE_CLASSES =
  */
 export const AlvyLauncher = () => {
   const t = useTranslations("alvyLauncher")
-  const onAlvyPage = usePathname() === ALVY_HREF
+  const pathname = usePathname()
+  const onAlvyPage = pathname === ALVY_HREF
   const focus = useAlvyFocusValue()
   const page = useAlvyPage()
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
-  const { hidden, hide } = useLauncherHidden()
+  // Hidden with its X on this page only: it's back on the next page, and after a reload (kept in memory, nowhere else).
+  const [hidden, setHidden] = useState(false)
+  const [hiddenPath, setHiddenPath] = useState(pathname)
+  if (hiddenPath !== pathname) {
+    setHiddenPath(pathname)
+    setHidden(false)
+  }
 
   if (onAlvyPage) {
     return null
@@ -45,7 +51,7 @@ export const AlvyLauncher = () => {
             <AlvyOrb size={30} state="still" />
             <span>{t.rich("ask", { alvy: (chunks: ReactNode) => <span className="font-semibold text-[#f5d33b]">{chunks}</span> })}</span>
           </Button>
-          <Button pill square variant="secondary" size="sm" icon={X} aria-label={t("hide")} title={t("hide")} onClick={hide} className={HIDE_CLASSES} />
+          <Button pill square variant="secondary" size="sm" icon={X} aria-label={t("hide")} title={t("hide")} onClick={() => setHidden(true)} className={HIDE_CLASSES} />
         </div>
       )}
       <AlvySidePanel open={open} onClose={close} focus={focus} page={page} />
