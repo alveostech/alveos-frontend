@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useLayoutEffect, useRef, type PointerEvent } from "react"
 import { useRouter } from "next/navigation"
 import { Maximize2, Plus, X, Zap } from "lucide-react"
 import { useTranslations, type Messages } from "next-intl"
@@ -17,6 +17,14 @@ import type { AlvyFocus } from "./alvy-focus"
 import type { AlvyPage } from "./use-alvy-page"
 
 type SuggestionKey = keyof Messages["alvyLauncher"]["suggestions"]
+
+/** A drag of the card by its header: where it started, the offset then, and how far it may go each way. */
+type Drag = { pointerX: number, pointerY: number, x: number, y: number, minX: number, maxX: number, minY: number, maxY: number }
+
+/** Closest the dragged card comes to the window's edges. */
+const DRAG_MARGIN = 8
+
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 
 // What to offer asking first, by what's on screen: a project, department or issue, else the area.
 const FOCUS_SUGGESTIONS: Record<AlvyFocus["kind"], SuggestionKey[]> = {
@@ -58,6 +66,9 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
   const tComposer = useTranslations("alvyComposer")
   const router = useRouter()
   const panelRef = useRef<HTMLElement>(null)
+  // Where it was dragged to, from its corner; set on the element's `translate`, not in state, so a drag doesn't re-render.
+  const offset = useRef({ x: 0, y: 0 })
+  const drag = useRef<Drag | null>(null)
   const { activeId, exchanges, ask, reset, confirm, dismiss, stoppable, stop } = useAssistantConversation()
   const { files, ready, rejected, add, remove, clear } = useAlvyFiles()
   const { departments, department, select: selectDepartment } = useAlvyDepartment()
@@ -74,6 +85,56 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
     textarea?.focus()
     textarea?.setSelectionRange(textarea.value.length, textarea.value.length)
   }, [open])
+
+  // Each opening starts back in its corner, before it's painted: a drag lasts until it's closed.
+  useLayoutEffect(() => {
+    if (open && panelRef.current) {
+      offset.current = { x: 0, y: 0 }
+      panelRef.current.style.translate = ""
+    }
+  }, [open])
+
+  // Dragged by its header, with a mouse (the card fills a phone's width): not from its buttons, and never out of the window.
+  const startDrag = (event: PointerEvent<HTMLElement>) => {
+    const panel = panelRef.current
+    if (!panel || event.pointerType !== "mouse" || event.button !== 0 || (event.target as Element).closest("button")) {
+      return
+    }
+    const rect = panel.getBoundingClientRect()
+    const { x, y } = offset.current
+    drag.current = {
+      pointerX: event.clientX,
+      pointerY: event.clientY,
+      x,
+      y,
+      minX: x + DRAG_MARGIN - rect.left,
+      maxX: x + window.innerWidth - DRAG_MARGIN - rect.right,
+      minY: y + DRAG_MARGIN - rect.top,
+      maxY: y + window.innerHeight - DRAG_MARGIN - rect.bottom,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+    // no text selected along the way
+    event.preventDefault()
+  }
+
+  const moveDrag = (event: PointerEvent<HTMLElement>) => {
+    const current = drag.current
+    const panel = panelRef.current
+    if (!current || !panel) {
+      return
+    }
+    const x = clamp(current.x + event.clientX - current.pointerX, current.minX, current.maxX)
+    const y = clamp(current.y + event.clientY - current.pointerY, current.minY, current.maxY)
+    offset.current = { x, y }
+    panel.style.translate = `${x}px ${y}px`
+  }
+
+  const endDrag = (event: PointerEvent<HTMLElement>) => {
+    if (drag.current) {
+      drag.current = null
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
 
   // Escape closes it, unless something inside used it first (e.g. the mention list).
   useEffect(() => {
@@ -112,7 +173,13 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
     >
       <HoneycombTexture stroke="rgba(227,180,0,.17)" mask={HONEYCOMB_MASK} />
 
-      <header className="flex shrink-0 items-center gap-2 border-b border-white/8 py-3 pr-3 pl-2.5">
+      <header
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="flex shrink-0 items-center gap-2 border-b border-white/8 py-3 pr-3 pl-2.5 select-none sm:cursor-grab sm:active:cursor-grabbing"
+      >
         <AlvyOrb size={30} state={stoppable ? "thinking" : "still"} />
         <h2 className="text-sm font-semibold">{t("title")}</h2>
         <div className="ml-auto flex shrink-0 items-center">
