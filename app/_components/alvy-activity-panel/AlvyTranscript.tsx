@@ -176,6 +176,8 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
   const [fullOpen, setFullOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [naming, setNaming] = useState(false)
+  // An .mp4 without pictures (e.g. an audio recording saved as one): only the player shows, not a black frame.
+  const [noPicture, setNoPicture] = useState(false)
   const status = transcript?.status ?? "ready"
   const speakers = transcript?.speakers ?? []
 
@@ -286,7 +288,16 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
         <div inert={!open} className="min-h-0 overflow-hidden">
           <div className="flex flex-col gap-2 border-t border-[#26262a] px-2.5 pt-3 pb-2.5">
             {file.url && kind === "video" && (
-              <video ref={ref} {...mediaProps} playsInline className="max-h-48 w-full rounded-lg bg-black" />
+              <video
+                ref={ref}
+                {...mediaProps}
+                onLoadedMetadata={(event) => {
+                  mediaProps.onLoadedMetadata(event)
+                  setNoPicture(event.currentTarget.videoWidth === 0)
+                }}
+                playsInline
+                className={noPicture ? "hidden" : "max-h-48 w-full rounded-lg bg-black"}
+              />
             )}
             {(file.url || transcript) && <div className="px-1"><Player playback={playback} marks={marks} /></div>}
             {failed && <p role="alert" className="px-1 text-[12.5px] text-red-300">{t("playbackFailed")}</p>}

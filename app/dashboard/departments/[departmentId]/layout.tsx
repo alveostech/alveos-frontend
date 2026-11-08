@@ -15,6 +15,7 @@ import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
 import { PageTabs } from "@/app/_components/page-tabs/PageTabs"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
+import { useAlvyFocus } from "@/app/_components/alvy-launcher/alvy-focus"
 import { usePinnedViews } from "@/app/_providers/pinned-views-provider"
 import type { DepartmentSchema } from "@/sdk/api"
 import type { OrganizationMembership } from "@/app/_types/session"
@@ -66,6 +67,7 @@ const DepartmentLayout = ({
   const loading = loadingDepartment || sessionLoading
   const health = useDepartmentHealth(targetDepartmentId)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  useAlvyFocus(department && { kind: "department", ref: department.name })
 
   useEffect(() => {
     let cancelled = false

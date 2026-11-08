@@ -15,6 +15,7 @@ import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import { ShareButton } from "@/app/_components/share-button/ShareButton"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
+import { useAlvyFocus } from "@/app/_components/alvy-launcher/alvy-focus"
 import { saveProject, toProjectSummary, type ProjectChanges } from "@/app/_lib/issues/projects-api"
 import { ISSUE_STATUS_KINDS, type ProjectSummary } from "@/app/_lib/issues/types"
 import { useIssueChipFilters } from "@/app/_lib/issues/use-issue-chip-filters"
@@ -41,6 +42,7 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
   const [issuesQuery, setIssuesQuery] = useProjectIssuesQueryState()
   const { activeFilters } = useIssueChipFilters(issuesQuery, setIssuesQuery, project.departments, { perDepartment: true })
   const canManage = useCanManageProject(project)
+  useAlvyFocus({ kind: "project", ref: project.name })
 
   const showSaved = (saved: ProjectSummarySchema) =>
     setProject(toProjectSummary(saved))

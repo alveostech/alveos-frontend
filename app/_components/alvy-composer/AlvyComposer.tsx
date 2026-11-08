@@ -47,14 +47,21 @@ type AlvyComposerProps = {
   department: AlvyDepartment | null
   onDepartmentChange: (departmentId: number) => void
   autoFocus?: boolean
+  /** What the question starts with, e.g. a mention of the page's project: read once, when it mounts. */
+  initialQuestion?: string
+  /**
+   * For a narrow box (Alvy's side panel): just the question, attach (icon only), dictation and send. Mentions
+   * are still typed after "@"; the department and auto-created tickets stay as last picked on the Alvy page.
+   */
+  compact?: boolean
 }
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
 
-const PILL = `inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-full border border-[#2a2a30] bg-[#0e0e10] px-[11px] text-[12.5px] text-[#d4d4d8] transition-colors duration-150 hover:bg-[#1a1a1e] ${FOCUS_RING}`
+const PILL = `inline-flex h-[30px] shrink-0 cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full border border-[#2a2a30] bg-[#0e0e10] px-[11px] text-[12.5px] text-[#d4d4d8] transition-colors duration-150 hover:bg-[#1a1a1e] ${FOCUS_RING}`
 
 // The same pill on a `Button`, which brings its own classes.
-const PILL_BUTTON = `h-[30px]! gap-1.5! border-[#2a2a30]! bg-[#0e0e10]! px-[11px]! text-[12.5px]! font-normal! text-[#d4d4d8]! hover:bg-[#1a1a1e]! [&_svg]:size-3.5 ${FOCUS_RING}`
+const PILL_BUTTON = `h-[30px]! shrink-0 gap-1.5! whitespace-nowrap border-[#2a2a30]! bg-[#0e0e10]! px-[11px]! text-[12.5px]! font-normal! text-[#d4d4d8]! hover:bg-[#1a1a1e]! [&_svg]:size-3.5 ${FOCUS_RING}`
 
 /** Longest question the API takes. */
 const MAX_QUESTION_LENGTH = 2000
@@ -65,12 +72,14 @@ const MAX_QUESTION_LENGTH = 2000
  */
 export const AlvyComposer = ({
   onSend, files, rejected, onAddFiles, onRemoveFile, onStop, departments, department, onDepartmentChange, autoFocus = false,
+  initialQuestion = "",
+  compact = false,
 }: AlvyComposerProps) => {
   const t = useTranslations("alvyComposer")
   const tMentions = useTranslations("alvyMentions")
   const tAskBar = useTranslations("askBar")
   const { enabled: autoCreate, change: changeAutoCreate } = useAutoCreateTickets()
-  const [question, setQuestion] = useState("")
+  const [question, setQuestion] = useState(initialQuestion)
   const [mention, setMention] = useState<MentionDraft | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const { mentions, searching } = useMentionSearch(mention?.query ?? null)
@@ -82,7 +91,9 @@ export const AlvyComposer = ({
   const departmentMenuId = useId()
   const uploading = files.some((file) => file.status === "uploading")
   const failed = files.filter((file) => file.status === "failed").length
-  const canSend = question.trim().length > 0 && !uploading && !onStop
+  const readyFiles = files.filter((file) => file.status === "ready")
+  // A file alone can go, without a question: it's sent with one asking Alvy to analyze it.
+  const canSend = (question.trim().length > 0 || readyFiles.length > 0) && !uploading && !onStop
 
   // Grows with the text, up to the height in its classes.
   useLayoutEffect(() => {
@@ -95,7 +106,7 @@ export const AlvyComposer = ({
 
   const send = () => {
     if (canSend) {
-      onSend(question.trim())
+      onSend(question.trim() || t("analyzeFiles", { count: readyFiles.length, name: readyFiles[0]?.name ?? "" }))
       setQuestion("")
     }
   }
@@ -188,8 +199,8 @@ export const AlvyComposer = ({
   const listOpen = mention !== null
 
   return (
-    <div className="w-full rounded-[22px] border border-[rgba(245,211,59,.18)] bg-linear-to-b from-[rgba(245,211,59,.10)] to-[rgba(245,211,59,.03)] p-1.5">
-      <div className="flex items-center justify-between gap-3 px-3 pt-1.5 pb-2 text-[12.5px]">
+    <div className={compact ? "w-full" : "w-full rounded-[22px] border border-[rgba(245,211,59,.18)] bg-linear-to-b from-[rgba(245,211,59,.10)] to-[rgba(245,211,59,.03)] p-1.5"}>
+      <div className={`items-center justify-between gap-3 px-3 pt-1.5 pb-2 text-[12.5px] ${compact ? "hidden" : "flex"}`}>
         <span className="flex min-w-0 items-center gap-1.5 text-[#e9d27a]">
           <Zap aria-hidden size={13} className="shrink-0" />
           <span className="truncate">{t("permissions")}</span>
@@ -200,7 +211,10 @@ export const AlvyComposer = ({
         </span>
       </div>
 
-      <div ref={mentionBoxRef} className="relative rounded-[17px] border border-[#26262c] bg-[#0a0a0c] px-3.5 pt-3.5 pb-3 focus-within:border-[#f5d33b]/40">
+      <div
+        ref={mentionBoxRef}
+        className={`relative border border-[#26262c] bg-[#0a0a0c] focus-within:border-[#f5d33b]/40 ${compact ? "rounded-[14px] px-3 pt-3 pb-2.5" : "rounded-[17px] px-3.5 pt-3.5 pb-3"}`}
+      >
         {listOpen && (
           <div className="absolute right-0 bottom-full left-0 z-20 mb-2 overflow-hidden rounded-xl border border-[#2a2a30] bg-[#141416] shadow-[0_12px_32px_rgb(0_0_0/0.5)] sm:right-auto sm:w-96">
             {mention.source === "button" && (
@@ -261,16 +275,17 @@ export const AlvyComposer = ({
           aria-expanded={mention?.source === "typed"}
           aria-controls={mention?.source === "typed" ? mentionListId : undefined}
           aria-activedescendant={mention?.source === "typed" && mentions.length > 0 ? mentionOptionId(mentionListId, activeIndex) : undefined}
-          placeholder={t("placeholder")}
-          aria-label={t("placeholder")}
-          className="block max-h-48 min-h-[42px] w-full resize-none bg-transparent text-[15px] leading-[1.45] text-[#f4f4f5] outline-none placeholder:text-[#5c5c66]"
+          placeholder={compact ? t("compactPlaceholder") : t("placeholder")}
+          aria-label={compact ? t("compactPlaceholder") : t("placeholder")}
+          className={`block max-h-48 w-full resize-none bg-transparent leading-[1.45] text-[#f4f4f5] outline-none placeholder:text-[#5c5c66] ${compact ? "min-h-[24px] text-[13.5px]" : "min-h-[42px] text-[15px]"}`}
         />
 
         {uploading && <p role="status" className="mt-1 text-[12.5px] text-[#a1a1aa]">{t("uploading")}</p>}
         {failed > 0 && <p role="alert" className="mt-1 text-[12.5px] text-red-300">{t("uploadFailed", { count: failed })}</p>}
         {rejected > 0 && <p role="alert" className="mt-1 text-[12.5px] text-red-300">{t("rejected", { count: rejected })}</p>}
 
-        <div className="mt-2 flex items-center gap-2">
+        {/* Wraps in a narrow box (Alvy's side panel), the dictation and send buttons staying on the right. */}
+        <div className="mt-2 flex flex-wrap items-center gap-2">
           <input
             ref={fileInputRef}
             type="file"
@@ -282,11 +297,23 @@ export const AlvyComposer = ({
               event.target.value = ""
             }}
           />
-          <button type="button" onClick={() => fileInputRef.current?.click()} className={PILL}>
-            <Paperclip aria-hidden size={14} />
-            {t("importFile")}
-          </button>
-          <button
+          {compact ? (
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label={t("importFile")}
+              title={t("importFile")}
+              className={`flex size-8 cursor-pointer items-center justify-center rounded-full text-[#a1a1aa] transition-colors duration-150 hover:bg-[#1a1a1e] hover:text-[#f4f4f5] ${FOCUS_RING}`}
+            >
+              <Paperclip aria-hidden size={16} />
+            </button>
+          ) : (
+            <button type="button" onClick={() => fileInputRef.current?.click()} className={PILL}>
+              <Paperclip aria-hidden size={14} />
+              {t("importFile")}
+            </button>
+          )}
+          {!compact && <button
             type="button"
             aria-expanded={mention?.source === "button"}
             onClick={() => {
@@ -297,8 +324,8 @@ export const AlvyComposer = ({
           >
             <AtSign aria-hidden size={14} />
             {t("cite")}
-          </button>
-          {department && (
+          </button>}
+          {!compact && department && (
             <Menu
               id={departmentMenuId}
               side="top"

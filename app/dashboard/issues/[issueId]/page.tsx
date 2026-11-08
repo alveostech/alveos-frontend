@@ -2,6 +2,7 @@
 
 import { use } from "react"
 import { notFound, useRouter } from "next/navigation"
+import { useAlvyFocus } from "@/app/_components/alvy-launcher/alvy-focus"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { PinIssueButton } from "@/app/_components/issue-detail/PinIssueButton"
 import { useIssueManageActions } from "@/app/_components/issue-detail/use-issue-manage-actions"
@@ -18,6 +19,7 @@ const IssuePage = ({ params }: PageProps<"/dashboard/issues/[issueId]">) => {
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   const issue = data?.issue
+  useAlvyFocus(issue ? { kind: "issue", ref: issue.title } : null)
   const actions = useIssueManageActions({
     issue: data?.departmentAccess ? data.issue : null,
     idPrefix: "issue-page",
