@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { Maximize2, Plus, X } from "lucide-react"
+import { Maximize2, Plus, X, Zap } from "lucide-react"
 import { useTranslations, type Messages } from "next-intl"
 import { AlvyComposer } from "@/app/_components/alvy-composer/AlvyComposer"
 import { useAlvyDepartment } from "@/app/_components/alvy-composer/use-alvy-department"
@@ -55,6 +55,7 @@ type AlvySidePanelProps = {
  */
 export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps) => {
   const t = useTranslations("alvyLauncher")
+  const tComposer = useTranslations("alvyComposer")
   const router = useRouter()
   const panelRef = useRef<HTMLElement>(null)
   const { activeId, exchanges, ask, reset, confirm, dismiss, stoppable, stop } = useAssistantConversation()
@@ -112,11 +113,6 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       <header className="flex shrink-0 items-center gap-2 border-b border-white/8 py-3 pr-3 pl-2.5">
         <AlvyOrb size={30} state={stoppable ? "thinking" : "still"} />
         <h2 className="text-sm font-semibold">{t("title")}</h2>
-        {context && (
-          <span className="ml-1 min-w-0 truncate rounded-full border border-[#2a2a30] bg-[#0e0e11] px-2.5 py-0.5 text-xs text-[#b4b4bc]">
-            {context}
-          </span>
-        )}
         <div className="ml-auto flex shrink-0 items-center">
           {exchanges.length > 0 && (
             <Button variant="ghost" size="sm" square icon={Plus} aria-label={t("newConversation")} title={t("newConversation")} onClick={reset} className={ICON_BUTTON} />
@@ -151,10 +147,17 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       </div>
 
       <div className="shrink-0 p-3">
+        {/* What Alvy takes the question to be about, right above it. */}
+        {context && (
+          <span className="mb-2 ml-1 inline-flex max-w-full truncate rounded-full border border-[#2a2a30] bg-[#0e0e11] px-2.5 py-0.5 text-xs text-[#b4b4bc]">
+            {context}
+          </span>
+        )}
         {/* Remounted per page, so that it starts with a mention of what's on screen. */}
         <AlvyComposer
           key={mention}
           initialQuestion={mention}
+          compact
           onSend={handleAsk}
           files={files}
           rejected={rejected}
@@ -165,6 +168,11 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
           department={department}
           onDepartmentChange={selectDepartment}
         />
+        {/* The compact composer leaves out its permissions bar: said here, under it. */}
+        <p className="mt-2 mr-1 flex items-center justify-end gap-1.5 text-[11.5px] text-[#a1a1aa]">
+          <Zap aria-hidden size={12} className="shrink-0 text-[#e9d27a]" />
+          {tComposer("permissions")}
+        </p>
       </div>
     </aside>
   )

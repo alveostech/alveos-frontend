@@ -1516,6 +1516,7 @@
     "permissions": "Alvy acts with your permissions",
     "autoCreate": "Create tickets on its own",
     "placeholder": "Ask anything or drag audio, video, email here…",
+    "compactPlaceholder": "Ask Alvy…",
     "importFile": "Import file",
     "cite": "Mention",
     "department": "Department: {name}",

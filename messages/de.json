@@ -1516,6 +1516,7 @@
     "permissions": "Alvy handelt mit deinen Berechtigungen",
     "autoCreate": "Tickets selbst erstellen",
     "placeholder": "Frag etwas oder zieh Audio, Video, E-Mail hierher…",
+    "compactPlaceholder": "Frag Alvy…",
     "importFile": "Datei importieren",
     "cite": "Erwähnen",
     "department": "Abteilung: {name}",
