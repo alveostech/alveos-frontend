@@ -16,14 +16,16 @@ import { useTranslations } from "next-intl"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import { Breadcrumb } from "@/app/_components/breadcrumb/Breadcrumb"
 import { Chip } from "@/app/_components/chip/Chip"
+import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOverlay"
 import { Input } from "@/app/_components/input/Input"
 import { Menu } from "@/app/_components/menu/Menu"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { TreeView, type TreeNode } from "@/app/_components/tree-view/TreeView"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
 import { descendantFolderIds, folderPath } from "@/app/_lib/knowledge/folders"
-import { KnowledgeRequestError, knowledgeApi } from "@/app/_lib/knowledge/knowledge-api"
+import { KnowledgeRequestError, checkDocument, knowledgeApi, type CheckedDocument } from "@/app/_lib/knowledge/knowledge-api"
 import {
   canWriteSpace,
   fromSpaceParam,
@@ -122,6 +124,7 @@ export const KnowledgeExplorer = ({
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<"nameTaken" | "failed" | null>(null)
   const [downloadError, setDownloadError] = useState(false)
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
 
   const requestedSpace = fromSpaceParam(query.space)
   const space =
@@ -457,6 +460,39 @@ export const KnowledgeExplorer = ({
       .catch(() => setAnnouncement(t("announcement.reindexFailed", { name: item.title })))
   }
 
+  // No dialog: the row's draft chip shows it being written
+  const generateDraft = (item: KnowledgeItem) => {
+    const itemSpace = spaceOf(item)
+    if (!itemSpace) {
+      return
+    }
+    void knowledgeApi
+      .generateDocumentDraft(organizationId, itemSpace, item.id)
+      .then(() => {
+        setAnnouncement(t("announcement.drafting", { name: item.title }))
+        itemsQuery.reload()
+      })
+      .catch(() => showToast(t("announcement.draftFailed", { name: item.title })))
+  }
+
+  // Files dropped on the page: each one a document of the folder on screen, with an article drafted from it
+  const dropFiles = async(files: File[]) => {
+    const target = { space, folderId: currentFolderId }
+    if (files.length === 0) {
+      return
+    }
+    showToast(t("drop.uploading", { count: files.length }))
+    const checked = await Promise.all(files.map(checkDocument))
+    const accepted = checked.filter((document): document is CheckedDocument => !("refusal" in document))
+    const uploads = await Promise.allSettled(accepted.map((document) =>
+      knowledgeApi.uploadDocument(organizationId, target.space, target.folderId, document, true)))
+    const uploaded = uploads.filter(({ status }) => status === "fulfilled").length
+    itemsQuery.reload()
+    showToast(uploaded === files.length
+      ? t("drop.drafting", { count: uploaded })
+      : t("drop.someRefused", { count: files.length - uploaded, total: files.length }))
+  }
+
   const newMenuItems = [
     {
       id: "folder",
@@ -658,6 +694,7 @@ export const KnowledgeExplorer = ({
               }
               onDelete={requestDelete}
               onReindex={reindexItem}
+              onGenerateDraft={generateDraft}
               onMove={requestMove}
               onEditItem={editItem}
             />
@@ -680,6 +717,10 @@ export const KnowledgeExplorer = ({
       <p role="status" className="sr-only">
         {announcement}
       </p>
+      {writable && !searchQuery && (
+        <FileDropOverlay label={t("drop.label", { space: space.name })} onDrop={(files) => void dropFiles(files)} />
+      )}
+      <Toast toast={toast} onDismiss={dismissToast} />
 
       <FolderModal
         open={dialogOpen && dialog.kind === "folder"}
@@ -740,15 +781,15 @@ export const KnowledgeExplorer = ({
         uploading={busy}
         uploadError={actionError !== null}
         onClose={closeDialog}
-        onAdd={(file, mimeType) => {
+        onAdd={(document, withDraft) => {
           if (dialog.kind !== "document") {
             return
           }
           const { space: documentSpace, folderId } = dialog
           runAction(async() => {
-            await knowledgeApi.uploadDocument(organizationId, documentSpace, folderId, file, mimeType)
+            await knowledgeApi.uploadDocument(organizationId, documentSpace, folderId, document, withDraft)
             itemsQuery.reload()
-            return t("announcement.created", { name: file.name })
+            return t("announcement.created", { name: document.file.name })
           })
         }}
       />

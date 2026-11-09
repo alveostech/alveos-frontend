@@ -11,6 +11,7 @@ import {
   NotebookPen,
   Pencil,
   RefreshCw,
+  Sparkles,
   Trash2,
   type LucideIcon,
 } from "lucide-react"
@@ -31,6 +32,7 @@ import {
   type KnowledgeItemType,
   type KnowledgeSnippet,
 } from "@/app/_lib/knowledge/types"
+import { DraftStatus } from "./DraftStatus"
 import { IndexStatus } from "./IndexStatus"
 
 export type ExplorerRow =
@@ -70,6 +72,8 @@ type ExplorerTableProps = {
   onEditItem: (item: KnowledgeItem) => void
   /** Queues an article or document for search indexing again. */
   onReindex: (item: KnowledgeItem) => void
+  /** Asks for an article draft of a document, or again after it failed. */
+  onGenerateDraft: (item: KnowledgeItem) => void
 }
 
 export const ExplorerTable = ({
@@ -87,6 +91,7 @@ export const ExplorerTable = ({
   onMove,
   onEditItem,
   onReindex,
+  onGenerateDraft,
 }: ExplorerTableProps) => {
   const t = useTranslations("knowledgeExplorer")
   const format = useFormatter()
@@ -125,6 +130,17 @@ export const ExplorerTable = ({
           },
         ]
       : []),
+    // not while one is being written, nor once it is: the draft is then its own row
+    ...(row.kind === "item" && row.item.type === "DOCUMENT" && (row.item.draftStatus === null || row.item.draftStatus === "FAILED")
+      ? [
+          {
+            id: "generateDraft",
+            label: row.item.draftStatus === "FAILED" ? t("actions.retryDraft") : t("actions.generateDraft"),
+            icon: Sparkles,
+            onSelect: () => onGenerateDraft(row.item),
+          },
+        ]
+      : []),
     {
       id: "delete",
       label: t("actions.delete"),
@@ -155,6 +171,7 @@ export const ExplorerTable = ({
               )}
               {row.kind === "item" && row.item.isDraft && <Chip tone="warning">{t("draft.chip")}</Chip>}
               {row.kind === "item" && <IndexStatus item={row.item} />}
+              {row.kind === "item" && <DraftStatus item={row.item} />}
             </span>
             {snippet && (
               <span className="line-clamp-2 pl-6.5 text-xs font-normal text-zinc-500 dark:text-zinc-400">

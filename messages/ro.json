@@ -314,7 +314,9 @@
       "rename": "Redenumește",
       "delete": "Șterge",
       "reindex": "Indexează din nou",
-      "move": "Mută"
+      "move": "Mută",
+      "generateDraft": "Scrie un articol",
+      "retryDraft": "Scrie din nou articolul"
     },
     "emptyFolder": "Acest dosar este gol",
     "emptyFolderHint": "Folosește Nou ca să adaugi un dosar, un articol, un document sau un site web.",
@@ -327,7 +329,9 @@
       "deleted": "{name} a fost șters.",
       "reindexing": "{name} va fi indexat din nou.",
       "reindexFailed": "{name} nu a putut fi indexat din nou.",
-      "moved": "{name} a fost mutat."
+      "moved": "{name} a fost mutat.",
+      "drafting": "Se scrie o ciornă de articol din {name}.",
+      "draftFailed": "Nu am putut scrie un articol din {name}."
     },
     "folderModal": {
       "newTitle": "Dosar nou",
@@ -366,8 +370,10 @@
       "title": "Încarcă document",
       "fileLabel": "Fișier",
       "submit": "Adaugă documentul",
-      "fileHint": "PDF, Word (.docx), text sau Markdown, până la 25 MB.",
-      "uploadError": "Documentul nu a putut fi încărcat. Încearcă din nou."
+      "fileHint": "Documente (PDF, Word, text, Markdown) până la 25 MB, imagini până la 5 MB, înregistrări de până la 2 ore.",
+      "uploadError": "Documentul nu a putut fi încărcat. Încearcă din nou.",
+      "generateDraft": "Scrie un articol din el",
+      "generateDraftHint": "Alvy citește fișierul (o înregistrare, după transcriere) și scrie alături o ciornă, pe care o poți revizui și publica."
     },
     "websiteModal": {
       "title": "Adaugă site web",
@@ -385,8 +391,10 @@
       "contentRequired": "Scrie un conținut.",
       "emptyDocument": "Alege un fișier care nu este gol.",
       "invalidUrl": "Introdu un URL valid care începe cu https:// sau http://.",
-      "unsupportedDocument": "Alege un fișier PDF, Word (.docx), text sau Markdown.",
-      "documentTooLarge": "Alege un fișier de cel mult 25 MB."
+      "unsupportedDocument": "Alege un fișier PDF, Word (.docx), text, Markdown, o imagine sau o înregistrare (mp3, m4a, wav, mp4, mov).",
+      "documentTooLarge": "Fișierul este prea mare: documente până la 25 MB, imagini până la 5 MB, audio până la 300 MB, video până la 2 GB.",
+      "recordingTooLong": "Înregistrările pot dura cel mult 2 ore.",
+      "recordingUnreadable": "Nu am putut citi durata înregistrării. Încearcă alt fișier."
     },
     "loadError": "Baza de cunoștințe nu a putut fi încărcată. Încearcă din nou.",
     "downloadError": "Documentul nu a putut fi descărcat. Încearcă din nou.",
@@ -419,6 +427,22 @@
     "organizationLink": {
       "title": "Cunoștințele organizației",
       "hint": "Partajate cu toate departamentele"
+    },
+    "draftStatus": {
+      "processing": "Se scrie articolul…",
+      "processingHint": "Alvy scrie o ciornă de articol din acest fișier: va apărea în acest folder.",
+      "failed": "Ciornă eșuată",
+      "failures": {
+        "UNSUPPORTED": "Fișierul nu poate fi citit (un PDF scanat, un fișier gol sau o înregistrare în care nu se spune nimic).",
+        "UNAVAILABLE": "Alvy nu este disponibil acum. Încearcă mai târziu.",
+        "FAILED": "Ceva nu a mers. Încearcă din nou."
+      }
+    },
+    "drop": {
+      "label": "Plasează fișierele aici pentru a le adăuga în {space} și a scrie un articol din fiecare",
+      "uploading": "{count, plural, one {Se încarcă # fișier…} few {Se încarcă # fișiere…} other {Se încarcă # de fișiere…}}",
+      "drafting": "{count, plural, one {# fișier adăugat: ciorna articolului se scrie.} few {# fișiere adăugate: ciornele articolelor se scriu.} other {# de fișiere adăugate: ciornele articolelor se scriu.}}",
+      "someRefused": "{count, plural, one {# din {total} fișiere nu a putut fi adăugat: verifică tipul și dimensiunea.} few {# din {total} fișiere nu au putut fi adăugate: verifică tipul și dimensiunea.} other {# din {total} de fișiere nu au putut fi adăugate: verifică tipul și dimensiunea.}}"
     }
   },
   "plugins": {

@@ -94,9 +94,10 @@ export const useKnowledgeItems = ({
     }
   }, [enabled, organizationId, departmentId, projectId, folderId, page, sorter, reloadKey])
 
-  const indexing = items.some((item) => isIndexable(item) && item.indexStatus === "PENDING")
+  // being indexed, or a document's article draft being written
+  const indexing = items.some((item) => (isIndexable(item) && item.indexStatus === "PENDING") || item.draftStatus === "PROCESSING")
 
-  // re-armed by every fetch (new `items`), until nothing on the page is pending
+  // re-armed by every fetch (new `items`), until nothing on the page is pending or processing
   useEffect(() => {
     if (!enabled || !indexing) {
       return

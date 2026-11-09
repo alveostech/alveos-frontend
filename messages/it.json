@@ -314,7 +314,9 @@
       "rename": "Rinomina",
       "delete": "Elimina",
       "reindex": "Indicizza di nuovo",
-      "move": "Sposta"
+      "move": "Sposta",
+      "generateDraft": "Scrivi un articolo",
+      "retryDraft": "Riprova a scrivere l’articolo"
     },
     "emptyFolder": "Questa cartella è vuota",
     "emptyFolderHint": "Usa Nuovo per aggiungere una cartella, un articolo, un documento o un sito web.",
@@ -327,7 +329,9 @@
       "deleted": "{name} eliminato.",
       "reindexing": "{name} verrà indicizzato di nuovo.",
       "reindexFailed": "Non è stato possibile indicizzare di nuovo {name}.",
-      "moved": "Spostamento completato: {name}."
+      "moved": "Spostamento completato: {name}.",
+      "drafting": "Bozza di articolo in scrittura da {name}.",
+      "draftFailed": "Non è stato possibile scrivere un articolo da {name}."
     },
     "folderModal": {
       "newTitle": "Nuova cartella",
@@ -366,8 +370,10 @@
       "title": "Carica documento",
       "fileLabel": "File",
       "submit": "Aggiungi documento",
-      "fileHint": "PDF, Word (.docx), testo o Markdown, fino a 25 MB.",
-      "uploadError": "Impossibile caricare il documento. Riprova."
+      "fileHint": "Documenti (PDF, Word, testo, Markdown) fino a 25 MB, immagini fino a 5 MB, registrazioni fino a 2 ore.",
+      "uploadError": "Impossibile caricare il documento. Riprova.",
+      "generateDraft": "Scrivi un articolo dal file",
+      "generateDraftHint": "Alvy legge il file (una registrazione dopo la trascrizione) e scrive una bozza accanto, da rivedere e pubblicare."
     },
     "websiteModal": {
       "title": "Aggiungi sito web",
@@ -385,8 +391,10 @@
       "contentRequired": "Scrivi del contenuto.",
       "emptyDocument": "Scegli un file non vuoto.",
       "invalidUrl": "Inserisci un URL valido che inizi con https:// o http://.",
-      "unsupportedDocument": "Scegli un file PDF, Word (.docx), di testo o Markdown.",
-      "documentTooLarge": "Scegli un file di massimo 25 MB."
+      "unsupportedDocument": "Scegli un file PDF, Word (.docx), di testo, Markdown, un’immagine o una registrazione (mp3, m4a, wav, mp4, mov).",
+      "documentTooLarge": "Il file è troppo grande: documenti fino a 25 MB, immagini fino a 5 MB, audio fino a 300 MB, video fino a 2 GB.",
+      "recordingTooLong": "Le registrazioni possono durare al massimo 2 ore.",
+      "recordingUnreadable": "Non è stato possibile leggere la durata della registrazione. Prova con un altro file."
     },
     "loadError": "Impossibile caricare la knowledge base. Riprova.",
     "downloadError": "Impossibile scaricare il documento. Riprova.",
@@ -419,6 +427,22 @@
     "organizationLink": {
       "title": "Conoscenza dell’organizzazione",
       "hint": "Condivisa con tutti i reparti"
+    },
+    "draftStatus": {
+      "processing": "Bozza in scrittura…",
+      "processingHint": "Alvy sta scrivendo una bozza di articolo da questo file: comparirà in questa cartella.",
+      "failed": "Bozza non riuscita",
+      "failures": {
+        "UNSUPPORTED": "Il file non si può leggere (un PDF scansionato, un file vuoto o una registrazione in cui non si dice nulla).",
+        "UNAVAILABLE": "Alvy non è disponibile al momento. Riprova più tardi.",
+        "FAILED": "Qualcosa è andato storto. Riprova."
+      }
+    },
+    "drop": {
+      "label": "Rilascia i file per aggiungerli a {space} e scrivere un articolo da ciascuno",
+      "uploading": "{count, plural, one {Caricamento di # file…} other {Caricamento di # file…}}",
+      "drafting": "{count, plural, one {# file aggiunto: la bozza dell’articolo è in scrittura.} other {# file aggiunti: le bozze degli articoli sono in scrittura.}}",
+      "someRefused": "{count, plural, one {# file su {total} non è stato aggiunto: controlla tipo e dimensione.} other {# file su {total} non sono stati aggiunti: controlla tipo e dimensione.}}"
     }
   },
   "plugins": {

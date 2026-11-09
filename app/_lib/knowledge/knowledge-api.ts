@@ -1,4 +1,5 @@
 import client from "@/sdk/client"
+import { RECORDING_EXTENSIONS, checkRecording, recordingMimeType, type RecordingRefusal } from "@/app/_lib/recordings/recordings"
 import type { DocumentItem, KnowledgeSpace, KnowledgeSpaceRef, OpenedArticle } from "./types"
 
 /*
@@ -47,21 +48,61 @@ const MIME_TYPES_BY_EXTENSION: Record<string, DocumentMimeType> = {
   markdown: "text/markdown",
 }
 
+// images are stored, not searched: the language model reads them for a draft
+const IMAGE_MIME_TYPES_BY_EXTENSION: Record<string, DocumentMimeType> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+}
+
 const DOCUMENT_MIME_TYPES = new Set<string>(Object.values(MIME_TYPES_BY_EXTENSION))
+const IMAGE_MIME_TYPES = new Set<string>(Object.values(IMAGE_MIME_TYPES_BY_EXTENSION))
 
-/** For the file input's `accept`. */
-export const DOCUMENT_ACCEPT = Object.keys(MIME_TYPES_BY_EXTENSION).map((extension) => `.${extension}`).join(",")
+/** For the file input's `accept`: documents, images and recordings. */
+export const DOCUMENT_ACCEPT = [...Object.keys(MIME_TYPES_BY_EXTENSION), ...Object.keys(IMAGE_MIME_TYPES_BY_EXTENSION), ...RECORDING_EXTENSIONS]
+  .map((extension) => `.${extension}`).join(",")
 
-export const MAX_DOCUMENT_SIZE = 25 * 1024 * 1024
+// as the API's limits (domains/knowledge/items); recordings have their own, checked by `checkRecording`
+const MAX_DOCUMENT_SIZE = 25 * 1024 * 1024
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
-/** The file's type as the API accepts it, `null` if unsupported. Browsers often
- * report no type (or a non-standard one) for Markdown: fall back on the extension. */
+/** The file's type as the API accepts it, `null` if unsupported. Browsers often report no type (or a
+ * non-standard one) for Markdown and recordings: fall back on the extension. */
 export const documentMimeType = (file: File): DocumentMimeType | null => {
-  if (DOCUMENT_MIME_TYPES.has(file.type)) {
+  const recording = recordingMimeType(file)
+  if (recording) {
+    return recording
+  }
+  if (DOCUMENT_MIME_TYPES.has(file.type) || IMAGE_MIME_TYPES.has(file.type)) {
     return file.type as DocumentMimeType
   }
   const extension = file.name.split(".").pop()?.toLowerCase() ?? ""
-  return MIME_TYPES_BY_EXTENSION[extension] ?? null
+  return MIME_TYPES_BY_EXTENSION[extension] ?? IMAGE_MIME_TYPES_BY_EXTENSION[extension] ?? null
+}
+
+/** Why a file can't be a document: empty, of a type the API doesn't take, or a recording's refusal. */
+export type DocumentRefusal = "empty" | "unsupported" | RecordingRefusal
+
+/** A file checked as the API will before it's uploaded: its type and, for a recording, its duration. */
+export type CheckedDocument = { file: File, mimeType: DocumentMimeType, durationSeconds?: number }
+
+/** Checks a file before it's uploaded as a document; a recording's duration is measured in the browser. */
+export const checkDocument = async(file: File): Promise<CheckedDocument | { refusal: DocumentRefusal }> => {
+  if (!file.size) {
+    return { refusal: "empty" }
+  }
+  const mimeType = documentMimeType(file)
+  if (!mimeType) {
+    return { refusal: "unsupported" }
+  }
+  if (recordingMimeType(file)) {
+    const recording = await checkRecording(file)
+    return "refusal" in recording ? recording : { file, mimeType, durationSeconds: recording.durationSeconds }
+  }
+  const maxSize = IMAGE_MIME_TYPES.has(mimeType) ? MAX_IMAGE_SIZE : MAX_DOCUMENT_SIZE
+  return file.size > maxSize ? { refusal: "tooLarge" } : { file, mimeType }
 }
 
 // --- Calls --------------------------------------------------------------------
@@ -100,13 +141,16 @@ export const knowledgeApi = {
   reindexItem: async(organizationId: number, space: KnowledgeSpace, itemId: number) =>
     expectOk(await client.knowledge.reindexKnowledgeItem({ handler: spaceHandler(organizationId, space), itemId })),
 
-  /** Creates the document, PUTs the file to its presigned URL, then confirms the upload. */
+  /**
+   * Creates the document, PUTs the file to its presigned URL, then confirms the upload. With
+   * `generateDraft`, the API then drafts an article from it in the background (`draftStatus`).
+   */
   uploadDocument: async(
     organizationId: number,
     space: KnowledgeSpace,
     folderId: number | null,
-    file: File,
-    mimeType: DocumentMimeType,
+    { file, mimeType, durationSeconds }: CheckedDocument,
+    generateDraft = false,
   ): Promise<DocumentItem> => {
     const handler = spaceHandler(organizationId, space)
     const { item, uploadUrl } = expectOk(await client.knowledge.createKnowledgeDocument({
@@ -115,6 +159,8 @@ export const knowledgeApi = {
       title: file.name,
       mimeType,
       size: file.size,
+      durationSeconds,
+      generateDraft,
     }))
 
     // the URL is signed with this exact Content-Type
@@ -126,6 +172,10 @@ export const knowledgeApi = {
     const confirmed = expectOk(await client.knowledge.confirmKnowledgeDocumentUpload({ handler, itemId: item.id }))
     return confirmed as DocumentItem
   },
+
+  /** Asks for an article draft of a document: the first time, or again after it failed. */
+  generateDocumentDraft: async(organizationId: number, space: KnowledgeSpaceRef, itemId: number) =>
+    expectOk(await client.knowledge.generateKnowledgeDocumentDraft({ handler: spaceHandler(organizationId, space), itemId })) as DocumentItem,
 
   documentDownloadUrl: async(organizationId: number, space: KnowledgeSpaceRef, itemId: number) =>
     expectOk(await client.knowledge.getKnowledgeDocumentDownloadUrl({ handler: spaceHandler(organizationId, space), itemId })).url,

@@ -314,7 +314,9 @@
       "rename": "Rename",
       "delete": "Delete",
       "reindex": "Index again",
-      "move": "Move"
+      "move": "Move",
+      "generateDraft": "Draft an article",
+      "retryDraft": "Draft the article again"
     },
     "emptyFolder": "This folder is empty",
     "emptyFolderHint": "Use New to add a folder, an article, a document, or a website.",
@@ -327,7 +329,9 @@
       "deleted": "{name} deleted.",
       "reindexing": "{name} will be indexed again.",
       "reindexFailed": "Couldn't index {name} again.",
-      "moved": "{name} moved."
+      "moved": "{name} moved.",
+      "drafting": "An article is being drafted from {name}.",
+      "draftFailed": "Couldn’t draft an article from {name}."
     },
     "folderModal": {
       "newTitle": "New folder",
@@ -366,8 +370,10 @@
       "title": "Upload document",
       "fileLabel": "File",
       "submit": "Add document",
-      "fileHint": "PDF, Word (.docx), text, or Markdown, up to 25 MB.",
-      "uploadError": "Couldn’t upload the document. Try again."
+      "fileHint": "Documents (PDF, Word, text, Markdown) up to 25 MB, images up to 5 MB, recordings up to 2 hours.",
+      "uploadError": "Couldn’t upload the document. Try again.",
+      "generateDraft": "Draft an article from it",
+      "generateDraftHint": "Alvy reads the file (a recording once transcribed) and writes a draft next to it, for you to review and publish."
     },
     "websiteModal": {
       "title": "Add website",
@@ -385,8 +391,10 @@
       "contentRequired": "Write some content.",
       "emptyDocument": "Choose a non-empty file.",
       "invalidUrl": "Enter a valid URL starting with https:// or http://.",
-      "unsupportedDocument": "Choose a PDF, Word (.docx), text, or Markdown file.",
-      "documentTooLarge": "Choose a file of 25 MB or less."
+      "unsupportedDocument": "Choose a PDF, Word (.docx), text, Markdown, image or recording (mp3, m4a, wav, mp4, mov) file.",
+      "documentTooLarge": "The file is too large: documents up to 25 MB, images up to 5 MB, audio up to 300 MB, video up to 2 GB.",
+      "recordingTooLong": "Recordings can be at most 2 hours long.",
+      "recordingUnreadable": "Couldn’t read how long this recording is. Try another file."
     },
     "loadError": "Couldn’t load the knowledge base. Try again.",
     "downloadError": "Couldn’t download the document. Try again.",
@@ -419,6 +427,22 @@
     "organizationLink": {
       "title": "Organization knowledge",
       "hint": "Shared with every department"
+    },
+    "draftStatus": {
+      "processing": "Drafting article…",
+      "processingHint": "Alvy is writing an article draft from this file: it will appear in this folder.",
+      "failed": "Draft failed",
+      "failures": {
+        "UNSUPPORTED": "The file can’t be read (a scanned PDF, an empty file, or nothing said in the recording).",
+        "UNAVAILABLE": "Alvy isn’t available right now. Try again later.",
+        "FAILED": "Something went wrong. Try again."
+      }
+    },
+    "drop": {
+      "label": "Drop files to add them to {space} and draft an article from each",
+      "uploading": "{count, plural, one {Uploading # file…} other {Uploading # files…}}",
+      "drafting": "{count, plural, one {# file added: its article draft is being written.} other {# files added: their article drafts are being written.}}",
+      "someRefused": "{count, plural, one {# of {total} files couldn’t be added: check its type and size.} other {# of {total} files couldn’t be added: check their type and size.}}"
     }
   },
   "plugins": {

@@ -314,7 +314,9 @@
       "rename": "Umbenennen",
       "delete": "Löschen",
       "reindex": "Erneut indexieren",
-      "move": "Verschieben"
+      "move": "Verschieben",
+      "generateDraft": "Artikel entwerfen",
+      "retryDraft": "Artikel erneut entwerfen"
     },
     "emptyFolder": "Dieser Ordner ist leer",
     "emptyFolderHint": "Füge über „Neu“ einen Ordner, einen Artikel, ein Dokument oder eine Website hinzu.",
@@ -327,7 +329,9 @@
       "deleted": "{name} gelöscht.",
       "reindexing": "{name} wird erneut indexiert.",
       "reindexFailed": "{name} konnte nicht erneut indexiert werden.",
-      "moved": "{name} verschoben."
+      "moved": "{name} verschoben.",
+      "drafting": "Aus {name} wird ein Artikel entworfen.",
+      "draftFailed": "Aus {name} konnte kein Artikel entworfen werden."
     },
     "folderModal": {
       "newTitle": "Neuer Ordner",
@@ -366,8 +370,10 @@
       "title": "Dokument hochladen",
       "fileLabel": "Datei",
       "submit": "Dokument hinzufügen",
-      "fileHint": "PDF, Word (.docx), Text oder Markdown, bis 25 MB.",
-      "uploadError": "Das Dokument konnte nicht hochgeladen werden. Versuch es noch einmal."
+      "fileHint": "Dokumente (PDF, Word, Text, Markdown) bis 25 MB, Bilder bis 5 MB, Aufnahmen bis 2 Stunden.",
+      "uploadError": "Das Dokument konnte nicht hochgeladen werden. Versuch es noch einmal.",
+      "generateDraft": "Einen Artikel daraus entwerfen",
+      "generateDraftHint": "Alvy liest die Datei (eine Aufnahme nach der Transkription) und schreibt daneben einen Entwurf, den du prüfen und veröffentlichen kannst."
     },
     "websiteModal": {
       "title": "Website hinzufügen",
@@ -385,8 +391,10 @@
       "contentRequired": "Schreib etwas Inhalt.",
       "emptyDocument": "Wähle eine Datei, die nicht leer ist.",
       "invalidUrl": "Gib eine gültige URL ein, die mit https:// oder http:// beginnt.",
-      "unsupportedDocument": "Wähle eine PDF-, Word- (.docx), Text- oder Markdown-Datei.",
-      "documentTooLarge": "Wähle eine Datei mit höchstens 25 MB."
+      "unsupportedDocument": "Wähle eine PDF-, Word- (.docx), Text- oder Markdown-Datei, ein Bild oder eine Aufnahme (mp3, m4a, wav, mp4, mov).",
+      "documentTooLarge": "Die Datei ist zu groß: Dokumente bis 25 MB, Bilder bis 5 MB, Audio bis 300 MB, Video bis 2 GB.",
+      "recordingTooLong": "Aufnahmen dürfen höchstens 2 Stunden lang sein.",
+      "recordingUnreadable": "Die Länge der Aufnahme konnte nicht gelesen werden. Versuch es mit einer anderen Datei."
     },
     "loadError": "Die Wissensdatenbank konnte nicht geladen werden. Versuch es noch einmal.",
     "downloadError": "Das Dokument konnte nicht heruntergeladen werden. Versuch es noch einmal.",
@@ -419,6 +427,22 @@
     "organizationLink": {
       "title": "Wissen der Organisation",
       "hint": "Mit allen Abteilungen geteilt"
+    },
+    "draftStatus": {
+      "processing": "Artikel wird entworfen…",
+      "processingHint": "Alvy schreibt aus dieser Datei einen Artikelentwurf: Er erscheint in diesem Ordner.",
+      "failed": "Entwurf fehlgeschlagen",
+      "failures": {
+        "UNSUPPORTED": "Die Datei kann nicht gelesen werden (ein gescanntes PDF, eine leere Datei oder eine Aufnahme, in der nichts gesagt wird).",
+        "UNAVAILABLE": "Alvy ist gerade nicht verfügbar. Versuch es später noch einmal.",
+        "FAILED": "Etwas ist schiefgelaufen. Versuch es noch einmal."
+      }
+    },
+    "drop": {
+      "label": "Dateien hier ablegen, um sie zu {space} hinzuzufügen und aus jeder einen Artikel zu entwerfen",
+      "uploading": "{count, plural, one {# Datei wird hochgeladen…} other {# Dateien werden hochgeladen…}}",
+      "drafting": "{count, plural, one {# Datei hinzugefügt: Ihr Artikelentwurf wird geschrieben.} other {# Dateien hinzugefügt: Ihre Artikelentwürfe werden geschrieben.}}",
+      "someRefused": "{count, plural, one {# von {total} Dateien konnte nicht hinzugefügt werden: Prüfe Typ und Größe.} other {# von {total} Dateien konnten nicht hinzugefügt werden: Prüfe Typ und Größe.}}"
     }
   },
   "plugins": {
