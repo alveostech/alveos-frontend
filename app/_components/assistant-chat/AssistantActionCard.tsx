@@ -64,7 +64,7 @@ const ActionPreview = ({ action }: { action: AssistantAction }) => {
             {preview.labels && preview.labels.length > 0 && <Detail label={t("fields.labels")}>{preview.labels.join(", ")}</Detail>}
           </dl>
           {preview.description && (
-            <MarkdownPreview className="prose-invert max-h-40 overflow-auto text-[12.5px]">{preview.description}</MarkdownPreview>
+            <MarkdownPreview className="dark:prose-invert max-h-40 overflow-auto text-[12.5px]">{preview.description}</MarkdownPreview>
           )}
         </>
       )
@@ -90,7 +90,7 @@ const ActionPreview = ({ action }: { action: AssistantAction }) => {
           <dl><Detail label={t("fields.space")}>{preview.space}</Detail></dl>
           <details className="text-[12.5px] text-fg-muted">
             <summary className="cursor-pointer">{t("showContent")}</summary>
-            <MarkdownPreview className="prose-invert mt-2 max-h-72 overflow-auto text-[12.5px]">{preview.content ?? ""}</MarkdownPreview>
+            <MarkdownPreview className="dark:prose-invert mt-2 max-h-72 overflow-auto text-[12.5px]">{preview.content ?? ""}</MarkdownPreview>
           </details>
         </>
       )

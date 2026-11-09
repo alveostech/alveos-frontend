@@ -110,13 +110,13 @@ export const AssistantConversation = ({ exchanges, active, onConfirmAction, onDi
                 )}
                 {exchange.status === "streaming" && (
                   <div aria-busy="true">
-                    <MarkdownPreview className="prose-invert text-[14px]">{exchange.partial}</MarkdownPreview>
+                    <MarkdownPreview className="dark:prose-invert text-[14px]">{exchange.partial}</MarkdownPreview>
                     <span aria-hidden className="inline-block h-4 w-1.5 animate-pulse bg-[#E3B400] align-middle motion-reduce:animate-none" />
                   </div>
                 )}
                 {exchange.status === "answered" && (
                   <>
-                    <MarkdownPreview className="prose-invert text-[14px] prose-a:text-accent-fg dark:prose-a:text-[#E3B400]">{exchange.answer}</MarkdownPreview>
+                    <MarkdownPreview className="dark:prose-invert text-[14px] prose-a:text-accent-fg dark:prose-a:text-[#E3B400]">{exchange.answer}</MarkdownPreview>
                     <AssistantSources exchangeId={exchange.id} sources={exchange.sources} cited={citedIn(exchange.raw)} />
                   </>
                 )}

@@ -6,9 +6,9 @@ import { useTranslations } from "next-intl"
 import { AlvyFileChips } from "@/app/_components/alvy-composer/AlvyFileChips"
 import type { DraftFileItem } from "@/app/_hooks/use-creation-draft"
 
-const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
-const PILL = `inline-flex h-[30px] shrink-0 cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full border border-[#2a2a30] bg-[#0e0e10] px-[11px] text-[12.5px] text-[#d4d4d8] transition-colors duration-150 hover:bg-[#1a1a1e] ${FOCUS_RING}`
+const PILL = `inline-flex h-[30px] shrink-0 cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full border border-line dark:border-[#2a2a30] bg-surface-sunken px-[11px] text-[12.5px] text-fg-soft transition-colors duration-150 hover:bg-surface dark:hover:bg-[#1a1a1e] ${FOCUS_RING}`
 
 /** Longest message the API takes. */
 const MAX_MESSAGE_LENGTH = 10000
@@ -61,7 +61,7 @@ export const CreationDraftComposer = ({
 
   return (
     <div className="w-full rounded-[22px] border border-[rgba(245,211,59,.18)] bg-linear-to-b from-[rgba(245,211,59,.10)] to-[rgba(245,211,59,.03)] p-1.5">
-      <div className={`border border-[#26262c] bg-[#0a0a0c] focus-within:border-[#f5d33b]/40 ${compact ? "rounded-[14px] px-3 pt-3 pb-2.5" : "rounded-[17px] px-3.5 pt-3.5 pb-3"}`}>
+      <div className={`border border-line dark:border-[#26262c] bg-surface-sunken dark:bg-[#0a0a0c] focus-within:border-accent-line/40 ${compact ? "rounded-[14px] px-3 pt-3 pb-2.5" : "rounded-[17px] px-3.5 pt-3.5 pb-3"}`}>
         <AlvyFileChips
           files={files}
           onRemove={(key) => {
@@ -87,13 +87,13 @@ export const CreationDraftComposer = ({
           placeholder={placeholder}
           onChange={(event) => onTextChange(event.target.value)}
           onKeyDown={handleKeyDown}
-          className={`block w-full resize-none bg-transparent leading-[1.5] text-[#f4f4f5] outline-none placeholder:text-[#5c5c66] ${
+          className={`block w-full resize-none bg-transparent leading-[1.5] text-fg outline-none placeholder:text-fg-subtle dark:placeholder:text-[#5c5c66] ${
             compact ? "max-h-48 text-[14px]" : "max-h-72 text-[15px]"
           }`}
         />
 
         {notices.map((notice) => (
-          <p key={notice.text} role={notice.alert ? "alert" : undefined} className={`mt-1 text-[12.5px] ${notice.alert ? "text-red-300" : "text-[#a1a1aa]"}`}>
+          <p key={notice.text} role={notice.alert ? "alert" : undefined} className={`mt-1 text-[12.5px] ${notice.alert ? "text-red-300" : "text-fg-muted"}`}>
             {notice.text}
           </p>
         ))}
@@ -103,13 +103,13 @@ export const CreationDraftComposer = ({
             <Paperclip aria-hidden size={14} />
             {t("attach")}
           </button>
-          <span className="hidden min-w-0 truncate text-[12px] text-[#71717a] sm:block">{t("newLineHint")}</span>
+          <span className="hidden min-w-0 truncate text-[12px] text-fg-subtle sm:block">{t("newLineHint")}</span>
           <button
             type="button"
             aria-label={t("send")}
             disabled={!canSend}
             onClick={onSubmit}
-            className={`ml-auto flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f5d33b] text-black transition-opacity duration-150 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${FOCUS_RING}`}
+            className={`ml-auto flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent text-black transition-opacity duration-150 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c] ${FOCUS_RING}`}
           >
             <ArrowUp aria-hidden size={18} />
           </button>
