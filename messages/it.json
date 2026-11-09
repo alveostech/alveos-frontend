@@ -331,7 +331,8 @@
       "reindexFailed": "Non è stato possibile indicizzare di nuovo {name}.",
       "moved": "Spostamento completato: {name}.",
       "drafting": "Bozza di articolo in scrittura da {name}.",
-      "draftFailed": "Non è stato possibile scrivere un articolo da {name}."
+      "draftFailed": "Non è stato possibile scrivere un articolo da {name}.",
+      "documentsAdded": "{count, plural, one {# documento aggiunto.} other {# documenti aggiunti.}}"
     },
     "folderModal": {
       "newTitle": "Nuova cartella",

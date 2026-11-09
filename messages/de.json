@@ -331,7 +331,8 @@
       "reindexFailed": "{name} konnte nicht erneut indexiert werden.",
       "moved": "{name} verschoben.",
       "drafting": "Aus {name} wird ein Artikel entworfen.",
-      "draftFailed": "Aus {name} konnte kein Artikel entworfen werden."
+      "draftFailed": "Aus {name} konnte kein Artikel entworfen werden.",
+      "documentsAdded": "{count, plural, one {# Dokument hinzugefügt.} other {# Dokumente hinzugefügt.}}"
     },
     "folderModal": {
       "newTitle": "Neuer Ordner",

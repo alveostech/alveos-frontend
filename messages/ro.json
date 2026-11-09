@@ -331,7 +331,8 @@
       "reindexFailed": "{name} nu a putut fi indexat din nou.",
       "moved": "{name} a fost mutat.",
       "drafting": "Se scrie o ciornă de articol din {name}.",
-      "draftFailed": "Nu am putut scrie un articol din {name}."
+      "draftFailed": "Nu am putut scrie un articol din {name}.",
+      "documentsAdded": "{count, plural, one {# document adăugat.} few {# documente adăugate.} other {# de documente adăugate.}}"
     },
     "folderModal": {
       "newTitle": "Dosar nou",

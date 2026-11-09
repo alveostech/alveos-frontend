@@ -331,7 +331,8 @@
       "reindexFailed": "Couldn't index {name} again.",
       "moved": "{name} moved.",
       "drafting": "An article is being drafted from {name}.",
-      "draftFailed": "Couldn’t draft an article from {name}."
+      "draftFailed": "Couldn’t draft an article from {name}.",
+      "documentsAdded": "{count, plural, one {# document added.} other {# documents added.}}"
     },
     "folderModal": {
       "newTitle": "New folder",

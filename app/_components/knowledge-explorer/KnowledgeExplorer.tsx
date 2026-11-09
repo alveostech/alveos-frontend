@@ -781,15 +781,22 @@ export const KnowledgeExplorer = ({
         uploading={busy}
         uploadError={actionError !== null}
         onClose={closeDialog}
-        onAdd={(document, withDraft) => {
+        onAdd={(documents, withDraft) => {
           if (dialog.kind !== "document") {
             return
           }
           const { space: documentSpace, folderId } = dialog
           runAction(async() => {
-            await knowledgeApi.uploadDocument(organizationId, documentSpace, folderId, document, withDraft)
-            itemsQuery.reload()
-            return t("announcement.created", { name: document.file.name })
+            try {
+              await Promise.all(documents.map((document) =>
+                knowledgeApi.uploadDocument(organizationId, documentSpace, folderId, document, withDraft)))
+            } finally {
+              // some may be in even when one failed
+              itemsQuery.reload()
+            }
+            return documents.length === 1
+              ? t("announcement.created", { name: documents[0].file.name })
+              : t("announcement.documentsAdded", { count: documents.length })
           })
         }}
       />

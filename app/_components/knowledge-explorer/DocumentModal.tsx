@@ -27,8 +27,8 @@ type DocumentModalProps = {
   /** The last upload failed. */
   uploadError?: boolean
   onClose: () => void
-  /** Called with a file the API accepts, checked, and whether to draft an article from it. */
-  onAdd: (document: CheckedDocument, generateDraft: boolean) => void
+  /** Called with the chosen files, all accepted by the API once checked, and whether to draft an article from each. */
+  onAdd: (documents: CheckedDocument[], generateDraft: boolean) => void
 }
 
 const REFUSAL_ERRORS = {
@@ -48,10 +48,11 @@ export const DocumentModal = ({
   onAdd,
 }: DocumentModalProps) => {
   const t = useTranslations("knowledgeExplorer")
-  // the chosen file once checked (a recording's duration takes a moment to read); null while none is
-  const [checked, setChecked] = useState<CheckedDocument | { refusal: DocumentRefusal } | null>(null)
+  // the chosen files once checked (a recording's duration takes a moment to read); empty while none is
+  const [checked, setChecked] = useState<{ file: File, result: CheckedDocument | { refusal: DocumentRefusal } }[]>([])
   const [checking, setChecking] = useState(false)
-  const [generateDraft, setGenerateDraft] = useState(false)
+  // on by default, as when files are dropped: unchecked, they're only stored
+  const [generateDraft, setGenerateDraft] = useState(true)
   const [showError, setShowError] = useState(false)
   // A file input can't be cleared through state: remount it on each opening.
   const [inputKey, setInputKey] = useState(0)
@@ -60,40 +61,45 @@ export const DocumentModal = ({
   if (open !== wasOpen) {
     setWasOpen(open)
     if (open) {
-      setChecked(null)
-      setGenerateDraft(false)
+      setChecked([])
+      setGenerateDraft(true)
       setShowError(false)
       setInputKey((current) => current + 1)
     }
   }
 
-  const handleFile = async(file: File | null) => {
-    setChecked(null)
-    if (!file) {
+  const handleFiles = async(files: File[]) => {
+    setChecked([])
+    if (files.length === 0) {
       return
     }
     setChecking(true)
-    const result = await checkDocument(file)
+    const results = await Promise.all(files.map(async(file) => ({ file, result: await checkDocument(file) })))
     setChecking(false)
-    setChecked(result)
+    setChecked(results)
   }
 
-  const error = !checked
+  const accepted = checked.flatMap(({ result }) => "refusal" in result ? [] : [result])
+  const refused = checked.flatMap(({ file, result }) => "refusal" in result ? [{ name: file.name, refusal: result.refusal }] : [])
+  // one file: its reason under the field; several: each refused one listed below it
+  const error = checked.length === 0
     ? t("errors.emptyDocument")
-    : "refusal" in checked
-      ? t(REFUSAL_ERRORS[checked.refusal])
-      : null
+    : refused.length === 0
+      ? null
+      : checked.length === 1
+        ? t(REFUSAL_ERRORS[refused[0].refusal])
+        : true
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (checking) {
       return
     }
-    if (!checked || "refusal" in checked) {
+    if (error) {
       setShowError(true)
       return
     }
-    onAdd(checked, generateDraft)
+    onAdd(accepted, generateDraft)
   }
 
   return (
@@ -120,13 +126,23 @@ export const DocumentModal = ({
           id="knowledge-document-file"
           type="file"
           accept={DOCUMENT_ACCEPT}
+          multiple
           label={t("documentModal.fileLabel")}
           required
           caption={t("documentModal.fileHint")}
-          onChange={(event) => void handleFile(event.target.files?.[0] ?? null)}
+          onChange={(event) => void handleFiles([...(event.target.files ?? [])])}
           error={showError && error}
           className="h-auto py-2 file:mr-3 file:rounded file:bg-black/5 file:px-2 file:py-1 file:text-sm dark:file:bg-white/10"
         />
+        {showError && checked.length > 1 && refused.length > 0 && (
+          <ul role="alert" className="mt-2 flex flex-col gap-1 text-sm text-red-600 dark:text-red-400">
+            {refused.map(({ name, refusal }) => (
+              <li key={name}>
+                <span className="font-medium">{name}</span>: {t(REFUSAL_ERRORS[refusal])}
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-4">
           <Checkbox
             id="knowledge-document-generate-draft"
