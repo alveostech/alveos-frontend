@@ -184,7 +184,8 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
   const lines = transcript?.lines ?? []
   const currentLine = time > 0 ? lines.findLast((line) => line.at <= time) : undefined
   const currentIndex = currentLine ? lines.indexOf(currentLine) : -1
-  const compactLines = lines.slice(Math.max(0, currentIndex - COMPACT_LINES + 1), Math.max(currentIndex + 1, COMPACT_LINES))
+  const compactStart = Math.max(0, currentIndex - COMPACT_LINES + 1)
+  const compactLines = lines.slice(compactStart, Math.max(currentIndex + 1, COMPACT_LINES))
   const fromHere = tickets.filter((ticket) => ticket.evidence?.fileName === file.name)
   const marks = fromHere.flatMap((ticket) => (ticket.evidence?.at === null || ticket.evidence?.at === undefined ? [] : [ticket.evidence.at]))
 
@@ -297,8 +298,9 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
             {lines.length > 0
               ? (
                 <ol className="flex flex-col">
-                  {compactLines.map((line) => (
-                    <TranscriptLine key={line.at} line={line} current={line === currentLine} onSeek={seek} onShowTicket={onShowTicket} />
+                  {/* keyed by position in the transcript: two lines can start in the same second */}
+                  {compactLines.map((line, index) => (
+                    <TranscriptLine key={compactStart + index} line={line} current={line === currentLine} onSeek={seek} onShowTicket={onShowTicket} />
                   ))}
                 </ol>
               )
@@ -345,8 +347,8 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
         <div className="flex flex-col gap-3">
           <Player playback={playback} marks={marks} />
           <ol className="flex flex-col gap-0.5">
-            {lines.map((line) => (
-              <TranscriptLine key={line.at} line={line} current={line === currentLine} follow onSeek={seek} onShowTicket={showTicketFromFull} />
+            {lines.map((line, index) => (
+              <TranscriptLine key={index} line={line} current={line === currentLine} follow onSeek={seek} onShowTicket={showTicketFromFull} />
             ))}
           </ol>
         </div>
