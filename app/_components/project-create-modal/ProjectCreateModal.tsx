@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Lock, Users, X } from "lucide-react"
+import { ArrowLeft, Lock, Sparkles, Users, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
@@ -18,7 +18,9 @@ import type { DepartmentWithAdmins } from "@/app/_hooks/use-organization-departm
 import type { OrganizationPerson } from "@/app/_hooks/use-organization-people"
 import { notifyProjectsChanged } from "@/app/_lib/issues/project-events"
 import { PROJECT_ROLES, type ProjectRole } from "@/app/_lib/issues/types"
+import type { ProjectProposal } from "@/app/_lib/creation-drafts/creation-drafts"
 import client from "@/sdk/client"
+import { ProjectFromFiles } from "./ProjectFromFiles"
 
 const FORM_ID = "project-create-form"
 
@@ -50,7 +52,8 @@ type ProjectCreateModalProps = {
 /**
  * Creates a project: name, lead department (fixed once created), dates and members with a
  * role each. The lead department's admins are always the project's admins, locked in the list; a
- * project needs at least one admin.
+ * project needs at least one admin. It can also start from files: the model fills the form from them and a
+ * conversation, and the files and a summary go to the project's knowledge space once it's created.
  */
 export const ProjectCreateModal = ({ open, onClose, departments, people, currentUserId, onCreated }: ProjectCreateModalProps) => {
   const t = useTranslations("projectCreateModal")
@@ -64,6 +67,10 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   const [showErrors, setShowErrors] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
+  const [mode, setMode] = useState<"form" | "files">("form")
+  // a new "start from files" each opening: the child is keyed by it, so it starts a new draft
+  const [filesSession, setFilesSession] = useState<number | null>(null)
+  const [draftId, setDraftId] = useState<number | null>(null)
 
   // Reset the form on each opening (the modal stays mounted between openings).
   const [wasOpen, setWasOpen] = useState(open)
@@ -79,7 +86,47 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       setAddedDepartments([])
       setShowErrors(false)
       setSaveFailed(false)
+      setMode("form")
+      setFilesSession(null)
+      setDraftId(null)
     }
+  }
+
+  // the draft belongs to a department the person is an admin of (any, for an organization admin)
+  const draftDepartmentId = (departments.find(({ admins }) => admins.some(({ id }) => id === currentUserId)) ?? departments[0])?.id
+
+  const startFromFiles = () => {
+    setFilesSession((current) => current ?? Date.now())
+    setMode("files")
+  }
+
+  const applyProposal = (proposal: ProjectProposal) => {
+    if (proposal.name) {
+      setName(proposal.name)
+    }
+    if (proposal.description) {
+      setDescription(proposal.description)
+    }
+    if (proposal.leadDepartmentId !== null && departments.some(({ id }) => id === proposal.leadDepartmentId)) {
+      setLeadId(String(proposal.leadDepartmentId))
+    }
+    if (proposal.startDate) {
+      setStart(proposal.startDate)
+    }
+    setEnd(proposal.endDate ?? "")
+    setMembers((current) => [
+      ...current.filter(({ id }) => !proposal.members.some(({ userId }) => userId === id)),
+      ...proposal.members.map(({ userId, role }) => ({ id: userId, role })),
+    ])
+    setMode("form")
+  }
+
+  /** Closing without creating throws the draft away, with its files. */
+  const close = () => {
+    if (draftId !== null) {
+      void client.creationDrafts.discardCreationDraft({ draftId }).catch(() => undefined)
+    }
+    onClose()
   }
 
   const leadDepartment = departments.find(({ id }) => String(id) === leadId)
@@ -147,19 +194,24 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
 
     setSaving(true)
     setSaveFailed(false)
-    const created = await client.projects.createProject({
-      handler: { targetDepartmentId: leadDepartment.id },
+    const project = {
       name: name.trim(),
       description: description.trim(),
       startDate: start,
       endDate: end || null,
       members: [...roles].map(([userId, role]) => ({ userId, role })),
-    }).catch(() => null)
+    }
+    // from files: confirming the draft also puts its files and a summary in the project's knowledge space
+    const created = await (draftId !== null
+      ? client.creationDrafts.confirmProjectDraft({ draftId, proposal: { ...project, leadDepartmentId: leadDepartment.id } })
+      : client.projects.createProject({ handler: { targetDepartmentId: leadDepartment.id }, ...project })
+    ).catch(() => null)
     setSaving(false)
     if (created?.status !== 200) {
       setSaveFailed(true)
       return
     }
+    setDraftId(null)
     notifyProjectsChanged()
     onCreated()
     onClose()
@@ -168,24 +220,47 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   return (
     <Modal
       open={open}
-      onClose={onClose}
+      onClose={close}
       size="lg"
       title={t("title")}
       scrollFooter
       footer={
         <>
           <span className="mr-auto self-center text-xs text-zinc-500 dark:text-zinc-400">{t("startsEmpty")}</span>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={close}>
             {t("cancel")}
           </Button>
-          {saveFailed && <span className="self-center text-sm text-red-600 dark:text-red-400">{t("saveError")}</span>}
-          <Button type="submit" form={FORM_ID} loading={saving}>
-            {t("create")}
-          </Button>
+          {mode === "files"
+            ? <Button variant="secondary" icon={ArrowLeft} onClick={() => setMode("form")}>{t("fromFiles.backToForm")}</Button>
+            : (
+              <>
+                {saveFailed && <span className="self-center text-sm text-red-600 dark:text-red-400">{t("saveError")}</span>}
+                <Button type="submit" form={FORM_ID} loading={saving}>
+                  {t("create")}
+                </Button>
+              </>
+            )}
         </>
       }
     >
-      <form id={FORM_ID} noValidate onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-5">
+      {filesSession !== null && draftDepartmentId !== undefined && (
+        <div className={mode === "files" ? "" : "hidden"}>
+          <ProjectFromFiles key={filesSession} departmentId={draftDepartmentId} onDraft={setDraftId} onApply={applyProposal} />
+        </div>
+      )}
+      <form id={FORM_ID} noValidate onSubmit={(event) => void handleSubmit(event)} className={`flex flex-col gap-5 ${mode === "files" ? "hidden" : ""}`}>
+        {draftId === null
+          ? (
+            <Button variant="secondary" icon={Sparkles} className="self-start" disabled={draftDepartmentId === undefined} onClick={startFromFiles}>
+              {t("fromFiles.start")}
+            </Button>
+          )
+          : (
+            <Callout tone="info">
+              {t("fromFiles.filling")}{" "}
+              <button type="button" className="cursor-pointer font-medium underline-offset-4 hover:underline" onClick={startFromFiles}>{t("fromFiles.backToChat")}</button>
+            </Callout>
+          )}
         <Input
           id="project-create-name"
           label={t("name")}
