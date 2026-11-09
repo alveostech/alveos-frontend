@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, Plus, User } from "lucide-react"
+import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, Plus, SunMoon, User } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
 import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
+import { ThemeToggleIndicator } from "@/app/_components/theme-toggle/ThemeToggle"
 import type { OrganizationSwitcherItem } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 
 type UserMenuProps = {
@@ -66,7 +67,10 @@ export const UserMenu = ({
 }: UserMenuProps) => {
   const t = useTranslations("userMenu")
   const tLocale = useTranslations("localeSwitcher")
+  const tTheme = useTranslations("themeToggle")
   const [open, setOpen] = useState(false)
+  // Only the switch for now: the dashboard stays dark until the theme itself is wired in.
+  const [darkMode, setDarkMode] = useState(true)
   const [panel, setPanel] = useState<Panel | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -153,6 +157,22 @@ export const UserMenu = ({
             <User aria-hidden className="size-4 shrink-0" />
             {t("profile")}
           </Link>
+
+          {/* Stays open on click, so the switch's animation is seen. */}
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={darkMode}
+            onClick={() => setDarkMode((current) => !current)}
+            className={ITEM_CLASSES}
+          >
+            <SunMoon aria-hidden className="size-4 shrink-0" />
+            {tTheme("label")}
+            {/* The negative margin keeps the row as tall as the others. */}
+            <span className="-my-0.5 ml-auto">
+              <ThemeToggleIndicator dark={darkMode} />
+            </span>
+          </button>
 
           <div className="relative">
             <button

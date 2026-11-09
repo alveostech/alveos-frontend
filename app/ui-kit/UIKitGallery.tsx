@@ -32,6 +32,7 @@ import { Select } from "@/app/_components/input/Select"
 import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearchable"
 import { EmailListInput } from "@/app/_components/input/EmailListInput"
 import { Switch } from "@/app/_components/input/Switch"
+import { ThemeToggle } from "@/app/_components/theme-toggle/ThemeToggle"
 import { WeekdayPicker, type Weekday } from "@/app/_components/weekday-picker/WeekdayPicker"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { Callout } from "@/app/_components/callout/Callout"
@@ -240,6 +241,7 @@ export const UIKitGallery = () => {
   const [multiValues, setMultiValues] = useState<string[]>(["ada"])
   const [creatableValues, setCreatableValues] = useState<string[]>(["billing"])
   const [switchOn, setSwitchOn] = useState(true)
+  const [themeDark, setThemeDark] = useState(true)
   const [galleryEmails, setGalleryEmails] = useState(["ada@example.com", "grace@other.example", "not-an-email"])
   const [weekdays, setWeekdays] = useState<Weekday[]>([1, 2, 3, 4, 5])
   const [inlineGroup, setInlineGroup] = useState<string | undefined>("desk")
@@ -758,6 +760,10 @@ export const UIKitGallery = () => {
           />
           <Switch checked={false} onChange={() => {}} label="Disabled" disabled />
         </div>
+      </Section>
+
+      <Section title="Theme toggle">
+        <ThemeToggle dark={themeDark} onChange={setThemeDark} />
       </Section>
 
       <Section title="Email list">

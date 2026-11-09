@@ -35,6 +35,9 @@
     "loggingOut": "Logging out…",
     "newOrganization": "Create an organization"
   },
+  "themeToggle": {
+    "label": "Dark mode"
+  },
   "organizationSwitcher": {
     "noOrganization": "No organization"
   },
