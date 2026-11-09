@@ -179,8 +179,11 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
   const status = transcript?.status ?? "ready"
   const speakers = transcript?.speakers ?? []
 
+  // Whether a video has pictures, once its metadata is in: an .mp4 can be only sound (e.g. a call saved as one).
+  // Hidden until known, so that no black frame shows first; without pictures it shows as a voice recording.
+  const [hasPicture, setHasPicture] = useState<boolean | null>(null)
   const kind = assistantFileKind(file.name)
-  const { icon: Icon, classes } = ASSISTANT_FILE_KIND_ICONS[kind]
+  const { icon: Icon, classes } = ASSISTANT_FILE_KIND_ICONS[kind === "video" && hasPicture === false ? "audio" : kind]
   const lines = transcript?.lines ?? []
   const currentLine = time > 0 ? lines.findLast((line) => line.at <= time) : undefined
   const currentIndex = currentLine ? lines.indexOf(currentLine) : -1
@@ -287,7 +290,16 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
         <div inert={!open} className="min-h-0 overflow-hidden">
           <div className="flex flex-col gap-2 border-t border-[#26262a] px-2.5 pt-3 pb-2.5">
             {file.url && kind === "video" && (
-              <video ref={ref} {...mediaProps} playsInline className="max-h-48 w-full rounded-lg bg-black" />
+              <video
+                ref={ref}
+                {...mediaProps}
+                onLoadedMetadata={(event) => {
+                  mediaProps.onLoadedMetadata(event)
+                  setHasPicture(event.currentTarget.videoWidth > 0)
+                }}
+                playsInline
+                className={hasPicture ? "max-h-48 w-full rounded-lg bg-black" : "hidden"}
+              />
             )}
             {(file.url || transcript) && <div className="px-1"><Player playback={playback} marks={marks} /></div>}
             {failed && <p role="alert" className="px-1 text-[12.5px] text-red-300">{t("playbackFailed")}</p>}
