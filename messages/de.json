@@ -2533,15 +2533,10 @@
     "create": "Projekt erstellen",
     "saveError": "Das Projekt konnte nicht erstellt werden. Versuch es noch einmal.",
     "fromFiles": {
-      "start": "Mit Dateien starten",
       "loadFailed": "Konnte nicht starten. Schließe das Fenster und versuche es erneut.",
       "intro": "Teile das Briefing, Pläne oder Aufnahmen von Meetings — oder beschreibe es. Alvy findet Name, federführende Abteilung, Daten und Personen; danach prüfst du sie im Formular.",
       "found": "{name}: {count, plural, =0 {noch keine Mitglieder} one {# Mitglied} other {# Mitglieder}}",
       "nothingYet": "Noch nichts gefunden.",
-      "review": "Im Formular prüfen",
-      "backToForm": "Zurück zum Formular",
-      "filling": "Aus deinen Dateien ausgefüllt: Sie und eine Zusammenfassung landen in der Wissensdatenbank des Projekts, sobald es erstellt ist.",
-      "backToChat": "Zurück zur Unterhaltung",
       "heading": "Projekt aus Dateien starten",
       "suggestions": {
         "upload": "Dateien hochladen",
@@ -2553,7 +2548,8 @@
           "label": "Wer daran arbeitet",
           "fill": "Daran arbeiten: …"
         }
-      }
+      },
+      "label": "Mit Alvy erstellen"
     }
   },
   "newIssueModal": {

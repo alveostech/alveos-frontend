@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
-import { ArrowLeft, Lock, Sparkles, Users, X } from "lucide-react"
+import { useCallback, useState, type FormEvent } from "react"
+import { Lock, Users, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { Button } from "@/app/_components/button/Button"
@@ -67,9 +67,8 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   const [showErrors, setShowErrors] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
-  const [mode, setMode] = useState<"form" | "files">("form")
-  // a new "start from files" each opening: the child is keyed by it, so it starts a new draft
-  const [filesSession, setFilesSession] = useState<number | null>(null)
+  // a new conversation each opening: the chat is keyed by it, so it starts a new draft
+  const [filesSession, setFilesSession] = useState(0)
   const [draftId, setDraftId] = useState<number | null>(null)
 
   // Reset the form on each opening (the modal stays mounted between openings).
@@ -86,40 +85,41 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       setAddedDepartments([])
       setShowErrors(false)
       setSaveFailed(false)
-      setMode("form")
-      setFilesSession(null)
+      setFilesSession((current) => current + 1)
       setDraftId(null)
     }
   }
 
   // the draft belongs to a department the person is an admin of (any, for an organization admin)
   const draftDepartmentId = (departments.find(({ admins }) => admins.some(({ id }) => id === currentUserId)) ?? departments[0])?.id
+  // Alvy beside the form needs a department for its draft
+  const withAlvy = draftDepartmentId !== undefined
 
-  const startFromFiles = () => {
-    setFilesSession((current) => current ?? Date.now())
-    setMode("files")
-  }
-
-  const applyProposal = (proposal: ProjectProposal) => {
-    if (proposal.name) {
+  /** Fills the form with what Alvy changed since its previous proposal: the person's other edits stay. */
+  const applyProposal = useCallback((proposal: ProjectProposal, previous: ProjectProposal | null) => {
+    const changed = (key: keyof ProjectProposal) => previous === null || JSON.stringify(previous[key]) !== JSON.stringify(proposal[key])
+    if (changed("name") && proposal.name) {
       setName(proposal.name)
     }
-    if (proposal.description) {
+    if (changed("description") && proposal.description) {
       setDescription(proposal.description)
     }
-    if (proposal.leadDepartmentId !== null && departments.some(({ id }) => id === proposal.leadDepartmentId)) {
+    if (changed("leadDepartmentId") && proposal.leadDepartmentId !== null && departments.some(({ id }) => id === proposal.leadDepartmentId)) {
       setLeadId(String(proposal.leadDepartmentId))
     }
-    if (proposal.startDate) {
+    if (changed("startDate") && proposal.startDate) {
       setStart(proposal.startDate)
     }
-    setEnd(proposal.endDate ?? "")
-    setMembers((current) => [
-      ...current.filter(({ id }) => !proposal.members.some(({ userId }) => userId === id)),
-      ...proposal.members.map(({ userId, role }) => ({ id: userId, role })),
-    ])
-    setMode("form")
-  }
+    if (changed("endDate")) {
+      setEnd(proposal.endDate ?? "")
+    }
+    if (changed("members")) {
+      setMembers((current) => [
+        ...current.filter(({ id }) => !proposal.members.some(({ userId }) => userId === id)),
+        ...proposal.members.map(({ userId, role }) => ({ id: userId, role })),
+      ])
+    }
+  }, [departments])
 
   /** Closing without creating throws the draft away, with its files. */
   const close = () => {
@@ -221,218 +221,204 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
     <Modal
       open={open}
       onClose={close}
-      size="lg"
+      // with Alvy beside the form, nearly the whole screen, each side scrolling on its own
+      size={withAlvy ? "full" : "lg"}
       title={t("title")}
-      scrollFooter
+      splitBody={withAlvy}
       footer={
         <>
           <span className="mr-auto self-center text-xs text-zinc-500 dark:text-zinc-400">{t("startsEmpty")}</span>
+          {saveFailed && <span className="self-center text-sm text-red-600 dark:text-red-400">{t("saveError")}</span>}
           <Button variant="secondary" onClick={close}>
             {t("cancel")}
           </Button>
-          {mode === "files"
-            ? <Button variant="secondary" icon={ArrowLeft} onClick={() => setMode("form")}>{t("fromFiles.backToForm")}</Button>
-            : (
-              <>
-                {saveFailed && <span className="self-center text-sm text-red-600 dark:text-red-400">{t("saveError")}</span>}
-                <Button type="submit" form={FORM_ID} loading={saving}>
-                  {t("create")}
-                </Button>
-              </>
-            )}
+          <Button type="submit" form={FORM_ID} loading={saving}>
+            {t("create")}
+          </Button>
         </>
       }
     >
-      {filesSession !== null && draftDepartmentId !== undefined && (
-        <div className={mode === "files" ? "" : "hidden"}>
-          <ProjectFromFiles key={filesSession} departmentId={draftDepartmentId} onDraft={setDraftId} onApply={applyProposal} />
-        </div>
-      )}
-      <form id={FORM_ID} noValidate onSubmit={(event) => void handleSubmit(event)} className={`flex flex-col gap-5 ${mode === "files" ? "hidden" : ""}`}>
-        {draftId === null
-          ? (
-            <Button variant="secondary" icon={Sparkles} className="self-start" disabled={draftDepartmentId === undefined} onClick={startFromFiles}>
-              {t("fromFiles.start")}
-            </Button>
-          )
-          : (
-            <Callout tone="info">
-              {t("fromFiles.filling")}{" "}
-              <button type="button" className="cursor-pointer font-medium underline-offset-4 hover:underline" onClick={startFromFiles}>{t("fromFiles.backToChat")}</button>
-            </Callout>
-          )}
-        <Input
-          id="project-create-name"
-          label={t("name")}
-          required
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          error={showErrors && nameError}
-          autoComplete="off"
-        />
-
-        <Textarea
-          id="project-create-description"
-          label={t("descriptionOptional")}
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-          rows={3}
-        />
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Select
-            id="project-create-lead"
-            label={t("leadDepartment")}
-            placeholder={t("leadPlaceholder")}
-            options={departments.map(({ id, name: departmentName }) => ({ value: String(id), label: departmentName }))}
-            value={leadId}
-            onChange={setLeadId}
-            error={showErrors && leadError}
+      {/* side by side on wide screens, each scrolling on its own; one under the other, scrolling together, below */}
+      <div className={withAlvy ? "grid h-full min-h-0 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:overflow-hidden" : ""}>
+        {withAlvy && (
+          <section aria-label={t("fromFiles.label")} className="min-h-[36rem] border-black/8 lg:min-h-0 lg:border-r dark:border-white/[.145]">
+            <ProjectFromFiles key={filesSession} departmentId={draftDepartmentId} onDraft={setDraftId} onProposal={applyProposal} />
+          </section>
+        )}
+        <form id={FORM_ID} noValidate onSubmit={(event) => void handleSubmit(event)} className={`flex min-h-0 flex-col gap-5 ${withAlvy ? "px-6 py-5 lg:overflow-y-auto" : ""}`}>
+          <Input
+            id="project-create-name"
+            label={t("name")}
+            required
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            error={showErrors && nameError}
+            autoComplete="off"
           />
-          <DateInput id="project-create-start" label={t("start")} value={start} onChange={setStart} />
-          <DateInput
-            id="project-create-end"
-            label={t("endOptional")}
-            value={end}
-            min={start}
-            onChange={setEnd}
-            error={showErrors && endError}
-          />
-        </div>
-        <p className="-mt-3 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-          <Lock aria-hidden size={12} />
-          {t("leadLocked")}
-        </p>
 
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium text-black dark:text-zinc-50">{t("members")}</p>
-          <div className="flex items-start gap-2">
-            <div className="flex-1">
-              {/* each pick is added to the list below, so the field itself stays empty */}
-              <MultiSelectSearchable
-                id="project-create-people"
-                placeholder={t("addPeople")}
-                options={people
-                  .filter(({ id }) => !isLeadAdmin(id) && !members.some((member) => member.id === id))
-                  .map(({ id, name: personName, email }) => ({ value: String(id), label: personName, subtitle: email }))}
-                values={[]}
-                onChange={(values) => addMembers(values.map(Number))}
-              />
-            </div>
-            <Menu
-              id="project-create-add-department"
-              align="end"
-              items={departments.map((department) => ({
-                id: String(department.id),
-                label: department.name,
-                disabled: addedDepartments.some(({ id }) => id === department.id),
-                onSelect: () => addDepartment(department.id),
-              }))}
-              trigger={{ variant: "secondary", icon: Users, children: t("addDepartment") }}
+          <Textarea
+            id="project-create-description"
+            label={t("descriptionOptional")}
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            rows={3}
+          />
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Select
+              id="project-create-lead"
+              label={t("leadDepartment")}
+              placeholder={t("leadPlaceholder")}
+              options={departments.map(({ id, name: departmentName }) => ({ value: String(id), label: departmentName }))}
+              value={leadId}
+              onChange={setLeadId}
+              error={showErrors && leadError}
+            />
+            <DateInput id="project-create-start" label={t("start")} value={start} onChange={setStart} />
+            <DateInput
+              id="project-create-end"
+              label={t("endOptional")}
+              value={end}
+              min={start}
+              onChange={setEnd}
+              error={showErrors && endError}
             />
           </div>
+          <p className="-mt-3 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <Lock aria-hidden size={12} />
+            {t("leadLocked")}
+          </p>
 
-          <ul className="flex flex-col gap-2">
-            {leadAdminRows.map(({ id, name: adminName, person }) => (
-              <li
-                key={`lead-admin-${id}`}
-                className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
-              >
-                <Avatar name={adminName} color={person?.avatarColor} size="md" decorative />
-                <span className="text-sm font-medium text-black dark:text-zinc-50">{adminName}</span>
-                {id === currentUserId && <span className="text-xs text-zinc-500">{t("you")}</span>}
-                <Chip>{t("leadAdmin", { department: leadDepartment?.name ?? "" })}</Chip>
-                <div className="ml-auto w-28">
-                  <Select
-                    id={`project-create-lead-admin-${id}`}
-                    size="sm"
-                    disabled
-                    value="ADMIN"
-                    options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
-                  />
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  square
-                  icon={X}
-                  disabled
-                  aria-label={t("removeMember", { name: adminName })}
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-medium text-black dark:text-zinc-50">{t("members")}</p>
+            <div className="flex items-start gap-2">
+              <div className="flex-1">
+                {/* each pick is added to the list below, so the field itself stays empty */}
+                <MultiSelectSearchable
+                  id="project-create-people"
+                  placeholder={t("addPeople")}
+                  options={people
+                    .filter(({ id }) => !isLeadAdmin(id) && !members.some((member) => member.id === id))
+                    .map(({ id, name: personName, email }) => ({ value: String(id), label: personName, subtitle: email }))}
+                  values={[]}
+                  onChange={(values) => addMembers(values.map(Number))}
                 />
-              </li>
-            ))}
-            {departmentRows.map(({ id, role, department, size }) => (
-              <li
-                key={`department-${id}`}
-                className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
-              >
-                <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                  <Users size={14} />
-                </span>
-                <span className="text-sm font-medium text-black dark:text-zinc-50">{department.name}</span>
-                <span className="text-xs text-zinc-500">{t("wholeDepartment", { count: size })}</span>
-                <div className="ml-auto w-28">
-                  <Select
-                    id={`project-create-department-role-${id}`}
-                    size="sm"
-                    value={role}
-                    onChange={(value) => setDepartmentRole(id, value as ProjectRole)}
-                    options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
-                  />
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  square
-                  icon={X}
-                  aria-label={t("removeMember", { name: department.name })}
-                  onClick={() => removeDepartment(id)}
-                />
-              </li>
-            ))}
-            {memberRows.map(({ id, role, person }) => (
-              <li
-                key={id}
-                className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
-              >
-                <Avatar name={person.name} color={person.avatarColor} size="md" decorative />
-                <span className="text-sm font-medium text-black dark:text-zinc-50">{person.name}</span>
-                {id === currentUserId && <span className="text-xs text-zinc-500">{t("you")}</span>}
-                {person.departments[0] && <Chip>{person.departments[0].name}</Chip>}
-                <div className="ml-auto w-28">
-                  <Select
-                    id={`project-create-role-${id}`}
-                    size="sm"
-                    value={role}
-                    onChange={(value) => setRole(id, value as ProjectRole)}
-                    options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
-                  />
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  square
-                  icon={X}
-                  aria-label={t("removeMember", { name: person.name })}
-                  onClick={() => removeMember(id)}
-                />
-              </li>
-            ))}
-          </ul>
-          {showErrors && adminError && <p className="text-xs text-red-600 dark:text-red-400">{adminError}</p>}
-        </div>
-
-        <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {PROJECT_ROLES.map((value) => (
-            <div key={value} className="rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]">
-              <dt className="text-sm font-semibold text-black dark:text-zinc-50">{t(`roles.${value}.name`)}</dt>
-              <dd className="text-xs text-zinc-500 dark:text-zinc-400">{t(`roles.${value}.description`)}</dd>
+              </div>
+              <Menu
+                id="project-create-add-department"
+                align="end"
+                items={departments.map((department) => ({
+                  id: String(department.id),
+                  label: department.name,
+                  disabled: addedDepartments.some(({ id }) => id === department.id),
+                  onSelect: () => addDepartment(department.id),
+                }))}
+                trigger={{ variant: "secondary", icon: Users, children: t("addDepartment") }}
+              />
             </div>
-          ))}
-        </dl>
 
-        <Callout tone="accent">{t("visibility")}</Callout>
-      </form>
+            <ul className="flex flex-col gap-2">
+              {leadAdminRows.map(({ id, name: adminName, person }) => (
+                <li
+                  key={`lead-admin-${id}`}
+                  className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
+                >
+                  <Avatar name={adminName} color={person?.avatarColor} size="md" decorative />
+                  <span className="text-sm font-medium text-black dark:text-zinc-50">{adminName}</span>
+                  {id === currentUserId && <span className="text-xs text-zinc-500">{t("you")}</span>}
+                  <Chip>{t("leadAdmin", { department: leadDepartment?.name ?? "" })}</Chip>
+                  <div className="ml-auto w-28">
+                    <Select
+                      id={`project-create-lead-admin-${id}`}
+                      size="sm"
+                      disabled
+                      value="ADMIN"
+                      options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
+                    />
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    square
+                    icon={X}
+                    disabled
+                    aria-label={t("removeMember", { name: adminName })}
+                  />
+                </li>
+              ))}
+              {departmentRows.map(({ id, role, department, size }) => (
+                <li
+                  key={`department-${id}`}
+                  className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
+                >
+                  <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                    <Users size={14} />
+                  </span>
+                  <span className="text-sm font-medium text-black dark:text-zinc-50">{department.name}</span>
+                  <span className="text-xs text-zinc-500">{t("wholeDepartment", { count: size })}</span>
+                  <div className="ml-auto w-28">
+                    <Select
+                      id={`project-create-department-role-${id}`}
+                      size="sm"
+                      value={role}
+                      onChange={(value) => setDepartmentRole(id, value as ProjectRole)}
+                      options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
+                    />
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    square
+                    icon={X}
+                    aria-label={t("removeMember", { name: department.name })}
+                    onClick={() => removeDepartment(id)}
+                  />
+                </li>
+              ))}
+              {memberRows.map(({ id, role, person }) => (
+                <li
+                  key={id}
+                  className="flex items-center gap-2 rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]"
+                >
+                  <Avatar name={person.name} color={person.avatarColor} size="md" decorative />
+                  <span className="text-sm font-medium text-black dark:text-zinc-50">{person.name}</span>
+                  {id === currentUserId && <span className="text-xs text-zinc-500">{t("you")}</span>}
+                  {person.departments[0] && <Chip>{person.departments[0].name}</Chip>}
+                  <div className="ml-auto w-28">
+                    <Select
+                      id={`project-create-role-${id}`}
+                      size="sm"
+                      value={role}
+                      onChange={(value) => setRole(id, value as ProjectRole)}
+                      options={PROJECT_ROLES.map((value) => ({ value, label: t(`roles.${value}.name`) }))}
+                    />
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    square
+                    icon={X}
+                    aria-label={t("removeMember", { name: person.name })}
+                    onClick={() => removeMember(id)}
+                  />
+                </li>
+              ))}
+            </ul>
+            {showErrors && adminError && <p className="text-xs text-red-600 dark:text-red-400">{adminError}</p>}
+          </div>
+
+          <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {PROJECT_ROLES.map((value) => (
+              <div key={value} className="rounded-lg bg-black/[.03] px-3 py-2 dark:bg-white/[.04]">
+                <dt className="text-sm font-semibold text-black dark:text-zinc-50">{t(`roles.${value}.name`)}</dt>
+                <dd className="text-xs text-zinc-500 dark:text-zinc-400">{t(`roles.${value}.description`)}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <Callout tone="accent">{t("visibility")}</Callout>
+        </form>
+      </div>
     </Modal>
   )
 }

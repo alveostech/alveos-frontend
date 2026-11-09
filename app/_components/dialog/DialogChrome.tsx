@@ -26,6 +26,9 @@ export type DialogChromeProps = {
   headerActions?: ReactNode
   /** The footer scrolls with the body instead of staying fixed; the header stays fixed. */
   scrollFooter?: boolean
+  /** The body takes the space between header and footer as it is, without padding or its own scroll: for
+   * content laid out in columns that scroll on their own. */
+  splitBody?: boolean
   children: ReactNode
 }
 
@@ -37,6 +40,7 @@ export const DialogChrome = ({
   footer,
   headerActions,
   scrollFooter = false,
+  splitBody = false,
   children,
   onClose,
 }: DialogChromeProps & { titleId: string, onClose: () => void }) => {
@@ -91,7 +95,12 @@ export const DialogChrome = ({
           {closeButton}
         </header>
       )}
-      {scrollFooter ? (
+      {splitBody ? (
+        <>
+          <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
+          {footerElement}
+        </>
+      ) : scrollFooter ? (
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="px-6 py-5">{children}</div>
           {footerElement}

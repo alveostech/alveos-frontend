@@ -2533,15 +2533,10 @@
     "create": "Create project",
     "saveError": "Couldn’t create the project. Try again.",
     "fromFiles": {
-      "start": "Start from files",
       "loadFailed": "Couldn’t start. Close and try again.",
       "intro": "Share the brief, plans or meeting recordings — or describe it. Alvy finds name, lead department, dates and people; then you review them in the form.",
       "found": "{name}: {count, plural, =0 {no members yet} one {# member} other {# members}}",
       "nothingYet": "Nothing found yet.",
-      "review": "Review in the form",
-      "backToForm": "Back to the form",
-      "filling": "Filled in from your files: they and a summary go to the project’s knowledge base when it’s created.",
-      "backToChat": "Back to the conversation",
       "heading": "Start the project from files",
       "suggestions": {
         "upload": "Upload files",
@@ -2553,7 +2548,8 @@
           "label": "Who works on it",
           "fill": "The people working on it are: …"
         }
-      }
+      },
+      "label": "Create with Alvy"
     }
   },
   "newIssueModal": {

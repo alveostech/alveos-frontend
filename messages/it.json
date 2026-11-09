@@ -2533,15 +2533,10 @@
     "create": "Crea progetto",
     "saveError": "Non è stato possibile creare il progetto. Riprova.",
     "fromFiles": {
-      "start": "Inizia dai file",
       "loadFailed": "Impossibile iniziare. Chiudi e riprova.",
       "intro": "Condividi il brief, i piani o le registrazioni delle riunioni — oppure descrivilo. Alvy trova nome, reparto capofila, date e persone; poi li rivedi nel modulo.",
       "found": "{name}: {count, plural, =0 {ancora nessun membro} one {# membro} other {# membri}}",
       "nothingYet": "Ancora niente.",
-      "review": "Rivedi nel modulo",
-      "backToForm": "Torna al modulo",
-      "filling": "Compilato dai tuoi file: loro e un riepilogo finiscono nella knowledge base del progetto quando viene creato.",
-      "backToChat": "Torna alla conversazione",
       "heading": "Inizia il progetto dai file",
       "suggestions": {
         "upload": "Carica file",
@@ -2553,7 +2548,8 @@
           "label": "Chi ci lavora",
           "fill": "Le persone che ci lavorano sono: …"
         }
-      }
+      },
+      "label": "Crea con Alvy"
     }
   },
   "newIssueModal": {

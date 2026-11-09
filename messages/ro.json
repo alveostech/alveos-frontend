@@ -2533,15 +2533,10 @@
     "create": "Creează proiectul",
     "saveError": "Nu am putut crea proiectul. Încearcă din nou.",
     "fromFiles": {
-      "start": "Începe din fișiere",
       "loadFailed": "Nu am putut începe. Închide și încearcă din nou.",
       "intro": "Partajează brief-ul, planurile sau înregistrările ședințelor — sau descrie-l. Alvy găsește numele, departamentul principal, datele și persoanele; apoi le verifici în formular.",
       "found": "{name}: {count, plural, =0 {niciun membru încă} one {# membru} few {# membri} other {# de membri}}",
       "nothingYet": "Nimic găsit încă.",
-      "review": "Verifică în formular",
-      "backToForm": "Înapoi la formular",
-      "filling": "Completat din fișierele tale: ele și un rezumat ajung în knowledge base-ul proiectului când e creat.",
-      "backToChat": "Înapoi la conversație",
       "heading": "Pornește proiectul din fișiere",
       "suggestions": {
         "upload": "Încarcă fișiere",
@@ -2553,7 +2548,8 @@
           "label": "Cine lucrează la el",
           "fill": "Persoanele care lucrează la el sunt: …"
         }
-      }
+      },
+      "label": "Creează cu Alvy"
     }
   },
   "newIssueModal": {

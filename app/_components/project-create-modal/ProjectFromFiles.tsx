@@ -1,10 +1,9 @@
 "use client"
 
-import { useCallback, useEffect } from "react"
-import { ClipboardCheck, FileText, MessageSquareText, Upload } from "lucide-react"
+import { useCallback, useEffect, useRef } from "react"
+import { FileText, MessageSquareText, Upload } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
-import { Button } from "@/app/_components/button/Button"
 import { CreationDraftChat, type CreationDraftSuggestion } from "@/app/_components/creation-draft-chat/CreationDraftChat"
 import { useCreationDraft } from "@/app/_hooks/use-creation-draft"
 import type { ProjectProposal } from "@/app/_lib/creation-drafts/creation-drafts"
@@ -14,15 +13,18 @@ type ProjectFromFilesProps = {
   departmentId: number
   /** The draft was created: the modal confirms it instead of creating the project directly. */
   onDraft: (draftId: number) => void
-  /** Fills the form with what the model found, for the person to review. */
-  onApply: (proposal: ProjectProposal) => void
+  /**
+   * The model proposed something new, once its answer is written: the form takes what changed since
+   * `previous` (null the first time), leaving the person's other edits alone.
+   */
+  onProposal: (proposal: ProjectProposal, previous: ProjectProposal | null) => void
 }
 
 /**
- * The "start from files" side of the project modal: files and a conversation with the model, which fills a
- * proposal; the person then reviews it in the form. Kept mounted while the form shows, so nothing is lost.
+ * The left side of the project modal: files and a conversation with Alvy, which fills the form beside it as
+ * it finds the project's name, lead, dates and people. Dark-only, like Alvy's chat.
  */
-export const ProjectFromFiles = ({ departmentId, onDraft, onApply }: ProjectFromFilesProps) => {
+export const ProjectFromFiles = ({ departmentId, onDraft, onProposal }: ProjectFromFilesProps) => {
   const t = useTranslations("projectCreateModal")
   const start = useCallback(async() => {
     try {
@@ -43,6 +45,16 @@ export const ProjectFromFiles = ({ departmentId, onDraft, onApply }: ProjectFrom
 
   const proposal = draft.draft?.projectProposal ?? null
 
+  // the last proposal sent to the form: a new one goes once the answer is written, not while it streams
+  const applied = useRef<ProjectProposal | null>(null)
+  useEffect(() => {
+    if (draft.answering || !proposal || JSON.stringify(proposal) === JSON.stringify(applied.current)) {
+      return
+    }
+    onProposal(proposal, applied.current)
+    applied.current = proposal
+  }, [proposal, draft.answering, onProposal])
+
   const suggestions: CreationDraftSuggestion[] = [
     { key: "upload", label: t("fromFiles.suggestions.upload"), icon: Upload, attach: true },
     { key: "describe", label: t("fromFiles.suggestions.describe.label"), icon: MessageSquareText, fill: t("fromFiles.suggestions.describe.fill") },
@@ -50,12 +62,10 @@ export const ProjectFromFiles = ({ departmentId, onDraft, onApply }: ProjectFrom
   ]
 
   return (
-    <div className="flex flex-col gap-3">
-      {draft.failure === "load" && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{t("fromFiles.loadFailed")}</p>}
-      {/* the modal's body is light or dark: the chat is dark-only, like Alvy's, so it sits on its own dark card */}
+    <div className="flex h-full min-h-0 flex-col bg-black">
+      {draft.failure === "load" && <p role="alert" className="px-6 pt-4 text-sm text-red-400">{t("fromFiles.loadFailed")}</p>}
       <CreationDraftChat
-        compact
-        className="h-[30rem] rounded-2xl bg-black p-4"
+        className="min-h-0 flex-1"
         heading={t("fromFiles.heading")}
         intro={t("fromFiles.intro")}
         suggestions={suggestions}
@@ -71,20 +81,9 @@ export const ProjectFromFiles = ({ departmentId, onDraft, onApply }: ProjectFrom
         onRemoveFile={(file) => void draft.removeFile(file)}
       />
       {draft.messages.length > 0 && (
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            {proposal?.name ? t("fromFiles.found", { name: proposal.name, count: proposal.members.length }) : t("fromFiles.nothingYet")}
-          </span>
-          <Button
-            variant={proposal ? "primary" : "secondary"}
-            icon={ClipboardCheck}
-            className="ml-auto"
-            disabled={!proposal || draft.answering}
-            onClick={() => proposal && onApply(proposal)}
-          >
-            {t("fromFiles.review")}
-          </Button>
-        </div>
+        <p role="status" className="shrink-0 px-6 pb-3 text-xs text-zinc-400">
+          {proposal?.name ? t("fromFiles.found", { name: proposal.name, count: proposal.members.length }) : t("fromFiles.nothingYet")}
+        </p>
       )}
     </div>
   )
