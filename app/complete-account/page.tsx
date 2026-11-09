@@ -87,7 +87,8 @@ const CompleteAccountPage = () => {
   const description = ({ organizations, staff }: Invite) => {
     const names = organizations.map((organization) => organization.name).join(", ")
     if (!staff) {
-      return t("description", { organizations: names })
+      // signed up: invited nowhere yet
+      return organizations.length > 0 ? t("description", { organizations: names }) : t("signUpDescription")
     }
     return organizations.length > 0 ? t("staffAndOrganizationsDescription", { organizations: names }) : t("staffDescription")
   }

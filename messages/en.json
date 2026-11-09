@@ -75,7 +75,8 @@
     "forgotPassword": "Forgot password?",
     "submit": "Log in",
     "submitting": "Logging in…",
-    "noAccount": "No account yet? Ask your organization’s admin to invite you.",
+    "noAccount": "No account yet?",
+    "signUp": "Sign up",
     "errors": {
       "invalid": "Wrong email or password.",
       "tooMany": "Too many attempts. Wait a few minutes and try again.",
@@ -2073,6 +2074,7 @@
     "loadingTitle": "Checking your invite…",
     "title": "Finish your account",
     "description": "You’re invited to {organizations}. Set your name and password to get started.",
+    "signUpDescription": "Set your name and password to finish creating your account.",
     "email": "Email",
     "name": "Name",
     "password": "Password",
@@ -2178,6 +2180,23 @@
       "invalidEmail": "Enter a valid email.",
       "alreadyStaff": "This person is already staff or invited, or their account is blocked.",
       "failed": "Couldn’t send the invite. Try again."
+    }
+  },
+  "signUp": {
+    "title": "Create your Alveos account",
+    "description": "Tell us your name and email: we’ll send you a link to finish creating your account.",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
+    "submit": "Send link",
+    "haveAccount": "Already have an account?",
+    "login": "Log in",
+    "sentTitle": "Check your email",
+    "sentBody": "We sent a link to {email}. Open it within 24 hours to finish creating your account.",
+    "errors": {
+      "tooMany": "Too many attempts. Wait a few minutes and try again.",
+      "failed": "Couldn’t send the link. Check your connection and try again."
     }
   },
   "forgotPassword": {

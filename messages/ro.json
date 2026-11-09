@@ -75,7 +75,8 @@
     "forgotPassword": "Ai uitat parola?",
     "submit": "Conectează-te",
     "submitting": "Se conectează…",
-    "noAccount": "Nu ai încă un cont? Cere-i administratorului organizației tale să te invite.",
+    "noAccount": "Nu ai încă un cont?",
+    "signUp": "Înregistrează-te",
     "errors": {
       "invalid": "Email sau parolă greșită.",
       "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
@@ -2073,6 +2074,7 @@
     "loadingTitle": "Se verifică invitația…",
     "title": "Finalizează-ți contul",
     "description": "Ai o invitație în {organizations}. Setează-ți numele și parola ca să începi.",
+    "signUpDescription": "Setează-ți numele și parola ca să-ți finalizezi contul.",
     "email": "Email",
     "name": "Nume",
     "password": "Parolă",
@@ -2178,6 +2180,23 @@
       "invalidEmail": "Introdu un email valid.",
       "alreadyStaff": "Persoana e deja în staff sau invitată, ori contul ei e blocat.",
       "failed": "Nu am putut trimite invitația. Încearcă din nou."
+    }
+  },
+  "signUp": {
+    "title": "Creează-ți contul Alveos",
+    "description": "Spune-ne numele și emailul tău: îți trimitem un link ca să-ți finalizezi contul.",
+    "name": "Nume",
+    "namePlaceholder": "Numele tău",
+    "email": "Email",
+    "emailPlaceholder": "tu@companie.com",
+    "submit": "Trimite linkul",
+    "haveAccount": "Ai deja un cont?",
+    "login": "Conectează-te",
+    "sentTitle": "Verifică-ți emailul",
+    "sentBody": "Am trimis un link la {email}. Deschide-l în 24 de ore ca să-ți finalizezi contul.",
+    "errors": {
+      "tooMany": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "failed": "Nu am putut trimite linkul. Verifică-ți conexiunea și încearcă din nou."
     }
   },
   "forgotPassword": {

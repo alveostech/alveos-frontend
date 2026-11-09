@@ -75,7 +75,8 @@
     "forgotPassword": "Password dimenticata?",
     "submit": "Accedi",
     "submitting": "Accesso in corso…",
-    "noAccount": "Non hai ancora un account? Chiedi all’admin della tua organizzazione di invitarti.",
+    "noAccount": "Non hai ancora un account?",
+    "signUp": "Registrati",
     "errors": {
       "invalid": "Email o password errate.",
       "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
@@ -2073,6 +2074,7 @@
     "loadingTitle": "Verifica dell’invito…",
     "title": "Completa il tuo account",
     "description": "Hai ricevuto un invito per {organizations}. Imposta nome e password per iniziare.",
+    "signUpDescription": "Imposta nome e password per completare il tuo account.",
     "email": "Email",
     "name": "Nome",
     "password": "Password",
@@ -2178,6 +2180,23 @@
       "invalidEmail": "Inserisci un’email valida.",
       "alreadyStaff": "Questa persona è già nello staff o invitata, oppure il suo account è bloccato.",
       "failed": "Impossibile inviare l’invito. Riprova."
+    }
+  },
+  "signUp": {
+    "title": "Crea il tuo account Alveos",
+    "description": "Dicci nome ed email: ti mandiamo un link per completare il tuo account.",
+    "name": "Nome",
+    "namePlaceholder": "Il tuo nome",
+    "email": "Email",
+    "emailPlaceholder": "tu@azienda.com",
+    "submit": "Invia link",
+    "haveAccount": "Hai già un account?",
+    "login": "Accedi",
+    "sentTitle": "Controlla la tua email",
+    "sentBody": "Abbiamo inviato un link a {email}. Aprilo entro 24 ore per completare il tuo account.",
+    "errors": {
+      "tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
+      "failed": "Non è stato possibile inviare il link. Controlla la connessione e riprova."
     }
   },
   "forgotPassword": {

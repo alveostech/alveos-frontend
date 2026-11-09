@@ -51,8 +51,12 @@ const LoginPage = () => {
     <AuthLayout
       title={t("title")}
       description={t("description")}
-      // accounts come only from an organization admin's invite
-      footer={t("noAccount")}
+      footer={(
+        <>
+          {t("noAccount")}{" "}
+          <Link href="/sign-up" className={LINK_CLASS}>{t("signUp")}</Link>
+        </>
+      )}
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <Input

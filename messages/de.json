@@ -75,7 +75,8 @@
     "forgotPassword": "Passwort vergessen?",
     "submit": "Anmelden",
     "submitting": "Anmeldung läuft…",
-    "noAccount": "Noch kein Konto? Bitte die Admin-Person deiner Organisation, dich einzuladen.",
+    "noAccount": "Noch kein Konto?",
+    "signUp": "Registrieren",
     "errors": {
       "invalid": "E-Mail oder Passwort ist falsch.",
       "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.",
@@ -2073,6 +2074,7 @@
     "loadingTitle": "Einladung wird geprüft…",
     "title": "Konto fertig einrichten",
     "description": "Du bist zu {organizations} eingeladen. Lege Namen und Passwort fest, um loszulegen.",
+    "signUpDescription": "Lege Namen und Passwort fest, um dein Konto fertig einzurichten.",
     "email": "E-Mail",
     "name": "Name",
     "password": "Passwort",
@@ -2178,6 +2180,23 @@
       "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
       "alreadyStaff": "Diese Person ist schon im Staff oder eingeladen, oder ihr Konto ist gesperrt.",
       "failed": "Die Einladung konnte nicht gesendet werden. Versuch es noch einmal."
+    }
+  },
+  "signUp": {
+    "title": "Erstelle dein Alveos-Konto",
+    "description": "Gib deinen Namen und deine E-Mail-Adresse ein: Wir schicken dir einen Link, um dein Konto fertig einzurichten.",
+    "name": "Name",
+    "namePlaceholder": "Dein Name",
+    "email": "E-Mail",
+    "emailPlaceholder": "du@firma.com",
+    "submit": "Link senden",
+    "haveAccount": "Du hast schon ein Konto?",
+    "login": "Anmelden",
+    "sentTitle": "Prüfe deine E-Mails",
+    "sentBody": "Wir haben einen Link an {email} geschickt. Öffne ihn innerhalb von 24 Stunden, um dein Konto fertig einzurichten.",
+    "errors": {
+      "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+      "failed": "Der Link konnte nicht gesendet werden. Prüfe deine Verbindung und versuche es erneut."
     }
   },
   "forgotPassword": {

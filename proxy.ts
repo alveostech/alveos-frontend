@@ -7,7 +7,7 @@ const protectedRoutes = ["/dashboard", "/oauth"]
 
 // Screens for signed-out people only (their API routes refuse a session too):
 // a signed-in visitor goes straight to the dashboard
-const signedOutRoutes = ["/", "/login", "/forgot-password", "/reset-password", "/complete-account"]
+const signedOutRoutes = ["/", "/login", "/sign-up", "/forgot-password", "/reset-password", "/complete-account"]
 
 const matches = (path: string, route: string) => path === route || path.startsWith(`${route}/`)
 
@@ -31,5 +31,5 @@ export default function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/login", "/forgot-password", "/reset-password", "/complete-account", "/dashboard/:path*", "/oauth/:path*"],
+  matcher: ["/", "/login", "/sign-up", "/forgot-password", "/reset-password", "/complete-account", "/dashboard/:path*", "/oauth/:path*"],
 }

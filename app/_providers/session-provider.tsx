@@ -24,6 +24,9 @@ type SessionContextValue = {
 
 const STORAGE_KEY = "activeOrganizationId"
 
+/** Where someone in no organization creates one (e.g. right after signing up). */
+export const NEW_ORGANIZATION_HREF = "/dashboard/organizations/new"
+
 const SessionContext = createContext<SessionContextValue | null>(null)
 
 const readStoredOrganizationId = (): number | null => {
@@ -90,6 +93,10 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
         setActiveOrganizationIdState(resolvedId)
         if (resolvedId !== null) {
           writeStoredOrganizationId(resolvedId)
+        }
+        // nothing to show outside an organization, except to the staff (their dashboard isn't in one)
+        if (resolvedId === null && userData.role !== "STAFF" && !window.location.pathname.startsWith(NEW_ORGANIZATION_HREF)) {
+          router.replace(NEW_ORGANIZATION_HREF)
         }
       })
       .finally(() => {
