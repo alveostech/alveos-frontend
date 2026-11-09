@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server"
 const AUTH_MARKER_COOKIE = "is_authenticated"
 
 // "/oauth": the authorization page an MCP client (Claude, Kiro) opens needs the user signed in
-const protectedRoutes = ["/dashboard", "/oauth"]
+const protectedRoutes = ["/dashboard", "/oauth", "/organizations"]
 
 // Screens for signed-out people only (their API routes refuse a session too):
 // a signed-in visitor goes straight to the dashboard
@@ -31,5 +31,5 @@ export default function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/login", "/sign-up", "/forgot-password", "/reset-password", "/complete-account", "/dashboard/:path*", "/oauth/:path*"],
+  matcher: ["/", "/login", "/sign-up", "/forgot-password", "/reset-password", "/complete-account", "/dashboard/:path*", "/oauth/:path*", "/organizations/:path*"],
 }

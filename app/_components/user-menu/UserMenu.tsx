@@ -24,6 +24,16 @@ type UserMenuProps = {
   newOrganizationHref: string
   activeOrganizationId?: number | null
   onOrganizationChange?: (organizationId: number) => void
+  /** `above` in the sidebar's bottom corner (default); `below` in a page header's top-right corner. */
+  placement?: UserMenuPlacement
+}
+
+type UserMenuPlacement = "above" | "below"
+
+// The menu opens away from the edge the trigger sits on
+const MENU_PLACEMENT: Record<UserMenuPlacement, string> = {
+  above: "bottom-full left-0 mb-2",
+  below: "top-full right-0 mt-2",
 }
 
 type Panel = "language" | "organization"
@@ -31,9 +41,13 @@ type Panel = "language" | "organization"
 const ITEM_CLASSES =
   "flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left text-sm text-black hover:bg-black/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-50 dark:text-zinc-50 dark:hover:bg-white/10"
 
-// A small panel beside the menu, level with the entry that opens it.
+// A small panel beside the menu, level with the entry that opens it: on its right, or its left when the menu is on the page's right edge.
 const PANEL_CLASSES =
-  "absolute bottom-0 left-full z-20 ml-1 w-56 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black"
+  "absolute z-20 w-56 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black"
+const PANEL_PLACEMENT: Record<UserMenuPlacement, string> = {
+  above: "bottom-0 left-full ml-1",
+  below: "top-0 right-full mr-1",
+}
 
 export const UserMenu = ({
   id,
@@ -48,6 +62,7 @@ export const UserMenu = ({
   newOrganizationHref,
   activeOrganizationId,
   onOrganizationChange,
+  placement = "above",
 }: UserMenuProps) => {
   const t = useTranslations("userMenu")
   const tLocale = useTranslations("localeSwitcher")
@@ -127,7 +142,7 @@ export const UserMenu = ({
         <div
           role="menu"
           aria-labelledby={id}
-          className="absolute bottom-full left-0 z-20 mb-2 w-64 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black"
+          className={`absolute z-20 w-64 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black ${MENU_PLACEMENT[placement]}`}
         >
           <Link
             href={profileHref}
@@ -153,7 +168,7 @@ export const UserMenu = ({
               <ChevronRight aria-hidden className="ml-auto size-4 shrink-0 text-zinc-500" />
             </button>
             {panel === "language" && (
-              <div className={PANEL_CLASSES}>
+              <div className={`${PANEL_CLASSES} ${PANEL_PLACEMENT[placement]}`}>
                 <LocaleSwitcher itemClassName={ITEM_CLASSES} onChange={closeMenu} />
               </div>
             )}
@@ -173,7 +188,7 @@ export const UserMenu = ({
                 <span className="min-w-0 truncate">{t("switchOrganization")}</span>
               </button>
               {panel === "organization" && (
-                <div role="menu" aria-label={t("switchOrganization")} className={PANEL_CLASSES}>
+                <div role="menu" aria-label={t("switchOrganization")} className={`${PANEL_CLASSES} ${PANEL_PLACEMENT[placement]}`}>
                   {organizations.map((organization) => {
                     const selected = organization.id === activeOrganizationId
                     return (

@@ -25,7 +25,7 @@ type SessionContextValue = {
 const STORAGE_KEY = "activeOrganizationId"
 
 /** Where someone in no organization creates one (e.g. right after signing up). */
-export const NEW_ORGANIZATION_HREF = "/dashboard/organizations/new"
+export const NEW_ORGANIZATION_HREF = "/organizations/new"
 
 const SessionContext = createContext<SessionContextValue | null>(null)
 

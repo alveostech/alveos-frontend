@@ -3350,6 +3350,11 @@
     "proposalHint": "Completată din fișierele tale și din conversație. Modifică orice: Alvy continuă de la modificările tale.",
     "loadFailed": "Nu am putut începe. Verifică-ți conexiunea și reîncarcă pagina.",
     "createFailed": "Nu am putut crea organizația. Încearcă din nou.",
-    "saveFailed": "Ultima ta modificare nu a fost salvată. Verifică-ți conexiunea."
+    "saveFailed": "Ultima ta modificare nu a fost salvată. Verifică-ți conexiunea.",
+    "restart": "Începe din nou",
+    "restartTitle": "Începi din nou?",
+    "restartConfirm": "Începe din nou",
+    "restartBody": "Conversația, fișierele partajate și propunerea sunt șterse. Nu s-a creat încă nimic, deci nu se schimbă nimic altceva.",
+    "restartFailed": "Nu am putut începe din nou. Încearcă din nou."
   }
 }

@@ -1,12 +1,12 @@
 "use client"
 
-import { useRef, useState, type ReactNode } from "react"
+import { useRef, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ChevronsLeft, ChevronsRight, Folders, Users, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import client from "@/sdk/client"
 import { NEW_ORGANIZATION_HREF, useSession } from "@/app/_providers/session-provider"
+import { useLogout } from "@/app/_hooks/use-logout"
 import { getVisibleNavItems } from "./nav-items"
 import { EDGE_TOGGLE } from "@/app/_lib/entry-colors"
 import { SIDEBAR_CARD, SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
@@ -111,7 +111,7 @@ export const Sidebar = () => {
   const collapsed = preferredCollapsed
   const router = useRouter()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  const [loggingOut, setLoggingOut] = useState(false)
+  const { logout: handleLogout, loggingOut } = useLogout()
 
   if (loading) {
     return (
@@ -139,13 +139,6 @@ export const Sidebar = () => {
     // The current page may belong to the previous organization (e.g. one of
     // its departments) or need a role the user lacks in the new one.
     router.push("/dashboard")
-  }
-
-  const handleLogout = async () => {
-    setLoggingOut(true)
-    await client.auth.logout({})
-    router.push("/login")
-    router.refresh()
   }
 
   // Keyboard users stay on the toggle.

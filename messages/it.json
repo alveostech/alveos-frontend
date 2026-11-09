@@ -3350,6 +3350,11 @@
     "proposalHint": "Compilata dai tuoi file e dalla conversazione. Modifica quello che vuoi: Alvy prosegue dalle tue modifiche.",
     "loadFailed": "Impossibile iniziare. Controlla la connessione e ricarica la pagina.",
     "createFailed": "Impossibile creare l’organizzazione. Riprova.",
-    "saveFailed": "La tua ultima modifica non è stata salvata. Controlla la connessione."
+    "saveFailed": "La tua ultima modifica non è stata salvata. Controlla la connessione.",
+    "restart": "Ricomincia",
+    "restartTitle": "Ricominciare da capo?",
+    "restartConfirm": "Ricomincia",
+    "restartBody": "La conversazione, i file condivisi e la proposta vengono eliminati. Non è stato ancora creato niente, quindi nient’altro cambia.",
+    "restartFailed": "Impossibile ricominciare. Riprova."
   }
 }

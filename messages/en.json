@@ -3350,6 +3350,11 @@
     "proposalHint": "Filled in from your files and the conversation. Edit anything: Alvy goes on from your changes.",
     "loadFailed": "Couldn’t start. Check your connection and reload the page.",
     "createFailed": "Couldn’t create the organization. Try again.",
-    "saveFailed": "Your last change wasn’t saved. Check your connection."
+    "saveFailed": "Your last change wasn’t saved. Check your connection.",
+    "restart": "Start again",
+    "restartTitle": "Start again?",
+    "restartConfirm": "Start again",
+    "restartBody": "The conversation, the shared files and the proposal are thrown away. Nothing has been created yet, so nothing else changes.",
+    "restartFailed": "Couldn’t start again. Try again."
   }
 }

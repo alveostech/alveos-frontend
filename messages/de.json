@@ -3350,6 +3350,11 @@
     "proposalHint": "Aus deinen Dateien und der Unterhaltung ausgefüllt. Ändere, was du willst: Alvy macht mit deinen Änderungen weiter.",
     "loadFailed": "Konnte nicht starten. Prüfe deine Verbindung und lade die Seite neu.",
     "createFailed": "Die Organisation konnte nicht erstellt werden. Versuche es erneut.",
-    "saveFailed": "Deine letzte Änderung wurde nicht gespeichert. Prüfe deine Verbindung."
+    "saveFailed": "Deine letzte Änderung wurde nicht gespeichert. Prüfe deine Verbindung.",
+    "restart": "Neu beginnen",
+    "restartTitle": "Neu beginnen?",
+    "restartConfirm": "Neu beginnen",
+    "restartBody": "Die Unterhaltung, die geteilten Dateien und der Vorschlag werden verworfen. Es wurde noch nichts erstellt, sonst ändert sich also nichts.",
+    "restartFailed": "Neubeginn nicht möglich. Versuche es erneut."
   }
 }
