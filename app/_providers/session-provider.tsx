@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import client from "@/sdk/client"
 import type { User, OrganizationMembership } from "@/app/_types/session"
 
@@ -26,6 +26,15 @@ const STORAGE_KEY = "activeOrganizationId"
 
 /** Where someone in no organization creates one (e.g. right after signing up). */
 export const NEW_ORGANIZATION_HREF = "/organizations/new"
+
+/**
+ * Where someone in no organization may be: creating one, their profile, and for the staff their own dashboard
+ * (it isn't in an organization). Everywhere else they're sent to create one; the staff to their dashboard.
+ */
+const allowedWithoutOrganization = (path: string, role: User["role"]) =>
+  path.startsWith(NEW_ORGANIZATION_HREF)
+  || path.startsWith("/dashboard/profile")
+  || (role === "STAFF" && path.startsWith("/dashboard/staff"))
 
 const SessionContext = createContext<SessionContextValue | null>(null)
 
@@ -48,6 +57,7 @@ const writeStoredOrganizationId = (organizationId: number): void => {
 
 export const SessionProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter()
+  const pathname = usePathname()
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState<User | null>(null)
   const [memberships, setMemberships] = useState<OrganizationMembership[]>([])
@@ -94,10 +104,6 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
         if (resolvedId !== null) {
           writeStoredOrganizationId(resolvedId)
         }
-        // nothing to show outside an organization, except to the staff (their dashboard isn't in one)
-        if (resolvedId === null && userData.role !== "STAFF" && !window.location.pathname.startsWith(NEW_ORGANIZATION_HREF)) {
-          router.replace(NEW_ORGANIZATION_HREF)
-        }
       })
       .finally(() => {
         if (!cancelled) {
@@ -110,6 +116,14 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
       cancelled = true
     }
   }, [router, reloadKey])
+
+  // checked on every page, not only when the session loads: a page needing an organization never shows without one
+  const mustCreateOrganization = !loading && user !== null && memberships.length === 0 && !allowedWithoutOrganization(pathname, user.role)
+  useEffect(() => {
+    if (mustCreateOrganization) {
+      router.replace(user?.role === "STAFF" ? "/dashboard/staff" : NEW_ORGANIZATION_HREF)
+    }
+  }, [mustCreateOrganization, router, user?.role])
 
   const setActiveOrganizationId = (organizationId: number) => {
     setActiveOrganizationIdState(organizationId)
@@ -127,7 +141,7 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
         refresh: () => setReloadKey((key) => key + 1),
       }}
     >
-      {children}
+      {mustCreateOrganization ? null : children}
     </SessionContext.Provider>
   )
 }

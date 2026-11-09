@@ -39,7 +39,7 @@ type WorkspaceProps = {
 const NewOrganizationWorkspace = ({ onRestart }: WorkspaceProps) => {
   const t = useTranslations("newOrganization")
   const router = useRouter()
-  const { refresh, setActiveOrganizationId } = useSession()
+  const { setActiveOrganizationId } = useSession()
   const draft = useCreationDraft(startOrganizationDraft)
   const [invite, setInvite] = useState<string[]>([])
   const [showErrors, setShowErrors] = useState(false)
@@ -64,8 +64,8 @@ const NewOrganizationWorkspace = ({ onRestart }: WorkspaceProps) => {
         setCreateFailed(true)
         return
       }
+      // the dashboard loads the session again, with the new organization in it
       setActiveOrganizationId(data.organizationId)
-      refresh()
       router.push("/dashboard/knowledge-base")
     } catch {
       setCreateFailed(true)
