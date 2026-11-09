@@ -143,6 +143,16 @@ html:has(dialog:modal) {
   width: var(--sidebar-width-collapsed) !important;
 }
 
+/* The file drop overlay covers the page beside the sidebar, open or closed, never the sidebar itself. */
+/* Its left border sits on the sidebar card's right edge: the width less the card's 0.5rem right margin. */
+.file-drop-overlay {
+  left: calc(var(--sidebar-width-expanded) - 0.5rem);
+}
+
+html:has(.sidebar[data-collapsed="true"]) .file-drop-overlay {
+  left: calc(var(--sidebar-width-collapsed) - 0.5rem);
+}
+
 /* AlvyOrb. It changes the playback rates of these animations while thinking. */
 .alvy-orb-curves,
 .alvy-orb-ellipse {

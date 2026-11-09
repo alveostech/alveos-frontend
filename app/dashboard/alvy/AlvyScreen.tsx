@@ -206,7 +206,10 @@ export const AlvyScreen = () => {
 
       {/* Outside `main`, whose isolation would keep them under the sidebar. */}
       <UrlIssueDrawer />
-      <FileDropOverlay label={t("dropFiles")} onDrop={add} />
+      <FileDropOverlay
+        label={t.rich("dropFiles", { alvy: (chunks: ReactNode) => <span className="text-[#f5d33b]">{chunks}</span> })}
+        onDrop={add}
+      />
     </>
   )
 }

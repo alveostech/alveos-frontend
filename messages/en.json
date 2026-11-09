@@ -1390,7 +1390,7 @@
       "recurring": "What keeps coming back?",
       "weekSummary": "Summarise the week"
     },
-    "dropFiles": "Drop to have Alvy analyse it",
+    "dropFiles": "Drop to have <alvy>Alvy</alvy> analyse it",
     "assistantTitle": "Alveos assistant",
     "tryAsking": "Try asking",
     "analyzeRecording": "The transcript of {name} is ready: go through it and tell me what comes out of it."

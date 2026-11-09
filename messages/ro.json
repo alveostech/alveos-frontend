@@ -1390,7 +1390,7 @@
       "recurring": "Ce se repetă?",
       "weekSummary": "Rezumă săptămâna"
     },
-    "dropFiles": "Eliberează pentru ca Alvy să analizeze",
+    "dropFiles": "Eliberează pentru ca <alvy>Alvy</alvy> să analizeze",
     "assistantTitle": "Asistentul Alveos",
     "tryAsking": "Încearcă să întrebi",
     "analyzeRecording": "Transcrierea pentru {name} este gata: parcurge-o și spune-mi ce reiese."
