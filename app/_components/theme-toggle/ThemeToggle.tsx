@@ -82,7 +82,7 @@ export const ThemeToggle = ({ dark, onChange, label }: ThemeToggleProps) => {
       type="button"
       role="switch"
       aria-checked={dark}
-      aria-label={label ?? t("label")}
+      aria-label={label ?? t("dark")}
       onClick={() => onChange(!dark)}
       className="cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-50"
     >

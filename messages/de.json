@@ -36,7 +36,8 @@
     "newOrganization": "Organisation erstellen"
   },
   "themeToggle": {
-    "label": "Dunkelmodus"
+    "dark": "Dunkelmodus",
+    "light": "Heller Modus"
   },
   "organizationSwitcher": {
     "noOrganization": "Keine Organisation"

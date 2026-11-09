@@ -36,7 +36,8 @@
     "newOrganization": "Creează o organizație"
   },
   "themeToggle": {
-    "label": "Mod întunecat"
+    "dark": "Mod întunecat",
+    "light": "Mod luminos"
   },
   "organizationSwitcher": {
     "noOrganization": "Nicio organizație"

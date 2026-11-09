@@ -36,7 +36,8 @@
     "newOrganization": "Create an organization"
   },
   "themeToggle": {
-    "label": "Dark mode"
+    "dark": "Dark mode",
+    "light": "Light mode"
   },
   "organizationSwitcher": {
     "noOrganization": "No organization"

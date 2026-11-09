@@ -36,7 +36,8 @@
     "newOrganization": "Crea un’organizzazione"
   },
   "themeToggle": {
-    "label": "Modalità scura"
+    "dark": "Modalità scura",
+    "light": "Modalità chiara"
   },
   "organizationSwitcher": {
     "noOrganization": "Nessuna organizzazione"

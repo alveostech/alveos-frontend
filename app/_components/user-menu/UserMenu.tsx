@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, Plus, SunMoon, User } from "lucide-react"
+import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, Plus, User } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
 import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
 import { ThemeToggleIndicator } from "@/app/_components/theme-toggle/ThemeToggle"
+import { SunMoonIcon } from "@/app/_components/theme-toggle/SunMoonIcon"
 import type { OrganizationSwitcherItem } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 
 type UserMenuProps = {
@@ -158,16 +159,18 @@ export const UserMenu = ({
             {t("profile")}
           </Link>
 
-          {/* Stays open on click, so the switch's animation is seen. */}
+          {/* Stays open on click, so the switch's animation is seen. The text names the current mode;
+              the accessible name stays "Dark mode", with on/off carried by aria-checked. */}
           <button
             type="button"
             role="menuitemcheckbox"
             aria-checked={darkMode}
+            aria-label={tTheme("dark")}
             onClick={() => setDarkMode((current) => !current)}
             className={ITEM_CLASSES}
           >
-            <SunMoon aria-hidden className="size-4 shrink-0" />
-            {tTheme("label")}
+            <SunMoonIcon className="size-4 shrink-0" />
+            {darkMode ? tTheme("dark") : tTheme("light")}
             {/* The negative margin keeps the row as tall as the others. */}
             <span className="-my-0.5 ml-auto">
               <ThemeToggleIndicator dark={darkMode} />
