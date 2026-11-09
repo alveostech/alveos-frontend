@@ -61,7 +61,7 @@ export const FileDropOverlay = ({ label, onDrop }: FileDropOverlayProps) => {
 
   return (
     // Beside the sidebar, not over it: its left edge follows the sidebar's width (globals.css).
-    <div className="file-drop-overlay pointer-events-none fixed inset-y-0 right-0 z-50 bg-black/70 py-4 pr-4 backdrop-blur-[6px]">
+    <div className="file-drop-overlay pointer-events-none fixed inset-y-0 right-0 z-50 bg-black/70 py-4 pr-4 backdrop-blur-[5px]">
       <div className="flex h-full items-center justify-center rounded-2xl border-2 border-solid border-[#f5d33b] text-lg font-semibold text-[#f4f4f5]">
         {/* One flex item: otherwise each piece of rich text is its own item and the spaces between them drop. */}
         <span>{label}</span>
