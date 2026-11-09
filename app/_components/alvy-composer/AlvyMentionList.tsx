@@ -55,7 +55,7 @@ export const AlvyMentionList = ({ id, mentions, activeIndex, searching, onPick, 
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => onPick(mention)}
               onMouseEnter={() => onHover(index)}
-              className={`mx-1 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-fg-soft ${index === activeIndex ? "bg-fg/10" : ""}`}
+              className={`mx-1 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-fg-soft dark:text-[#e4e4e7] ${index === activeIndex ? "bg-fg/10 dark:bg-white/10" : ""}`}
             >
               <Icon aria-hidden size={14} className="shrink-0 text-fg-muted" />
               <span className="truncate">{mention.label}</span>

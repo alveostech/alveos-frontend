@@ -19,7 +19,7 @@ export const WeeklyProposalsCard = ({ className, assisted }: WeeklyProposalsCard
   const { accepted, edited, rejected, sources } = WEEKLY_PROPOSALS
 
   const segments = [
-    { key: "accepted", value: accepted, strokeClass: "stroke-accent", dot: "bg-accent", label: t("accepted", { count: accepted }) },
+    { key: "accepted", value: accepted, strokeClass: "stroke-accent dark:stroke-[#f6e04a]", dot: "bg-accent dark:bg-[#f6e04a]", label: t("accepted", { count: accepted }) },
     { key: "edited", value: edited, strokeClass: "stroke-[#c9cdf6]", dot: "bg-[#c9cdf6]", label: t("edited", { count: edited }) },
     { key: "rejected", value: rejected, strokeClass: "stroke-surface-3", dot: "bg-surface-3", label: t("rejected", { count: rejected }) },
   ]
@@ -32,7 +32,7 @@ export const WeeklyProposalsCard = ({ className, assisted }: WeeklyProposalsCard
       action={<Button variant="outline" size="md" square pill icon={ArrowUpRight} aria-label={tCard("open")} />}
     >
       <SemiGauge segments={segments} width={170} ariaLabel={t("chartLabel", { accepted, edited, rejected })}>
-        <span className="text-[22px] font-medium tracking-[-0.02em] text-fg">
+        <span className="text-[22px] font-medium tracking-[-0.02em] text-fg dark:text-[#ececec]">
           {t("proposals", { count: accepted + edited + rejected })}
         </span>
         <span className="text-xs text-fg-muted">{t("fromSources", { count: sources })}</span>
@@ -45,11 +45,11 @@ export const WeeklyProposalsCard = ({ className, assisted }: WeeklyProposalsCard
         ))}
       </div>
       {assisted && assisted.total > 0 && (
-        <p className="border-t border-line pt-3 text-xs leading-relaxed text-fg-muted">
+        <p className="border-t border-line dark:border-[#2a2a2e] pt-3 text-xs leading-relaxed text-fg-muted">
           {t.rich("assisted", {
             count: assisted.count,
             percent: format.number(assisted.count / assisted.total, { style: "percent", maximumFractionDigits: 0 }),
-            b: (chunks) => <strong className="font-medium text-fg">{chunks}</strong>,
+            b: (chunks) => <strong className="font-medium text-fg dark:text-[#ececec]">{chunks}</strong>,
           })}
         </p>
       )}

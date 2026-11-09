@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 
 type LegendDotProps = {
-  /** A Tailwind background class, e.g. "bg-accent" — the same colour as the series it names. */
+  /** A Tailwind background class, e.g. "bg-accent dark:bg-[#f6e04a]" — the same colour as the series it names. */
   colorClass: string
   children: ReactNode
 }

@@ -48,7 +48,7 @@ const PAGE_SUGGESTIONS: Record<AlvyPage | "other", SuggestionKey[]> = {
 // The home's old assistant card: strongest in the bottom-right corner, gone halfway up, so the text above stays clean.
 const HONEYCOMB_MASK = "linear-gradient(335deg, #000 0%, #000 22%, transparent 52%)"
 
-const ICON_BUTTON ="border-transparent! text-fg-muted! hover:bg-surface-2! hover:text-fg! dark:hover:bg-[#18181b]!"
+const ICON_BUTTON ="border-transparent! text-fg-muted! dark:text-[#8b8b94]! hover:bg-surface-2! hover:text-fg! dark:hover:bg-[#18181b]!"
 
 type AlvySidePanelProps = {
   open: boolean
@@ -169,7 +169,7 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       inert={!open}
       // Grows out of the corner the pill sat in: scale + fade from the bottom right, a strong ease-out. 560px tall
       // on every page; shorter only when the window can't fit it.
-      className={`fixed right-2 bottom-2 isolate z-40 h-[min(560px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] origin-bottom-right flex-col overflow-hidden rounded-[22px] border border-fg/12 bg-linear-to-b from-surface to-surface-sunken text-fg shadow-[0_24px_60px_-12px_rgba(0,0,0,.25)] dark:from-[#121212] dark:to-[#161616] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,scale,display] transition-discrete duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,display] sm:right-6 sm:bottom-6 sm:h-[min(560px,calc(100dvh-3rem))] sm:w-[392px] ${
+      className={`fixed right-2 bottom-2 isolate z-40 h-[min(560px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] origin-bottom-right flex-col overflow-hidden rounded-[22px] border border-fg/12 dark:border-white/12 bg-linear-to-b from-surface to-surface-sunken text-fg shadow-[0_24px_60px_-12px_rgba(0,0,0,.25)] dark:from-[#121212] dark:to-[#161616] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,scale,display] transition-discrete duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,display] sm:right-6 sm:bottom-6 sm:h-[min(560px,calc(100dvh-3rem))] sm:w-[392px] ${
         open ? "flex scale-100 opacity-100 starting:scale-[0.96] starting:opacity-0" : "hidden scale-[0.96] opacity-0"
       }`}
     >
@@ -180,7 +180,7 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="flex shrink-0 items-center gap-2 border-b border-fg/8 py-3 pr-3 pl-2.5 select-none sm:cursor-grab sm:active:cursor-grabbing"
+        className="flex shrink-0 items-center gap-2 border-b border-fg/8 dark:border-white/8 py-3 pr-3 pl-2.5 select-none sm:cursor-grab sm:active:cursor-grabbing"
       >
         <AlvyOrb size={30} state={stoppable ? "thinking" : "still"} />
         <h2 className="text-sm font-semibold">{t("title")}</h2>
@@ -199,14 +199,14 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
         ) : (
           <div className="flex flex-col">
             <p className="text-lg leading-snug font-semibold tracking-[-0.01em]">{t("heading")}</p>
-            <p className="mt-1 text-[12.5px] text-fg-muted">{t("contextHint")}</p>
+            <p className="mt-1 text-[12.5px] text-fg-muted dark:text-[#8b8b94]">{t("contextHint")}</p>
             <ul className="mt-4 -mx-1.5 flex flex-col gap-0.5">
               {suggestions.map((key) => (
                 <li key={key}>
                   <button
                     type="button"
                     onClick={() => handleAsk(t(`suggestions.${key}`, { ref: focus?.ref ?? "" }))}
-                    className="w-full cursor-pointer rounded-[10px] px-2.5 py-2 text-left text-[13px] text-fg-soft transition-colors duration-150 outline-none hover:bg-surface hover:text-fg focus-visible:ring-2 focus-visible:ring-accent-line/60"
+                    className="w-full cursor-pointer rounded-[10px] px-2.5 py-2 text-left text-[13px] text-fg-soft transition-colors duration-150 outline-none hover:bg-surface dark:hover:bg-[#16161a] hover:text-fg focus-visible:ring-2 focus-visible:ring-accent-line/60"
                   >
                     {t(`suggestions.${key}`, { ref: focus?.ref ?? "" })}
                   </button>
@@ -220,7 +220,7 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       <div className="shrink-0 p-3">
         {/* What Alvy takes the question to be about, right above it. */}
         {context && (
-          <span className="mb-2 ml-1 inline-flex max-w-full truncate rounded-full border border-line bg-surface-sunken px-2.5 py-0.5 text-xs text-fg-soft">
+          <span className="mb-2 ml-1 inline-flex max-w-full truncate rounded-full border border-line dark:border-[#2a2a30] bg-surface-sunken dark:bg-[#0e0e11] px-2.5 py-0.5 text-xs text-fg-soft dark:text-[#b4b4bc]">
             {context}
           </span>
         )}
@@ -241,7 +241,7 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
         />
         {/* The compact composer leaves out its permissions bar: said here, under it. */}
         <p className="mt-2 mr-1 flex items-center justify-end gap-1.5 text-[11.5px] text-fg-muted">
-          <Zap aria-hidden size={12} className="shrink-0 text-accent-fg" />
+          <Zap aria-hidden size={12} className="shrink-0 text-accent-fg dark:text-[#e9d27a]" />
           {tComposer("permissions")}
         </p>
       </div>

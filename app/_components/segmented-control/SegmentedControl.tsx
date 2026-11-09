@@ -27,7 +27,7 @@ type SegmentedControlProps<Value extends string> = {
 }
 
 const GROUP_CLASSES: Record<SegmentedControlSize, string> = {
-  sm: "inline-flex rounded-lg border border-black/8 p-0.5 dark:border-line",
+  sm: "inline-flex rounded-lg border border-black/8 p-0.5 dark:border-[#2a2a31]",
   md: "inline-flex gap-0.5 rounded-lg bg-black/5 p-0.5 dark:bg-white/[.08]",
   lg: "grid auto-cols-fr grid-flow-col gap-0.5 rounded-lg border border-black/8 bg-black/3 p-0.5 dark:border-white/[.145] dark:bg-white/5",
 }

@@ -31,7 +31,7 @@ export const AlvyFileChips = ({ files, onRemove, className = "" }: AlvyFileChips
           <li
             key={file.key}
             className={`flex h-9 max-w-60 items-center gap-2 rounded-lg border bg-surface-sunken pr-1 pl-2.5 text-[12.5px] text-fg-soft ${
-              file.status === "failed" ? "border-red-400/50" : "border-line"
+              file.status === "failed" ? "border-red-400/50" : "border-line dark:border-[#2a2a30]"
             }`}
           >
             {file.status === "uploading" && <LoaderCircle aria-hidden size={14} className="shrink-0 animate-spin text-fg-muted motion-reduce:animate-none" />}
@@ -43,7 +43,7 @@ export const AlvyFileChips = ({ files, onRemove, className = "" }: AlvyFileChips
               type="button"
               aria-label={t("removeFile", { name: file.name })}
               onClick={() => onRemove(file.key)}
-              className={`flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fg/10 ${FOCUS_RING}`}
+              className={`flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fg/10 dark:hover:bg-white/10 ${FOCUS_RING}`}
             >
               <X aria-hidden size={14} />
             </button>

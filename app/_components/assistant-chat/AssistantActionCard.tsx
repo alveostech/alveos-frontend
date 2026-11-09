@@ -170,11 +170,11 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
     <article
       aria-label={t(`types.${action.type}`)}
       className={`flex flex-col gap-2.5 rounded-xl border p-3 ${
-        action.status === "PROPOSED" ? "border-accent-line/40 bg-[#E3B400]/5" : "border-fg/8 bg-surface-2"
+        action.status === "PROPOSED" ? "border-accent-line/40 dark:border-[#E3B400]/40 bg-[#E3B400]/5" : "border-fg/8 bg-surface-2 dark:bg-[#1f1f22]"
       } ${action.status === "DISMISSED" ? "opacity-60" : ""}`}
     >
       <header className="flex items-center gap-2 text-[11px] font-bold tracking-widest text-fg-muted uppercase">
-        <Icon aria-hidden className="size-4 shrink-0 text-accent-fg" />
+        <Icon aria-hidden className="size-4 shrink-0 text-accent-fg dark:text-[#E3B400]" />
         {t(`types.${action.type}`)}
       </header>
 
@@ -196,7 +196,7 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
           <Check aria-hidden className="size-4" />
           {t("done")}
           {link && (
-            <Link href={link.href} className="font-medium text-accent-fg hover:underline">
+            <Link href={link.href} className="font-medium text-accent-fg dark:text-[#E3B400] hover:underline">
               {link.key ? t("openIssue", { key: link.key }) : t("openItem")}
             </Link>
           )}

@@ -88,7 +88,7 @@ export const CreationDraftChat = ({
       }}
       onDragLeave={() => setOver(false)}
       onDrop={handleDrop}
-      className={`relative flex min-h-0 flex-col rounded-2xl border bg-surface-sunken ${over ? "border-accent-line/60" : "border-line"} ${className}`}
+      className={`relative flex min-h-0 flex-col rounded-2xl border bg-surface-sunken dark:bg-[#0a0a0c] ${over ? "border-accent-line/60" : "border-line dark:border-[#26262c]"} ${className}`}
     >
       {over && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-2xl bg-black/70 text-sm text-accent-fg">
@@ -103,7 +103,7 @@ export const CreationDraftChat = ({
           message.role === "user"
             ? (
               <div key={index} className="flex justify-end">
-                <p className="max-w-[85%] rounded-2xl bg-surface px-3.5 py-2 text-[14px] whitespace-pre-wrap text-fg">
+                <p className="max-w-[85%] rounded-2xl bg-surface dark:bg-[#1a1a1e] px-3.5 py-2 text-[14px] whitespace-pre-wrap text-fg">
                   {message.text || <span className="text-fg-muted italic">{t("filesOnly")}</span>}
                 </p>
               </div>
@@ -127,7 +127,7 @@ export const CreationDraftChat = ({
         <div ref={endRef} />
       </div>
 
-      <div className="border-t border-line p-3">
+      <div className="border-t border-line dark:border-[#26262c] p-3">
         <AlvyFileChips files={files} onRemove={(key) => {
           const file = files.find((item) => item.key === key)
           if (file) {
@@ -153,7 +153,7 @@ export const CreationDraftChat = ({
             aria-label={t("attach")}
             title={t("attach")}
             onClick={() => fileInputRef.current?.click()}
-            className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-fg-muted hover:bg-surface hover:text-fg ${FOCUS_RING}`}
+            className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-fg-muted hover:bg-surface dark:hover:bg-[#1a1a1e] hover:text-fg ${FOCUS_RING}`}
           >
             <Paperclip aria-hidden size={16} />
           </button>
@@ -164,7 +164,7 @@ export const CreationDraftChat = ({
             placeholder={t("placeholder")}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={handleKeyDown}
-            className="block max-h-40 min-h-9 w-full resize-none bg-transparent py-2 text-[14px] leading-[1.45] text-fg outline-none placeholder:text-fg-subtle"
+            className="block max-h-40 min-h-9 w-full resize-none bg-transparent py-2 text-[14px] leading-[1.45] text-fg outline-none placeholder:text-fg-subtle dark:placeholder:text-[#5c5c66]"
           />
           <button
             type="button"

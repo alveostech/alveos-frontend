@@ -17,7 +17,7 @@ type DashedAddButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 export const DashedAddButton = ({ size = "md", className, children, ...props }: DashedAddButtonProps) => (
   <button
     type="button"
-    className={`inline-flex shrink-0 cursor-pointer items-center gap-1 border border-dashed border-black/20 bg-transparent text-zinc-500 transition-colors hover:bg-black/5 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:border-line-strong dark:text-fg-muted dark:hover:bg-white/5 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50 ${SIZE_CLASSES[size]} ${className ?? ""}`}
+    className={`inline-flex shrink-0 cursor-pointer items-center gap-1 border border-dashed border-black/20 bg-transparent text-zinc-500 transition-colors hover:bg-black/5 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:border-line-strong dark:text-[#8b8b95] dark:hover:bg-white/5 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50 ${SIZE_CLASSES[size]} ${className ?? ""}`}
     {...props}
   >
     <Plus aria-hidden className={size === "sm" ? "size-3" : "size-3.5"} strokeWidth={2} />

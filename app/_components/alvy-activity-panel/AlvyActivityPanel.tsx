@@ -21,12 +21,12 @@ const RAIL_BUTTON = `text-fg-muted! outline-none focus-visible:ring-2 focus-visi
 
 const FOCUS_RING = "rounded outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
-const TAG = "rounded-full border border-line px-2 py-0.5 text-[11.5px] text-fg-muted"
+const TAG = "rounded-full border border-line dark:border-[#2a2a30] px-2 py-0.5 text-[11.5px] text-fg-muted"
 
 const STATUS_CLASSES: Record<AssistantTicket["status"], string> = {
   done: "bg-emerald-500/15 text-emerald-300",
   toConfirm: "bg-accent/15 text-accent-fg",
-  dismissed: "bg-fg/5 text-fg-muted",
+  dismissed: "bg-fg/5 dark:bg-white/5 text-fg-muted",
   failed: "bg-red-500/15 text-red-300",
 }
 
@@ -105,7 +105,7 @@ const TicketCard = ({ ticket, focused, onConfirm, onDismiss, onOpenIssue }: Tick
   return (
     <li
       ref={ref}
-      className={`flex flex-col gap-2 rounded-xl border bg-surface p-3 ${focused ? "border-accent-line/60" : "border-line"} ${ticket.status === "dismissed" ? "opacity-60" : ""}`}
+      className={`flex flex-col gap-2 rounded-xl border bg-surface dark:bg-[#161618] p-3 ${focused ? "border-accent-line/60" : "border-line"} ${ticket.status === "dismissed" ? "opacity-60" : ""}`}
     >
       <div className="flex items-start justify-between gap-2">
         <span className="font-mono text-[11.5px] leading-5 text-fg-muted">{ticket.key ?? t("newTicket")}</span>
@@ -230,7 +230,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
         <ChevronsRight aria-hidden className="size-4" />
       </button>
       {/* The line under the tabs stops 24px short of the card's sides, as the conversation header's does. */}
-      <div className="relative flex shrink-0 items-end justify-center px-2 pb-px after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-surface-2">
+      <div className="relative flex shrink-0 items-end justify-center px-2 pb-px after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-surface-2 dark:after:bg-[#1f1f23]">
         {/* The tabs' line is level with the conversation header's (h-14): 8px of card margin, 1px of border,
             7px here and 40px of tabs. The `!`: the browser variant sets its own top margin. Centred, and no
             wider than two tabs need. Above the line, so the selected tab still opens onto the content. */}
@@ -294,7 +294,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
                     aria-label={t("openFile", { name: file.name })}
                     className={`group relative block rounded-xl ${FOCUS_RING}`}
                   >
-                    <AssistantFileCard file={file} className="pr-10 transition-colors duration-150 group-hover:border-line-strong" />
+                    <AssistantFileCard file={file} className="pr-10 transition-colors duration-150 group-hover:border-line-strong dark:group-hover:border-[#3f3f46]" />
                     <ArrowUpRight aria-hidden className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-fg-subtle transition-colors duration-150 group-hover:text-white" />
                   </a>
                 )

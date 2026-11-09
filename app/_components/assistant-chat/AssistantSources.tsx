@@ -24,7 +24,7 @@ const SourceChunk = ({ headingPath, text }: AssistantSource["snippets"][number])
       <button
         type="button"
         onClick={() => setExpanded((current) => !current)}
-        className="cursor-pointer self-start text-[12px] font-medium text-accent-fg hover:underline focus-visible:outline-2 focus-visible:outline-accent-line"
+        className="cursor-pointer self-start text-[12px] font-medium text-accent-fg dark:text-[#E3B400] hover:underline focus-visible:outline-2 focus-visible:outline-accent-line dark:focus-visible:outline-[#E3B400]"
       >
         {expanded ? t("showLess") : t("showMore")}
       </button>
@@ -57,10 +57,10 @@ export const AssistantSources = ({ exchangeId, sources, cited }: AssistantSource
             <li
               key={source.id}
               id={assistantSourceId(exchangeId, source.number)}
-              className={`flex scroll-mt-4 flex-col gap-2 rounded-xl border p-3 ${cited.has(source.number) ? "border-accent-line/40 bg-[#E3B400]/5" : "border-fg/8 bg-surface-2"}`}
+              className={`flex scroll-mt-4 flex-col gap-2 rounded-xl border p-3 ${cited.has(source.number) ? "border-accent-line/40 dark:border-[#E3B400]/40 bg-[#E3B400]/5" : "border-fg/8 bg-surface-2 dark:bg-[#1f1f22]"}`}
             >
               <div className="flex items-center gap-2">
-                <span className="grid size-5 shrink-0 place-items-center rounded bg-fg/10 text-[11px] font-bold text-fg">{source.number}</span>
+                <span className="grid size-5 shrink-0 place-items-center rounded bg-fg/10 dark:bg-white/10 text-[11px] font-bold text-fg">{source.number}</span>
                 <Icon aria-hidden className="size-4 shrink-0 text-fg-muted" />
                 <a
                   href={knowledgeItemHref(source)}
@@ -70,7 +70,7 @@ export const AssistantSources = ({ exchangeId, sources, cited }: AssistantSource
                 >
                   {source.title}
                 </a>
-                {cited.has(source.number) && <span className="text-[11px] font-medium text-accent-fg">{t("cited")}</span>}
+                {cited.has(source.number) && <span className="text-[11px] font-medium text-accent-fg dark:text-[#E3B400]">{t("cited")}</span>}
               </div>
               {source.snippets.length > 0 ? (
                 <ul className="flex flex-col gap-1.5">

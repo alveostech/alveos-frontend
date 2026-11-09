@@ -113,7 +113,7 @@ const NewOrganizationWorkspace = ({ onRestart }: WorkspaceProps) => {
           onAddFiles={(files) => void draft.addFiles(files)}
           onRemoveFile={(file) => void draft.removeFile(file)}
         />
-        <aside aria-label={t("proposal")} className="min-h-0 overflow-y-auto rounded-2xl border border-fg/10 p-4">
+        <aside aria-label={t("proposal")} className="min-h-0 overflow-y-auto rounded-2xl border border-fg/10 dark:border-white/10 p-4">
           <h2 className="mb-1 text-base font-medium text-zinc-50">{t("proposal")}</h2>
           <p className="mb-4 text-xs text-zinc-500">{t("proposalHint")}</p>
           <OrganizationProposalEditor

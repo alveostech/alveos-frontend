@@ -43,7 +43,7 @@ export const AlvyTranscribedNotice = ({ recordings, onAnalyze, onDismiss }: Alvy
             type="button"
             aria-label={t("dismiss")}
             onClick={() => onDismiss(recording.fileId)}
-            className={`flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fg/10 ${FOCUS_RING}`}
+            className={`flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fg/10 dark:hover:bg-white/10 ${FOCUS_RING}`}
           >
             <X aria-hidden size={14} />
           </button>

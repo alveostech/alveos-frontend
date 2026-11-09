@@ -28,7 +28,7 @@ export const AssistantFileCard = ({ file, className }: { file: AssistantFile, cl
     : format.number(file.size / MEGABYTE, { style: "unit", unit: "megabyte", maximumFractionDigits: 1 })
 
   return (
-    <div className={`flex items-center gap-2.5 rounded-xl border border-line bg-surface py-2 pr-3 pl-2 ${className ?? ""}`}>
+    <div className={`flex items-center gap-2.5 rounded-xl border border-line bg-surface dark:bg-[#161618] py-2 pr-3 pl-2 ${className ?? ""}`}>
       <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${classes}`}>
         <Icon aria-hidden size={15} />
       </span>

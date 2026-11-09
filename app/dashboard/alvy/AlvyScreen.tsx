@@ -158,7 +158,7 @@ export const AlvyScreen = () => {
                     key={key}
                     type="button"
                     onClick={() => handleAsk(t(`suggestions.${key}`))}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-[15px] py-[9px] text-[13.5px] font-medium text-fg transition-colors duration-150 outline-none hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-accent-line/60"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface dark:bg-[#161618] px-[15px] py-[9px] text-[13.5px] font-medium text-fg transition-colors duration-150 outline-none hover:bg-surface-2 dark:hover:bg-[#222226] focus-visible:ring-2 focus-visible:ring-accent-line/60"
                   >
                     <Icon aria-hidden size={15} className="shrink-0 text-accent-fg" />
                     {t(`suggestions.${key}`)}

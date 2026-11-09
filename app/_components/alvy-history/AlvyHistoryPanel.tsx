@@ -156,7 +156,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
         variant="accent"
         icon={Plus}
         onClick={onNew}
-        className={`h-10! w-full shrink-0 justify-start! rounded-xl! px-2.5! font-semibold! transition-[background-color,border-color,scale]! duration-[120ms]! ease-out! hover:border-accent-line! hover:bg-[#e8d232]! motion-safe:active:scale-[0.98] ${FOCUS_RING}`}
+        className={`h-10! w-full shrink-0 justify-start! rounded-xl! px-2.5! font-semibold! transition-[background-color,border-color,scale]! duration-[120ms]! ease-out! hover:border-accent-line! dark:hover:border-[#e8d232]! hover:bg-[#e8d232]! motion-safe:active:scale-[0.98] ${FOCUS_RING}`}
       >
         {t("new")}
       </Button>

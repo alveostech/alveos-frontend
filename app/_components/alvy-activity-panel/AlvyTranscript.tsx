@@ -67,7 +67,7 @@ const TranscriptLine = ({ line, current, follow = false, onSeek, onShowTicket }:
       ref={ref}
       aria-current={current || undefined}
       onClick={() => onSeek(line.at)}
-      className={`relative flex cursor-pointer gap-3 rounded-md py-2 pr-2 pl-3 transition-colors duration-150 ${current ? "" : "hover:bg-fg/4"}`}
+      className={`relative flex cursor-pointer gap-3 rounded-md py-2 pr-2 pl-3 transition-colors duration-150 ${current ? "" : "hover:bg-fg/4 dark:hover:bg-white/4"}`}
     >
       {current && <span aria-hidden className="absolute inset-y-1 left-0 w-0.5 rounded-full bg-accent" />}
       <button
@@ -127,7 +127,7 @@ const Player = ({ playback, marks }: { playback: Playback, marks: number[] }) =>
         className={`shrink-0 ${FOCUS_RING}`}
       />
       <div className="relative flex h-5 min-w-0 flex-1 items-center">
-        <span aria-hidden className="h-1 w-full rounded-full bg-surface-3" />
+        <span aria-hidden className="h-1 w-full rounded-full bg-surface-3 dark:bg-[#3f3f46]" />
         <span aria-hidden style={{ width: percent(time) }} className="absolute left-0 h-1 rounded-full bg-accent" />
         {marks.map((at) => (
           <span key={at} aria-hidden style={{ left: percent(at) }} className="absolute h-3 w-0.5 -translate-x-1/2 rounded-full bg-accent" />
@@ -209,7 +209,7 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
   }
 
   return (
-    <div className="rounded-xl border border-line bg-surface">
+    <div className="rounded-xl border border-line bg-surface dark:bg-[#161618]">
       {file.url && kind === "audio" && <audio ref={ref} {...mediaProps} />}
 
       {/* The whole row opens and closes it with the mouse; the chevron is the control for everyone else. */}

@@ -11,7 +11,7 @@ export const fieldSurfaceClasses = (variant: FieldVariant, hasError: boolean) =>
   if (variant === "inline") {
     return hasError
       ? "border-red-400 bg-transparent dark:border-red-800"
-      : "border-transparent bg-transparent hover:border-black/15 hover:bg-black/[.03] focus:border-black/30 focus:bg-black/[.03] aria-expanded:border-black/30 dark:hover:border-line-strong dark:hover:bg-surface dark:focus:border-line-strong dark:focus:bg-surface dark:aria-expanded:border-line-strong dark:aria-expanded:bg-surface"
+      : "border-transparent bg-transparent hover:border-black/15 hover:bg-black/[.03] focus:border-black/30 focus:bg-black/[.03] aria-expanded:border-black/30 dark:hover:border-line-strong dark:hover:bg-[#18181c] dark:focus:border-line-strong dark:focus:bg-[#18181c] dark:aria-expanded:border-line-strong dark:aria-expanded:bg-[#18181c]"
   }
   return `bg-white dark:bg-black ${
     hasError

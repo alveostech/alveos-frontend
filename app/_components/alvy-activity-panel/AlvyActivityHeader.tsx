@@ -40,7 +40,7 @@ export const AlvyActivityHeader = ({ title, onRename, onDelete }: AlvyActivityHe
   return (
     // The line under it stops short of the panels on either side, clear of their edge toggles (16px in);
     // the title and the menu button line up with its ends.
-    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-3 px-6 after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-surface-2">
+    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-3 px-6 after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-surface-2 dark:after:bg-[#1f1f23]">
       {editing
         ? (
           <div className="min-w-0 flex-1">

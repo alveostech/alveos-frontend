@@ -58,10 +58,10 @@ type AlvyComposerProps = {
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
-const PILL = `inline-flex h-[30px] shrink-0 cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-surface-sunken px-[11px] text-[12.5px] text-fg-soft transition-colors duration-150 hover:bg-surface ${FOCUS_RING}`
+const PILL = `inline-flex h-[30px] shrink-0 cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full border border-line dark:border-[#2a2a30] bg-surface-sunken px-[11px] text-[12.5px] text-fg-soft transition-colors duration-150 hover:bg-surface dark:hover:bg-[#1a1a1e] ${FOCUS_RING}`
 
 // The same pill on a `Button`, which brings its own classes.
-const PILL_BUTTON = `h-[30px]! shrink-0 gap-1.5! whitespace-nowrap border-line! bg-surface-sunken! px-[11px]! text-[12.5px]! font-normal! text-fg-soft! hover:bg-surface! [&_svg]:size-3.5 ${FOCUS_RING}`
+const PILL_BUTTON = `h-[30px]! shrink-0 gap-1.5! whitespace-nowrap border-line! dark:border-[#2a2a30]! bg-surface-sunken! px-[11px]! text-[12.5px]! font-normal! text-fg-soft! hover:bg-surface! dark:hover:bg-[#1a1a1e]! [&_svg]:size-3.5 ${FOCUS_RING}`
 
 /** Longest question the API takes. */
 const MAX_QUESTION_LENGTH = 2000
@@ -201,7 +201,7 @@ export const AlvyComposer = ({
   return (
     <div className={compact ? "w-full" : "w-full rounded-[22px] border border-[rgba(245,211,59,.18)] bg-linear-to-b from-[rgba(245,211,59,.10)] to-[rgba(245,211,59,.03)] p-1.5"}>
       <div className={`items-center justify-between gap-3 px-3 pt-1.5 pb-2 text-[12.5px] ${compact ? "hidden" : "flex"}`}>
-        <span className="flex min-w-0 items-center gap-1.5 text-accent-fg">
+        <span className="flex min-w-0 items-center gap-1.5 text-accent-fg dark:text-[#e9d27a]">
           <Zap aria-hidden size={13} className="shrink-0" />
           <span className="truncate">{t("permissions")}</span>
         </span>
@@ -213,10 +213,10 @@ export const AlvyComposer = ({
 
       <div
         ref={mentionBoxRef}
-        className={`relative border border-line bg-surface-sunken focus-within:border-accent-line/40 ${compact ? "rounded-[14px] px-3 pt-3 pb-2.5" : "rounded-[17px] px-3.5 pt-3.5 pb-3"}`}
+        className={`relative border border-line dark:border-[#26262c] bg-surface-sunken dark:bg-[#0a0a0c] focus-within:border-accent-line/40 ${compact ? "rounded-[14px] px-3 pt-3 pb-2.5" : "rounded-[17px] px-3.5 pt-3.5 pb-3"}`}
       >
         {listOpen && (
-          <div className="absolute right-0 bottom-full left-0 z-20 mb-2 overflow-hidden rounded-xl border border-line bg-surface-sunken shadow-[0_12px_32px_rgb(0_0_0/0.5)] sm:right-auto sm:w-96">
+          <div className="absolute right-0 bottom-full left-0 z-20 mb-2 overflow-hidden rounded-xl border border-line dark:border-[#2a2a30] bg-surface-sunken dark:bg-[#141416] shadow-[0_12px_32px_rgb(0_0_0/0.5)] sm:right-auto sm:w-96">
             {mention.source === "button" && (
               // the composer's fields are dark-only, like its textarea
               <input
@@ -241,7 +241,7 @@ export const AlvyComposer = ({
                     event.preventDefault()
                   }
                 }}
-                className="w-full border-b border-line bg-transparent px-3 py-2.5 text-[13.5px] text-fg outline-none placeholder:text-fg-subtle"
+                className="w-full border-b border-line dark:border-[#2a2a30] bg-transparent px-3 py-2.5 text-[13.5px] text-fg outline-none placeholder:text-fg-subtle dark:placeholder:text-[#5c5c66]"
               />
             )}
             <AlvyMentionList
@@ -277,7 +277,7 @@ export const AlvyComposer = ({
           aria-activedescendant={mention?.source === "typed" && mentions.length > 0 ? mentionOptionId(mentionListId, activeIndex) : undefined}
           placeholder={compact ? t("compactPlaceholder") : t("placeholder")}
           aria-label={compact ? t("compactPlaceholder") : t("placeholder")}
-          className={`block max-h-48 w-full resize-none bg-transparent leading-[1.45] text-fg outline-none placeholder:text-fg-subtle ${compact ? "min-h-[24px] text-[13.5px]" : "min-h-[42px] text-[15px]"}`}
+          className={`block max-h-48 w-full resize-none bg-transparent leading-[1.45] text-fg outline-none placeholder:text-fg-subtle dark:placeholder:text-[#5c5c66] ${compact ? "min-h-[24px] text-[13.5px]" : "min-h-[42px] text-[15px]"}`}
         />
 
         {uploading && <p role="status" className="mt-1 text-[12.5px] text-fg-muted">{t("uploading")}</p>}
@@ -303,7 +303,7 @@ export const AlvyComposer = ({
               onClick={() => fileInputRef.current?.click()}
               aria-label={t("importFile")}
               title={t("importFile")}
-              className={`flex size-8 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors duration-150 hover:bg-surface hover:text-fg ${FOCUS_RING}`}
+              className={`flex size-8 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors duration-150 hover:bg-surface dark:hover:bg-[#1a1a1e] hover:text-fg ${FOCUS_RING}`}
             >
               <Paperclip aria-hidden size={16} />
             </button>

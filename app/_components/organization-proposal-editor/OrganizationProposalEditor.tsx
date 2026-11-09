@@ -24,7 +24,7 @@ type OrganizationProposalEditorProps = {
 }
 
 const SECTION_TITLE = "text-sm font-semibold text-zinc-50"
-const REMOVE_CLASSES = "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-zinc-400 hover:bg-fg/10 hover:text-zinc-50"
+const REMOVE_CLASSES = "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-zinc-400 hover:bg-fg/10 dark:hover:bg-white/10 hover:text-zinc-50"
 
 const replaceAt = <T,>(items: T[], index: number, item: T) => items.map((current, i) => (i === index ? item : current))
 const removeAt = <T,>(items: T[], index: number) => items.filter((_, i) => i !== index)
@@ -108,7 +108,7 @@ export const OrganizationProposalEditor = ({ proposal, onChange, invite, onInvit
         <p className="text-xs text-zinc-500">{t("peopleHint")}</p>
         {proposal.people.length === 0 && <p className="text-sm text-zinc-500">{t("noPeople")}</p>}
         {proposal.people.map((person, index) => (
-          <div key={index} className="flex flex-col gap-2 rounded-lg border border-fg/10 p-3">
+          <div key={index} className="flex flex-col gap-2 rounded-lg border border-fg/10 dark:border-white/10 p-3">
             <div className="flex items-center gap-2">
               <Checkbox
                 aria-label={t("invite", { name: person.name || person.email || "" })}
@@ -154,7 +154,7 @@ export const OrganizationProposalEditor = ({ proposal, onChange, invite, onInvit
         <h3 className={SECTION_TITLE}>{t("projects", { count: proposal.projects.length })}</h3>
         {proposal.projects.length === 0 && <p className="text-sm text-zinc-500">{t("noProjects")}</p>}
         {proposal.projects.map((project, index) => (
-          <div key={index} className="flex flex-col gap-2 rounded-lg border border-fg/10 p-3">
+          <div key={index} className="flex flex-col gap-2 rounded-lg border border-fg/10 dark:border-white/10 p-3">
             <div className="flex items-center gap-2">
               <Input id={`organization-proposal-project-name-${index}`} size="sm" aria-label={t("projectName")} placeholder={t("projectName")}
                 value={project.name} onChange={(event) => setProject(index, { ...project, name: event.target.value })} />
