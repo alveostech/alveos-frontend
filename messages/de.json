@@ -2539,13 +2539,25 @@
     "fromFiles": {
       "start": "Mit Dateien starten",
       "loadFailed": "Konnte nicht starten. Schließe das Fenster und versuche es erneut.",
-      "intro": "Teile das Briefing, die Pläne oder Meeting-Aufnahmen des Projekts. Alvy liest sie, findet Namen, leitende Abteilung, Daten und Personen und fragt nach, was fehlt. Danach prüfst du alles im Formular.",
+      "intro": "Teile das Briefing, Pläne oder Aufnahmen von Meetings — oder beschreibe es. Alvy findet Name, federführende Abteilung, Daten und Personen; danach prüfst du sie im Formular.",
       "found": "{name}: {count, plural, =0 {noch keine Mitglieder} one {# Mitglied} other {# Mitglieder}}",
       "nothingYet": "Noch nichts gefunden.",
       "review": "Im Formular prüfen",
       "backToForm": "Zurück zum Formular",
       "filling": "Aus deinen Dateien ausgefüllt: Sie und eine Zusammenfassung landen in der Wissensdatenbank des Projekts, sobald es erstellt ist.",
-      "backToChat": "Zurück zur Unterhaltung"
+      "backToChat": "Zurück zur Unterhaltung",
+      "heading": "Projekt aus Dateien starten",
+      "suggestions": {
+        "upload": "Dateien hochladen",
+        "describe": {
+          "label": "Keine Dateien: ich beschreibe es",
+          "fill": "Ich habe keine Dateien zum Teilen. Das Projekt heißt … und es geht um …"
+        },
+        "brief": {
+          "label": "Wer daran arbeitet",
+          "fill": "Daran arbeiten: …"
+        }
+      }
     }
   },
   "newIssueModal": {
@@ -3317,8 +3329,13 @@
     "sendToStart": "Sende sie, damit sie gelesen werden.",
     "attach": "Dateien hinzufügen",
     "message": "Nachricht",
-    "placeholder": "Ergänze Details oder beantworte die Fragen…",
-    "send": "Senden"
+    "placeholder": "Beschreibe deine Organisation oder füge ein, was helfen kann…",
+    "send": "Senden",
+    "replyPlaceholder": "Antworte oder ergänze Details…",
+    "newLineHint": "Umschalt + Enter für eine neue Zeile",
+    "you": "Du",
+    "alvy": "Alvy",
+    "waysToStart": "So kannst du starten"
   },
   "organizationProposalEditor": {
     "name": "Name der Organisation",
@@ -3349,7 +3366,7 @@
   "newOrganization": {
     "title": "Organisation erstellen",
     "create": "Organisation erstellen",
-    "intro": "Teile, was deine Organisation beschreibt: Präsentationen, Organigramme, Personallisten, Projektpläne oder Aufnahmen von Meetings. Alvy liest sie, schlägt die gefundenen Abteilungen, Personen und aktiven Projekte vor und fragt nach, was fehlt. Du prüfst alles, bevor es erstellt wird.",
+    "intro": "Teile Präsentationen, Organigramme, Personallisten, Projektpläne oder Aufnahmen von Meetings — oder beschreibe sie einfach. Alvy schlägt Abteilungen, Personen und Projekte vor, und du prüfst alles, bevor sie erstellt wird.",
     "proposal": "Deine Organisation",
     "proposalHint": "Aus deinen Dateien und der Unterhaltung ausgefüllt. Ändere, was du willst: Alvy macht mit deinen Änderungen weiter.",
     "loadFailed": "Konnte nicht starten. Prüfe deine Verbindung und lade die Seite neu.",
@@ -3359,6 +3376,27 @@
     "restartTitle": "Neu beginnen?",
     "restartConfirm": "Neu beginnen",
     "restartBody": "Die Unterhaltung, die geteilten Dateien und der Vorschlag werden verworfen. Es wurde noch nichts erstellt, sonst ändert sich also nichts.",
-    "restartFailed": "Neubeginn nicht möglich. Versuche es erneut."
+    "restartFailed": "Neubeginn nicht möglich. Versuche es erneut.",
+    "heading": "Richten wir deine Organisation ein",
+    "stepsLabel": "Schritte",
+    "steps": {
+      "share": "Teilen",
+      "review": "Prüfen",
+      "create": "Erstellen"
+    },
+    "suggestions": {
+      "upload": "Dateien hochladen",
+      "describe": {
+        "label": "Keine Dateien: ich beschreibe sie",
+        "fill": "Ich habe keine Dateien zum Teilen. Meine Organisation heißt … und arbeitet an …"
+      },
+      "departments": {
+        "label": "Mit den Abteilungen beginnen",
+        "fill": "Unsere Abteilungen sind: …"
+      }
+    },
+    "proposalEmpty": "Alvy füllt deine Organisation hier aus, während es liest und du antwortest.",
+    "missingName": "Gib deiner Organisation einen Namen, um sie zu erstellen.",
+    "ready": "{name} kann erstellt werden."
   }
 }

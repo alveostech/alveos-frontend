@@ -2539,13 +2539,25 @@
     "fromFiles": {
       "start": "Inizia dai file",
       "loadFailed": "Impossibile iniziare. Chiudi e riprova.",
-      "intro": "Condividi il brief del progetto, i piani o le registrazioni delle riunioni. Alvy li legge, trova nome, reparto capofila, date e persone, e chiede ciò che manca. Poi rivedi tutto nel modulo.",
+      "intro": "Condividi il brief, i piani o le registrazioni delle riunioni — oppure descrivilo. Alvy trova nome, reparto capofila, date e persone; poi li rivedi nel modulo.",
       "found": "{name}: {count, plural, =0 {ancora nessun membro} one {# membro} other {# membri}}",
       "nothingYet": "Ancora niente.",
       "review": "Rivedi nel modulo",
       "backToForm": "Torna al modulo",
       "filling": "Compilato dai tuoi file: loro e un riepilogo finiscono nella knowledge base del progetto quando viene creato.",
-      "backToChat": "Torna alla conversazione"
+      "backToChat": "Torna alla conversazione",
+      "heading": "Inizia il progetto dai file",
+      "suggestions": {
+        "upload": "Carica file",
+        "describe": {
+          "label": "Niente file: te lo descrivo",
+          "fill": "Non ho file da condividere. Il progetto si chiama … e riguarda …"
+        },
+        "brief": {
+          "label": "Chi ci lavora",
+          "fill": "Le persone che ci lavorano sono: …"
+        }
+      }
     }
   },
   "newIssueModal": {
@@ -3317,8 +3329,13 @@
     "sendToStart": "Invia per farli leggere.",
     "attach": "Aggiungi file",
     "message": "Messaggio",
-    "placeholder": "Aggiungi dettagli o rispondi alle domande…",
-    "send": "Invia"
+    "placeholder": "Descrivi la tua organizzazione, o incolla quello che può servire…",
+    "send": "Invia",
+    "replyPlaceholder": "Rispondi, o aggiungi dettagli…",
+    "newLineHint": "Maiusc + Invio per andare a capo",
+    "you": "Tu",
+    "alvy": "Alvy",
+    "waysToStart": "Per iniziare"
   },
   "organizationProposalEditor": {
     "name": "Nome dell’organizzazione",
@@ -3349,7 +3366,7 @@
   "newOrganization": {
     "title": "Crea un’organizzazione",
     "create": "Crea organizzazione",
-    "intro": "Condividi ciò che descrive la tua organizzazione: presentazioni, organigrammi, elenchi del personale, piani di progetto o registrazioni di riunioni. Alvy li legge, propone i reparti, le persone e i progetti attivi che trova, e chiede ciò che manca. Rivedi tutto prima che venga creata.",
+    "intro": "Condividi presentazioni, organigrammi, elenchi del personale, piani di progetto o registrazioni di riunioni — oppure descrivila. Alvy propone reparti, persone e progetti, e tu rivedi tutto prima che venga creata.",
     "proposal": "La tua organizzazione",
     "proposalHint": "Compilata dai tuoi file e dalla conversazione. Modifica quello che vuoi: Alvy prosegue dalle tue modifiche.",
     "loadFailed": "Impossibile iniziare. Controlla la connessione e ricarica la pagina.",
@@ -3359,6 +3376,27 @@
     "restartTitle": "Ricominciare da capo?",
     "restartConfirm": "Ricomincia",
     "restartBody": "La conversazione, i file condivisi e la proposta vengono eliminati. Non è stato ancora creato niente, quindi nient’altro cambia.",
-    "restartFailed": "Impossibile ricominciare. Riprova."
+    "restartFailed": "Impossibile ricominciare. Riprova.",
+    "heading": "Configuriamo la tua organizzazione",
+    "stepsLabel": "Passaggi",
+    "steps": {
+      "share": "Condividi",
+      "review": "Rivedi",
+      "create": "Crea"
+    },
+    "suggestions": {
+      "upload": "Carica file",
+      "describe": {
+        "label": "Niente file: te la descrivo",
+        "fill": "Non ho file da condividere. La mia organizzazione si chiama … e si occupa di …"
+      },
+      "departments": {
+        "label": "Parti dai reparti",
+        "fill": "I nostri reparti sono: …"
+      }
+    },
+    "proposalEmpty": "Alvy compila qui la tua organizzazione mentre legge e tu rispondi.",
+    "missingName": "Dai un nome alla tua organizzazione per crearla.",
+    "ready": "{name} è pronta per essere creata."
   }
 }

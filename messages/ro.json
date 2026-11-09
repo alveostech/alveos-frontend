@@ -2539,13 +2539,25 @@
     "fromFiles": {
       "start": "Începe din fișiere",
       "loadFailed": "Nu am putut începe. Închide și încearcă din nou.",
-      "intro": "Partajează brief-ul proiectului, planurile sau înregistrările ședințelor. Alvy le citește, găsește numele, departamentul coordonator, datele și persoanele și întreabă ce lipsește. Apoi verifici totul în formular.",
+      "intro": "Partajează brief-ul, planurile sau înregistrările ședințelor — sau descrie-l. Alvy găsește numele, departamentul principal, datele și persoanele; apoi le verifici în formular.",
       "found": "{name}: {count, plural, =0 {niciun membru încă} one {# membru} few {# membri} other {# de membri}}",
       "nothingYet": "Nimic găsit încă.",
       "review": "Verifică în formular",
       "backToForm": "Înapoi la formular",
       "filling": "Completat din fișierele tale: ele și un rezumat ajung în knowledge base-ul proiectului când e creat.",
-      "backToChat": "Înapoi la conversație"
+      "backToChat": "Înapoi la conversație",
+      "heading": "Pornește proiectul din fișiere",
+      "suggestions": {
+        "upload": "Încarcă fișiere",
+        "describe": {
+          "label": "Fără fișiere: îl descriu eu",
+          "fill": "Nu am fișiere de partajat. Proiectul se numește … și este despre …"
+        },
+        "brief": {
+          "label": "Cine lucrează la el",
+          "fill": "Persoanele care lucrează la el sunt: …"
+        }
+      }
     }
   },
   "newIssueModal": {
@@ -3317,8 +3329,13 @@
     "sendToStart": "Trimite ca să fie citite.",
     "attach": "Adaugă fișiere",
     "message": "Mesaj",
-    "placeholder": "Adaugă detalii sau răspunde la întrebări…",
-    "send": "Trimite"
+    "placeholder": "Descrie organizația ta sau lipește ce poate fi util…",
+    "send": "Trimite",
+    "replyPlaceholder": "Răspunde sau adaugă detalii…",
+    "newLineHint": "Shift + Enter pentru un rând nou",
+    "you": "Tu",
+    "alvy": "Alvy",
+    "waysToStart": "Cum poți începe"
   },
   "organizationProposalEditor": {
     "name": "Numele organizației",
@@ -3349,7 +3366,7 @@
   "newOrganization": {
     "title": "Creează o organizație",
     "create": "Creează organizația",
-    "intro": "Partajează ce descrie organizația ta: prezentări, organigrame, liste de personal, planuri de proiect sau înregistrări de ședințe. Alvy le citește, propune departamentele, persoanele și proiectele active pe care le găsește și întreabă ce lipsește. Verifici totul înainte să fie creată.",
+    "intro": "Partajează prezentări, organigrame, liste de personal, planuri de proiect sau înregistrări de ședințe — sau pur și simplu descrie-o. Alvy propune departamente, persoane și proiecte, iar tu verifici totul înainte să fie creată.",
     "proposal": "Organizația ta",
     "proposalHint": "Completată din fișierele tale și din conversație. Modifică orice: Alvy continuă de la modificările tale.",
     "loadFailed": "Nu am putut începe. Verifică-ți conexiunea și reîncarcă pagina.",
@@ -3359,6 +3376,27 @@
     "restartTitle": "Începi din nou?",
     "restartConfirm": "Începe din nou",
     "restartBody": "Conversația, fișierele partajate și propunerea sunt șterse. Nu s-a creat încă nimic, deci nu se schimbă nimic altceva.",
-    "restartFailed": "Nu am putut începe din nou. Încearcă din nou."
+    "restartFailed": "Nu am putut începe din nou. Încearcă din nou.",
+    "heading": "Hai să configurăm organizația ta",
+    "stepsLabel": "Pași",
+    "steps": {
+      "share": "Partajează",
+      "review": "Verifică",
+      "create": "Creează"
+    },
+    "suggestions": {
+      "upload": "Încarcă fișiere",
+      "describe": {
+        "label": "Fără fișiere: o descriu eu",
+        "fill": "Nu am fișiere de partajat. Organizația mea se numește … și se ocupă de …"
+      },
+      "departments": {
+        "label": "Pornește de la departamente",
+        "fill": "Departamentele noastre sunt: …"
+      }
+    },
+    "proposalEmpty": "Alvy completează aici organizația ta pe măsură ce citește și tu răspunzi.",
+    "missingName": "Dă un nume organizației ca să o creezi.",
+    "ready": "{name} poate fi creată."
   }
 }
