@@ -13,9 +13,11 @@ import {
   Folder,
   Globe,
   Lock,
+  MessageSquareText,
   MoreHorizontal,
   Pencil,
   Plus,
+  Upload,
   X,
 } from "lucide-react"
 import { Button } from "@/app/_components/button/Button"
@@ -387,6 +389,7 @@ export const UIKitGallery = () => {
       <Section title="Creation draft chat">
         <CreationDraftChat
           className="h-96"
+          heading="Let’s set up your organization"
           intro="Share files to start."
           messages={GALLERY_DRAFT_MESSAGES}
           files={GALLERY_DRAFT_FILES}
@@ -400,7 +403,7 @@ export const UIKitGallery = () => {
           onRemoveFile={() => {}}
         />
         <SubHeading>Empty, with a failure</SubHeading>
-        <CreationDraftChat className="h-64" intro="Share files to start." messages={[]} files={[]} unsentFiles={0} rejected={2} answering={false} uploading={false} failure="unavailable" onSend={() => {}} onAddFiles={() => {}} onRemoveFile={() => {}} />
+        <CreationDraftChat className="h-[28rem]" heading="Let’s set up your organization" intro="Share files to start." suggestions={[{ key: "upload", label: "Upload files", icon: Upload, attach: true }, { key: "describe", label: "No files: I’ll describe it", icon: MessageSquareText, fill: "My organization is called …" }]} messages={[]} files={[]} unsentFiles={0} rejected={2} answering={false} uploading={false} failure="unavailable" onSend={() => {}} onAddFiles={() => {}} onRemoveFile={() => {}} />
       </Section>
 
       <Section title="Organization proposal editor">

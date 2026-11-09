@@ -2535,13 +2535,25 @@
     "fromFiles": {
       "start": "Start from files",
       "loadFailed": "Couldn’t start. Close and try again.",
-      "intro": "Share the project’s brief, plans or meeting recordings. Alvy reads them, finds its name, lead department, dates and people, and asks for what’s missing. Then review it in the form.",
+      "intro": "Share the brief, plans or meeting recordings — or describe it. Alvy finds name, lead department, dates and people; then you review them in the form.",
       "found": "{name}: {count, plural, =0 {no members yet} one {# member} other {# members}}",
       "nothingYet": "Nothing found yet.",
       "review": "Review in the form",
       "backToForm": "Back to the form",
       "filling": "Filled in from your files: they and a summary go to the project’s knowledge base when it’s created.",
-      "backToChat": "Back to the conversation"
+      "backToChat": "Back to the conversation",
+      "heading": "Start the project from files",
+      "suggestions": {
+        "upload": "Upload files",
+        "describe": {
+          "label": "No files: I’ll describe it",
+          "fill": "I don’t have files to share. The project is called … and it’s about …"
+        },
+        "brief": {
+          "label": "Who works on it",
+          "fill": "The people working on it are: …"
+        }
+      }
     }
   },
   "newIssueModal": {
@@ -3313,8 +3325,13 @@
     "sendToStart": "Send to have them read.",
     "attach": "Add files",
     "message": "Message",
-    "placeholder": "Add details, or answer the questions…",
-    "send": "Send"
+    "placeholder": "Describe your organization, or paste anything useful…",
+    "send": "Send",
+    "replyPlaceholder": "Reply, or add details…",
+    "newLineHint": "Shift + Enter for a new line",
+    "you": "You",
+    "alvy": "Alvy",
+    "waysToStart": "Ways to start"
   },
   "organizationProposalEditor": {
     "name": "Organization name",
@@ -3345,7 +3362,7 @@
   "newOrganization": {
     "title": "Create an organization",
     "create": "Create organization",
-    "intro": "Share what describes your organization: presentations, org charts, staff lists, project plans or meeting recordings. Alvy reads them, proposes the departments, people and active projects it finds, and asks for what’s missing. You review everything before it’s created.",
+    "intro": "Share presentations, org charts, staff lists, project plans or meeting recordings — or just describe it. Alvy proposes departments, people and projects, and you review everything before it’s created.",
     "proposal": "Your organization",
     "proposalHint": "Filled in from your files and the conversation. Edit anything: Alvy goes on from your changes.",
     "loadFailed": "Couldn’t start. Check your connection and reload the page.",
@@ -3355,6 +3372,27 @@
     "restartTitle": "Start again?",
     "restartConfirm": "Start again",
     "restartBody": "The conversation, the shared files and the proposal are thrown away. Nothing has been created yet, so nothing else changes.",
-    "restartFailed": "Couldn’t start again. Try again."
+    "restartFailed": "Couldn’t start again. Try again.",
+    "heading": "Let’s set up your organization",
+    "stepsLabel": "Steps",
+    "steps": {
+      "share": "Share",
+      "review": "Review",
+      "create": "Create"
+    },
+    "suggestions": {
+      "upload": "Upload files",
+      "describe": {
+        "label": "No files: I’ll describe it",
+        "fill": "I don’t have files to share. My organization is called … and it works on …"
+      },
+      "departments": {
+        "label": "Start from the departments",
+        "fill": "Our departments are: …"
+      }
+    },
+    "proposalEmpty": "Alvy fills in your organization here as it reads and you answer.",
+    "missingName": "Give your organization a name to create it.",
+    "ready": "{name} is ready to be created."
   }
 }
