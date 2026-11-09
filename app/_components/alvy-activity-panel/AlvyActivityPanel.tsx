@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowUpRight, Check, ChevronsLeft, ChevronsRight, CircleDot, Paperclip, X } from "lucide-react"
+import { ArrowUpRight, Check, ChevronsLeft, ChevronsRight, Inbox, Paperclip, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AssistantFileCard } from "@/app/_components/assistant-chat/AssistantFiles"
 import { Button } from "@/app/_components/button/Button"
@@ -184,7 +184,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
   }
 
   const tabs: FilterTabItem<PanelTab>[] = [
-    { value: "tickets", label: t("tabs.tickets"), icon: CircleDot, count: activity.tickets.length },
+    { value: "tickets", label: t("tabs.tickets"), icon: Inbox, count: activity.tickets.length },
     { value: "files", label: t("tabs.files"), icon: Paperclip, count: files.length },
   ]
 
