@@ -1390,7 +1390,7 @@
       "recurring": "Cosa si ripete?",
       "weekSummary": "Riassumi la settimana"
     },
-    "dropFiles": "Rilascia per far analizzare ad Alvy",
+    "dropFiles": "Rilascia per far analizzare ad <alvy>Alvy</alvy>",
     "assistantTitle": "Assistente Alveos",
     "tryAsking": "Prova a chiedere",
     "analyzeRecording": "La trascrizione di {name} è pronta: analizzala e dimmi cosa emerge."

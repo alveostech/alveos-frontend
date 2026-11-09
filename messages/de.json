@@ -1390,7 +1390,7 @@
       "recurring": "Was wiederholt sich?",
       "weekSummary": "Fasse die Woche zusammen"
     },
-    "dropFiles": "Loslassen, damit Alvy es analysiert",
+    "dropFiles": "Loslassen, damit <alvy>Alvy</alvy> es analysiert",
     "assistantTitle": "Alveos-Assistent",
     "tryAsking": "Frag zum Beispiel",
     "analyzeRecording": "Das Transkript von {name} ist fertig: geh es durch und sag mir, was sich daraus ergibt."
