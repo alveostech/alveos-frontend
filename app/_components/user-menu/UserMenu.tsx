@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, User } from "lucide-react"
+import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, Plus, User } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
-import { Chip } from "@/app/_components/chip/Chip"
 import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
 import type { OrganizationSwitcherItem } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 
@@ -19,8 +18,10 @@ type UserMenuProps = {
   onLogout: () => void
   collapsed?: boolean
   loggingOut?: boolean
-  /** Development only: with two or more, the menu offers switching between them. */
-  devOrganizations?: OrganizationSwitcherItem[]
+  /** The person's organizations: with two or more, the menu offers switching between them. */
+  organizations?: OrganizationSwitcherItem[]
+  /** Where a new organization is created. */
+  newOrganizationHref: string
   activeOrganizationId?: number | null
   onOrganizationChange?: (organizationId: number) => void
 }
@@ -43,7 +44,8 @@ export const UserMenu = ({
   onLogout,
   collapsed = false,
   loggingOut = false,
-  devOrganizations = [],
+  organizations = [],
+  newOrganizationHref,
   activeOrganizationId,
   onOrganizationChange,
 }: UserMenuProps) => {
@@ -157,7 +159,7 @@ export const UserMenu = ({
             )}
           </div>
 
-          {devOrganizations.length > 1 && (
+          {organizations.length > 1 && (
             <div className="relative">
               <button
                 type="button"
@@ -169,13 +171,10 @@ export const UserMenu = ({
               >
                 <ArrowLeftRight aria-hidden className="size-4 shrink-0" />
                 <span className="min-w-0 truncate">{t("switchOrganization")}</span>
-                <span className="ml-auto shrink-0">
-                  <Chip tone="warning">{t("devBadge")}</Chip>
-                </span>
               </button>
               {panel === "organization" && (
                 <div role="menu" aria-label={t("switchOrganization")} className={PANEL_CLASSES}>
-                  {devOrganizations.map((organization) => {
+                  {organizations.map((organization) => {
                     const selected = organization.id === activeOrganizationId
                     return (
                       <button
@@ -201,6 +200,11 @@ export const UserMenu = ({
               )}
             </div>
           )}
+
+          <Link href={newOrganizationHref} role="menuitem" onClick={closeMenu} className={ITEM_CLASSES}>
+            <Plus aria-hidden className="size-4 shrink-0" />
+            {t("newOrganization")}
+          </Link>
 
           <div className="my-1 border-t border-black/8 dark:border-white/[.145]" />
 

@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { ChevronsLeft, ChevronsRight, Folders, Users, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
-import { useSession } from "@/app/_providers/session-provider"
+import { NEW_ORGANIZATION_HREF, useSession } from "@/app/_providers/session-provider"
 import { getVisibleNavItems } from "./nav-items"
 import { EDGE_TOGGLE } from "@/app/_lib/entry-colors"
 import { SIDEBAR_CARD, SIDEBAR_FOCUS_RING, sidebarEntryColors } from "./sidebar-classes"
@@ -288,16 +288,12 @@ export const Sidebar = () => {
             onLogout={handleLogout}
             collapsed={collapsed}
             loggingOut={loggingOut}
-            // A shortcut for us while developing: production users have no way to switch here.
-            devOrganizations={
-              process.env.NODE_ENV === "production"
-                ? undefined
-                : memberships.map((m) => ({
-                    id: m.organizationId,
-                    name: m.organization.name,
-                    role: tRoles(m.role),
-                  }))
-            }
+            organizations={memberships.map((m) => ({
+              id: m.organizationId,
+              name: m.organization.name,
+              role: tRoles(m.role),
+            }))}
+            newOrganizationHref={NEW_ORGANIZATION_HREF}
             activeOrganizationId={activeOrganizationId}
             onOrganizationChange={handleOrganizationChange}
           />
