@@ -353,8 +353,13 @@ export const useAssistant = () => {
   // stream it here (often), or a recording being transcribed, until each is done.
   const lastExchange = active?.exchanges.at(-1)
   const answeringElsewhere = lastExchange !== undefined && isWorking(lastExchange) && answeredElsewhere.includes(lastExchange.id)
+  // Not while an answer is streamed here: asked in this tab (its local, negative id) or followed again. A loaded copy
+  // would replace the question shown under its local id, and the text being written would stop showing. Its end
+  // loads the conversation again anyway.
+  const answeringHere = lastExchange !== undefined && isWorking(lastExchange)
+    && (lastExchange.id < 0 || lastExchange.id === streamingExchangeId)
   const transcribing = active?.transcripts.some(({ status }) => status === "processing") ?? false
-  const pollIn = active?.id != null && (answeringElsewhere || transcribing) ? active.id : null
+  const pollIn = active?.id != null && !answeringHere && (answeringElsewhere || transcribing) ? active.id : null
   const pollMs = answeringElsewhere ? ANSWER_POLL_MS : TRANSCRIPTION_POLL_MS
   useEffect(() => {
     if (activeOrganizationId === null || pollIn === null) {
