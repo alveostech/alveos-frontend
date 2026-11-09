@@ -31,9 +31,9 @@
   "userMenu": {
     "profile": "Profilo",
     "switchOrganization": "Cambia organizzazione",
-    "devBadge": "DEV",
     "logOut": "Esci",
-    "loggingOut": "Uscita in corso…"
+    "loggingOut": "Uscita in corso…",
+    "newOrganization": "Crea un’organizzazione"
   },
   "organizationSwitcher": {
     "noOrganization": "Nessuna organizzazione"
@@ -2531,7 +2531,18 @@
     "startsEmpty": "Parte vuoto · sposta i ticket qui o creali dal progetto",
     "cancel": "Annulla",
     "create": "Crea progetto",
-    "saveError": "Non è stato possibile creare il progetto. Riprova."
+    "saveError": "Non è stato possibile creare il progetto. Riprova.",
+    "fromFiles": {
+      "start": "Inizia dai file",
+      "loadFailed": "Impossibile iniziare. Chiudi e riprova.",
+      "intro": "Condividi il brief del progetto, i piani o le registrazioni delle riunioni. Alvy li legge, trova nome, reparto capofila, date e persone, e chiede ciò che manca. Poi rivedi tutto nel modulo.",
+      "found": "{name}: {count, plural, =0 {ancora nessun membro} one {# membro} other {# membri}}",
+      "nothingYet": "Ancora niente.",
+      "review": "Rivedi nel modulo",
+      "backToForm": "Torna al modulo",
+      "filling": "Compilato dai tuoi file: loro e un riepilogo finiscono nella knowledge base del progetto quando viene creato.",
+      "backToChat": "Torna alla conversazione"
+    }
   },
   "newIssueModal": {
     "title": "Nuovo ticket",
@@ -3288,5 +3299,57 @@
       "project": "Progetti",
       "knowledge": "Knowledge"
     }
+  },
+  "creationDraftChat": {
+    "dropHere": "Rilascia i file per condividerli",
+    "filesOnly": "File condivisi",
+    "reading": "Sto leggendo…",
+    "failure": {
+      "unavailable": "L’AI non è disponibile in questo momento. Riprova tra qualche minuto: il tuo messaggio è salvato.",
+      "failed": "Qualcosa è andato storto durante la risposta. Invia di nuovo il messaggio.",
+      "refused": "Questo messaggio non può essere inviato. Una conversazione ha al massimo 30 messaggi: crea con quello che c’è, oppure ricomincia."
+    },
+    "rejected": "{count, plural, one {# file non è stato aggiunto: solo documenti (PDF, Word, testo), immagini o registrazioni, entro i limiti di dimensione.} other {# file non sono stati aggiunti: solo documenti (PDF, Word, testo), immagini o registrazioni, entro i limiti di dimensione.}}",
+    "sendToStart": "Invia per farli leggere.",
+    "attach": "Aggiungi file",
+    "message": "Messaggio",
+    "placeholder": "Aggiungi dettagli o rispondi alle domande…",
+    "send": "Invia"
+  },
+  "organizationProposalEditor": {
+    "name": "Nome dell’organizzazione",
+    "nameRequired": "Dai un nome all’organizzazione.",
+    "description": "Di cosa si occupa",
+    "departments": "{count, plural, =0 {Reparti} one {Reparti (#)} other {Reparti (#)}}",
+    "noDepartments": "Ancora nessuno: qui compaiono i reparti trovati nei tuoi file.",
+    "departmentName": "Nome del reparto",
+    "remove": "Rimuovi",
+    "addDepartment": "Aggiungi un reparto",
+    "people": "{count, plural, =0 {Persone} one {Persone (#)} other {Persone (#)}}",
+    "peopleHint": "Spunta chi invitare: riceve un’email quando l’organizzazione viene creata. Si può invitare solo chi ha un’email.",
+    "noPeople": "Ancora nessuna: qui compaiono le persone trovate nei tuoi file.",
+    "invite": "Invita {name}",
+    "personName": "Nome",
+    "email": "Email",
+    "emailPlaceholder": "nome@azienda.com",
+    "noEmail": "Nessuna email: aggiungine una per invitare questa persona.",
+    "personDepartments": "Reparti",
+    "addPerson": "Aggiungi una persona",
+    "projects": "{count, plural, =0 {Progetti attivi} one {Progetti attivi (#)} other {Progetti attivi (#)}}",
+    "noProjects": "Ancora nessuno: qui compaiono i progetti in corso.",
+    "projectName": "Nome del progetto",
+    "leadDepartment": "Reparto capofila",
+    "noLead": "Senza un reparto capofila non viene creato.",
+    "projectMembers": "{count, plural, =0 {Ancora nessun membro} one {# membro} other {# membri}}"
+  },
+  "newOrganization": {
+    "title": "Crea un’organizzazione",
+    "create": "Crea organizzazione",
+    "intro": "Condividi ciò che descrive la tua organizzazione: presentazioni, organigrammi, elenchi del personale, piani di progetto o registrazioni di riunioni. Alvy li legge, propone i reparti, le persone e i progetti attivi che trova, e chiede ciò che manca. Rivedi tutto prima che venga creata.",
+    "proposal": "La tua organizzazione",
+    "proposalHint": "Compilata dai tuoi file e dalla conversazione. Modifica quello che vuoi: Alvy prosegue dalle tue modifiche.",
+    "loadFailed": "Impossibile iniziare. Controlla la connessione e ricarica la pagina.",
+    "createFailed": "Impossibile creare l’organizzazione. Riprova.",
+    "saveFailed": "La tua ultima modifica non è stata salvata. Controlla la connessione."
   }
 }

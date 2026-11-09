@@ -31,9 +31,9 @@
   "userMenu": {
     "profile": "Profile",
     "switchOrganization": "Switch organization",
-    "devBadge": "DEV",
     "logOut": "Log out",
-    "loggingOut": "Logging out…"
+    "loggingOut": "Logging out…",
+    "newOrganization": "Create an organization"
   },
   "organizationSwitcher": {
     "noOrganization": "No organization"
@@ -2531,7 +2531,18 @@
     "startsEmpty": "Starts empty · move tickets in or create them from the project",
     "cancel": "Cancel",
     "create": "Create project",
-    "saveError": "Couldn’t create the project. Try again."
+    "saveError": "Couldn’t create the project. Try again.",
+    "fromFiles": {
+      "start": "Start from files",
+      "loadFailed": "Couldn’t start. Close and try again.",
+      "intro": "Share the project’s brief, plans or meeting recordings. Alvy reads them, finds its name, lead department, dates and people, and asks for what’s missing. Then review it in the form.",
+      "found": "{name}: {count, plural, =0 {no members yet} one {# member} other {# members}}",
+      "nothingYet": "Nothing found yet.",
+      "review": "Review in the form",
+      "backToForm": "Back to the form",
+      "filling": "Filled in from your files: they and a summary go to the project’s knowledge base when it’s created.",
+      "backToChat": "Back to the conversation"
+    }
   },
   "newIssueModal": {
     "title": "New ticket",
@@ -3288,5 +3299,57 @@
       "project": "Projects",
       "knowledge": "Knowledge"
     }
+  },
+  "creationDraftChat": {
+    "dropHere": "Drop files to share them",
+    "filesOnly": "Shared files",
+    "reading": "Reading…",
+    "failure": {
+      "unavailable": "The AI isn’t available right now. Try again in a few minutes: your message is saved.",
+      "failed": "Something went wrong while answering. Send your message again.",
+      "refused": "This message couldn’t be sent. A conversation takes at most 30 messages: create it with what’s there, or start again."
+    },
+    "rejected": "{count, plural, one {# file wasn’t added: documents (PDF, Word, text), images or recordings only, within the size limits.} other {# files weren’t added: documents (PDF, Word, text), images or recordings only, within the size limits.}}",
+    "sendToStart": "Send to have them read.",
+    "attach": "Add files",
+    "message": "Message",
+    "placeholder": "Add details, or answer the questions…",
+    "send": "Send"
+  },
+  "organizationProposalEditor": {
+    "name": "Organization name",
+    "nameRequired": "Give the organization a name.",
+    "description": "What it does",
+    "departments": "{count, plural, =0 {Departments} one {Departments (#)} other {Departments (#)}}",
+    "noDepartments": "None yet: the departments found in your files show here.",
+    "departmentName": "Department name",
+    "remove": "Remove",
+    "addDepartment": "Add a department",
+    "people": "{count, plural, =0 {People} one {People (#)} other {People (#)}}",
+    "peopleHint": "Tick whom to invite: they get an email when the organization is created. Only people with an email can be invited.",
+    "noPeople": "None yet: the people found in your files show here.",
+    "invite": "Invite {name}",
+    "personName": "Name",
+    "email": "Email",
+    "emailPlaceholder": "name@company.com",
+    "noEmail": "No email: add one to invite them.",
+    "personDepartments": "Departments",
+    "addPerson": "Add a person",
+    "projects": "{count, plural, =0 {Active projects} one {Active projects (#)} other {Active projects (#)}}",
+    "noProjects": "None yet: the projects going on now show here.",
+    "projectName": "Project name",
+    "leadDepartment": "Lead department",
+    "noLead": "Without a lead department, it isn’t created.",
+    "projectMembers": "{count, plural, =0 {No members yet} one {# member} other {# members}}"
+  },
+  "newOrganization": {
+    "title": "Create an organization",
+    "create": "Create organization",
+    "intro": "Share what describes your organization: presentations, org charts, staff lists, project plans or meeting recordings. Alvy reads them, proposes the departments, people and active projects it finds, and asks for what’s missing. You review everything before it’s created.",
+    "proposal": "Your organization",
+    "proposalHint": "Filled in from your files and the conversation. Edit anything: Alvy goes on from your changes.",
+    "loadFailed": "Couldn’t start. Check your connection and reload the page.",
+    "createFailed": "Couldn’t create the organization. Try again.",
+    "saveFailed": "Your last change wasn’t saved. Check your connection."
   }
 }

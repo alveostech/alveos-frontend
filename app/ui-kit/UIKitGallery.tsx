@@ -81,6 +81,9 @@ const GALLERY_KNOWLEDGE = [
   { item: galleryItem(3, "WEBSITE", "Manufacturer manuals", null), departmentName: null },
 ]
 import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { CreationDraftChat } from "@/app/_components/creation-draft-chat/CreationDraftChat"
+import { OrganizationProposalEditor } from "@/app/_components/organization-proposal-editor/OrganizationProposalEditor"
+import type { OrganizationProposal } from "@/app/_lib/creation-drafts/creation-drafts"
 
 const GALLERY_ORGANIZATIONS = [
   { id: 1, name: "Acme Corp", role: "ADMIN" },
@@ -192,11 +195,34 @@ const SubHeading = ({ children }: { children: React.ReactNode }) => (
   <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">{children}</h3>
 )
 
+// Mock data standing in for a creation draft from the API
+const GALLERY_DRAFT_MESSAGES = [
+  { role: "user" as const, text: "" },
+  { role: "assistant" as const, text: "I found **Acme Rockets** with two departments, Sales and Support. What's Ivy's email?" },
+  { role: "assistant" as const, text: "", streaming: true },
+]
+const GALLERY_DRAFT_FILES = [
+  { key: 1, name: "org-chart.pdf", status: "ready" as const, file: { id: 1, fileName: "org-chart.pdf", mimeType: "application/pdf", size: 1200, status: "READY" as const, durationSeconds: null, creationTimestamp: "2026-11-09T10:00:00Z" } },
+  { key: 2, name: "kickoff.m4a", status: "uploading" as const },
+]
+const GALLERY_PROPOSAL: OrganizationProposal = {
+  name: "Acme Rockets",
+  description: "Builds small rockets",
+  departments: [{ name: "Sales", description: "" }, { name: "Support", description: "" }],
+  people: [
+    { name: "Ivy", email: "ivy@acme.test", role: "ADMIN", departments: ["Sales"] },
+    { name: "Nat", email: null, role: "MEMBER", departments: ["Support"] },
+  ],
+  projects: [{ name: "Launch", description: "", leadDepartment: "Sales", startDate: null, endDate: null, members: ["ivy@acme.test"] }],
+}
+
 export const UIKitGallery = () => {
   const [selectValue, setSelectValue] = useState<string | undefined>(undefined)
   const [followers, setFollowers] = useState({ personIds: [1, 2], departmentIds: [3] })
   const [radioValue, setRadioValue] = useState("a")
   const [organizationId, setOrganizationId] = useState(1)
+  const [proposal, setProposal] = useState(GALLERY_PROPOSAL)
+  const [invite, setInvite] = useState<string[]>([])
   const [searchValue, setSearchValue] = useState("")
   const [dateValue, setDateValue] = useState("2026-11-02")
   const [queueTab, setQueueTab] = useState("open")
@@ -356,6 +382,29 @@ export const UIKitGallery = () => {
           onChange={() => {}}
           error="This field is required."
         />
+      </Section>
+
+      <Section title="Creation draft chat">
+        <CreationDraftChat
+          className="h-96"
+          intro="Share files to start."
+          messages={GALLERY_DRAFT_MESSAGES}
+          files={GALLERY_DRAFT_FILES}
+          unsentFiles={1}
+          rejected={0}
+          answering
+          uploading
+          failure={null}
+          onSend={() => {}}
+          onAddFiles={() => {}}
+          onRemoveFile={() => {}}
+        />
+        <SubHeading>Empty, with a failure</SubHeading>
+        <CreationDraftChat className="h-64" intro="Share files to start." messages={[]} files={[]} unsentFiles={0} rejected={2} answering={false} uploading={false} failure="unavailable" onSend={() => {}} onAddFiles={() => {}} onRemoveFile={() => {}} />
+      </Section>
+
+      <Section title="Organization proposal editor">
+        <OrganizationProposalEditor proposal={proposal} onChange={setProposal} invite={invite} onInviteChange={setInvite} showErrors={false} />
       </Section>
 
       <Section title="Mention menu">

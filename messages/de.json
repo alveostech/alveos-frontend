@@ -31,9 +31,9 @@
   "userMenu": {
     "profile": "Profil",
     "switchOrganization": "Organisation wechseln",
-    "devBadge": "DEV",
     "logOut": "Abmelden",
-    "loggingOut": "Abmeldung läuft…"
+    "loggingOut": "Abmeldung läuft…",
+    "newOrganization": "Organisation erstellen"
   },
   "organizationSwitcher": {
     "noOrganization": "Keine Organisation"
@@ -2531,7 +2531,18 @@
     "startsEmpty": "Startet leer · Tickets verschieben oder im Projekt erstellen",
     "cancel": "Abbrechen",
     "create": "Projekt erstellen",
-    "saveError": "Das Projekt konnte nicht erstellt werden. Versuch es noch einmal."
+    "saveError": "Das Projekt konnte nicht erstellt werden. Versuch es noch einmal.",
+    "fromFiles": {
+      "start": "Mit Dateien starten",
+      "loadFailed": "Konnte nicht starten. Schließe das Fenster und versuche es erneut.",
+      "intro": "Teile das Briefing, die Pläne oder Meeting-Aufnahmen des Projekts. Alvy liest sie, findet Namen, leitende Abteilung, Daten und Personen und fragt nach, was fehlt. Danach prüfst du alles im Formular.",
+      "found": "{name}: {count, plural, =0 {noch keine Mitglieder} one {# Mitglied} other {# Mitglieder}}",
+      "nothingYet": "Noch nichts gefunden.",
+      "review": "Im Formular prüfen",
+      "backToForm": "Zurück zum Formular",
+      "filling": "Aus deinen Dateien ausgefüllt: Sie und eine Zusammenfassung landen in der Wissensdatenbank des Projekts, sobald es erstellt ist.",
+      "backToChat": "Zurück zur Unterhaltung"
+    }
   },
   "newIssueModal": {
     "title": "Neues Ticket",
@@ -3288,5 +3299,57 @@
       "project": "Projekte",
       "knowledge": "Wissen"
     }
+  },
+  "creationDraftChat": {
+    "dropHere": "Dateien hier ablegen, um sie zu teilen",
+    "filesOnly": "Geteilte Dateien",
+    "reading": "Wird gelesen…",
+    "failure": {
+      "unavailable": "Die KI ist gerade nicht verfügbar. Versuche es in ein paar Minuten erneut: Deine Nachricht ist gespeichert.",
+      "failed": "Bei der Antwort ist etwas schiefgelaufen. Sende deine Nachricht noch einmal.",
+      "refused": "Diese Nachricht konnte nicht gesendet werden. Eine Unterhaltung hat höchstens 30 Nachrichten: Erstelle sie mit dem, was da ist, oder fang neu an."
+    },
+    "rejected": "{count, plural, one {# Datei wurde nicht hinzugefügt: nur Dokumente (PDF, Word, Text), Bilder oder Aufnahmen innerhalb der Größenlimits.} other {# Dateien wurden nicht hinzugefügt: nur Dokumente (PDF, Word, Text), Bilder oder Aufnahmen innerhalb der Größenlimits.}}",
+    "sendToStart": "Sende sie, damit sie gelesen werden.",
+    "attach": "Dateien hinzufügen",
+    "message": "Nachricht",
+    "placeholder": "Ergänze Details oder beantworte die Fragen…",
+    "send": "Senden"
+  },
+  "organizationProposalEditor": {
+    "name": "Name der Organisation",
+    "nameRequired": "Gib der Organisation einen Namen.",
+    "description": "Was sie macht",
+    "departments": "{count, plural, =0 {Abteilungen} one {Abteilungen (#)} other {Abteilungen (#)}}",
+    "noDepartments": "Noch keine: Hier erscheinen die Abteilungen aus deinen Dateien.",
+    "departmentName": "Name der Abteilung",
+    "remove": "Entfernen",
+    "addDepartment": "Abteilung hinzufügen",
+    "people": "{count, plural, =0 {Personen} one {Personen (#)} other {Personen (#)}}",
+    "peopleHint": "Hake an, wen du einladen willst: Diese Personen bekommen eine E-Mail, sobald die Organisation erstellt ist. Einladen kannst du nur Personen mit E-Mail-Adresse.",
+    "noPeople": "Noch keine: Hier erscheinen die Personen aus deinen Dateien.",
+    "invite": "{name} einladen",
+    "personName": "Name",
+    "email": "E-Mail",
+    "emailPlaceholder": "name@firma.com",
+    "noEmail": "Keine E-Mail-Adresse: Füge eine hinzu, um die Person einzuladen.",
+    "personDepartments": "Abteilungen",
+    "addPerson": "Person hinzufügen",
+    "projects": "{count, plural, =0 {Aktive Projekte} one {Aktive Projekte (#)} other {Aktive Projekte (#)}}",
+    "noProjects": "Noch keine: Hier erscheinen die laufenden Projekte.",
+    "projectName": "Name des Projekts",
+    "leadDepartment": "Leitende Abteilung",
+    "noLead": "Ohne leitende Abteilung wird es nicht erstellt.",
+    "projectMembers": "{count, plural, =0 {Noch keine Mitglieder} one {# Mitglied} other {# Mitglieder}}"
+  },
+  "newOrganization": {
+    "title": "Organisation erstellen",
+    "create": "Organisation erstellen",
+    "intro": "Teile, was deine Organisation beschreibt: Präsentationen, Organigramme, Personallisten, Projektpläne oder Aufnahmen von Meetings. Alvy liest sie, schlägt die gefundenen Abteilungen, Personen und aktiven Projekte vor und fragt nach, was fehlt. Du prüfst alles, bevor es erstellt wird.",
+    "proposal": "Deine Organisation",
+    "proposalHint": "Aus deinen Dateien und der Unterhaltung ausgefüllt. Ändere, was du willst: Alvy macht mit deinen Änderungen weiter.",
+    "loadFailed": "Konnte nicht starten. Prüfe deine Verbindung und lade die Seite neu.",
+    "createFailed": "Die Organisation konnte nicht erstellt werden. Versuche es erneut.",
+    "saveFailed": "Deine letzte Änderung wurde nicht gespeichert. Prüfe deine Verbindung."
   }
 }

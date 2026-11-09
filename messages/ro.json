@@ -31,9 +31,9 @@
   "userMenu": {
     "profile": "Profil",
     "switchOrganization": "Schimbă organizația",
-    "devBadge": "DEV",
     "logOut": "Deconectare",
-    "loggingOut": "Se deconectează…"
+    "loggingOut": "Se deconectează…",
+    "newOrganization": "Creează o organizație"
   },
   "organizationSwitcher": {
     "noOrganization": "Nicio organizație"
@@ -2531,7 +2531,18 @@
     "startsEmpty": "Pornește gol · mută tichete aici sau creează-le din proiect",
     "cancel": "Anulează",
     "create": "Creează proiectul",
-    "saveError": "Nu am putut crea proiectul. Încearcă din nou."
+    "saveError": "Nu am putut crea proiectul. Încearcă din nou.",
+    "fromFiles": {
+      "start": "Începe din fișiere",
+      "loadFailed": "Nu am putut începe. Închide și încearcă din nou.",
+      "intro": "Partajează brief-ul proiectului, planurile sau înregistrările ședințelor. Alvy le citește, găsește numele, departamentul coordonator, datele și persoanele și întreabă ce lipsește. Apoi verifici totul în formular.",
+      "found": "{name}: {count, plural, =0 {niciun membru încă} one {# membru} few {# membri} other {# de membri}}",
+      "nothingYet": "Nimic găsit încă.",
+      "review": "Verifică în formular",
+      "backToForm": "Înapoi la formular",
+      "filling": "Completat din fișierele tale: ele și un rezumat ajung în knowledge base-ul proiectului când e creat.",
+      "backToChat": "Înapoi la conversație"
+    }
   },
   "newIssueModal": {
     "title": "Tichet nou",
@@ -3288,5 +3299,57 @@
       "project": "Proiecte",
       "knowledge": "Cunoștințe"
     }
+  },
+  "creationDraftChat": {
+    "dropHere": "Lasă fișierele aici ca să le partajezi",
+    "filesOnly": "Fișiere partajate",
+    "reading": "Citesc…",
+    "failure": {
+      "unavailable": "AI-ul nu e disponibil acum. Încearcă din nou peste câteva minute: mesajul tău e salvat.",
+      "failed": "Ceva n-a mers la răspuns. Trimite mesajul din nou.",
+      "refused": "Mesajul nu a putut fi trimis. O conversație are cel mult 30 de mesaje: creează cu ce există sau începe din nou."
+    },
+    "rejected": "{count, plural, one {# fișier nu a fost adăugat: doar documente (PDF, Word, text), imagini sau înregistrări, în limitele de mărime.} few {# fișiere nu au fost adăugate: doar documente (PDF, Word, text), imagini sau înregistrări, în limitele de mărime.} other {# de fișiere nu au fost adăugate: doar documente (PDF, Word, text), imagini sau înregistrări, în limitele de mărime.}}",
+    "sendToStart": "Trimite ca să fie citite.",
+    "attach": "Adaugă fișiere",
+    "message": "Mesaj",
+    "placeholder": "Adaugă detalii sau răspunde la întrebări…",
+    "send": "Trimite"
+  },
+  "organizationProposalEditor": {
+    "name": "Numele organizației",
+    "nameRequired": "Dă-i organizației un nume.",
+    "description": "Cu ce se ocupă",
+    "departments": "{count, plural, =0 {Departamente} one {Departamente (#)} few {Departamente (#)} other {Departamente (#)}}",
+    "noDepartments": "Niciunul încă: aici apar departamentele găsite în fișierele tale.",
+    "departmentName": "Numele departamentului",
+    "remove": "Elimină",
+    "addDepartment": "Adaugă un departament",
+    "people": "{count, plural, =0 {Persoane} one {Persoane (#)} few {Persoane (#)} other {Persoane (#)}}",
+    "peopleHint": "Bifează pe cine inviți: primește un email când organizația e creată. Pot fi invitate doar persoanele care au email.",
+    "noPeople": "Nimeni încă: aici apar persoanele găsite în fișierele tale.",
+    "invite": "Invită pe {name}",
+    "personName": "Nume",
+    "email": "Email",
+    "emailPlaceholder": "nume@companie.com",
+    "noEmail": "Fără email: adaugă unul ca să inviți persoana.",
+    "personDepartments": "Departamente",
+    "addPerson": "Adaugă o persoană",
+    "projects": "{count, plural, =0 {Proiecte active} one {Proiecte active (#)} few {Proiecte active (#)} other {Proiecte active (#)}}",
+    "noProjects": "Niciunul încă: aici apar proiectele în desfășurare.",
+    "projectName": "Numele proiectului",
+    "leadDepartment": "Departament coordonator",
+    "noLead": "Fără un departament coordonator, nu este creat.",
+    "projectMembers": "{count, plural, =0 {Niciun membru încă} one {# membru} few {# membri} other {# de membri}}"
+  },
+  "newOrganization": {
+    "title": "Creează o organizație",
+    "create": "Creează organizația",
+    "intro": "Partajează ce descrie organizația ta: prezentări, organigrame, liste de personal, planuri de proiect sau înregistrări de ședințe. Alvy le citește, propune departamentele, persoanele și proiectele active pe care le găsește și întreabă ce lipsește. Verifici totul înainte să fie creată.",
+    "proposal": "Organizația ta",
+    "proposalHint": "Completată din fișierele tale și din conversație. Modifică orice: Alvy continuă de la modificările tale.",
+    "loadFailed": "Nu am putut începe. Verifică-ți conexiunea și reîncarcă pagina.",
+    "createFailed": "Nu am putut crea organizația. Încearcă din nou.",
+    "saveFailed": "Ultima ta modificare nu a fost salvată. Verifică-ți conexiunea."
   }
 }
