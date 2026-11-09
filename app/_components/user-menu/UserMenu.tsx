@@ -6,6 +6,9 @@ import { ArrowLeftRight, Check, ChevronRight, Languages, LogOut, Plus, User } fr
 import { useTranslations } from "next-intl"
 import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
 import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
+import { ThemeToggleIndicator } from "@/app/_components/theme-toggle/ThemeToggle"
+import { SunMoonIcon } from "@/app/_components/theme-toggle/SunMoonIcon"
+import { useTheme } from "@/app/_providers/theme-provider"
 import type { OrganizationSwitcherItem } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 
 type UserMenuProps = {
@@ -66,7 +69,10 @@ export const UserMenu = ({
 }: UserMenuProps) => {
   const t = useTranslations("userMenu")
   const tLocale = useTranslations("localeSwitcher")
+  const tTheme = useTranslations("themeToggle")
   const [open, setOpen] = useState(false)
+  const { theme, setTheme } = useTheme()
+  const darkMode = theme === "dark"
   const [panel, setPanel] = useState<Panel | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -142,7 +148,12 @@ export const UserMenu = ({
         <div
           role="menu"
           aria-labelledby={id}
-          className={`absolute z-20 w-64 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black ${MENU_PLACEMENT[placement]}`}
+          className={`absolute z-20 rounded-lg border border-black/8 bg-white py-1 shadow-lg dark:border-white/[.145] dark:bg-black ${MENU_PLACEMENT[placement]} ${
+            // In the open sidebar it sticks out past the card's right edge by as much as its left edge sits
+            // in from the card's left (15px padding + 1px border): 16px back to the edge, 16px beyond it.
+            // Collapsed or in a header, the trigger is only the avatar, so a fixed width.
+            placement === "above" && !collapsed ? "-right-8" : "w-64"
+          }`}
         >
           <Link
             href={profileHref}
@@ -153,6 +164,24 @@ export const UserMenu = ({
             <User aria-hidden className="size-4 shrink-0" />
             {t("profile")}
           </Link>
+
+          {/* Stays open on click, so the switch's animation is seen. The text names the current mode;
+              the accessible name stays "Dark mode", with on/off carried by aria-checked. */}
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={darkMode}
+            aria-label={tTheme("dark")}
+            onClick={() => setTheme(darkMode ? "light" : "dark")}
+            className={ITEM_CLASSES}
+          >
+            <SunMoonIcon className="size-4 shrink-0" />
+            {darkMode ? tTheme("dark") : tTheme("light")}
+            {/* The negative margin keeps the row as tall as the others. */}
+            <span className="-my-0.5 ml-auto">
+              <ThemeToggleIndicator dark={darkMode} />
+            </span>
+          </button>
 
           <div className="relative">
             <button

@@ -35,6 +35,10 @@
     "loggingOut": "Se deconectează…",
     "newOrganization": "Creează o organizație"
   },
+  "themeToggle": {
+    "dark": "Mod întunecat",
+    "light": "Mod luminos"
+  },
   "organizationSwitcher": {
     "noOrganization": "Nicio organizație"
   },

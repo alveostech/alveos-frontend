@@ -26,7 +26,7 @@ export const VolumeCard = ({
   const resolved = tickets.filter((ticket) => ticket.resolved).length
 
   const totals = [
-    { key: "resolved", value: format.number(resolved), label: t("volumeChart.resolved"), dot: "bg-[#f6e04a]" },
+    { key: "resolved", value: format.number(resolved), label: t("volumeChart.resolved"), dot: "bg-accent dark:bg-[#f6e04a]" },
     { key: "received", value: format.number(received), label: t("volumeChart.received"), dot: "bg-[#8a8a93]" },
     // The tickets of the range still open: the gap between the lines, named as in "At a glance".
     { key: "open", value: format.number(received - resolved), label: t("open"), dot: "bg-[#f59e0b]" },

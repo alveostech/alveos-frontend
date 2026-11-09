@@ -18,10 +18,10 @@ export const DashboardCard = ({ title, icon, action, className = "", children }:
   return (
     <section
       aria-labelledby={titleId}
-      className={`flex min-w-0 flex-col gap-3 rounded-[22px] border border-[#26262a] bg-[#1a1a1d] px-5 py-[18px] ${className}`}
+      className={`flex min-w-0 flex-col gap-3 rounded-[22px] border border-line bg-surface px-5 py-[18px] ${className}`}
     >
-      <div className="flex items-center gap-2.5 text-[15px] font-medium text-[#ececec]">
-        {icon && <span className="flex shrink-0 text-[#d4d4d8]">{icon}</span>}
+      <div className="flex items-center gap-2.5 text-[15px] font-medium text-fg dark:text-[#ececec]">
+        {icon && <span className="flex shrink-0 text-fg-soft">{icon}</span>}
         <h2 id={titleId}>{title}</h2>
         {action && <div className="ml-auto">{action}</div>}
       </div>

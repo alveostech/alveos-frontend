@@ -23,8 +23,8 @@ const TYPE_ICONS: Record<ActionType, LucideIcon> = {
 /** A label and its value, on one line. */
 const Detail = ({ label, children }: { label: string, children: ReactNode }) => (
   <div className="flex min-w-0 gap-2 text-[12.5px]">
-    <dt className="shrink-0 text-[#71717a]">{label}</dt>
-    <dd className="min-w-0 truncate text-[#d4d4d8]">{children}</dd>
+    <dt className="shrink-0 text-fg-subtle">{label}</dt>
+    <dd className="min-w-0 truncate text-fg-soft">{children}</dd>
   </div>
 )
 
@@ -34,7 +34,7 @@ const ArticleDiff = ({ before, after }: { before: string, after: string }) => (
     {lineDiff(before, after).map((line, index) => (
       <div
         key={index}
-        className={line.kind === "added" ? "bg-emerald-500/10 text-emerald-300" : line.kind === "removed" ? "bg-red-500/10 text-red-300 line-through" : "text-[#a1a1aa]"}
+        className={line.kind === "added" ? "bg-emerald-500/10 text-emerald-300" : line.kind === "removed" ? "bg-red-500/10 text-red-300 line-through" : "text-fg-muted"}
       >
         <span aria-hidden className="mr-2 select-none">{line.kind === "added" ? "+" : line.kind === "removed" ? "-" : " "}</span>
         {line.text || " "}
@@ -54,7 +54,7 @@ const ActionPreview = ({ action }: { action: AssistantAction }) => {
     case "CREATE_ISSUE":
       return (
         <>
-          <p className="text-[14px] font-medium text-[#f4f4f5]">{preview.title}</p>
+          <p className="text-[14px] font-medium text-fg">{preview.title}</p>
           <dl className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
             <Detail label={t("fields.department")}>{preview.department}</Detail>
             <Detail label={t("fields.type")}>{preview.issueType}</Detail>
@@ -64,14 +64,14 @@ const ActionPreview = ({ action }: { action: AssistantAction }) => {
             {preview.labels && preview.labels.length > 0 && <Detail label={t("fields.labels")}>{preview.labels.join(", ")}</Detail>}
           </dl>
           {preview.description && (
-            <MarkdownPreview className="prose-invert max-h-40 overflow-auto text-[12.5px]">{preview.description}</MarkdownPreview>
+            <MarkdownPreview className="dark:prose-invert max-h-40 overflow-auto text-[12.5px]">{preview.description}</MarkdownPreview>
           )}
         </>
       )
     case "UPDATE_ISSUE":
       return (
         <>
-          <p className="text-[14px] font-medium text-[#f4f4f5]">{preview.key} · {preview.title}</p>
+          <p className="text-[14px] font-medium text-fg">{preview.key} · {preview.title}</p>
           <dl className="flex flex-col gap-1">
             {preview.changes?.map((change) => (
               <Detail key={change.field} label={t(`fields.${change.field}`)}>
@@ -86,32 +86,32 @@ const ActionPreview = ({ action }: { action: AssistantAction }) => {
     case "CREATE_ARTICLE_DRAFT":
       return (
         <>
-          <p className="text-[14px] font-medium text-[#f4f4f5]">{preview.title}</p>
+          <p className="text-[14px] font-medium text-fg">{preview.title}</p>
           <dl><Detail label={t("fields.space")}>{preview.space}</Detail></dl>
-          <details className="text-[12.5px] text-[#a1a1aa]">
+          <details className="text-[12.5px] text-fg-muted">
             <summary className="cursor-pointer">{t("showContent")}</summary>
-            <MarkdownPreview className="prose-invert mt-2 max-h-72 overflow-auto text-[12.5px]">{preview.content ?? ""}</MarkdownPreview>
+            <MarkdownPreview className="dark:prose-invert mt-2 max-h-72 overflow-auto text-[12.5px]">{preview.content ?? ""}</MarkdownPreview>
           </details>
         </>
       )
     case "UPDATE_ARTICLE":
       return (
         <>
-          <p className="text-[14px] font-medium text-[#f4f4f5]">{preview.title}</p>
+          <p className="text-[14px] font-medium text-fg">{preview.title}</p>
           <dl className="flex flex-col gap-1">
             <Detail label={t("fields.space")}>{preview.space}</Detail>
             {preview.before && preview.before.title !== preview.title && (
               <Detail label={t("fields.title")}>{preview.before.title} → {preview.title}</Detail>
             )}
           </dl>
-          <p className="text-[12px] text-[#71717a]">{t("whatChanges")}</p>
+          <p className="text-[12px] text-fg-subtle">{t("whatChanges")}</p>
           <ArticleDiff before={preview.before?.content ?? ""} after={preview.content ?? ""} />
         </>
       )
     case "SAVE_FILE_TO_KNOWLEDGE":
       return (
         <>
-          <p className="text-[14px] font-medium text-[#f4f4f5]">{preview.title}</p>
+          <p className="text-[14px] font-medium text-fg">{preview.title}</p>
           <dl className="flex flex-col gap-1">
             <Detail label={t("fields.file")}>{preview.fileName}</Detail>
             <Detail label={t("fields.space")}>{preview.space}</Detail>
@@ -170,11 +170,11 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
     <article
       aria-label={t(`types.${action.type}`)}
       className={`flex flex-col gap-2.5 rounded-xl border p-3 ${
-        action.status === "PROPOSED" ? "border-[#E3B400]/40 bg-[#E3B400]/5" : "border-white/8 bg-[#1f1f22]"
+        action.status === "PROPOSED" ? "border-accent-line/40 dark:border-[#E3B400]/40 bg-[#E3B400]/5" : "border-fg/8 bg-surface-2 dark:bg-[#1f1f22]"
       } ${action.status === "DISMISSED" ? "opacity-60" : ""}`}
     >
-      <header className="flex items-center gap-2 text-[11px] font-bold tracking-widest text-[#a1a1aa] uppercase">
-        <Icon aria-hidden className="size-4 shrink-0 text-[#E3B400]" />
+      <header className="flex items-center gap-2 text-[11px] font-bold tracking-widest text-fg-muted uppercase">
+        <Icon aria-hidden className="size-4 shrink-0 text-accent-fg dark:text-[#E3B400]" />
         {t(`types.${action.type}`)}
       </header>
 
@@ -196,7 +196,7 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
           <Check aria-hidden className="size-4" />
           {t("done")}
           {link && (
-            <Link href={link.href} className="font-medium text-[#E3B400] hover:underline">
+            <Link href={link.href} className="font-medium text-accent-fg dark:text-[#E3B400] hover:underline">
               {link.key ? t("openIssue", { key: link.key }) : t("openItem")}
             </Link>
           )}
@@ -207,11 +207,11 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
           <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
           <span>
             {t("failed")}
-            {action.error && <span className="block text-[#a1a1aa]">{action.error}</span>}
+            {action.error && <span className="block text-fg-muted">{action.error}</span>}
           </span>
         </p>
       )}
-      {action.status === "DISMISSED" && <p className="text-[12.5px] text-[#a1a1aa]">{t("dismissed")}</p>}
+      {action.status === "DISMISSED" && <p className="text-[12.5px] text-fg-muted">{t("dismissed")}</p>}
     </article>
   )
 }

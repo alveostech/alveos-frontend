@@ -5,7 +5,7 @@ export const AiTag = () => {
   const t = useTranslations("aiTag")
 
   return (
-    <span className="inline-flex h-[18px] shrink-0 items-center rounded-md bg-sidebar-accent px-1.5 text-[10px] font-bold text-black">
+    <span className="inline-flex h-[18px] shrink-0 items-center rounded-md bg-accent px-1.5 text-[10px] font-bold text-black">
       {t("label")}
     </span>
   )

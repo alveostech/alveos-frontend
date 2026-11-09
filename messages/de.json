@@ -35,6 +35,10 @@
     "loggingOut": "Abmeldung läuft…",
     "newOrganization": "Organisation erstellen"
   },
+  "themeToggle": {
+    "dark": "Dunkelmodus",
+    "light": "Heller Modus"
+  },
   "organizationSwitcher": {
     "noOrganization": "Keine Organisation"
   },

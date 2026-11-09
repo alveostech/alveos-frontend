@@ -4,7 +4,7 @@ import { AudioLines, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import type { TranscribedRecording } from "@/app/_lib/assistant/use-assistant"
 
-const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
 type AlvyTranscribedNoticeProps = {
   /** Recordings whose transcript came in after Alvy answered without it. */
@@ -28,14 +28,14 @@ export const AlvyTranscribedNotice = ({ recordings, onAnalyze, onDismiss }: Alvy
         <li
           key={recording.fileId}
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-[#f5d33b]/30 bg-[#f5d33b]/8 py-2 pr-2 pl-3 text-[13px] text-[#f4f4f5]"
+          className="flex items-center gap-2.5 rounded-xl border border-accent-line/30 bg-accent/8 py-2 pr-2 pl-3 text-[13px] text-fg"
         >
-          <AudioLines aria-hidden size={15} className="shrink-0 text-[#f5d33b]" />
+          <AudioLines aria-hidden size={15} className="shrink-0 text-accent-fg" />
           <span className="min-w-0 flex-1">{t.rich("ready", { name: recording.fileName, strong: (chunks) => <strong className="font-semibold">{chunks}</strong> })}</span>
           <button
             type="button"
             onClick={() => onAnalyze(recording)}
-            className={`h-7 shrink-0 cursor-pointer rounded-full bg-[#f5d33b] px-3 text-[12.5px] font-semibold text-black transition-opacity duration-150 hover:opacity-90 ${FOCUS_RING}`}
+            className={`h-7 shrink-0 cursor-pointer rounded-full bg-accent px-3 text-[12.5px] font-semibold text-black transition-opacity duration-150 hover:opacity-90 ${FOCUS_RING}`}
           >
             {t("analyze")}
           </button>
@@ -43,7 +43,7 @@ export const AlvyTranscribedNotice = ({ recordings, onAnalyze, onDismiss }: Alvy
             type="button"
             aria-label={t("dismiss")}
             onClick={() => onDismiss(recording.fileId)}
-            className={`flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#a1a1aa] hover:bg-white/10 ${FOCUS_RING}`}
+            className={`flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-muted hover:bg-fg/10 dark:hover:bg-white/10 ${FOCUS_RING}`}
           >
             <X aria-hidden size={14} />
           </button>

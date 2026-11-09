@@ -7,7 +7,7 @@ type DivergingBarChartProps = {
   up: number[]
   /** One value per bucket, drawn below the axis; same length as `up`. */
   down: number[]
-  /** Tailwind stroke classes, e.g. "stroke-[#f6e04a]". */
+  /** Tailwind stroke classes, e.g. "stroke-accent dark:stroke-[#f6e04a]". */
   upClass: string
   downClass: string
   /** Under the chart, each centred on its bucket (the last one ends at the chart's edge), e.g. dates. */
@@ -86,7 +86,7 @@ export const DivergingBarChart = ({ up, down, upClass, downClass, labels, detail
         {hoverIndex !== null && details && (
           <div
             aria-hidden
-            className="pointer-events-none absolute top-0 z-10 rounded-xl border border-[#333333] bg-[#232327] px-3 py-2 text-xs whitespace-nowrap text-[#e4e4e7] shadow-lg"
+            className="pointer-events-none absolute top-0 z-10 rounded-xl border border-line-strong dark:border-[#333333] bg-surface-2 px-3 py-2 text-xs whitespace-nowrap text-fg-soft dark:text-[#e4e4e7] shadow-lg"
             style={
               // keep the tooltip on the plot side of the hovered bars
               percentAt(hoverIndex) > 50
@@ -100,7 +100,7 @@ export const DivergingBarChart = ({ up, down, upClass, downClass, labels, detail
       </div>
 
       {labels && (
-        <div aria-hidden className="relative h-3.5 text-[11px] whitespace-nowrap text-[#a1a1aa] tabular-nums">
+        <div aria-hidden className="relative h-3.5 text-[11px] whitespace-nowrap text-fg-muted tabular-nums">
           {labels.map(({ index, label }) => (
             <span
               key={index}

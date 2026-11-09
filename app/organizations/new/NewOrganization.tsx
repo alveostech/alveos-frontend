@@ -15,7 +15,7 @@ import { useCreationDraft } from "@/app/_hooks/use-creation-draft"
 import type { OrganizationProposal } from "@/app/_lib/creation-drafts/creation-drafts"
 import { useSession } from "@/app/_providers/session-provider"
 
-const ALERT_CLASSES = "mx-6 mb-3 rounded-lg border border-red-900/60 bg-red-950/30 px-3 py-2 text-sm text-red-400"
+const ALERT_CLASSES = "mx-6 mb-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-400"
 
 // Full on the right at mid height, fading to the left and to the top, as on Alvy's page.
 const HONEYCOMB_MASK = "radial-gradient(ellipse 70% 80% at 85% 55%, #000 0%, transparent 70%)"
@@ -134,10 +134,10 @@ const NewOrganizationWorkspace = ({ onRestart }: WorkspaceProps) => {
         {conversing && (
           <aside
             aria-label={t("proposal")}
-            className="mx-6 mb-4 flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#26262c] bg-[#0e0e10]/95 transition-opacity duration-200 starting:opacity-0 motion-reduce:transition-none lg:mx-0 lg:mb-0"
+            className="mx-6 mb-4 flex min-h-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface-sunken/95 dark:border-[#26262c] transition-opacity duration-200 starting:opacity-0 motion-reduce:transition-none lg:mx-0 lg:mb-0"
           >
-            <div className="shrink-0 border-b border-[#26262c] px-4 pt-4 pb-3">
-              <h2 className="text-base font-medium text-zinc-50">{t("proposal")}</h2>
+            <div className="shrink-0 border-b border-line px-4 dark:border-[#26262c] pt-4 pb-3">
+              <h2 className="text-base font-medium text-zinc-900 dark:text-zinc-50">{t("proposal")}</h2>
               <p className="mt-0.5 text-xs text-zinc-500">{t("proposalHint")}</p>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-4">
@@ -153,9 +153,9 @@ const NewOrganizationWorkspace = ({ onRestart }: WorkspaceProps) => {
                   />
                 )}
             </div>
-            <div className="shrink-0 border-t border-[#26262c] p-4">
-              {createFailed && <p role="alert" className="mb-2 text-sm text-red-400">{t("createFailed")}</p>}
-              <p className={`mb-3 flex items-center gap-1.5 text-xs ${missingName ? "text-zinc-400" : "text-emerald-400"}`}>
+            <div className="shrink-0 border-t border-line p-4 dark:border-[#26262c]">
+              {createFailed && <p role="alert" className="mb-2 text-sm text-red-700 dark:text-red-400">{t("createFailed")}</p>}
+              <p className={`mb-3 flex items-center gap-1.5 text-xs ${missingName ? "text-zinc-600 dark:text-zinc-400" : "text-emerald-700 dark:text-emerald-400"}`}>
                 {missingName ? <CircleAlert aria-hidden size={14} /> : <CircleCheck aria-hidden size={14} />}
                 {missingName ? t("missingName") : t("ready", { name: proposal.name ?? "" })}
               </p>

@@ -20,10 +20,13 @@ import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-st
 import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { useAssistantConversation } from "@/app/_providers/assistant-provider"
 import { useSession } from "@/app/_providers/session-provider"
+import { useTheme } from "@/app/_providers/theme-provider"
 import { useConversationQueryState } from "./use-conversation-query-state"
 
 // Full on the right at mid height, fading to the left and to the top.
 const HONEYCOMB_MASK = "radial-gradient(ellipse 70% 80% at 85% 55%, #000 0%, transparent 70%)"
+// Yellow at 9% is just visible on black; on the light page the same lines need a deeper yellow, stronger.
+const HONEYCOMB_STROKE = { dark: "rgba(245,211,59,.09)", light: "rgba(217,185,42,.3)" } as const
 
 const SUGGESTIONS: { key: "attention" | "recurring" | "weekSummary", icon: LucideIcon }[] = [
   { key: "attention", icon: Zap },
@@ -35,6 +38,7 @@ const SUGGESTIONS: { key: "attention" | "recurring" | "weekSummary", icon: Lucid
 export const AlvyScreen = () => {
   const t = useTranslations("alvyPage")
   const { user, loading, activeOrganizationId } = useSession()
+  const { theme } = useTheme()
   const router = useRouter()
   // Alvy works inside an organization: staff in none land on their own dashboard instead
   const staffHome = !loading && user?.role === "STAFF" && activeOrganizationId === null
@@ -106,8 +110,8 @@ export const AlvyScreen = () => {
     <>
       {/* On wide screens it reaches under the gap beside the sidebar, so its history panel meets it as one card.
           Only this page moves: leaving it, the next page simply takes its own place, without a jump. */}
-      <main className="relative isolate flex h-screen min-w-0 flex-1 overflow-hidden bg-black text-[#f4f4f5] lg:-ml-2">
-        <HoneycombTexture stroke="rgba(245,211,59,.09)" mask={HONEYCOMB_MASK} />
+      <main className="relative isolate flex h-screen min-w-0 flex-1 overflow-hidden bg-page text-fg lg:-ml-2">
+        <HoneycombTexture stroke={HONEYCOMB_STROKE[theme]} mask={HONEYCOMB_MASK} />
 
         {/* No visible title: the sidebar's logo is right beside it. Screen readers still get the page's name. */}
         <h1 className="sr-only">{t("assistantTitle")}</h1>
@@ -134,29 +138,29 @@ export const AlvyScreen = () => {
                 <AlvyOrb size={240} />
               </div>
 
-              <p className="h-6 text-center text-[16px] text-[#d4d4d8]">
+              <p className="h-6 text-center text-[16px] text-fg-soft">
                 {user && t.rich("greeting", {
                   name: user.name.split(" ")[0],
-                  alvy: (chunks: ReactNode) => <strong className="font-semibold text-[#f5d33b]">{chunks}</strong>,
+                  alvy: (chunks: ReactNode) => <strong className="font-semibold text-accent-fg">{chunks}</strong>,
                 })}
               </p>
-              <h2 className="mt-2 text-center text-[40px] leading-tight font-bold tracking-[-0.03em] text-[#f4f4f5]">{t("heading")}</h2>
-              <p className="mt-2.5 text-center text-[15px] text-[#a1a1aa]">
+              <h2 className="mt-2 text-center text-[40px] leading-tight font-bold tracking-[-0.03em] text-fg">{t("heading")}</h2>
+              <p className="mt-2.5 text-center text-[15px] text-fg-muted">
                 {t.rich("intro", { br: () => <br /> })}
               </p>
 
               <div className="mt-[26px] w-full max-w-[740px]">{composer(false)}</div>
 
-              <p className="mt-5 text-[12.5px] text-[#71717a]">{t("tryAsking")}</p>
+              <p className="mt-5 text-[12.5px] text-fg-subtle">{t("tryAsking")}</p>
               <div className="mt-2.5 flex max-w-[780px] flex-wrap justify-center gap-2.5">
                 {SUGGESTIONS.map(({ key, icon: Icon }) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => handleAsk(t(`suggestions.${key}`))}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#26262a] bg-[#161618] px-[15px] py-[9px] text-[13.5px] font-medium text-[#f4f4f5] transition-colors duration-150 outline-none hover:bg-[#222226] focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface dark:bg-[#161618] px-[15px] py-[9px] text-[13.5px] font-medium text-fg transition-colors duration-150 outline-none hover:bg-surface-2 dark:hover:bg-[#222226] focus-visible:ring-2 focus-visible:ring-accent-line/60"
                   >
-                    <Icon aria-hidden size={15} className="shrink-0 text-[#f5d33b]" />
+                    <Icon aria-hidden size={15} className="shrink-0 text-accent-fg" />
                     {t(`suggestions.${key}`)}
                   </button>
                 ))}
@@ -207,7 +211,7 @@ export const AlvyScreen = () => {
       {/* Outside `main`, whose isolation would keep them under the sidebar. */}
       <UrlIssueDrawer />
       <FileDropOverlay
-        label={t.rich("dropFiles", { alvy: (chunks: ReactNode) => <span className="text-[#f5d33b]">{chunks}</span> })}
+        label={t.rich("dropFiles", { alvy: (chunks: ReactNode) => <span className="text-accent-fg">{chunks}</span> })}
         onDrop={add}
       />
     </>

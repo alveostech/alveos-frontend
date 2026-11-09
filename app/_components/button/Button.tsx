@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes, ReactNode } from "react"
 import { LucideIcon, Loader2 } from "lucide-react"
 
-// accent / surface / outline / ink are dark-only for now: they're drawn for the home dashboard
+// accent / surface / outline / ink are drawn for the dashboard; each has a light and a dark look
 export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost" | "accent" | "surface" | "outline" | "ink"
 export type ButtonSize = "sm" | "md" | "lg"
 export type ButtonIconPosition = "left" | "right"
@@ -27,9 +27,14 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "border-red-600 bg-red-600 text-white hover:bg-red-700 active:bg-red-800 dark:border-red-500 dark:bg-red-500 dark:hover:bg-red-600",
   ghost:
     "border-transparent bg-transparent text-black hover:bg-black/5 active:bg-black/10 dark:text-zinc-50 dark:hover:bg-white/10",
-  accent: "border-[#f6e04a] bg-[#f6e04a] text-[#18181b] hover:bg-[#f3df3c] active:bg-[#e8d232]",
-  surface: "border-[#333333] bg-[#232327] text-[#e4e4e7] hover:bg-[#2a2a2e] active:bg-[#2a2a2e]",
-  outline: "border-[#333333] bg-transparent text-[#d4d4d8] hover:bg-[#2a2a2e] active:bg-[#2a2a2e]",
+  // On white the yellow fill alone has no edge (1.5:1), so light gives it a darker yellow border.
+  accent:
+    "border-[#d9b92a] bg-[#f6e04a] text-[#18181b] hover:bg-[#f3df3c] active:bg-[#e8d232] dark:border-[#f6e04a]",
+  surface:
+    "border-[#d4d4d8] bg-[#f4f4f5] text-[#3f3f46] hover:bg-[#e9e9ec] active:bg-[#e4e4e7] dark:border-[#333333] dark:bg-[#232327] dark:text-[#e4e4e7] dark:hover:bg-[#2a2a2e] dark:active:bg-[#2a2a2e]",
+  outline:
+    "border-[#d4d4d8] bg-transparent text-[#3f3f46] hover:bg-[#f4f4f5] active:bg-[#e9e9ec] dark:border-[#333333] dark:text-[#d4d4d8] dark:hover:bg-[#2a2a2e] dark:active:bg-[#2a2a2e]",
+  // Near-black in both themes: on light it's the usual primary action.
   ink: "border-[#18181b] bg-[#18181b] text-white hover:bg-black active:bg-black",
 }
 

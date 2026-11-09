@@ -11,7 +11,7 @@ export const ASSISTANT_FILE_KIND_ICONS: Record<AssistantFileKind, { icon: Lucide
   video: { icon: Video, classes: "bg-violet-500/15 text-violet-300" },
   email: { icon: Mail, classes: "bg-orange-500/15 text-orange-300" },
   image: { icon: ImageIcon, classes: "bg-emerald-500/15 text-emerald-300" },
-  document: { icon: FileText, classes: "bg-[#f5d33b]/15 text-[#f5d33b]" },
+  document: { icon: FileText, classes: "bg-accent/15 text-accent-fg" },
 }
 
 const KILOBYTE = 1024
@@ -28,13 +28,13 @@ export const AssistantFileCard = ({ file, className }: { file: AssistantFile, cl
     : format.number(file.size / MEGABYTE, { style: "unit", unit: "megabyte", maximumFractionDigits: 1 })
 
   return (
-    <div className={`flex items-center gap-2.5 rounded-xl border border-[#26262a] bg-[#161618] py-2 pr-3 pl-2 ${className ?? ""}`}>
+    <div className={`flex items-center gap-2.5 rounded-xl border border-line bg-surface dark:bg-[#161618] py-2 pr-3 pl-2 ${className ?? ""}`}>
       <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${classes}`}>
         <Icon aria-hidden size={15} />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-[13px] font-medium text-[#f4f4f5]">{file.name}</span>
-        <span className="truncate text-[12px] text-[#a1a1aa]">{t("meta", { kind: t(`kinds.${kind}`), size })}</span>
+        <span className="truncate text-[13px] font-medium text-fg">{file.name}</span>
+        <span className="truncate text-[12px] text-fg-muted">{t("meta", { kind: t(`kinds.${kind}`), size })}</span>
       </span>
     </div>
   )

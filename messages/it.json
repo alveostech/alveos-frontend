@@ -35,6 +35,10 @@
     "loggingOut": "Uscita in corso…",
     "newOrganization": "Crea un’organizzazione"
   },
+  "themeToggle": {
+    "dark": "Modalità scura",
+    "light": "Modalità chiara"
+  },
   "organizationSwitcher": {
     "noOrganization": "Nessuna organizzazione"
   },

@@ -5,7 +5,7 @@ export type ReportCardSurface = "default" | "dashboard"
 // `dashboard` takes the home's card grey on dark (`DashboardCard`'s #1a1a1d and #26262a), for a page that mixes the two.
 const SURFACE_CLASSES: Record<ReportCardSurface, string> = {
   default: "border-black/8 bg-white dark:border-white/[.145] dark:bg-white/[.03]",
-  dashboard: "border-black/8 bg-white dark:border-[#26262a] dark:bg-[#1a1a1d]",
+  dashboard: "border-black/8 bg-white dark:border-line dark:bg-surface",
 }
 
 export const ReportCard = ({

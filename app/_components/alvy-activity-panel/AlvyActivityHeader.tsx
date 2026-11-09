@@ -9,7 +9,7 @@ import { Menu } from "@/app/_components/menu/Menu"
 import { ALVY_PANEL_BUTTON } from "@/app/_lib/assistant/panel-card"
 
 // Like the toggle of Alvy's open history panel.
-const ICON_BUTTON = `text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`
+const ICON_BUTTON = `text-fg-muted! outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60 ${ALVY_PANEL_BUTTON}`
 
 const MAX_TITLE_LENGTH = 120
 
@@ -40,7 +40,7 @@ export const AlvyActivityHeader = ({ title, onRename, onDelete }: AlvyActivityHe
   return (
     // The line under it stops short of the panels on either side, clear of their edge toggles (16px in);
     // the title and the menu button line up with its ends.
-    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-3 px-6 after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-[#1f1f23]">
+    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-3 px-6 after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-surface-2 dark:after:bg-[#1f1f23]">
       {editing
         ? (
           <div className="min-w-0 flex-1">
@@ -64,7 +64,7 @@ export const AlvyActivityHeader = ({ title, onRename, onDelete }: AlvyActivityHe
             />
           </div>
         )
-        : <h2 className="min-w-0 truncate text-[15px] font-semibold text-[#f4f4f5]">{title}</h2>}
+        : <h2 className="min-w-0 truncate text-[15px] font-semibold text-fg">{title}</h2>}
 
       <div className="flex shrink-0 items-center gap-1">
         <Menu

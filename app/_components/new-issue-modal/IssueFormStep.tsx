@@ -75,7 +75,7 @@ export const IssueFormStep = ({
         {/* MOCK: UI only until sources can be processed; the file will become the issue's first source. */}
         <button
           type="button"
-          className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-black/20 bg-zinc-50 px-3.5 py-3 text-left transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:border-[#34343c] dark:bg-white/5 dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50"
+          className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-black/20 bg-zinc-50 px-3.5 py-3 text-left transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:border-line-strong dark:bg-white/5 dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50"
         >
           <Upload aria-hidden className="size-5 shrink-0 text-zinc-500 dark:text-zinc-400" />
           <span className="flex flex-col gap-0.5">

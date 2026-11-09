@@ -1,20 +1,39 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Dark inside the dashboard whatever the system says; elsewhere (login and the like) it still follows the system. */
+/* Inside the dashboard, dark follows the theme the person picked (data-theme on .dashboard-theme, from the
+   theme cookie); elsewhere (login and the like) it still follows the system. */
 @custom-variant dark {
-  &:where(.dashboard-theme, .dashboard-theme *) {
+  &:where(.dashboard-theme[data-theme="dark"], .dashboard-theme[data-theme="dark"] *) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    @slot;
+    &:where(:not(.dashboard-theme, .dashboard-theme *)) {
+      @slot;
+    }
   }
 }
 
 /* The home's look. The values here are what pages outside the dashboard keep; .dashboard-theme sets the home's. */
 @theme {
+  --color-page: #000000;
   --color-surface: #000000;
   --color-line: rgb(255 255 255 / 0.145);
+  /* Semantic colours that switch with the theme. These are the dark values (what the dashboard has always
+     looked like); .dashboard-theme[data-theme="light"] sets the light ones. Text tiers keep 4.5:1 on their surface. */
+  --color-fg: #f4f4f5;
+  --color-fg-soft: #d4d4d8;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-surface-2: #232327;
+  --color-surface-3: #3a3a40;
+  --color-surface-sunken: #0e0e10;
+  --color-line-strong: #34343c;
+  /* The brand yellow: as a fill it's the same in both themes, with dark text on it; as text or an icon it
+     darkens in light, where the fill colour would be unreadable on white. */
+  --color-accent: #f5d33b;
+  --color-accent-fg: #f5d33b;
+  --color-accent-line: #f5d33b;
   --text-page-title: 24px;
   --text-page-title--line-height: 2rem;
   --text-card-title: 15px;
@@ -39,12 +58,47 @@
   --foreground: #171717;
 }
 
+/* The dashboard, dark (the default) and light. Tokens that only had a dark value get their light one here. */
 .dashboard-theme {
-  color-scheme: dark;
   font-family: var(--font-sans);
+}
+
+.dashboard-theme[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #000000;
   --color-surface: #1a1a1d;
   --color-line: #26262a;
   --color-zinc-50: #ececec;
+}
+
+.dashboard-theme[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-line: #e4e4e7;
+  --color-sidebar-bg: #fafafa;
+  --color-sidebar-hover: #f0f0f2;
+  --color-sidebar-active: #e9e9ec;
+  --color-sidebar-text: #52525b;
+  --color-sidebar-label: #71717a;
+  --color-sidebar-meta: #71717a;
+  --color-sidebar-card: #ffffff;
+  --color-sidebar-card-border: #e4e4e7;
+  --color-sidebar-tree: #d4d4d8;
+  --color-sidebar-divider: #e4e4e7;
+  --color-sidebar-user-name: #18181b;
+  --color-sidebar-user-meta: #71717a;
+  --color-sidebar-accent: #866500;
+  --color-fg: #18181b;
+  --color-fg-soft: #3f3f46;
+  --color-fg-muted: #52525b;
+  --color-fg-subtle: #6b6b73;
+  --color-surface-2: #f4f4f5;
+  --color-surface-3: #d4d4d8;
+  --color-surface-sunken: #fafafa;
+  --color-line-strong: #d4d4d8;
+  --color-accent-fg: #866500;
+  --color-accent-line: #d9b92a;
 }
 
 @theme inline {
@@ -227,3 +281,129 @@ html:has(.sidebar[data-collapsed="true"]) .file-drop-overlay {
   }
 }
 
+
+/* ThemeToggle: light = sun on the left, dark = moon and stars on the right.
+   Every part moves together, with one duration and one easing, the same both ways, so the switch
+   reads as one smooth motion: the knob slides, the rays fold away while the moon glides in from the
+   top-right over the sun, and the stars fade in just behind it. */
+.theme-toggle {
+  --theme-toggle-duration: 500ms;
+  --theme-toggle-ease: cubic-bezier(0.45, 0, 0.25, 1);
+  background-color: #e4e4e7;
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.25),
+    inset 0 -1px 1px rgb(255 255 255 / 0.5);
+  transition:
+    background-color var(--theme-toggle-duration) var(--theme-toggle-ease),
+    box-shadow var(--theme-toggle-duration) var(--theme-toggle-ease);
+}
+
+.theme-toggle[data-mode="dark"] {
+  background-color: #27272a;
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.7),
+    inset 0 -1px 1px rgb(255 255 255 / 0.06);
+}
+
+.theme-toggle-knob {
+  background-color: #f6ecd6;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition:
+    transform var(--theme-toggle-duration) var(--theme-toggle-ease),
+    background-color var(--theme-toggle-duration) var(--theme-toggle-ease),
+    box-shadow var(--theme-toggle-duration) var(--theme-toggle-ease);
+}
+
+/* In dark mode the knob is the moon alone: no disc or shadow around it. */
+.theme-toggle[data-mode="dark"] .theme-toggle-knob {
+  background-color: rgb(246 236 214 / 0);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0);
+  transform: translateX(20px);
+}
+
+.theme-toggle-sun {
+  fill: #f6e04a;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--theme-toggle-duration) var(--theme-toggle-ease);
+}
+
+.theme-toggle[data-mode="dark"] .theme-toggle-sun {
+  transform: scale(0.8);
+}
+
+.theme-toggle-rays {
+  stroke: #f6e04a;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transform-origin: 20px 20px;
+  transition:
+    transform var(--theme-toggle-duration) var(--theme-toggle-ease),
+    opacity var(--theme-toggle-duration) var(--theme-toggle-ease);
+}
+
+.theme-toggle[data-mode="dark"] .theme-toggle-rays {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.theme-toggle-moon {
+  transform: translate(34px, -34px);
+  transition: transform var(--theme-toggle-duration) var(--theme-toggle-ease);
+}
+
+.theme-toggle[data-mode="dark"] .theme-toggle-moon {
+  transform: translate(0, 0);
+}
+
+.theme-toggle-moon-face {
+  fill: #d4d4d8;
+}
+
+.theme-toggle-crater {
+  fill: #a1a1aa;
+}
+
+/* Stars: fading in a beat apart, overlapping the slide of the knob; out together, a little faster. */
+.theme-toggle-star {
+  fill: #f4f4f5;
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 300ms var(--theme-toggle-ease),
+    transform 300ms var(--theme-toggle-ease);
+}
+
+.theme-toggle[data-mode="dark"] .theme-toggle-star {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 400ms var(--theme-toggle-ease) calc(150ms + var(--i) * 60ms),
+    transform 400ms var(--theme-toggle-ease) calc(150ms + var(--i) * 60ms);
+}
+
+/* Always running (hidden in light mode), so it never starts or stops with a jump. */
+.theme-toggle-twinkle {
+  animation: theme-toggle-twinkle 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+
+@keyframes theme-toggle-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
