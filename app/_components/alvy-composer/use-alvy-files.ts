@@ -19,8 +19,8 @@ const extensionOf = (file: File) => file.name.split(".").pop()?.toLowerCase() ??
 
 const maxBytesOf = (file: File) => (IMAGE_EXTENSIONS.includes(extensionOf(file)) ? MAX_IMAGE_BYTES : MAX_FILE_BYTES)
 
-/** A document or image the API takes; recordings have their own check. */
-const isAccepted = (file: File) => ACCEPTED_EXTENSIONS.includes(extensionOf(file)) && (isRecordingFile(file) || file.size <= maxBytesOf(file))
+/** A document or image the API takes; recordings have their own check. The same files go into a creation draft. */
+export const isAcceptedAlvyFile = (file: File) => ACCEPTED_EXTENSIONS.includes(extensionOf(file)) && (isRecordingFile(file) || file.size <= maxBytesOf(file))
 
 /**
  * A file added to the composer, uploaded as soon as it's added; `file` once it can go with a question.
@@ -43,7 +43,7 @@ export const useAlvyFiles = () => {
   const nextKey = useRef(1)
 
   const add = useCallback(async(added: File[]) => {
-    const accepted = added.filter(isAccepted)
+    const accepted = added.filter(isAcceptedAlvyFile)
     if (activeOrganizationId === null) {
       setRejected(added.length - accepted.length)
       return

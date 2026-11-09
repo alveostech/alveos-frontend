@@ -3,17 +3,19 @@
 import { AudioLines, CircleAlert, FileText, LoaderCircle, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { isRecordingFile } from "@/app/_lib/recordings/recordings"
-import type { AlvyFile } from "./use-alvy-files"
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
 
+/** A file being uploaded or uploaded: Alvy's, or a creation draft's. */
+type FileChip = { key: number, name: string, status: "uploading" | "ready" | "failed" }
+
 type AlvyFileChipsProps = {
-  files: AlvyFile[]
+  files: FileChip[]
   onRemove: (key: number) => void
   className?: string
 }
 
-/** The files waiting to go with the next question to Alvy, each with its upload state and a remove button. Dark-only. */
+/** The files waiting to go with the next question to Alvy (or the next message of a creation draft), each with its upload state and a remove button. Dark-only. */
 export const AlvyFileChips = ({ files, onRemove, className = "" }: AlvyFileChipsProps) => {
   const t = useTranslations("alvyComposer")
 

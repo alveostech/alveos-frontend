@@ -27,7 +27,7 @@ export type AssistantConversationRef = { id: number, title: string, exchangeId: 
 export type AssistantStreamResult = { answer: AskAssistantAnswer } | { failure: "unavailable" | "failed" }
 
 /** One Server-Sent Event: its name and its JSON data. */
-const parseEvent = (block: string) => {
+export const parseEvent = (block: string) => {
   let event = "message"
   let data = ""
   for (const line of block.split("\n")) {
@@ -44,8 +44,8 @@ const parseEvent = (block: string) => {
   }
 }
 
-/** POSTs to one of the assistant's streaming routes, with the SDK client's base URL, cookies and language. */
-const postStream = (path: string, body: unknown, signal?: AbortSignal) =>
+/** POSTs to one of the API's streaming routes, with the SDK client's base URL, cookies and language. */
+export const postStream = (path: string, body: unknown, signal?: AbortSignal) =>
   fetch(`${client.instance.defaults.baseURL}${path}`, {
     method: "POST",
     credentials: "include",
