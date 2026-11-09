@@ -91,7 +91,7 @@ export const CreationDraftChat = ({
   ]
 
   const failureMessage = failure && failure !== "save" && failure !== "load" && (
-    <p role="alert" className="text-[13px] text-red-300">{t(`failure.${failure}`)}</p>
+    <p role="alert" className="text-[13px] text-red-700 dark:text-red-300">{t(`failure.${failure}`)}</p>
   )
 
   const composer = (

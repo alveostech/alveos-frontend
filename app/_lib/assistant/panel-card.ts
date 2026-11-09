@@ -10,4 +10,4 @@ export const ALVY_RAIL_ENTRY = `h-9! w-9! ${ALVY_RAIL_ICON}`
 
 /** A ghost `Button` of these panels: on hover like a sidebar entry, and golden while pressed. */
 export const ALVY_PANEL_BUTTON =
-  "rounded-xl! hover:border-white/12 hover:bg-[linear-gradient(180deg,#313136,#18181b)] hover:text-white! active:border-sidebar-accent/55 active:bg-[linear-gradient(180deg,#2a2a2e_0%,#141416_100%)] active:shadow-[0_0_0_3px_rgb(245_211_59/0.10),0_0_22px_rgb(245_211_59/0.18)]"
+  "rounded-xl! hover:border-sidebar-card-border hover:bg-sidebar-active hover:text-sidebar-user-name! dark:hover:border-white/12 dark:hover:bg-[linear-gradient(180deg,#313136,#18181b)] dark:hover:text-white! active:border-sidebar-accent/55 dark:active:bg-[linear-gradient(180deg,#2a2a2e_0%,#141416_100%)] active:shadow-[0_0_0_3px_rgb(245_211_59/0.10),0_0_22px_rgb(245_211_59/0.18)]"

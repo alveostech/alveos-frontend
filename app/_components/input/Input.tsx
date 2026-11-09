@@ -52,7 +52,7 @@ export const Input = ({
     >
       <div className={`relative ${disabled ? "opacity-70" : ""}`}>
         {prepend && (
-          <div className="absolute inset-y-0 left-3 flex items-center text-zinc-400 dark:text-zinc-600">
+          <div className="absolute inset-y-0 left-3 flex items-center text-zinc-500 dark:text-zinc-600">
             {prepend}
           </div>
         )}
@@ -61,7 +61,7 @@ export const Input = ({
           disabled={disabled}
           readOnly={readOnly}
           required={required}
-          className={`w-full rounded-lg border outline-none transition-colors duration-150 placeholder:text-zinc-400 disabled:cursor-not-allowed disabled:bg-black/5 dark:placeholder:text-zinc-600 dark:disabled:bg-white/5 ${
+          className={`w-full rounded-lg border outline-none transition-colors duration-150 placeholder:text-zinc-500 disabled:cursor-not-allowed disabled:bg-black/5 dark:placeholder:text-zinc-600 dark:disabled:bg-white/5 ${
             SIZE_CLASSES[size]
           } ${variant === "inline" ? "px-2" : "px-3"} ${prepend ? "pl-9" : ""} ${append ? "pr-9" : ""} ${fieldSurfaceClasses(
             variant,
@@ -70,7 +70,7 @@ export const Input = ({
           {...props}
         />
         {append && (
-          <div className="absolute inset-y-0 right-3 flex items-center text-zinc-400 dark:text-zinc-600">
+          <div className="absolute inset-y-0 right-3 flex items-center text-zinc-500 dark:text-zinc-600">
             {append}
           </div>
         )}

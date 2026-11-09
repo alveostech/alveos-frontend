@@ -76,7 +76,7 @@ const SortIcon = ({ active, descending }: { active: boolean, descending: boolean
       className={
         active && !descending
           ? "fill-current"
-          : "fill-zinc-400 dark:fill-zinc-600"
+          : "fill-zinc-500 dark:fill-zinc-600"
       }
     />
     <path
@@ -84,7 +84,7 @@ const SortIcon = ({ active, descending }: { active: boolean, descending: boolean
       className={
         active && descending
           ? "fill-current"
-          : "fill-zinc-400 dark:fill-zinc-600"
+          : "fill-zinc-500 dark:fill-zinc-600"
       }
     />
   </svg>

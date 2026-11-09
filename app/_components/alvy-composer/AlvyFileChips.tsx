@@ -36,7 +36,7 @@ export const AlvyFileChips = ({ files, onRemove, className = "" }: AlvyFileChips
           >
             {file.status === "uploading" && <LoaderCircle aria-hidden size={14} className="shrink-0 animate-spin text-fg-muted motion-reduce:animate-none" />}
             {file.status === "ready" && <ReadyIcon aria-hidden size={14} className="shrink-0 text-accent-fg" />}
-            {file.status === "failed" && <CircleAlert aria-hidden size={14} className="shrink-0 text-red-300" />}
+            {file.status === "failed" && <CircleAlert aria-hidden size={14} className="shrink-0 text-red-700 dark:text-red-300" />}
             <span className="truncate">{file.name}</span>
             {file.status !== "ready" && <span className="sr-only">{t(file.status === "uploading" ? "fileUploading" : "fileFailed")}</span>}
             <button

@@ -114,7 +114,7 @@ export const RichTextInput = ({ id, value, onChange, placeholder, rows = 5, requ
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="block w-full resize-y bg-transparent px-3 py-2 text-sm leading-relaxed outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
+        className="block w-full resize-y bg-transparent px-3 py-2 text-sm leading-relaxed outline-none placeholder:text-zinc-500 dark:placeholder:text-zinc-600"
       />
     </div>
   )

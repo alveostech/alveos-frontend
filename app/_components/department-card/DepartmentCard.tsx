@@ -21,8 +21,8 @@ type Tone = "warning" | "danger" | "success"
 
 const TONE_CLASSES: Record<Tone, string> = {
   danger: "text-red-600 dark:text-red-400",
-  warning: "text-amber-600 dark:text-amber-400",
-  success: "text-green-600 dark:text-green-400",
+  warning: "text-amber-700 dark:text-amber-400",
+  success: "text-green-700 dark:text-green-400",
 }
 
 type DepartmentCardProps = {
@@ -149,20 +149,20 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
             ? activeTypes.map((issueType) => (
               <IssueTypeBadge key={issueType.id} color={issueType.color}>{issueType.name}</IssueTypeBadge>
             ))
-            : <span className="text-zinc-400 dark:text-zinc-600">{t("noTypes")}</span>}
+            : <span className="text-zinc-500 dark:text-zinc-600">{t("noTypes")}</span>}
         </Row>
         {adminNames && (
           <Row label={t("admins")}>
             {adminNames.length > 0
               ? format.list(adminNames)
-              : <span className="text-zinc-400 dark:text-zinc-600">{t("noAdmins")}</span>}
+              : <span className="text-zinc-500 dark:text-zinc-600">{t("noAdmins")}</span>}
           </Row>
         )}
         {memberCount !== undefined && (
           <Row label={t("members")}>
             {memberCount > 0
               ? t("memberCount", { count: memberCount })
-              : <span className="text-zinc-400 dark:text-zinc-600">{t("noMembers")}</span>}
+              : <span className="text-zinc-500 dark:text-zinc-600">{t("noMembers")}</span>}
           </Row>
         )}
       </div>

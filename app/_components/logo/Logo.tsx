@@ -55,7 +55,7 @@ export const Logo = ({ collapsed = false, href, className = "" }: LogoProps) => 
     <>
       <LogoMark className="size-7" />
       <span className="text-base font-bold tracking-tight text-black dark:text-zinc-50">
-        alveos<span className="text-[#A17C00] dark:text-[#EFC71C]">.ai</span>
+        alveos<span className="text-[#866500] dark:text-[#EFC71C]">.ai</span>
       </span>
     </>
   )

@@ -443,7 +443,7 @@ export const Insights = () => {
             </button>
           </div>
           {/* The range the figures cover, on the filters' line, at its right end. */}
-          <p className="text-xs text-zinc-400 sm:ml-auto">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 sm:ml-auto">
             {date(ranges.current.from)} – {date(ranges.current.to)}
           </p>
         </div>
@@ -495,21 +495,21 @@ export const Insights = () => {
                               description: "openDescription",
                               value: current.received - current.resolved,
                               icon: Tickets,
-                              color: "text-indigo-500",
+                              color: "text-indigo-600 dark:text-indigo-500",
                             },
                             {
                               key: "missed",
                               description: "missedDescription",
                               value: missed,
                               icon: CircleAlert,
-                              color: "text-amber-600",
+                              color: "text-amber-700 dark:text-amber-600",
                             },
                             {
                               key: "assisted",
                               description: "assistedDescription",
                               value: current.assisted,
                               icon: Sparkles,
-                              color: "text-violet-500",
+                              color: "text-violet-600 dark:text-violet-500",
                             },
                           ].map(
                             ({
@@ -686,7 +686,7 @@ export const Insights = () => {
                                 {row.name}
                                 <ArrowUpRight
                                   size={14}
-                                  className="shrink-0 text-zinc-400"
+                                  className="shrink-0 text-zinc-500 dark:text-zinc-400"
                                 />
                               </button>
                             </th>

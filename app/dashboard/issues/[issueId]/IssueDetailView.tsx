@@ -142,7 +142,7 @@ export const IssueDetailView = ({ data, onManageAccess, onReload }: { data: Issu
 
           <SectionCard
             title={t("relatedKnowledge")}
-            icon={<BookOpen className="size-4 text-zinc-400" aria-hidden="true" />}
+            icon={<BookOpen className="size-4 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />}
             action={
               draftTargets.length > 1 ? (
                 <Menu
@@ -174,7 +174,7 @@ export const IssueDetailView = ({ data, onManageAccess, onReload }: { data: Issu
 
           {/* only when there are some: most issues have no twin */}
           {similarIssues.length > 0 && (
-            <SectionCard title={t("similarIssues")} icon={<Copy className="size-4 text-zinc-400" aria-hidden="true" />}>
+            <SectionCard title={t("similarIssues")} icon={<Copy className="size-4 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />}>
               <SimilarIssueList items={similarIssues} />
             </SectionCard>
           )}

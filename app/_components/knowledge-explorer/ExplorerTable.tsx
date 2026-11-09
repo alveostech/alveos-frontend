@@ -162,12 +162,12 @@ export const ExplorerTable = ({
           <span className="flex min-w-0 flex-col gap-1">
             <span className="flex min-w-0 items-center gap-2.5 font-medium text-black dark:text-zinc-50">
               <Icon
-                className={`size-4 shrink-0 ${row.kind === "folder" ? "text-blue-600 dark:text-blue-400" : "text-zinc-400"}`}
+                className={`size-4 shrink-0 ${row.kind === "folder" ? "text-blue-600 dark:text-blue-400" : "text-zinc-500 dark:text-zinc-400"}`}
                 aria-hidden="true"
               />
               <span className="truncate">{rowName(row)}</span>
               {row.kind === "item" && row.item.type === "WEBSITE" && (
-                <ArrowUpRight className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+                <ArrowUpRight className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
               )}
               {row.kind === "item" && row.item.isDraft && <Chip tone="warning">{t("draft.chip")}</Chip>}
               {row.kind === "item" && <IndexStatus item={row.item} />}

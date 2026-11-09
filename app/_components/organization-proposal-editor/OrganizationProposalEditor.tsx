@@ -23,8 +23,8 @@ type OrganizationProposalEditorProps = {
   showErrors: boolean
 }
 
-const SECTION_TITLE = "text-sm font-semibold text-zinc-50"
-const REMOVE_CLASSES = "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-zinc-400 hover:bg-fg/10 dark:hover:bg-white/10 hover:text-zinc-50"
+const SECTION_TITLE = "text-sm font-semibold text-fg"
+const REMOVE_CLASSES = "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-zinc-500 dark:text-zinc-400 hover:bg-fg/10 dark:hover:bg-white/10 hover:text-fg"
 
 const replaceAt = <T,>(items: T[], index: number, item: T) => items.map((current, i) => (i === index ? item : current))
 const removeAt = <T,>(items: T[], index: number) => items.filter((_, i) => i !== index)

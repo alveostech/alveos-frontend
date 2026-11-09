@@ -121,7 +121,7 @@ export const AssistantConversation = ({ exchanges, active, onConfirmAction, onDi
                   </>
                 )}
                 {exchange.status === "error" && (
-                  <p className="text-[14px] text-red-300">{exchange.reason === "unavailable" ? t("unavailable") : t("failed")}</p>
+                  <p className="text-[14px] text-red-700 dark:text-red-300">{exchange.reason === "unavailable" ? t("unavailable") : t("failed")}</p>
                 )}
                 {exchange.actions.length > 0 && (
                   <section aria-label={t("actionsLabel")} className="flex flex-col gap-2">

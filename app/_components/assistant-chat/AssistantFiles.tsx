@@ -7,10 +7,10 @@ import { assistantFileKind, type AssistantFileKind } from "@/app/_lib/assistant/
 
 /** Each kind of file's icon and colours, on its tile. */
 export const ASSISTANT_FILE_KIND_ICONS: Record<AssistantFileKind, { icon: LucideIcon, classes: string }> = {
-  audio: { icon: Mic, classes: "bg-blue-500/15 text-blue-300" },
-  video: { icon: Video, classes: "bg-violet-500/15 text-violet-300" },
-  email: { icon: Mail, classes: "bg-orange-500/15 text-orange-300" },
-  image: { icon: ImageIcon, classes: "bg-emerald-500/15 text-emerald-300" },
+  audio: { icon: Mic, classes: "bg-blue-500/15 text-blue-700 dark:text-blue-300" },
+  video: { icon: Video, classes: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
+  email: { icon: Mail, classes: "bg-orange-500/15 text-orange-700 dark:text-orange-300" },
+  image: { icon: ImageIcon, classes: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" },
   document: { icon: FileText, classes: "bg-accent/15 text-accent-fg" },
 }
 

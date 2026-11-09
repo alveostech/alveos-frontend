@@ -173,7 +173,7 @@ export const MultiSelectSearchable = ({
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={handleInputKeyDown}
-            className="h-6 min-w-24 flex-1 bg-transparent px-1 text-sm text-black outline-none placeholder:text-zinc-400 disabled:cursor-not-allowed dark:text-zinc-50 dark:placeholder:text-zinc-600"
+            className="h-6 min-w-24 flex-1 bg-transparent px-1 text-sm text-black outline-none placeholder:text-zinc-500 disabled:cursor-not-allowed dark:text-zinc-50 dark:placeholder:text-zinc-600"
           />
         </div>
 
@@ -196,7 +196,7 @@ export const MultiSelectSearchable = ({
                 >
                   <span>{option.label}</span>
                   {option.subtitle && (
-                    <span className="text-xs text-zinc-400 dark:text-zinc-600">{option.subtitle}</span>
+                    <span className="text-xs text-zinc-500 dark:text-zinc-600">{option.subtitle}</span>
                   )}
                 </button>
               </li>

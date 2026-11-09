@@ -43,7 +43,7 @@ export const StatusSection = ({ issuesHref, statuses, types, children }: StatusS
               <span className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
                 {format.number(count)}
               </span>
-              <ChevronRight aria-hidden className="size-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
+              <ChevronRight aria-hidden className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-500" />
             </Link>
           </li>
         ))}

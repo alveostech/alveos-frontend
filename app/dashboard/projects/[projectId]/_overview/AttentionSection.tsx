@@ -9,8 +9,8 @@ const DAY = 24 * 60 * 60 * 1000
 // Red for late work, then less urgent.
 const KIND_ICONS: Record<ProjectAttentionItem["kind"], { icon: LucideIcon, color: string }> = {
   overdue: { icon: CalendarX, color: "text-red-600 dark:text-red-400" },
-  mention: { icon: AtSign, color: "text-orange-600 dark:text-orange-400" },
-  assigned: { icon: UserPlus, color: "text-amber-600 dark:text-amber-300" },
+  mention: { icon: AtSign, color: "text-orange-700 dark:text-orange-400" },
+  assigned: { icon: UserPlus, color: "text-amber-700 dark:text-amber-300" },
   checklist: { icon: ListTodo, color: "text-zinc-500 dark:text-zinc-400" },
 }
 

@@ -220,12 +220,12 @@ export const Select = ({
                 setOpen(true)
               }}
               onKeyDown={handleSearchKeyDown}
-              className="h-full min-w-0 flex-1 bg-transparent text-black outline-none placeholder:text-zinc-400 disabled:cursor-not-allowed dark:text-zinc-50 dark:placeholder:text-zinc-600"
+              className="h-full min-w-0 flex-1 bg-transparent text-black outline-none placeholder:text-zinc-500 disabled:cursor-not-allowed dark:text-zinc-50 dark:placeholder:text-zinc-600"
             />
             <ChevronDown
               size={16}
               aria-hidden="true"
-              className={`shrink-0 text-zinc-400 transition-[rotate] dark:text-zinc-600 ${open ? "rotate-180" : ""}`}
+              className={`shrink-0 text-zinc-500 transition-[rotate] dark:text-zinc-600 ${open ? "rotate-180" : ""}`}
             />
           </div>
         ) : (
@@ -243,17 +243,17 @@ export const Select = ({
               variant === "inline" ? "disabled:cursor-default disabled:bg-transparent dark:disabled:bg-transparent" : ""
             }`}
           >
-            <span className={`truncate ${selected ? "text-black dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-600"}`}>
+            <span className={`truncate ${selected ? "text-black dark:text-zinc-50" : "text-zinc-500 dark:text-zinc-600"}`}>
               {prefix && <span className="mr-1.5 text-zinc-500 dark:text-zinc-400">{prefix}</span>}
               {selected?.label ?? placeholder ?? t("placeholder")}
               {selected?.subtitle && showSelectedSubtitle && (
-                <span className="ml-1.5 text-zinc-400 italic dark:text-zinc-600">{selected.subtitle}</span>
+                <span className="ml-1.5 text-zinc-500 italic dark:text-zinc-600">{selected.subtitle}</span>
               )}
             </span>
             <ChevronDown
               size={16}
               aria-hidden="true"
-              className={`shrink-0 text-zinc-400 transition-[rotate,opacity] dark:text-zinc-600 ${open ? "rotate-180" : ""} ${
+              className={`shrink-0 text-zinc-500 transition-[rotate,opacity] dark:text-zinc-600 ${open ? "rotate-180" : ""} ${
                 variant === "inline" ? `group-disabled/select:hidden ${open ? "" : "opacity-0 group-hover/select:opacity-100 group-focus-visible/select:opacity-100"}` : ""
               }`}
             />
@@ -284,7 +284,7 @@ export const Select = ({
                 >
                   <span>{option.label}</span>
                   {option.subtitle && (
-                    <span className="text-xs text-zinc-400 italic dark:text-zinc-600">{option.subtitle}</span>
+                    <span className="text-xs text-zinc-500 italic dark:text-zinc-600">{option.subtitle}</span>
                   )}
                 </button>
               </li>

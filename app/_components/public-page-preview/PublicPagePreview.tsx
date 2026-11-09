@@ -43,7 +43,7 @@ export const PublicPagePreview = ({
 
       <div className="flex flex-col gap-4 p-6">
         <div className="flex items-center gap-2 text-xs font-semibold text-black dark:text-zinc-50">
-          <span className="grid size-5 place-items-center rounded border border-dashed border-zinc-400 text-zinc-400">
+          <span className="grid size-5 place-items-center rounded border border-dashed border-zinc-400 text-zinc-500 dark:text-zinc-400">
             <ImageUp className="size-3" />
           </span>
           {organizationName}
@@ -52,7 +52,7 @@ export const PublicPagePreview = ({
 
         <div className="flex flex-col gap-1.5">
           <p className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50">
-            {heading || <span className="text-zinc-400">{t("headingPlaceholder")}</span>}
+            {heading || <span className="text-zinc-500 dark:text-zinc-400">{t("headingPlaceholder")}</span>}
           </p>
           {intro && <p className="text-xs leading-relaxed whitespace-pre-line text-zinc-600 dark:text-zinc-400">{intro}</p>}
         </div>

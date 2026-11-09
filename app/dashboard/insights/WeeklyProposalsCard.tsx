@@ -19,9 +19,9 @@ export const WeeklyProposalsCard = ({ className, assisted }: WeeklyProposalsCard
   const { accepted, edited, rejected, sources } = WEEKLY_PROPOSALS
 
   const segments = [
-    { key: "accepted", value: accepted, strokeClass: "stroke-accent dark:stroke-[#f6e04a]", dot: "bg-accent dark:bg-[#f6e04a]", label: t("accepted", { count: accepted }) },
-    { key: "edited", value: edited, strokeClass: "stroke-[#c9cdf6]", dot: "bg-[#c9cdf6]", label: t("edited", { count: edited }) },
-    { key: "rejected", value: rejected, strokeClass: "stroke-surface-3", dot: "bg-surface-3", label: t("rejected", { count: rejected }) },
+    { key: "accepted", value: accepted, strokeClass: "stroke-[#a88a00] dark:stroke-[#f6e04a]", dot: "bg-[#a88a00] dark:bg-[#f6e04a]", label: t("accepted", { count: accepted }) },
+    { key: "edited", value: edited, strokeClass: "stroke-[#7c86e0] dark:stroke-[#c9cdf6]", dot: "bg-[#7c86e0] dark:bg-[#c9cdf6]", label: t("edited", { count: edited }) },
+    { key: "rejected", value: rejected, strokeClass: "stroke-[#8a8a93] dark:stroke-surface-3", dot: "bg-[#8a8a93] dark:bg-surface-3", label: t("rejected", { count: rejected }) },
   ]
 
   return (

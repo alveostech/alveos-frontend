@@ -49,7 +49,7 @@ export const OrganizationSwitcher = ({
   if (organizations.length === 1) {
     return (
       <div className="flex h-9 items-center gap-2 px-3 text-sm">
-        <Building2 className="size-4 shrink-0 text-zinc-400" />
+        <Building2 className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
         <span className="truncate font-medium text-black dark:text-zinc-50">
           {active.name}
         </span>

@@ -142,7 +142,7 @@ const OrganizationRolesPage = () => {
             ))}
           </span>
         )
-        : <span className="text-zinc-400 dark:text-zinc-600">{t("departmentAdmins.noAdmins")}</span>,
+        : <span className="text-zinc-500 dark:text-zinc-600">{t("departmentAdmins.noAdmins")}</span>,
     },
     {
       key: "members",

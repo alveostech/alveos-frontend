@@ -77,7 +77,7 @@ const OrganizationLayout = ({
         >
           <Globe size={16} aria-hidden="true" />
           {t("contextLink.label")}
-          <ArrowUpRight size={14} className="text-zinc-400" aria-hidden="true" />
+          <ArrowUpRight size={14} className="text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
         </Link>
       )}
       headerBottom={

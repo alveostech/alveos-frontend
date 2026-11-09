@@ -20,7 +20,7 @@ export const EmptyState = ({ icon: Icon, title, description, children, fill = fa
   >
     <div className="flex flex-col items-center gap-3">
       <span className="flex size-12 items-center justify-center rounded-xl border border-black/8 bg-black/[.02] dark:border-white/10 dark:bg-white/[.06]">
-        <Icon aria-hidden className="size-5 text-emerald-600 dark:text-emerald-400" />
+        <Icon aria-hidden className="size-5 text-emerald-700 dark:text-emerald-400" />
       </span>
       <h2 className="text-base font-semibold text-black dark:text-zinc-50">{title}</h2>
       <p className="max-w-lg text-sm text-balance text-zinc-500 dark:text-zinc-400">{description}</p>

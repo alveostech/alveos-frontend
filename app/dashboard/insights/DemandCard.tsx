@@ -171,7 +171,7 @@ export const DemandCard = ({
                 <span className="text-right tabular-nums">
                   {number(part.tickets.length)}
                 </span>
-                <span className="text-right text-xs text-zinc-400 tabular-nums">
+                <span className="text-right text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {percent((part.tickets.length / row.tickets.length) * 100)}
                 </span>
               </li>
@@ -250,12 +250,12 @@ export const DemandCard = ({
                     <ChevronDown
                       size={14}
                       aria-hidden
-                      className={`shrink-0 text-zinc-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                      className={`shrink-0 text-zinc-500 dark:text-zinc-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
                     />
                     <span className="ml-auto font-medium tabular-nums">
                       {number(row.tickets.length)}
                     </span>
-                    <span className="w-12 text-right text-xs text-zinc-400 tabular-nums">
+                    <span className="w-12 text-right text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
                       {percent((row.tickets.length / total) * 100)}
                     </span>
                   </span>

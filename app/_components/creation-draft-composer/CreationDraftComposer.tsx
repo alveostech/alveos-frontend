@@ -93,7 +93,7 @@ export const CreationDraftComposer = ({
         />
 
         {notices.map((notice) => (
-          <p key={notice.text} role={notice.alert ? "alert" : undefined} className={`mt-1 text-[12.5px] ${notice.alert ? "text-red-300" : "text-fg-muted"}`}>
+          <p key={notice.text} role={notice.alert ? "alert" : undefined} className={`mt-1 text-[12.5px] ${notice.alert ? "text-red-700 dark:text-red-300" : "text-fg-muted"}`}>
             {notice.text}
           </p>
         ))}

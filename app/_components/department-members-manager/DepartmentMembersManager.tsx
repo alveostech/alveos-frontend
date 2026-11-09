@@ -270,7 +270,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
         const count = member.openIssueCount
         return count > 0
           ? <span className="tabular-nums">{format.number(count)}</span>
-          : <span className="text-zinc-400 dark:text-zinc-600">—</span>
+          : <span className="text-zinc-500 dark:text-zinc-600">—</span>
       },
     },
     {

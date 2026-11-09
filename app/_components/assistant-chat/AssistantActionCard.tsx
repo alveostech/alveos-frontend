@@ -34,7 +34,7 @@ const ArticleDiff = ({ before, after }: { before: string, after: string }) => (
     {lineDiff(before, after).map((line, index) => (
       <div
         key={index}
-        className={line.kind === "added" ? "bg-emerald-500/10 text-emerald-300" : line.kind === "removed" ? "bg-red-500/10 text-red-300 line-through" : "text-fg-muted"}
+        className={line.kind === "added" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : line.kind === "removed" ? "bg-red-500/10 text-red-700 dark:text-red-300 line-through" : "text-fg-muted"}
       >
         <span aria-hidden className="mr-2 select-none">{line.kind === "added" ? "+" : line.kind === "removed" ? "-" : " "}</span>
         {line.text || " "}
@@ -188,11 +188,11 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
           <Button variant="ghost" size="sm" icon={X} loading={busy === "dismiss"} disabled={busy !== null} onClick={() => void settle("dismiss")}>
             {t("dismiss")}
           </Button>
-          {requestFailed && <p role="alert" className="text-[12.5px] text-red-300">{t("requestFailed")}</p>}
+          {requestFailed && <p role="alert" className="text-[12.5px] text-red-700 dark:text-red-300">{t("requestFailed")}</p>}
         </div>
       )}
       {action.status === "DONE" && (
-        <p role="status" className="flex items-center gap-2 text-[12.5px] text-emerald-300">
+        <p role="status" className="flex items-center gap-2 text-[12.5px] text-emerald-700 dark:text-emerald-300">
           <Check aria-hidden className="size-4" />
           {t("done")}
           {link && (
@@ -203,7 +203,7 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
         </p>
       )}
       {action.status === "FAILED" && (
-        <p role="alert" className="flex items-start gap-2 text-[12.5px] text-red-300">
+        <p role="alert" className="flex items-start gap-2 text-[12.5px] text-red-700 dark:text-red-300">
           <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
           <span>
             {t("failed")}

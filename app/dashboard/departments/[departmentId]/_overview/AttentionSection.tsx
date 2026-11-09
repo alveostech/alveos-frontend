@@ -9,8 +9,8 @@ import { shortName } from "./short-name"
 const KIND_ICONS: Record<DepartmentAttentionItem["kind"], { icon: LucideIcon, color: string }> = {
   slaBreached: { icon: TriangleAlert, color: "text-red-600 dark:text-red-400" },
   overdue: { icon: CalendarClock, color: "text-red-600 dark:text-red-400" },
-  triage: { icon: Inbox, color: "text-orange-600 dark:text-orange-400" },
-  drafts: { icon: Mail, color: "text-amber-600 dark:text-amber-300" },
+  triage: { icon: Inbox, color: "text-orange-700 dark:text-orange-400" },
+  drafts: { icon: Mail, color: "text-amber-700 dark:text-amber-300" },
 }
 
 type AttentionSectionProps = {

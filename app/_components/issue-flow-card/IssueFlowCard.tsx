@@ -45,9 +45,9 @@ const ROW_COLORS = [
   { dot: "bg-orange-600", stroke: "stroke-orange-600" },
   { dot: "bg-emerald-600", stroke: "stroke-emerald-600" },
   { dot: "bg-violet-500", stroke: "stroke-violet-500" },
-  { dot: "bg-amber-600", stroke: "stroke-amber-600" },
+  { dot: "bg-amber-700 dark:bg-amber-600", stroke: "stroke-amber-700 dark:stroke-amber-600" },
 ]
-const OTHER_COLOR = { dot: "bg-zinc-400 dark:bg-zinc-500", stroke: "stroke-zinc-400 dark:stroke-zinc-500" }
+const OTHER_COLOR = { dot: "bg-zinc-500 dark:bg-zinc-500", stroke: "stroke-zinc-500 dark:stroke-zinc-500" }
 export const rowColor = (index: number) => ROW_COLORS[index] ?? OTHER_COLOR
 // name · open or closed · people · to close
 const GRID = "grid grid-cols-[minmax(0,1fr)_5rem_3.5rem_4rem] items-center gap-x-3"

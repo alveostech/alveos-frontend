@@ -57,7 +57,7 @@ export const RelatedKnowledge = ({ results, loading, error }: RelatedKnowledgePr
         return (
           <a href={item.url} target="_blank" rel="noopener noreferrer" className={`flex min-w-0 items-center gap-1 ${TITLE_CLASSES}`}>
             <span className="truncate">{item.title}</span>
-            <ArrowUpRight className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+            <ArrowUpRight className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
           </a>
         )
     }
@@ -71,7 +71,7 @@ export const RelatedKnowledge = ({ results, loading, error }: RelatedKnowledgePr
           const snippet = snippets[0]
           return (
             <li key={item.id} className="flex min-w-0 gap-2.5">
-              <Icon className="mt-0.5 size-4 shrink-0 text-zinc-400" aria-hidden="true" />
+              <Icon className="mt-0.5 size-4 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
               <div className="flex min-w-0 flex-col gap-0.5">
                 {title(item)}
                 {snippet && (

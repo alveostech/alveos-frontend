@@ -96,7 +96,7 @@ export const IssueTable = ({
 
   const dueCell = (issue: BoardIssue) => {
     if (issue.due === null) {
-      return <span className="text-zinc-400 dark:text-zinc-500">—</span>
+      return <span className="text-zinc-500 dark:text-zinc-500">—</span>
     }
     const dueDate = fromDateKey(issue.due)
     if (issue.due < today && issue.status.kind !== "DONE") {
@@ -109,7 +109,7 @@ export const IssueTable = ({
     return format.dateTime(dueDate, { day: "numeric", month: "short" })
   }
 
-  const none = <span className="text-zinc-400 dark:text-zinc-500">—</span>
+  const none = <span className="text-zinc-500 dark:text-zinc-500">—</span>
 
   const columns: IssueTableColumn[] = [
     "title",
@@ -163,7 +163,7 @@ export const IssueTable = ({
             {issue.assignee.name}
           </span>
         ) : (
-          <span className="text-zinc-400 dark:text-zinc-500">{t("unassigned")}</span>
+          <span className="text-zinc-500 dark:text-zinc-500">{t("unassigned")}</span>
         )
       case "due":
         return dueCell(issue)

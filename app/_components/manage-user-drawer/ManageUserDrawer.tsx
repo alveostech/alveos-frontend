@@ -219,14 +219,14 @@ export const ManageUserDrawer = ({
         <div className="flex flex-col gap-8">
           <ul className="flex flex-col gap-2 text-sm">
             <li className="flex items-center gap-2.5">
-              <Mail size={16} aria-hidden="true" className="shrink-0 text-zinc-400 dark:text-zinc-500" />
+              <Mail size={16} aria-hidden="true" className="shrink-0 text-zinc-500 dark:text-zinc-500" />
               <span className="sr-only">{t("contact.email")}</span>
               <a href={`mailto:${user.email}`} className="truncate text-black hover:underline dark:text-zinc-50">
                 {user.email}
               </a>
             </li>
             <li className="flex items-center gap-2.5">
-              <Phone size={16} aria-hidden="true" className="shrink-0 text-zinc-400 dark:text-zinc-500" />
+              <Phone size={16} aria-hidden="true" className="shrink-0 text-zinc-500 dark:text-zinc-500" />
               <span className="sr-only">{t("contact.phone")}</span>
               {/* the API doesn't return a mobile number yet */}
               <span className="text-zinc-500 dark:text-zinc-400">{t("contact.phoneMissing")}</span>

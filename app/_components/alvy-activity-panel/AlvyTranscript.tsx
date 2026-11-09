@@ -15,7 +15,7 @@ import { useMediaPlayback } from "./use-media-playback"
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
-const ICON_BUTTON = `shrink-0 text-fg-muted! hover:text-white! ${FOCUS_RING}`
+const ICON_BUTTON = `shrink-0 text-fg-muted! hover:text-fg! dark:hover:text-white! ${FOCUS_RING}`
 
 const COPIED_MS = 1500
 
@@ -80,7 +80,7 @@ const TranscriptLine = ({ line, current, follow = false, onSeek, onShowTicket }:
       </button>
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="text-[12.5px] leading-5">
-          <span className={`font-semibold ${organization ? "text-blue-300" : "text-fg"}`}>{name}</span>
+          <span className={`font-semibold ${organization ? "text-blue-700 dark:text-blue-300" : "text-fg"}`}>{name}</span>
           {organization && <span className="text-fg-subtle"> · {organization}</span>}
         </span>
         <p className={`text-[13.5px] leading-relaxed ${current ? "text-fg" : "text-fg-muted"}`}>
@@ -227,7 +227,7 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
                 {t("recordingProcessing")}
               </span>
             )}
-            {status === "failed" && <span className="text-red-300">{t("recordingFailed")}</span>}
+            {status === "failed" && <span className="text-red-700 dark:text-red-300">{t("recordingFailed")}</span>}
             {fromHere.length > 0 && (
               <span className="inline-flex items-center gap-1 rounded-md border border-accent-line/30 bg-accent/10 px-1.5 font-mono text-[11px] leading-[18px] text-accent-fg">
                 <CircleDot aria-hidden size={11} />
@@ -302,9 +302,9 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
               />
             )}
             {(file.url || transcript) && <div className="px-1"><Player playback={playback} marks={marks} /></div>}
-            {failed && <p role="alert" className="px-1 text-[12.5px] text-red-300">{t("playbackFailed")}</p>}
+            {failed && <p role="alert" className="px-1 text-[12.5px] text-red-700 dark:text-red-300">{t("playbackFailed")}</p>}
             {transcript?.placeholder && (
-              <p className="rounded-lg border border-amber-400/25 bg-amber-400/10 px-2.5 py-1.5 text-[12.5px] text-amber-200">{t("placeholderTranscript")}</p>
+              <p className="rounded-lg border border-amber-400/25 bg-amber-400/10 px-2.5 py-1.5 text-[12.5px] text-amber-800 dark:text-amber-200">{t("placeholderTranscript")}</p>
             )}
 
             {lines.length > 0
@@ -317,7 +317,7 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
                 </ol>
               )
               : (
-                <p className={`px-1 py-2 text-[13px] ${status === "failed" ? "text-red-300" : "text-fg-muted"}`}>
+                <p className={`px-1 py-2 text-[13px] ${status === "failed" ? "text-red-700 dark:text-red-300" : "text-fg-muted"}`}>
                   {t(status === "processing" ? "transcriptProcessing" : status === "failed" ? "transcriptFailed" : "transcriptUnavailable")}
                 </p>
               )}

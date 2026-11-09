@@ -170,7 +170,7 @@ export const VolumeChart = ({
           <DivergingBarChart
             up={series.map((row) => row.resolved)}
             down={series.map((row) => row.received)}
-            upClass="stroke-accent dark:stroke-[#f6e04a]"
+            upClass="stroke-[#a88a00] dark:stroke-[#f6e04a]"
             downClass="stroke-[#8a8a93]"
             labels={ticks}
             ariaLabel={t("volume")}
@@ -196,7 +196,7 @@ export const VolumeChart = ({
           role="img"
           aria-label={t("volume")}
           tabIndex={0}
-          className="w-full rounded text-zinc-400 outline-offset-4 focus-visible:outline-2 focus-visible:outline-indigo-500"
+          className="w-full rounded text-zinc-500 dark:text-zinc-400 outline-offset-4 focus-visible:outline-2 focus-visible:outline-indigo-500"
           onMouseMove={pick}
           onMouseLeave={() => setActive(null)}
           onBlur={() => setActive(null)}

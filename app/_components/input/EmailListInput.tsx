@@ -125,7 +125,7 @@ export const EmailListInput = ({
           onKeyDown={handleKeyDown}
           onPaste={handlePaste}
           onBlur={() => add(draft)}
-          className="h-6 min-w-40 flex-1 bg-transparent px-1 text-sm text-black outline-none placeholder:text-zinc-400 disabled:cursor-not-allowed dark:text-zinc-50 dark:placeholder:text-zinc-600"
+          className="h-6 min-w-40 flex-1 bg-transparent px-1 text-sm text-black outline-none placeholder:text-zinc-500 disabled:cursor-not-allowed dark:text-zinc-50 dark:placeholder:text-zinc-600"
         />
       </div>
     </FieldChrome>

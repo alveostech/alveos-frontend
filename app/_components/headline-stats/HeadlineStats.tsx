@@ -6,8 +6,8 @@ export type HeadlineStatTone = "default" | "success" | "warning" | "danger"
 
 const TONE_CLASSES: Record<HeadlineStatTone, string> = {
   default: "text-black dark:text-zinc-50",
-  success: "text-green-600 dark:text-green-400",
-  warning: "text-amber-600 dark:text-amber-400",
+  success: "text-green-700 dark:text-green-400",
+  warning: "text-amber-700 dark:text-amber-400",
   danger: "text-red-600 dark:text-red-400",
 }
 
@@ -43,7 +43,7 @@ export const HeadlineStats = ({ items }: { items: HeadlineStat[] }) => (
             item.label
           )}
         </dt>
-        {item.href && <ArrowRight aria-hidden className="absolute top-3 right-4 size-3.5 text-zinc-400 dark:text-zinc-500" />}
+        {item.href && <ArrowRight aria-hidden className="absolute top-3 right-4 size-3.5 text-zinc-500 dark:text-zinc-500" />}
         <dd className={`text-2xl font-semibold tabular-nums ${TONE_CLASSES[item.tone ?? "default"]}`}>{item.value}</dd>
         {item.footnote && <dd className="truncate text-xs text-zinc-500 dark:text-zinc-400">{item.footnote}</dd>}
       </div>

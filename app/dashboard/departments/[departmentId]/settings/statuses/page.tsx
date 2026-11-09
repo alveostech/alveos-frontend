@@ -114,7 +114,7 @@ const DepartmentStatusesPage = () => {
               setDraggingId(null)
               void notify(saveMove(row.status.id))
             }}
-            className="flex cursor-grab text-zinc-400 active:cursor-grabbing dark:text-zinc-600"
+            className="flex cursor-grab text-zinc-500 active:cursor-grabbing dark:text-zinc-600"
           >
             <GripVertical size={16} aria-hidden="true" />
           </span>

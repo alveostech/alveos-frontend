@@ -27,7 +27,7 @@ export const MarkdownPreview = ({
       {children.trim() ? (
         <Markdown remarkPlugins={[remarkGfm]}>{children}</Markdown>
       ) : (
-        <p className="text-zinc-400 dark:text-zinc-600">
+        <p className="text-zinc-500 dark:text-zinc-600">
           {emptyMessage ?? t("empty")}
         </p>
       )}

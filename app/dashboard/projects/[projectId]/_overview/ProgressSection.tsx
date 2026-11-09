@@ -63,7 +63,7 @@ export const ProgressSection = ({ issuesHref, statuses, leadDepartmentId, issues
                 <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${STATUS_KIND_COLOR_CLASSES[status.kind]}`} />
                 <span className="min-w-0 flex-1 truncate text-black dark:text-zinc-50">{status.name}</span>
                 <span className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">{format.number(count(status))}</span>
-                <ChevronRight aria-hidden className="size-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
+                <ChevronRight aria-hidden className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-500" />
               </Link>
             </li>
           ))}

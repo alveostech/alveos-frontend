@@ -45,7 +45,7 @@ export const PinButton = ({ pinned, onToggle, name, revealOnHover = true, boxed 
       className={`flex size-6 shrink-0 cursor-pointer items-center justify-center rounded transition-opacity hover:bg-black/5 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-black dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50 ${
         pinned
           ? "text-black dark:text-zinc-50"
-          : `text-zinc-400 hover:text-black dark:text-zinc-500 dark:hover:text-zinc-50 ${
+          : `text-zinc-500 hover:text-black dark:text-zinc-500 dark:hover:text-zinc-50 ${
               revealOnHover ? "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" : ""
             }`
       }`}

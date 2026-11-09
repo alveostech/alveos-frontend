@@ -24,10 +24,10 @@ const FOCUS_RING = "rounded outline-none focus-visible:ring-2 focus-visible:ring
 const TAG = "rounded-full border border-line dark:border-[#2a2a30] px-2 py-0.5 text-[11.5px] text-fg-muted"
 
 const STATUS_CLASSES: Record<AssistantTicket["status"], string> = {
-  done: "bg-emerald-500/15 text-emerald-300",
+  done: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
   toConfirm: "bg-accent/15 text-accent-fg",
   dismissed: "bg-fg/5 dark:bg-white/5 text-fg-muted",
-  failed: "bg-red-500/15 text-red-300",
+  failed: "bg-red-500/15 text-red-700 dark:text-red-300",
 }
 
 const PRIORITIES = ["URGENT", "HIGH", "MEDIUM", "LOW"] as const
@@ -134,7 +134,7 @@ const TicketCard = ({ ticket, focused, onConfirm, onDismiss, onOpenIssue }: Tick
         {isPriority(ticket.priority) && <span className={TAG}>{tPriority(ticket.priority)}</span>}
         {ticket.evidence && <span className={TAG} title={ticket.evidence.quote ?? undefined}>{t("source", { source: evidenceLabel(ticket.evidence) })}</span>}
       </div>
-      {ticket.status === "failed" && ticket.error && <p className="text-[12.5px] text-red-300">{ticket.error}</p>}
+      {ticket.status === "failed" && ticket.error && <p className="text-[12.5px] text-red-700 dark:text-red-300">{ticket.error}</p>}
       {ticket.status === "toConfirm" && (
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="accent" size="sm" icon={Check} loading={busy === "confirm"} disabled={busy !== null} onClick={() => void settle("confirm")}>
@@ -143,7 +143,7 @@ const TicketCard = ({ ticket, focused, onConfirm, onDismiss, onOpenIssue }: Tick
           <Button variant="ghost" size="sm" icon={X} loading={busy === "dismiss"} disabled={busy !== null} onClick={() => void settle("dismiss")}>
             {t("dismiss")}
           </Button>
-          {requestFailed && <p role="alert" className="text-[12.5px] text-red-300">{t("requestFailed")}</p>}
+          {requestFailed && <p role="alert" className="text-[12.5px] text-red-700 dark:text-red-300">{t("requestFailed")}</p>}
         </div>
       )}
     </li>
@@ -295,7 +295,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
                     className={`group relative block rounded-xl ${FOCUS_RING}`}
                   >
                     <AssistantFileCard file={file} className="pr-10 transition-colors duration-150 group-hover:border-line-strong dark:group-hover:border-[#3f3f46]" />
-                    <ArrowUpRight aria-hidden className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-fg-subtle transition-colors duration-150 group-hover:text-white" />
+                    <ArrowUpRight aria-hidden className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-fg-subtle transition-colors duration-150 group-hover:text-fg dark:group-hover:text-white" />
                   </a>
                 )
                 : <AssistantFileCard file={file} />}

@@ -121,7 +121,7 @@ export const CommandPalette = ({ open, onClose, search, placeholder }: CommandPa
                   {item.shortcut}
                 </kbd>
               )}
-              <span className="w-16 shrink-0 text-right text-xs text-zinc-400">{item.kind}</span>
+              <span className="w-16 shrink-0 text-right text-xs text-zinc-500 dark:text-zinc-400">{item.kind}</span>
             </li>
           ))}
         </ul>

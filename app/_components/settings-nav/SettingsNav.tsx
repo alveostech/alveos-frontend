@@ -35,7 +35,7 @@ export const SettingsNav = ({ label, items, note }: SettingsNavProps) => {
             <span
               key={item.href}
               aria-disabled="true"
-              className="flex h-8 cursor-not-allowed items-center rounded-md px-2.5 text-sm text-zinc-400 dark:text-zinc-600"
+              className="flex h-8 cursor-not-allowed items-center rounded-md px-2.5 text-sm text-zinc-500 dark:text-zinc-600"
             >
               {item.label}
             </span>

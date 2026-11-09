@@ -39,7 +39,7 @@ export const Breadcrumb = ({ items, leadAsTitle = false }: BreadcrumbProps) => {
                   <Link href={item.href} className={`truncate hover:text-black dark:hover:text-zinc-50 ${leadClasses}`}>
                     {item.label}
                   </Link>
-                  <ChevronRight className="size-3 shrink-0 text-zinc-400 dark:text-zinc-600" />
+                  <ChevronRight className="size-3 shrink-0 text-zinc-500 dark:text-zinc-600" />
                 </>
               )}
             </li>

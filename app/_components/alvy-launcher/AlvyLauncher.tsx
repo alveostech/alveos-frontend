@@ -13,7 +13,7 @@ import { useAlvyPage } from "./use-alvy-page"
 
 // A pill on `Button`, which brings its own classes: the sidebar card's colours, the orb at the left end.
 const PILL_CLASSES =
-  "h-10! border-line! dark:border-[#26262c]! bg-surface-sunken! dark:bg-[#0c0c0e]! pr-4! pl-1.5! text-[13.5px]! text-fg-soft! dark:text-[#e4e4e7]! shadow-[0_10px_30px_-8px_rgba(0,0,0,.8)] hover:border-line-strong! dark:hover:border-[#33333a]! hover:bg-surface-sunken! dark:hover:bg-[#141417]! hover:text-white! active:scale-[0.97] transition-[background-color,border-color,color,scale]! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-line"
+  "h-10! border-line! dark:border-[#26262c]! bg-surface-sunken! dark:bg-[#0c0c0e]! pr-4! pl-1.5! text-[13.5px]! text-fg-soft! dark:text-[#e4e4e7]! shadow-[0_10px_30px_-8px_rgba(0,0,0,.8)] hover:border-line-strong! dark:hover:border-[#33333a]! hover:bg-surface-sunken! dark:hover:bg-[#141417]! hover:text-fg! dark:hover:text-white! active:scale-[0.97] transition-[background-color,border-color,color,scale]! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-line"
 
 // On the pill's top right corner, sticking out: shown on hover or keyboard focus, always where there's no hover (touch).
 const HIDE_CLASSES =

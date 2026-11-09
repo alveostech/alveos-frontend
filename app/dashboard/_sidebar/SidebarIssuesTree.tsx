@@ -44,9 +44,10 @@ const ICON_CLASSES = "size-4 shrink-0"
 
 // Statuses are each department's own: only their kind says what they look like.
 const STATUS_ICONS: Record<IssueStatusKind, { icon: LucideIcon, className: string }> = {
-  OPEN: { icon: Contrast, className: "text-blue-400" },
-  WAITING: { icon: Ban, className: "text-orange-400" },
-  DONE: { icon: CircleCheck, className: "fill-emerald-500 text-black" },
+  // A shade darker in light, where the dark theme's colours fade into the sidebar.
+  OPEN: { icon: Contrast, className: "text-blue-600 dark:text-blue-400" },
+  WAITING: { icon: Ban, className: "text-orange-600 dark:text-orange-400" },
+  DONE: { icon: CircleCheck, className: "fill-emerald-600 text-white dark:fill-emerald-500 dark:text-black" },
 }
 
 const pinIcon = ({ kind, status }: SidebarPin) => {

@@ -62,8 +62,8 @@ export const ProjectFromFiles = ({ departmentId, onDraft, onProposal }: ProjectF
   ]
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-black">
-      {draft.failure === "load" && <p role="alert" className="px-6 pt-4 text-sm text-red-400">{t("fromFiles.loadFailed")}</p>}
+    <div className="flex h-full min-h-0 flex-col bg-surface-sunken dark:bg-black">
+      {draft.failure === "load" && <p role="alert" className="px-6 pt-4 text-sm text-red-700 dark:text-red-400">{t("fromFiles.loadFailed")}</p>}
       <CreationDraftChat
         className="min-h-0 flex-1"
         heading={t("fromFiles.heading")}
@@ -81,7 +81,7 @@ export const ProjectFromFiles = ({ departmentId, onDraft, onProposal }: ProjectF
         onRemoveFile={(file) => void draft.removeFile(file)}
       />
       {draft.messages.length > 0 && (
-        <p role="status" className="shrink-0 px-6 pb-3 text-xs text-zinc-400">
+        <p role="status" className="shrink-0 px-6 pb-3 text-xs text-zinc-500 dark:text-zinc-400">
           {proposal?.name ? t("fromFiles.found", { name: proposal.name, count: proposal.members.length }) : t("fromFiles.nothingYet")}
         </p>
       )}

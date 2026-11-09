@@ -23,7 +23,7 @@ export const OrganizationKnowledgeLink = () => {
         <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">{t("hint")}</span>
       </span>
       <ArrowRight
-        className="size-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5"
+        className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400 transition-transform group-hover:translate-x-0.5"
         aria-hidden="true"
       />
     </Link>

@@ -60,7 +60,7 @@ const ActivityRow = ({ activity, group, active, onSelect }: ActivityRowProps) =>
               {t("files", { count: fileCount })}
             </span>
           )}
-          {ticketCount > 0 && <span className="shrink-0 text-emerald-400">{t("tickets", { count: ticketCount })}</span>}
+          {ticketCount > 0 && <span className="shrink-0 text-emerald-700 dark:text-emerald-400">{t("tickets", { count: ticketCount })}</span>}
           {toConfirmCount > 0 && <span className="truncate text-accent-fg">{t("toConfirm", { count: toConfirmCount })}</span>}
         </span>
       ) : (

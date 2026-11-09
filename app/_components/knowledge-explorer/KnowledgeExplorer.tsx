@@ -568,7 +568,7 @@ export const KnowledgeExplorer = ({
             {organizationSpace && (
               <p
                 aria-hidden="true"
-                className="px-2 pt-4 pb-1 text-[11px] font-medium tracking-wider text-zinc-400 uppercase"
+                className="px-2 pt-4 pb-1 text-[11px] font-medium tracking-wider text-zinc-500 dark:text-zinc-400 uppercase"
               >
                 {t("departmentsHeading")}
               </p>
@@ -588,7 +588,7 @@ export const KnowledgeExplorer = ({
             {(organizationSpace || departmentSpaces.length > 0) && (
               <p
                 aria-hidden="true"
-                className="px-2 pt-4 pb-1 text-[11px] font-medium tracking-wider text-zinc-400 uppercase"
+                className="px-2 pt-4 pb-1 text-[11px] font-medium tracking-wider text-zinc-500 dark:text-zinc-400 uppercase"
               >
                 {t("projectsHeading")}
               </p>

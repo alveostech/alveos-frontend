@@ -217,7 +217,7 @@ export const TreeView = ({
                 setFocusedId(node.id)
                 setNodeExpanded(node.id, !isExpanded)
               }}
-              className="grid size-5 shrink-0 place-items-center rounded text-zinc-400 hover:bg-black/5 hover:text-black dark:hover:bg-white/10 dark:hover:text-zinc-50"
+              className="grid size-5 shrink-0 place-items-center rounded text-zinc-500 dark:text-zinc-400 hover:bg-black/5 hover:text-black dark:hover:bg-white/10 dark:hover:text-zinc-50"
             >
               <ChevronRight
                 className={`size-3.5 transition-transform ${isExpanded ? "rotate-90" : ""}`}

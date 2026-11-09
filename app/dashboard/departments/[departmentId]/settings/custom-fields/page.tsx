@@ -133,7 +133,7 @@ const DepartmentCustomFieldsPage = () => {
                   void saveOptionPosition(field.id, option.id)
                   setDraggingOption(null)
                 }}
-                className="flex cursor-grab text-zinc-400 active:cursor-grabbing dark:text-zinc-600"
+                className="flex cursor-grab text-zinc-500 active:cursor-grabbing dark:text-zinc-600"
               >
                 <GripVertical size={14} aria-hidden="true" />
               </span>

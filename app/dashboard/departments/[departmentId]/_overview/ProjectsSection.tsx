@@ -23,7 +23,7 @@ export const ProjectsSection = ({ projects }: { projects: DepartmentOverviewData
         <ul className="flex flex-col gap-2.5">
           {projects.map((project) => (
             <li key={project.id} className="flex items-center gap-2 text-sm">
-              <Folder aria-hidden className="size-4 shrink-0 text-amber-500 dark:text-amber-400" />
+              <Folder aria-hidden className="size-4 shrink-0 text-amber-700 dark:text-amber-400" />
               <Link
                 href={`/dashboard/projects/${project.id}`}
                 className="min-w-0 flex-1 truncate text-black hover:underline dark:text-zinc-50"

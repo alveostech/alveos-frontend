@@ -80,14 +80,15 @@
   --color-sidebar-hover: #f0f0f2;
   --color-sidebar-active: #e9e9ec;
   --color-sidebar-text: #52525b;
-  --color-sidebar-label: #71717a;
-  --color-sidebar-meta: #71717a;
+  /* Under 5:1 at #71717a, on the hovered row's fill: darker, so they still read there. */
+  --color-sidebar-label: #5f5f67;
+  --color-sidebar-meta: #5f5f67;
   --color-sidebar-card: #ffffff;
   --color-sidebar-card-border: #e4e4e7;
   --color-sidebar-tree: #d4d4d8;
   --color-sidebar-divider: #e4e4e7;
   --color-sidebar-user-name: #18181b;
-  --color-sidebar-user-meta: #71717a;
+  --color-sidebar-user-meta: #5f5f67;
   --color-sidebar-accent: #866500;
   --color-fg: #18181b;
   --color-fg-soft: #3f3f46;
@@ -99,6 +100,10 @@
   --color-line-strong: #d4d4d8;
   --color-accent-fg: #866500;
   --color-accent-line: #d9b92a;
+  /* Palette steps used as plain text in light that fall just short of 4.5:1 on the page (#f4f4f5): a shade darker,
+     here only, so every use reads without touching each file. Dark keeps Tailwind's values. */
+  --color-zinc-500: #63636b;
+  --color-red-600: #c10007;
 }
 
 @theme inline {
