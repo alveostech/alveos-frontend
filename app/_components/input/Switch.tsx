@@ -18,8 +18,8 @@ export type SwitchSize = "md" | "sm"
 
 const TRACK_TONE_CLASSES: Record<SwitchTone, { on: string, off: string }> = {
   default: { on: "bg-black dark:bg-zinc-50", off: "bg-zinc-300 dark:bg-zinc-700" },
-  accent: { on: "bg-[#f6e04a]", off: "bg-[#3a3a40]" },
-  alvy: { on: "bg-[#f5d33b]", off: "bg-[#3a3a40]" },
+  accent: { on: "bg-[#f6e04a]", off: "bg-surface-3" },
+  alvy: { on: "bg-[#f5d33b]", off: "bg-surface-3" },
 }
 
 const KNOB_TONE_CLASSES: Record<SwitchTone, string> = {

@@ -34,7 +34,7 @@ export const StatStrip = ({
     // Two per row on a phone, one column per figure from `sm` up.
     className={`grid grid-cols-2 rounded-lg border sm:grid-cols-[repeat(var(--stat-columns),minmax(0,1fr))] sm:divide-x sm:divide-black/8 sm:dark:divide-white/10 ${
       surface === "dashboard"
-        ? "border-black/8 bg-white dark:border-[#26262a] dark:bg-[#1a1a1d]"
+        ? "border-black/8 bg-white dark:border-line dark:bg-surface"
         : "border-black/8 bg-white dark:border-white/[.145] dark:bg-white/[.03]"
     } ${className ?? ""}`}
     style={{ "--stat-columns": items.length } as CSSProperties}

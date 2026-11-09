@@ -8,6 +8,7 @@ import { Avatar, type AvatarColor } from "@/app/_components/avatar/Avatar"
 import { LocaleSwitcher } from "@/app/_components/locale-switcher/LocaleSwitcher"
 import { ThemeToggleIndicator } from "@/app/_components/theme-toggle/ThemeToggle"
 import { SunMoonIcon } from "@/app/_components/theme-toggle/SunMoonIcon"
+import { useTheme } from "@/app/_providers/theme-provider"
 import type { OrganizationSwitcherItem } from "@/app/_components/organization-switcher/OrganizationSwitcher"
 
 type UserMenuProps = {
@@ -70,8 +71,8 @@ export const UserMenu = ({
   const tLocale = useTranslations("localeSwitcher")
   const tTheme = useTranslations("themeToggle")
   const [open, setOpen] = useState(false)
-  // Only the switch for now: the dashboard stays dark until the theme itself is wired in.
-  const [darkMode, setDarkMode] = useState(true)
+  const { theme, setTheme } = useTheme()
+  const darkMode = theme === "dark"
   const [panel, setPanel] = useState<Panel | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -171,7 +172,7 @@ export const UserMenu = ({
             role="menuitemcheckbox"
             aria-checked={darkMode}
             aria-label={tTheme("dark")}
-            onClick={() => setDarkMode((current) => !current)}
+            onClick={() => setTheme(darkMode ? "light" : "dark")}
             className={ITEM_CLASSES}
           >
             <SunMoonIcon className="size-4 shrink-0" />

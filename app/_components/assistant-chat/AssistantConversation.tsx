@@ -96,17 +96,17 @@ export const AssistantConversation = ({ exchanges, active, onConfirmAction, onDi
         {exchanges.map((exchange) => (
           <li key={exchange.id} className="flex flex-col gap-3">
             {exchange.files.length > 0 && <AssistantFiles files={exchange.files} />}
-            <p className="max-w-[85%] self-end rounded-2xl bg-[#1f1f22] px-4 py-2.5 text-[14px] whitespace-pre-wrap text-[#f4f4f5]">
+            <p className="max-w-[85%] self-end rounded-2xl bg-surface-2 px-4 py-2.5 text-[14px] whitespace-pre-wrap text-fg">
               <span className="sr-only">{t("you")}</span>
               {exchange.question}
             </p>
             <div className="flex w-full gap-1 self-start">
               <ExchangeOrb status={exchange.status} />
               <div className="flex min-w-0 flex-1 flex-col gap-4">
-                <p className="-mb-3 flex h-9 items-center text-[13px] font-semibold text-[#E3B400]">{t("title")}</p>
+                <p className="-mb-3 flex h-9 items-center text-[13px] font-semibold text-accent-fg">{t("title")}</p>
                 {exchange.status === "thinking" && <span role="status" className="sr-only">{t("thinking")}</span>}
                 {isWorking(exchange.status) && "tool" in exchange && exchange.tool && (
-                  <p role="status" className="text-[12.5px] text-[#a1a1aa]">{t(`tools.${toolLabel(exchange.tool)}`)}</p>
+                  <p role="status" className="text-[12.5px] text-fg-muted">{t(`tools.${toolLabel(exchange.tool)}`)}</p>
                 )}
                 {exchange.status === "streaming" && (
                   <div aria-busy="true">
@@ -116,7 +116,7 @@ export const AssistantConversation = ({ exchanges, active, onConfirmAction, onDi
                 )}
                 {exchange.status === "answered" && (
                   <>
-                    <MarkdownPreview className="prose-invert text-[14px] prose-a:text-[#E3B400]">{exchange.answer}</MarkdownPreview>
+                    <MarkdownPreview className="prose-invert text-[14px] prose-a:text-accent-fg">{exchange.answer}</MarkdownPreview>
                     <AssistantSources exchangeId={exchange.id} sources={exchange.sources} cited={citedIn(exchange.raw)} />
                   </>
                 )}

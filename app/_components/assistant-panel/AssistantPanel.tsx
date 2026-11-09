@@ -69,9 +69,9 @@ export const AssistantPanel = ({
   return (
     <section
       aria-label={panelTitle}
-      className={`flex flex-col overflow-hidden rounded-lg border border-white/[.08] bg-zinc-900 text-zinc-300 ${className ?? ""}`}
+      className={`flex flex-col overflow-hidden rounded-lg border border-fg/[.08] bg-zinc-900 text-zinc-300 ${className ?? ""}`}
     >
-      <header className="flex items-center gap-2 border-b border-white/[.08] px-3 py-2.5">
+      <header className="flex items-center gap-2 border-b border-fg/[.08] px-3 py-2.5">
         <span className="grid size-6 shrink-0 place-items-center rounded-md border border-blue-400/30 bg-blue-400/15 text-blue-300">
           <Sparkles className="size-3.5" />
         </span>
@@ -81,7 +81,7 @@ export const AssistantPanel = ({
             {members.map((initials) => (
               <span
                 key={initials}
-                className="grid size-5 place-items-center rounded-full bg-white/10 text-[9px] font-bold text-zinc-400"
+                className="grid size-5 place-items-center rounded-full bg-fg/10 text-[9px] font-bold text-zinc-400"
               >
                 {initials}
               </span>
@@ -95,8 +95,8 @@ export const AssistantPanel = ({
       )}
 
       {showConversation ? (
-        <div className="flex flex-col gap-2 border-t border-white/[.08] p-3" aria-live="polite">
-          <p className="border-b border-white/[.08] pb-2 text-xs text-zinc-400">
+        <div className="flex flex-col gap-2 border-t border-fg/[.08] p-3" aria-live="polite">
+          <p className="border-b border-fg/[.08] pb-2 text-xs text-zinc-400">
             {t.rich("youAsked", {
               question: askedQuestion ?? "",
               highlight: (chunks) => <span className="font-medium text-white">{chunks}</span>,
@@ -120,7 +120,7 @@ export const AssistantPanel = ({
                 <button
                   type="button"
                   onClick={onReset}
-                  className="cursor-pointer self-start rounded border border-white/[.08] px-2 py-1 text-xs font-semibold text-blue-300 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                  className="cursor-pointer self-start rounded border border-fg/[.08] px-2 py-1 text-xs font-semibold text-blue-300 transition-colors hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                 >
                   {t("askSomethingElse")}
                 </button>
@@ -129,7 +129,7 @@ export const AssistantPanel = ({
           )}
         </div>
       ) : (
-        <div className="border-t border-white/[.08]">
+        <div className="border-t border-fg/[.08]">
           <p className="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
             {suggestionsLabel ?? t("suggestionsLabel")}
           </p>
@@ -138,7 +138,7 @@ export const AssistantPanel = ({
               key={suggestion.id}
               type="button"
               onClick={() => onAsk(suggestion.label, suggestion.id)}
-              className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-sm text-zinc-300 transition-colors hover:bg-white/[.06] hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-300"
+              className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-sm text-zinc-300 transition-colors hover:bg-fg/[.06] hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-300"
             >
               <span className="shrink-0 text-zinc-500">{suggestion.icon}</span>
               {suggestion.label}
@@ -152,7 +152,7 @@ export const AssistantPanel = ({
 
       <form
         onSubmit={handleSubmit}
-        className="mx-3 mt-2 flex items-center gap-2 rounded-lg border border-white/[.08] bg-black py-1 pr-1 pl-2.5 focus-within:border-blue-400/60"
+        className="mx-3 mt-2 flex items-center gap-2 rounded-lg border border-fg/[.08] bg-black py-1 pr-1 pl-2.5 focus-within:border-blue-400/60"
       >
         <input
           value={draft}

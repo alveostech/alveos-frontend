@@ -17,7 +17,7 @@ export const Tooltip = ({ label, side = "right", children }: TooltipProps) => (
     {children}
     <span
       aria-hidden
-      className={`pointer-events-none absolute top-1/2 z-30 -translate-y-1/2 ${side === "right" ? "left-full ml-[26px]" : "right-full mr-[26px]"} rounded-md border border-[#2a2a30] bg-[#1a1a1e] px-2 py-1 text-[12px] whitespace-nowrap text-[#f4f4f5] opacity-0 shadow-lg transition-opacity duration-100 group-focus-within/tooltip:opacity-100 group-hover/tooltip:opacity-100 group-hover/tooltip:delay-200`}
+      className={`pointer-events-none absolute top-1/2 z-30 -translate-y-1/2 ${side === "right" ? "left-full ml-[26px]" : "right-full mr-[26px]"} rounded-md border border-line bg-surface px-2 py-1 text-[12px] whitespace-nowrap text-fg opacity-0 shadow-lg transition-opacity duration-100 group-focus-within/tooltip:opacity-100 group-hover/tooltip:opacity-100 group-hover/tooltip:delay-200`}
     >
       {label}
     </span>

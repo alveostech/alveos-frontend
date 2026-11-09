@@ -94,7 +94,7 @@ export const AuthLayout = ({ title, description, children, footer }: AuthLayoutP
             {VALUE_POINTS.map((point) => (
               <li key={point} className="flex items-start gap-3 text-sm text-zinc-300">
                 <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EFC71C]/15">
-                  <Check size={12} className="text-[#EFC71C]" aria-hidden="true" />
+                  <Check size={12} className="text-accent-fg" aria-hidden="true" />
                 </span>
                 {t(`points.${point}`)}
               </li>

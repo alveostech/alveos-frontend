@@ -34,7 +34,7 @@ export const AlvyMentionList = ({ id, mentions, activeIndex, searching, onPick, 
   const t = useTranslations("alvyMentions")
 
   if (mentions.length === 0) {
-    return <p className="px-3 py-2.5 text-[12.5px] text-[#a1a1aa]">{t(searching ? "searching" : "empty")}</p>
+    return <p className="px-3 py-2.5 text-[12.5px] text-fg-muted">{t(searching ? "searching" : "empty")}</p>
   }
 
   return (
@@ -45,7 +45,7 @@ export const AlvyMentionList = ({ id, mentions, activeIndex, searching, onPick, 
         return (
           <li key={`${mention.kind}-${mention.id}`} role="presentation">
             {firstOfKind && (
-              <p aria-hidden className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-[#71717a] uppercase">{t(`kinds.${mention.kind}`)}</p>
+              <p aria-hidden className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-fg-subtle uppercase">{t(`kinds.${mention.kind}`)}</p>
             )}
             <div
               id={mentionOptionId(id, index)}
@@ -55,9 +55,9 @@ export const AlvyMentionList = ({ id, mentions, activeIndex, searching, onPick, 
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => onPick(mention)}
               onMouseEnter={() => onHover(index)}
-              className={`mx-1 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-[#e4e4e7] ${index === activeIndex ? "bg-white/10" : ""}`}
+              className={`mx-1 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-fg-soft ${index === activeIndex ? "bg-fg/10" : ""}`}
             >
-              <Icon aria-hidden size={14} className="shrink-0 text-[#a1a1aa]" />
+              <Icon aria-hidden size={14} className="shrink-0 text-fg-muted" />
               <span className="truncate">{mention.label}</span>
             </div>
           </li>

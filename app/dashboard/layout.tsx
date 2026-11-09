@@ -4,20 +4,24 @@ import { AssistantProvider } from "@/app/_providers/assistant-provider"
 import { PinnedViewsProvider } from "@/app/_providers/pinned-views-provider"
 import { SavedViewsProvider } from "@/app/_providers/saved-views-provider"
 import { SessionProvider } from "@/app/_providers/session-provider"
+import { ThemeRoot } from "@/app/_providers/theme-provider"
+import { getTheme } from "@/app/_lib/theme/server"
 import { Sidebar } from "./_sidebar/sidebar"
 
-const DashboardLayout = ({ children }: LayoutProps<"/dashboard">) => {
+const DashboardLayout = async ({ children }: LayoutProps<"/dashboard">) => {
+  const theme = await getTheme()
+
   return (
     <SessionProvider>
       <PinnedViewsProvider>
         <SavedViewsProvider>
           <AssistantProvider>
             <AlvyFocusProvider>
-              <div className="dashboard-theme flex min-h-screen bg-black text-zinc-50">
+              <ThemeRoot initialTheme={theme} className="flex min-h-screen bg-page text-zinc-900 dark:text-zinc-50">
                 <Sidebar />
                 {children}
                 <AlvyLauncher />
-              </div>
+              </ThemeRoot>
             </AlvyFocusProvider>
           </AssistantProvider>
         </SavedViewsProvider>

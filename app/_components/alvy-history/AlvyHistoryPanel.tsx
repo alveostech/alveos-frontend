@@ -17,9 +17,9 @@ import { groupActivities, matchesActivity, type ActivityGroupKey } from "./group
 // corners here, as the sidebar's right edge is the line between them.
 const JOINED = "lg:rounded-l-none lg:border-l-0"
 
-const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
-const ICON_BUTTON = `text-[#a1a1aa]! ${ALVY_PANEL_BUTTON} ${FOCUS_RING}`
+const ICON_BUTTON = `text-fg-muted! ${ALVY_PANEL_BUTTON} ${FOCUS_RING}`
 
 type ActivityRowProps = {
   activity: AssistantActivitySummary
@@ -51,9 +51,9 @@ const ActivityRow = ({ activity, group, active, onSelect }: ActivityRowProps) =>
       aria-current={active ? "true" : undefined}
       className={`flex w-full cursor-pointer flex-col gap-1 rounded-xl px-2.5 py-2 text-left ${sidebarEntryColors(active)} ${FOCUS_RING}`}
     >
-      <span className="truncate text-[13px] text-[#f4f4f5]">{activity.title}</span>
+      <span className="truncate text-[13px] text-fg">{activity.title}</span>
       {hasOutcome ? (
-        <span className="flex min-w-0 items-center gap-1.5 truncate text-[11.5px] text-[#71717a]">
+        <span className="flex min-w-0 items-center gap-1.5 truncate text-[11.5px] text-fg-subtle">
           {fileCount > 0 && (
             <span className="inline-flex shrink-0 items-center gap-1">
               <Paperclip aria-hidden size={11} />
@@ -61,10 +61,10 @@ const ActivityRow = ({ activity, group, active, onSelect }: ActivityRowProps) =>
             </span>
           )}
           {ticketCount > 0 && <span className="shrink-0 text-emerald-400">{t("tickets", { count: ticketCount })}</span>}
-          {toConfirmCount > 0 && <span className="truncate text-[#f5d33b]">{t("toConfirm", { count: toConfirmCount })}</span>}
+          {toConfirmCount > 0 && <span className="truncate text-accent-fg">{t("toConfirm", { count: toConfirmCount })}</span>}
         </span>
       ) : (
-        <span className="text-[11.5px] text-[#71717a]">{when()}</span>
+        <span className="text-[11.5px] text-fg-subtle">{when()}</span>
       )}
     </button>
   )
@@ -142,8 +142,8 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
     >
       {/* These three rows line up with the sidebar's: its logo, Ask Alvy and first entry. */}
       <div className="flex h-10 shrink-0 items-center justify-between gap-2 pl-1">
-        <span className="flex min-w-0 items-center gap-2 text-[14px] font-semibold text-[#f4f4f5]">
-          <AlvyIcon className="size-[18px] shrink-0 text-[#f5d33b]" />
+        <span className="flex min-w-0 items-center gap-2 text-[14px] font-semibold text-fg">
+          <AlvyIcon className="size-[18px] shrink-0 text-accent-fg" />
           {tChat("title")}
         </span>
       </div>
@@ -156,7 +156,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
         variant="accent"
         icon={Plus}
         onClick={onNew}
-        className={`h-10! w-full shrink-0 justify-start! rounded-xl! px-2.5! font-semibold! transition-[background-color,border-color,scale]! duration-[120ms]! ease-out! hover:border-[#e8d232]! hover:bg-[#e8d232]! motion-safe:active:scale-[0.98] ${FOCUS_RING}`}
+        className={`h-10! w-full shrink-0 justify-start! rounded-xl! px-2.5! font-semibold! transition-[background-color,border-color,scale]! duration-[120ms]! ease-out! hover:border-accent-line! hover:bg-[#e8d232]! motion-safe:active:scale-[0.98] ${FOCUS_RING}`}
       >
         {t("new")}
       </Button>
@@ -166,11 +166,11 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
       {/* The negative margins leave room for the selected row's glow, which scrolling would clip. */}
       <div className="-mx-3 -my-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 py-1">
         {activities !== null && groups.length === 0 && (
-          <p className="px-2.5 py-2 text-[12.5px] text-[#71717a]">{search.trim() ? t("noResults") : t("empty")}</p>
+          <p className="px-2.5 py-2 text-[12.5px] text-fg-subtle">{search.trim() ? t("noResults") : t("empty")}</p>
         )}
         {groups.map((group) => (
           <section key={group.key} className="flex flex-col gap-0.5">
-            <h2 className="px-2.5 pb-1 text-[11px] font-medium tracking-wide text-[#71717a] uppercase">{t(`groups.${group.key}`)}</h2>
+            <h2 className="px-2.5 pb-1 text-[11px] font-medium tracking-wide text-fg-subtle uppercase">{t(`groups.${group.key}`)}</h2>
             <ul className="flex flex-col gap-0.5">
               {group.activities.map((activity) => (
                 <li key={activity.id}>
@@ -182,7 +182,7 @@ export const AlvyHistoryPanel = ({ activities, activeId, onSelect, onNew, open, 
         ))}
       </div>
 
-      <p className="flex shrink-0 items-center gap-1.5 px-1 text-[11.5px] text-[#71717a]">
+      <p className="flex shrink-0 items-center gap-1.5 px-1 text-[11.5px] text-fg-subtle">
         <Shield aria-hidden size={12} className="shrink-0" />
         {t("privacy")}
       </p>

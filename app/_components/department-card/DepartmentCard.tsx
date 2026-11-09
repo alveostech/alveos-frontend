@@ -76,7 +76,7 @@ export const DepartmentCard = ({ departmentId, name, href, adminNames, memberCou
 
   return (
     // The yellow top edge stays put on hover and focus; only the other sides darken.
-    <article className="group relative flex h-full flex-col gap-4 rounded-xl border border-t-4 border-black/8 border-t-[#f6e04a] bg-white p-4 transition-colors focus-within:border-black/25 focus-within:border-t-[#f6e04a] hover:border-black/25 hover:border-t-[#f6e04a] dark:border-white/[.145] dark:border-t-[#f6e04a] dark:bg-black dark:focus-within:border-white/30 dark:focus-within:border-t-[#f6e04a] dark:hover:border-white/30 dark:hover:border-t-[#f6e04a]">
+    <article className="group relative flex h-full flex-col gap-4 rounded-xl border border-t-4 border-black/8 border-t-accent-line bg-white p-4 transition-colors focus-within:border-black/25 focus-within:border-t-accent-line hover:border-black/25 hover:border-t-accent-line dark:border-white/[.145] dark:border-t-accent-line dark:bg-black dark:focus-within:border-white/30 dark:focus-within:border-t-accent-line dark:hover:border-white/30 dark:hover:border-t-accent-line">
       <div className="flex items-center gap-3">
         <span
           aria-hidden

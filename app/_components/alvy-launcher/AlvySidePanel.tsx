@@ -12,6 +12,7 @@ import { AssistantConversation } from "@/app/_components/assistant-chat/Assistan
 import { Button } from "@/app/_components/button/Button"
 import { HoneycombTexture } from "@/app/_components/honeycomb-texture/HoneycombTexture"
 import { useAssistantConversation } from "@/app/_providers/assistant-provider"
+import { useTheme } from "@/app/_providers/theme-provider"
 import { ALVY_HREF } from "@/app/dashboard/_sidebar/alvyHref"
 import type { AlvyFocus } from "./alvy-focus"
 import type { AlvyPage } from "./use-alvy-page"
@@ -47,7 +48,7 @@ const PAGE_SUGGESTIONS: Record<AlvyPage | "other", SuggestionKey[]> = {
 // The home's old assistant card: strongest in the bottom-right corner, gone halfway up, so the text above stays clean.
 const HONEYCOMB_MASK = "linear-gradient(335deg, #000 0%, #000 22%, transparent 52%)"
 
-const ICON_BUTTON ="border-transparent! text-[#8b8b94]! hover:bg-[#18181b]! hover:text-[#f4f4f5]!"
+const ICON_BUTTON ="border-transparent! text-fg-muted! hover:bg-surface-2! hover:text-fg! dark:hover:bg-[#18181b]!"
 
 type AlvySidePanelProps = {
   open: boolean
@@ -64,6 +65,7 @@ type AlvySidePanelProps = {
 export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps) => {
   const t = useTranslations("alvyLauncher")
   const tComposer = useTranslations("alvyComposer")
+  const { theme } = useTheme()
   const router = useRouter()
   const panelRef = useRef<HTMLElement>(null)
   // Where it was dragged to, from its corner; set on the element's `translate`, not in state, so a drag doesn't re-render.
@@ -167,18 +169,18 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       inert={!open}
       // Grows out of the corner the pill sat in: scale + fade from the bottom right, a strong ease-out. 560px tall
       // on every page; shorter only when the window can't fit it.
-      className={`fixed right-2 bottom-2 isolate z-40 h-[min(560px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] origin-bottom-right flex-col overflow-hidden rounded-[22px] border border-white/12 bg-linear-to-b from-[#121212] to-[#161616] text-[#f4f4f5] shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,scale,display] transition-discrete duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,display] sm:right-6 sm:bottom-6 sm:h-[min(560px,calc(100dvh-3rem))] sm:w-[392px] ${
+      className={`fixed right-2 bottom-2 isolate z-40 h-[min(560px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] origin-bottom-right flex-col overflow-hidden rounded-[22px] border border-fg/12 bg-linear-to-b from-surface to-surface-sunken text-fg shadow-[0_24px_60px_-12px_rgba(0,0,0,.25)] dark:from-[#121212] dark:to-[#161616] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,scale,display] transition-discrete duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,display] sm:right-6 sm:bottom-6 sm:h-[min(560px,calc(100dvh-3rem))] sm:w-[392px] ${
         open ? "flex scale-100 opacity-100 starting:scale-[0.96] starting:opacity-0" : "hidden scale-[0.96] opacity-0"
       }`}
     >
-      <HoneycombTexture stroke="rgba(227,180,0,.17)" mask={HONEYCOMB_MASK} />
+      <HoneycombTexture stroke={theme === "light" ? "rgba(217,185,42,.3)" : "rgba(227,180,0,.17)"} mask={HONEYCOMB_MASK} />
 
       <header
         onPointerDown={startDrag}
         onPointerMove={moveDrag}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="flex shrink-0 items-center gap-2 border-b border-white/8 py-3 pr-3 pl-2.5 select-none sm:cursor-grab sm:active:cursor-grabbing"
+        className="flex shrink-0 items-center gap-2 border-b border-fg/8 py-3 pr-3 pl-2.5 select-none sm:cursor-grab sm:active:cursor-grabbing"
       >
         <AlvyOrb size={30} state={stoppable ? "thinking" : "still"} />
         <h2 className="text-sm font-semibold">{t("title")}</h2>
@@ -197,14 +199,14 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
         ) : (
           <div className="flex flex-col">
             <p className="text-lg leading-snug font-semibold tracking-[-0.01em]">{t("heading")}</p>
-            <p className="mt-1 text-[12.5px] text-[#8b8b94]">{t("contextHint")}</p>
+            <p className="mt-1 text-[12.5px] text-fg-muted">{t("contextHint")}</p>
             <ul className="mt-4 -mx-1.5 flex flex-col gap-0.5">
               {suggestions.map((key) => (
                 <li key={key}>
                   <button
                     type="button"
                     onClick={() => handleAsk(t(`suggestions.${key}`, { ref: focus?.ref ?? "" }))}
-                    className="w-full cursor-pointer rounded-[10px] px-2.5 py-2 text-left text-[13px] text-[#d4d4d8] transition-colors duration-150 outline-none hover:bg-[#16161a] hover:text-[#f4f4f5] focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+                    className="w-full cursor-pointer rounded-[10px] px-2.5 py-2 text-left text-[13px] text-fg-soft transition-colors duration-150 outline-none hover:bg-surface hover:text-fg focus-visible:ring-2 focus-visible:ring-accent-line/60"
                   >
                     {t(`suggestions.${key}`, { ref: focus?.ref ?? "" })}
                   </button>
@@ -218,7 +220,7 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       <div className="shrink-0 p-3">
         {/* What Alvy takes the question to be about, right above it. */}
         {context && (
-          <span className="mb-2 ml-1 inline-flex max-w-full truncate rounded-full border border-[#2a2a30] bg-[#0e0e11] px-2.5 py-0.5 text-xs text-[#b4b4bc]">
+          <span className="mb-2 ml-1 inline-flex max-w-full truncate rounded-full border border-line bg-surface-sunken px-2.5 py-0.5 text-xs text-fg-soft">
             {context}
           </span>
         )}
@@ -238,8 +240,8 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
           onDepartmentChange={selectDepartment}
         />
         {/* The compact composer leaves out its permissions bar: said here, under it. */}
-        <p className="mt-2 mr-1 flex items-center justify-end gap-1.5 text-[11.5px] text-[#a1a1aa]">
-          <Zap aria-hidden size={12} className="shrink-0 text-[#e9d27a]" />
+        <p className="mt-2 mr-1 flex items-center justify-end gap-1.5 text-[11.5px] text-fg-muted">
+          <Zap aria-hidden size={12} className="shrink-0 text-accent-fg" />
           {tComposer("permissions")}
         </p>
       </div>

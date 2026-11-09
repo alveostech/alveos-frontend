@@ -13,9 +13,9 @@ import type { AssistantTicket, AssistantTranscript, AssistantTranscriptLine } fr
 import { formatTimestamp } from "@/app/_lib/issues/timestamp"
 import { useMediaPlayback } from "./use-media-playback"
 
-const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
-const ICON_BUTTON = `shrink-0 text-[#a1a1aa]! hover:text-white! ${FOCUS_RING}`
+const ICON_BUTTON = `shrink-0 text-fg-muted! hover:text-white! ${FOCUS_RING}`
 
 const COPIED_MS = 1500
 
@@ -36,7 +36,7 @@ const Highlighted = ({ text, part }: { text: string, part?: string }) => {
   return (
     <>
       {text.slice(0, start)}
-      <mark className="bg-transparent text-[#f4f4f5] underline decoration-[#f5d33b]/70 decoration-2 underline-offset-[5px]">{part}</mark>
+      <mark className="bg-transparent text-fg underline decoration-accent-fg/70 decoration-2 underline-offset-[5px]">{part}</mark>
       {text.slice(start + part.length)}
     </>
   )
@@ -67,23 +67,23 @@ const TranscriptLine = ({ line, current, follow = false, onSeek, onShowTicket }:
       ref={ref}
       aria-current={current || undefined}
       onClick={() => onSeek(line.at)}
-      className={`relative flex cursor-pointer gap-3 rounded-md py-2 pr-2 pl-3 transition-colors duration-150 ${current ? "" : "hover:bg-white/4"}`}
+      className={`relative flex cursor-pointer gap-3 rounded-md py-2 pr-2 pl-3 transition-colors duration-150 ${current ? "" : "hover:bg-fg/4"}`}
     >
-      {current && <span aria-hidden className="absolute inset-y-1 left-0 w-0.5 rounded-full bg-[#f5d33b]" />}
+      {current && <span aria-hidden className="absolute inset-y-1 left-0 w-0.5 rounded-full bg-accent" />}
       <button
         type="button"
         aria-label={t("jumpTo", { time: formatTimestamp(line.at) })}
         onClick={() => onSeek(line.at)}
-        className={`h-fit shrink-0 cursor-pointer rounded font-mono text-[12px] leading-5 ${current ? "text-[#f5d33b]" : "text-[#71717a] hover:text-[#f4f4f5]"} ${FOCUS_RING}`}
+        className={`h-fit shrink-0 cursor-pointer rounded font-mono text-[12px] leading-5 ${current ? "text-accent-fg" : "text-fg-subtle hover:text-fg"} ${FOCUS_RING}`}
       >
         {formatTimestamp(line.at)}
       </button>
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="text-[12.5px] leading-5">
-          <span className={`font-semibold ${organization ? "text-blue-300" : "text-[#f4f4f5]"}`}>{name}</span>
-          {organization && <span className="text-[#71717a]"> · {organization}</span>}
+          <span className={`font-semibold ${organization ? "text-blue-300" : "text-fg"}`}>{name}</span>
+          {organization && <span className="text-fg-subtle"> · {organization}</span>}
         </span>
-        <p className={`text-[13.5px] leading-relaxed ${current ? "text-[#f4f4f5]" : "text-[#a1a1aa]"}`}>
+        <p className={`text-[13.5px] leading-relaxed ${current ? "text-fg" : "text-fg-muted"}`}>
           <Highlighted text={line.text} part={line.highlight} />
           {line.ticketKey && (
             <button
@@ -93,7 +93,7 @@ const TranscriptLine = ({ line, current, follow = false, onSeek, onShowTicket }:
                 event.stopPropagation()
                 onShowTicket(line.ticketKey as string)
               }}
-              className={`ml-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#f5d33b]/30 bg-[#f5d33b]/10 px-1.5 align-[1px] font-mono text-[11px] leading-[18px] whitespace-nowrap text-[#f5d33b] transition-colors duration-150 hover:bg-[#f5d33b]/20 ${FOCUS_RING}`}
+              className={`ml-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md border border-accent-line/30 bg-accent/10 px-1.5 align-[1px] font-mono text-[11px] leading-[18px] whitespace-nowrap text-accent-fg transition-colors duration-150 hover:bg-accent/20 ${FOCUS_RING}`}
             >
               <CircleDot aria-hidden size={11} />
               {line.ticketKey}
@@ -127,10 +127,10 @@ const Player = ({ playback, marks }: { playback: Playback, marks: number[] }) =>
         className={`shrink-0 ${FOCUS_RING}`}
       />
       <div className="relative flex h-5 min-w-0 flex-1 items-center">
-        <span aria-hidden className="h-1 w-full rounded-full bg-[#3f3f46]" />
-        <span aria-hidden style={{ width: percent(time) }} className="absolute left-0 h-1 rounded-full bg-[#f5d33b]" />
+        <span aria-hidden className="h-1 w-full rounded-full bg-surface-3" />
+        <span aria-hidden style={{ width: percent(time) }} className="absolute left-0 h-1 rounded-full bg-accent" />
         {marks.map((at) => (
-          <span key={at} aria-hidden style={{ left: percent(at) }} className="absolute h-3 w-0.5 -translate-x-1/2 rounded-full bg-[#f5d33b]" />
+          <span key={at} aria-hidden style={{ left: percent(at) }} className="absolute h-3 w-0.5 -translate-x-1/2 rounded-full bg-accent" />
         ))}
         <span aria-hidden style={{ left: percent(time) }} className="absolute size-3 -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_3px_rgb(0_0_0/0.35)]" />
         <input
@@ -146,7 +146,7 @@ const Player = ({ playback, marks }: { playback: Playback, marks: number[] }) =>
           className="absolute inset-0 w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
         />
       </div>
-      <span className="shrink-0 font-mono text-[11.5px] text-[#a1a1aa] tabular-nums">{formatTimestamp(time)}</span>
+      <span className="shrink-0 font-mono text-[11.5px] text-fg-muted tabular-nums">{formatTimestamp(time)}</span>
     </div>
   )
 }
@@ -209,7 +209,7 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
   }
 
   return (
-    <div className="rounded-xl border border-[#26262a] bg-[#161618]">
+    <div className="rounded-xl border border-line bg-surface">
       {file.url && kind === "audio" && <audio ref={ref} {...mediaProps} />}
 
       {/* The whole row opens and closes it with the mouse; the chevron is the control for everyone else. */}
@@ -218,18 +218,18 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
           <Icon aria-hidden size={15} />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-[13px] font-medium text-[#f4f4f5]">{file.name}</span>
-          <span className="flex items-center gap-2 text-[12px] text-[#a1a1aa]">
+          <span className="truncate text-[13px] font-medium text-fg">{file.name}</span>
+          <span className="flex items-center gap-2 text-[12px] text-fg-muted">
             <span className="font-mono tabular-nums">{formatTimestamp(duration)}</span>
             {status === "processing" && (
-              <span className="inline-flex items-center gap-1 text-[#a1a1aa]">
+              <span className="inline-flex items-center gap-1 text-fg-muted">
                 <LoaderCircle aria-hidden size={11} className="animate-spin motion-reduce:animate-none" />
                 {t("recordingProcessing")}
               </span>
             )}
             {status === "failed" && <span className="text-red-300">{t("recordingFailed")}</span>}
             {fromHere.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#f5d33b]/30 bg-[#f5d33b]/10 px-1.5 font-mono text-[11px] leading-[18px] text-[#f5d33b]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-accent-line/30 bg-accent/10 px-1.5 font-mono text-[11px] leading-[18px] text-accent-fg">
                 <CircleDot aria-hidden size={11} />
                 <span aria-hidden>{fromHere.length}</span>
                 <span className="sr-only">{t("ticketCount", { count: fromHere.length })}</span>
@@ -288,7 +288,7 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
         className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
         <div inert={!open} className="min-h-0 overflow-hidden">
-          <div className="flex flex-col gap-2 border-t border-[#26262a] px-2.5 pt-3 pb-2.5">
+          <div className="flex flex-col gap-2 border-t border-line px-2.5 pt-3 pb-2.5">
             {file.url && kind === "video" && (
               <video
                 ref={ref}
@@ -317,7 +317,7 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
                 </ol>
               )
               : (
-                <p className={`px-1 py-2 text-[13px] ${status === "failed" ? "text-red-300" : "text-[#a1a1aa]"}`}>
+                <p className={`px-1 py-2 text-[13px] ${status === "failed" ? "text-red-300" : "text-fg-muted"}`}>
                   {t(status === "processing" ? "transcriptProcessing" : status === "failed" ? "transcriptFailed" : "transcriptUnavailable")}
                 </p>
               )}

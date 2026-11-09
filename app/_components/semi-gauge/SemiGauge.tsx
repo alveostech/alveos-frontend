@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 export type SemiGaugeSegment = {
   key: string
   value: number
-  /** A Tailwind stroke class, e.g. "stroke-[#f6e04a]". */
+  /** A Tailwind stroke class, e.g. "stroke-accent". */
   strokeClass: string
 }
 

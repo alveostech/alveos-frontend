@@ -1,20 +1,39 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Dark inside the dashboard whatever the system says; elsewhere (login and the like) it still follows the system. */
+/* Inside the dashboard, dark follows the theme the person picked (data-theme on .dashboard-theme, from the
+   theme cookie); elsewhere (login and the like) it still follows the system. */
 @custom-variant dark {
-  &:where(.dashboard-theme, .dashboard-theme *) {
+  &:where(.dashboard-theme[data-theme="dark"], .dashboard-theme[data-theme="dark"] *) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    @slot;
+    &:where(:not(.dashboard-theme, .dashboard-theme *)) {
+      @slot;
+    }
   }
 }
 
 /* The home's look. The values here are what pages outside the dashboard keep; .dashboard-theme sets the home's. */
 @theme {
+  --color-page: #000000;
   --color-surface: #000000;
   --color-line: rgb(255 255 255 / 0.145);
+  /* Semantic colours that switch with the theme. These are the dark values (what the dashboard has always
+     looked like); .dashboard-theme[data-theme="light"] sets the light ones. Text tiers keep 4.5:1 on their surface. */
+  --color-fg: #f4f4f5;
+  --color-fg-soft: #d4d4d8;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-surface-2: #232327;
+  --color-surface-3: #3a3a40;
+  --color-surface-sunken: #0e0e10;
+  --color-line-strong: #34343c;
+  /* The brand yellow: as a fill it's the same in both themes, with dark text on it; as text or an icon it
+     darkens in light, where the fill colour would be unreadable on white. */
+  --color-accent: #f5d33b;
+  --color-accent-fg: #f5d33b;
+  --color-accent-line: #f5d33b;
   --text-page-title: 24px;
   --text-page-title--line-height: 2rem;
   --text-card-title: 15px;
@@ -39,12 +58,47 @@
   --foreground: #171717;
 }
 
+/* The dashboard, dark (the default) and light. Tokens that only had a dark value get their light one here. */
 .dashboard-theme {
-  color-scheme: dark;
   font-family: var(--font-sans);
+}
+
+.dashboard-theme[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #000000;
   --color-surface: #1a1a1d;
   --color-line: #26262a;
   --color-zinc-50: #ececec;
+}
+
+.dashboard-theme[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-line: #e4e4e7;
+  --color-sidebar-bg: #fafafa;
+  --color-sidebar-hover: #f0f0f2;
+  --color-sidebar-active: #e9e9ec;
+  --color-sidebar-text: #52525b;
+  --color-sidebar-label: #71717a;
+  --color-sidebar-meta: #71717a;
+  --color-sidebar-card: #ffffff;
+  --color-sidebar-card-border: #e4e4e7;
+  --color-sidebar-tree: #d4d4d8;
+  --color-sidebar-divider: #e4e4e7;
+  --color-sidebar-user-name: #18181b;
+  --color-sidebar-user-meta: #71717a;
+  --color-sidebar-accent: #866500;
+  --color-fg: #18181b;
+  --color-fg-soft: #3f3f46;
+  --color-fg-muted: #52525b;
+  --color-fg-subtle: #6b6b73;
+  --color-surface-2: #f4f4f5;
+  --color-surface-3: #d4d4d8;
+  --color-surface-sunken: #fafafa;
+  --color-line-strong: #d4d4d8;
+  --color-accent-fg: #866500;
+  --color-accent-line: #d9b92a;
 }
 
 @theme inline {

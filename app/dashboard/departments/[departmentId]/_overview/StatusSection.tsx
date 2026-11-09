@@ -25,7 +25,7 @@ export const StatusSection = ({ issuesHref, statuses, types, children }: StatusS
     <SectionCard
       title={t("title")}
       action={
-        <Link href={issuesHref} className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 hover:underline dark:text-[#f6e04a]">
+        <Link href={issuesHref} className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 hover:underline dark:text-accent-fg">
           {t("viewAll")}
           <ArrowRight aria-hidden className="size-3.5 shrink-0" />
         </Link>

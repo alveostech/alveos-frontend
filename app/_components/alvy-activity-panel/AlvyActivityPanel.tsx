@@ -17,16 +17,16 @@ import { AlvyRecordingCard } from "./AlvyTranscript"
 
 type PanelTab = "tickets" | "files"
 
-const RAIL_BUTTON = `text-[#a1a1aa]! outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60 ${ALVY_PANEL_BUTTON}`
+const RAIL_BUTTON = `text-fg-muted! outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60 ${ALVY_PANEL_BUTTON}`
 
-const FOCUS_RING = "rounded outline-none focus-visible:ring-2 focus-visible:ring-[#f5d33b]/60"
+const FOCUS_RING = "rounded outline-none focus-visible:ring-2 focus-visible:ring-accent-line/60"
 
-const TAG = "rounded-full border border-[#2a2a30] px-2 py-0.5 text-[11.5px] text-[#a1a1aa]"
+const TAG = "rounded-full border border-line px-2 py-0.5 text-[11.5px] text-fg-muted"
 
 const STATUS_CLASSES: Record<AssistantTicket["status"], string> = {
   done: "bg-emerald-500/15 text-emerald-300",
-  toConfirm: "bg-[#f5d33b]/15 text-[#f5d33b]",
-  dismissed: "bg-white/5 text-[#a1a1aa]",
+  toConfirm: "bg-accent/15 text-accent-fg",
+  dismissed: "bg-fg/5 text-fg-muted",
   failed: "bg-red-500/15 text-red-300",
 }
 
@@ -54,10 +54,10 @@ const TicketChanges = ({ changes }: { changes: AssistantTicket["changes"] }) => 
     return field === "priority" && isPriority(raw) ? tPriority(raw) : raw
   }
   return (
-    <ul className="flex flex-col gap-0.5 text-[12.5px] text-[#d4d4d8]">
+    <ul className="flex flex-col gap-0.5 text-[12.5px] text-fg-soft">
       {changes.map((change) => (
         <li key={change.field}>
-          <span className="text-[#a1a1aa]">{tFields(change.field)}:</span> {value(change.field, change.from)} → {value(change.field, change.to)}
+          <span className="text-fg-muted">{tFields(change.field)}:</span> {value(change.field, change.from)} → {value(change.field, change.to)}
         </li>
       ))}
     </ul>
@@ -105,14 +105,14 @@ const TicketCard = ({ ticket, focused, onConfirm, onDismiss, onOpenIssue }: Tick
   return (
     <li
       ref={ref}
-      className={`flex flex-col gap-2 rounded-xl border bg-[#161618] p-3 ${focused ? "border-[#f5d33b]/60" : "border-[#26262a]"} ${ticket.status === "dismissed" ? "opacity-60" : ""}`}
+      className={`flex flex-col gap-2 rounded-xl border bg-surface p-3 ${focused ? "border-accent-line/60" : "border-line"} ${ticket.status === "dismissed" ? "opacity-60" : ""}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="font-mono text-[11.5px] leading-5 text-[#a1a1aa]">{ticket.key ?? t("newTicket")}</span>
+        <span className="font-mono text-[11.5px] leading-5 text-fg-muted">{ticket.key ?? t("newTicket")}</span>
         <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-medium ${STATUS_CLASSES[ticket.status]}`}>{t(`status.${statusKey(ticket)}`)}</span>
       </div>
       {ticket.issueId === null
-        ? <p className="text-[13.5px] font-medium text-[#f4f4f5]">{ticket.title}</p>
+        ? <p className="text-[13.5px] font-medium text-fg">{ticket.title}</p>
         : (
           // a click opens the drawer, keeping the conversation; ⌘/Ctrl-click (or middle click) still opens its page in a new tab
           <Link
@@ -123,7 +123,7 @@ const TicketCard = ({ ticket, focused, onConfirm, onDismiss, onOpenIssue }: Tick
                 onOpenIssue(ticket.issueId)
               }
             }}
-            className={`text-[13.5px] font-medium text-[#f4f4f5] hover:underline ${FOCUS_RING}`}
+            className={`text-[13.5px] font-medium text-fg hover:underline ${FOCUS_RING}`}
           >
             {ticket.title}
           </Link>
@@ -230,7 +230,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
         <ChevronsRight aria-hidden className="size-4" />
       </button>
       {/* The line under the tabs stops 24px short of the card's sides, as the conversation header's does. */}
-      <div className="relative flex shrink-0 items-end justify-center px-2 pb-px after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-[#1f1f23]">
+      <div className="relative flex shrink-0 items-end justify-center px-2 pb-px after:pointer-events-none after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-surface-2">
         {/* The tabs' line is level with the conversation header's (h-14): 8px of card margin, 1px of border,
             7px here and 40px of tabs. The `!`: the browser variant sets its own top margin. Centred, and no
             wider than two tabs need. Above the line, so the selected tab still opens onto the content. */}
@@ -243,7 +243,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
           icon={X}
           aria-label={t("closePanel")}
           onClick={onToggle}
-          className={`absolute right-2 bottom-1 text-[#a1a1aa]! xl:hidden ${ALVY_PANEL_BUTTON}`}
+          className={`absolute right-2 bottom-1 text-fg-muted! xl:hidden ${ALVY_PANEL_BUTTON}`}
         />
       </div>
 
@@ -265,7 +265,7 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
                 ))}
               </ul>
             )
-            : <p className="p-4 text-[13px] text-[#a1a1aa]">{t("noTickets")}</p>
+            : <p className="p-4 text-[13px] text-fg-muted">{t("noTickets")}</p>
         )}
 
         {/* Kept mounted behind the tickets, so that a recording keeps playing. Recordings first, the first one open. */}
@@ -294,8 +294,8 @@ export const AlvyActivityPanel = ({ activity, open, onToggle, onConfirmTicket, o
                     aria-label={t("openFile", { name: file.name })}
                     className={`group relative block rounded-xl ${FOCUS_RING}`}
                   >
-                    <AssistantFileCard file={file} className="pr-10 transition-colors duration-150 group-hover:border-[#3f3f46]" />
-                    <ArrowUpRight aria-hidden className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-[#71717a] transition-colors duration-150 group-hover:text-white" />
+                    <AssistantFileCard file={file} className="pr-10 transition-colors duration-150 group-hover:border-line-strong" />
+                    <ArrowUpRight aria-hidden className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-fg-subtle transition-colors duration-150 group-hover:text-white" />
                   </a>
                 )
                 : <AssistantFileCard file={file} />}

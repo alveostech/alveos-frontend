@@ -36,7 +36,7 @@ export const FileDropZone = ({ id, files, onAdd, onRemove }: FileDropZoneProps) 
         className={`flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-4 text-sm text-zinc-500 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-black dark:text-zinc-400 dark:has-focus-visible:outline-zinc-50 ${
           over
             ? "border-black bg-black/5 dark:border-zinc-50 dark:bg-white/10"
-            : "border-black/20 hover:bg-black/3 dark:border-[#34343c] dark:hover:bg-white/5"
+            : "border-black/20 hover:bg-black/3 dark:border-line-strong dark:hover:bg-white/5"
         }`}
       >
         <Upload aria-hidden className="size-4 shrink-0" strokeWidth={2} />

@@ -25,9 +25,11 @@ type FilterTabsVariant = "underline" | "browser" | "pill"
 
 // The sidebar's gradient and light. Yellow only along the top of the selected tab. On the
 // highlight that slides behind the tabs, rather than on the selected tab itself.
+// Light: a white tab on the page, lifted by its side borders.
 const FILL_SELECTED =
-  "border-x-white/12 border-t-sidebar-accent bg-[linear-gradient(180deg,#2a2a2e_0%,#141416_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]"
-const FILL_UNSELECTED = "border-transparent hover:border-x-white/12 hover:bg-[linear-gradient(180deg,#313136,#18181b)]"
+  "border-x-line border-t-accent-line bg-surface dark:border-x-white/12 dark:bg-[linear-gradient(180deg,#2a2a2e_0%,#141416_100%)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]"
+const FILL_UNSELECTED =
+  "border-transparent hover:border-x-line hover:bg-surface-2 dark:hover:border-x-white/12 dark:hover:bg-[linear-gradient(180deg,#313136,#18181b)]"
 
 type FilterTabsProps<Value extends string> = {
   items: FilterTabItem<Value>[]

@@ -170,7 +170,7 @@ export const VolumeChart = ({
           <DivergingBarChart
             up={series.map((row) => row.resolved)}
             down={series.map((row) => row.received)}
-            upClass="stroke-[#f6e04a]"
+            upClass="stroke-accent"
             downClass="stroke-[#8a8a93]"
             labels={ticks}
             ariaLabel={t("volume")}
@@ -178,11 +178,11 @@ export const VolumeChart = ({
               <div key={row.day} className="flex flex-col gap-1">
                 <span className="font-medium">{date(row.day)}</span>
                 {(["resolved", "received"] as const).map((key) => (
-                  <span key={key} className="flex justify-between gap-4 text-[#a1a1aa]">
-                    <LegendDot colorClass={key === "resolved" ? "bg-[#f6e04a]" : "bg-[#8a8a93]"}>
+                  <span key={key} className="flex justify-between gap-4 text-fg-muted">
+                    <LegendDot colorClass={key === "resolved" ? "bg-accent" : "bg-[#8a8a93]"}>
                       {t(`volumeChart.${key}`)}
                     </LegendDot>
-                    <span className="text-[#e4e4e7] tabular-nums">{format.number(row[key])}</span>
+                    <span className="text-fg-soft tabular-nums">{format.number(row[key])}</span>
                   </span>
                 ))}
               </div>
