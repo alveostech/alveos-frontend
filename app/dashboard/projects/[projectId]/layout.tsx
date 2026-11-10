@@ -112,7 +112,7 @@ const LoadedProjectLayout = ({ project, setProject, children }: LoadedProjectLay
               </span>
               <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
             </Button>
-            {issuesTab && <NewIssueButton departmentId={project.leadDepartment.id} project={project} />}
+            {issuesTab && <NewIssueButton departmentId={project.leadDepartment.id} projectId={project.id} />}
           </>
         }
         // The tabs sit on the title's row, so the header has no row under it.

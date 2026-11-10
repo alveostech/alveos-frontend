@@ -13,8 +13,8 @@ import { NewIssueModal } from "./NewIssueModal"
 type NewIssueButtonProps = Pick<ComponentProps<typeof Button>, "variant" | "icon" | "iconPosition"> & {
   /** Pre-fills the department, e.g. on its page. */
   departmentId?: number
-  /** Pre-fills the project, e.g. on its page. */
-  project?: { id: number, name: string } | null
+  /** Pre-fills the project (and, without `departmentId`, one of its departments), e.g. on its page or the issues filtered by it. */
+  projectId?: number | null
 }
 
 /**
@@ -22,7 +22,7 @@ type NewIssueButtonProps = Pick<ComponentProps<typeof Button>, "variant" | "icon
  * admins create issues in any of its departments, member of it or not, so for them the button is always
  * clickable; everyone else in the departments they belong to.
  */
-export const NewIssueButton = ({ departmentId, project = null, variant, icon = Plus, iconPosition }: NewIssueButtonProps) => {
+export const NewIssueButton = ({ departmentId, projectId = null, variant, icon = Plus, iconPosition }: NewIssueButtonProps) => {
   const t = useTranslations("newIssueModal")
   const router = useRouter()
   const { memberships, activeOrganizationId } = useSession()
@@ -64,7 +64,7 @@ export const NewIssueButton = ({ departmentId, project = null, variant, icon = P
           departments={departments}
           followerCandidates={followerCandidates}
           departmentId={departmentId}
-          project={project}
+          projectId={projectId}
         />
       )}
     </>

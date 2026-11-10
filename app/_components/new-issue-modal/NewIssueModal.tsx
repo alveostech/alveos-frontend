@@ -15,6 +15,7 @@ import { SourceFilePicker } from "./SourceFilePicker"
 import { useSourceFile } from "./use-source-file"
 import { useDepartmentFilterOptions } from "@/app/_lib/issues/use-department-filter-options"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
+import { useProjects } from "@/app/_lib/issues/use-projects"
 import client from "@/sdk/client"
 import { applyIssueProposal, emptyDraft, missingValuesOf, toCreateIssueBody, type CreateIssueBody, type IssueDraft, typeFieldsOf } from "./issue-draft"
 import { IssueFormStep } from "./IssueFormStep"
@@ -33,8 +34,8 @@ type NewIssueModalProps = {
   followerCandidates: FollowerCandidate[]
   /** Pre-filled from a department or project page. With a single type to pick, step 1 is skipped. */
   departmentId?: number
-  /** Pre-filled from a project page. */
-  project?: Ref | null
+  /** Pre-filled from a project page or the issues filtered by a project. With no `departmentId`, it picks the department too. */
+  projectId?: number | null
   /**
    * An issue proposed elsewhere (e.g. by Alvy), edited here: the form opens filled in with it, and
    * `onSubmit` makes the issue instead of `createIssue` (`false` when it was refused). No file, no "Create another".
@@ -53,17 +54,23 @@ export type IssueProposalSource = {
  * Creates an issue in two steps: its home department and type, then the type's form.
  * Listings on the page load again once it's saved.
  */
-export const NewIssueModal = ({ open, onClose, departments, followerCandidates, departmentId: initialDepartmentId, project = null, proposal }: NewIssueModalProps) => {
+export const NewIssueModal = ({ open, onClose, departments, followerCandidates, departmentId: givenDepartmentId, projectId = null, proposal }: NewIssueModalProps) => {
   const t = useTranslations("newIssueModal")
   const tDialog = useTranslations("dialog")
   const { openIssue } = useIssueDrawerQueryState()
   const { toast, show, dismiss } = useToast()
+  const { projects } = useProjects("mine")
+  // with only a project: its first department the user can create issues in, the lead one first
+  const projectDepartmentId = projectId === null
+    ? undefined
+    : projects?.find((candidate) => candidate.id === projectId)?.departments.find(({ id }) => departments.some((candidate) => candidate.id === id))?.id
+  const initialDepartmentId = givenDepartmentId ?? projectDepartmentId
 
-  // as on each opening below: it may be mounted open
-  const [departmentId, setDepartmentId] = useState(proposal?.departmentId ?? initialDepartmentId)
+  // as on each opening below: it may be mounted open. The project's department is picked at render, as projects may still be loading
+  const [departmentId, setDepartmentId] = useState(proposal?.departmentId ?? givenDepartmentId)
   const [typeId, setTypeId] = useState<number | null>(proposal?.typeId ?? null)
   const [continued, setContinued] = useState(proposal !== undefined)
-  const [draft, setDraft] = useState<IssueDraft>(() => proposal?.draft ?? emptyDraft(project))
+  const [draft, setDraft] = useState<IssueDraft>(() => proposal?.draft ?? emptyDraft(projectId))
   const [showErrors, setShowErrors] = useState(false)
   const [createAnother, setCreateAnother] = useState(false)
   /** The message for the last issue made with "Create another" on, shown in the footer: a toast would sit behind the dialog. */
@@ -75,11 +82,11 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
   if (open !== wasOpen) {
     setWasOpen(open)
     if (open) {
-      setDepartmentId(proposal?.departmentId ?? initialDepartmentId)
+      setDepartmentId(proposal?.departmentId ?? givenDepartmentId)
       setTypeId(proposal?.typeId ?? null)
       // a proposal already has its department and type: straight to its form
       setContinued(proposal !== undefined)
-      setDraft(proposal?.draft ?? emptyDraft(project))
+      setDraft(proposal?.draft ?? emptyDraft(projectId))
       setShowErrors(false)
       setCreateAnother(false)
       setLastCreated(null)
@@ -87,7 +94,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
     }
   }
 
-  const department = departments.find((candidate) => candidate.id === departmentId) ?? departments[0]
+  const department = departments.find((candidate) => candidate.id === (departmentId ?? initialDepartmentId)) ?? departments[0]
   const { issueTypes, fields } = useDepartmentIssueTypes(department.id)
   const { members, labels } = useDepartmentFilterOptions(department.id)
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)

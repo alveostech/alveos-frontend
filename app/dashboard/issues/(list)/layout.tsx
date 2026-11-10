@@ -1,6 +1,7 @@
 "use client"
 
 import { usePathname } from "next/navigation"
+import { parseAsInteger, useQueryStates } from "nuqs"
 import { useTranslations } from "next-intl"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { NewIssueButton } from "@/app/_components/new-issue-modal/NewIssueButton"
@@ -13,6 +14,8 @@ const FILL_VIEWPORT_PATHS = ["/dashboard/issues/my-work", "/dashboard/issues/all
 const IssuesLayout = ({ children }: LayoutProps<"/dashboard/issues">) => {
   const t = useTranslations("issues")
   const pathname = usePathname()
+  // the department and project the tabs are filtered by (?department=, ?project=): a new issue starts there
+  const [{ department, project }] = useQueryStates({ department: parseAsInteger, project: parseAsInteger })
 
   return (
     <DashboardPage
@@ -26,7 +29,7 @@ const IssuesLayout = ({ children }: LayoutProps<"/dashboard/issues">) => {
           placeholder={t("searchPlaceholder")}
         />
       }
-      headerActions={<NewIssueButton variant="accent" />}
+      headerActions={<NewIssueButton variant="accent" departmentId={department ?? undefined} projectId={project} />}
       headerBottom={<IssuesTabs />}
     >
       {children}

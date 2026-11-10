@@ -6,8 +6,6 @@ import type client from "@/sdk/client"
 
 export type CreateIssueBody = Parameters<typeof client.issues.createIssue>[0]
 
-type Ref = { id: number, name: string }
-
 /** A custom field's value while typing: option ids for selects, several for a multi-select. */
 export type DraftFieldValue = string | string[]
 
@@ -32,14 +30,14 @@ export type IssueDraft = {
   fields: Record<number, DraftFieldValue>
 }
 
-export const emptyDraft = (project: Ref | null): IssueDraft => ({
+export const emptyDraft = (projectId: number | null): IssueDraft => ({
   title: "",
   description: "",
   requester: "",
   assignees: [],
   priority: "MEDIUM",
   due: "",
-  projectId: project ? String(project.id) : "",
+  projectId: projectId === null ? "" : String(projectId),
   labels: [],
   followers: { personIds: [], departmentIds: [] },
   checklist: [],
