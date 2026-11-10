@@ -3468,5 +3468,13 @@
   "archiveDeletionNote": {
     "kept": "Rămâne arhivat până când este șters",
     "deletedIn": "{days, plural, =0 {Șters automat la noapte} one {Șters automat peste # zi} other {Șters automat peste # zile}}"
+  },
+  "projectCardMenu": {
+    "label": "Acțiuni pentru {name}",
+    "settings": "Setări",
+    "complete": "Marchează ca finalizat",
+    "reopen": "Redeschide",
+    "archive": "Arhivează",
+    "saveError": "Nu s-a putut salva. Încearcă din nou."
   }
 }

@@ -3468,5 +3468,13 @@
   "archiveDeletionNote": {
     "kept": "Stays archived until it's deleted",
     "deletedIn": "{days, plural, =0 {Deleted automatically tonight} one {Deleted automatically in # day} other {Deleted automatically in # days}}"
+  },
+  "projectCardMenu": {
+    "label": "Actions for {name}",
+    "settings": "Settings",
+    "complete": "Mark as completed",
+    "reopen": "Reopen",
+    "archive": "Archive",
+    "saveError": "Couldn't save. Try again."
   }
 }

@@ -3468,5 +3468,13 @@
   "archiveDeletionNote": {
     "kept": "Bleibt archiviert, bis es gelöscht wird",
     "deletedIn": "{days, plural, =0 {Wird heute Nacht automatisch gelöscht} one {Wird in # Tag automatisch gelöscht} other {Wird in # Tagen automatisch gelöscht}}"
+  },
+  "projectCardMenu": {
+    "label": "Aktionen für {name}",
+    "settings": "Einstellungen",
+    "complete": "Als abgeschlossen markieren",
+    "reopen": "Wieder öffnen",
+    "archive": "Archivieren",
+    "saveError": "Speichern fehlgeschlagen. Versuch es erneut."
   }
 }

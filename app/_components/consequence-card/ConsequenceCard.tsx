@@ -20,6 +20,23 @@ const ICON_CLASSES: Record<Consequence["tone"], string> = {
   lost: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
 }
 
+/** The lines of what an action will do, each marked as kept or lost; also on its own, e.g. inside a dialog. */
+export const ConsequenceList = ({ items }: { items: Consequence[] }) => (
+  <ul className="flex flex-col gap-2.5">
+    {items.map((item) => {
+      const Icon = item.tone === "kept" ? Check : X
+      return (
+        <li key={item.id} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
+          <span aria-hidden className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full ${ICON_CLASSES[item.tone]}`}>
+            <Icon className="size-3" strokeWidth={2.5} />
+          </span>
+          <span>{item.content}</span>
+        </li>
+      )
+    })}
+  </ul>
+)
+
 /** What a destructive action will do, line by line, before confirming it in place. */
 export const ConsequenceCard = ({ title, items, footer }: ConsequenceCardProps) => {
   const titleId = useId()
@@ -32,19 +49,7 @@ export const ConsequenceCard = ({ title, items, footer }: ConsequenceCardProps) 
         <TriangleAlert aria-hidden className="size-4 shrink-0 text-red-700 dark:text-red-400" />
         {title}
       </h2>
-      <ul className="flex flex-col gap-2.5">
-        {items.map((item) => {
-          const Icon = item.tone === "kept" ? Check : X
-          return (
-            <li key={item.id} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
-              <span aria-hidden className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full ${ICON_CLASSES[item.tone]}`}>
-                <Icon className="size-3" strokeWidth={2.5} />
-              </span>
-              <span>{item.content}</span>
-            </li>
-          )
-        })}
-      </ul>
+      <ConsequenceList items={items} />
       <div className="flex flex-wrap items-center justify-end gap-2">{footer}</div>
     </section>
   )

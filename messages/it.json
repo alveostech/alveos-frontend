@@ -3468,5 +3468,13 @@
   "archiveDeletionNote": {
     "kept": "Resta archiviato finché non viene eliminato",
     "deletedIn": "{days, plural, =0 {Eliminato automaticamente stanotte} one {Eliminato automaticamente tra # giorno} other {Eliminato automaticamente tra # giorni}}"
+  },
+  "projectCardMenu": {
+    "label": "Azioni per {name}",
+    "settings": "Impostazioni",
+    "complete": "Segna come completato",
+    "reopen": "Riapri",
+    "archive": "Archivia",
+    "saveError": "Impossibile salvare. Riprova."
   }
 }
