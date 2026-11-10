@@ -2,15 +2,10 @@
 @plugin "@tailwindcss/typography";
 
 /* Inside the dashboard, dark follows the theme the person picked (data-theme on .dashboard-theme, from the
-   theme cookie); elsewhere (login and the like) it still follows the system. */
+   theme cookie); elsewhere (login and the like) the screens are always light. */
 @custom-variant dark {
   &:where(.dashboard-theme[data-theme="dark"], .dashboard-theme[data-theme="dark"] *) {
     @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:not(.dashboard-theme, .dashboard-theme *)) {
-      @slot;
-    }
   }
 }
 
@@ -58,7 +53,7 @@
   --foreground: #171717;
 }
 
-/* The dashboard, dark (the default) and light. Tokens that only had a dark value get their light one here. */
+/* The dashboard, light (the default) and dark. Tokens that only had a dark value get their light one here. */
 .dashboard-theme {
   font-family: var(--font-sans);
 }
@@ -263,13 +258,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {

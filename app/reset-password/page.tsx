@@ -17,7 +17,7 @@ type InvalidReason = "NOT_FOUND" | "EXPIRED" | "ALREADY_USED"
 
 const reasonOf = (data: unknown): InvalidReason => (data as { reason?: InvalidReason }).reason ?? "NOT_FOUND"
 
-const LINK_CLASS = "font-medium text-black underline-offset-4 hover:underline dark:text-zinc-50"
+const LINK_CLASS = "font-medium text-fg underline-offset-4 hover:underline"
 
 /** Where a reset link lands: a new password, then signed in (every other session ends). */
 const ResetPasswordPage = () => {

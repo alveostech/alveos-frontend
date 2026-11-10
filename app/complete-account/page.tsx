@@ -26,7 +26,7 @@ type InviteState =
 
 const reasonOf = (data: unknown): InvalidReason => (data as { reason?: InvalidReason }).reason ?? "NOT_FOUND"
 
-const LINK_CLASS = "font-medium text-black underline-offset-4 hover:underline dark:text-zinc-50"
+const LINK_CLASS = "font-medium text-fg underline-offset-4 hover:underline"
 
 /** Where an invited person finishes their account: name, password, then straight into the dashboard. */
 const CompleteAccountPage = () => {

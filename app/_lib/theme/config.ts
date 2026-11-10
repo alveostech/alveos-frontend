@@ -2,8 +2,8 @@ export const themes = ["light", "dark"] as const
 
 export type Theme = (typeof themes)[number]
 
-/** Until someone picks one, the dashboard stays as it has always been: dark. */
-export const defaultTheme: Theme = "dark"
+/** Until someone picks one, the dashboard is light. */
+export const defaultTheme: Theme = "light"
 
 export const THEME_COOKIE = "theme"
 

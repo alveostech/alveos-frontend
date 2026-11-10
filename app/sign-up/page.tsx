@@ -8,7 +8,7 @@ import { AuthLayout } from "@/app/_components/auth-layout/AuthLayout"
 import { Button } from "@/app/_components/button/Button"
 import { Input } from "@/app/_components/input/Input"
 
-const LINK_CLASS = "font-medium text-black underline-offset-4 hover:underline dark:text-zinc-50"
+const LINK_CLASS = "font-medium text-fg underline-offset-4 hover:underline"
 
 /**
  * Asks for a name and an email; the emailed link opens /complete-account, where the password is set.

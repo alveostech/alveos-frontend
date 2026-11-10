@@ -13,7 +13,7 @@ import { safeNextPath } from "@/app/_lib/auth/safe-next-path"
 
 type LoginError = "invalid" | "tooMany" | "network" | "failed"
 
-const LINK_CLASS = "font-medium text-black underline-offset-4 hover:underline dark:text-zinc-50"
+const LINK_CLASS = "font-medium text-fg underline-offset-4 hover:underline"
 
 const LoginPage = () => {
   const t = useTranslations("login")

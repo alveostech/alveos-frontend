@@ -8,7 +8,7 @@ import { AuthLayout } from "@/app/_components/auth-layout/AuthLayout"
 import { Button } from "@/app/_components/button/Button"
 import { Input } from "@/app/_components/input/Input"
 
-const LINK_CLASS = "font-medium text-black underline-offset-4 hover:underline dark:text-zinc-50"
+const LINK_CLASS = "font-medium text-fg underline-offset-4 hover:underline"
 
 /** Asks for a reset link. The answer never says whether the account exists (neither does the API). */
 const ForgotPasswordPage = () => {
