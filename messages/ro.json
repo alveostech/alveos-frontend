@@ -2163,6 +2163,7 @@
       "organizations": "Organizații",
       "users": "Utilizatori",
       "team": "Staff",
+      "prompts": "Prompturi",
       "prices": "Prețuri",
       "audit": "Jurnal de audit"
     },
@@ -2218,7 +2219,10 @@
         "USER_BLOCKED": "Cont blocat",
         "USER_UNBLOCKED": "Cont deblocat",
         "ORGANIZATION_BLOCKED": "Organizație blocată",
-        "ORGANIZATION_UNBLOCKED": "Organizație deblocată"
+        "ORGANIZATION_UNBLOCKED": "Organizație deblocată",
+        "AI_PROMPT_DRAFT_SAVED": "Ciornă de prompt salvată",
+        "AI_PROMPT_ACTIVATED": "Versiune de prompt pusă în uz",
+        "AI_PROMPT_RESET": "Prompt resetat"
       }
     },
     "prices": {
@@ -2316,6 +2320,58 @@
         "title": "Deblochezi {name}?",
         "body": "Membrii pot modifica din nou și pot folosi AI, iar activitățile în fundal care au așteptat se reiau.",
         "confirm": "Deblochează"
+      },
+      "prompts": "Prompturi",
+      "promptsIntro": "Versiunile proprii ale acestei organizații au prioritate față de cele globale."
+    },
+    "prompts": {
+      "intro": "Prompturile de sistem pe care le primește fiecare organizație, dacă nu are propriile prompturi. O modificare se salvează ca ciornă, se încearcă pe date reale, apoi se pune în uz."
+    },
+    "prompt": {
+      "loadError": "Acest prompt nu a putut fi încărcat. Reîncarcă pagina pentru a încerca din nou.",
+      "backToPrompts": "Toate prompturile",
+      "backToOrganization": "Înapoi la {name}",
+      "scopeGlobal": "Global",
+      "scopeOrganization": "Doar {name}",
+      "sources": {
+        "ORGANIZATION": "Versiunea organizației în uz",
+        "GLOBAL": "Versiunea globală în uz",
+        "DEFAULT": "Implicitul în uz"
+      },
+      "globalChanged": "Promptul global s-a schimbat după ce a fost scrisă versiunea acestei organizații. Verifică dacă se mai potrivește.",
+      "editor": "Prompt",
+      "placeholders": "Păstrează {names}: aplicația le completează înainte de trimitere.",
+      "jsonNote": "Răspunsul este citit ca JSON: forma lui o stabilește aplicația, nu promptul.",
+      "warningsTitle": "Salvată, dar verifică:",
+      "saveDraft": "Salvează ciorna",
+      "activate": "Pune în uz",
+      "resetGlobal": "Înapoi la implicit",
+      "resetOrganization": "Înapoi la promptul global",
+      "stateEdited": "Modificări nesalvate: salvează o ciornă ca s-o încerci.",
+      "stateSaved": "Ciornă salvată: previzualizeaz-o înainte s-o pui în uz.",
+      "statePreviewed": "Previzualizată: poate fi pusă în uz.",
+      "stateActive": "Aceasta este versiunea în uz.",
+      "actionError": "Nu a funcționat. Încearcă din nou.",
+      "savedToast": "Ciornă salvată.",
+      "activatedToast": "Versiune în uz.",
+      "resetToast": "Prompt resetat.",
+      "changes": "Modificări",
+      "changesDescription": "Editorul față de ce trimite acum acest domeniu.",
+      "history": "Istoric",
+      "noHistory": "Nicio versiune scrisă încă: este în uz implicitul.",
+      "versionLabel": "{date} · {author}",
+      "deletedAccount": "Cont șters",
+      "inUse": "În uz",
+      "previewed": "Previzualizată",
+      "showDiff": "Modificări",
+      "hideDiff": "Ascunde modificările",
+      "load": "Deschide",
+      "resetModal": {
+        "titleGlobal": "Revii la promptul implicit?",
+        "titleOrganization": "Revii la promptul global pentru {name}?",
+        "bodyGlobal": "Fiecare organizație fără o versiune proprie primește din nou promptul din cod. Versiunile rămân în istoric.",
+        "bodyOrganization": "Această organizație primește din nou promptul global. Versiunile ei rămân în istoric.",
+        "confirm": "Resetează"
       }
     }
   },
@@ -2441,7 +2497,119 @@
       "REPLY_DRAFT": "Ciorne de răspuns",
       "ARTICLE_DRAFT": "Ciorne de articol",
       "TRANSCRIPTION": "Transcrieri",
-      "CREATION_DRAFT": "Creare cu AI"
+      "CREATION_DRAFT": "Creare cu AI",
+      "PROMPT_PREVIEW": "Previzualizări de prompturi (intern)"
+    }
+  },
+  "aiPrompts": {
+    "ASSISTANT": {
+      "name": "Alvy",
+      "description": "Răspunde la întrebări în aplicație, caută informații și propune acțiuni."
+    },
+    "REPLY_DRAFT": {
+      "name": "Ciorne de răspuns",
+      "description": "Scrie următorul răspuns al echipei către cel care a deschis tichetul."
+    },
+    "ISSUE_ARTICLE_DRAFT": {
+      "name": "Articole din tichete",
+      "description": "Transformă un tichet rezolvat într-un articol al bazei de cunoștințe."
+    },
+    "DOCUMENT_ARTICLE_DRAFT": {
+      "name": "Articole din documente",
+      "description": "Transformă un document, o imagine sau o înregistrare din baza de cunoștințe într-un articol."
+    },
+    "SOURCE_REVIEW": {
+      "name": "Revizuirea surselor",
+      "description": "Citește o sursă atașată unui tichet și propune modificări."
+    },
+    "TRANSCRIPTION_SPEAKERS": {
+      "name": "Vorbitorii transcrierilor",
+      "description": "Descrie vorbitorii unei înregistrări, ca cel care a încărcat-o să le dea nume."
+    },
+    "ORGANIZATION_CREATION": {
+      "name": "Crearea organizației",
+      "description": "Conversația care creează o organizație din fișiere."
+    },
+    "PROJECT_CREATION": {
+      "name": "Crearea proiectului",
+      "description": "Conversația care creează un proiect din fișiere."
+    },
+    "ISSUE_FROM_FILE": {
+      "name": "Tichete din fișiere",
+      "description": "Citește dintr-un fișier câmpurile unui tichet nou."
+    },
+    "CREATION_SUMMARY": {
+      "name": "Rezumatul creării",
+      "description": "Articolul de prezentare scris când se creează o organizație sau un proiect."
+    }
+  },
+  "aiPromptWarnings": {
+    "MISSING_PLACEHOLDER": "'{{'{value}'}}' a dispărut: aplicația nu-l poate completa, deci acea parte se pierde.",
+    "UNKNOWN_PLACEHOLDER": "'{{'{value}'}}' nu este completat de aplicație: modelul îl citește așa cum e.",
+    "MISSING_TOOL": "{value} nu mai este menționat: modelul ar putea să nu-l mai folosească.",
+    "UNKNOWN_TOOL": "{value} nu este un tool pe care modelul îl are.",
+    "MISSING_CITATIONS": "Nicio citare ca [2]: răspunsurile ar putea să nu mai citeze baza de cunoștințe afișată sub ele.",
+    "MISSING_ISSUE_KEYS": "Nicio cheie de tichet ca SUP-12: răspunsurile ar putea să nu mai numească tichetele în forma pe care aplicația o leagă."
+  },
+  "aiPromptsTable": {
+    "loadError": "Prompturile nu au putut fi încărcate. Reîncarcă pagina pentru a încerca din nou.",
+    "globalChanged": "Global schimbat",
+    "deletedAccount": "Cont șters",
+    "sources": {
+      "ORGANIZATION": "Propriu",
+      "GLOBAL": "Global",
+      "DEFAULT": "Implicit"
+    },
+    "columns": {
+      "prompt": "Prompt",
+      "source": "În uz",
+      "changed": "Din"
+    }
+  },
+  "aiPromptPreviewPanel": {
+    "title": "Previzualizare",
+    "targets": {
+      "ASSISTANT_QUESTION": "O întrebare pentru Alvy, cu răspunsul pe care l-ar vedea un membru al organizației.",
+      "ISSUE": "Un tichet, după ID (în adresa paginii lui).",
+      "ISSUE_SOURCE": "O sursă atașată unui tichet, după ID.",
+      "TRANSCRIPTION": "O transcriere terminată, după ID.",
+      "KNOWLEDGE_DOCUMENT": "Un document din baza de cunoștințe, după ID.",
+      "CREATION_DRAFT": "Ciorna de creare a unei organizații sau a unui proiect, după ID.",
+      "ISSUE_DRAFT": "Ciorna de creare a unui tichet cu fișierul ei, după ID."
+    },
+    "fields": {
+      "organizationId": "ID-ul organizației",
+      "userId": "ID-ul de utilizator al membrului",
+      "question": "Întrebare",
+      "departmentId": "ID-ul departamentului (opțional)",
+      "issueId": "ID-ul tichetului",
+      "sourceId": "ID-ul sursei",
+      "transcriptionId": "ID-ul transcrierii",
+      "itemId": "ID-ul documentului",
+      "draftId": "ID-ul ciornei",
+      "message": "Mesaj nou (opțional)",
+      "typeId": "ID-ul tipului de tichet (opțional)",
+      "locale": "Limbă"
+    },
+    "invalidId": "Introdu un ID: doar cifre.",
+    "required": "Completează acest câmp.",
+    "compare": "Rulează și promptul în uz, pentru comparație",
+    "run": "Rulează previzualizarea",
+    "saveFirst": "Salvează ciorna ca s-o încerci.",
+    "failed": "Previzualizarea nu a rulat. Încearcă din nou.",
+    "draftOutput": "Această ciornă",
+    "currentOutput": "Promptul în uz",
+    "emptyAnswer": "Niciun răspuns.",
+    "toolCalls": "Tool-uri folosite",
+    "notSaved": "(nimic salvat)"
+  },
+  "promptDiff": {
+    "label": "Modificări",
+    "same": "Nicio modificare.",
+    "kinds": {
+      "same": "Neschimbată:",
+      "added": "Adăugată:",
+      "removed": "Eliminată:"
     }
   },
   "signUp": {

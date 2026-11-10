@@ -21,6 +21,9 @@ const ACTIONS = [
   "USER_UNBLOCKED",
   "ORGANIZATION_BLOCKED",
   "ORGANIZATION_UNBLOCKED",
+  "AI_PROMPT_DRAFT_SAVED",
+  "AI_PROMPT_ACTIVATED",
+  "AI_PROMPT_RESET",
 ] as const
 type AuditAction = (typeof ACTIONS)[number]
 const ANY = "any"

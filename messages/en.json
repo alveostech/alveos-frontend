@@ -2163,6 +2163,7 @@
       "organizations": "Organizations",
       "users": "Users",
       "team": "Staff",
+      "prompts": "Prompts",
       "prices": "Prices",
       "audit": "Audit log"
     },
@@ -2218,7 +2219,10 @@
         "USER_BLOCKED": "Blocked an account",
         "USER_UNBLOCKED": "Unblocked an account",
         "ORGANIZATION_BLOCKED": "Blocked an organization",
-        "ORGANIZATION_UNBLOCKED": "Unblocked an organization"
+        "ORGANIZATION_UNBLOCKED": "Unblocked an organization",
+        "AI_PROMPT_DRAFT_SAVED": "Saved a prompt draft",
+        "AI_PROMPT_ACTIVATED": "Put a prompt version in use",
+        "AI_PROMPT_RESET": "Reset a prompt"
       }
     },
     "prices": {
@@ -2316,6 +2320,58 @@
         "title": "Unblock {name}?",
         "body": "Its members can change things and use AI again, and the background work that waited resumes.",
         "confirm": "Unblock"
+      },
+      "prompts": "Prompts",
+      "promptsIntro": "This organization’s own versions win over the global ones."
+    },
+    "prompts": {
+      "intro": "The system prompts every organization gets, unless it has its own. A change is saved as a draft, tried on real data, then put in use."
+    },
+    "prompt": {
+      "loadError": "Couldn’t load this prompt. Reload the page to try again.",
+      "backToPrompts": "All prompts",
+      "backToOrganization": "Back to {name}",
+      "scopeGlobal": "Global",
+      "scopeOrganization": "Only {name}",
+      "sources": {
+        "ORGANIZATION": "Organization’s own in use",
+        "GLOBAL": "Global version in use",
+        "DEFAULT": "Default in use"
+      },
+      "globalChanged": "The global prompt changed after this organization’s version was written. Check whether it still fits.",
+      "editor": "Prompt",
+      "placeholders": "Keep {names}: the app fills them in before sending.",
+      "jsonNote": "The answer is read as JSON: its shape is set by the app, not by the prompt.",
+      "warningsTitle": "Saved, but check this:",
+      "saveDraft": "Save draft",
+      "activate": "Put in use",
+      "resetGlobal": "Back to the default",
+      "resetOrganization": "Back to the global prompt",
+      "stateEdited": "Unsaved changes: save a draft to try it.",
+      "stateSaved": "Draft saved: preview it before putting it in use.",
+      "statePreviewed": "Previewed: it can be put in use.",
+      "stateActive": "This is the version in use.",
+      "actionError": "That didn’t work. Try again.",
+      "savedToast": "Draft saved.",
+      "activatedToast": "Version in use.",
+      "resetToast": "Prompt reset.",
+      "changes": "Changes",
+      "changesDescription": "The editor against what this scope sends now.",
+      "history": "History",
+      "noHistory": "No version written yet: the default is in use.",
+      "versionLabel": "{date} · {author}",
+      "deletedAccount": "Deleted account",
+      "inUse": "In use",
+      "previewed": "Previewed",
+      "showDiff": "Changes",
+      "hideDiff": "Hide changes",
+      "load": "Open",
+      "resetModal": {
+        "titleGlobal": "Go back to the default prompt?",
+        "titleOrganization": "Go back to the global prompt for {name}?",
+        "bodyGlobal": "Every organization without its own version gets the prompt in the code again. The versions stay in the history.",
+        "bodyOrganization": "This organization gets the global prompt again. Its versions stay in the history.",
+        "confirm": "Reset"
       }
     }
   },
@@ -2441,7 +2497,119 @@
       "REPLY_DRAFT": "Reply drafts",
       "ARTICLE_DRAFT": "Article drafts",
       "TRANSCRIPTION": "Transcriptions",
-      "CREATION_DRAFT": "AI creation"
+      "CREATION_DRAFT": "AI creation",
+      "PROMPT_PREVIEW": "Prompt previews (internal)"
+    }
+  },
+  "aiPrompts": {
+    "ASSISTANT": {
+      "name": "Alvy",
+      "description": "Answers questions in the app, looks things up and proposes actions."
+    },
+    "REPLY_DRAFT": {
+      "name": "Reply drafts",
+      "description": "Drafts the team’s next reply to an issue’s requester."
+    },
+    "ISSUE_ARTICLE_DRAFT": {
+      "name": "Articles from issues",
+      "description": "Turns a solved issue into a knowledge base article."
+    },
+    "DOCUMENT_ARTICLE_DRAFT": {
+      "name": "Articles from documents",
+      "description": "Turns a document, image or recording of the knowledge base into an article."
+    },
+    "SOURCE_REVIEW": {
+      "name": "Source reviews",
+      "description": "Reads a source attached to an issue and proposes changes to it."
+    },
+    "TRANSCRIPTION_SPEAKERS": {
+      "name": "Transcript speakers",
+      "description": "Describes a recording’s speakers so the uploader can name them."
+    },
+    "ORGANIZATION_CREATION": {
+      "name": "Organization creation",
+      "description": "The conversation that creates an organization from files."
+    },
+    "PROJECT_CREATION": {
+      "name": "Project creation",
+      "description": "The conversation that creates a project from files."
+    },
+    "ISSUE_FROM_FILE": {
+      "name": "Issues from files",
+      "description": "Reads a new issue’s fields from a file."
+    },
+    "CREATION_SUMMARY": {
+      "name": "Creation summary",
+      "description": "The overview article written when an organization or a project is created."
+    }
+  },
+  "aiPromptWarnings": {
+    "MISSING_PLACEHOLDER": "'{{'{value}'}}' is gone: the app can’t fill it in, so that part is lost.",
+    "UNKNOWN_PLACEHOLDER": "'{{'{value}'}}' isn’t filled in by the app: the model reads it as it is.",
+    "MISSING_TOOL": "{value} isn’t mentioned any more: the model may stop using it.",
+    "UNKNOWN_TOOL": "{value} isn’t a tool the model has.",
+    "MISSING_CITATIONS": "No citation like [2] left: answers may stop citing the knowledge base shown under them.",
+    "MISSING_ISSUE_KEYS": "No issue key like SUP-12 left: answers may stop naming issues in the form the app links."
+  },
+  "aiPromptsTable": {
+    "loadError": "Couldn’t load the prompts. Reload the page to try again.",
+    "globalChanged": "Global changed",
+    "deletedAccount": "Deleted account",
+    "sources": {
+      "ORGANIZATION": "Own",
+      "GLOBAL": "Global",
+      "DEFAULT": "Default"
+    },
+    "columns": {
+      "prompt": "Prompt",
+      "source": "In use",
+      "changed": "Since"
+    }
+  },
+  "aiPromptPreviewPanel": {
+    "title": "Preview",
+    "targets": {
+      "ASSISTANT_QUESTION": "A question to Alvy, answered as a member of the organization sees it.",
+      "ISSUE": "An issue, by its id (in its page’s address).",
+      "ISSUE_SOURCE": "A source attached to an issue, by its id.",
+      "TRANSCRIPTION": "A finished transcription, by its id.",
+      "KNOWLEDGE_DOCUMENT": "A document of the knowledge base, by its id.",
+      "CREATION_DRAFT": "An organization’s or a project’s creation draft, by its id.",
+      "ISSUE_DRAFT": "An issue’s creation draft with its file, by its id."
+    },
+    "fields": {
+      "organizationId": "Organization ID",
+      "userId": "Member’s user ID",
+      "question": "Question",
+      "departmentId": "Department ID (optional)",
+      "issueId": "Issue ID",
+      "sourceId": "Source ID",
+      "transcriptionId": "Transcription ID",
+      "itemId": "Document ID",
+      "draftId": "Draft ID",
+      "message": "New message (optional)",
+      "typeId": "Issue type ID (optional)",
+      "locale": "Language"
+    },
+    "invalidId": "Enter an ID: digits only.",
+    "required": "Fill this in.",
+    "compare": "Also run the prompt in use, to compare",
+    "run": "Run preview",
+    "saveFirst": "Save the draft to try it.",
+    "failed": "The preview didn’t run. Try again.",
+    "draftOutput": "This draft",
+    "currentOutput": "The prompt in use",
+    "emptyAnswer": "No answer.",
+    "toolCalls": "Tools used",
+    "notSaved": "(nothing saved)"
+  },
+  "promptDiff": {
+    "label": "Changes",
+    "same": "No changes.",
+    "kinds": {
+      "same": "Unchanged:",
+      "added": "Added:",
+      "removed": "Removed:"
     }
   },
   "signUp": {

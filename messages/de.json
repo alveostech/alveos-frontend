@@ -2163,6 +2163,7 @@
       "organizations": "Organisationen",
       "users": "Nutzer",
       "team": "Staff",
+      "prompts": "Prompts",
       "prices": "Preise",
       "audit": "Audit-Log"
     },
@@ -2218,7 +2219,10 @@
         "USER_BLOCKED": "Konto gesperrt",
         "USER_UNBLOCKED": "Konto entsperrt",
         "ORGANIZATION_BLOCKED": "Organisation gesperrt",
-        "ORGANIZATION_UNBLOCKED": "Organisation entsperrt"
+        "ORGANIZATION_UNBLOCKED": "Organisation entsperrt",
+        "AI_PROMPT_DRAFT_SAVED": "Prompt-Entwurf gespeichert",
+        "AI_PROMPT_ACTIVATED": "Prompt-Version in Gebrauch genommen",
+        "AI_PROMPT_RESET": "Prompt zurückgesetzt"
       }
     },
     "prices": {
@@ -2316,6 +2320,58 @@
         "title": "{name} entsperren?",
         "body": "Die Mitglieder können wieder Änderungen vornehmen und KI nutzen, und die wartenden Hintergrundaufgaben laufen weiter.",
         "confirm": "Entsperren"
+      },
+      "prompts": "Prompts",
+      "promptsIntro": "Die eigenen Versionen dieser Organisation gehen den globalen vor."
+    },
+    "prompts": {
+      "intro": "Die System-Prompts, die jede Organisation bekommt, sofern sie keine eigenen hat. Eine Änderung wird als Entwurf gespeichert, mit echten Daten getestet und dann in Gebrauch genommen."
+    },
+    "prompt": {
+      "loadError": "Dieser Prompt konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+      "backToPrompts": "Alle Prompts",
+      "backToOrganization": "Zurück zu {name}",
+      "scopeGlobal": "Global",
+      "scopeOrganization": "Nur {name}",
+      "sources": {
+        "ORGANIZATION": "Eigene Version in Gebrauch",
+        "GLOBAL": "Globale Version in Gebrauch",
+        "DEFAULT": "Standard in Gebrauch"
+      },
+      "globalChanged": "Der globale Prompt hat sich geändert, nachdem die Version dieser Organisation geschrieben wurde. Prüfe, ob sie noch passt.",
+      "editor": "Prompt",
+      "placeholders": "Behalte {names}: Die App füllt sie vor dem Senden aus.",
+      "jsonNote": "Die Antwort wird als JSON gelesen: Ihre Form legt die App fest, nicht der Prompt.",
+      "warningsTitle": "Gespeichert, aber prüfe Folgendes:",
+      "saveDraft": "Entwurf speichern",
+      "activate": "In Gebrauch nehmen",
+      "resetGlobal": "Zurück zum Standard",
+      "resetOrganization": "Zurück zum globalen Prompt",
+      "stateEdited": "Ungespeicherte Änderungen: Speichere einen Entwurf, um ihn zu testen.",
+      "stateSaved": "Entwurf gespeichert: Teste ihn in der Vorschau, bevor du ihn in Gebrauch nimmst.",
+      "statePreviewed": "Vorschau gemacht: Er kann in Gebrauch genommen werden.",
+      "stateActive": "Das ist die Version in Gebrauch.",
+      "actionError": "Das hat nicht geklappt. Versuch es erneut.",
+      "savedToast": "Entwurf gespeichert.",
+      "activatedToast": "Version in Gebrauch.",
+      "resetToast": "Prompt zurückgesetzt.",
+      "changes": "Änderungen",
+      "changesDescription": "Der Editor im Vergleich zu dem, was dieser Bereich jetzt sendet.",
+      "history": "Verlauf",
+      "noHistory": "Noch keine Version geschrieben: Der Standard ist in Gebrauch.",
+      "versionLabel": "{date} · {author}",
+      "deletedAccount": "Gelöschtes Konto",
+      "inUse": "In Gebrauch",
+      "previewed": "Vorschau gemacht",
+      "showDiff": "Änderungen",
+      "hideDiff": "Änderungen ausblenden",
+      "load": "Öffnen",
+      "resetModal": {
+        "titleGlobal": "Zum Standard-Prompt zurückkehren?",
+        "titleOrganization": "Für {name} zum globalen Prompt zurückkehren?",
+        "bodyGlobal": "Jede Organisation ohne eigene Version bekommt wieder den Prompt aus dem Code. Die Versionen bleiben im Verlauf.",
+        "bodyOrganization": "Diese Organisation bekommt wieder den globalen Prompt. Ihre Versionen bleiben im Verlauf.",
+        "confirm": "Zurücksetzen"
       }
     }
   },
@@ -2441,7 +2497,119 @@
       "REPLY_DRAFT": "Antwortentwürfe",
       "ARTICLE_DRAFT": "Artikelentwürfe",
       "TRANSCRIPTION": "Transkriptionen",
-      "CREATION_DRAFT": "Erstellung mit KI"
+      "CREATION_DRAFT": "Erstellung mit KI",
+      "PROMPT_PREVIEW": "Prompt-Vorschauen (intern)"
+    }
+  },
+  "aiPrompts": {
+    "ASSISTANT": {
+      "name": "Alvy",
+      "description": "Beantwortet Fragen in der App, schlägt Dinge nach und schlägt Aktionen vor."
+    },
+    "REPLY_DRAFT": {
+      "name": "Antwortentwürfe",
+      "description": "Entwirft die nächste Antwort des Teams an die anfragende Person eines Tickets."
+    },
+    "ISSUE_ARTICLE_DRAFT": {
+      "name": "Artikel aus Tickets",
+      "description": "Macht aus einem gelösten Ticket einen Wissensartikel."
+    },
+    "DOCUMENT_ARTICLE_DRAFT": {
+      "name": "Artikel aus Dokumenten",
+      "description": "Macht aus einem Dokument, Bild oder einer Aufnahme der Wissensdatenbank einen Artikel."
+    },
+    "SOURCE_REVIEW": {
+      "name": "Quellenprüfung",
+      "description": "Liest eine an ein Ticket angehängte Quelle und schlägt Änderungen vor."
+    },
+    "TRANSCRIPTION_SPEAKERS": {
+      "name": "Sprecher in Transkripten",
+      "description": "Beschreibt die Sprecher einer Aufnahme, damit die hochladende Person sie benennen kann."
+    },
+    "ORGANIZATION_CREATION": {
+      "name": "Erstellung einer Organisation",
+      "description": "Das Gespräch, das aus Dateien eine Organisation erstellt."
+    },
+    "PROJECT_CREATION": {
+      "name": "Erstellung eines Projekts",
+      "description": "Das Gespräch, das aus Dateien ein Projekt erstellt."
+    },
+    "ISSUE_FROM_FILE": {
+      "name": "Tickets aus Dateien",
+      "description": "Liest die Felder eines neuen Tickets aus einer Datei."
+    },
+    "CREATION_SUMMARY": {
+      "name": "Zusammenfassung der Erstellung",
+      "description": "Der Übersichtsartikel, der beim Erstellen einer Organisation oder eines Projekts geschrieben wird."
+    }
+  },
+  "aiPromptWarnings": {
+    "MISSING_PLACEHOLDER": "'{{'{value}'}}' fehlt: Die App kann ihn nicht ausfüllen, dieser Teil geht verloren.",
+    "UNKNOWN_PLACEHOLDER": "'{{'{value}'}}' wird von der App nicht ausgefüllt: Das Modell liest ihn so, wie er ist.",
+    "MISSING_TOOL": "{value} wird nicht mehr erwähnt: Das Modell nutzt es vielleicht nicht mehr.",
+    "UNKNOWN_TOOL": "{value} ist kein Tool, das das Modell hat.",
+    "MISSING_CITATIONS": "Kein Zitat wie [2] mehr: Antworten zitieren die darunter gezeigte Wissensdatenbank vielleicht nicht mehr.",
+    "MISSING_ISSUE_KEYS": "Kein Ticketschlüssel wie SUP-12 mehr: Antworten nennen Tickets vielleicht nicht mehr in der Form, die die App verlinkt."
+  },
+  "aiPromptsTable": {
+    "loadError": "Die Prompts konnten nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+    "globalChanged": "Global geändert",
+    "deletedAccount": "Gelöschtes Konto",
+    "sources": {
+      "ORGANIZATION": "Eigene",
+      "GLOBAL": "Global",
+      "DEFAULT": "Standard"
+    },
+    "columns": {
+      "prompt": "Prompt",
+      "source": "In Gebrauch",
+      "changed": "Seit"
+    }
+  },
+  "aiPromptPreviewPanel": {
+    "title": "Vorschau",
+    "targets": {
+      "ASSISTANT_QUESTION": "Eine Frage an Alvy, beantwortet so, wie ein Mitglied der Organisation es sieht.",
+      "ISSUE": "Ein Ticket, über seine ID (in der Adresse seiner Seite).",
+      "ISSUE_SOURCE": "Eine an ein Ticket angehängte Quelle, über ihre ID.",
+      "TRANSCRIPTION": "Eine fertige Transkription, über ihre ID.",
+      "KNOWLEDGE_DOCUMENT": "Ein Dokument der Wissensdatenbank, über seine ID.",
+      "CREATION_DRAFT": "Der Erstellungsentwurf einer Organisation oder eines Projekts, über seine ID.",
+      "ISSUE_DRAFT": "Der Erstellungsentwurf eines Tickets mit seiner Datei, über seine ID."
+    },
+    "fields": {
+      "organizationId": "Organisations-ID",
+      "userId": "Nutzer-ID des Mitglieds",
+      "question": "Frage",
+      "departmentId": "Abteilungs-ID (optional)",
+      "issueId": "Ticket-ID",
+      "sourceId": "Quellen-ID",
+      "transcriptionId": "Transkriptions-ID",
+      "itemId": "Dokument-ID",
+      "draftId": "Entwurfs-ID",
+      "message": "Neue Nachricht (optional)",
+      "typeId": "Tickettyp-ID (optional)",
+      "locale": "Sprache"
+    },
+    "invalidId": "Gib eine ID ein: nur Ziffern.",
+    "required": "Fülle das aus.",
+    "compare": "Auch den Prompt in Gebrauch ausführen, zum Vergleich",
+    "run": "Vorschau ausführen",
+    "saveFirst": "Speichere den Entwurf, um ihn zu testen.",
+    "failed": "Die Vorschau lief nicht. Versuch es erneut.",
+    "draftOutput": "Dieser Entwurf",
+    "currentOutput": "Der Prompt in Gebrauch",
+    "emptyAnswer": "Keine Antwort.",
+    "toolCalls": "Verwendete Tools",
+    "notSaved": "(nichts gespeichert)"
+  },
+  "promptDiff": {
+    "label": "Änderungen",
+    "same": "Keine Änderungen.",
+    "kinds": {
+      "same": "Unverändert:",
+      "added": "Hinzugefügt:",
+      "removed": "Entfernt:"
     }
   },
   "signUp": {

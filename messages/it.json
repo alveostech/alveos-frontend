@@ -2163,6 +2163,7 @@
       "organizations": "Organizzazioni",
       "users": "Utenti",
       "team": "Staff",
+      "prompts": "Prompt",
       "prices": "Prezzi",
       "audit": "Registro attività"
     },
@@ -2218,7 +2219,10 @@
         "USER_BLOCKED": "Account bloccato",
         "USER_UNBLOCKED": "Account sbloccato",
         "ORGANIZATION_BLOCKED": "Organizzazione bloccata",
-        "ORGANIZATION_UNBLOCKED": "Organizzazione sbloccata"
+        "ORGANIZATION_UNBLOCKED": "Organizzazione sbloccata",
+        "AI_PROMPT_DRAFT_SAVED": "Bozza di prompt salvata",
+        "AI_PROMPT_ACTIVATED": "Versione di prompt messa in uso",
+        "AI_PROMPT_RESET": "Prompt ripristinato"
       }
     },
     "prices": {
@@ -2316,6 +2320,58 @@
         "title": "Sbloccare {name}?",
         "body": "I membri possono di nuovo modificare e usare l’AI, e le attività in background rimaste in attesa ripartono.",
         "confirm": "Sblocca"
+      },
+      "prompts": "Prompt",
+      "promptsIntro": "Le versioni proprie di questa organizzazione prevalgono su quelle globali."
+    },
+    "prompts": {
+      "intro": "I system prompt che ogni organizzazione riceve, se non ha i propri. Una modifica si salva come bozza, si prova su dati reali, poi si mette in uso."
+    },
+    "prompt": {
+      "loadError": "Impossibile caricare questo prompt. Ricarica la pagina per riprovare.",
+      "backToPrompts": "Tutti i prompt",
+      "backToOrganization": "Torna a {name}",
+      "scopeGlobal": "Globale",
+      "scopeOrganization": "Solo {name}",
+      "sources": {
+        "ORGANIZATION": "In uso la versione dell’organizzazione",
+        "GLOBAL": "In uso la versione globale",
+        "DEFAULT": "In uso il default"
+      },
+      "globalChanged": "Il prompt globale è cambiato dopo che è stata scritta la versione di questa organizzazione. Controlla che vada ancora bene.",
+      "editor": "Prompt",
+      "placeholders": "Mantieni {names}: l’app li compila prima dell’invio.",
+      "jsonNote": "La risposta viene letta come JSON: la sua forma la decide l’app, non il prompt.",
+      "warningsTitle": "Salvata, ma controlla:",
+      "saveDraft": "Salva bozza",
+      "activate": "Metti in uso",
+      "resetGlobal": "Torna al default",
+      "resetOrganization": "Torna al prompt globale",
+      "stateEdited": "Modifiche non salvate: salva una bozza per provarla.",
+      "stateSaved": "Bozza salvata: fanne l’anteprima prima di metterla in uso.",
+      "statePreviewed": "Anteprima fatta: si può mettere in uso.",
+      "stateActive": "Questa è la versione in uso.",
+      "actionError": "Non ha funzionato. Riprova.",
+      "savedToast": "Bozza salvata.",
+      "activatedToast": "Versione in uso.",
+      "resetToast": "Prompt ripristinato.",
+      "changes": "Modifiche",
+      "changesDescription": "L’editor rispetto a quello che questo ambito invia ora.",
+      "history": "Storico",
+      "noHistory": "Nessuna versione scritta finora: è in uso il default.",
+      "versionLabel": "{date} · {author}",
+      "deletedAccount": "Account eliminato",
+      "inUse": "In uso",
+      "previewed": "Anteprima fatta",
+      "showDiff": "Modifiche",
+      "hideDiff": "Nascondi modifiche",
+      "load": "Apri",
+      "resetModal": {
+        "titleGlobal": "Tornare al prompt di default?",
+        "titleOrganization": "Tornare al prompt globale per {name}?",
+        "bodyGlobal": "Ogni organizzazione senza una propria versione riceve di nuovo il prompt del codice. Le versioni restano nello storico.",
+        "bodyOrganization": "Questa organizzazione riceve di nuovo il prompt globale. Le sue versioni restano nello storico.",
+        "confirm": "Ripristina"
       }
     }
   },
@@ -2441,7 +2497,119 @@
       "REPLY_DRAFT": "Bozze di risposta",
       "ARTICLE_DRAFT": "Bozze di articolo",
       "TRANSCRIPTION": "Trascrizioni",
-      "CREATION_DRAFT": "Creazione con AI"
+      "CREATION_DRAFT": "Creazione con AI",
+      "PROMPT_PREVIEW": "Anteprime dei prompt (interno)"
+    }
+  },
+  "aiPrompts": {
+    "ASSISTANT": {
+      "name": "Alvy",
+      "description": "Risponde alle domande nell’app, cerca le informazioni e propone azioni."
+    },
+    "REPLY_DRAFT": {
+      "name": "Bozze di risposta",
+      "description": "Scrive la prossima risposta del team a chi ha aperto il ticket."
+    },
+    "ISSUE_ARTICLE_DRAFT": {
+      "name": "Articoli dai ticket",
+      "description": "Trasforma un ticket risolto in un articolo della knowledge base."
+    },
+    "DOCUMENT_ARTICLE_DRAFT": {
+      "name": "Articoli dai documenti",
+      "description": "Trasforma un documento, un’immagine o una registrazione della knowledge base in un articolo."
+    },
+    "SOURCE_REVIEW": {
+      "name": "Revisione delle fonti",
+      "description": "Legge una fonte allegata a un ticket e propone modifiche."
+    },
+    "TRANSCRIPTION_SPEAKERS": {
+      "name": "Speaker delle trascrizioni",
+      "description": "Descrive chi parla in una registrazione, perché chi l’ha caricata possa dare i nomi."
+    },
+    "ORGANIZATION_CREATION": {
+      "name": "Creazione dell’organizzazione",
+      "description": "La conversazione che crea un’organizzazione dai file."
+    },
+    "PROJECT_CREATION": {
+      "name": "Creazione del progetto",
+      "description": "La conversazione che crea un progetto dai file."
+    },
+    "ISSUE_FROM_FILE": {
+      "name": "Ticket dai file",
+      "description": "Legge da un file i campi di un nuovo ticket."
+    },
+    "CREATION_SUMMARY": {
+      "name": "Riepilogo della creazione",
+      "description": "L’articolo di panoramica scritto quando si crea un’organizzazione o un progetto."
+    }
+  },
+  "aiPromptWarnings": {
+    "MISSING_PLACEHOLDER": "'{{'{value}'}}' è sparito: l’app non può compilarlo, quindi quella parte si perde.",
+    "UNKNOWN_PLACEHOLDER": "'{{'{value}'}}' non viene compilato dall’app: il modello lo legge così com’è.",
+    "MISSING_TOOL": "{value} non è più citato: il modello potrebbe smettere di usarlo.",
+    "UNKNOWN_TOOL": "{value} non è un tool che il modello ha.",
+    "MISSING_CITATIONS": "Nessuna citazione come [2]: le risposte potrebbero smettere di citare la knowledge base mostrata sotto.",
+    "MISSING_ISSUE_KEYS": "Nessuna chiave di ticket come SUP-12: le risposte potrebbero smettere di nominare i ticket nella forma che l’app collega."
+  },
+  "aiPromptsTable": {
+    "loadError": "Impossibile caricare i prompt. Ricarica la pagina per riprovare.",
+    "globalChanged": "Globale cambiato",
+    "deletedAccount": "Account eliminato",
+    "sources": {
+      "ORGANIZATION": "Propria",
+      "GLOBAL": "Globale",
+      "DEFAULT": "Default"
+    },
+    "columns": {
+      "prompt": "Prompt",
+      "source": "In uso",
+      "changed": "Dal"
+    }
+  },
+  "aiPromptPreviewPanel": {
+    "title": "Anteprima",
+    "targets": {
+      "ASSISTANT_QUESTION": "Una domanda ad Alvy, con la risposta che vedrebbe un membro dell’organizzazione.",
+      "ISSUE": "Un ticket, tramite il suo ID (nell’indirizzo della sua pagina).",
+      "ISSUE_SOURCE": "Una fonte allegata a un ticket, tramite il suo ID.",
+      "TRANSCRIPTION": "Una trascrizione completata, tramite il suo ID.",
+      "KNOWLEDGE_DOCUMENT": "Un documento della knowledge base, tramite il suo ID.",
+      "CREATION_DRAFT": "La bozza di creazione di un’organizzazione o di un progetto, tramite il suo ID.",
+      "ISSUE_DRAFT": "La bozza di creazione di un ticket con il suo file, tramite il suo ID."
+    },
+    "fields": {
+      "organizationId": "ID dell’organizzazione",
+      "userId": "ID utente del membro",
+      "question": "Domanda",
+      "departmentId": "ID del reparto (facoltativo)",
+      "issueId": "ID del ticket",
+      "sourceId": "ID della fonte",
+      "transcriptionId": "ID della trascrizione",
+      "itemId": "ID del documento",
+      "draftId": "ID della bozza",
+      "message": "Nuovo messaggio (facoltativo)",
+      "typeId": "ID del tipo di ticket (facoltativo)",
+      "locale": "Lingua"
+    },
+    "invalidId": "Inserisci un ID: solo cifre.",
+    "required": "Compila questo campo.",
+    "compare": "Esegui anche il prompt in uso, per confrontare",
+    "run": "Esegui anteprima",
+    "saveFirst": "Salva la bozza per provarla.",
+    "failed": "L’anteprima non è partita. Riprova.",
+    "draftOutput": "Questa bozza",
+    "currentOutput": "Il prompt in uso",
+    "emptyAnswer": "Nessuna risposta.",
+    "toolCalls": "Tool usati",
+    "notSaved": "(nulla salvato)"
+  },
+  "promptDiff": {
+    "label": "Modifiche",
+    "same": "Nessuna modifica.",
+    "kinds": {
+      "same": "Invariata:",
+      "added": "Aggiunta:",
+      "removed": "Rimossa:"
     }
   },
   "signUp": {

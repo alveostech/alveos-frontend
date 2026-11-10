@@ -8,6 +8,7 @@ import client from "@/sdk/client"
 import { NUMERIC_DATE, NUMERIC_DATE_TIME } from "@/i18n/config"
 import { type PlatformOrganizationUsage, usdCost } from "@/app/_lib/staff/platform"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { AiPromptsTable } from "@/app/_components/ai-prompts-table/AiPromptsTable"
 import { AiUsageBreakdown } from "@/app/_components/ai-usage-breakdown/AiUsageBreakdown"
 import { BlockReasonModal } from "@/app/_components/block-reason-modal/BlockReasonModal"
 import { Button } from "@/app/_components/button/Button"
@@ -182,6 +183,12 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
           </ol>
         )}
       </ReportCard>
+
+      <section className="flex flex-col gap-3">
+        <h3 className="text-card-title font-medium text-fg">{t("prompts")}</h3>
+        <p className="text-sm text-fg-muted">{t("promptsIntro")}</p>
+        <AiPromptsTable organizationId={organizationId} />
+      </section>
 
       <section className="flex flex-col gap-3">
         <h3 className="text-card-title font-medium text-fg">{t("members")}</h3>
