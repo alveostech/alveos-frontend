@@ -106,9 +106,9 @@
   --color-red-600: #c10007;
 }
 
-/* Every DashboardPage, light only: a cream ground, warm at the top left and cooler at the bottom right, with white
-   panels on it. Dark keeps its look; so does Alvy's screen, which isn't a DashboardPage. Unlayered, so these win
-   over the components' Tailwind classes. */
+/* Every dashboard page (`data-dashboard-page`: each DashboardPage, and Alvy's screen), light only: a cream ground,
+   warm at the top left and cooler at the bottom right, with white panels on it. Dark keeps its look. Unlayered, so
+   these win over the components' Tailwind classes. */
 .dashboard-theme[data-theme="light"] {
   --ground-cream: linear-gradient(135deg, #f9f6ee 0%, #f6f4ee 35%, #f1f1ef 70%, #eceff3 100%);
 }
