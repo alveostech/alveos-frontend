@@ -132,8 +132,8 @@
 }
 
 /* Cards and panels (`data-panel`: lists, tables, the knowledge explorer, section/project/department cards…):
-   rounder corners. Their own fill stays, so a toned card keeps its tone. */
-.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel] {
+   rounder corners, in both themes. Their own fill stays, so a toned card keeps its tone. */
+.dashboard-theme [data-dashboard-page] [data-panel] {
   border-radius: 14px;
 }
 
