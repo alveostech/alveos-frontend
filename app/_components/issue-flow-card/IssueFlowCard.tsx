@@ -98,7 +98,7 @@ export const IssueFlowCard = ({ title, nameHeader, link, rows, tone = "green" }:
   ]
 
   return (
-    <section className={`min-w-0 rounded-xl border border-t-4 border-black/8 bg-white px-5 pt-5 pb-2 dark:border-white/[.145] dark:bg-black ${TONE_CLASSES[tone]}`}>
+    <section data-panel className={`min-w-0 rounded-xl border border-t-4 border-black/8 bg-white px-5 pt-5 pb-2 dark:border-white/[.145] dark:bg-black ${TONE_CLASSES[tone]}`}>
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-lg font-semibold text-black dark:text-zinc-50">
           {title}

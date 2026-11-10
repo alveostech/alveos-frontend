@@ -35,7 +35,7 @@ const PEOPLE_HREF = "/dashboard/organization/users"
 const isDepartmentAdmin = (user: User) => user.departments.some(({ role }) => role === "ADMIN")
 
 const RoleCard = ({ title, meta, description, children }: { title: string, meta?: string, description: string, children: ReactNode }) => (
-  <section className="flex min-w-0 flex-col gap-3 rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black">
+  <section data-panel className="flex min-w-0 flex-col gap-3 rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black">
     <div className="flex items-baseline justify-between gap-3">
       <h2 className="text-base font-semibold text-black dark:text-zinc-50">{title}</h2>
       {meta && <span className="shrink-0 text-xs text-zinc-500 dark:text-zinc-400">{meta}</span>}

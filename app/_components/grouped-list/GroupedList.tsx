@@ -45,6 +45,7 @@ export const GroupedList = ({ label, groups, emptyMessage }: GroupedListProps) =
     <div
       role="region"
       aria-label={label}
+      data-panel
       className="overflow-x-auto rounded-lg border border-black/8 bg-white dark:border-white/[.145] dark:bg-black"
     >
       {visibleGroups.map((group) => {

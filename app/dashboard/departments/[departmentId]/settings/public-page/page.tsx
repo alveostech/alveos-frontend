@@ -151,6 +151,7 @@ const DepartmentPublicPage = () => {
       {/* Availability: the status on top, then what sets it. */}
       <section
         aria-label={t("availability.title")}
+        data-panel
         className="flex flex-col rounded-xl border border-black/8 bg-white dark:border-white/[.145] dark:bg-black"
       >
         {/* Nothing is published yet: the status follows "Accept tickets from customers". */}

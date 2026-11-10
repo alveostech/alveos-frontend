@@ -14,7 +14,7 @@ type IntegrationCardProps = {
 
 /** One integration in a catalog grid. */
 export const IntegrationCard = ({ name, description, icon: Icon, badge, action }: IntegrationCardProps) => (
-  <section className="flex min-w-0 flex-col gap-3 rounded-lg border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-white/[.03]">
+  <section data-panel className="flex min-w-0 flex-col gap-3 rounded-lg border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-white/[.03]">
     <div className="flex items-start justify-between gap-2">
       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-black/8 dark:border-white/[.145]">
         <Icon className="size-4.5 text-zinc-600 dark:text-zinc-300" aria-hidden="true" />

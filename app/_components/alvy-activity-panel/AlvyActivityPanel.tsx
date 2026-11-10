@@ -105,6 +105,7 @@ const TicketCard = ({ ticket, focused, onConfirm, onDismiss, onOpenIssue }: Tick
   return (
     <li
       ref={ref}
+      data-panel
       className={`flex flex-col gap-2 rounded-xl border bg-surface dark:bg-[#161618] p-3 ${focused ? "border-accent-line/60" : "border-line"} ${ticket.status === "dismissed" ? "opacity-60" : ""}`}
     >
       <div className="flex items-start justify-between gap-2">

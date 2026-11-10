@@ -21,7 +21,7 @@ export const ReportCard = ({
   surface?: ReportCardSurface
   children: ReactNode
 }) => (
-  <section className={`min-w-0 rounded-lg border ${SURFACE_CLASSES[surface]}`}>
+  <section data-panel className={`min-w-0 rounded-lg border ${SURFACE_CLASSES[surface]}`}>
     <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5">
       <div>
         <h2 className="text-sm font-semibold text-black dark:text-zinc-50">

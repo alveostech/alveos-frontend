@@ -180,7 +180,7 @@ export const IssueTable = ({
 
   return (
     // The wrapper is the scroll container on both axes, so the header can stick to its top.
-    <div className="min-h-0 overflow-auto rounded-xl border border-black/8 dark:border-white/[.145]">
+    <div data-panel="surface" className="min-h-0 overflow-auto rounded-xl border border-black/8 dark:border-white/[.145]">
       <table
         aria-label={label}
         className="w-full min-w-[960px] text-left text-sm [&>tbody:last-child>tr:last-child]:border-0"

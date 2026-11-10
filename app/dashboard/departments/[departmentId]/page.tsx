@@ -77,7 +77,7 @@ const DepartmentOverviewPage = () => {
         </div>
       </div>
       {/* One card for the side column, its sections split by dividers. */}
-      <div className="flex min-w-0 flex-col divide-y divide-black/8 rounded-xl border border-black/8 bg-white px-4 dark:divide-white/[.145] dark:border-white/[.145] dark:bg-black">
+      <div data-panel className="flex min-w-0 flex-col divide-y divide-black/8 rounded-xl border border-black/8 bg-white px-4 dark:divide-white/[.145] dark:border-white/[.145] dark:bg-black">
         <AboutSection
           departmentId={department.id}
           departmentName={department.name}

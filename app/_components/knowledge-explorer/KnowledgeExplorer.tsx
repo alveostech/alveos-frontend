@@ -546,6 +546,7 @@ export const KnowledgeExplorer = ({
     // From md up the explorer fits the viewport (12rem ≈ the page chrome around it):
     // the trees and the content scroll inside it, never the page. With `fill`, it takes the page's remaining height.
     <div
+      data-panel
       className={`flex min-h-[36rem] flex-1 flex-col rounded-xl border border-black/8 bg-white text-black md:min-h-112 md:flex-row md:overflow-hidden dark:border-white/[.145] dark:bg-black dark:text-zinc-50 ${
         fill ? "" : "md:h-[calc(100dvh-12rem)] md:flex-none"
       }`}

@@ -66,7 +66,7 @@ export const StatCard = ({
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
 
   return (
-    <div className={`flex flex-col gap-2 rounded-lg border p-4 ${CARD_TONE_CLASSES[tone]}`}>
+    <div data-panel className={`flex flex-col gap-2 rounded-lg border p-4 ${CARD_TONE_CLASSES[tone]}`}>
       <div className={`flex items-center gap-1.5 ${LABEL_TONE_CLASSES[tone]}`}>
         {icon}
         <span className="text-[11px] font-semibold tracking-wider uppercase">{label}</span>
