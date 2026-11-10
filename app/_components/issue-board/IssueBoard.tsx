@@ -84,8 +84,9 @@ export const IssueBoard = ({ label, columns, onDropIssue, onHideColumn }: IssueB
       onDragEnd={endDrag}
       className="flex min-h-0 flex-1 flex-col overflow-x-auto pb-1"
     >
-      {/* The padding keeps the columns' close buttons clear of the scroll edge. */}
-      <div className={`grid min-h-0 flex-1 auto-cols-[minmax(240px,1fr)] grid-flow-col grid-rows-[minmax(0,1fr)] items-start gap-3 ${onHideColumn ? "pt-2.5 pr-2.5" : ""}`}>
+      {/* The padding keeps the columns' close buttons clear of the scroll edge. Every column takes the
+          board's full height, so a card dropped below a short column's last card still lands in it. */}
+      <div className={`grid min-h-0 flex-1 auto-cols-[minmax(240px,1fr)] grid-flow-col grid-rows-[minmax(0,1fr)] items-stretch gap-3 ${onHideColumn ? "pt-2.5 pr-2.5" : ""}`}>
         {columns.map((column) => {
           const titleId = `issue-board-column-${column.id}`
           const dropHere = drop?.columnId === column.id ? drop.index : null
@@ -121,7 +122,7 @@ export const IssueBoard = ({ label, columns, onDropIssue, onHideColumn }: IssueB
                 }
               }}
               className={`group/corner relative flex max-h-full min-h-0 flex-col gap-2 rounded-xl bg-zinc-100 p-2.5 outline-2 -outline-offset-2 transition-colors dark:bg-white/[.04] ${
-                dropHere !== null ? "outline-dashed outline-zinc-400 dark:outline-zinc-500" : "outline-transparent"
+                dropHere !== null ? "outline-solid outline-yellow-400 dark:outline-yellow-500" : "outline-transparent"
               }`}
             >
               {onHideColumn && columns.length > 1 && (
