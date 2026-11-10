@@ -799,6 +799,21 @@
         },
         "comingSoon": "Il salvataggio delle regole di accesso arriverà presto.",
         "save": "Salva modifiche"
+      },
+      "archive": {
+        "title": "Archivio",
+        "description": "Quello che archivi resta consultabile e ripristinabile finché non lo elimini. Puoi anche farlo eliminare da solo dopo un certo numero di giorni.",
+        "never": "Mai",
+        "days": "Dopo {days} giorni",
+        "projects": {
+          "label": "Elimina i progetti archiviati",
+          "description": "I loro ticket restano, senza progetto. Si perdono membri e knowledge base del progetto."
+        },
+        "departments": {
+          "label": "Elimina i reparti archiviati",
+          "description": "Si perdono tutti i loro ticket e la loro knowledge base. Un reparto capofila di progetti aspetta che vengano eliminati."
+        },
+        "error": "Impossibile salvare. Riprova."
       }
     },
     "users": {
@@ -3449,5 +3464,9 @@
     "missingName": "Dai un nome alla tua organizzazione per crearla.",
     "ready": "{name} è pronta per essere creata.",
     "invitesSummary": "{count, plural, =0 {Nessuna persona verrà invitata: spunta le persone qui sopra per mandare l’invito.} one {Verrà invitata # persona via email.} other {Verranno invitate # persone via email.}}"
+  },
+  "archiveDeletionNote": {
+    "kept": "Resta archiviato finché non viene eliminato",
+    "deletedIn": "{days, plural, =0 {Eliminato automaticamente stanotte} one {Eliminato automaticamente tra # giorno} other {Eliminato automaticamente tra # giorni}}"
   }
 }

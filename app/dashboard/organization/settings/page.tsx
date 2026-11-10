@@ -11,6 +11,7 @@ import { Select } from "@/app/_components/input/Select"
 import { LogoPicker } from "@/app/_components/logo-picker/LogoPicker"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SettingRow } from "@/app/_components/setting-row/SettingRow"
+import { ArchiveRetentionSettings } from "./ArchiveRetentionSettings"
 
 const ADDRESS_DOMAIN = ".alveos.ai"
 const TIME_ZONES = [
@@ -138,6 +139,8 @@ const OrganizationSettingsPage = () => {
         </div>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("general.profile.note")}</p>
       </SectionCard>
+
+      <ArchiveRetentionSettings />
 
       <SectionCard title={t("general.danger.title")} tone="danger">
         <div>

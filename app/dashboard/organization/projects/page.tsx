@@ -13,6 +13,7 @@ import { ProjectCreateModal } from "@/app/_components/project-create-modal/Proje
 import { ProjectRenameModal } from "@/app/_components/project-rename-modal/ProjectRenameModal"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
+import { ArchiveDeletionNote } from "@/app/_components/archive-deletion-note/ArchiveDeletionNote"
 import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
 import { useOrganizationPeople } from "@/app/_hooks/use-organization-people"
 import { useDebouncedValue } from "@/app/_hooks/use-debounced-value"
@@ -28,7 +29,8 @@ const OrganizationProjectsPage = () => {
   const tProjects = useTranslations("projects")
   const tProject = useTranslations("project")
   const router = useRouter()
-  const { user, activeOrganizationId } = useSession()
+  const { user, activeOrganizationId, memberships } = useSession()
+  const retentionDays = memberships.find((membership) => membership.organizationId === activeOrganizationId)?.organization.archivedProjectsRetentionDays ?? null
   const [newProjectOpen, setNewProjectOpen] = useState(false)
   // Loaded up front: the modal must open with its lists complete, so the button waits for them.
   const organizationId = activeOrganizationId ?? 0
@@ -175,6 +177,7 @@ const OrganizationProjectsPage = () => {
           {projects.map((project) => (
             <li key={project.id}>
               <ProjectCard project={project} href={projectHref(project.id)} compact action={actionsMenu(project)} />
+              {project.status === "ARCHIVED" && <ArchiveDeletionNote archivedAt={project.archivedAt} retentionDays={retentionDays} />}
             </li>
           ))}
         </ul>

@@ -799,6 +799,21 @@
         },
         "comingSoon": "Saving access rules is coming soon.",
         "save": "Save changes"
+      },
+      "archive": {
+        "title": "Archive",
+        "description": "What you archive stays readable and restorable until you delete it. You can also have it deleted by itself after a number of days.",
+        "never": "Never",
+        "days": "After {days} days",
+        "projects": {
+          "label": "Delete archived projects",
+          "description": "Their tickets stay, out of any project. The project's members and knowledge base are lost."
+        },
+        "departments": {
+          "label": "Delete archived departments",
+          "description": "All their tickets and their knowledge base are lost. A department leading projects waits for them to be deleted."
+        },
+        "error": "Couldn't save. Try again."
       }
     },
     "users": {
@@ -3449,5 +3464,9 @@
     "missingName": "Give your organization a name to create it.",
     "ready": "{name} is ready to be created.",
     "invitesSummary": "{count, plural, =0 {Nobody will be invited: tick the people above to send them an invite.} one {# person will be invited by email.} other {# people will be invited by email.}}"
+  },
+  "archiveDeletionNote": {
+    "kept": "Stays archived until it's deleted",
+    "deletedIn": "{days, plural, =0 {Deleted automatically tonight} one {Deleted automatically in # day} other {Deleted automatically in # days}}"
   }
 }

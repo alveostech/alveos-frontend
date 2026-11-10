@@ -101,6 +101,8 @@ export type ProjectHealth = "atRisk" | "onTrack" | "quiet" | "empty"
 /** A project as the projects list shows it: what it is, who is in it, how far along it is. */
 export type ProjectSummary = Project & {
   status: ProjectStatus
+  /** ISO date-time it was archived; null unless archived. */
+  archivedAt: string | null
   description: string
   /** Local calendar date the project was created, YYYY-MM-DD. */
   createdAt: string

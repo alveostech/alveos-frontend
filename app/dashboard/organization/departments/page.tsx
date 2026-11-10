@@ -19,6 +19,7 @@ import { DepartmentModal } from "@/app/_components/department-modal/DepartmentMo
 import { DepartmentCreateModal } from "@/app/_components/department-create-modal/DepartmentCreateModal"
 import { DepartmentDeleteModal } from "@/app/_components/department-delete-modal/DepartmentDeleteModal"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
+import { ArchiveDeletionNote } from "@/app/_components/archive-deletion-note/ArchiveDeletionNote"
 import type { DepartmentSummarySchema } from "@/sdk/api"
 import { useOrganizationSummary } from "../_summary/summary-context"
 
@@ -27,7 +28,8 @@ const departmentHref = (departmentId: number) => `/dashboard/departments/${depar
 const OrganizationDepartmentsPage = () => {
   const t = useTranslations("organization.departments")
   const router = useRouter()
-  const { activeOrganizationId } = useSession()
+  const { activeOrganizationId, memberships } = useSession()
+  const retentionDays = memberships.find((membership) => membership.organizationId === activeOrganizationId)?.organization.archivedDepartmentsRetentionDays ?? null
   const { refreshSummary } = useOrganizationSummary()
   const tTable = useTranslations("table")
   const [{ page }, setQueryState] = useTableQueryState()
@@ -220,16 +222,18 @@ const OrganizationDepartmentsPage = () => {
           }`}
         >
           {departments.map((department) => (
-            <DepartmentCard
-              key={department.id}
-              departmentId={department.id}
-              name={department.name}
-              href={departmentHref(department.id)}
-              adminNames={department.admins.map(({ name }) => name)}
-              memberCount={department.memberCount}
-              createdAt={department.creationTimestamp}
-              action={actionsMenu(department)}
-            />
+            <div key={department.id}>
+              <DepartmentCard
+                departmentId={department.id}
+                name={department.name}
+                href={departmentHref(department.id)}
+                adminNames={department.admins.map(({ name }) => name)}
+                memberCount={department.memberCount}
+                createdAt={department.creationTimestamp}
+                action={actionsMenu(department)}
+              />
+              {view === "archived" && <ArchiveDeletionNote archivedAt={department.archivedAt as string | null} retentionDays={retentionDays} />}
+            </div>
           ))}
         </div>
       )}

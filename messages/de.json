@@ -799,6 +799,21 @@
         },
         "comingSoon": "Das Speichern der Zugriffsregeln kommt bald.",
         "save": "Änderungen speichern"
+      },
+      "archive": {
+        "title": "Archiv",
+        "description": "Was du archivierst, bleibt lesbar und wiederherstellbar, bis du es löschst. Du kannst es auch nach einer Anzahl Tage automatisch löschen lassen.",
+        "never": "Nie",
+        "days": "Nach {days} Tagen",
+        "projects": {
+          "label": "Archivierte Projekte löschen",
+          "description": "Ihre Tickets bleiben, ohne Projekt. Mitglieder und Wissensdatenbank des Projekts gehen verloren."
+        },
+        "departments": {
+          "label": "Archivierte Abteilungen löschen",
+          "description": "Alle ihre Tickets und ihre Wissensdatenbank gehen verloren. Eine Abteilung, die Projekte leitet, wartet, bis diese gelöscht sind."
+        },
+        "error": "Speichern fehlgeschlagen. Versuch es erneut."
       }
     },
     "users": {
@@ -3449,5 +3464,9 @@
     "missingName": "Gib deiner Organisation einen Namen, um sie zu erstellen.",
     "ready": "{name} kann erstellt werden.",
     "invitesSummary": "{count, plural, =0 {Niemand wird eingeladen: Hake oben die Personen an, um sie einzuladen.} one {# Person wird per E-Mail eingeladen.} other {# Personen werden per E-Mail eingeladen.}}"
+  },
+  "archiveDeletionNote": {
+    "kept": "Bleibt archiviert, bis es gelöscht wird",
+    "deletedIn": "{days, plural, =0 {Wird heute Nacht automatisch gelöscht} one {Wird in # Tag automatisch gelöscht} other {Wird in # Tagen automatisch gelöscht}}"
   }
 }

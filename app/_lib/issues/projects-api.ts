@@ -17,6 +17,8 @@ export const toProjectSummary = (project: ProjectSummarySchema): ProjectSummary 
   name: project.name,
   leadDepartment: project.leadDepartment,
   status: project.status,
+  // typed null by the generated SDK, like every nullable date: a date-time once archived
+  archivedAt: project.archivedAt as string | null,
   description: project.description,
   createdAt: toDateKey(new Date(project.creationTimestamp)),
   startDate: project.startDate,
