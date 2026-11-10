@@ -233,7 +233,8 @@ export const Table = <Row,>({
       </table>
 
       {pagination && showPagination && (
-        <div className="flex items-center justify-between border-t border-black/8 px-4 py-2.5 text-xs text-zinc-500 dark:border-line">
+        // Three columns: the range on the left, Prev/Next centred under the table, an empty one balancing the range.
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t border-black/8 px-4 py-2.5 text-xs text-zinc-500 dark:border-line">
           <span>
             {t("range", {
               from: (pagination.page - 1) * pagination.nItems + 1,
@@ -259,6 +260,7 @@ export const Table = <Row,>({
               {t("next")}
             </button>
           </div>
+          <span aria-hidden />
         </div>
       )}
     </div>
