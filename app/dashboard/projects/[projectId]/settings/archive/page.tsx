@@ -9,10 +9,8 @@ import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SettingRow } from "@/app/_components/setting-row/SettingRow"
 import { useProjectOverview } from "@/app/_lib/issues/use-project-overview"
+import { useSession } from "@/app/_providers/session-provider"
 import { useProject } from "../../project-context"
-
-// The API deletes an archived project after this many days (ARCHIVED_PROJECT_DAYS, the archived projects job)
-const RESTORE_DAYS = 90
 
 const strong = (chunks: ReactNode) => <strong className="font-semibold text-black dark:text-zinc-50">{chunks}</strong>
 
@@ -25,6 +23,9 @@ const ProjectArchiveSettingsPage = () => {
   const tProject = useTranslations("project")
   const format = useFormatter()
   const { project, saveChanges } = useProject()
+  const { memberships, activeOrganizationId } = useSession()
+  // after how many days the organization deletes archived projects; null: never, until an org admin deletes it
+  const retentionDays = memberships.find((membership) => membership.organizationId === activeOrganizationId)?.organization.archivedProjectsRetentionDays ?? null
   // per-department issue counts, as the Overview shows them
   const { data: overview } = useProjectOverview(project)
   const [completeOpen, setCompleteOpen] = useState(false)
@@ -65,7 +66,7 @@ const ProjectArchiveSettingsPage = () => {
         ? t("impact.membersOthers", { departments: format.list(others.map(({ name }) => name)) })
         : t("impact.members"),
     },
-    { id: "restore", tone: "kept", content: t("impact.restore", { days: RESTORE_DAYS }) },
+    { id: "restore", tone: "kept", content: retentionDays === null ? t("impact.restoreNever") : t("impact.restore", { days: retentionDays }) },
   ]
 
   return (
@@ -92,7 +93,9 @@ const ProjectArchiveSettingsPage = () => {
         </SettingRow>
         <SettingRow
           label={t("close.archive.label")}
-          description={archived ? t("close.archive.done", { days: RESTORE_DAYS }) : t("close.archive.description")}
+          description={archived
+            ? retentionDays === null ? t("close.archive.doneNever") : t("close.archive.done", { days: retentionDays })
+            : t("close.archive.description")}
         >
           {archived ? (
             <Button variant="secondary" size="sm" icon={ArchiveRestore} onClick={() => void setStatus("ACTIVE")}>

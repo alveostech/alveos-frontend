@@ -1000,13 +1000,21 @@
         "label": "Azioni per {name}",
         "open": "Apri progetto",
         "rename": "Rinomina",
-        "delete": "Elimina progetto"
+        "delete": "Elimina per sempre",
+        "archive": "Archivia",
+        "restore": "Ripristina"
       },
       "deleteModal": {
         "title": "Eliminare {name}?",
         "body": "I suoi ticket tornano ai loro reparti e i suoi membri perdono l'accesso. Non si può annullare.",
         "confirm": "Elimina"
-      }
+      },
+      "view": {
+        "label": "Progetti da mostrare",
+        "active": "Attivi",
+        "archived": "Archiviati"
+      },
+      "emptyArchived": "Nessun progetto archiviato."
     }
   },
   "department": {
@@ -2851,9 +2859,10 @@
           "archive": {
             "label": "Archivia",
             "description": "Lo nasconde dalla sidebar e dalle liste. Non viene eliminato niente.",
-            "done": "Archiviato. Gli admin dell'organizzazione possono ripristinarlo per {days} giorni.",
+            "done": "Archiviato. Gli admin dell'organizzazione possono ripristinarlo; dopo {days} giorni viene eliminato automaticamente.",
             "action": "Archivia…",
-            "restore": "Ripristina"
+            "restore": "Ripristina",
+            "doneNever": "Archiviato. Gli admin dell'organizzazione possono ripristinarlo, o eliminarlo da Organizzazione → Progetti → Archiviati."
           }
         },
         "impact": {
@@ -2863,9 +2872,10 @@
           "open": "<strong>{count, plural, one {# ticket aperto resta aperto} other {# ticket aperti restano aperti}}</strong>. Ogni dipartimento li rivede nella propria board.",
           "members": "I membri perdono l'accesso al progetto.",
           "membersOthers": "I membri perdono l'accesso al progetto. Le persone di {departments} mantengono i ticket assegnati a loro.",
-          "restore": "Gli admin dell'organizzazione possono ripristinare il progetto per {days} giorni, membri compresi.",
+          "restore": "Gli admin dell'organizzazione possono ripristinarlo, membri compresi; dopo {days} giorni viene eliminato automaticamente.",
           "cancel": "Annulla",
-          "confirm": "Archivia {project}"
+          "confirm": "Archivia {project}",
+          "restoreNever": "Resta archiviato finché un admin dell'organizzazione non lo ripristina o non lo elimina."
         },
         "completeModal": {
           "title": "Segnare {project} come completato?",

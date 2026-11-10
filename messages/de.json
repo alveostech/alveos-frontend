@@ -1000,13 +1000,21 @@
         "label": "Aktionen für {name}",
         "open": "Projekt öffnen",
         "rename": "Umbenennen",
-        "delete": "Projekt löschen"
+        "delete": "Endgültig löschen",
+        "archive": "Archivieren",
+        "restore": "Wiederherstellen"
       },
       "deleteModal": {
         "title": "{name} löschen?",
         "body": "Seine Tickets gehen an ihre Abteilungen zurück, und seine Mitglieder verlieren den Zugriff. Das kann nicht rückgängig gemacht werden.",
         "confirm": "Löschen"
-      }
+      },
+      "view": {
+        "label": "Angezeigte Projekte",
+        "active": "Aktiv",
+        "archived": "Archiviert"
+      },
+      "emptyArchived": "Keine archivierten Projekte."
     }
   },
   "department": {
@@ -2851,9 +2859,10 @@
           "archive": {
             "label": "Archivieren",
             "description": "Blendet es in der Seitenleiste und in Listen aus. Nichts wird gelöscht.",
-            "done": "Archiviert. Org-Admins können es {days} Tage lang wiederherstellen.",
+            "done": "Archiviert. Organisations-Admins können es wiederherstellen; nach {days} Tagen wird es automatisch gelöscht.",
             "action": "Archivieren…",
-            "restore": "Wiederherstellen"
+            "restore": "Wiederherstellen",
+            "doneNever": "Archiviert. Organisations-Admins können es wiederherstellen oder unter Organisation → Projekte → Archiviert löschen."
           }
         },
         "impact": {
@@ -2863,9 +2872,10 @@
           "open": "<strong>{count, plural, one {# offenes Ticket bleibt} other {# offene Tickets bleiben}}</strong> offen. Jede Abteilung sieht sie wieder auf ihrem eigenen Board.",
           "members": "Mitglieder verlieren den Projektzugriff.",
           "membersOthers": "Mitglieder verlieren den Projektzugriff. Personen aus {departments} behalten die ihnen zugewiesenen Tickets.",
-          "restore": "Org-Admins können das Projekt {days} Tage lang wiederherstellen, samt Mitgliedern.",
+          "restore": "Organisations-Admins können es wiederherstellen, samt Mitgliedern; nach {days} Tagen wird es automatisch gelöscht.",
           "cancel": "Abbrechen",
-          "confirm": "{project} archivieren"
+          "confirm": "{project} archivieren",
+          "restoreNever": "Es bleibt archiviert, bis ein Organisations-Admin es wiederherstellt oder löscht."
         },
         "completeModal": {
           "title": "{project} als abgeschlossen markieren?",

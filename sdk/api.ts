@@ -120,6 +120,8 @@ export interface UserWithOrganizationsSchema {
       id: number;
       /** @maxLength 255 */
       name: string;
+      archivedProjectsRetentionDays: number | null;
+      archivedDepartmentsRetentionDays: number | null;
       creationTimestamp: any;
     };
     departmentUsers: {
@@ -177,6 +179,8 @@ export interface OrganizationSchema {
   id: number;
   /** @maxLength 255 */
   name: string;
+  archivedProjectsRetentionDays: number | null;
+  archivedDepartmentsRetentionDays: number | null;
   creationTimestamp: any;
 }
 
@@ -3126,6 +3130,8 @@ export class Api<
               id: number;
               /** @maxLength 255 */
               name: string;
+              archivedProjectsRetentionDays: number | null;
+              archivedDepartmentsRetentionDays: number | null;
               creationTimestamp: any;
             };
             departmentUsers: {
@@ -3436,6 +3442,8 @@ export class Api<
           id: number;
           /** @maxLength 255 */
           name: string;
+          archivedProjectsRetentionDays: number | null;
+          archivedDepartmentsRetentionDays: number | null;
           creationTimestamp: any;
         }[],
         any
@@ -3473,6 +3481,8 @@ export class Api<
           id: number;
           /** @maxLength 255 */
           name: string;
+          archivedProjectsRetentionDays: number | null;
+          archivedDepartmentsRetentionDays: number | null;
           creationTimestamp: any;
         },
         {
@@ -3852,6 +3862,57 @@ export class Api<
         any
       >({
         path: `/organizations/ai-usage`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags organizations
+     * @name UpdateOrganizationSettings
+     * @summary Change an organization's settings, e.g. after how many days archived projects and departments are deleted
+     * @request POST:/organizations/settings/update
+     */
+    updateOrganizationSettings: (
+      data: {
+        handler: {
+          targetOrganizationId: number;
+        };
+        /**
+         * @min 1
+         * @max 3650
+         */
+        archivedProjectsRetentionDays?: number | null;
+        /**
+         * @min 1
+         * @max 3650
+         */
+        archivedDepartmentsRetentionDays?: number | null;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /**
+           * @min -2147483648
+           * @max 2147483647
+           */
+          id: number;
+          /** @maxLength 255 */
+          name: string;
+          archivedProjectsRetentionDays: number | null;
+          archivedDepartmentsRetentionDays: number | null;
+          creationTimestamp: any;
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/organizations/settings/update`,
         method: "POST",
         body: data,
         type: ContentType.Json,
@@ -10519,7 +10580,7 @@ export class Api<
      *
      * @tags projects
      * @name ListOrganizationProjects
-     * @summary List an organization's projects
+     * @summary List an organization's projects (archived: true the archived ones, false the others)
      * @request POST:/projects/list-by-organization
      */
     listOrganizationProjects: (
@@ -10545,6 +10606,7 @@ export class Api<
            */
           values: string[];
         }[];
+        archived?: boolean;
       },
       params: RequestParams = {},
     ) =>
@@ -11199,7 +11261,7 @@ export class Api<
      *
      * @tags projects
      * @name DeleteProject
-     * @summary Delete a project of an organization
+     * @summary Delete an archived project of an organization for good (its issues stay, out of any project)
      * @request POST:/projects/delete
      */
     deleteProject: (
@@ -16171,6 +16233,8 @@ export class Api<
                 id: number;
                 /** @maxLength 255 */
                 name: string;
+                archivedProjectsRetentionDays: number | null;
+                archivedDepartmentsRetentionDays: number | null;
                 creationTimestamp: any;
               };
               departmentUsers: {
@@ -16254,6 +16318,8 @@ export class Api<
           id: number;
           /** @maxLength 255 */
           name: string;
+          archivedProjectsRetentionDays: number | null;
+          archivedDepartmentsRetentionDays: number | null;
           creationTimestamp: any;
         }[],
         any

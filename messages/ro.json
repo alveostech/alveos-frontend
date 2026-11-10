@@ -1000,13 +1000,21 @@
         "label": "Acțiuni pentru {name}",
         "open": "Deschide proiectul",
         "rename": "Redenumește",
-        "delete": "Șterge proiectul"
+        "delete": "Șterge definitiv",
+        "archive": "Arhivează",
+        "restore": "Restaurează"
       },
       "deleteModal": {
         "title": "Ștergi {name}?",
         "body": "Tichetele lui revin departamentelor lor, iar membrii lui pierd accesul. Acțiunea nu poate fi anulată.",
         "confirm": "Șterge"
-      }
+      },
+      "view": {
+        "label": "Proiecte afișate",
+        "active": "Active",
+        "archived": "Arhivate"
+      },
+      "emptyArchived": "Niciun proiect arhivat."
     }
   },
   "department": {
@@ -2851,9 +2859,10 @@
           "archive": {
             "label": "Arhivează",
             "description": "Îl ascunde din bara laterală și din liste. Nu se șterge nimic.",
-            "done": "Arhivat. Adminii organizației îl pot restaura timp de {days} de zile.",
+            "done": "Arhivat. Adminii organizației îl pot restaura; după {days} zile este șters automat.",
             "action": "Arhivează…",
-            "restore": "Restaurează"
+            "restore": "Restaurează",
+            "doneNever": "Arhivat. Adminii organizației îl pot restaura sau îl pot șterge din Organizație → Proiecte → Arhivate."
           }
         },
         "impact": {
@@ -2863,9 +2872,10 @@
           "open": "<strong>{count, plural, one {# tichet deschis rămâne deschis} few {# tichete deschise rămân deschise} other {# de tichete deschise rămân deschise}}</strong>. Fiecare departament le vede din nou pe propriul board.",
           "members": "Membrii pierd accesul la proiect.",
           "membersOthers": "Membrii pierd accesul la proiect. Persoanele din {departments} păstrează tichetele atribuite lor.",
-          "restore": "Adminii organizației pot restaura proiectul timp de {days} de zile, inclusiv membrii.",
+          "restore": "Adminii organizației îl pot restaura, cu tot cu membri; după {days} zile este șters automat.",
           "cancel": "Anulează",
-          "confirm": "Arhivează {project}"
+          "confirm": "Arhivează {project}",
+          "restoreNever": "Rămâne arhivat până când un admin al organizației îl restaurează sau îl șterge."
         },
         "completeModal": {
           "title": "Marchezi {project} ca finalizat?",

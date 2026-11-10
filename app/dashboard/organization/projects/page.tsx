@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ExternalLink, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
+import { Archive, ArchiveRestore, ExternalLink, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
@@ -12,6 +12,7 @@ import { ProjectCard } from "@/app/_components/project-card/ProjectCard"
 import { ProjectCreateModal } from "@/app/_components/project-create-modal/ProjectCreateModal"
 import { ProjectRenameModal } from "@/app/_components/project-rename-modal/ProjectRenameModal"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
+import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
 import { useOrganizationPeople } from "@/app/_hooks/use-organization-people"
 import { useDebouncedValue } from "@/app/_hooks/use-debounced-value"
@@ -36,7 +37,9 @@ const OrganizationProjectsPage = () => {
   const [leadId, setLeadId] = useState<number | null>(null)
   const [search, setSearch] = useState("")
   const debouncedSearch = useDebouncedValue(search)
-  const { projects, error, reload } = useProjects("organization", { search: debouncedSearch, leadDepartmentId: leadId })
+  // the active projects (completed ones too), or the archived ones: restored or deleted from there
+  const [view, setView] = useState<"active" | "archived">("active")
+  const { projects, error, reload } = useProjects("organization", { search: debouncedSearch, leadDepartmentId: leadId, archived: view === "archived" })
   const [saving, setSaving] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
 
@@ -86,6 +89,15 @@ const OrganizationProjectsPage = () => {
     }
   }
 
+  const restore = async(project: ProjectSummary) => {
+    setSaveFailed(false)
+    if (await saveProject(project.id, { status: "ACTIVE" })) {
+      reload()
+    } else {
+      setSaveFailed(true)
+    }
+  }
+
   const actionsMenu = (project: ProjectSummary) => (
     <Menu
       id={`project-actions-${project.id}`}
@@ -97,11 +109,19 @@ const OrganizationProjectsPage = () => {
         icon: MoreHorizontal,
         "aria-label": t("actions.label", { name: project.name }),
       }}
-      items={[
-        { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(projectHref(project.id)) },
-        { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openRename(project) },
-        { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(project) },
-      ]}
+      items={project.status === "ARCHIVED"
+        // deleted for good only once archived: restored from here too
+        ? [
+          { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(projectHref(project.id)) },
+          { id: "restore", label: t("actions.restore"), icon: ArchiveRestore, onSelect: () => void restore(project) },
+          { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(project) },
+        ]
+        : [
+          { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(projectHref(project.id)) },
+          { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openRename(project) },
+          // archived from its settings, where the impact is explained
+          { id: "archive", label: t("actions.archive"), icon: Archive, onSelect: () => router.push(`${projectHref(project.id)}/settings/archive`) },
+        ]}
     />
   )
 
@@ -109,6 +129,13 @@ const OrganizationProjectsPage = () => {
     <>
       {/* the page header is shared by every tab, so tab actions sit in a toolbar above the cards */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
+        <SegmentedControl<"active" | "archived">
+          label={t("view.label")}
+          size="sm"
+          items={[{ value: "active", label: t("view.active") }, { value: "archived", label: t("view.archived") }]}
+          value={view}
+          onChange={setView}
+        />
         <SearchBar
           id="organization-projects-search"
           size="sm"
@@ -142,7 +169,7 @@ const OrganizationProjectsPage = () => {
       {error ? (
         <p className="text-sm text-red-600 dark:text-red-400">{tProjects("loadError")}</p>
       ) : !projects ? null : projects.length === 0 ? (
-        <p className="text-sm text-zinc-500">{t("empty")}</p>
+        <p className="text-sm text-zinc-500">{view === "archived" ? t("emptyArchived") : t("empty")}</p>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => (

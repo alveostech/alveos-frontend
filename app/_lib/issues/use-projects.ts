@@ -11,14 +11,15 @@ import type { ProjectSummary } from "./types"
 // One page, sorted by name — enough for a grid at MVP sizes.
 const PAGE_SIZE = 100
 
-type ProjectFilters = { search?: string, leadDepartmentId?: number | null }
+/** `archived`, for the organization's projects: the archived ones (true), the others (false), or both (left out). */
+type ProjectFilters = { search?: string, leadDepartmentId?: number | null, archived?: boolean }
 
 /**
  * The projects of the active organization: those the user is in (`mine`), those they're in or
  * supervise (`visible`), or all of them, archived ones too, for its admins (`organization`).
  * `projects` is `null` while the first load runs.
  */
-export const useProjects = (scope: "mine" | "visible" | "organization", { search = "", leadDepartmentId = null }: ProjectFilters = {}) => {
+export const useProjects = (scope: "mine" | "visible" | "organization", { search = "", leadDepartmentId = null, archived }: ProjectFilters = {}) => {
   const { activeOrganizationId } = useSession()
   const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
   const [error, setError] = useState(false)
@@ -32,20 +33,19 @@ export const useProjects = (scope: "mine" | "visible" | "organization", { search
       return
     }
     let cancelled = false
-    const list = {
-      mine: client.projects.listMyProjects,
-      visible: client.projects.listVisibleProjects,
-      organization: client.projects.listOrganizationProjects,
-    }[scope]
-
-    void list({
+    const body = {
       handler: { targetOrganizationId: activeOrganizationId },
       nItems: PAGE_SIZE,
       filters: [
         ...(query ? [{ field: "name" as const, operator: "CONTAINS" as const, values: [query] }] : []),
         ...(leadDepartmentId === null ? [] : [{ field: "leadDepartment" as const, operator: "IS_ANY_OF" as const, values: [String(leadDepartmentId)] }]),
       ],
-    })
+    }
+    const request = scope === "organization"
+      ? client.projects.listOrganizationProjects({ ...body, archived })
+      : { mine: client.projects.listMyProjects, visible: client.projects.listVisibleProjects }[scope](body)
+
+    void request
       .then(({ status, data }) => (status === 200 ? data.items.map(toProjectSummary) : null))
       .catch(() => null)
       .then((loaded) => {
@@ -58,7 +58,7 @@ export const useProjects = (scope: "mine" | "visible" | "organization", { search
     return () => {
       cancelled = true
     }
-  }, [activeOrganizationId, scope, query, leadDepartmentId, version, projectsVersion])
+  }, [activeOrganizationId, scope, query, leadDepartmentId, archived, version, projectsVersion])
 
   return { projects, error, reload: useCallback(() => setVersion((current) => current + 1), []) }
 }

@@ -1000,13 +1000,21 @@
         "label": "Actions for {name}",
         "open": "Open project",
         "rename": "Rename",
-        "delete": "Delete project"
+        "delete": "Delete for good",
+        "archive": "Archive",
+        "restore": "Restore"
       },
       "deleteModal": {
         "title": "Delete {name}?",
         "body": "Its tickets go back to their departments, and its members lose access to it. This can't be undone.",
         "confirm": "Delete"
-      }
+      },
+      "view": {
+        "label": "Projects to show",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "emptyArchived": "No archived projects."
     }
   },
   "department": {
@@ -2851,9 +2859,10 @@
           "archive": {
             "label": "Archive",
             "description": "Hides it from the sidebar and lists. Nothing is deleted.",
-            "done": "Archived. Org admins can restore it for {days} days.",
+            "done": "Archived. Organization admins can restore it; after {days} days it's deleted automatically.",
             "action": "Archive…",
-            "restore": "Restore"
+            "restore": "Restore",
+            "doneNever": "Archived. Organization admins can restore it, or delete it from Organization → Projects → Archived."
           }
         },
         "impact": {
@@ -2863,9 +2872,10 @@
           "open": "<strong>{count, plural, one {# open ticket} other {# open tickets}}</strong> stay open. Each department sees them again in its own board.",
           "members": "Members lose project access.",
           "membersOthers": "Members lose project access. People from {departments} keep the tickets assigned to them.",
-          "restore": "Org admins can restore the project for {days} days, members included.",
+          "restore": "Organization admins can restore it, members included; after {days} days it's deleted automatically.",
           "cancel": "Cancel",
-          "confirm": "Archive {project}"
+          "confirm": "Archive {project}",
+          "restoreNever": "It stays archived until an organization admin restores or deletes it."
         },
         "completeModal": {
           "title": "Mark {project} as completed?",
