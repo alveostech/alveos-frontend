@@ -111,7 +111,7 @@ export const AlvyScreen = () => {
       {/* On wide screens it reaches under the gap beside the sidebar, so its history panel meets it as one card.
           Only this page moves: leaving it, the next page simply takes its own place, without a jump.
           `data-dashboard-page`: in light it lies on the same cream ground as the other pages (globals.css). */}
-      <main data-dashboard-page className="relative isolate flex h-screen min-w-0 flex-1 overflow-hidden bg-page text-fg lg:-ml-2">
+      <main data-dashboard-page="alvy" className="relative isolate flex h-screen min-w-0 flex-1 overflow-hidden bg-page text-fg lg:-ml-2">
         <HoneycombTexture stroke={HONEYCOMB_STROKE[theme]} mask={HONEYCOMB_MASK} />
 
         {/* No visible title: the sidebar's logo is right beside it. Screen readers still get the page's name. */}

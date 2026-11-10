@@ -157,6 +157,79 @@
 .dashboard-theme[data-theme="light"] [data-dashboard-page] [data-tab-highlight] {
   background: var(--ground-cream);
   background-attachment: fixed;
+  border-left-color: var(--hairline);
+  border-right-color: var(--hairline);
+}
+
+/* Edges, light only, like the reference: white things on the cream lose their grey outline and are lifted by a
+   very soft shadow instead; the lines inside them (rows, group headers) are a lighter hairline. */
+.dashboard-theme[data-theme="light"] {
+  --hairline: rgb(24 24 27 / 0.055);
+  --shadow-card: 0 1px 2px rgb(24 24 27 / 0.04), 0 10px 30px -14px rgb(24 24 27 / 0.1);
+  --shadow-control: 0 1px 2px rgb(24 24 27 / 0.05), 0 2px 8px -4px rgb(24 24 27 / 0.08);
+}
+
+/* The sidebar card. Not beside Alvy: there it joins Alvy's history panel as one card, and a shadow would split them. */
+.dashboard-theme[data-theme="light"]:has([data-dashboard-page]:not([data-dashboard-page="alvy"])) [data-sidebar-card] {
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+}
+
+/* The rule under the page header. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] > header[class~="border-black/8"] {
+  border-bottom-color: var(--hairline);
+}
+
+/* Panels with the neutral outline (a toned card keeps its coloured one). A card with a coloured top edge
+   (`border-t-4`: departments, projects) keeps it. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel]:is([class~="border-black/8"], [class~="border-line"]) {
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel]:is([class~="border-black/8"], [class~="border-line"]):not([class~="border-t-4"]) {
+  border-top-color: transparent;
+}
+
+/* A card that darkens its outline on hover and focus (project, department, setup cards) still does. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel][class~="hover:border-black/25"]:is(:hover, :focus-within) {
+  border-right-color: rgb(24 24 27 / 0.2);
+  border-bottom-color: rgb(24 24 27 / 0.2);
+  border-left-color: rgb(24 24 27 / 0.2);
+}
+
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel][class~="hover:border-black/25"]:not([class~="border-t-4"]):is(:hover, :focus-within) {
+  border-top-color: rgb(24 24 27 / 0.2);
+}
+
+/* The lines inside a panel: between rows, under group headers and table heads, between its columns. Not the
+   fields and controls inside it, which keep their outline and its hover and focus states. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel] :is([class~="border-black/8"], [class~="border-line"]):not(button, input, textarea, select, [role="combobox"], [role="radiogroup"]) {
+  border-color: var(--hairline);
+}
+
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel] [class~="divide-black/8"] > :not(:last-child) {
+  border-color: var(--hairline);
+}
+
+/* White controls on the cream: secondary buttons (filter chips, "+ Filter", "Save view"), the header search and
+   the board/list switch. The search still shows its outline on hover and focus; a disabled button keeps its own. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] button[data-variant="secondary"]:not(:disabled),
+.dashboard-theme[data-theme="light"] [data-dashboard-page] form[role="search"] input:not(:hover, :focus) {
+  border-color: transparent;
+  box-shadow: var(--shadow-control);
+}
+
+.dashboard-theme[data-theme="light"] [data-dashboard-page] form[role="search"] input:is(:hover, :focus) {
+  box-shadow: var(--shadow-control);
+}
+
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [role="radiogroup"][class~="border-black/8"] {
+  border-color: transparent;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-control);
 }
 
 @theme inline {

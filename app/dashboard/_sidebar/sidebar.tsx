@@ -116,7 +116,7 @@ export const Sidebar = () => {
   if (loading) {
     return (
       <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
-        <aside className={`${SIDEBAR_CARD} ${joined} gap-2 px-[15px] py-4`}>
+        <aside data-sidebar-card className={`${SIDEBAR_CARD} ${joined} gap-2 px-[15px] py-4`}>
           {showLoadingSkeleton && <Skeleton className="h-8" count={4} />}
         </aside>
       </div>
@@ -171,7 +171,8 @@ export const Sidebar = () => {
     <div data-collapsed={collapsed} className="sidebar relative z-30 shrink-0">
       {/* Sideways, 15px of padding plus the card's border: everything sits 16px from its edge, and the icons
           don't move between open and closed, each centred 37px from the edge. */}
-      <aside className={`${SIDEBAR_CARD} ${joined} py-4`}>
+      {/* `data-sidebar-card`: in light, globals.css lifts it off the cream with a shadow instead of its border. */}
+      <aside data-sidebar-card className={`${SIDEBAR_CARD} ${joined} py-4`}>
         {/* Round, astride the card's right edge, level with the logo: the same button open and closed,
             so it keeps focus across the toggle. */}
         <button
