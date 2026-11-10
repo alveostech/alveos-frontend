@@ -2160,6 +2160,7 @@
     "tabsLabel": "Staff sections",
     "tabs": {
       "team": "Staff",
+      "prices": "Prices",
       "audit": "Audit log"
     },
     "team": {
@@ -2209,7 +2210,28 @@
       "actions": {
         "STAFF_INVITED": "Invited to the staff",
         "STAFF_INVITE_RESENT": "Resent a staff invite",
-        "STAFF_REVOKED": "Removed from the staff"
+        "STAFF_REVOKED": "Removed from the staff",
+        "AI_MODEL_PRICE_SET": "Set a model's price"
+      }
+    },
+    "prices": {
+      "intro": "What each AI model costs. A new price applies from when it's saved; calls already priced keep their cost.",
+      "add": "Price a model",
+      "empty": "No model priced or used yet.",
+      "loadError": "Couldn’t load the prices. Reload the page to try again.",
+      "unpriced": "Unpriced",
+      "unpricedCalls": "{count, plural, one {# call without a cost} other {# calls without a cost}}",
+      "deletedAccount": "Deleted account",
+      "edit": "Set the price of {model}",
+      "saved": "{model}’s price saved.",
+      "savedAndPriced": "{model}’s price saved. {count, plural, one {# call} other {# calls}} without a cost now have one.",
+      "columns": {
+        "model": "Model",
+        "input": "Input / MTok",
+        "output": "Output / MTok",
+        "audio": "Audio / min",
+        "calls": "Calls",
+        "since": "Since"
       }
     }
   },
@@ -2227,6 +2249,30 @@
       "invalidEmail": "Enter a valid email.",
       "alreadyStaff": "This person is already staff or invited, or their account is blocked.",
       "failed": "Couldn’t send the invite. Try again."
+    }
+  },
+  "aiModelPriceModal": {
+    "titleNew": "Price a model",
+    "titleFor": "Price of {model}",
+    "description": "In USD. It applies to the calls made from now on, and to this model’s calls that have no cost yet.",
+    "modelId": "Model ID",
+    "modelIdCaption": "Exactly as the provider names it, e.g. claude-sonnet-5-5.",
+    "input": "Input, per million tokens",
+    "output": "Output, per million tokens",
+    "audio": "Audio, per minute",
+    "audioCaption": "Only for transcription models. Leave it empty for the others.",
+    "unpricedNote": "{count, plural, one {# call of this model has} other {# calls of this model have}} no cost yet: saving prices them too.",
+    "history": "Price history",
+    "historyPrice": "{input} in · {output} out",
+    "historyAudio": "{audio}/min",
+    "deletedAccount": "Deleted account",
+    "cancel": "Cancel",
+    "save": "Save price",
+    "errors": {
+      "modelRequired": "Enter the model ID.",
+      "invalid": "Enter an amount, e.g. 3 or 0.25.",
+      "tooHigh": "At most ${max}.",
+      "failed": "Couldn’t save the price. Try again."
     }
   },
   "signUp": {

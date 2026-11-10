@@ -2160,6 +2160,7 @@
     "tabsLabel": "Sezioni dello staff",
     "tabs": {
       "team": "Staff",
+      "prices": "Prezzi",
       "audit": "Registro attività"
     },
     "team": {
@@ -2209,7 +2210,28 @@
       "actions": {
         "STAFF_INVITED": "Invito nello staff",
         "STAFF_INVITE_RESENT": "Invito staff reinviato",
-        "STAFF_REVOKED": "Rimozione dallo staff"
+        "STAFF_REVOKED": "Rimozione dallo staff",
+        "AI_MODEL_PRICE_SET": "Prezzo di un modello impostato"
+      }
+    },
+    "prices": {
+      "intro": "Quanto costa ogni modello AI. Un nuovo prezzo vale da quando lo salvi; le chiamate già prezzate mantengono il loro costo.",
+      "add": "Prezza un modello",
+      "empty": "Nessun modello prezzato o usato finora.",
+      "loadError": "Impossibile caricare i prezzi. Ricarica la pagina per riprovare.",
+      "unpriced": "Senza prezzo",
+      "unpricedCalls": "{count, plural, one {# chiamata senza costo} other {# chiamate senza costo}}",
+      "deletedAccount": "Account eliminato",
+      "edit": "Imposta il prezzo di {model}",
+      "saved": "Prezzo di {model} salvato.",
+      "savedAndPriced": "Prezzo di {model} salvato. {count, plural, one {# chiamata senza costo ora ne ha uno} other {# chiamate senza costo ora ne hanno uno}}.",
+      "columns": {
+        "model": "Modello",
+        "input": "Input / MTok",
+        "output": "Output / MTok",
+        "audio": "Audio / min",
+        "calls": "Chiamate",
+        "since": "Dal"
       }
     }
   },
@@ -2227,6 +2249,30 @@
       "invalidEmail": "Inserisci un’email valida.",
       "alreadyStaff": "Questa persona è già nello staff o invitata, oppure il suo account è bloccato.",
       "failed": "Impossibile inviare l’invito. Riprova."
+    }
+  },
+  "aiModelPriceModal": {
+    "titleNew": "Prezza un modello",
+    "titleFor": "Prezzo di {model}",
+    "description": "In USD. Vale per le chiamate da ora in poi, e per quelle di questo modello che non hanno ancora un costo.",
+    "modelId": "ID del modello",
+    "modelIdCaption": "Esattamente come lo chiama il provider, es. claude-sonnet-5-5.",
+    "input": "Input, per milione di token",
+    "output": "Output, per milione di token",
+    "audio": "Audio, al minuto",
+    "audioCaption": "Solo per i modelli di trascrizione. Lascialo vuoto per gli altri.",
+    "unpricedNote": "{count, plural, one {# chiamata di questo modello non ha} other {# chiamate di questo modello non hanno}} ancora un costo: salvando prendono questo prezzo.",
+    "history": "Storico dei prezzi",
+    "historyPrice": "{input} input · {output} output",
+    "historyAudio": "{audio}/min",
+    "deletedAccount": "Account eliminato",
+    "cancel": "Annulla",
+    "save": "Salva prezzo",
+    "errors": {
+      "modelRequired": "Inserisci l’ID del modello.",
+      "invalid": "Inserisci un importo, es. 3 o 0,25.",
+      "tooHigh": "Al massimo ${max}.",
+      "failed": "Impossibile salvare il prezzo. Riprova."
     }
   },
   "signUp": {

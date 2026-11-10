@@ -2160,6 +2160,7 @@
     "tabsLabel": "Secțiuni staff",
     "tabs": {
       "team": "Staff",
+      "prices": "Prețuri",
       "audit": "Jurnal de audit"
     },
     "team": {
@@ -2209,7 +2210,28 @@
       "actions": {
         "STAFF_INVITED": "Invitație în staff",
         "STAFF_INVITE_RESENT": "Invitație staff retrimisă",
-        "STAFF_REVOKED": "Scoatere din staff"
+        "STAFF_REVOKED": "Scoatere din staff",
+        "AI_MODEL_PRICE_SET": "Prețul unui model setat"
+      }
+    },
+    "prices": {
+      "intro": "Cât costă fiecare model AI. Un preț nou se aplică de când îl salvezi; apelurile deja evaluate își păstrează costul.",
+      "add": "Setează prețul unui model",
+      "empty": "Niciun model cu preț sau folosit încă.",
+      "loadError": "Prețurile nu au putut fi încărcate. Reîncarcă pagina pentru a încerca din nou.",
+      "unpriced": "Fără preț",
+      "unpricedCalls": "{count, plural, one {# apel fără cost} few {# apeluri fără cost} other {# de apeluri fără cost}}",
+      "deletedAccount": "Cont șters",
+      "edit": "Setează prețul pentru {model}",
+      "saved": "Prețul pentru {model} a fost salvat.",
+      "savedAndPriced": "Prețul pentru {model} a fost salvat. {count, plural, one {# apel fără cost are acum unul} few {# apeluri fără cost au acum unul} other {# de apeluri fără cost au acum unul}}.",
+      "columns": {
+        "model": "Model",
+        "input": "Input / MTok",
+        "output": "Output / MTok",
+        "audio": "Audio / min",
+        "calls": "Apeluri",
+        "since": "Din"
       }
     }
   },
@@ -2227,6 +2249,30 @@
       "invalidEmail": "Introdu un email valid.",
       "alreadyStaff": "Persoana e deja în staff sau invitată, ori contul ei e blocat.",
       "failed": "Nu am putut trimite invitația. Încearcă din nou."
+    }
+  },
+  "aiModelPriceModal": {
+    "titleNew": "Setează prețul unui model",
+    "titleFor": "Prețul pentru {model}",
+    "description": "În USD. Se aplică apelurilor de acum înainte și apelurilor acestui model care nu au încă un cost.",
+    "modelId": "ID-ul modelului",
+    "modelIdCaption": "Exact cum îl numește furnizorul, de ex. claude-sonnet-5-5.",
+    "input": "Input, per milion de tokeni",
+    "output": "Output, per milion de tokeni",
+    "audio": "Audio, pe minut",
+    "audioCaption": "Doar pentru modelele de transcriere. Lasă-l gol pentru celelalte.",
+    "unpricedNote": "{count, plural, one {# apel al acestui model nu are} few {# apeluri ale acestui model nu au} other {# de apeluri ale acestui model nu au}} încă un cost: la salvare primesc acest preț.",
+    "history": "Istoricul prețurilor",
+    "historyPrice": "{input} input · {output} output",
+    "historyAudio": "{audio}/min",
+    "deletedAccount": "Cont șters",
+    "cancel": "Anulează",
+    "save": "Salvează prețul",
+    "errors": {
+      "modelRequired": "Introdu ID-ul modelului.",
+      "invalid": "Introdu o sumă, de ex. 3 sau 0,25.",
+      "tooHigh": "Cel mult ${max}.",
+      "failed": "Prețul nu a putut fi salvat. Încearcă din nou."
     }
   },
   "signUp": {

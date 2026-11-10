@@ -12,7 +12,7 @@ import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Select } from "@/app/_components/input/Select"
 
 // as the API's STAFF_AUDIT_ACTION; each has its label under staff.audit.actions
-const ACTIONS = ["STAFF_INVITED", "STAFF_INVITE_RESENT", "STAFF_REVOKED"] as const
+const ACTIONS = ["STAFF_INVITED", "STAFF_INVITE_RESENT", "STAFF_REVOKED", "AI_MODEL_PRICE_SET"] as const
 type AuditAction = (typeof ACTIONS)[number]
 const ANY = "any"
 
