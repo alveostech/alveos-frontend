@@ -2359,6 +2359,27 @@ export interface ProjectProposalSchema {
   }[];
 }
 
+export interface IssueProposalSchema {
+  /** @maxLength 255 */
+  title: string | null;
+  /** @maxLength 20000 */
+  description: string;
+  priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  due: string | null;
+  /** @maxItems 20 */
+  labels: string[];
+  /** @maxLength 255 */
+  requesterName: string | null;
+  assigneeId: number | null;
+  /** @maxItems 100 */
+  fields: {
+    fieldId: number;
+    value: string | null;
+    optionIds: number[];
+  }[];
+}
+
 export interface CreationDraftFileSchema {
   /**
    * @min -2147483648
@@ -2381,7 +2402,7 @@ export interface CreationDraftFileSchema {
 
 export interface CreationDraftSchema {
   id: number;
-  kind: "ORGANIZATION" | "PROJECT";
+  kind: "ORGANIZATION" | "PROJECT" | "ISSUE";
   status: "OPEN" | "CONFIRMED";
   organizationId: number | null;
   departmentId: number | null;
@@ -2441,6 +2462,26 @@ export interface CreationDraftSchema {
     members: {
       userId: number;
       role: "ADMIN" | "MEMBER";
+    }[];
+  } | null;
+  issueProposal: {
+    /** @maxLength 255 */
+    title: string | null;
+    /** @maxLength 20000 */
+    description: string;
+    priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+    /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+    due: string | null;
+    /** @maxItems 20 */
+    labels: string[];
+    /** @maxLength 255 */
+    requesterName: string | null;
+    assigneeId: number | null;
+    /** @maxItems 100 */
+    fields: {
+      fieldId: number;
+      value: string | null;
+      optionIds: number[];
     }[];
   } | null;
   missing: string[];
@@ -6931,6 +6972,7 @@ export class Api<
         /** @maxItems 20 */
         labels?: string[];
         projectId?: number | null;
+        draftId?: number | null;
         /** @maxLength 255 */
         requesterName?: string | null;
         /** @maxItems 100 */
@@ -7095,6 +7137,8 @@ export class Api<
         /** @maxItems 20 */
         labels?: string[];
         projectId?: number | null;
+        /** @maxLength 5000 */
+        reopenReason?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -14750,7 +14794,7 @@ export class Api<
       this.request<
         {
           id: number;
-          kind: "ORGANIZATION" | "PROJECT";
+          kind: "ORGANIZATION" | "PROJECT" | "ISSUE";
           status: "OPEN" | "CONFIRMED";
           organizationId: null | number;
           departmentId: null | number;
@@ -14790,9 +14834,9 @@ export class Api<
               /** @maxLength 255 */
               leadDepartment: string | null;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              startDate: string | null;
+              startDate: null | string;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              endDate: string | null;
+              endDate: null | string;
               members: string[];
             }[];
           } | null;
@@ -14803,13 +14847,33 @@ export class Api<
             description: string;
             leadDepartmentId: number | null;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            startDate: string | null;
+            startDate: null | string;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            endDate: string | null;
+            endDate: null | string;
             /** @maxItems 500 */
             members: {
               userId: number;
               role: "ADMIN" | "MEMBER";
+            }[];
+          } | null;
+          issueProposal: {
+            /** @maxLength 255 */
+            title: null | string;
+            /** @maxLength 20000 */
+            description: string;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+            /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+            due: null | string;
+            /** @maxItems 20 */
+            labels: string[];
+            /** @maxLength 255 */
+            requesterName: null | string;
+            assigneeId: null | number;
+            /** @maxItems 100 */
+            fields: {
+              fieldId: number;
+              value: null | string;
+              optionIds: number[];
             }[];
           } | null;
           missing: string[];
@@ -14862,7 +14926,7 @@ export class Api<
       this.request<
         {
           id: number;
-          kind: "ORGANIZATION" | "PROJECT";
+          kind: "ORGANIZATION" | "PROJECT" | "ISSUE";
           status: "OPEN" | "CONFIRMED";
           organizationId: null | number;
           departmentId: null | number;
@@ -14902,9 +14966,9 @@ export class Api<
               /** @maxLength 255 */
               leadDepartment: string | null;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              startDate: string | null;
+              startDate: null | string;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              endDate: string | null;
+              endDate: null | string;
               members: string[];
             }[];
           } | null;
@@ -14915,13 +14979,33 @@ export class Api<
             description: string;
             leadDepartmentId: number | null;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            startDate: string | null;
+            startDate: null | string;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            endDate: string | null;
+            endDate: null | string;
             /** @maxItems 500 */
             members: {
               userId: number;
               role: "ADMIN" | "MEMBER";
+            }[];
+          } | null;
+          issueProposal: {
+            /** @maxLength 255 */
+            title: null | string;
+            /** @maxLength 20000 */
+            description: string;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+            /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+            due: null | string;
+            /** @maxItems 20 */
+            labels: string[];
+            /** @maxLength 255 */
+            requesterName: null | string;
+            assigneeId: null | number;
+            /** @maxItems 100 */
+            fields: {
+              fieldId: number;
+              value: null | string;
+              optionIds: number[];
             }[];
           } | null;
           missing: string[];
@@ -14974,7 +15058,7 @@ export class Api<
       this.request<
         {
           id: number;
-          kind: "ORGANIZATION" | "PROJECT";
+          kind: "ORGANIZATION" | "PROJECT" | "ISSUE";
           status: "OPEN" | "CONFIRMED";
           organizationId: null | number;
           departmentId: null | number;
@@ -15014,9 +15098,9 @@ export class Api<
               /** @maxLength 255 */
               leadDepartment: string | null;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              startDate: string | null;
+              startDate: null | string;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              endDate: string | null;
+              endDate: null | string;
               members: string[];
             }[];
           } | null;
@@ -15027,13 +15111,33 @@ export class Api<
             description: string;
             leadDepartmentId: number | null;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            startDate: string | null;
+            startDate: null | string;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            endDate: string | null;
+            endDate: null | string;
             /** @maxItems 500 */
             members: {
               userId: number;
               role: "ADMIN" | "MEMBER";
+            }[];
+          } | null;
+          issueProposal: {
+            /** @maxLength 255 */
+            title: null | string;
+            /** @maxLength 20000 */
+            description: string;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+            /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+            due: null | string;
+            /** @maxItems 20 */
+            labels: string[];
+            /** @maxLength 255 */
+            requesterName: null | string;
+            assigneeId: null | number;
+            /** @maxItems 100 */
+            fields: {
+              fieldId: number;
+              value: null | string;
+              optionIds: number[];
             }[];
           } | null;
           missing: string[];
@@ -15320,9 +15424,9 @@ export class Api<
             /** @maxLength 255 */
             leadDepartment: string | null;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            startDate: string | null;
+            startDate: null | string;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            endDate: string | null;
+            endDate: null | string;
             members: string[];
           }[];
         };
@@ -15333,9 +15437,9 @@ export class Api<
           description: string;
           leadDepartmentId: number | null;
           /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-          startDate: string | null;
+          startDate: null | string;
           /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-          endDate: string | null;
+          endDate: null | string;
           /** @maxItems 500 */
           members: {
             userId: number;
@@ -15348,7 +15452,7 @@ export class Api<
       this.request<
         {
           id: number;
-          kind: "ORGANIZATION" | "PROJECT";
+          kind: "ORGANIZATION" | "PROJECT" | "ISSUE";
           status: "OPEN" | "CONFIRMED";
           organizationId: null | number;
           departmentId: null | number;
@@ -15388,9 +15492,9 @@ export class Api<
               /** @maxLength 255 */
               leadDepartment: string | null;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              startDate: string | null;
+              startDate: null | string;
               /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-              endDate: string | null;
+              endDate: null | string;
               members: string[];
             }[];
           } | null;
@@ -15401,13 +15505,33 @@ export class Api<
             description: string;
             leadDepartmentId: number | null;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            startDate: string | null;
+            startDate: null | string;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            endDate: string | null;
+            endDate: null | string;
             /** @maxItems 500 */
             members: {
               userId: number;
               role: "ADMIN" | "MEMBER";
+            }[];
+          } | null;
+          issueProposal: {
+            /** @maxLength 255 */
+            title: null | string;
+            /** @maxLength 20000 */
+            description: string;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+            /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+            due: null | string;
+            /** @maxItems 20 */
+            labels: string[];
+            /** @maxLength 255 */
+            requesterName: null | string;
+            assigneeId: null | number;
+            /** @maxItems 100 */
+            fields: {
+              fieldId: number;
+              value: null | string;
+              optionIds: number[];
             }[];
           } | null;
           missing: string[];
@@ -15484,9 +15608,9 @@ export class Api<
             /** @maxLength 255 */
             leadDepartment: string | null;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            startDate: string | null;
+            startDate: null | string;
             /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-            endDate: string | null;
+            endDate: null | string;
             members: string[];
           }[];
         };
@@ -15536,9 +15660,9 @@ export class Api<
           description: string;
           leadDepartmentId: number | null;
           /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-          startDate: string | null;
+          startDate: null | string;
           /** @pattern ^\d{4}-\d{2}-\d{2}$ */
-          endDate: string | null;
+          endDate: null | string;
           /** @maxItems 500 */
           members: {
             userId: number;
@@ -15646,6 +15770,188 @@ export class Api<
         }
       >({
         path: `/creation-drafts/projects/confirm`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description Add its one file with `createCreationDraftFile` and `confirmCreationDraftFileUpload`, then call `analyzeIssueDraft`. Pass the draft's id to `createIssue` as `draftId`: the file becomes the issue's first source.
+     *
+     * @tags creationDrafts
+     * @name CreateIssueDraft
+     * @summary Start filling in a new issue from a file
+     * @request POST:/creation-drafts/issues/create
+     */
+    createIssueDraft: (
+      data: {
+        handler: {
+          targetDepartmentId: number;
+        };
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          id: number;
+          kind: "ORGANIZATION" | "PROJECT" | "ISSUE";
+          status: "OPEN" | "CONFIRMED";
+          organizationId: null | number;
+          departmentId: null | number;
+          messages: {
+            role: "user" | "assistant";
+            text: string;
+            fileIds: number[];
+            at: string;
+          }[];
+          organizationProposal: {
+            /** @maxLength 255 */
+            name: string | null;
+            /** @maxLength 5000 */
+            description: string;
+            /** @maxItems 50 */
+            departments: {
+              /** @maxLength 255 */
+              name: string;
+              /** @maxLength 2000 */
+              description: string;
+            }[];
+            /** @maxItems 200 */
+            people: {
+              /** @maxLength 255 */
+              name: string;
+              /** @maxLength 255 */
+              email: string | null;
+              role: "ADMIN" | "MEMBER";
+              departments: string[];
+            }[];
+            /** @maxItems 50 */
+            projects: {
+              /** @maxLength 255 */
+              name: string;
+              /** @maxLength 5000 */
+              description: string;
+              /** @maxLength 255 */
+              leadDepartment: string | null;
+              /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+              startDate: null | string;
+              /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+              endDate: null | string;
+              members: string[];
+            }[];
+          } | null;
+          projectProposal: {
+            /** @maxLength 255 */
+            name: string | null;
+            /** @maxLength 5000 */
+            description: string;
+            leadDepartmentId: number | null;
+            /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+            startDate: null | string;
+            /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+            endDate: null | string;
+            /** @maxItems 500 */
+            members: {
+              userId: number;
+              role: "ADMIN" | "MEMBER";
+            }[];
+          } | null;
+          issueProposal: {
+            /** @maxLength 255 */
+            title: null | string;
+            /** @maxLength 20000 */
+            description: string;
+            priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+            /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+            due: null | string;
+            /** @maxItems 20 */
+            labels: string[];
+            /** @maxLength 255 */
+            requesterName: null | string;
+            assigneeId: null | number;
+            /** @maxItems 100 */
+            fields: {
+              fieldId: number;
+              value: null | string;
+              optionIds: number[];
+            }[];
+          } | null;
+          missing: string[];
+          files: {
+            /**
+             * @min -2147483648
+             * @max 2147483647
+             */
+            id: number;
+            /** @maxLength 255 */
+            fileName: string;
+            /** @maxLength 255 */
+            mimeType: string;
+            /**
+             * @min -9007199254740991
+             * @max 9007199254740991
+             */
+            size: number;
+            status: "PENDING" | "TRANSCRIBING" | "READY" | "FAILED";
+            durationSeconds: number | null;
+            creationTimestamp: any;
+          }[];
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/creation-drafts/issues/create`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description Answers 409 while the file is uploading or a recording is being transcribed: poll `getCreationDraft` until the file is READY, then call it again. Values the department or the type can't take are left out. Calling it again (e.g. for another type) replaces the proposal.
+     *
+     * @tags creationDrafts
+     * @name AnalyzeIssueDraft
+     * @summary Read an issue draft's file with the language model: the fields it proposes for an issue of the type
+     * @request POST:/creation-drafts/issues/analyze
+     */
+    analyzeIssueDraft: (
+      data: {
+        draftId: number;
+        typeId: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<
+        {
+          /** @maxLength 255 */
+          title: null | string;
+          /** @maxLength 20000 */
+          description: string;
+          priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | null;
+          /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+          due: null | string;
+          /** @maxItems 20 */
+          labels: string[];
+          /** @maxLength 255 */
+          requesterName: null | string;
+          assigneeId: null | number;
+          /** @maxItems 100 */
+          fields: {
+            fieldId: number;
+            value: null | string;
+            optionIds: number[];
+          }[];
+        },
+        {
+          message: string;
+        }
+      >({
+        path: `/creation-drafts/issues/analyze`,
         method: "POST",
         body: data,
         type: ContentType.Json,

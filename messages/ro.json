@@ -2596,7 +2596,21 @@
       "requiredError": "Obligatoriu",
       "choose": "Alege…",
       "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe tichetele lui rămâne în Alveos.",
-      "possibleDuplicates": "Există deja tichete similare: verifică-le înainte să creezi unul nou."
+      "possibleDuplicates": "Există deja tichete similare: verifică-le înainte să creezi unul nou.",
+      "removeSource": "Elimină fișierul",
+      "sourceRefused": "Acest tip de fișier nu poate fi folosit: alege un PDF, Word, text, Markdown, imagine sau înregistrare.",
+      "sourcePhases": {
+        "uploading": "Se încarcă…",
+        "analyzing": "AI-ul citește fișierul…",
+        "filled": "Câmpuri completate din fișier: verifică-le. Devine prima sursă a tichetului."
+      },
+      "sourceFailures": {
+        "upload": "Fișierul nu a putut fi încărcat: elimină-l și încearcă din nou.",
+        "unreadable": "AI-ul nu poate citi acest fișier: completează tu câmpurile. Devine totuși prima sursă a tichetului.",
+        "unavailable": "AI-ul nu răspunde momentan.",
+        "failed": "AI-ul nu a putut completa câmpurile. Fișierul devine totuși prima sursă a tichetului."
+      },
+      "retrySource": "Încearcă din nou"
     }
   },
   "departmentCard": {
@@ -2859,6 +2873,14 @@
     "description": "{department} are propriile statusuri: alege unde merge „{issue}”.",
     "status": "Status",
     "confirm": "Mută"
+  },
+  "reopenIssueModal": {
+    "title": "Redeschide tichetul",
+    "description": "„{issue}” este închis. Scrie de ce îl redeschizi: motivul rămâne pe tichet ca notă internă.",
+    "reason": "Motiv",
+    "reasonPlaceholder": "Ex. clientul a sunat din nou: problema persistă",
+    "reasonRequired": "Scrie de ce îl redeschizi",
+    "confirm": "Redeschide"
   },
   "deleteStatusModal": {
     "title": "Ștergi „{name}”?",

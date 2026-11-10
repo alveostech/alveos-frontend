@@ -49,6 +49,7 @@ export const toBoardIssue = (issue: IssueListItemSchema): BoardIssue => ({
   due: issue.due,
   sharedWithMe: false,
   assignee: issue.assignee && { id: issue.assignee.id, name: issue.assignee.name },
+  creatorId: issue.creatorId,
   sla: issue.sla && { target: SLA_TARGETS[issue.sla.target], dueAt: issue.sla.dueAt, paused: issue.sla.paused },
   checklist: issue.checklist,
   sharedWith: issue.sharedWith,
@@ -133,7 +134,8 @@ export const useDepartmentIssues = (departmentId: number, filters: IssueApiFilte
     }
   }
 
-  const moveIssue = async(issueId: number, toStatusId: number) => {
+  // `reopenReason`: required to move a closed issue out of Done
+  const moveIssue = async(issueId: number, toStatusId: number, reopenReason?: string) => {
     const status = statuses.find((candidate) => candidate.id === toStatusId)
     const issue = Object.values(byStatus).flatMap((entry) => entry.issues).find((candidate) => candidate.id === issueId)
     if (!status || !issue || issue.status.id === toStatusId) {
@@ -154,6 +156,7 @@ export const useDepartmentIssues = (departmentId: number, filters: IssueApiFilte
         handler: { targetDepartmentId: departmentId },
         issueId,
         statusId: toStatusId,
+        reopenReason,
       })
       if (responseStatus === 200) {
         return true

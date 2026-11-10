@@ -75,7 +75,8 @@ export const useProjectIssues = (project: Pick<ProjectSummary, "id">, filters: O
     void Promise.resolve().then(load)
   }, [load, issuesVersion])
 
-  const moveIssue = async(issueId: number, toStatusId: number) => {
+  // `reopenReason`: required to move a closed issue out of Done
+  const moveIssue = async(issueId: number, toStatusId: number, reopenReason?: string) => {
     const status = departments?.flatMap((entry) => entry.statuses).find((candidate) => candidate.id === toStatusId)
     if (!status) {
       return true
@@ -86,6 +87,7 @@ export const useProjectIssues = (project: Pick<ProjectSummary, "id">, filters: O
         handler: { targetIssueId: issueId },
         issueId,
         statusId: toStatusId,
+        reopenReason,
       })
       if (responseStatus === 200) {
         return true

@@ -6,6 +6,8 @@ import { IssueBoard, type IssueBoardColumn } from "@/app/_components/issue-board
 import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { IssueSwimlanes } from "@/app/_components/issue-swimlanes/IssueSwimlanes"
 import { MoveStatusModal } from "@/app/_components/move-status-modal/MoveStatusModal"
+import { ReopenIssueModal } from "@/app/_components/reopen-issue-modal/ReopenIssueModal"
+import { isReopening, useCanReopen } from "@/app/_lib/issues/reopen"
 import {
   ISSUE_STATUS_KINDS,
   type BoardIssue,
@@ -30,8 +32,8 @@ type MultiDepartmentBoardProps = {
   showProject?: boolean
   /** The issues load page by page, one listing per kind: the board stays grouped by kind, even with one department. */
   paging?: KindPaging
-  /** Saves a move; without it, moves stay local. */
-  onMoveIssue?: (issueId: number, statusId: number) => void
+  /** Saves a move; without it, moves stay local. `reopenReason` comes with a closed issue moved out of Done. */
+  onMoveIssue?: (issueId: number, statusId: number, reopenReason?: string) => void
   /** Grouped by kind: which kinds show as columns, in order. All of them by default. */
   kinds?: readonly IssueStatusKind[]
   /** Grouped by kind: adds a close button on each column. */
@@ -40,6 +42,9 @@ type MultiDepartmentBoardProps = {
 
 /** A drop on a kind column that still needs a status picked, and where the card lands. */
 type PendingMove = { issue: BoardIssue, kind: IssueStatusKind, index: number }
+
+/** A closed issue dropped out of Done, waiting for the reason it's reopened; `place` puts its card where it landed. */
+type PendingReopen = { issue: BoardIssue, statusId: number, place: () => void }
 
 /**
  * A board of issues from one or more departments (a project's, every issue I
@@ -67,6 +72,9 @@ export const MultiDepartmentBoard = ({
   // Kept apart from the open flag, so the modal keeps its content through the exit animation.
   const [pendingMove, setPendingMove] = useState<PendingMove | null>(null)
   const [moveOpen, setMoveOpen] = useState(false)
+  const [pendingReopen, setPendingReopen] = useState<PendingReopen | null>(null)
+  const [reopenOpen, setReopenOpen] = useState(false)
+  const canReopen = useCanReopen()
 
   const statusesOf = (departmentId: number) =>
     data.departments.find((entry) => entry.department.id === departmentId)?.statuses ?? []
@@ -79,16 +87,31 @@ export const MultiDepartmentBoard = ({
   )
   const allIds = issues.map((issue) => issue.id)
 
-  const move = (issueId: number, statusId: number) => {
+  const save = (issueId: number, statusId: number, reopenReason?: string) => {
     if (onMoveIssue) {
-      onMoveIssue(issueId, statusId)
+      onMoveIssue(issueId, statusId, reopenReason)
     } else {
       setMovedTo((current) => ({ ...current, [issueId]: statusId }))
     }
   }
 
-  // Without a department's statuses (an issue shared with the user) a card can't go anywhere.
-  const canDrag = (issue: BoardIssue) => statusesOf(issue.department.id).length > 0
+  // Moves the card (`place`) and saves it; a closed issue moved out of Done first asks why it's reopened.
+  const move = (issueId: number, statusId: number, place: () => void) => {
+    const issue = issues.find((candidate) => candidate.id === issueId)
+    const status = issue && statusesOf(issue.department.id).find((candidate) => candidate.id === statusId)
+    if (issue && status && isReopening(issue.status.kind, status.kind)) {
+      setPendingReopen({ issue, statusId, place })
+      setReopenOpen(true)
+      return
+    }
+    place()
+    save(issueId, statusId)
+  }
+
+  // Without a department's statuses (an issue shared with the user) a card can't go anywhere; a closed
+  // one stays in Done for whoever can't reopen it.
+  const canDrag = (issue: BoardIssue) =>
+    statusesOf(issue.department.id).length > 0 && (issue.status.kind !== "DONE" || canReopen(issue))
 
   // Puts the card at `index` among the other cards that `inColumn` keeps.
   const placeIn = (issueId: number, index: number, inColumn: (issue: BoardIssue) => boolean) =>
@@ -106,9 +129,22 @@ export const MultiDepartmentBoard = ({
     if (!issue || !statusesOf(issue.department.id).some((status) => status.id === statusId)) {
       return
     }
-    placeIn(issueId, index, (candidate) => candidate.status.id === statusId)
-    move(issueId, statusId)
+    move(issueId, statusId, () => placeIn(issueId, index, (candidate) => candidate.status.id === statusId))
   }
+
+  const reopenModal = pendingReopen && (
+    <ReopenIssueModal
+      key={`${pendingReopen.issue.id}-${pendingReopen.statusId}`}
+      open={reopenOpen}
+      onClose={() => setReopenOpen(false)}
+      issueTitle={pendingReopen.issue.title}
+      onConfirm={(reason) => {
+        pendingReopen.place()
+        save(pendingReopen.issue.id, pendingReopen.statusId, reason)
+        setReopenOpen(false)
+      }}
+    />
+  )
 
   const statusColumns = (issuesOfDepartment: BoardIssue[], departmentId: number, compact = false) =>
     statusesOf(departmentId).map((status) => ({
@@ -119,24 +155,28 @@ export const MultiDepartmentBoard = ({
         .filter((issue) => issue.status.id === status.id)
         .map((issue) => ({
           id: issue.id,
-          content: <IssueCard issue={issue} now={data.now} draggable compact={compact} showProject={showProject} onOpen={() => onOpenIssue(issue.id)} />,
+          content: <IssueCard issue={issue} now={data.now} draggable={canDrag(issue)} compact={compact} showProject={showProject} onOpen={() => onOpenIssue(issue.id)} />,
         })),
     }))
 
   if (!paging && data.departments.length <= 1) {
     const departmentId = data.departments[0]?.department.id ?? 0
     return (
-      <IssueBoard
-        label={label}
-        columns={statusColumns(issues, departmentId)}
-        onDropIssue={(columnId, issueId, index) => dropOnStatus(Number(columnId), issueId, index)}
-      />
+      <>
+        <IssueBoard
+          label={label}
+          columns={statusColumns(issues, departmentId)}
+          onDropIssue={(columnId, issueId, index) => dropOnStatus(Number(columnId), issueId, index)}
+        />
+        {reopenModal}
+      </>
     )
   }
 
   if (!paging && group === "department") {
     return (
-      <IssueSwimlanes
+      <>
+        <IssueSwimlanes
         lanes={data.departments.map(({ department }, index) => {
           const ofDepartment = issues.filter((issue) => issue.department.id === department.id)
           return {
@@ -153,7 +193,9 @@ export const MultiDepartmentBoard = ({
             ),
           }
         })}
-      />
+        />
+        {reopenModal}
+      </>
     )
   }
 
@@ -207,12 +249,13 @@ export const MultiDepartmentBoard = ({
           departmentName={pendingMove.issue.department.name}
           statuses={moveOptions}
           onConfirm={(statusId) => {
-            placeIn(pendingMove.issue.id, pendingMove.index, (candidate) => candidate.status.kind === pendingMove.kind)
-            move(pendingMove.issue.id, statusId)
             setMoveOpen(false)
+            move(pendingMove.issue.id, statusId, () =>
+              placeIn(pendingMove.issue.id, pendingMove.index, (candidate) => candidate.status.kind === pendingMove.kind))
           }}
         />
       )}
+      {reopenModal}
     </>
   )
 }

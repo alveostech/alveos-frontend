@@ -1,6 +1,7 @@
 import type { FollowersValue } from "@/app/_components/followers-field/FollowersField"
 import type { IssueChecklistEntry, IssuePriority, PersonRef } from "@/app/_lib/issues/types"
 import { hasOptions, type CustomField, type IssueTypeConfig } from "@/app/_lib/issues/use-department-issue-types"
+import type { IssueProposal } from "@/app/_lib/creation-drafts/issue-drafts"
 import type client from "@/sdk/client"
 
 type CreateIssueBody = Parameters<typeof client.issues.createIssue>[0]
@@ -68,11 +69,47 @@ export const missingValuesOf = (draft: IssueDraft, type: IssueTypeConfig, typeFi
 ]
 
 /**
- * The `createIssue` body for a draft. With no status the issue starts in the department's first
- * Open one.
+ * What the model read in a file, put in the form's fields still empty: what the person already wrote stays.
+ * The priority counts as empty while it's the default; an assignee or a field value the form can't offer is skipped.
  */
-export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, typeFields: TypeField[], departmentId: number): CreateIssueBody => ({
+export const applyIssueProposal = (draft: IssueDraft, proposal: IssueProposal, type: IssueTypeConfig, typeFields: TypeField[], people: PersonRef[]): IssueDraft => {
+  const assignee = people.find((person) => person.id === proposal.assigneeId)
+  const fields = { ...draft.fields }
+  for (const value of proposal.fields) {
+    const typeField = typeFields.find(({ field }) => field.id === value.fieldId)
+    if (!typeField || !isEmpty(fields[value.fieldId])) {
+      continue
+    }
+    const { kind } = typeField.field
+    if (hasOptions(kind)) {
+      const optionIds = value.optionIds.map(String)
+      if (optionIds.length > 0) {
+        fields[value.fieldId] = kind === "multiSelect" ? optionIds : optionIds[0] ?? ""
+      }
+    } else if (value.value) {
+      fields[value.fieldId] = value.value
+    }
+  }
+  return {
+    ...draft,
+    title: draft.title.trim() ? draft.title : proposal.title ?? draft.title,
+    description: draft.description.trim() ? draft.description : proposal.description || draft.description,
+    priority: draft.priority === emptyDraft(null).priority && proposal.priority ? proposal.priority : draft.priority,
+    due: draft.due || (proposal.due ?? ""),
+    labels: draft.labels.length > 0 ? draft.labels : proposal.labels,
+    requester: !type.requester || draft.requester.trim() ? draft.requester : proposal.requesterName ?? draft.requester,
+    assignees: draft.assignees.length > 0 || !assignee ? draft.assignees : [assignee],
+    fields,
+  }
+}
+
+/**
+ * The `createIssue` body for a draft. With no status the issue starts in the department's first
+ * Open one. `issueDraftId`: the file picked to fill it in, which becomes the issue's first source.
+ */
+export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, typeFields: TypeField[], departmentId: number, issueDraftId: number | null = null): CreateIssueBody => ({
   handler: { targetDepartmentId: departmentId },
+  draftId: issueDraftId,
   title: draft.title.trim(),
   description: draft.description.trim() || undefined,
   typeId: type.id,

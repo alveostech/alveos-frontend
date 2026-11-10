@@ -11,12 +11,15 @@ import { MultiSelectSearchable } from "@/app/_components/input/MultiSelectSearch
 import { Select } from "@/app/_components/input/Select"
 import { PriorityBar } from "@/app/_components/issue-fields/PriorityBar"
 import { StatusKindDot } from "@/app/_components/issue-fields/StatusKindBadge"
+import { ReopenIssueModal } from "@/app/_components/reopen-issue-modal/ReopenIssueModal"
+import { isReopening, useCanReopen } from "@/app/_lib/issues/reopen"
 import {
   ISSUE_PRIORITIES,
   type IssueDetail,
   type IssueEdit,
   type IssueEditOptions,
   type IssueFieldValue,
+  type IssueStatus,
   type PersonRef,
 } from "@/app/_lib/issues/types"
 import { useOrganizationPeople } from "@/app/_lib/issues/use-organization-people"
@@ -35,29 +38,63 @@ type PropertyFieldProps = {
   onEdit: (edit: IssueEdit) => void
 }
 
-export const StatusField = ({ id, issue, options, onEdit }: PropertyFieldProps) => (
-  <Select
-    id={id}
-    size="sm"
-    variant="inline"
-    options={options.statuses.map((status) => ({
-      value: String(status.id),
-      label: (
-        <span className="flex items-center gap-1.5">
-          <StatusKindDot kind={status.kind} />
-          {status.name}
-        </span>
-      ),
-    }))}
-    value={String(issue.status.id)}
-    onChange={(value) => {
-      const status = options.statuses.find((item) => String(item.id) === value)
-      if (status) {
-        onEdit({ kind: "status", status })
-      }
-    }}
-  />
-)
+/**
+ * The issue's status. A closed issue is reopened (out of Done) only by its assignee, its creator or an admin,
+ * who say why first; everyone else is offered the Done statuses only.
+ */
+export const StatusField = ({ id, issue, options, onEdit }: PropertyFieldProps) => {
+  const canReopen = useCanReopen()
+  // the status picked out of Done, waiting for the reason; kept apart from the open flag for the exit animation
+  const [reopening, setReopening] = useState<IssueStatus | null>(null)
+  const [reopenOpen, setReopenOpen] = useState(false)
+  const statuses = issue.status.kind === "DONE" && !canReopen(issue)
+    ? options.statuses.filter((status) => status.kind === "DONE")
+    : options.statuses
+
+  return (
+    <>
+      <Select
+        id={id}
+        size="sm"
+        variant="inline"
+        options={statuses.map((status) => ({
+          value: String(status.id),
+          label: (
+            <span className="flex items-center gap-1.5">
+              <StatusKindDot kind={status.kind} />
+              {status.name}
+            </span>
+          ),
+        }))}
+        value={String(issue.status.id)}
+        onChange={(value) => {
+          const status = statuses.find((item) => String(item.id) === value)
+          if (!status) {
+            return
+          }
+          if (isReopening(issue.status.kind, status.kind)) {
+            setReopening(status)
+            setReopenOpen(true)
+            return
+          }
+          onEdit({ kind: "status", status })
+        }}
+      />
+      {reopening && (
+        <ReopenIssueModal
+          key={`${issue.id}-${reopening.id}`}
+          open={reopenOpen}
+          onClose={() => setReopenOpen(false)}
+          issueTitle={issue.title}
+          onConfirm={(reopenReason) => {
+            setReopenOpen(false)
+            onEdit({ kind: "status", status: reopening, reopenReason })
+          }}
+        />
+      )}
+    </>
+  )
+}
 
 /** The value of the project `Select` for "no project". */
 const NO_PROJECT = ""

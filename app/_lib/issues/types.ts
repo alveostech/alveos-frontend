@@ -60,6 +60,8 @@ export type IssueSla = {
 /** An issue as a department's board and list show it: who works on it, its SLA and follow-ups. */
 export type BoardIssue = Issue & {
   assignee: { id: number, name: string } | null
+  /** Who created it: one of those who can reopen it once closed. */
+  creatorId: number | null
   sla: IssueSla | null
   checklist: { done: number, total: number }
   /** People the issue was shared with from outside its department. */
@@ -456,7 +458,8 @@ export type ChangeDecision = {
 
 /** A change made by hand from an issue's properties; one property at a time. */
 export type IssueEdit =
-  | { kind: "status", status: IssueStatus }
+  /** `reopenReason`: required to move a closed issue out of Done. */
+  | { kind: "status", status: IssueStatus, reopenReason?: string }
   | { kind: "priority", priority: IssuePriority }
   | { kind: "assignee", assignee: PersonRef | null }
   /** Local calendar date, YYYY-MM-DD, or `null` to clear it. */

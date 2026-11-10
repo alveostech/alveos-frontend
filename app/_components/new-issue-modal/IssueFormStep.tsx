@@ -1,7 +1,6 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
-import { Upload } from "lucide-react"
+import { useState, type FormEvent, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { FollowersField, type FollowerCandidate } from "@/app/_components/followers-field/FollowersField"
@@ -43,6 +42,8 @@ type IssueFormStepProps = {
   /** Required values left empty; flagged only once a submit has failed. */
   missing: MissingValue[]
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  /** "Fill from a call, email or file", above the fields it fills in. */
+  sourcePicker: ReactNode
 }
 
 /** Step 2 of New issue: the fields every issue has, then the type's own. */
@@ -56,6 +57,7 @@ export const IssueFormStep = ({
   department,
   missing,
   onSubmit,
+  sourcePicker,
 }: IssueFormStepProps) => {
   const t = useTranslations("newIssueModal.form")
   const tPriority = useTranslations("issuePriority")
@@ -72,17 +74,7 @@ export const IssueFormStep = ({
   return (
     <>
       <form id={formId} noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
-        {/* MOCK: UI only until sources can be processed; the file will become the issue's first source. */}
-        <button
-          type="button"
-          className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-black/20 bg-zinc-50 px-3.5 py-3 text-left transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:border-line-strong dark:bg-white/5 dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50"
-        >
-          <Upload aria-hidden className="size-5 shrink-0 text-zinc-500 dark:text-zinc-400" />
-          <span className="flex flex-col gap-0.5">
-            <span className="text-sm font-medium text-black dark:text-zinc-50">{t("fillFromSource")}</span>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("fillFromSourceHint")}</span>
-          </span>
-        </button>
+        {sourcePicker}
 
         <Input
           id="new-issue-title"

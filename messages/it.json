@@ -2596,7 +2596,21 @@
       "requiredError": "Obbligatorio",
       "choose": "Scegli…",
       "internalNote": "Questo tipo non ha richiedente né risposte pubbliche: tutto ciò che scrivi sui suoi ticket resta dentro Alveos.",
-      "possibleDuplicates": "Esistono già ticket simili: controllali prima di crearne uno nuovo."
+      "possibleDuplicates": "Esistono già ticket simili: controllali prima di crearne uno nuovo.",
+      "removeSource": "Rimuovi file",
+      "sourceRefused": "Questo tipo di file non si può usare: scegli un PDF, Word, testo, Markdown, immagine o registrazione.",
+      "sourcePhases": {
+        "uploading": "Caricamento…",
+        "analyzing": "L'AI sta leggendo il file…",
+        "filled": "Campi compilati dal file: controllali. Diventa la prima fonte del ticket."
+      },
+      "sourceFailures": {
+        "upload": "Non è stato possibile caricare il file: rimuovilo e riprova.",
+        "unreadable": "L'AI non riesce a leggere questo file: compila tu i campi. Diventa comunque la prima fonte del ticket.",
+        "unavailable": "L'AI non risponde in questo momento.",
+        "failed": "L'AI non è riuscita a compilare i campi. Il file diventa comunque la prima fonte del ticket."
+      },
+      "retrySource": "Riprova"
     }
   },
   "departmentCard": {
@@ -2859,6 +2873,14 @@
     "description": "{department} ha i suoi stati: scegli dove va “{issue}”.",
     "status": "Stato",
     "confirm": "Sposta"
+  },
+  "reopenIssueModal": {
+    "title": "Riapri ticket",
+    "description": "“{issue}” è chiuso. Scrivi perché lo riapri: il motivo resta sul ticket come nota interna.",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Es. il cliente ha richiamato: il problema c'è ancora",
+    "reasonRequired": "Scrivi perché lo riapri",
+    "confirm": "Riapri"
   },
   "deleteStatusModal": {
     "title": "Eliminare “{name}”?",

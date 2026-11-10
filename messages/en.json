@@ -2596,7 +2596,21 @@
       "requiredError": "Required",
       "choose": "Choose…",
       "internalNote": "This type has no requester and no public replies: everything written on its tickets stays inside Alveos.",
-      "possibleDuplicates": "Similar tickets already exist: check them before creating a new one."
+      "possibleDuplicates": "Similar tickets already exist: check them before creating a new one.",
+      "removeSource": "Remove file",
+      "sourceRefused": "This file type can't be used: pick a PDF, Word, text, Markdown, image or recording.",
+      "sourcePhases": {
+        "uploading": "Uploading…",
+        "analyzing": "The AI is reading the file…",
+        "filled": "Fields filled in from the file: check them. It becomes the ticket's first source."
+      },
+      "sourceFailures": {
+        "upload": "Couldn't upload the file: remove it and try again.",
+        "unreadable": "The AI couldn't read this file: fill in the fields yourself. It still becomes the ticket's first source.",
+        "unavailable": "The AI isn't answering right now.",
+        "failed": "The AI couldn't fill in the fields. The file still becomes the ticket's first source."
+      },
+      "retrySource": "Try again"
     }
   },
   "departmentCard": {
@@ -2859,6 +2873,14 @@
     "description": "{department} has its own statuses: pick where “{issue}” goes.",
     "status": "Status",
     "confirm": "Move"
+  },
+  "reopenIssueModal": {
+    "title": "Reopen ticket",
+    "description": "“{issue}” is closed. Say why it's reopened: the reason stays on the ticket as an internal note.",
+    "reason": "Reason",
+    "reasonPlaceholder": "E.g. the customer called back: the problem is still there",
+    "reasonRequired": "Write why it's reopened",
+    "confirm": "Reopen"
   },
   "deleteStatusModal": {
     "title": "Delete “{name}”?",

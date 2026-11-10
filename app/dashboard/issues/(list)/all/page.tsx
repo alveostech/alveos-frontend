@@ -86,8 +86,8 @@ const AllIssues = () => {
     { total: byKind[kind].total, end: sentinel(kind, className) },
   ])) as KindPaging
 
-  const move = (issueId: number, statusId: number) => {
-    void moveIssue(issueId, statusId).then((ok) => {
+  const move = (issueId: number, statusId: number, reopenReason?: string) => {
+    void moveIssue(issueId, statusId, reopenReason).then((ok) => {
       if (!ok) {
         showToast(tDepartment("moveError"))
       }

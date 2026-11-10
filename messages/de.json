@@ -2596,7 +2596,21 @@
       "requiredError": "Pflichtfeld",
       "choose": "Wählen…",
       "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Tickets schreibst, bleibt in Alveos.",
-      "possibleDuplicates": "Es gibt schon ähnliche Tickets – schau sie dir an, bevor du ein neues erstellst."
+      "possibleDuplicates": "Es gibt schon ähnliche Tickets – schau sie dir an, bevor du ein neues erstellst.",
+      "removeSource": "Datei entfernen",
+      "sourceRefused": "Dieser Dateityp geht nicht: Wähle PDF, Word, Text, Markdown, Bild oder Aufnahme.",
+      "sourcePhases": {
+        "uploading": "Wird hochgeladen…",
+        "analyzing": "Die KI liest die Datei…",
+        "filled": "Felder aus der Datei ausgefüllt: Prüfe sie. Sie wird die erste Quelle des Tickets."
+      },
+      "sourceFailures": {
+        "upload": "Die Datei konnte nicht hochgeladen werden: Entferne sie und versuche es erneut.",
+        "unreadable": "Die KI kann diese Datei nicht lesen: Fülle die Felder selbst aus. Sie wird trotzdem die erste Quelle des Tickets.",
+        "unavailable": "Die KI antwortet gerade nicht.",
+        "failed": "Die KI konnte die Felder nicht ausfüllen. Die Datei wird trotzdem die erste Quelle des Tickets."
+      },
+      "retrySource": "Erneut versuchen"
     }
   },
   "departmentCard": {
@@ -2859,6 +2873,14 @@
     "description": "{department} hat eigene Status: Wähle, wohin „{issue}“ kommt.",
     "status": "Status",
     "confirm": "Verschieben"
+  },
+  "reopenIssueModal": {
+    "title": "Ticket wieder öffnen",
+    "description": "„{issue}“ ist geschlossen. Schreib, warum du es wieder öffnest: Der Grund bleibt als interne Notiz am Ticket.",
+    "reason": "Grund",
+    "reasonPlaceholder": "Z. B. der Kunde hat zurückgerufen: Das Problem besteht weiter",
+    "reasonRequired": "Schreib, warum du es wieder öffnest",
+    "confirm": "Wieder öffnen"
   },
   "deleteStatusModal": {
     "title": "„{name}“ löschen?",

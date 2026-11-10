@@ -113,7 +113,8 @@ export const useAllIssues = (filters: OrganizationIssueFilter[]) => {
     }
   }
 
-  const moveIssue = async(issueId: number, toStatusId: number) => {
+  // `reopenReason`: required to move a closed issue out of Done
+  const moveIssue = async(issueId: number, toStatusId: number, reopenReason?: string) => {
     const status = statuses?.flatMap((entry) => entry.statuses).find((candidate) => candidate.id === toStatusId)
     const issue = ISSUE_STATUS_KINDS.flatMap((kind) => byKind[kind].issues).find((candidate) => candidate.id === issueId)
     if (!status || !issue || issue.status.id === toStatusId) {
@@ -132,6 +133,7 @@ export const useAllIssues = (filters: OrganizationIssueFilter[]) => {
         handler: { targetIssueId: issueId },
         issueId,
         statusId: toStatusId,
+        reopenReason,
       })
       if (responseStatus === 200) {
         return true
