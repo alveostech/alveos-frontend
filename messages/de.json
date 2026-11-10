@@ -2159,6 +2159,9 @@
     "title": "Staff",
     "tabsLabel": "Staff-Bereiche",
     "tabs": {
+      "overview": "Übersicht",
+      "organizations": "Organisationen",
+      "users": "Nutzer",
       "team": "Staff",
       "prices": "Preise",
       "audit": "Audit-Log"
@@ -2233,6 +2236,59 @@
         "calls": "Aufrufe",
         "since": "Seit"
       }
+    },
+    "overview": {
+      "loadError": "Die Übersicht konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+      "topOrganizations": "Teuerste Organisationen diesen Monat",
+      "noUsage": "Diesen Monat wurde noch keine KI genutzt.",
+      "orgCost": "{cost} · {calls, plural, one {# Aufruf} other {# Aufrufe}}",
+      "stats": {
+        "organizations": "Organisationen",
+        "users": "Nutzer",
+        "usersDetail": "{staff} Staff · {pending} ausstehend · {blocked} gesperrt",
+        "active": "Aktiv in den letzten 7 Tagen",
+        "active30": "{count} in den letzten 30 Tagen",
+        "aiCost": "KI-Kosten diesen Monat",
+        "lastMonth": "{cost} letzten Monat"
+      }
+    },
+    "organizations": {
+      "loadError": "Die Organisationen konnten nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+      "searchPlaceholder": "Organisationen suchen",
+      "empty": "Noch keine Organisationen.",
+      "noMatch": "Keine Organisation passt.",
+      "since": "Seit {date}",
+      "never": "Nie",
+      "membersValue": "{members} · {active} aktiv",
+      "activityValue": "{issues} Tickets · {conversations} Alvy-Chats",
+      "columns": {
+        "name": "Organisation",
+        "members": "Mitglieder",
+        "activeCaption": "aktiv: letzte 30 Tage",
+        "departments": "Abteilungen",
+        "activity": "Aktivität",
+        "recentCaption": "letzte 30 Tage",
+        "lastActivity": "Letzte Aktivität",
+        "aiCost": "KI-Kosten",
+        "thisMonthCaption": "diesen Monat"
+      }
+    },
+    "organization": {
+      "back": "Alle Organisationen",
+      "notFound": "Diese Organisation existiert nicht oder wurde gelöscht.",
+      "loadError": "Die Organisation konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+      "since": "Seit {date} auf Alveos",
+      "topUsers": "Wer diesen Monat am meisten ausgegeben hat",
+      "noUsers": "Diesen Monat hat noch niemand KI genutzt.",
+      "userCost": "{cost} · {calls, plural, one {# Aufruf} other {# Aufrufe}}",
+      "members": "Mitglieder",
+      "stats": {
+        "members": "Mitglieder",
+        "membersDetail": "{admins} Admins · {blocked} gesperrt",
+        "departments": "Abteilungen",
+        "aiCost": "KI-Kosten diesen Monat",
+        "calls": "{count, plural, one {# Aufruf} other {# Aufrufe}}"
+      }
     }
   },
   "inviteStaffModal": {
@@ -2273,6 +2329,62 @@
       "invalid": "Gib einen Betrag ein, z. B. 3 oder 0,25.",
       "tooHigh": "Höchstens ${max}.",
       "failed": "Der Preis konnte nicht gespeichert werden. Versuch es erneut."
+    }
+  },
+  "platformUsersTable": {
+    "loadError": "Die Nutzer konnten nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+    "searchPlaceholder": "Nach Name oder E-Mail suchen",
+    "rolePrefix": "Rolle:",
+    "anyRole": "Alle",
+    "empty": "Noch keine Nutzer.",
+    "noMatch": "Kein Nutzer passt.",
+    "never": "Nie",
+    "moreOrganizations": "+{count} weitere",
+    "roles": {
+      "CUSTOMER": "Kunde",
+      "STAFF": "Staff"
+    },
+    "states": {
+      "blocked": "Gesperrt",
+      "pending": "Einladung ausstehend"
+    },
+    "columns": {
+      "person": "Person",
+      "organizations": "Organisationen",
+      "organizationRole": "Rolle",
+      "lastActive": "Zuletzt aktiv",
+      "aiCost": "KI-Kosten",
+      "thisMonthCaption": "diesen Monat"
+    }
+  },
+  "aiUsageBreakdown": {
+    "cost": "Kosten",
+    "perDay": "KI-Kosten pro Tag",
+    "perOperation": "Pro Vorgang",
+    "chartLabel": "KI-Kosten pro Tag, in Dollar",
+    "empty": "In diesem Zeitraum wurde keine KI genutzt.",
+    "tokens": "{input} Input · {output} Output",
+    "unpricedCalls": "{count, plural, one {+ # Aufruf ohne Preis} other {+ # Aufrufe ohne Preis}}",
+    "unpricedNote": "{count, plural, one {# Aufruf wird nicht gezählt: Sein Modell hat noch keinen Preis.} other {# Aufrufe werden nicht gezählt: Ihr Modell hat noch keinen Preis.}}",
+    "columns": {
+      "operation": "Vorgang",
+      "calls": "Aufrufe",
+      "tokens": "Tokens",
+      "cost": "Kosten"
+    }
+  },
+  "aiUsage": {
+    "operations": {
+      "KNOWLEDGE_INDEXING": "Wissensindexierung",
+      "KNOWLEDGE_SEARCH": "Wissenssuche",
+      "ISSUE_INDEXING": "Ticketindexierung",
+      "ISSUE_SEARCH": "Suche nach ähnlichen Tickets",
+      "SOURCE_REVIEW": "Quellenprüfung",
+      "ASSISTANT": "Alvy",
+      "REPLY_DRAFT": "Antwortentwürfe",
+      "ARTICLE_DRAFT": "Artikelentwürfe",
+      "TRANSCRIPTION": "Transkriptionen",
+      "CREATION_DRAFT": "Erstellung mit KI"
     }
   },
   "signUp": {

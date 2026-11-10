@@ -2159,6 +2159,9 @@
     "title": "Staff",
     "tabsLabel": "Staff sections",
     "tabs": {
+      "overview": "Overview",
+      "organizations": "Organizations",
+      "users": "Users",
       "team": "Staff",
       "prices": "Prices",
       "audit": "Audit log"
@@ -2233,6 +2236,59 @@
         "calls": "Calls",
         "since": "Since"
       }
+    },
+    "overview": {
+      "loadError": "Couldn’t load the overview. Reload the page to try again.",
+      "topOrganizations": "Costliest organizations this month",
+      "noUsage": "No AI used this month yet.",
+      "orgCost": "{cost} · {calls, plural, one {# call} other {# calls}}",
+      "stats": {
+        "organizations": "Organizations",
+        "users": "Users",
+        "usersDetail": "{staff} staff · {pending} pending · {blocked} blocked",
+        "active": "Active in the last 7 days",
+        "active30": "{count} in the last 30 days",
+        "aiCost": "AI cost this month",
+        "lastMonth": "{cost} last month"
+      }
+    },
+    "organizations": {
+      "loadError": "Couldn’t load the organizations. Reload the page to try again.",
+      "searchPlaceholder": "Search organizations",
+      "empty": "No organizations yet.",
+      "noMatch": "No organization matches.",
+      "since": "Since {date}",
+      "never": "Never",
+      "membersValue": "{members} · {active} active",
+      "activityValue": "{issues} issues · {conversations} Alvy chats",
+      "columns": {
+        "name": "Organization",
+        "members": "Members",
+        "activeCaption": "active: last 30 days",
+        "departments": "Departments",
+        "activity": "Activity",
+        "recentCaption": "last 30 days",
+        "lastActivity": "Last activity",
+        "aiCost": "AI cost",
+        "thisMonthCaption": "this month"
+      }
+    },
+    "organization": {
+      "back": "All organizations",
+      "notFound": "This organization doesn’t exist, or it was deleted.",
+      "loadError": "Couldn’t load the organization. Reload the page to try again.",
+      "since": "On Alveos since {date}",
+      "topUsers": "Who spent the most this month",
+      "noUsers": "Nobody used AI this month yet.",
+      "userCost": "{cost} · {calls, plural, one {# call} other {# calls}}",
+      "members": "Members",
+      "stats": {
+        "members": "Members",
+        "membersDetail": "{admins} admins · {blocked} blocked",
+        "departments": "Departments",
+        "aiCost": "AI cost this month",
+        "calls": "{count, plural, one {# call} other {# calls}}"
+      }
     }
   },
   "inviteStaffModal": {
@@ -2273,6 +2329,62 @@
       "invalid": "Enter an amount, e.g. 3 or 0.25.",
       "tooHigh": "At most ${max}.",
       "failed": "Couldn’t save the price. Try again."
+    }
+  },
+  "platformUsersTable": {
+    "loadError": "Couldn’t load the users. Reload the page to try again.",
+    "searchPlaceholder": "Search by name or email",
+    "rolePrefix": "Role:",
+    "anyRole": "Any",
+    "empty": "No users yet.",
+    "noMatch": "No user matches.",
+    "never": "Never",
+    "moreOrganizations": "+{count} more",
+    "roles": {
+      "CUSTOMER": "Customer",
+      "STAFF": "Staff"
+    },
+    "states": {
+      "blocked": "Blocked",
+      "pending": "Invite pending"
+    },
+    "columns": {
+      "person": "Person",
+      "organizations": "Organizations",
+      "organizationRole": "Role",
+      "lastActive": "Last active",
+      "aiCost": "AI cost",
+      "thisMonthCaption": "this month"
+    }
+  },
+  "aiUsageBreakdown": {
+    "cost": "Cost",
+    "perDay": "AI cost per day",
+    "perOperation": "Per operation",
+    "chartLabel": "AI cost per day, in dollars",
+    "empty": "No AI used in this period.",
+    "tokens": "{input} in · {output} out",
+    "unpricedCalls": "{count, plural, one {+ # call without a price} other {+ # calls without a price}}",
+    "unpricedNote": "{count, plural, one {# call isn’t counted: its model has no price yet.} other {# calls aren’t counted: their model has no price yet.}}",
+    "columns": {
+      "operation": "Operation",
+      "calls": "Calls",
+      "tokens": "Tokens",
+      "cost": "Cost"
+    }
+  },
+  "aiUsage": {
+    "operations": {
+      "KNOWLEDGE_INDEXING": "Knowledge indexing",
+      "KNOWLEDGE_SEARCH": "Knowledge search",
+      "ISSUE_INDEXING": "Issue indexing",
+      "ISSUE_SEARCH": "Similar issue search",
+      "SOURCE_REVIEW": "Source review",
+      "ASSISTANT": "Alvy",
+      "REPLY_DRAFT": "Reply drafts",
+      "ARTICLE_DRAFT": "Article drafts",
+      "TRANSCRIPTION": "Transcriptions",
+      "CREATION_DRAFT": "AI creation"
     }
   },
   "signUp": {

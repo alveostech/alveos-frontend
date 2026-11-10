@@ -2159,6 +2159,9 @@
     "title": "Staff",
     "tabsLabel": "Secțiuni staff",
     "tabs": {
+      "overview": "Prezentare",
+      "organizations": "Organizații",
+      "users": "Utilizatori",
       "team": "Staff",
       "prices": "Prețuri",
       "audit": "Jurnal de audit"
@@ -2233,6 +2236,59 @@
         "calls": "Apeluri",
         "since": "Din"
       }
+    },
+    "overview": {
+      "loadError": "Prezentarea nu a putut fi încărcată. Reîncarcă pagina pentru a încerca din nou.",
+      "topOrganizations": "Cele mai costisitoare organizații luna aceasta",
+      "noUsage": "Nicio utilizare AI luna aceasta.",
+      "orgCost": "{cost} · {calls, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
+      "stats": {
+        "organizations": "Organizații",
+        "users": "Utilizatori",
+        "usersDetail": "{staff} staff · {pending} în așteptare · {blocked} blocați",
+        "active": "Activi în ultimele 7 zile",
+        "active30": "{count} în ultimele 30 de zile",
+        "aiCost": "Cost AI luna aceasta",
+        "lastMonth": "{cost} luna trecută"
+      }
+    },
+    "organizations": {
+      "loadError": "Organizațiile nu au putut fi încărcate. Reîncarcă pagina pentru a încerca din nou.",
+      "searchPlaceholder": "Caută organizații",
+      "empty": "Nicio organizație încă.",
+      "noMatch": "Nicio organizație nu corespunde.",
+      "since": "Din {date}",
+      "never": "Niciodată",
+      "membersValue": "{members} · {active} activi",
+      "activityValue": "{issues} tichete · {conversations} conversații Alvy",
+      "columns": {
+        "name": "Organizație",
+        "members": "Membri",
+        "activeCaption": "activi: ultimele 30 de zile",
+        "departments": "Departamente",
+        "activity": "Activitate",
+        "recentCaption": "ultimele 30 de zile",
+        "lastActivity": "Ultima activitate",
+        "aiCost": "Cost AI",
+        "thisMonthCaption": "luna aceasta"
+      }
+    },
+    "organization": {
+      "back": "Toate organizațiile",
+      "notFound": "Această organizație nu există sau a fost ștearsă.",
+      "loadError": "Organizația nu a putut fi încărcată. Reîncarcă pagina pentru a încerca din nou.",
+      "since": "Pe Alveos din {date}",
+      "topUsers": "Cine a cheltuit cel mai mult luna aceasta",
+      "noUsers": "Nimeni nu a folosit AI luna aceasta.",
+      "userCost": "{cost} · {calls, plural, one {# apel} few {# apeluri} other {# de apeluri}}",
+      "members": "Membri",
+      "stats": {
+        "members": "Membri",
+        "membersDetail": "{admins} admini · {blocked} blocați",
+        "departments": "Departamente",
+        "aiCost": "Cost AI luna aceasta",
+        "calls": "{count, plural, one {# apel} few {# apeluri} other {# de apeluri}}"
+      }
     }
   },
   "inviteStaffModal": {
@@ -2273,6 +2329,62 @@
       "invalid": "Introdu o sumă, de ex. 3 sau 0,25.",
       "tooHigh": "Cel mult ${max}.",
       "failed": "Prețul nu a putut fi salvat. Încearcă din nou."
+    }
+  },
+  "platformUsersTable": {
+    "loadError": "Utilizatorii nu au putut fi încărcați. Reîncarcă pagina pentru a încerca din nou.",
+    "searchPlaceholder": "Caută după nume sau email",
+    "rolePrefix": "Rol:",
+    "anyRole": "Oricare",
+    "empty": "Niciun utilizator încă.",
+    "noMatch": "Niciun utilizator nu corespunde.",
+    "never": "Niciodată",
+    "moreOrganizations": "+încă {count}",
+    "roles": {
+      "CUSTOMER": "Client",
+      "STAFF": "Staff"
+    },
+    "states": {
+      "blocked": "Blocat",
+      "pending": "Invitație în așteptare"
+    },
+    "columns": {
+      "person": "Persoană",
+      "organizations": "Organizații",
+      "organizationRole": "Rol",
+      "lastActive": "Ultima activitate",
+      "aiCost": "Cost AI",
+      "thisMonthCaption": "luna aceasta"
+    }
+  },
+  "aiUsageBreakdown": {
+    "cost": "Cost",
+    "perDay": "Cost AI pe zi",
+    "perOperation": "Pe operațiune",
+    "chartLabel": "Cost AI pe zi, în dolari",
+    "empty": "Nicio utilizare AI în această perioadă.",
+    "tokens": "{input} input · {output} output",
+    "unpricedCalls": "{count, plural, one {+ # apel fără preț} few {+ # apeluri fără preț} other {+ # de apeluri fără preț}}",
+    "unpricedNote": "{count, plural, one {# apel nu este numărat: modelul său nu are încă un preț.} few {# apeluri nu sunt numărate: modelul lor nu are încă un preț.} other {# de apeluri nu sunt numărate: modelul lor nu are încă un preț.}}",
+    "columns": {
+      "operation": "Operațiune",
+      "calls": "Apeluri",
+      "tokens": "Tokeni",
+      "cost": "Cost"
+    }
+  },
+  "aiUsage": {
+    "operations": {
+      "KNOWLEDGE_INDEXING": "Indexarea cunoștințelor",
+      "KNOWLEDGE_SEARCH": "Căutare în cunoștințe",
+      "ISSUE_INDEXING": "Indexarea tichetelor",
+      "ISSUE_SEARCH": "Căutare tichete similare",
+      "SOURCE_REVIEW": "Revizuirea surselor",
+      "ASSISTANT": "Alvy",
+      "REPLY_DRAFT": "Ciorne de răspuns",
+      "ARTICLE_DRAFT": "Ciorne de articol",
+      "TRANSCRIPTION": "Transcrieri",
+      "CREATION_DRAFT": "Creare cu AI"
     }
   },
   "signUp": {
