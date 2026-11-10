@@ -3374,12 +3374,14 @@
     "noEmail": "Keine E-Mail-Adresse: Füge eine hinzu, um die Person einzuladen.",
     "personDepartments": "Abteilungen",
     "addPerson": "Person hinzufügen",
-    "projects": "{count, plural, =0 {Aktive Projekte} one {Aktive Projekte (#)} other {Aktive Projekte (#)}}",
-    "noProjects": "Noch keine: Hier erscheinen die laufenden Projekte.",
+    "projects": "{count, plural, =0 {Projekte} one {Projekte (#)} other {Projekte (#)}}",
+    "noProjects": "Noch keine: Hier erscheinen laufende oder abgeschlossene Projekte.",
     "projectName": "Name des Projekts",
     "leadDepartment": "Leitende Abteilung",
     "noLead": "Ohne leitende Abteilung wird es nicht erstellt.",
-    "projectMembers": "{count, plural, =0 {Noch keine Mitglieder} one {# Mitglied} other {# Mitglieder}}"
+    "projectMembers": "{count, plural, =0 {Noch keine Mitglieder} one {# Mitglied} other {# Mitglieder}}",
+    "inviteAll": "Alle auswählen ({selected} von {total})",
+    "projectCompleted": "Bereits abgeschlossen: wird als abgeschlossen angelegt und bleibt als Verlauf"
   },
   "newOrganization": {
     "title": "Organisation erstellen",
@@ -3415,6 +3417,7 @@
     },
     "proposalEmpty": "Alvy füllt deine Organisation hier aus, während es liest und du antwortest.",
     "missingName": "Gib deiner Organisation einen Namen, um sie zu erstellen.",
-    "ready": "{name} kann erstellt werden."
+    "ready": "{name} kann erstellt werden.",
+    "invitesSummary": "{count, plural, =0 {Niemand wird eingeladen: Hake oben die Personen an, um sie einzuladen.} one {# Person wird per E-Mail eingeladen.} other {# Personen werden per E-Mail eingeladen.}}"
   }
 }

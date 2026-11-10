@@ -18,7 +18,7 @@ const SourceChunk = ({ headingPath, text }: AssistantSource["snippets"][number])
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <li className="flex flex-col gap-1 rounded-lg bg-black/40 px-3 py-2">
+    <li className="flex flex-col gap-1 rounded-lg bg-fg/5 px-3 py-2 dark:bg-black/40">
       {headingPath && <span className="text-[11px] font-medium text-fg-muted">{headingPath}</span>}
       <p className={`text-[13px] leading-relaxed whitespace-pre-wrap text-fg-soft ${expanded ? "" : "line-clamp-4"}`}>{text}</p>
       <button
@@ -40,7 +40,7 @@ type AssistantSourcesProps = {
   cited: Set<number>
 }
 
-/** The knowledge base items an answer drew on, each with its passages (chunks). Dark-only, like the chat. */
+/** The knowledge base items an answer drew on, each with its passages (chunks). */
 export const AssistantSources = ({ exchangeId, sources, cited }: AssistantSourcesProps) => {
   const t = useTranslations("assistantChat.sources")
   if (sources.length === 0) {

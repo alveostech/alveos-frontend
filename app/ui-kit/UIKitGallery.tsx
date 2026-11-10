@@ -216,7 +216,7 @@ const GALLERY_PROPOSAL: OrganizationProposal = {
     { name: "Ivy", email: "ivy@acme.test", role: "ADMIN", departments: ["Sales"] },
     { name: "Nat", email: null, role: "MEMBER", departments: ["Support"] },
   ],
-  projects: [{ name: "Launch", description: "", leadDepartment: "Sales", startDate: null, endDate: null, members: ["ivy@acme.test"] }],
+  projects: [{ name: "Launch", description: "", completed: false, leadDepartment: "Sales", startDate: null, endDate: null, members: ["ivy@acme.test"] }],
 }
 
 export const UIKitGallery = () => {

@@ -159,6 +159,8 @@ const NewOrganizationWorkspace = ({ onRestart }: WorkspaceProps) => {
                 {missingName ? <CircleAlert aria-hidden size={14} /> : <CircleCheck aria-hidden size={14} />}
                 {missingName ? t("missingName") : t("ready", { name: proposal.name ?? "" })}
               </p>
+              {/* who gets an email on create: nobody unless ticked */}
+              <p className="mb-3 text-xs text-zinc-600 dark:text-zinc-400">{t("invitesSummary", { count: invite.length })}</p>
               <Button className="w-full" loading={creating} disabled={busy} onClick={() => void create()}>
                 {t("create")}
               </Button>

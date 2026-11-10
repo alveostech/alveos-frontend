@@ -30,7 +30,7 @@ const Detail = ({ label, children }: { label: string, children: ReactNode }) => 
 
 /** How an article's Markdown changes, line by line. */
 const ArticleDiff = ({ before, after }: { before: string, after: string }) => (
-  <pre className="max-h-72 overflow-auto rounded-lg bg-black/40 p-2.5 text-[12px] leading-relaxed whitespace-pre-wrap">
+  <pre className="max-h-72 overflow-auto rounded-lg bg-fg/5 dark:bg-black/40 p-2.5 text-[12px] leading-relaxed whitespace-pre-wrap">
     {lineDiff(before, after).map((line, index) => (
       <div
         key={index}
