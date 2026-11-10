@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useState, type FormEvent, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import { Callout } from "@/app/_components/callout/Callout"
 import { FollowersField, type FollowerCandidate } from "@/app/_components/followers-field/FollowersField"
@@ -19,7 +19,6 @@ import { usePossibleDuplicates } from "@/app/_lib/issues/use-similar-issues"
 import { IssueCustomFieldInput } from "./IssueCustomFieldInput"
 import type { IssueDraft, MissingValue, TypeField } from "./issue-draft"
 import { NewIssueChecklist } from "./NewIssueChecklist"
-import { SourceFilePicker } from "./SourceFilePicker"
 
 /** What the form's pickers offer, from the department. */
 export type IssueFormOptions = {
@@ -43,6 +42,8 @@ type IssueFormStepProps = {
   /** Required values left empty; flagged only once a submit has failed. */
   missing: MissingValue[]
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  /** "Fill from a call, email or file", above the fields it fills in. */
+  sourcePicker: ReactNode
 }
 
 /** Step 2 of New issue: the fields every issue has, then the type's own. */
@@ -56,6 +57,7 @@ export const IssueFormStep = ({
   department,
   missing,
   onSubmit,
+  sourcePicker,
 }: IssueFormStepProps) => {
   const t = useTranslations("newIssueModal.form")
   const tPriority = useTranslations("issuePriority")
@@ -72,7 +74,7 @@ export const IssueFormStep = ({
   return (
     <>
       <form id={formId} noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
-        <SourceFilePicker file={draft.sourceFile} onChange={(sourceFile) => onChange({ sourceFile })} />
+        {sourcePicker}
 
         <Input
           id="new-issue-title"

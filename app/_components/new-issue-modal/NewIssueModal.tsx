@@ -11,11 +11,12 @@ import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { notifyIssuesChanged } from "@/app/_lib/issues/issue-events"
-import { createIssueSource } from "@/app/_lib/issues/issue-sources"
+import { SourceFilePicker } from "./SourceFilePicker"
+import { useSourceFile } from "./use-source-file"
 import { useDepartmentFilterOptions } from "@/app/_lib/issues/use-department-filter-options"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import client from "@/sdk/client"
-import { emptyDraft, missingValuesOf, toCreateIssueBody, type IssueDraft, typeFieldsOf } from "./issue-draft"
+import { applyIssueProposal, emptyDraft, missingValuesOf, toCreateIssueBody, type IssueDraft, typeFieldsOf } from "./issue-draft"
 import { IssueFormStep } from "./IssueFormStep"
 import { IssueTypeStep } from "./IssueTypeStep"
 
@@ -86,9 +87,23 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
   const missing = type ? missingValuesOf(draft, type, typeFields) : []
   const blocked = showErrors && missing.length > 0
 
+  // what the AI read in the picked file fills in the fields still empty
+  const sourceFile = useSourceFile((proposal) => {
+    if (type) {
+      setDraft((current) => applyIssueProposal(current, proposal, type, typeFields, members))
+    }
+  })
+  // its id is the draft createIssue takes: known once uploaded
+  const uploading = sourceFile.source?.phase === "uploading"
+
+  const close = () => {
+    sourceFile.drop()
+    onClose()
+  }
+
   const handleSubmit = async(event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!type || submitting) {
+    if (!type || submitting || uploading) {
       return
     }
     if (missing.length > 0) {
@@ -98,23 +113,24 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
     setSubmitting(true)
     setFailed(false)
     try {
-      const { status, data: issue } = await client.issues.createIssue(toCreateIssueBody(draft, type, typeFields, department.id))
+      // with the picked file's draft: the file becomes the issue's first source, the AI reviewing it in the background
+      const body = toCreateIssueBody(draft, type, typeFields, department.id, sourceFile.source?.draftId ?? null)
+      const { status, data: issue } = await client.issues.createIssue(body)
       if (status !== 200) {
         setFailed(true)
         return
       }
-      // the picked file becomes its first source, the AI reviewing it in the background; the issue stays if that fails
-      const sourceAdded = draft.sourceFile ? (await createIssueSource(issue.id, draft.sourceFile)) !== null : true
+      sourceFile.release()
       notifyIssuesChanged()
-      const created = t(sourceAdded ? "created" : "createdWithoutSource", { title: issue.title })
+      const created = t("created", { title: issue.title })
       if (createAnother) {
         setDraft({ ...emptyDraft(null), projectId: draft.projectId })
         setShowErrors(false)
         setLastCreated(created)
         return
       }
-      onClose()
-      show(created, { label: t("open"), onAction: () => openIssue(issue.id) })
+      close()
+      show(created,{ label: t("open"), onAction: () => openIssue(issue.id) })
     } catch {
       setFailed(true)
     } finally {
@@ -124,7 +140,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
 
   const typeStepFooter = (
     <>
-      <Button variant="secondary" onClick={onClose}>
+      <Button variant="secondary" onClick={close}>
         {tDialog("cancel")}
       </Button>
       <Button disabled={!type} onClick={() => setContinued(true)}>
@@ -156,10 +172,10 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
         checked={createAnother}
         onChange={(event) => setCreateAnother(event.target.checked)}
       />
-      <Button variant="secondary" onClick={onClose}>
+      <Button variant="secondary" onClick={close}>
         {tDialog("cancel")}
       </Button>
-      <Button type="submit" form={FORM_ID} icon={Plus} disabled={blocked} loading={submitting}>
+      <Button type="submit" form={FORM_ID} icon={Plus} disabled={blocked || uploading} loading={submitting}>
         {t("create")}
       </Button>
     </div>
@@ -169,7 +185,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
     <>
       <Modal
         open={open}
-        onClose={onClose}
+        onClose={close}
         size="lg"
         title={
           onForm ? (
@@ -201,18 +217,32 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
             department={department}
             missing={showErrors ? missing : []}
             onSubmit={(event) => void handleSubmit(event)}
+            sourcePicker={
+              <SourceFilePicker
+                source={sourceFile.source}
+                onPick={(file) => void sourceFile.pick(file, department.id, type.id)}
+                onRemove={sourceFile.drop}
+                onRetry={() => sourceFile.reanalyze(type.id)}
+              />
+            }
           />
         ) : (
           <IssueTypeStep
             departments={departments}
             departmentId={department.id}
             onDepartmentChange={(id) => {
+              // the file's draft belongs to the department it was picked in
+              sourceFile.drop()
               setDepartmentId(id)
               setTypeId(null)
             }}
             issueTypes={activeTypes}
             typeId={type?.id ?? 0}
-            onTypeChange={setTypeId}
+            onTypeChange={(id) => {
+              setTypeId(id)
+              // read again for the new type's fields
+              sourceFile.reanalyze(id)
+            }}
           />
         )}
       </Modal>

@@ -2565,7 +2565,6 @@
     "create": "Create ticket",
     "createAnother": "Create another",
     "created": "Ticket created: “{title}”",
-    "createdWithoutSource": "Ticket created: “{title}”. The file couldn't be added: attach it from the ticket.",
     "open": "Open",
     "missing": "{count, plural, one {# required field missing} other {# required fields missing}}",
     "noDepartments": "Join a department to create tickets",
@@ -2598,9 +2597,20 @@
       "choose": "Choose…",
       "internalNote": "This type has no requester and no public replies: everything written on its tickets stays inside Alveos.",
       "possibleDuplicates": "Similar tickets already exist: check them before creating a new one.",
-      "sourcePickedHint": "Added as the ticket's first source when you create it: the AI reviews it.",
       "removeSource": "Remove file",
-      "sourceRefused": "This file type can't be used: pick a PDF, Word, text, Markdown, image or recording."
+      "sourceRefused": "This file type can't be used: pick a PDF, Word, text, Markdown, image or recording.",
+      "sourcePhases": {
+        "uploading": "Uploading…",
+        "analyzing": "The AI is reading the file…",
+        "filled": "Fields filled in from the file: check them. It becomes the ticket's first source."
+      },
+      "sourceFailures": {
+        "upload": "Couldn't upload the file: remove it and try again.",
+        "unreadable": "The AI couldn't read this file: fill in the fields yourself. It still becomes the ticket's first source.",
+        "unavailable": "The AI isn't answering right now.",
+        "failed": "The AI couldn't fill in the fields. The file still becomes the ticket's first source."
+      },
+      "retrySource": "Try again"
     }
   },
   "departmentCard": {

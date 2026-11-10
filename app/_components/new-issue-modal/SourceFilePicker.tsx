@@ -1,9 +1,10 @@
 "use client"
 
 import { useRef, useState, type DragEvent } from "react"
-import { FileText, Upload, X } from "lucide-react"
+import { CircleAlert, LoaderCircle, Sparkles, Upload, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { SOURCE_FILE_ACCEPT } from "@/app/_lib/issues/issue-sources"
+import type { SourceFile } from "./use-source-file"
 
 const ACCEPTED_EXTENSIONS = SOURCE_FILE_ACCEPT.split(",").map((extension) => extension.trim().toLowerCase())
 
@@ -12,17 +13,21 @@ const isAccepted = (file: File) => {
   return extension !== undefined && ACCEPTED_EXTENSIONS.includes(extension)
 }
 
+const ICON_CLASSES = "size-5 shrink-0"
+
 type SourceFilePickerProps = {
-  file: File | null
-  onChange: (file: File | null) => void
+  source: SourceFile | null
+  onPick: (file: File) => void
+  onRemove: () => void
+  /** Reads the file again, after the model didn't answer. */
+  onRetry: () => void
 }
 
 /**
- * "Fill from a call, email or file" in New issue: picks one file from the computer, or takes one dropped
- * on it. The file becomes the issue's first source once the issue is created.
- * TODO: the AI filling the fields below from the file, once the API reviews a file before the issue exists.
+ * "Fill from a call, email or file" in New issue: picks one file from the computer, or takes one dropped on it.
+ * The AI reads it to fill in the fields below, and it becomes the issue's first source.
  */
-export const SourceFilePicker = ({ file, onChange }: SourceFilePickerProps) => {
+export const SourceFilePicker = ({ source, onPick, onRemove, onRetry }: SourceFilePickerProps) => {
   const t = useTranslations("newIssueModal.form")
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
@@ -35,7 +40,7 @@ export const SourceFilePicker = ({ file, onChange }: SourceFilePickerProps) => {
     const accepted = isAccepted(picked)
     setRefused(!accepted)
     if (accepted) {
-      onChange(picked)
+      onPick(picked)
     }
   }
 
@@ -66,25 +71,47 @@ export const SourceFilePicker = ({ file, onChange }: SourceFilePickerProps) => {
     />
   )
 
-  if (file) {
+  if (source) {
+    const { phase } = source
+    const failed = phase === "failed"
+    const busy = phase === "uploading" || phase === "analyzing"
+    const Icon = busy ? LoaderCircle : failed ? CircleAlert : Sparkles
+    const hint = phase === "failed" ? t(`sourceFailures.${source.failure ?? "failed"}`) : t(`sourcePhases.${phase}`)
     return (
       <div
-        className="flex items-center gap-3 rounded-lg border border-black/20 bg-zinc-50 px-3.5 py-3 dark:border-line-strong dark:bg-white/5"
+        className={`flex items-center gap-3 rounded-lg border px-3.5 py-3 ${
+          failed
+            ? "border-red-300 bg-red-50/60 dark:border-red-900/60 dark:bg-red-950/20"
+            : "border-black/20 bg-zinc-50 dark:border-line-strong dark:bg-white/5"
+        }`}
         onDragOver={onDragOver}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
       >
         {input}
-        <FileText aria-hidden className="size-5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+        <Icon
+          aria-hidden
+          className={`${ICON_CLASSES} ${busy ? "animate-spin motion-reduce:animate-none" : ""} ${failed ? "text-red-700 dark:text-red-400" : "text-zinc-500 dark:text-zinc-400"}`}
+        />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-sm font-medium text-black dark:text-zinc-50" title={file.name}>{file.name}</span>
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("sourcePickedHint")}</span>
+          <span className="truncate text-sm font-medium text-black dark:text-zinc-50" title={source.file.name}>{source.file.name}</span>
+          <span aria-live="polite" className={`text-xs ${failed ? "text-red-700 dark:text-red-400" : "text-zinc-500 dark:text-zinc-400"}`}>
+            {hint}
+            {failed && source.failure === "unavailable" && (
+              <>
+                {" "}
+                <button type="button" onClick={onRetry} className="cursor-pointer font-medium underline underline-offset-2">
+                  {t("retrySource")}
+                </button>
+              </>
+            )}
+          </span>
         </span>
         <button
           type="button"
           aria-label={t("removeSource")}
           title={t("removeSource")}
-          onClick={() => onChange(null)}
+          onClick={onRemove}
           className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-black/5 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50 dark:focus-visible:outline-zinc-50"
         >
           <X aria-hidden className="size-4" />
@@ -108,7 +135,7 @@ export const SourceFilePicker = ({ file, onChange }: SourceFilePickerProps) => {
             : "border-black/20 bg-zinc-50 hover:bg-black/5 dark:border-line-strong dark:bg-white/5 dark:hover:bg-white/10"
         }`}
       >
-        <Upload aria-hidden className="size-5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+        <Upload aria-hidden className={`${ICON_CLASSES} text-zinc-500 dark:text-zinc-400`} />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium text-black dark:text-zinc-50">{t("fillFromSource")}</span>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("fillFromSourceHint")}</span>
