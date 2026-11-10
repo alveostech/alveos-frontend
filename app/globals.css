@@ -121,6 +121,8 @@
 
 .dashboard-theme[data-theme="light"] [data-dashboard-page] {
   background: transparent;
+  /* Ink, not pure black: titles, the current tab and content (text-black) read as #18181b, like the reference. */
+  --color-black: #18181b;
   /* Group headers and table heads (bg-zinc-50): a warm cream instead of the cool grey. */
   --color-zinc-50: #faf8f3;
   /* Warning counts and overdue text, in the reference's warmer tones. */
@@ -138,6 +140,17 @@
 /* Panels with no fill of their own (`data-panel="surface"`: tables) would show the cream through: white. */
 .dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel="surface"] {
   background-color: #ffffff;
+}
+
+/* Controls step back from the content: a secondary button (the filter chips, "+ Filter", "Save view", "Review") in a
+   softer ink, its icon beside the label a step lighter. An icon-only one keeps the label's ink: the icon is its label.
+   A disabled one keeps its own grey. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] button[data-variant="secondary"]:not(:disabled) {
+  color: #3f3f46;
+}
+
+.dashboard-theme[data-theme="light"] [data-dashboard-page] button[data-variant="secondary"]:not(:disabled, [data-square]) svg {
+  color: #71717a;
 }
 
 /* The current browser tab is cut from the same ground, so it runs into the page below it. */

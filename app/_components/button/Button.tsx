@@ -80,6 +80,9 @@ export const Button = ({
   return (
     <button
       type="button"
+      // Hooks for globals.css, e.g. the dashboard's light theme softens the secondary variant's ink.
+      data-variant={variant}
+      data-square={square || undefined}
       disabled={disabled || loading}
       className={`relative inline-flex items-center justify-center ${pill ? "rounded-full" : "rounded-lg"} border font-medium transition-colors duration-150 ease-in-out disabled:cursor-not-allowed disabled:border-black/8 disabled:bg-black/5 disabled:text-zinc-400 dark:disabled:border-white/8 dark:disabled:bg-white/5 dark:disabled:text-zinc-600 ${
         square ? SQUARE_SIZE_CLASSES[size] : SIZE_CLASSES[size]
