@@ -104,6 +104,7 @@ export const RecordPanel = ({
   return (
     <section
       aria-label={title}
+      data-panel
       className={`flex flex-col overflow-hidden rounded-lg border border-black/8 bg-white dark:border-white/[.145] dark:bg-white/[.03] ${className ?? ""}`}
     >
       <header className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2.5">

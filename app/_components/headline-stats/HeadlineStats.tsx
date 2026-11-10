@@ -27,6 +27,7 @@ export const HeadlineStats = ({ items }: { items: HeadlineStat[] }) => (
     {items.map((item) => (
       <div
         key={item.label}
+        data-panel
         className={`relative flex min-w-0 flex-col gap-0.5 rounded-xl border border-black/8 bg-white px-4 py-3 dark:border-white/[.145] dark:bg-white/[.03] ${
           item.href
             ? "transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-black hover:bg-black/[.03] dark:focus-within:outline-zinc-50 dark:hover:bg-white/[.06]"

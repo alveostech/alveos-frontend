@@ -121,6 +121,7 @@ export const Table = <Row,>({
 
   return (
     <div
+      data-panel="surface"
       className={`flex flex-col rounded-xl border border-black/8 transition-opacity duration-150 dark:border-line dark:bg-surface ${
         loading ? "pointer-events-none opacity-50" : ""
       }`}

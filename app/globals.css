@@ -106,6 +106,46 @@
   --color-red-600: #c10007;
 }
 
+/* Every DashboardPage, light only: a cream ground, warm at the top left and cooler at the bottom right, with white
+   panels on it. Dark keeps its look; so does Alvy's screen, which isn't a DashboardPage. Unlayered, so these win
+   over the components' Tailwind classes. */
+.dashboard-theme[data-theme="light"] {
+  --ground-cream: linear-gradient(135deg, #f9f6ee 0%, #f6f4ee 35%, #f1f1ef 70%, #eceff3 100%);
+}
+
+/* The whole dashboard takes the ground, so the strip around the sidebar card matches the page. */
+.dashboard-theme[data-theme="light"]:has([data-dashboard-page]) {
+  background: var(--ground-cream);
+  background-attachment: fixed;
+}
+
+.dashboard-theme[data-theme="light"] [data-dashboard-page] {
+  background: transparent;
+  /* Group headers and table heads (bg-zinc-50): a warm cream instead of the cool grey. */
+  --color-zinc-50: #faf8f3;
+  /* Warning counts and overdue text, in the reference's warmer tones. */
+  --color-orange-50: #fff1e6;
+  --color-orange-800: #9a3412;
+  --color-red-700: #991b1b;
+}
+
+/* Cards and panels (`data-panel`: lists, tables, the knowledge explorer, section/project/department cards…):
+   rounder corners. Their own fill stays, so a toned card keeps its tone. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel] {
+  border-radius: 14px;
+}
+
+/* Panels with no fill of their own (`data-panel="surface"`: tables) would show the cream through: white. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-panel="surface"] {
+  background-color: #ffffff;
+}
+
+/* The current browser tab is cut from the same ground, so it runs into the page below it. */
+.dashboard-theme[data-theme="light"] [data-dashboard-page] [data-tab-highlight] {
+  background: var(--ground-cream);
+  background-attachment: fixed;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

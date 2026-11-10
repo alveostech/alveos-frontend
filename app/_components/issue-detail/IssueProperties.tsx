@@ -136,6 +136,7 @@ export const IssueProperties = ({ issue, options, onEdit, now }: IssueProperties
   return (
     <aside
       aria-label={t("label")}
+      data-panel
       className="flex flex-col gap-3 rounded-xl border border-black/8 bg-white p-4 dark:border-white/[.145] dark:bg-black"
     >
       <PropertyGroup title={t("groups.details")}>

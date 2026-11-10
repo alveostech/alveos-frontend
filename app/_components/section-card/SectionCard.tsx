@@ -26,6 +26,7 @@ export const SectionCard = ({ title, icon, meta, action, tone = "default", child
   return (
     <section
       aria-labelledby={titleId}
+      data-panel
       className="flex min-w-0 flex-col gap-3 rounded-xl border border-black/8 bg-white p-4 dark:border-line dark:bg-surface"
     >
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">

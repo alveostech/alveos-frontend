@@ -29,6 +29,7 @@ export const PlanCard = ({
   action,
 }: PlanCardProps) => (
   <section
+    data-panel
     className={`flex min-w-0 flex-col gap-4 rounded-lg border bg-white p-5 dark:bg-white/[.03] ${
       current
         ? "border-blue-300 ring-1 ring-blue-300 dark:border-blue-900/60 dark:ring-blue-900/60"

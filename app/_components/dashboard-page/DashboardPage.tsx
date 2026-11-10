@@ -49,7 +49,11 @@ export const DashboardPage = ({
   children,
 }: DashboardPageProps) => {
   return (
-    <div className={`flex min-w-0 flex-1 flex-col bg-zinc-50 font-sans dark:bg-black ${fillViewport ? "h-dvh" : ""}`}>
+    // In light, the page lies on globals.css's cream ground (`[data-dashboard-page]`); dark keeps bg-black.
+    <div
+      data-dashboard-page
+      className={`flex min-w-0 flex-1 flex-col bg-zinc-50 font-sans dark:bg-black ${fillViewport ? "h-dvh" : ""}`}
+    >
       <header
         className={`px-6 pt-3 ${headerDivider ? "border-b border-black/8 dark:border-line" : ""} ${
           headerBottom ? "" : "pb-3"

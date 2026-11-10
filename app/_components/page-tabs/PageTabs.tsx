@@ -157,6 +157,7 @@ const BrowserTabs = ({ items, label, className }: Pick<PageTabsProps, "items" | 
       {highlight && (
         <span
           aria-hidden
+          data-tab-highlight
           style={{ transform: `translateX(${highlight.left}px)`, width: highlight.width }}
           className={`absolute inset-y-0 left-0 rounded-t-xl border-x border-t-2 border-x-black/8 border-t-black bg-zinc-50 dark:border-x-white/12 dark:border-t-white dark:bg-[linear-gradient(180deg,#313136,#18181b)] ${
             animated

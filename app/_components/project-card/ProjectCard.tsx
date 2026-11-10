@@ -50,6 +50,7 @@ export const ProjectCard = ({ project, href, action, compact = false }: ProjectC
   return (
     // `group` reveals an unpinned PinButton on hover or focus.
     <article
+      data-panel
       className={`group relative flex h-full flex-col ${compact ? "gap-4" : "gap-3"} rounded-xl border border-black/8 bg-white p-4 transition-colors focus-within:border-black/25 hover:border-black/25 dark:border-white/[.145] dark:bg-black dark:focus-within:border-white/30 dark:hover:border-white/30 ${
         // Like the department card: a coloured top edge that stays put on hover and focus.
         compact
