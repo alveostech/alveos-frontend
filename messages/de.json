@@ -2874,6 +2874,14 @@
     "status": "Status",
     "confirm": "Verschieben"
   },
+  "reopenIssueModal": {
+    "title": "Ticket wieder öffnen",
+    "description": "„{issue}“ ist geschlossen. Schreib, warum du es wieder öffnest: Der Grund bleibt als interne Notiz am Ticket.",
+    "reason": "Grund",
+    "reasonPlaceholder": "Z. B. der Kunde hat zurückgerufen: Das Problem besteht weiter",
+    "reasonRequired": "Schreib, warum du es wieder öffnest",
+    "confirm": "Wieder öffnen"
+  },
   "deleteStatusModal": {
     "title": "„{name}“ löschen?",
     "inUse": "{count, plural, one {<b># Ticket</b> nutzt} other {<b># Tickets</b> nutzen}} diesen Status. Wähle, wohin {count, plural, one {es kommt} other {sie kommen}}; danach wird der Status vom Board entfernt.",

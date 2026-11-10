@@ -2874,6 +2874,14 @@
     "status": "Status",
     "confirm": "Move"
   },
+  "reopenIssueModal": {
+    "title": "Reopen ticket",
+    "description": "“{issue}” is closed. Say why it's reopened: the reason stays on the ticket as an internal note.",
+    "reason": "Reason",
+    "reasonPlaceholder": "E.g. the customer called back: the problem is still there",
+    "reasonRequired": "Write why it's reopened",
+    "confirm": "Reopen"
+  },
   "deleteStatusModal": {
     "title": "Delete “{name}”?",
     "inUse": "{count, plural, one {<b># ticket</b> uses} other {<b># tickets</b> use}} this status. Choose where {count, plural, one {it goes} other {they go}}; the status is then removed from the board.",

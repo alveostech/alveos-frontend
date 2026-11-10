@@ -2874,6 +2874,14 @@
     "status": "Stato",
     "confirm": "Sposta"
   },
+  "reopenIssueModal": {
+    "title": "Riapri ticket",
+    "description": "“{issue}” è chiuso. Scrivi perché lo riapri: il motivo resta sul ticket come nota interna.",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Es. il cliente ha richiamato: il problema c'è ancora",
+    "reasonRequired": "Scrivi perché lo riapri",
+    "confirm": "Riapri"
+  },
   "deleteStatusModal": {
     "title": "Eliminare “{name}”?",
     "inUse": "{count, plural, one {<b># ticket</b> usa} other {<b># ticket</b> usano}} questo stato. Scegli dove {count, plural, one {spostarlo} other {spostarli}}; poi lo stato viene tolto dalla board.",

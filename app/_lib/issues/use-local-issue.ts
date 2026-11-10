@@ -29,7 +29,7 @@ type LocalIssueState = {
 const toUpdateBody = (change: IssueEdit) => {
   switch (change.kind) {
     case "status":
-      return { statusId: change.status.id }
+      return { statusId: change.status.id, reopenReason: change.reopenReason }
     case "priority":
       return { priority: change.priority }
     case "assignee":

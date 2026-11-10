@@ -2874,6 +2874,14 @@
     "status": "Status",
     "confirm": "Mută"
   },
+  "reopenIssueModal": {
+    "title": "Redeschide tichetul",
+    "description": "„{issue}” este închis. Scrie de ce îl redeschizi: motivul rămâne pe tichet ca notă internă.",
+    "reason": "Motiv",
+    "reasonPlaceholder": "Ex. clientul a sunat din nou: problema persistă",
+    "reasonRequired": "Scrie de ce îl redeschizi",
+    "confirm": "Redeschide"
+  },
   "deleteStatusModal": {
     "title": "Ștergi „{name}”?",
     "inUse": "{count, plural, one {<b># tichet</b> folosește} few {<b># tichete</b> folosesc} other {<b># de tichete</b> folosesc}} acest status. Alege unde {count, plural, one {merge} other {merg}}; apoi statusul e scos de pe board.",

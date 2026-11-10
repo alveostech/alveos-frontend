@@ -41,6 +41,7 @@ export const boardIssue = (issue: Pick<BoardIssue, "id" | "title" | "priority" |
   due: null,
   sharedWithMe: false,
   assignee: null,
+  creatorId: null,
   sla: null,
   checklist: { done: 0, total: 0 },
   sharedWith: 0,
