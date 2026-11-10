@@ -9,6 +9,7 @@ import { FilterChip } from "@/app/_components/filter-chip/FilterChip"
 import { ProjectCreateModal } from "@/app/_components/project-create-modal/ProjectCreateModal"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { ProjectCard } from "@/app/_components/project-card/ProjectCard"
+import { ProjectCardMenu } from "@/app/_components/project-card-menu/ProjectCardMenu"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { useOrganizationDepartments } from "@/app/_hooks/use-organization-departments"
@@ -114,11 +115,15 @@ const ProjectsPage = () => {
                   href={`/dashboard/projects/${project.id}`}
                   compact
                   action={
-                    <PinButton
-                      name={project.name}
-                      pinned={isPinned("projects", id)}
-                      onToggle={() => togglePin("projects", id)}
-                    />
+                    // the pin for everyone; the "⋯" only for whoever manages the project
+                    <div className="flex items-center gap-0.5">
+                      <PinButton
+                        name={project.name}
+                        pinned={isPinned("projects", id)}
+                        onToggle={() => togglePin("projects", id)}
+                      />
+                      <ProjectCardMenu project={project} />
+                    </div>
                   }
                 />
               </li>

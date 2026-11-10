@@ -799,6 +799,21 @@
         },
         "comingSoon": "Salvarea regulilor de acces va fi disponibilă în curând.",
         "save": "Salvează modificările"
+      },
+      "archive": {
+        "title": "Arhivă",
+        "description": "Ce arhivezi rămâne vizibil și restaurabil până când îl ștergi. Poți și să-l lași să se șteargă singur după un număr de zile.",
+        "never": "Niciodată",
+        "days": "După {days} zile",
+        "projects": {
+          "label": "Șterge proiectele arhivate",
+          "description": "Tichetele lor rămân, fără proiect. Se pierd membrii și baza de cunoștințe a proiectului."
+        },
+        "departments": {
+          "label": "Șterge departamentele arhivate",
+          "description": "Se pierd toate tichetele și baza lor de cunoștințe. Un departament care conduce proiecte așteaptă ca acestea să fie șterse."
+        },
+        "error": "Nu s-a putut salva. Încearcă din nou."
       }
     },
     "users": {
@@ -968,13 +983,29 @@
         "open": "Deschide departamentul",
         "rename": "Redenumește",
         "publicPage": "Setările paginii publice",
-        "delete": "Șterge departamentul"
+        "delete": "Șterge definitiv",
+        "archive": "Arhivează departamentul",
+        "restore": "Restaurează departamentul"
       },
       "deleteModal": {
-        "title": "Ștergi {name}?",
-        "body": "{count, plural, =0 {Nu are membri. Acțiunea nu poate fi anulată.} one {Membrul său pierde accesul. Acțiunea nu poate fi anulată.} few {Cei # membri ai săi pierd accesul. Acțiunea nu poate fi anulată.} other {Cei # de membri ai săi pierd accesul. Acțiunea nu poate fi anulată.}}",
-        "confirm": "Șterge",
+        "title": "Ștergi definitiv {name}?",
+        "body": "Se pierde tot: {tickets, plural, =0 {datele lui} one {# tichet și toate datele} other {# tichete și toate datele}}, cu mesaje, atașamente, stări, tipuri, câmpuri și baza lui de cunoștințe. {members, plural, =0 {} one {Membrul lui pierde accesul.} other {Cei # membri pierd accesul.}} Nu se poate anula.",
+        "typeName": "Scrie „{name}” pentru a confirma",
+        "refused": "Nu poate fi șters: {reason}",
+        "confirm": "Șterge definitiv",
         "error": "Departamentul nu a putut fi șters. Încearcă din nou."
+      },
+      "view": {
+        "label": "Departamente afișate",
+        "active": "Active",
+        "archived": "Arhivate"
+      },
+      "emptyArchived": "Niciun departament arhivat.",
+      "archiveModal": {
+        "title": "Arhivezi {name}?",
+        "body": "Dispare din liste și din alegerea departamentului la tichetele noi. Tichetele lui rămân vizibile, dar doar în citire. Îl poți restaura oricând sau îl poți șterge din cele arhivate.",
+        "confirm": "Arhivează",
+        "error": "Departamentul nu a putut fi arhivat. Încearcă din nou."
       }
     },
     "projects": {
@@ -984,13 +1015,21 @@
         "label": "Acțiuni pentru {name}",
         "open": "Deschide proiectul",
         "rename": "Redenumește",
-        "delete": "Șterge proiectul"
+        "delete": "Șterge definitiv",
+        "archive": "Arhivează",
+        "restore": "Restaurează"
       },
       "deleteModal": {
         "title": "Ștergi {name}?",
         "body": "Tichetele lui revin departamentelor lor, iar membrii lui pierd accesul. Acțiunea nu poate fi anulată.",
         "confirm": "Șterge"
-      }
+      },
+      "view": {
+        "label": "Proiecte afișate",
+        "active": "Active",
+        "archived": "Arhivate"
+      },
+      "emptyArchived": "Niciun proiect arhivat."
     }
   },
   "department": {
@@ -1094,9 +1133,12 @@
       },
       "danger": {
         "title": "Zonă periculoasă",
-        "delete": "Șterge departamentul",
-        "deleteDescription": "Elimină departamentul și toate apartenențele din el. Acțiunea nu poate fi anulată.",
-        "deleteAction": "Șterge"
+        "archive": "Arhivează departamentul",
+        "archiveDescription": "Îl scoate din liste și face tichetele lui doar în citire. Îl poți restaura oricând.",
+        "archiveAction": "Arhivează",
+        "restore": "Departament arhivat",
+        "restoreDescription": "Tichetele lui sunt doar în citire. Restaurează-l ca să-l redeschizi sau șterge-l din Organizație → Departamente → Arhivate.",
+        "restoreAction": "Restaurează"
       },
       "statuses": {
         "title": "Statusuri",
@@ -1396,7 +1438,8 @@
         "title": "Acces",
         "body": "Membrii și adminii organizației văd fiecare tichet din {department}. Celelalte departamente văd doar ce partajezi."
       }
-    }
+    },
+    "archivedBanner": "Acest departament este arhivat: tichetele lui sunt doar în citire până când un admin al organizației îl restaurează."
   },
   "assistantPanel": {
     "title": "Asistent",
@@ -2831,9 +2874,10 @@
           "archive": {
             "label": "Arhivează",
             "description": "Îl ascunde din bara laterală și din liste. Nu se șterge nimic.",
-            "done": "Arhivat. Adminii organizației îl pot restaura timp de {days} de zile.",
+            "done": "Arhivat. Adminii organizației îl pot restaura; după {days} zile este șters automat.",
             "action": "Arhivează…",
-            "restore": "Restaurează"
+            "restore": "Restaurează",
+            "doneNever": "Arhivat. Adminii organizației îl pot restaura sau îl pot șterge din Organizație → Proiecte → Arhivate."
           }
         },
         "impact": {
@@ -2843,9 +2887,10 @@
           "open": "<strong>{count, plural, one {# tichet deschis rămâne deschis} few {# tichete deschise rămân deschise} other {# de tichete deschise rămân deschise}}</strong>. Fiecare departament le vede din nou pe propriul board.",
           "members": "Membrii pierd accesul la proiect.",
           "membersOthers": "Membrii pierd accesul la proiect. Persoanele din {departments} păstrează tichetele atribuite lor.",
-          "restore": "Adminii organizației pot restaura proiectul timp de {days} de zile, inclusiv membrii.",
+          "restore": "Adminii organizației îl pot restaura, cu tot cu membri; după {days} zile este șters automat.",
           "cancel": "Anulează",
-          "confirm": "Arhivează {project}"
+          "confirm": "Arhivează {project}",
+          "restoreNever": "Rămâne arhivat până când un admin al organizației îl restaurează sau îl șterge."
         },
         "completeModal": {
           "title": "Marchezi {project} ca finalizat?",
@@ -3419,5 +3464,17 @@
     "missingName": "Dă un nume organizației ca să o creezi.",
     "ready": "{name} poate fi creată.",
     "invitesSummary": "{count, plural, =0 {Nimeni nu va fi invitat: bifează persoanele de mai sus ca să le trimiți invitația.} one {# persoană va fi invitată prin email.} other {# persoane vor fi invitate prin email.}}"
+  },
+  "archiveDeletionNote": {
+    "kept": "Rămâne arhivat până când este șters",
+    "deletedIn": "{days, plural, =0 {Șters automat la noapte} one {Șters automat peste # zi} other {Șters automat peste # zile}}"
+  },
+  "projectCardMenu": {
+    "label": "Acțiuni pentru {name}",
+    "settings": "Setări",
+    "complete": "Marchează ca finalizat",
+    "reopen": "Redeschide",
+    "archive": "Arhivează",
+    "saveError": "Nu s-a putut salva. Încearcă din nou."
   }
 }

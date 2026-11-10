@@ -799,6 +799,21 @@
         },
         "comingSoon": "Saving access rules is coming soon.",
         "save": "Save changes"
+      },
+      "archive": {
+        "title": "Archive",
+        "description": "What you archive stays readable and restorable until you delete it. You can also have it deleted by itself after a number of days.",
+        "never": "Never",
+        "days": "After {days} days",
+        "projects": {
+          "label": "Delete archived projects",
+          "description": "Their tickets stay, out of any project. The project's members and knowledge base are lost."
+        },
+        "departments": {
+          "label": "Delete archived departments",
+          "description": "All their tickets and their knowledge base are lost. A department leading projects waits for them to be deleted."
+        },
+        "error": "Couldn't save. Try again."
       }
     },
     "users": {
@@ -968,13 +983,29 @@
         "open": "Open department",
         "rename": "Rename",
         "publicPage": "Public page settings",
-        "delete": "Delete department"
+        "delete": "Delete for good",
+        "archive": "Archive department",
+        "restore": "Restore department"
       },
       "deleteModal": {
-        "title": "Delete {name}?",
-        "body": "{count, plural, =0 {It has no members. This can't be undone.} one {Its # member loses access to it. This can't be undone.} other {Its # members lose access to it. This can't be undone.}}",
-        "confirm": "Delete",
+        "title": "Delete {name} for good?",
+        "body": "Everything in it is lost: {tickets, plural, =0 {its data} one {# ticket and all its data} other {# tickets and all its data}}, with messages, attachments, statuses, types, fields and its knowledge base. {members, plural, =0 {} one {Its # member loses access.} other {Its # members lose access.}} This can't be undone.",
+        "typeName": "Type \"{name}\" to confirm",
+        "refused": "It can't be deleted: {reason}",
+        "confirm": "Delete for good",
         "error": "Couldn't delete the department. Try again."
+      },
+      "view": {
+        "label": "Departments to show",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "emptyArchived": "No archived departments.",
+      "archiveModal": {
+        "title": "Archive {name}?",
+        "body": "It leaves the listings and the department choice of new tickets. Its tickets stay readable, but read-only. You can restore it any time, or delete it from the archived ones.",
+        "confirm": "Archive",
+        "error": "Couldn't archive the department. Try again."
       }
     },
     "projects": {
@@ -984,13 +1015,21 @@
         "label": "Actions for {name}",
         "open": "Open project",
         "rename": "Rename",
-        "delete": "Delete project"
+        "delete": "Delete for good",
+        "archive": "Archive",
+        "restore": "Restore"
       },
       "deleteModal": {
         "title": "Delete {name}?",
         "body": "Its tickets go back to their departments, and its members lose access to it. This can't be undone.",
         "confirm": "Delete"
-      }
+      },
+      "view": {
+        "label": "Projects to show",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "emptyArchived": "No archived projects."
     }
   },
   "department": {
@@ -1094,9 +1133,12 @@
       },
       "danger": {
         "title": "Danger zone",
-        "delete": "Delete department",
-        "deleteDescription": "Removes the department and every membership in it. This can't be undone.",
-        "deleteAction": "Delete"
+        "archive": "Archive department",
+        "archiveDescription": "Takes it out of the listings and makes its tickets read-only. You can restore it any time.",
+        "archiveAction": "Archive",
+        "restore": "Archived department",
+        "restoreDescription": "Its tickets are read-only. Restore it to open it again, or delete it from Organization → Departments → Archived.",
+        "restoreAction": "Restore"
       },
       "statuses": {
         "title": "Statuses",
@@ -1396,7 +1438,8 @@
         "title": "Access",
         "body": "Members and org admins see every {department} ticket. Other departments only see what you share."
       }
-    }
+    },
+    "archivedBanner": "This department is archived: its tickets are read-only until an organization admin restores it."
   },
   "assistantPanel": {
     "title": "Assistant",
@@ -2831,9 +2874,10 @@
           "archive": {
             "label": "Archive",
             "description": "Hides it from the sidebar and lists. Nothing is deleted.",
-            "done": "Archived. Org admins can restore it for {days} days.",
+            "done": "Archived. Organization admins can restore it; after {days} days it's deleted automatically.",
             "action": "Archive…",
-            "restore": "Restore"
+            "restore": "Restore",
+            "doneNever": "Archived. Organization admins can restore it, or delete it from Organization → Projects → Archived."
           }
         },
         "impact": {
@@ -2843,9 +2887,10 @@
           "open": "<strong>{count, plural, one {# open ticket} other {# open tickets}}</strong> stay open. Each department sees them again in its own board.",
           "members": "Members lose project access.",
           "membersOthers": "Members lose project access. People from {departments} keep the tickets assigned to them.",
-          "restore": "Org admins can restore the project for {days} days, members included.",
+          "restore": "Organization admins can restore it, members included; after {days} days it's deleted automatically.",
           "cancel": "Cancel",
-          "confirm": "Archive {project}"
+          "confirm": "Archive {project}",
+          "restoreNever": "It stays archived until an organization admin restores or deletes it."
         },
         "completeModal": {
           "title": "Mark {project} as completed?",
@@ -3419,5 +3464,17 @@
     "missingName": "Give your organization a name to create it.",
     "ready": "{name} is ready to be created.",
     "invitesSummary": "{count, plural, =0 {Nobody will be invited: tick the people above to send them an invite.} one {# person will be invited by email.} other {# people will be invited by email.}}"
+  },
+  "archiveDeletionNote": {
+    "kept": "Stays archived until it's deleted",
+    "deletedIn": "{days, plural, =0 {Deleted automatically tonight} one {Deleted automatically in # day} other {Deleted automatically in # days}}"
+  },
+  "projectCardMenu": {
+    "label": "Actions for {name}",
+    "settings": "Settings",
+    "complete": "Mark as completed",
+    "reopen": "Reopen",
+    "archive": "Archive",
+    "saveError": "Couldn't save. Try again."
   }
 }

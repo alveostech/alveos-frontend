@@ -2,13 +2,14 @@
 
 import { use, useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { ArrowUpRight, Users } from "lucide-react"
+import { Archive, ArrowUpRight, Users } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useDepartmentHealth } from "@/app/_lib/issues/use-department-health"
 import { IssueFiltersProvider } from "@/app/_providers/issue-filters-provider"
+import { Banner } from "@/app/_components/banner/Banner"
 import { Button } from "@/app/_components/button/Button"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
@@ -178,7 +179,8 @@ const DepartmentLayout = ({
         headerActions={
           <>
             {/* "New issue" on the department's issues page only. */}
-            {onIssuesPage && <NewIssueButton departmentId={department.id} />}
+            {/* an archived department takes no new issues */}
+            {onIssuesPage && !department.archivedAt && <NewIssueButton departmentId={department.id} />}
             <PinButton
               name={department.name}
               pinned={isPinned("departments", String(department.id))}
@@ -220,6 +222,12 @@ const DepartmentLayout = ({
           />
         }
       >
+        {department.archivedAt && (
+          // read-only until an org admin restores it, from its settings or the organization's archived departments
+          <div className="mb-4">
+            <Banner icon={Archive}>{t("archivedBanner")}</Banner>
+          </div>
+        )}
         <DepartmentProvider
           value={{
             department,

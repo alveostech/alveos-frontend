@@ -1,20 +1,15 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useState } from "react"
 import { Archive, ArchiveRestore, CircleCheck, RotateCcw } from "lucide-react"
-import { useFormatter, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
-import { ConsequenceCard, type Consequence } from "@/app/_components/consequence-card/ConsequenceCard"
+import { ConsequenceCard } from "@/app/_components/consequence-card/ConsequenceCard"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { SectionCard } from "@/app/_components/section-card/SectionCard"
 import { SettingRow } from "@/app/_components/setting-row/SettingRow"
-import { useProjectOverview } from "@/app/_lib/issues/use-project-overview"
+import { useArchivedProjectsRetention, useProjectArchiveConsequences } from "@/app/_lib/issues/project-archive"
 import { useProject } from "../../project-context"
-
-// The API deletes an archived project after this many days (ARCHIVED_PROJECT_DAYS, the archived projects job)
-const RESTORE_DAYS = 90
-
-const strong = (chunks: ReactNode) => <strong className="font-semibold text-black dark:text-zinc-50">{chunks}</strong>
 
 /**
  * Closing the project: completed (still listed, members keep access) or archived (hidden,
@@ -23,50 +18,21 @@ const strong = (chunks: ReactNode) => <strong className="font-semibold text-blac
 const ProjectArchiveSettingsPage = () => {
   const t = useTranslations("project.settings.archive")
   const tProject = useTranslations("project")
-  const format = useFormatter()
   const { project, saveChanges } = useProject()
-  // per-department issue counts, as the Overview shows them
-  const { data: overview } = useProjectOverview(project)
+  const retentionDays = useArchivedProjectsRetention()
+  const consequences = useProjectArchiveConsequences(project)
   const [completeOpen, setCompleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
 
-  const lead = project.leadDepartment
   const archived = project.status === "ARCHIVED"
   const completed = project.status === "COMPLETED"
-  const total = project.issueCounts.OPEN + project.issueCounts.WAITING + project.issueCounts.DONE
-  const open = project.issueCounts.OPEN + project.issueCounts.WAITING
-  const others = project.departments.filter(({ id }) => id !== lead.id)
 
   const setStatus = async(status: typeof project.status) => {
     setSaveFailed(false)
     setSaveFailed(!(await saveChanges({ status })))
   }
 
-  const consequences: Consequence[] = [
-    {
-      id: "issues",
-      tone: "kept",
-      content: t.rich("impact.issues", {
-        count: total,
-        split: format.list(
-          (overview?.progress ?? []).map(({ department, counts }) =>
-            t("impact.departmentCount", { count: counts.OPEN + counts.WAITING + counts.DONE, department: department.name })),
-          { type: "unit" },
-        ),
-        strong,
-      }),
-    },
-    ...(open > 0 ? [{ id: "open", tone: "lost" as const, content: t.rich("impact.open", { count: open, strong }) }] : []),
-    {
-      id: "members",
-      tone: "lost",
-      content: others.length
-        ? t("impact.membersOthers", { departments: format.list(others.map(({ name }) => name)) })
-        : t("impact.members"),
-    },
-    { id: "restore", tone: "kept", content: t("impact.restore", { days: RESTORE_DAYS }) },
-  ]
 
   return (
     <div className="flex max-w-3xl flex-col gap-4">
@@ -92,7 +58,9 @@ const ProjectArchiveSettingsPage = () => {
         </SettingRow>
         <SettingRow
           label={t("close.archive.label")}
-          description={archived ? t("close.archive.done", { days: RESTORE_DAYS }) : t("close.archive.description")}
+          description={archived
+            ? retentionDays === null ? t("close.archive.doneNever") : t("close.archive.done", { days: retentionDays })
+            : t("close.archive.description")}
         >
           {archived ? (
             <Button variant="secondary" size="sm" icon={ArchiveRestore} onClick={() => void setStatus("ACTIVE")}>

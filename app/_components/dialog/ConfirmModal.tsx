@@ -21,6 +21,8 @@ type ConfirmModalProps = {
   loading?: boolean
   /** Shown above the footer when the confirmed action failed. */
   error?: ReactNode
+  /** Keeps the confirm button off, e.g. until the name of what's deleted is typed. */
+  confirmDisabled?: boolean
 }
 
 /** A small Modal asking to confirm one action — block, remove, delete… */
@@ -35,6 +37,7 @@ export const ConfirmModal = ({
   variant = "primary",
   loading = false,
   error,
+  confirmDisabled = false,
 }: ConfirmModalProps) => {
   const t = useTranslations("dialog")
 
@@ -49,7 +52,7 @@ export const ConfirmModal = ({
           <Button variant="secondary" onClick={onClose} disabled={loading}>
             {t("cancel")}
           </Button>
-          <Button variant={variant} icon={confirmIcon} onClick={onConfirm} loading={loading}>
+          <Button variant={variant} icon={confirmIcon} onClick={onConfirm} loading={loading} disabled={confirmDisabled}>
             {confirmLabel ?? t("confirm")}
           </Button>
         </>
