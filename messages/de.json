@@ -2565,6 +2565,7 @@
     "create": "Ticket erstellen",
     "createAnother": "Weiteres erstellen",
     "created": "Ticket erstellt: „{title}“",
+    "createdWithoutSource": "Ticket erstellt: „{title}“. Die Datei konnte nicht hinzugefügt werden: Hänge sie im Ticket an.",
     "open": "Öffnen",
     "missing": "{count, plural, one {# Pflichtfeld fehlt} other {# Pflichtfelder fehlen}}",
     "noDepartments": "Tritt einer Abteilung bei, um Tickets zu erstellen",
@@ -2596,7 +2597,10 @@
       "requiredError": "Pflichtfeld",
       "choose": "Wählen…",
       "internalNote": "Dieser Typ hat keine anfragende Person und keine öffentlichen Antworten: Alles, was du zu seinen Tickets schreibst, bleibt in Alveos.",
-      "possibleDuplicates": "Es gibt schon ähnliche Tickets – schau sie dir an, bevor du ein neues erstellst."
+      "possibleDuplicates": "Es gibt schon ähnliche Tickets – schau sie dir an, bevor du ein neues erstellst.",
+      "sourcePickedHint": "Wird beim Erstellen die erste Quelle des Tickets: Die KI prüft sie.",
+      "removeSource": "Datei entfernen",
+      "sourceRefused": "Dieser Dateityp geht nicht: Wähle PDF, Word, Text, Markdown, Bild oder Aufnahme."
     }
   },
   "departmentCard": {

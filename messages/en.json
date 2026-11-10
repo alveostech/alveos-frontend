@@ -2565,6 +2565,7 @@
     "create": "Create ticket",
     "createAnother": "Create another",
     "created": "Ticket created: “{title}”",
+    "createdWithoutSource": "Ticket created: “{title}”. The file couldn't be added: attach it from the ticket.",
     "open": "Open",
     "missing": "{count, plural, one {# required field missing} other {# required fields missing}}",
     "noDepartments": "Join a department to create tickets",
@@ -2596,7 +2597,10 @@
       "requiredError": "Required",
       "choose": "Choose…",
       "internalNote": "This type has no requester and no public replies: everything written on its tickets stays inside Alveos.",
-      "possibleDuplicates": "Similar tickets already exist: check them before creating a new one."
+      "possibleDuplicates": "Similar tickets already exist: check them before creating a new one.",
+      "sourcePickedHint": "Added as the ticket's first source when you create it: the AI reviews it.",
+      "removeSource": "Remove file",
+      "sourceRefused": "This file type can't be used: pick a PDF, Word, text, Markdown, image or recording."
     }
   },
   "departmentCard": {

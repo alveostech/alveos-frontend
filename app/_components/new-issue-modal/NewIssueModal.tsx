@@ -11,6 +11,7 @@ import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
 import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { notifyIssuesChanged } from "@/app/_lib/issues/issue-events"
+import { createIssueSource } from "@/app/_lib/issues/issue-sources"
 import { useDepartmentFilterOptions } from "@/app/_lib/issues/use-department-filter-options"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import client from "@/sdk/client"
@@ -51,7 +52,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
   const [draft, setDraft] = useState<IssueDraft>(() => emptyDraft(project))
   const [showErrors, setShowErrors] = useState(false)
   const [createAnother, setCreateAnother] = useState(false)
-  /** The last issue made with "Create another" on, confirmed in the footer: a toast would sit behind the dialog. */
+  /** The message for the last issue made with "Create another" on, shown in the footer: a toast would sit behind the dialog. */
   const [lastCreated, setLastCreated] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -102,15 +103,18 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
         setFailed(true)
         return
       }
+      // the picked file becomes its first source, the AI reviewing it in the background; the issue stays if that fails
+      const sourceAdded = draft.sourceFile ? (await createIssueSource(issue.id, draft.sourceFile)) !== null : true
       notifyIssuesChanged()
+      const created = t(sourceAdded ? "created" : "createdWithoutSource", { title: issue.title })
       if (createAnother) {
         setDraft({ ...emptyDraft(null), projectId: draft.projectId })
         setShowErrors(false)
-        setLastCreated(issue.title)
+        setLastCreated(created)
         return
       }
       onClose()
-      show(t("created", { title: issue.title }), { label: t("open"), onAction: () => openIssue(issue.id) })
+      show(created, { label: t("open"), onAction: () => openIssue(issue.id) })
     } catch {
       setFailed(true)
     } finally {
@@ -143,7 +147,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
             {blocked ? t("missing", { count: missing.length }) : t("createError")}
           </span>
         ) : (
-          lastCreated && <span className="text-zinc-500 dark:text-zinc-400">{t("created", { title: lastCreated })}</span>
+          lastCreated && <span className="text-zinc-500 dark:text-zinc-400">{lastCreated}</span>
         )}
       </p>
       <Checkbox

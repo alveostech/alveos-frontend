@@ -29,6 +29,8 @@ export type IssueDraft = {
   checklist: IssueChecklistEntry[]
   /** By field id. */
   fields: Record<number, DraftFieldValue>
+  /** Picked from the computer: uploaded as the issue's first source once it's created. Not in the `createIssue` body. */
+  sourceFile: File | null
 }
 
 export const emptyDraft = (project: Ref | null): IssueDraft => ({
@@ -43,6 +45,7 @@ export const emptyDraft = (project: Ref | null): IssueDraft => ({
   followers: { personIds: [], departmentIds: [] },
   checklist: [],
   fields: {},
+  sourceFile: null,
 })
 
 /** A field the type uses, and whether the type requires it. */

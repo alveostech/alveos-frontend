@@ -2565,6 +2565,7 @@
     "create": "Creează tichetul",
     "createAnother": "Creează încă una",
     "created": "Tichet creat: „{title}”",
+    "createdWithoutSource": "Tichet creat: „{title}”. Fișierul nu a putut fi adăugat: atașează-l din tichet.",
     "open": "Deschide",
     "missing": "{count, plural, one {Lipsește # câmp obligatoriu} few {Lipsesc # câmpuri obligatorii} other {Lipsesc # de câmpuri obligatorii}}",
     "noDepartments": "Intră într-un departament ca să creezi tichete",
@@ -2596,7 +2597,10 @@
       "requiredError": "Obligatoriu",
       "choose": "Alege…",
       "internalNote": "Acest tip nu are solicitant și nici răspunsuri publice: tot ce scrii pe tichetele lui rămâne în Alveos.",
-      "possibleDuplicates": "Există deja tichete similare: verifică-le înainte să creezi unul nou."
+      "possibleDuplicates": "Există deja tichete similare: verifică-le înainte să creezi unul nou.",
+      "sourcePickedHint": "Devine prima sursă a tichetului când îl creezi: AI-ul îl analizează.",
+      "removeSource": "Elimină fișierul",
+      "sourceRefused": "Acest tip de fișier nu poate fi folosit: alege un PDF, Word, text, Markdown, imagine sau înregistrare."
     }
   },
   "departmentCard": {

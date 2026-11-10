@@ -2565,6 +2565,7 @@
     "create": "Crea ticket",
     "createAnother": "Creane un'altra",
     "created": "Ticket creato: “{title}”",
+    "createdWithoutSource": "Ticket creato: “{title}”. Non è stato possibile aggiungere il file: allegalo dal ticket.",
     "open": "Apri",
     "missing": "{count, plural, one {Manca # campo obbligatorio} other {Mancano # campi obbligatori}}",
     "noDepartments": "Entra in un reparto per creare ticket",
@@ -2596,7 +2597,10 @@
       "requiredError": "Obbligatorio",
       "choose": "Scegli…",
       "internalNote": "Questo tipo non ha richiedente né risposte pubbliche: tutto ciò che scrivi sui suoi ticket resta dentro Alveos.",
-      "possibleDuplicates": "Esistono già ticket simili: controllali prima di crearne uno nuovo."
+      "possibleDuplicates": "Esistono già ticket simili: controllali prima di crearne uno nuovo.",
+      "sourcePickedHint": "Diventa la prima fonte del ticket quando lo crei: l'AI lo analizza.",
+      "removeSource": "Rimuovi file",
+      "sourceRefused": "Questo tipo di file non si può usare: scegli un PDF, Word, testo, Markdown, immagine o registrazione."
     }
   },
   "departmentCard": {
