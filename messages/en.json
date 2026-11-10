@@ -1638,6 +1638,7 @@
       },
       "fields": {
         "department": "Department",
+        "project": "Project",
         "type": "Type",
         "priority": "Priority",
         "assignee": "Assignee",
@@ -1654,6 +1655,7 @@
       "whatChanges": "What changes",
       "confirm": "Confirm",
       "dismiss": "Dismiss",
+      "edit": "Edit",
       "done": "Done",
       "failed": "Couldn't be done",
       "dismissed": "Dismissed",

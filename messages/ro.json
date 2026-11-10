@@ -1638,6 +1638,7 @@
       },
       "fields": {
         "department": "Departament",
+        "project": "Proiect",
         "type": "Tip",
         "priority": "Prioritate",
         "assignee": "Responsabil",
@@ -1654,6 +1655,7 @@
       "whatChanges": "Ce se schimbă",
       "confirm": "Confirmă",
       "dismiss": "Renunță",
+      "edit": "Editează",
       "done": "Gata",
       "failed": "Nu s-a putut face",
       "dismissed": "Respinsă",

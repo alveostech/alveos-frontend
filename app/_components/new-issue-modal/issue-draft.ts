@@ -4,7 +4,7 @@ import { hasOptions, type CustomField, type IssueTypeConfig } from "@/app/_lib/i
 import type { IssueProposal } from "@/app/_lib/creation-drafts/issue-drafts"
 import type client from "@/sdk/client"
 
-type CreateIssueBody = Parameters<typeof client.issues.createIssue>[0]
+export type CreateIssueBody = Parameters<typeof client.issues.createIssue>[0]
 
 type Ref = { id: number, name: string }
 
@@ -44,6 +44,31 @@ export const emptyDraft = (project: Ref | null): IssueDraft => ({
   followers: { personIds: [], departmentIds: [] },
   checklist: [],
   fields: {},
+})
+
+/** What a proposed issue fills in: `createIssue`'s values, with its assignee's name for the form. */
+export type ProposedIssue = {
+  title: string
+  description: string
+  priority: IssuePriority
+  assignee: PersonRef | null
+  due?: string | null
+  labels?: string[]
+  requesterName: string | null
+  projectId: number | null
+}
+
+/** The form's draft for an issue proposed elsewhere (e.g. by Alvy), for the person to edit. */
+export const draftFromProposal = (proposal: ProposedIssue): IssueDraft => ({
+  ...emptyDraft(null),
+  title: proposal.title,
+  description: proposal.description,
+  priority: proposal.priority,
+  assignees: proposal.assignee ? [proposal.assignee] : [],
+  due: proposal.due ?? "",
+  labels: proposal.labels ?? [],
+  requester: proposal.requesterName ?? "",
+  projectId: proposal.projectId === null ? "" : String(proposal.projectId),
 })
 
 /** A field the type uses, and whether the type requires it. */

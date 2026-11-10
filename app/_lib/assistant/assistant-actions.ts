@@ -2,12 +2,18 @@ import client from "@/sdk/client"
 import { notifyIssuesChanged } from "@/app/_lib/issues/issue-events"
 import type { AssistantAction } from "./ask-assistant-stream"
 
-/** Confirms or dismisses an action Alvy proposed; the action as it now stands, or `null` when the API refused (e.g. already settled elsewhere). */
-export const settleAssistantAction = async(organizationId: number, actionId: number, how: "confirm" | "dismiss"): Promise<AssistantAction | null> => {
+/** A create-issue proposal as the person edited it, confirmed in place of what Alvy proposed. */
+export type AssistantIssueEdits = NonNullable<Parameters<typeof client.assistant.confirmAssistantAction>[0]["issue"]>
+
+/**
+ * Confirms or dismisses an action Alvy proposed, a create-issue one possibly with the person's `issue` edits;
+ * the action as it now stands, or `null` when the API refused (e.g. already settled elsewhere, or edits it can't take).
+ */
+export const settleAssistantAction = async(organizationId: number, actionId: number, how: "confirm" | "dismiss", issue?: AssistantIssueEdits): Promise<AssistantAction | null> => {
   const body = { handler: { targetOrganizationId: organizationId }, actionId }
   try {
     const { status, data } = how === "confirm"
-      ? await client.assistant.confirmAssistantAction(body)
+      ? await client.assistant.confirmAssistantAction({ ...body, issue })
       : await client.assistant.dismissAssistantAction(body)
     if (status !== 200) {
       return null

@@ -1638,6 +1638,7 @@
       },
       "fields": {
         "department": "Abteilung",
+        "project": "Projekt",
         "type": "Typ",
         "priority": "Priorität",
         "assignee": "Zuständig",
@@ -1654,6 +1655,7 @@
       "whatChanges": "Was sich ändert",
       "confirm": "Bestätigen",
       "dismiss": "Verwerfen",
+      "edit": "Bearbeiten",
       "done": "Erledigt",
       "failed": "Konnte nicht ausgeführt werden",
       "dismissed": "Verworfen",

@@ -1638,6 +1638,7 @@
       },
       "fields": {
         "department": "Reparto",
+        "project": "Progetto",
         "type": "Tipo",
         "priority": "Priorità",
         "assignee": "Assegnatario",
@@ -1654,6 +1655,7 @@
       "whatChanges": "Cosa cambia",
       "confirm": "Conferma",
       "dismiss": "Scarta",
+      "edit": "Modifica",
       "done": "Fatto",
       "failed": "Non è stato possibile farlo",
       "dismissed": "Scartata",

@@ -6,7 +6,9 @@ import { BookOpen, Check, CircleAlert, FilePlus, FileText, PencilLine, Plus, X, 
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
+import type { AssistantIssueEdits } from "@/app/_lib/assistant/assistant-actions"
 import type { AssistantAction } from "@/app/_lib/assistant/ask-assistant-stream"
+import { EditIssueProposalButton } from "./EditIssueProposalButton"
 import { lineDiff } from "@/app/_lib/assistant/line-diff"
 import { knowledgeItemHref } from "@/app/_lib/knowledge/spaces"
 
@@ -57,6 +59,7 @@ const ActionPreview = ({ action }: { action: AssistantAction }) => {
           <p className="text-[14px] font-medium text-fg">{preview.title}</p>
           <dl className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
             <Detail label={t("fields.department")}>{preview.department}</Detail>
+            {preview.project && <Detail label={t("fields.project")}>{preview.project}</Detail>}
             <Detail label={t("fields.type")}>{preview.issueType}</Detail>
             {priority && <Detail label={t("fields.priority")}>{tPriority(priority)}</Detail>}
             <Detail label={t("fields.assignee")}>{preview.assignee ?? t("unassigned")}</Detail>
@@ -145,8 +148,8 @@ const outcomeLink = (action: AssistantAction) => {
 
 type AssistantActionCardProps = {
   action: AssistantAction
-  /** `false` when the API refused or couldn't be reached. */
-  onConfirm: (actionId: number) => Promise<boolean>
+  /** With `issue`, a create-issue proposal as the person edited it. `false` when the API refused or couldn't be reached. */
+  onConfirm: (actionId: number, issue?: AssistantIssueEdits) => Promise<boolean>
   onDismiss: (actionId: number) => Promise<boolean>
 }
 
@@ -188,6 +191,9 @@ export const AssistantActionCard = ({ action, onConfirm, onDismiss }: AssistantA
           <Button variant="ghost" size="sm" icon={X} loading={busy === "dismiss"} disabled={busy !== null} onClick={() => void settle("dismiss")}>
             {t("dismiss")}
           </Button>
+          {action.type === "CREATE_ISSUE" && (
+            <EditIssueProposalButton action={action} disabled={busy !== null} onConfirm={(issue) => onConfirm(action.id, issue)} />
+          )}
           {requestFailed && <p role="alert" className="text-[12.5px] text-red-700 dark:text-red-300">{t("requestFailed")}</p>}
         </div>
       )}

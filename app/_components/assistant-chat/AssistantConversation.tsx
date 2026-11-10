@@ -6,6 +6,7 @@ import { AlvyOrb } from "@/app/_components/alvy-orb/AlvyOrb"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
 import type { AssistantExchange } from "@/app/_lib/assistant/assistant-exchange"
 import { AssistantActionCard } from "./AssistantActionCard"
+import type { AssistantIssueEdits } from "@/app/_lib/assistant/assistant-actions"
 import { AssistantFiles } from "./AssistantFiles"
 import { AssistantSources } from "./AssistantSources"
 
@@ -47,7 +48,7 @@ type AssistantConversationProps = {
   /** Whether it's on screen: it only follows the conversation then. */
   active: boolean
   /** Settle an action Alvy proposed; `false` when the API refused or couldn't be reached. */
-  onConfirmAction: (actionId: number) => Promise<boolean>
+  onConfirmAction: (actionId: number, issue?: AssistantIssueEdits) => Promise<boolean>
   onDismissAction: (actionId: number) => Promise<boolean>
 }
 

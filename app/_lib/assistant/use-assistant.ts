@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useSession } from "@/app/_providers/session-provider"
 import { type AssistantFile, nameAssistantFileSpeakers } from "./assistant-files"
-import { settleAssistantAction, withAction } from "./assistant-actions"
+import { type AssistantIssueEdits, settleAssistantAction, withAction } from "./assistant-actions"
 import { deleteConversation, fetchConversation, fetchConversations, renameConversation } from "./assistant-conversations"
 import {
   type AssistantActivity,
@@ -278,12 +278,12 @@ export const useAssistant = () => {
     }
   }
 
-  /** Confirms or dismisses a proposed action; `false` when the API refused (e.g. already settled elsewhere). */
-  const settleAction = async(actionId: number, how: "confirm" | "dismiss") => {
+  /** Confirms (with the person's `issue` edits, if any) or dismisses a proposed action; `false` when the API refused (e.g. already settled elsewhere). */
+  const settleAction = async(actionId: number, how: "confirm" | "dismiss", issue?: AssistantIssueEdits) => {
     if (activeOrganizationId === null) {
       return false
     }
-    const updated = await settleAssistantAction(activeOrganizationId, actionId, how)
+    const updated = await settleAssistantAction(activeOrganizationId, actionId, how, issue)
     if (!updated) {
       return false
     }
@@ -402,7 +402,7 @@ export const useAssistant = () => {
   /** Stops telling that a recording's transcript came in, e.g. once it's been asked about. */
   const dismissTranscribed = (fileId: number) => setTranscribed((current) => current.filter((recording) => recording.fileId !== fileId))
 
-  const confirm = (actionId: number) => settleAction(actionId, "confirm")
+  const confirm = (actionId: number, issue?: AssistantIssueEdits) => settleAction(actionId, "confirm", issue)
   const dismiss = (actionId: number) => settleAction(actionId, "dismiss")
 
   return {

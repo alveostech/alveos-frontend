@@ -16,7 +16,7 @@ import { useSourceFile } from "./use-source-file"
 import { useDepartmentFilterOptions } from "@/app/_lib/issues/use-department-filter-options"
 import { useDepartmentIssueTypes } from "@/app/_lib/issues/use-department-issue-types"
 import client from "@/sdk/client"
-import { applyIssueProposal, emptyDraft, missingValuesOf, toCreateIssueBody, type IssueDraft, typeFieldsOf } from "./issue-draft"
+import { applyIssueProposal, emptyDraft, missingValuesOf, toCreateIssueBody, type CreateIssueBody, type IssueDraft, typeFieldsOf } from "./issue-draft"
 import { IssueFormStep } from "./IssueFormStep"
 import { IssueTypeStep } from "./IssueTypeStep"
 
@@ -35,22 +35,35 @@ type NewIssueModalProps = {
   departmentId?: number
   /** Pre-filled from a project page. */
   project?: Ref | null
+  /**
+   * An issue proposed elsewhere (e.g. by Alvy), edited here: the form opens filled in with it, and
+   * `onSubmit` makes the issue instead of `createIssue` (`false` when it was refused). No file, no "Create another".
+   */
+  proposal?: IssueProposalSource
+}
+
+export type IssueProposalSource = {
+  departmentId: number
+  typeId: number
+  draft: IssueDraft
+  onSubmit: (body: CreateIssueBody) => Promise<boolean>
 }
 
 /**
  * Creates an issue in two steps: its home department and type, then the type's form.
  * Listings on the page load again once it's saved.
  */
-export const NewIssueModal = ({ open, onClose, departments, followerCandidates, departmentId: initialDepartmentId, project = null }: NewIssueModalProps) => {
+export const NewIssueModal = ({ open, onClose, departments, followerCandidates, departmentId: initialDepartmentId, project = null, proposal }: NewIssueModalProps) => {
   const t = useTranslations("newIssueModal")
   const tDialog = useTranslations("dialog")
   const { openIssue } = useIssueDrawerQueryState()
   const { toast, show, dismiss } = useToast()
 
-  const [departmentId, setDepartmentId] = useState(initialDepartmentId)
-  const [typeId, setTypeId] = useState<number | null>(null)
-  const [continued, setContinued] = useState(false)
-  const [draft, setDraft] = useState<IssueDraft>(() => emptyDraft(project))
+  // as on each opening below: it may be mounted open
+  const [departmentId, setDepartmentId] = useState(proposal?.departmentId ?? initialDepartmentId)
+  const [typeId, setTypeId] = useState<number | null>(proposal?.typeId ?? null)
+  const [continued, setContinued] = useState(proposal !== undefined)
+  const [draft, setDraft] = useState<IssueDraft>(() => proposal?.draft ?? emptyDraft(project))
   const [showErrors, setShowErrors] = useState(false)
   const [createAnother, setCreateAnother] = useState(false)
   /** The message for the last issue made with "Create another" on, shown in the footer: a toast would sit behind the dialog. */
@@ -62,10 +75,11 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
   if (open !== wasOpen) {
     setWasOpen(open)
     if (open) {
-      setDepartmentId(initialDepartmentId)
-      setTypeId(null)
-      setContinued(false)
-      setDraft(emptyDraft(project))
+      setDepartmentId(proposal?.departmentId ?? initialDepartmentId)
+      setTypeId(proposal?.typeId ?? null)
+      // a proposal already has its department and type: straight to its form
+      setContinued(proposal !== undefined)
+      setDraft(proposal?.draft ?? emptyDraft(project))
       setShowErrors(false)
       setCreateAnother(false)
       setLastCreated(null)
@@ -115,6 +129,14 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
     try {
       // with the picked file's draft: the file becomes the issue's first source, the AI reviewing it in the background
       const body = toCreateIssueBody(draft, type, typeFields, department.id, sourceFile.source?.draftId ?? null)
+      if (proposal) {
+        if (await proposal.onSubmit(body)) {
+          close()
+        } else {
+          setFailed(true)
+        }
+        return
+      }
       const { status, data: issue } = await client.issues.createIssue(body)
       if (status !== 200) {
         setFailed(true)
@@ -166,12 +188,14 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
           lastCreated && <span className="text-zinc-500 dark:text-zinc-400">{lastCreated}</span>
         )}
       </p>
-      <Checkbox
-        id="new-issue-create-another"
-        label={t("createAnother")}
-        checked={createAnother}
-        onChange={(event) => setCreateAnother(event.target.checked)}
-      />
+      {!proposal && (
+        <Checkbox
+          id="new-issue-create-another"
+          label={t("createAnother")}
+          checked={createAnother}
+          onChange={(event) => setCreateAnother(event.target.checked)}
+        />
+      )}
       <Button variant="secondary" onClick={close}>
         {tDialog("cancel")}
       </Button>
@@ -217,14 +241,14 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
             department={department}
             missing={showErrors ? missing : []}
             onSubmit={(event) => void handleSubmit(event)}
-            sourcePicker={
+            sourcePicker={proposal ? null : (
               <SourceFilePicker
                 source={sourceFile.source}
                 onPick={(file) => void sourceFile.pick(file, department.id, type.id)}
                 onRemove={sourceFile.drop}
                 onRetry={() => sourceFile.reanalyze(type.id)}
               />
-            }
+            )}
           />
         ) : (
           <IssueTypeStep
