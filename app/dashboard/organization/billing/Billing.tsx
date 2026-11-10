@@ -1,16 +1,20 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import client from "@/sdk/client"
 import { ArrowDownToLine, CreditCard, Info } from "lucide-react"
 import { NUMERIC_DATE } from "@/i18n/config"
+import { AiCreditsMeter } from "@/app/_components/ai-credits-meter/AiCreditsMeter"
 import { Button } from "@/app/_components/button/Button"
 import { Chip, type ChipTone } from "@/app/_components/chip/Chip"
 import { PlanCard } from "@/app/_components/plan-card/PlanCard"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
 import { UsageMeter } from "@/app/_components/usage-meter/UsageMeter"
+import type { OrganizationCredits } from "@/app/_lib/staff/credits"
+import { useSession } from "@/app/_providers/session-provider"
 import {
-  AI_USAGE,
   BILLING_DETAILS,
   CURRENCY,
   INVOICES,
@@ -37,12 +41,32 @@ const INVOICE_STATUS_TONES: Record<InvoiceStatus, ChipTone> = {
 }
 
 /**
- * Billing mockup: every figure comes from `billing-data.ts` and every action
- * is a placeholder, until billing exists in the API.
+ * Billing mockup: every figure comes from `billing-data.ts` and every action is a placeholder, until billing
+ * exists in the API — except the AI credits, which are the organization's real ones.
  */
 export const Billing = () => {
   const t = useTranslations("billing")
   const format = useFormatter()
+  const { activeOrganizationId } = useSession()
+  const [credits, setCredits] = useState<OrganizationCredits | null>(null)
+
+  useEffect(() => {
+    if (activeOrganizationId === null) {
+      return
+    }
+    let cancelled = false
+    // admins only: someone else sees the seats without the credits
+    void client.organizations.getOrganizationCredits({ handler: { targetOrganizationId: activeOrganizationId } })
+      .then(({ status, data }) => {
+        if (!cancelled && status === 200) {
+          setCredits(data)
+        }
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [activeOrganizationId])
 
   const money = (amount: number, wholeEuros = false) =>
     format.number(amount, {
@@ -153,20 +177,7 @@ export const Billing = () => {
               })}
               caption={t("usage.seatsCaption", { count: SUBSCRIPTION.seats - SUBSCRIPTION.seatsUsed })}
             />
-            <UsageMeter
-              label={t("usage.aiCredits")}
-              used={AI_USAGE.used}
-              limit={AI_USAGE.included}
-              value={t("usage.aiCreditsValue", {
-                used: format.number(AI_USAGE.used),
-                limit: format.number(AI_USAGE.included),
-              })}
-              caption={t("usage.aiCreditsCaption", {
-                date: date(AI_USAGE.resetsOn),
-                price: money(AI_USAGE.extraPricePer1000, true),
-                amount: format.number(1000),
-              })}
-            />
+            {credits && <AiCreditsMeter credits={credits} />}
           </div>
         </ReportCard>
       </div>

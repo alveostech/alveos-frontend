@@ -14,6 +14,7 @@ import { BlockReasonModal } from "@/app/_components/block-reason-modal/BlockReas
 import { Button } from "@/app/_components/button/Button"
 import { Callout } from "@/app/_components/callout/Callout"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
+import { OrganizationCreditsPanel } from "@/app/_components/organization-credits-panel/OrganizationCreditsPanel"
 import { PlatformUsersTable } from "@/app/_components/platform-users-table/PlatformUsersTable"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
@@ -163,6 +164,8 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
           { label: t("stats.aiCost"), value: cost(usage.costUsd), footnote: t("stats.calls", { count: usage.calls }) },
         ]}
       />
+
+      <OrganizationCreditsPanel organizationId={organizationId} />
 
       <AiUsageBreakdown usage={usage} />
 

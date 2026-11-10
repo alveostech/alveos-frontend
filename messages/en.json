@@ -538,10 +538,7 @@
       "title": "Usage this period",
       "seats": "Seats",
       "seatsValue": "{used} of {limit} seats",
-      "seatsCaption": "{count, plural, =0 {No free seats left.} one {# free seat left.} other {# free seats left.}}",
-      "aiCredits": "AI credits",
-      "aiCreditsValue": "{used} of {limit} credits",
-      "aiCreditsCaption": "Resets on {date}. Extra credits cost {price} per {amount}."
+      "seatsCaption": "{count, plural, =0 {No free seats left.} one {# free seat left.} other {# free seats left.}}"
     },
     "plans": {
       "title": "Plans",
@@ -1671,7 +1668,8 @@
       "get_department_options": "Checking the department…",
       "proposing": "Preparing a proposal…",
       "working": "Working…"
-    }
+    },
+    "credits": "Your organization has used its AI credits for this month. Ask an admin of your organization to contact the Alveos team."
   },
   "breadcrumb": {
     "label": "Breadcrumb"
@@ -2222,7 +2220,9 @@
         "ORGANIZATION_UNBLOCKED": "Unblocked an organization",
         "AI_PROMPT_DRAFT_SAVED": "Saved a prompt draft",
         "AI_PROMPT_ACTIVATED": "Put a prompt version in use",
-        "AI_PROMPT_RESET": "Reset a prompt"
+        "AI_PROMPT_RESET": "Reset a prompt",
+        "CREDIT_PLAN_SET": "Set an organization’s credit plan",
+        "CREDITS_GRANTED": "Granted AI credits"
       }
     },
     "prices": {
@@ -2611,6 +2611,60 @@
       "added": "Added:",
       "removed": "Removed:"
     }
+  },
+  "aiCreditsMeter": {
+    "label": "AI credits",
+    "value": "{used} of {limit} credits",
+    "usedNoLimit": "{used} credits used",
+    "noLimitCaption": "No monthly limit. Counted again from {date}.",
+    "granted": "Includes {credits} granted this month",
+    "overage": "{credits} in overage",
+    "exhausted": "Used up: AI features are off until next month",
+    "resets": "Resets on {date}"
+  },
+  "organizationCreditsPanel": {
+    "title": "AI credits",
+    "editPlan": "Edit plan",
+    "grant": "Grant credits",
+    "loadError": "Couldn’t load the credits. Reload the page to try again.",
+    "noLimit": "No monthly limit",
+    "monthly": "{credits} credits a month",
+    "planStop": "{monthly}; AI stops once they’re used up.",
+    "planOverage": "{monthly}; then up to {cap} more in overage.",
+    "planOverageUncapped": "{monthly}; then overage with no cap.",
+    "unpriced": "{count, plural, one {# call isn’t counted: its model has no price yet.} other {# calls aren’t counted: their model has no price yet.}}",
+    "grants": "Top-ups",
+    "noGrants": "No top-ups yet.",
+    "grantCredits": "+{credits} credits",
+    "deletedAccount": "Deleted account",
+    "planSaved": "Credit plan saved.",
+    "granted": "Credits granted."
+  },
+  "creditPlanModal": {
+    "title": "Credit plan",
+    "description": "1 credit = $0.01 of AI cost. It applies to this month at once.",
+    "monthly": "Credits a month",
+    "monthlyCaption": "Leave it empty for no limit.",
+    "overage": "Allow overage",
+    "overageDescription": "Past the credits and this month’s top-ups, AI keeps working instead of stopping.",
+    "cap": "Overage cap",
+    "capCaption": "Credits on top, at most. Leave it empty for no cap.",
+    "invalid": "Enter a whole number of credits.",
+    "failed": "Couldn’t save the plan. Try again.",
+    "cancel": "Cancel",
+    "save": "Save plan"
+  },
+  "grantCreditsModal": {
+    "title": "Grant AI credits",
+    "description": "For this month only, on top of the allowance: they’re not carried over.",
+    "credits": "Credits",
+    "invalid": "Enter a whole number, at most {max}.",
+    "reason": "Reason",
+    "reasonCaption": "For the staff only: it’s kept in the audit log.",
+    "reasonRequired": "Say why.",
+    "failed": "Couldn’t grant the credits. Try again.",
+    "cancel": "Cancel",
+    "grant": "Grant"
   },
   "signUp": {
     "title": "Create your Alveos account",
@@ -3769,7 +3823,8 @@
     "failure": {
       "unavailable": "The AI isn’t available right now. Try again in a few minutes: your message is saved.",
       "failed": "Something went wrong while answering. Send your message again.",
-      "refused": "This message couldn’t be sent. A conversation takes at most 30 messages: create it with what’s there, or start again."
+      "refused": "This message couldn’t be sent. A conversation takes at most 30 messages: create it with what’s there, or start again.",
+      "credits": "Your organization has used its AI credits for this month: your message is saved. Ask an admin to contact the Alveos team."
     },
     "rejected": "{count, plural, one {# file wasn’t added: documents (PDF, Word, text), images or recordings only, within the size limits.} other {# files weren’t added: documents (PDF, Word, text), images or recordings only, within the size limits.}}",
     "sendToStart": "Send to have them read.",

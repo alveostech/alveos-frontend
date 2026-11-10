@@ -538,10 +538,7 @@
       "title": "Consumi del periodo",
       "seats": "Postazioni",
       "seatsValue": "{used} di {limit} postazioni",
-      "seatsCaption": "{count, plural, =0 {Nessuna postazione libera.} one {# postazione libera.} other {# postazioni libere.}}",
-      "aiCredits": "Crediti AI",
-      "aiCreditsValue": "{used} di {limit} crediti",
-      "aiCreditsCaption": "Si azzerano il {date}. I crediti extra costano {price} ogni {amount}."
+      "seatsCaption": "{count, plural, =0 {Nessuna postazione libera.} one {# postazione libera.} other {# postazioni libere.}}"
     },
     "plans": {
       "title": "Piani",
@@ -1671,7 +1668,8 @@
       "get_department_options": "Controllo il reparto…",
       "proposing": "Preparo una proposta…",
       "working": "Ci sto lavorando…"
-    }
+    },
+    "credits": "La tua organizzazione ha esaurito i crediti AI di questo mese. Chiedi a un admin della tua organizzazione di contattare il team di Alveos."
   },
   "breadcrumb": {
     "label": "Percorso di navigazione"
@@ -2222,7 +2220,9 @@
         "ORGANIZATION_UNBLOCKED": "Organizzazione sbloccata",
         "AI_PROMPT_DRAFT_SAVED": "Bozza di prompt salvata",
         "AI_PROMPT_ACTIVATED": "Versione di prompt messa in uso",
-        "AI_PROMPT_RESET": "Prompt ripristinato"
+        "AI_PROMPT_RESET": "Prompt ripristinato",
+        "CREDIT_PLAN_SET": "Piano crediti di un’organizzazione impostato",
+        "CREDITS_GRANTED": "Crediti AI concessi"
       }
     },
     "prices": {
@@ -2611,6 +2611,60 @@
       "added": "Aggiunta:",
       "removed": "Rimossa:"
     }
+  },
+  "aiCreditsMeter": {
+    "label": "Crediti AI",
+    "value": "{used} di {limit} crediti",
+    "usedNoLimit": "{used} crediti usati",
+    "noLimitCaption": "Nessun limite mensile. Si ricomincia a contare dal {date}.",
+    "granted": "Include {credits} concessi questo mese",
+    "overage": "{credits} in overage",
+    "exhausted": "Esauriti: le funzioni AI sono disattivate fino al mese prossimo",
+    "resets": "Si azzerano il {date}"
+  },
+  "organizationCreditsPanel": {
+    "title": "Crediti AI",
+    "editPlan": "Modifica piano",
+    "grant": "Concedi crediti",
+    "loadError": "Impossibile caricare i crediti. Ricarica la pagina per riprovare.",
+    "noLimit": "Nessun limite mensile",
+    "monthly": "{credits} crediti al mese",
+    "planStop": "{monthly}; l’AI si ferma quando finiscono.",
+    "planOverage": "{monthly}; poi fino a {cap} in più in overage.",
+    "planOverageUncapped": "{monthly}; poi overage senza tetto.",
+    "unpriced": "{count, plural, one {# chiamata non è conteggiata: il suo modello non ha ancora un prezzo.} other {# chiamate non sono conteggiate: il loro modello non ha ancora un prezzo.}}",
+    "grants": "Ricariche",
+    "noGrants": "Nessuna ricarica finora.",
+    "grantCredits": "+{credits} crediti",
+    "deletedAccount": "Account eliminato",
+    "planSaved": "Piano crediti salvato.",
+    "granted": "Crediti concessi."
+  },
+  "creditPlanModal": {
+    "title": "Piano crediti",
+    "description": "1 credito = 0,01 $ di costo AI. Vale subito per questo mese.",
+    "monthly": "Crediti al mese",
+    "monthlyCaption": "Lascialo vuoto per nessun limite.",
+    "overage": "Consenti overage",
+    "overageDescription": "Finiti i crediti e le ricariche del mese, l’AI continua a funzionare invece di fermarsi.",
+    "cap": "Tetto di overage",
+    "capCaption": "Crediti in più, al massimo. Lascialo vuoto per nessun tetto.",
+    "invalid": "Inserisci un numero intero di crediti.",
+    "failed": "Impossibile salvare il piano. Riprova.",
+    "cancel": "Annulla",
+    "save": "Salva piano"
+  },
+  "grantCreditsModal": {
+    "title": "Concedi crediti AI",
+    "description": "Solo per questo mese, oltre al piano: non passano al mese dopo.",
+    "credits": "Crediti",
+    "invalid": "Inserisci un numero intero, al massimo {max}.",
+    "reason": "Motivo",
+    "reasonCaption": "Solo per lo staff: resta nell’audit log.",
+    "reasonRequired": "Indica il motivo.",
+    "failed": "Impossibile concedere i crediti. Riprova.",
+    "cancel": "Annulla",
+    "grant": "Concedi"
   },
   "signUp": {
     "title": "Crea il tuo account Alveos",
@@ -3769,7 +3823,8 @@
     "failure": {
       "unavailable": "L’AI non è disponibile in questo momento. Riprova tra qualche minuto: il tuo messaggio è salvato.",
       "failed": "Qualcosa è andato storto durante la risposta. Invia di nuovo il messaggio.",
-      "refused": "Questo messaggio non può essere inviato. Una conversazione ha al massimo 30 messaggi: crea con quello che c’è, oppure ricomincia."
+      "refused": "Questo messaggio non può essere inviato. Una conversazione ha al massimo 30 messaggi: crea con quello che c’è, oppure ricomincia.",
+      "credits": "La tua organizzazione ha esaurito i crediti AI di questo mese: il tuo messaggio è salvato. Chiedi a un admin di contattare il team di Alveos."
     },
     "rejected": "{count, plural, one {# file non è stato aggiunto: solo documenti (PDF, Word, testo), immagini o registrazioni, entro i limiti di dimensione.} other {# file non sono stati aggiunti: solo documenti (PDF, Word, testo), immagini o registrazioni, entro i limiti di dimensione.}}",
     "sendToStart": "Invia per farli leggere.",

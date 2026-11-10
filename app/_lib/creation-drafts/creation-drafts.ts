@@ -16,7 +16,7 @@ export type DraftStreamHandlers = {
   onProposal: (update: ProposalUpdate) => void
 }
 
-export type DraftStreamResult = { draft: CreationDraft } | { failure: "unavailable" | "failed" | "refused" }
+export type DraftStreamResult = { draft: CreationDraft } | { failure: "credits" | "unavailable" | "failed" | "refused" }
 
 type DraftFileMimeType = Parameters<typeof client.creationDrafts.createCreationDraftFile>[0]["mimeType"]
 
@@ -88,7 +88,7 @@ export const sendCreationDraftMessage = async(
         } else if (parsed?.event === "done") {
           return { draft: parsed.data as CreationDraft }
         } else if (parsed?.event === "error") {
-          return { failure: (parsed.data as { reason: "unavailable" | "failed" }).reason }
+          return { failure: (parsed.data as { reason: "credits" | "unavailable" | "failed" }).reason }
         }
       }
     }

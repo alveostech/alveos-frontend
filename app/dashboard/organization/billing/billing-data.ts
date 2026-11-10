@@ -51,15 +51,6 @@ export const SUBSCRIPTION = {
   renewsOn: "2026-11-01",
 }
 
-export const AI_USAGE = {
-  used: 19_420,
-  /** seats × the plan's credits per seat */
-  included: 25_000,
-  resetsOn: "2026-11-01",
-  /** Price of 1,000 credits beyond the allowance. */
-  extraPricePer1000: 8,
-}
-
 export const PAYMENT_METHOD = {
   brand: "Visa",
   last4: "4242",

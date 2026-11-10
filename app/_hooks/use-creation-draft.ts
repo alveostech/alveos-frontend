@@ -21,7 +21,7 @@ export type DraftFileItem = { key: number, name: string } & (
 /** A message as shown: the saved ones, plus the answer being written. */
 export type DraftMessage = { role: "user" | "assistant", text: string, streaming?: boolean }
 
-export type DraftFailure = "load" | "unavailable" | "failed" | "refused" | "save"
+export type DraftFailure = "load" | "credits" | "unavailable" | "failed" | "refused" | "save"
 
 // an edit is saved once the person stops typing for this long
 const SAVE_DELAY_MS = 600

@@ -67,8 +67,8 @@ export type AssistantExchange = { id: number, question: string, files: Assistant
   | { status: "streaming", partial: string, tool: string | null }
   /** `answer` has its issue keys and citations linked; `raw` is what goes back to the API as history. */
   | { status: "answered", answer: string, raw: string, sources: AssistantSource[] }
-  /** `unavailable`: the language model is off or didn't answer (503); `failed`: anything else. */
-  | { status: "error", reason: "unavailable" | "failed" }
+  /** `credits`: the organization is out of AI credits; `unavailable`: the language model is off or didn't answer; `failed`: anything else. */
+  | { status: "error", reason: "credits" | "unavailable" | "failed" }
 )
 
 /** A conversation in Alvy's history, as the history lists it. */

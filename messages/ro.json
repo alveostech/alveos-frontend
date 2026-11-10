@@ -538,10 +538,7 @@
       "title": "Consumul din această perioadă",
       "seats": "Locuri",
       "seatsValue": "{used} din {limit} locuri",
-      "seatsCaption": "{count, plural, =0 {Nu mai sunt locuri libere.} one {# loc liber.} few {# locuri libere.} other {# de locuri libere.}}",
-      "aiCredits": "Credite AI",
-      "aiCreditsValue": "{used} din {limit} credite",
-      "aiCreditsCaption": "Se resetează pe {date}. Creditele suplimentare costă {price} la {amount}."
+      "seatsCaption": "{count, plural, =0 {Nu mai sunt locuri libere.} one {# loc liber.} few {# locuri libere.} other {# de locuri libere.}}"
     },
     "plans": {
       "title": "Planuri",
@@ -1671,7 +1668,8 @@
       "get_department_options": "Verific departamentul…",
       "proposing": "Pregătesc o propunere…",
       "working": "Lucrez la asta…"
-    }
+    },
+    "credits": "Organizația ta și-a folosit creditele AI pentru luna aceasta. Roagă un admin al organizației tale să contacteze echipa Alveos."
   },
   "breadcrumb": {
     "label": "Cale de navigare"
@@ -2222,7 +2220,9 @@
         "ORGANIZATION_UNBLOCKED": "Organizație deblocată",
         "AI_PROMPT_DRAFT_SAVED": "Ciornă de prompt salvată",
         "AI_PROMPT_ACTIVATED": "Versiune de prompt pusă în uz",
-        "AI_PROMPT_RESET": "Prompt resetat"
+        "AI_PROMPT_RESET": "Prompt resetat",
+        "CREDIT_PLAN_SET": "Planul de credite al unei organizații setat",
+        "CREDITS_GRANTED": "Credite AI acordate"
       }
     },
     "prices": {
@@ -2611,6 +2611,60 @@
       "added": "Adăugată:",
       "removed": "Eliminată:"
     }
+  },
+  "aiCreditsMeter": {
+    "label": "Credite AI",
+    "value": "{used} din {limit} credite",
+    "usedNoLimit": "{used} credite folosite",
+    "noLimitCaption": "Fără limită lunară. Se numără din nou de la {date}.",
+    "granted": "Include {credits} acordate luna aceasta",
+    "overage": "{credits} în overage",
+    "exhausted": "Epuizate: funcțiile AI sunt oprite până luna viitoare",
+    "resets": "Se resetează pe {date}"
+  },
+  "organizationCreditsPanel": {
+    "title": "Credite AI",
+    "editPlan": "Editează planul",
+    "grant": "Acordă credite",
+    "loadError": "Creditele nu au putut fi încărcate. Reîncarcă pagina pentru a încerca din nou.",
+    "noLimit": "Fără limită lunară",
+    "monthly": "{credits} credite pe lună",
+    "planStop": "{monthly}; AI se oprește când se termină.",
+    "planOverage": "{monthly}; apoi încă cel mult {cap} în overage.",
+    "planOverageUncapped": "{monthly}; apoi overage fără plafon.",
+    "unpriced": "{count, plural, one {# apel nu este numărat: modelul său nu are încă un preț.} few {# apeluri nu sunt numărate: modelul lor nu are încă un preț.} other {# de apeluri nu sunt numărate: modelul lor nu are încă un preț.}}",
+    "grants": "Reîncărcări",
+    "noGrants": "Nicio reîncărcare încă.",
+    "grantCredits": "+{credits} credite",
+    "deletedAccount": "Cont șters",
+    "planSaved": "Planul de credite a fost salvat.",
+    "granted": "Credite acordate."
+  },
+  "creditPlanModal": {
+    "title": "Plan de credite",
+    "description": "1 credit = 0,01 $ cost AI. Se aplică imediat pentru luna aceasta.",
+    "monthly": "Credite pe lună",
+    "monthlyCaption": "Lasă-l gol pentru nicio limită.",
+    "overage": "Permite overage",
+    "overageDescription": "După credite și reîncărcările lunii, AI continuă să funcționeze în loc să se oprească.",
+    "cap": "Plafon de overage",
+    "capCaption": "Credite în plus, cel mult. Lasă-l gol pentru niciun plafon.",
+    "invalid": "Introdu un număr întreg de credite.",
+    "failed": "Planul nu a putut fi salvat. Încearcă din nou.",
+    "cancel": "Anulează",
+    "save": "Salvează planul"
+  },
+  "grantCreditsModal": {
+    "title": "Acordă credite AI",
+    "description": "Doar pentru luna aceasta, peste alocare: nu se reportează.",
+    "credits": "Credite",
+    "invalid": "Introdu un număr întreg, cel mult {max}.",
+    "reason": "Motiv",
+    "reasonCaption": "Doar pentru staff: rămâne în jurnalul de audit.",
+    "reasonRequired": "Spune motivul.",
+    "failed": "Creditele nu au putut fi acordate. Încearcă din nou.",
+    "cancel": "Anulează",
+    "grant": "Acordă"
   },
   "signUp": {
     "title": "Creează-ți contul Alveos",
@@ -3769,7 +3823,8 @@
     "failure": {
       "unavailable": "AI-ul nu e disponibil acum. Încearcă din nou peste câteva minute: mesajul tău e salvat.",
       "failed": "Ceva n-a mers la răspuns. Trimite mesajul din nou.",
-      "refused": "Mesajul nu a putut fi trimis. O conversație are cel mult 30 de mesaje: creează cu ce există sau începe din nou."
+      "refused": "Mesajul nu a putut fi trimis. O conversație are cel mult 30 de mesaje: creează cu ce există sau începe din nou.",
+      "credits": "Organizația ta și-a folosit creditele AI pentru luna aceasta: mesajul tău este salvat. Roagă un admin să contacteze echipa Alveos."
     },
     "rejected": "{count, plural, one {# fișier nu a fost adăugat: doar documente (PDF, Word, text), imagini sau înregistrări, în limitele de mărime.} few {# fișiere nu au fost adăugate: doar documente (PDF, Word, text), imagini sau înregistrări, în limitele de mărime.} other {# de fișiere nu au fost adăugate: doar documente (PDF, Word, text), imagini sau înregistrări, în limitele de mărime.}}",
     "sendToStart": "Trimite ca să fie citite.",

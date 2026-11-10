@@ -24,6 +24,8 @@ const ACTIONS = [
   "AI_PROMPT_DRAFT_SAVED",
   "AI_PROMPT_ACTIVATED",
   "AI_PROMPT_RESET",
+  "CREDIT_PLAN_SET",
+  "CREDITS_GRANTED",
 ] as const
 type AuditAction = (typeof ACTIONS)[number]
 const ANY = "any"

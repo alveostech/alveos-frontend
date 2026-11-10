@@ -24,7 +24,10 @@ export type AssistantAnswerSnapshot = { text: string, tool: string | null, actio
 /** The saved conversation a question went in: its id and title, and the question's own id. */
 export type AssistantConversationRef = { id: number, title: string, exchangeId: number }
 
-export type AssistantStreamResult = { answer: AskAssistantAnswer } | { failure: "unavailable" | "failed" }
+/** Why an answer didn't come: the organization is out of AI credits (402), the model is off or didn't answer (503), anything else. */
+export type AssistantFailure = "credits" | "unavailable" | "failed"
+
+export type AssistantStreamResult = { answer: AskAssistantAnswer } | { failure: AssistantFailure }
 
 /** One Server-Sent Event: its name and its JSON data. */
 export const parseEvent = (block: string) => {
@@ -88,7 +91,7 @@ const readAnswer = async(
         } else if (parsed?.event === "done") {
           return { answer: parsed.data as AskAssistantAnswer }
         } else if (parsed?.event === "error") {
-          return { failure: (parsed.data as { reason: "unavailable" | "failed" }).reason }
+          return { failure: (parsed.data as { reason: AssistantFailure }).reason }
         }
       }
     }
@@ -111,7 +114,7 @@ export const askAssistantStream = async(body: AskAssistantBody, handlers: Assist
     return { failure: "failed" }
   }
   if (!response.ok || !response.body) {
-    return { failure: response.status === 503 ? "unavailable" : "failed" }
+    return { failure: response.status === 402 ? "credits" : response.status === 503 ? "unavailable" : "failed" }
   }
   return readAnswer(response.body, handlers)
 }

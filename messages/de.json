@@ -538,10 +538,7 @@
       "title": "Nutzung in diesem Zeitraum",
       "seats": "Plätze",
       "seatsValue": "{used} von {limit} Plätzen",
-      "seatsCaption": "{count, plural, =0 {Keine freien Plätze mehr.} one {# freier Platz.} other {# freie Plätze.}}",
-      "aiCredits": "KI-Credits",
-      "aiCreditsValue": "{used} von {limit} Credits",
-      "aiCreditsCaption": "Wird am {date} zurückgesetzt. Zusätzliche Credits kosten {price} pro {amount}."
+      "seatsCaption": "{count, plural, =0 {Keine freien Plätze mehr.} one {# freier Platz.} other {# freie Plätze.}}"
     },
     "plans": {
       "title": "Pläne",
@@ -1671,7 +1668,8 @@
       "get_department_options": "Prüfe die Abteilung…",
       "proposing": "Bereite einen Vorschlag vor…",
       "working": "Arbeite daran…"
-    }
+    },
+    "credits": "Deine Organisation hat ihre KI-Credits für diesen Monat aufgebraucht. Bitte eine Admin-Person deiner Organisation, sich an das Alveos-Team zu wenden."
   },
   "breadcrumb": {
     "label": "Brotkrümelnavigation"
@@ -2222,7 +2220,9 @@
         "ORGANIZATION_UNBLOCKED": "Organisation entsperrt",
         "AI_PROMPT_DRAFT_SAVED": "Prompt-Entwurf gespeichert",
         "AI_PROMPT_ACTIVATED": "Prompt-Version in Gebrauch genommen",
-        "AI_PROMPT_RESET": "Prompt zurückgesetzt"
+        "AI_PROMPT_RESET": "Prompt zurückgesetzt",
+        "CREDIT_PLAN_SET": "Credit-Plan einer Organisation festgelegt",
+        "CREDITS_GRANTED": "KI-Credits gewährt"
       }
     },
     "prices": {
@@ -2611,6 +2611,60 @@
       "added": "Hinzugefügt:",
       "removed": "Entfernt:"
     }
+  },
+  "aiCreditsMeter": {
+    "label": "KI-Credits",
+    "value": "{used} von {limit} Credits",
+    "usedNoLimit": "{used} Credits verbraucht",
+    "noLimitCaption": "Kein monatliches Limit. Ab dem {date} wird neu gezählt.",
+    "granted": "Inklusive {credits}, die diesen Monat gewährt wurden",
+    "overage": "{credits} im Overage",
+    "exhausted": "Aufgebraucht: KI-Funktionen sind bis nächsten Monat aus",
+    "resets": "Wird am {date} zurückgesetzt"
+  },
+  "organizationCreditsPanel": {
+    "title": "KI-Credits",
+    "editPlan": "Plan bearbeiten",
+    "grant": "Credits gewähren",
+    "loadError": "Die Credits konnten nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+    "noLimit": "Kein monatliches Limit",
+    "monthly": "{credits} Credits pro Monat",
+    "planStop": "{monthly}; die KI stoppt, wenn sie aufgebraucht sind.",
+    "planOverage": "{monthly}; danach bis zu {cap} weitere im Overage.",
+    "planOverageUncapped": "{monthly}; danach Overage ohne Obergrenze.",
+    "unpriced": "{count, plural, one {# Aufruf wird nicht gezählt: Sein Modell hat noch keinen Preis.} other {# Aufrufe werden nicht gezählt: Ihr Modell hat noch keinen Preis.}}",
+    "grants": "Aufladungen",
+    "noGrants": "Noch keine Aufladungen.",
+    "grantCredits": "+{credits} Credits",
+    "deletedAccount": "Gelöschtes Konto",
+    "planSaved": "Credit-Plan gespeichert.",
+    "granted": "Credits gewährt."
+  },
+  "creditPlanModal": {
+    "title": "Credit-Plan",
+    "description": "1 Credit = 0,01 $ KI-Kosten. Gilt sofort für diesen Monat.",
+    "monthly": "Credits pro Monat",
+    "monthlyCaption": "Leer lassen für kein Limit.",
+    "overage": "Overage erlauben",
+    "overageDescription": "Nach den Credits und den Aufladungen des Monats arbeitet die KI weiter, statt zu stoppen.",
+    "cap": "Overage-Obergrenze",
+    "capCaption": "Höchstens so viele Credits zusätzlich. Leer lassen für keine Obergrenze.",
+    "invalid": "Gib eine ganze Zahl an Credits ein.",
+    "failed": "Der Plan konnte nicht gespeichert werden. Versuch es erneut.",
+    "cancel": "Abbrechen",
+    "save": "Plan speichern"
+  },
+  "grantCreditsModal": {
+    "title": "KI-Credits gewähren",
+    "description": "Nur für diesen Monat, zusätzlich zum Kontingent: Sie werden nicht übertragen.",
+    "credits": "Credits",
+    "invalid": "Gib eine ganze Zahl ein, höchstens {max}.",
+    "reason": "Grund",
+    "reasonCaption": "Nur für den Staff: Er wird im Audit-Log gespeichert.",
+    "reasonRequired": "Gib einen Grund an.",
+    "failed": "Die Credits konnten nicht gewährt werden. Versuch es erneut.",
+    "cancel": "Abbrechen",
+    "grant": "Gewähren"
   },
   "signUp": {
     "title": "Erstelle dein Alveos-Konto",
@@ -3769,7 +3823,8 @@
     "failure": {
       "unavailable": "Die KI ist gerade nicht verfügbar. Versuche es in ein paar Minuten erneut: Deine Nachricht ist gespeichert.",
       "failed": "Bei der Antwort ist etwas schiefgelaufen. Sende deine Nachricht noch einmal.",
-      "refused": "Diese Nachricht konnte nicht gesendet werden. Eine Unterhaltung hat höchstens 30 Nachrichten: Erstelle sie mit dem, was da ist, oder fang neu an."
+      "refused": "Diese Nachricht konnte nicht gesendet werden. Eine Unterhaltung hat höchstens 30 Nachrichten: Erstelle sie mit dem, was da ist, oder fang neu an.",
+      "credits": "Deine Organisation hat ihre KI-Credits für diesen Monat aufgebraucht: Deine Nachricht ist gespeichert. Bitte eine Admin-Person, sich an das Alveos-Team zu wenden."
     },
     "rejected": "{count, plural, one {# Datei wurde nicht hinzugefügt: nur Dokumente (PDF, Word, Text), Bilder oder Aufnahmen innerhalb der Größenlimits.} other {# Dateien wurden nicht hinzugefügt: nur Dokumente (PDF, Word, Text), Bilder oder Aufnahmen innerhalb der Größenlimits.}}",
     "sendToStart": "Sende sie, damit sie gelesen werden.",
