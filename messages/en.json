@@ -3374,12 +3374,14 @@
     "noEmail": "No email: add one to invite them.",
     "personDepartments": "Departments",
     "addPerson": "Add a person",
-    "projects": "{count, plural, =0 {Active projects} one {Active projects (#)} other {Active projects (#)}}",
-    "noProjects": "None yet: the projects going on now show here.",
+    "projects": "{count, plural, =0 {Projects} one {Projects (#)} other {Projects (#)}}",
+    "noProjects": "None yet: projects going on or finished show up here.",
     "projectName": "Project name",
     "leadDepartment": "Lead department",
     "noLead": "Without a lead department, it isn’t created.",
-    "projectMembers": "{count, plural, =0 {No members yet} one {# member} other {# members}}"
+    "projectMembers": "{count, plural, =0 {No members yet} one {# member} other {# members}}",
+    "inviteAll": "Select all ({selected} of {total})",
+    "projectCompleted": "Already finished: created as completed, kept as history"
   },
   "newOrganization": {
     "title": "Create an organization",
@@ -3415,6 +3417,7 @@
     },
     "proposalEmpty": "Alvy fills in your organization here as it reads and you answer.",
     "missingName": "Give your organization a name to create it.",
-    "ready": "{name} is ready to be created."
+    "ready": "{name} is ready to be created.",
+    "invitesSummary": "{count, plural, =0 {Nobody will be invited: tick the people above to send them an invite.} one {# person will be invited by email.} other {# people will be invited by email.}}"
   }
 }

@@ -3374,12 +3374,14 @@
     "noEmail": "Fără email: adaugă unul ca să inviți persoana.",
     "personDepartments": "Departamente",
     "addPerson": "Adaugă o persoană",
-    "projects": "{count, plural, =0 {Proiecte active} one {Proiecte active (#)} few {Proiecte active (#)} other {Proiecte active (#)}}",
-    "noProjects": "Niciunul încă: aici apar proiectele în desfășurare.",
+    "projects": "{count, plural, =0 {Proiecte} one {Proiecte (#)} other {Proiecte (#)}}",
+    "noProjects": "Încă niciunul: aici apar proiectele în curs sau încheiate.",
     "projectName": "Numele proiectului",
     "leadDepartment": "Departament coordonator",
     "noLead": "Fără un departament coordonator, nu este creat.",
-    "projectMembers": "{count, plural, =0 {Niciun membru încă} one {# membru} few {# membri} other {# de membri}}"
+    "projectMembers": "{count, plural, =0 {Niciun membru încă} one {# membru} few {# membri} other {# de membri}}",
+    "inviteAll": "Selectează tot ({selected} din {total})",
+    "projectCompleted": "Deja încheiat: creat ca finalizat, rămâne ca istoric"
   },
   "newOrganization": {
     "title": "Creează o organizație",
@@ -3415,6 +3417,7 @@
     },
     "proposalEmpty": "Alvy completează aici organizația ta pe măsură ce citește și tu răspunzi.",
     "missingName": "Dă un nume organizației ca să o creezi.",
-    "ready": "{name} poate fi creată."
+    "ready": "{name} poate fi creată.",
+    "invitesSummary": "{count, plural, =0 {Nimeni nu va fi invitat: bifează persoanele de mai sus ca să le trimiți invitația.} one {# persoană va fi invitată prin email.} other {# persoane vor fi invitate prin email.}}"
   }
 }

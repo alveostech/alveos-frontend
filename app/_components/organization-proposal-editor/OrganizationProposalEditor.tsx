@@ -31,13 +31,16 @@ const removeAt = <T,>(items: T[], index: number) => items.filter((_, i) => i !==
 
 /**
  * The organization being created, as the model proposed it and the person edits it: name and description,
- * departments, people (each invited only when ticked, and only with an email) and active projects.
+ * departments, people (each invited only when ticked, and only with an email) and projects, going on or finished.
  */
 export const OrganizationProposalEditor = ({ proposal, onChange, invite, onInviteChange, showErrors }: OrganizationProposalEditorProps) => {
   const t = useTranslations("organizationProposalEditor")
   const tRoles = useTranslations("common.roles")
   const departmentNames = proposal.departments.map(({ name }) => name).filter(Boolean)
   const roleOptions = (["ADMIN", "MEMBER"] as const).map((role) => ({ value: role, label: tRoles(role) }))
+  // only people with an email can be invited
+  const invitable = [...new Set(proposal.people.flatMap(({ email }) => (email ? [email] : [])))]
+  const invitedCount = invitable.filter((email) => invite.includes(email)).length
 
   const setPerson = (index: number, person: Person) => {
     const previous = proposal.people[index]
@@ -106,6 +109,13 @@ export const OrganizationProposalEditor = ({ proposal, onChange, invite, onInvit
       <section className="flex flex-col gap-2">
         <h3 className={SECTION_TITLE}>{t("people", { count: proposal.people.length })}</h3>
         <p className="text-xs text-zinc-500">{t("peopleHint")}</p>
+        {invitable.length > 0 && (
+          <Checkbox
+            label={t("inviteAll", { selected: invitedCount, total: invitable.length })}
+            checked={invitedCount === invitable.length}
+            onChange={(event) => onInviteChange(event.target.checked ? invitable : [])}
+          />
+        )}
         {proposal.people.length === 0 && <p className="text-sm text-zinc-500">{t("noPeople")}</p>}
         {proposal.people.map((person, index) => (
           <div key={index} className="flex flex-col gap-2 rounded-lg border border-fg/10 dark:border-white/10 p-3">
@@ -171,6 +181,11 @@ export const OrganizationProposalEditor = ({ proposal, onChange, invite, onInvit
               value={project.leadDepartment ?? undefined}
               onChange={(leadDepartment) => setProject(index, { ...project, leadDepartment })}
               caption={!project.leadDepartment ? t("noLead") : t("projectMembers", { count: project.members.length })}
+            />
+            <Checkbox
+              label={t("projectCompleted")}
+              checked={project.completed}
+              onChange={(event) => setProject(index, { ...project, completed: event.target.checked })}
             />
           </div>
         ))}

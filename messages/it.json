@@ -3374,12 +3374,14 @@
     "noEmail": "Nessuna email: aggiungine una per invitare questa persona.",
     "personDepartments": "Reparti",
     "addPerson": "Aggiungi una persona",
-    "projects": "{count, plural, =0 {Progetti attivi} one {Progetti attivi (#)} other {Progetti attivi (#)}}",
-    "noProjects": "Ancora nessuno: qui compaiono i progetti in corso.",
+    "projects": "{count, plural, =0 {Progetti} one {Progetti (#)} other {Progetti (#)}}",
+    "noProjects": "Ancora nessuno: qui compaiono i progetti in corso o conclusi.",
     "projectName": "Nome del progetto",
     "leadDepartment": "Reparto capofila",
     "noLead": "Senza un reparto capofila non viene creato.",
-    "projectMembers": "{count, plural, =0 {Ancora nessun membro} one {# membro} other {# membri}}"
+    "projectMembers": "{count, plural, =0 {Ancora nessun membro} one {# membro} other {# membri}}",
+    "inviteAll": "Seleziona tutti ({selected} di {total})",
+    "projectCompleted": "Già concluso: creato come completato, resta come storico"
   },
   "newOrganization": {
     "title": "Crea un’organizzazione",
@@ -3415,6 +3417,7 @@
     },
     "proposalEmpty": "Alvy compila qui la tua organizzazione mentre legge e tu rispondi.",
     "missingName": "Dai un nome alla tua organizzazione per crearla.",
-    "ready": "{name} è pronta per essere creata."
+    "ready": "{name} è pronta per essere creata.",
+    "invitesSummary": "{count, plural, =0 {Nessuna persona verrà invitata: spunta le persone qui sopra per mandare l’invito.} one {Verrà invitata # persona via email.} other {Verranno invitate # persone via email.}}"
   }
 }
