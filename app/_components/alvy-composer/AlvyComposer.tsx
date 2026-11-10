@@ -213,6 +213,7 @@ export const AlvyComposer = ({
 
       <div
         ref={mentionBoxRef}
+        data-composer-box
         className={`relative border border-line dark:border-[#26262c] bg-surface-sunken dark:bg-[#0a0a0c] focus-within:border-accent-line/40 ${compact ? "rounded-[14px] px-3 pt-3 pb-2.5" : "rounded-[17px] px-3.5 pt-3.5 pb-3"}`}
       >
         {listOpen && (
