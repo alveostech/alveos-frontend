@@ -232,6 +232,32 @@
   box-shadow: var(--shadow-control);
 }
 
+/* Alvy's floating panel (`data-alvy-panel`), light only: the same cream ground and hairline edges as the pages it
+   opens over. It keeps its own floating shadow. Inside it, the context chip and the composer are white on the cream;
+   the composer still shows its golden outline while focused. */
+.dashboard-theme[data-theme="light"] [data-alvy-panel] {
+  background: var(--ground-cream);
+  border-color: var(--hairline);
+}
+
+.dashboard-theme[data-theme="light"] [data-alvy-panel] > header {
+  border-bottom-color: var(--hairline);
+}
+
+.dashboard-theme[data-theme="light"] [data-alvy-panel] [data-alvy-context] {
+  border-color: var(--hairline);
+  background-color: #ffffff;
+}
+
+.dashboard-theme[data-theme="light"] [data-alvy-panel] [data-composer-box] {
+  background-color: #ffffff;
+  box-shadow: var(--shadow-control);
+}
+
+.dashboard-theme[data-theme="light"] [data-alvy-panel] [data-composer-box]:not(:focus-within) {
+  border-color: transparent;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

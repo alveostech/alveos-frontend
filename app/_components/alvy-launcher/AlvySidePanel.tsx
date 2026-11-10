@@ -167,6 +167,8 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       ref={panelRef}
       aria-label={t("panelLabel")}
       inert={!open}
+      // `data-alvy-panel`: in light it takes the pages' cream ground and hairline edges (globals.css).
+      data-alvy-panel
       // Grows out of the corner the pill sat in: scale + fade from the bottom right, a strong ease-out. 560px tall
       // on every page; shorter only when the window can't fit it.
       className={`fixed right-2 bottom-2 isolate z-40 h-[min(560px,calc(100dvh-1rem))] w-[calc(100vw-1rem)] origin-bottom-right flex-col overflow-hidden rounded-[22px] border border-fg/12 dark:border-white/12 bg-linear-to-b from-surface to-surface-sunken text-fg shadow-[0_24px_60px_-12px_rgba(0,0,0,.25)] dark:from-[#121212] dark:to-[#161616] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,.9)] transition-[opacity,scale,display] transition-discrete duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,display] sm:right-6 sm:bottom-6 sm:h-[min(560px,calc(100dvh-3rem))] sm:w-[392px] ${
@@ -220,7 +222,7 @@ export const AlvySidePanel = ({ open, onClose, focus, page }: AlvySidePanelProps
       <div className="shrink-0 p-3">
         {/* What Alvy takes the question to be about, right above it. */}
         {context && (
-          <span className="mb-2 ml-1 inline-flex max-w-full truncate rounded-full border border-line dark:border-[#2a2a30] bg-surface-sunken dark:bg-[#0e0e11] px-2.5 py-0.5 text-xs text-fg-soft dark:text-[#b4b4bc]">
+          <span data-alvy-context className="mb-2 ml-1 inline-flex max-w-full truncate rounded-full border border-line dark:border-[#2a2a30] bg-surface-sunken dark:bg-[#0e0e11] px-2.5 py-0.5 text-xs text-fg-soft dark:text-[#b4b4bc]">
             {context}
           </span>
         )}
