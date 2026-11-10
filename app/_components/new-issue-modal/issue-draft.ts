@@ -24,7 +24,7 @@ export type IssueDraft = {
   labels: string[]
   /** MOCK: UI only until the API has followers; never sent. */
   followers: FollowersValue
-  /** MOCK: UI only until `createIssue` takes a checklist; never sent. The ids are local to the draft. */
+  /** The items its checklist starts with; the ids are local to the draft, and `doneAt` stays null. */
   checklist: IssueChecklistEntry[]
   /** By field id. */
   fields: Record<number, DraftFieldValue>
@@ -93,7 +93,8 @@ export const missingValuesOf = (draft: IssueDraft, type: IssueTypeConfig, typeFi
 
 /**
  * What the model read in a file, put in the form's fields still empty: what the person already wrote stays.
- * The priority counts as empty while it's the default; an assignee or a field value the form can't offer is skipped.
+ * The priority counts as empty while it's the default, the checklist while it has no items; an assignee, an item's
+ * owner or a field value the form can't offer is skipped.
  */
 export const applyIssueProposal = (draft: IssueDraft, proposal: IssueProposal, type: IssueTypeConfig, typeFields: TypeField[], people: PersonRef[]): IssueDraft => {
   const assignee = people.find((person) => person.id === proposal.assigneeId)
@@ -122,6 +123,17 @@ export const applyIssueProposal = (draft: IssueDraft, proposal: IssueProposal, t
     labels: draft.labels.length > 0 ? draft.labels : proposal.labels,
     requester: !type.requester || draft.requester.trim() ? draft.requester : proposal.requesterName ?? draft.requester,
     assignees: draft.assignees.length > 0 || !assignee ? draft.assignees : [assignee],
+    checklist: draft.checklist.length > 0
+      ? draft.checklist
+      : (proposal.checklist ?? []).map((item, index) => ({
+        id: index + 1,
+        text: item.text,
+        // an owner the form can't offer stays out
+        assignee: people.find((person) => person.id === item.assigneeId) ?? null,
+        due: item.due,
+        doneAt: null,
+        reminder: false,
+      })),
     fields,
   }
 }
@@ -141,6 +153,7 @@ export const toCreateIssueBody = (draft: IssueDraft, type: IssueTypeConfig, type
   projectId: draft.projectId ? Number(draft.projectId) : null,
   due: draft.due || null,
   labels: draft.labels,
+  checklist: draft.checklist.map(({ text, assignee, due, reminder }) => ({ text, assigneeId: assignee?.id ?? null, due, reminder })),
   requesterName: type.requester ? draft.requester.trim() || null : null,
   fields: typeFields.flatMap(({ field }): NonNullable<CreateIssueBody["fields"]> => {
     const value = draft.fields[field.id]

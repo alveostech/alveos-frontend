@@ -3065,7 +3065,7 @@
     },
     "form": {
       "fillFromSource": "Compila da una chiamata, un'email o un file",
-      "fillFromSourceHint": "L'AI prepara una bozza dei campi da controllare. Il file diventa la prima fonte del ticket.",
+      "fillFromSourceHint": "L'AI prepara una bozza dei campi e della checklist da controllare. Il file non resta nel ticket.",
       "title": "Titolo",
       "description": "Descrizione",
       "requesterPlaceholder": "Per chi è, ad esempio il nome di un cliente",
@@ -3084,13 +3084,13 @@
       "sourcePhases": {
         "uploading": "Caricamento…",
         "analyzing": "L'AI sta leggendo il file…",
-        "filled": "Campi compilati dal file: controllali. Diventa la prima fonte del ticket."
+        "filled": "Campi e checklist compilati dal file: controllali. Il file non resta nel ticket."
       },
       "sourceFailures": {
         "upload": "Non è stato possibile caricare il file: rimuovilo e riprova.",
-        "unreadable": "L'AI non riesce a leggere questo file: compila tu i campi. Diventa comunque la prima fonte del ticket.",
+        "unreadable": "L'AI non riesce a leggere questo file: compila tu i campi.",
         "unavailable": "L'AI non risponde in questo momento.",
-        "failed": "L'AI non è riuscita a compilare i campi. Il file diventa comunque la prima fonte del ticket."
+        "failed": "L'AI non è riuscita a compilare i campi: compilali tu."
       },
       "retrySource": "Riprova"
     }

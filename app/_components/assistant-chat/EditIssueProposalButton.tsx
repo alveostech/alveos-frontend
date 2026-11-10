@@ -31,6 +31,7 @@ const toEdits = (body: CreateIssueBody): AssistantIssueEdits => ({
   requesterName: body.requesterName ?? null,
   projectId: body.projectId ?? null,
   fields: body.fields,
+  checklist: body.checklist,
 })
 
 type EditorProps = EditIssueProposalButtonProps & { issue: AssistantIssueEdits }

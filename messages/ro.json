@@ -3065,7 +3065,7 @@
     },
     "form": {
       "fillFromSource": "Completează dintr-un apel, un email sau un fișier",
-      "fillFromSourceHint": "AI-ul pregătește câmpurile, tu le verifici. Fișierul devine prima sursă a tichetului.",
+      "fillFromSourceHint": "AI-ul pregătește câmpurile și checklistul, tu le verifici. Fișierul nu rămâne pe tichet.",
       "title": "Titlu",
       "description": "Descriere",
       "requesterPlaceholder": "Pentru cine e, de exemplu numele unui client",
@@ -3084,13 +3084,13 @@
       "sourcePhases": {
         "uploading": "Se încarcă…",
         "analyzing": "AI-ul citește fișierul…",
-        "filled": "Câmpuri completate din fișier: verifică-le. Devine prima sursă a tichetului."
+        "filled": "Câmpuri și checklist completate din fișier: verifică-le. Fișierul nu rămâne pe tichet."
       },
       "sourceFailures": {
         "upload": "Fișierul nu a putut fi încărcat: elimină-l și încearcă din nou.",
-        "unreadable": "AI-ul nu poate citi acest fișier: completează tu câmpurile. Devine totuși prima sursă a tichetului.",
+        "unreadable": "AI-ul nu poate citi acest fișier: completează tu câmpurile.",
         "unavailable": "AI-ul nu răspunde momentan.",
-        "failed": "AI-ul nu a putut completa câmpurile. Fișierul devine totuși prima sursă a tichetului."
+        "failed": "AI-ul nu a putut completa câmpurile: completează-le tu."
       },
       "retrySource": "Încearcă din nou"
     }

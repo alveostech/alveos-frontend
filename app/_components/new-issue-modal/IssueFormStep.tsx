@@ -188,7 +188,6 @@ export const IssueFormStep = ({
           />
         </div>
 
-        {/* MOCK: UI only until `createIssue` takes a checklist; the items aren't sent. */}
         <NewIssueChecklist
           id="new-issue-checklist"
           items={draft.checklist}

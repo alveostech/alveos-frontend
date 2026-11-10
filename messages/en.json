@@ -3065,7 +3065,7 @@
     },
     "form": {
       "fillFromSource": "Fill from a call, email or file",
-      "fillFromSourceHint": "The AI drafts the fields for you to check. The file becomes the ticket's first source.",
+      "fillFromSourceHint": "The AI drafts the fields and the checklist for you to check. The file isn't kept on the ticket.",
       "title": "Title",
       "description": "Description",
       "requesterPlaceholder": "Who it's for, e.g. a customer's name",
@@ -3084,13 +3084,13 @@
       "sourcePhases": {
         "uploading": "Uploading…",
         "analyzing": "The AI is reading the file…",
-        "filled": "Fields filled in from the file: check them. It becomes the ticket's first source."
+        "filled": "Fields and checklist filled in from the file: check them. The file isn't kept on the ticket."
       },
       "sourceFailures": {
         "upload": "Couldn't upload the file: remove it and try again.",
-        "unreadable": "The AI couldn't read this file: fill in the fields yourself. It still becomes the ticket's first source.",
+        "unreadable": "The AI couldn't read this file: fill in the fields yourself.",
         "unavailable": "The AI isn't answering right now.",
-        "failed": "The AI couldn't fill in the fields. The file still becomes the ticket's first source."
+        "failed": "The AI couldn't fill in the fields: fill them in yourself."
       },
       "retrySource": "Try again"
     }
