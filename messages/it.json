@@ -2214,7 +2214,11 @@
         "STAFF_INVITED": "Invito nello staff",
         "STAFF_INVITE_RESENT": "Invito staff reinviato",
         "STAFF_REVOKED": "Rimozione dallo staff",
-        "AI_MODEL_PRICE_SET": "Prezzo di un modello impostato"
+        "AI_MODEL_PRICE_SET": "Prezzo di un modello impostato",
+        "USER_BLOCKED": "Account bloccato",
+        "USER_UNBLOCKED": "Account sbloccato",
+        "ORGANIZATION_BLOCKED": "Organizzazione bloccata",
+        "ORGANIZATION_UNBLOCKED": "Organizzazione sbloccata"
       }
     },
     "prices": {
@@ -2249,7 +2253,8 @@
         "active": "Attivi negli ultimi 7 giorni",
         "active30": "{count} negli ultimi 30 giorni",
         "aiCost": "Costo AI del mese",
-        "lastMonth": "{cost} il mese scorso"
+        "lastMonth": "{cost} il mese scorso",
+        "blockedOrganizations": "{count} bloccate"
       }
     },
     "organizations": {
@@ -2271,6 +2276,13 @@
         "lastActivity": "Ultima attività",
         "aiCost": "Costo AI",
         "thisMonthCaption": "questo mese"
+      },
+      "blocked": "Bloccata",
+      "statePrefix": "Mostra:",
+      "states": {
+        "all": "Tutte",
+        "active": "Attive",
+        "blocked": "Bloccate"
       }
     },
     "organization": {
@@ -2288,6 +2300,22 @@
         "departments": "Reparti",
         "aiCost": "Costo AI del mese",
         "calls": "{count, plural, one {# chiamata} other {# chiamate}}"
+      },
+      "block": "Blocca organizzazione",
+      "unblock": "Sblocca organizzazione",
+      "blockedNotice": "Bloccata dal {date}: {reason}. I membri possono ancora accedere e leggere, ma non modificare nulla, e l’AI è disattivata.",
+      "blockedToast": "Organizzazione bloccata.",
+      "unblockedToast": "Organizzazione sbloccata.",
+      "actionError": "Non ha funzionato. Riprova.",
+      "blockModal": {
+        "title": "Bloccare {name}?",
+        "body": "I membri possono ancora accedere e leggere tutto, ma non si può modificare nulla, l’AI viene disattivata e le attività in background restano in attesa. Vedono che è sospesa, non il motivo.",
+        "confirm": "Blocca organizzazione"
+      },
+      "unblockModal": {
+        "title": "Sbloccare {name}?",
+        "body": "I membri possono di nuovo modificare e usare l’AI, e le attività in background rimaste in attesa ripartono.",
+        "confirm": "Sblocca"
       }
     }
   },
@@ -2355,7 +2383,36 @@
       "lastActive": "Ultima attività",
       "aiCost": "Costo AI",
       "thisMonthCaption": "questo mese"
+    },
+    "blocked": "{name} è bloccato.",
+    "unblocked": "{name} è sbloccato.",
+    "actionError": "Non ha funzionato. Riprova.",
+    "actions": {
+      "label": "Azioni per {name}",
+      "block": "Blocca account",
+      "unblock": "Sblocca account"
+    },
+    "blockModal": {
+      "title": "Bloccare {name}?",
+      "body": "Viene disconnesso ovunque e non può accedere finché non viene sbloccato. Le sue organizzazioni e i suoi dati restano.",
+      "confirm": "Blocca account"
+    },
+    "unblockModal": {
+      "title": "Sbloccare {name}?",
+      "body": "Può accedere di nuovo, con le stesse organizzazioni di prima.",
+      "confirm": "Sblocca"
     }
+  },
+  "blockReasonModal": {
+    "reason": "Motivo",
+    "reasonCaption": "Solo per lo staff: resta nell’audit log.",
+    "reasonRequired": "Indica il motivo.",
+    "failed": "Non ha funzionato. Riprova.",
+    "cancel": "Annulla"
+  },
+  "suspendedOrganization": {
+    "title": "{organization} è sospesa.",
+    "body": "Puoi ancora leggere tutto, ma non si può modificare nulla e le funzioni AI sono disattivate. Contatta il team di Alveos per ripristinarla."
   },
   "aiUsageBreakdown": {
     "cost": "Costo",

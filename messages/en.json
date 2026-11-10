@@ -2214,7 +2214,11 @@
         "STAFF_INVITED": "Invited to the staff",
         "STAFF_INVITE_RESENT": "Resent a staff invite",
         "STAFF_REVOKED": "Removed from the staff",
-        "AI_MODEL_PRICE_SET": "Set a model's price"
+        "AI_MODEL_PRICE_SET": "Set a model's price",
+        "USER_BLOCKED": "Blocked an account",
+        "USER_UNBLOCKED": "Unblocked an account",
+        "ORGANIZATION_BLOCKED": "Blocked an organization",
+        "ORGANIZATION_UNBLOCKED": "Unblocked an organization"
       }
     },
     "prices": {
@@ -2249,7 +2253,8 @@
         "active": "Active in the last 7 days",
         "active30": "{count} in the last 30 days",
         "aiCost": "AI cost this month",
-        "lastMonth": "{cost} last month"
+        "lastMonth": "{cost} last month",
+        "blockedOrganizations": "{count} blocked"
       }
     },
     "organizations": {
@@ -2271,6 +2276,13 @@
         "lastActivity": "Last activity",
         "aiCost": "AI cost",
         "thisMonthCaption": "this month"
+      },
+      "blocked": "Blocked",
+      "statePrefix": "Show:",
+      "states": {
+        "all": "All",
+        "active": "Active",
+        "blocked": "Blocked"
       }
     },
     "organization": {
@@ -2288,6 +2300,22 @@
         "departments": "Departments",
         "aiCost": "AI cost this month",
         "calls": "{count, plural, one {# call} other {# calls}}"
+      },
+      "block": "Block organization",
+      "unblock": "Unblock organization",
+      "blockedNotice": "Blocked since {date}: {reason}. Members can still sign in and read, but can’t change anything, and AI is off.",
+      "blockedToast": "Organization blocked.",
+      "unblockedToast": "Organization unblocked.",
+      "actionError": "That didn’t work. Try again.",
+      "blockModal": {
+        "title": "Block {name}?",
+        "body": "Its members can still sign in and read everything, but nothing can be changed, AI is turned off and background work waits. They see that it’s suspended, not why.",
+        "confirm": "Block organization"
+      },
+      "unblockModal": {
+        "title": "Unblock {name}?",
+        "body": "Its members can change things and use AI again, and the background work that waited resumes.",
+        "confirm": "Unblock"
       }
     }
   },
@@ -2355,7 +2383,36 @@
       "lastActive": "Last active",
       "aiCost": "AI cost",
       "thisMonthCaption": "this month"
+    },
+    "blocked": "{name} is blocked.",
+    "unblocked": "{name} is unblocked.",
+    "actionError": "That didn’t work. Try again.",
+    "actions": {
+      "label": "Actions for {name}",
+      "block": "Block account",
+      "unblock": "Unblock account"
+    },
+    "blockModal": {
+      "title": "Block {name}?",
+      "body": "They’re signed out everywhere and can’t sign in until unblocked. Their organizations and data stay.",
+      "confirm": "Block account"
+    },
+    "unblockModal": {
+      "title": "Unblock {name}?",
+      "body": "They can sign in again, with the same organizations as before.",
+      "confirm": "Unblock"
     }
+  },
+  "blockReasonModal": {
+    "reason": "Reason",
+    "reasonCaption": "For the staff only: it’s kept in the audit log.",
+    "reasonRequired": "Say why.",
+    "failed": "That didn’t work. Try again.",
+    "cancel": "Cancel"
+  },
+  "suspendedOrganization": {
+    "title": "{organization} is suspended.",
+    "body": "You can still read everything, but nothing can be changed and AI features are off. Contact the Alveos team to restore it."
   },
   "aiUsageBreakdown": {
     "cost": "Cost",

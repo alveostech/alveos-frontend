@@ -2214,7 +2214,11 @@
         "STAFF_INVITED": "Ins Staff eingeladen",
         "STAFF_INVITE_RESENT": "Staff-Einladung erneut gesendet",
         "STAFF_REVOKED": "Aus dem Staff entfernt",
-        "AI_MODEL_PRICE_SET": "Preis eines Modells festgelegt"
+        "AI_MODEL_PRICE_SET": "Preis eines Modells festgelegt",
+        "USER_BLOCKED": "Konto gesperrt",
+        "USER_UNBLOCKED": "Konto entsperrt",
+        "ORGANIZATION_BLOCKED": "Organisation gesperrt",
+        "ORGANIZATION_UNBLOCKED": "Organisation entsperrt"
       }
     },
     "prices": {
@@ -2249,7 +2253,8 @@
         "active": "Aktiv in den letzten 7 Tagen",
         "active30": "{count} in den letzten 30 Tagen",
         "aiCost": "KI-Kosten diesen Monat",
-        "lastMonth": "{cost} letzten Monat"
+        "lastMonth": "{cost} letzten Monat",
+        "blockedOrganizations": "{count} gesperrt"
       }
     },
     "organizations": {
@@ -2271,6 +2276,13 @@
         "lastActivity": "Letzte Aktivität",
         "aiCost": "KI-Kosten",
         "thisMonthCaption": "diesen Monat"
+      },
+      "blocked": "Gesperrt",
+      "statePrefix": "Zeigen:",
+      "states": {
+        "all": "Alle",
+        "active": "Aktiv",
+        "blocked": "Gesperrt"
       }
     },
     "organization": {
@@ -2288,6 +2300,22 @@
         "departments": "Abteilungen",
         "aiCost": "KI-Kosten diesen Monat",
         "calls": "{count, plural, one {# Aufruf} other {# Aufrufe}}"
+      },
+      "block": "Organisation sperren",
+      "unblock": "Organisation entsperren",
+      "blockedNotice": "Gesperrt seit {date}: {reason}. Mitglieder können sich weiterhin anmelden und lesen, aber nichts ändern, und KI ist aus.",
+      "blockedToast": "Organisation gesperrt.",
+      "unblockedToast": "Organisation entsperrt.",
+      "actionError": "Das hat nicht geklappt. Versuch es erneut.",
+      "blockModal": {
+        "title": "{name} sperren?",
+        "body": "Die Mitglieder können sich weiterhin anmelden und alles lesen, aber nichts ändern; KI wird ausgeschaltet und Hintergrundaufgaben warten. Sie sehen, dass sie gesperrt ist, nicht warum.",
+        "confirm": "Organisation sperren"
+      },
+      "unblockModal": {
+        "title": "{name} entsperren?",
+        "body": "Die Mitglieder können wieder Änderungen vornehmen und KI nutzen, und die wartenden Hintergrundaufgaben laufen weiter.",
+        "confirm": "Entsperren"
       }
     }
   },
@@ -2355,7 +2383,36 @@
       "lastActive": "Zuletzt aktiv",
       "aiCost": "KI-Kosten",
       "thisMonthCaption": "diesen Monat"
+    },
+    "blocked": "{name} ist gesperrt.",
+    "unblocked": "{name} ist entsperrt.",
+    "actionError": "Das hat nicht geklappt. Versuch es erneut.",
+    "actions": {
+      "label": "Aktionen für {name}",
+      "block": "Konto sperren",
+      "unblock": "Konto entsperren"
+    },
+    "blockModal": {
+      "title": "{name} sperren?",
+      "body": "Die Person wird überall abgemeldet und kann sich erst nach dem Entsperren wieder anmelden. Ihre Organisationen und Daten bleiben.",
+      "confirm": "Konto sperren"
+    },
+    "unblockModal": {
+      "title": "{name} entsperren?",
+      "body": "Die Person kann sich wieder anmelden, mit denselben Organisationen wie vorher.",
+      "confirm": "Entsperren"
     }
+  },
+  "blockReasonModal": {
+    "reason": "Grund",
+    "reasonCaption": "Nur für den Staff: Er wird im Audit-Log gespeichert.",
+    "reasonRequired": "Gib einen Grund an.",
+    "failed": "Das hat nicht geklappt. Versuch es erneut.",
+    "cancel": "Abbrechen"
+  },
+  "suspendedOrganization": {
+    "title": "{organization} ist gesperrt.",
+    "body": "Du kannst weiterhin alles lesen, aber nichts ändern, und KI-Funktionen sind aus. Wende dich an das Alveos-Team, um sie wiederherzustellen."
   },
   "aiUsageBreakdown": {
     "cost": "Kosten",

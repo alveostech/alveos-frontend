@@ -2,17 +2,22 @@
 
 import { use, useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Ban, Lock, ShieldCheck } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
-import { NUMERIC_DATE } from "@/i18n/config"
+import { NUMERIC_DATE, NUMERIC_DATE_TIME } from "@/i18n/config"
 import { type PlatformOrganizationUsage, usdCost } from "@/app/_lib/staff/platform"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { AiUsageBreakdown } from "@/app/_components/ai-usage-breakdown/AiUsageBreakdown"
+import { BlockReasonModal } from "@/app/_components/block-reason-modal/BlockReasonModal"
+import { Button } from "@/app/_components/button/Button"
+import { Callout } from "@/app/_components/callout/Callout"
+import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { PlatformUsersTable } from "@/app/_components/platform-users-table/PlatformUsersTable"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { StatStrip } from "@/app/_components/stat-strip/StatStrip"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
 
 type OrganizationSummary = Awaited<ReturnType<typeof client.organizations.getOrganizationSummary>>["data"]
 
@@ -26,6 +31,39 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
   const [usage, setUsage] = useState<PlatformOrganizationUsage | null>(null)
   const [summary, setSummary] = useState<OrganizationSummary | null>(null)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  const [reloadKey, setReloadKey] = useState(0)
+  const [blockOpen, setBlockOpen] = useState(false)
+  const [unblockOpen, setUnblockOpen] = useState(false)
+  const [unblocking, setUnblocking] = useState(false)
+  const [unblockFailed, setUnblockFailed] = useState(false)
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+
+  const block = async(reason: string) => {
+    const { status } = await client.staff.staffBlockOrganization({ organizationId, reason })
+    if (status !== 200) {
+      return false
+    }
+    setReloadKey((key) => key + 1)
+    showToast(t("blockedToast"))
+    return true
+  }
+
+  const confirmUnblock = () => {
+    setUnblocking(true)
+    setUnblockFailed(false)
+    void client.staff.staffUnblockOrganization({ organizationId })
+      .then(({ status }) => {
+        if (status !== 200) {
+          setUnblockFailed(true)
+          return
+        }
+        setUnblockOpen(false)
+        setReloadKey((key) => key + 1)
+        showToast(t("unblockedToast"))
+      })
+      .catch(() => setUnblockFailed(true))
+      .finally(() => setUnblocking(false))
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -63,7 +101,7 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
     return () => {
       cancelled = true
     }
-  }, [organizationId])
+  }, [organizationId, reloadKey])
 
   const back = (
     <Link href="/dashboard/staff/organizations" className="inline-flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg">
@@ -86,18 +124,31 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
   }
 
   const cost = (value: number) => format.number(value, usdCost(value))
+  const { blockedAt, blockedReason } = usage.organization
 
   return (
-    <div className="flex flex-col gap-5">
+    <>
+      <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         {back}
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h2 className="text-xl font-semibold tracking-tight text-fg">{usage.organization.name}</h2>
           <span className="text-sm text-fg-muted">
             {t("since", { date: format.dateTime(new Date(usage.organization.creationTimestamp), NUMERIC_DATE) })}
           </span>
+          <div className="ml-auto">
+            {blockedAt
+              ? <Button size="sm" variant="secondary" icon={ShieldCheck} onClick={() => { setUnblockFailed(false); setUnblockOpen(true) }}>{t("unblock")}</Button>
+              : <Button size="sm" variant="secondary" icon={Ban} onClick={() => setBlockOpen(true)}>{t("block")}</Button>}
+          </div>
         </div>
       </div>
+
+      {blockedAt && (
+        <Callout tone="warning" icon={Lock}>
+          {t("blockedNotice", { date: format.dateTime(new Date(blockedAt), NUMERIC_DATE_TIME), reason: blockedReason ?? "" })}
+        </Callout>
+      )}
 
       <StatStrip
         surface="dashboard"
@@ -137,6 +188,28 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
         <PlatformUsersTable organizationId={organizationId} />
       </section>
     </div>
+      <BlockReasonModal
+        open={blockOpen}
+        onClose={() => setBlockOpen(false)}
+        title={t("blockModal.title", { name: usage.organization.name })}
+        description={t("blockModal.body")}
+        confirmLabel={t("blockModal.confirm")}
+        onConfirm={block}
+      />
+      <ConfirmModal
+        open={unblockOpen}
+        onClose={() => setUnblockOpen(false)}
+        onConfirm={confirmUnblock}
+        title={t("unblockModal.title", { name: usage.organization.name })}
+        confirmLabel={t("unblockModal.confirm")}
+        confirmIcon={ShieldCheck}
+        loading={unblocking}
+        error={unblockFailed ? t("actionError") : undefined}
+      >
+        <p>{t("unblockModal.body")}</p>
+      </ConfirmModal>
+      <Toast toast={toast} onDismiss={dismissToast} />
+    </>
   )
 }
 

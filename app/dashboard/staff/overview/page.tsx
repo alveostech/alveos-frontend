@@ -68,7 +68,11 @@ const StaffOverviewPage = () => {
       <StatStrip
         surface="dashboard"
         items={[
-          { label: t("stats.organizations"), value: format.number(overview.organizations) },
+          {
+            label: t("stats.organizations"),
+            value: format.number(overview.organizations),
+            footnote: overview.blockedOrganizations > 0 ? t("stats.blockedOrganizations", { count: overview.blockedOrganizations }) : undefined,
+          },
           {
             label: t("stats.users"),
             value: format.number(users.total),

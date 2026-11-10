@@ -1,5 +1,6 @@
 import { ReactNode } from "react"
 import { Breadcrumb, BreadcrumbItem } from "@/app/_components/breadcrumb/Breadcrumb"
+import { SuspendedOrganizationBanner } from "@/app/_components/suspended-organization-banner/SuspendedOrganizationBanner"
 
 type DashboardPageProps = {
   title: ReactNode
@@ -93,6 +94,7 @@ export const DashboardPage = ({
           fillViewport ? "min-h-0 pb-2" : "pb-8"
         }`}
       >
+        <SuspendedOrganizationBanner />
         {children}
       </main>
     </div>

@@ -2214,7 +2214,11 @@
         "STAFF_INVITED": "Invitație în staff",
         "STAFF_INVITE_RESENT": "Invitație staff retrimisă",
         "STAFF_REVOKED": "Scoatere din staff",
-        "AI_MODEL_PRICE_SET": "Prețul unui model setat"
+        "AI_MODEL_PRICE_SET": "Prețul unui model setat",
+        "USER_BLOCKED": "Cont blocat",
+        "USER_UNBLOCKED": "Cont deblocat",
+        "ORGANIZATION_BLOCKED": "Organizație blocată",
+        "ORGANIZATION_UNBLOCKED": "Organizație deblocată"
       }
     },
     "prices": {
@@ -2249,7 +2253,8 @@
         "active": "Activi în ultimele 7 zile",
         "active30": "{count} în ultimele 30 de zile",
         "aiCost": "Cost AI luna aceasta",
-        "lastMonth": "{cost} luna trecută"
+        "lastMonth": "{cost} luna trecută",
+        "blockedOrganizations": "{count} blocate"
       }
     },
     "organizations": {
@@ -2271,6 +2276,13 @@
         "lastActivity": "Ultima activitate",
         "aiCost": "Cost AI",
         "thisMonthCaption": "luna aceasta"
+      },
+      "blocked": "Blocată",
+      "statePrefix": "Arată:",
+      "states": {
+        "all": "Toate",
+        "active": "Active",
+        "blocked": "Blocate"
       }
     },
     "organization": {
@@ -2288,6 +2300,22 @@
         "departments": "Departamente",
         "aiCost": "Cost AI luna aceasta",
         "calls": "{count, plural, one {# apel} few {# apeluri} other {# de apeluri}}"
+      },
+      "block": "Blochează organizația",
+      "unblock": "Deblochează organizația",
+      "blockedNotice": "Blocată din {date}: {reason}. Membrii se pot autentifica și pot citi în continuare, dar nu pot modifica nimic, iar AI este oprit.",
+      "blockedToast": "Organizație blocată.",
+      "unblockedToast": "Organizație deblocată.",
+      "actionError": "Nu a funcționat. Încearcă din nou.",
+      "blockModal": {
+        "title": "Blochezi {name}?",
+        "body": "Membrii se pot autentifica și pot citi tot, dar nu se poate modifica nimic, AI este oprit, iar activitățile în fundal așteaptă. Văd că este suspendată, nu și motivul.",
+        "confirm": "Blochează organizația"
+      },
+      "unblockModal": {
+        "title": "Deblochezi {name}?",
+        "body": "Membrii pot modifica din nou și pot folosi AI, iar activitățile în fundal care au așteptat se reiau.",
+        "confirm": "Deblochează"
       }
     }
   },
@@ -2355,7 +2383,36 @@
       "lastActive": "Ultima activitate",
       "aiCost": "Cost AI",
       "thisMonthCaption": "luna aceasta"
+    },
+    "blocked": "{name} este blocat.",
+    "unblocked": "{name} este deblocat.",
+    "actionError": "Nu a funcționat. Încearcă din nou.",
+    "actions": {
+      "label": "Acțiuni pentru {name}",
+      "block": "Blochează contul",
+      "unblock": "Deblochează contul"
+    },
+    "blockModal": {
+      "title": "Blochezi {name}?",
+      "body": "Este deconectat peste tot și nu se poate autentifica până nu este deblocat. Organizațiile și datele sale rămân.",
+      "confirm": "Blochează contul"
+    },
+    "unblockModal": {
+      "title": "Deblochezi {name}?",
+      "body": "Se poate autentifica din nou, cu aceleași organizații ca înainte.",
+      "confirm": "Deblochează"
     }
+  },
+  "blockReasonModal": {
+    "reason": "Motiv",
+    "reasonCaption": "Doar pentru staff: rămâne în jurnalul de audit.",
+    "reasonRequired": "Spune motivul.",
+    "failed": "Nu a funcționat. Încearcă din nou.",
+    "cancel": "Anulează"
+  },
+  "suspendedOrganization": {
+    "title": "{organization} este suspendată.",
+    "body": "Poți citi în continuare tot, dar nu se poate modifica nimic, iar funcțiile AI sunt oprite. Contactează echipa Alveos pentru a o restabili."
   },
   "aiUsageBreakdown": {
     "cost": "Cost",

@@ -1,14 +1,20 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { Ban, MoreHorizontal, ShieldCheck } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { type PlatformUser, usdCost } from "@/app/_lib/staff/platform"
 import { useDebouncedValue } from "@/app/_hooks/use-debounced-value"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
+import { useSession } from "@/app/_providers/session-provider"
+import { BlockReasonModal } from "@/app/_components/block-reason-modal/BlockReasonModal"
 import { Chip } from "@/app/_components/chip/Chip"
+import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
+import { Menu } from "@/app/_components/menu/Menu"
+import { Toast, useToast } from "@/app/_components/toast/Toast"
 import { Select } from "@/app/_components/input/Select"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
@@ -24,17 +30,13 @@ const ANY = "any"
 type PlatformUsersTableProps = {
   /** Only this organization's members; its column is left out then. */
   organizationId?: number
-  /** Beside the search, e.g. the actions on a row's person (later phases). */
-  rowAction?: (user: PlatformUser) => ReactNode
-  /** Changes when the rows should be loaded again, e.g. after an action. */
-  reloadKey?: number
 }
 
 /**
  * The platform's accounts, or one organization's members: role, state, organizations, last activity and AI
  * cost this month. Searchable by name or email, filterable by role, sortable. Loads its own rows.
  */
-export const PlatformUsersTable = ({ organizationId, rowAction, reloadKey = 0 }: PlatformUsersTableProps) => {
+export const PlatformUsersTable = ({ organizationId }: PlatformUsersTableProps) => {
   const t = useTranslations("platformUsersTable")
   const tRoles = useTranslations("common.roles")
   const format = useFormatter()
@@ -47,6 +49,59 @@ export const PlatformUsersTable = ({ organizationId, rowAction, reloadKey = 0 }:
   const [users, setUsers] = useState<PlatformUser[]>([])
   const [pagination, setPagination] = useState<TablePagination | null>(null)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
+  const [reloadKey, setReloadKey] = useState(0)
+  const { user: currentUser } = useSession()
+
+  // Kept apart from the open flags, so the modals keep their content through the exit animation.
+  const [acting, setActing] = useState<PlatformUser | null>(null)
+  const [blockOpen, setBlockOpen] = useState(false)
+  const [unblockOpen, setUnblockOpen] = useState(false)
+  const [unblocking, setUnblocking] = useState(false)
+  const [unblockFailed, setUnblockFailed] = useState(false)
+  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+
+  const openAction = (user: PlatformUser) => {
+    setActing(user)
+    setUnblockFailed(false)
+    if (user.blocked) {
+      setUnblockOpen(true)
+    } else {
+      setBlockOpen(true)
+    }
+  }
+
+  const block = async(reason: string) => {
+    if (!acting) {
+      return false
+    }
+    const { status } = await client.staff.staffBlockUser({ userId: acting.id, reason })
+    if (status !== 200) {
+      return false
+    }
+    setReloadKey((key) => key + 1)
+    showToast(t("blocked", { name: acting.name }))
+    return true
+  }
+
+  const confirmUnblock = () => {
+    if (!acting) {
+      return
+    }
+    setUnblocking(true)
+    setUnblockFailed(false)
+    void client.staff.staffUnblockUser({ userId: acting.id })
+      .then(({ status }) => {
+        if (status !== 200) {
+          setUnblockFailed(true)
+          return
+        }
+        setUnblockOpen(false)
+        setReloadKey((key) => key + 1)
+        showToast(t("unblocked", { name: acting.name }))
+      })
+      .catch(() => setUnblockFailed(true))
+      .finally(() => setUnblocking(false))
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -167,7 +222,23 @@ export const PlatformUsersTable = ({ organizationId, rowAction, reloadKey = 0 }:
       sortable: true,
       accessor: (user) => <span className="tabular-nums">{format.number(user.aiCostThisMonthUsd, usdCost(user.aiCostThisMonthUsd))}</span>,
     },
-    ...(rowAction ? [{ key: "actions", header: "", accessor: rowAction }] : []),
+    {
+      key: "actions",
+      header: "",
+      accessor: (user) => (
+        <Menu
+          id={`platform-user-actions-${organizationId ?? "all"}-${user.id}`}
+          align="end"
+          trigger={{ variant: "ghost", size: "sm", square: true, icon: MoreHorizontal, "aria-label": t("actions.label", { name: user.name }) }}
+          items={[
+            user.blocked
+              ? { id: "unblock", label: t("actions.unblock"), icon: ShieldCheck, onSelect: () => openAction(user) }
+              // you can't block yourself (the API refuses it too)
+              : { id: "block", label: t("actions.block"), icon: Ban, danger: true, disabled: user.id === currentUser?.id, onSelect: () => openAction(user) },
+          ]}
+        />
+      ),
+    },
   ]
 
   if (loading && pagination === null) {
@@ -218,6 +289,27 @@ export const PlatformUsersTable = ({ organizationId, rowAction, reloadKey = 0 }:
         emptyMessage={q || role !== ANY ? t("noMatch") : t("empty")}
         loading={showLoadingSkeleton}
       />
+      <BlockReasonModal
+        open={blockOpen}
+        onClose={() => setBlockOpen(false)}
+        title={acting ? t("blockModal.title", { name: acting.name }) : ""}
+        description={t("blockModal.body")}
+        confirmLabel={t("blockModal.confirm")}
+        onConfirm={block}
+      />
+      <ConfirmModal
+        open={unblockOpen}
+        onClose={() => setUnblockOpen(false)}
+        onConfirm={confirmUnblock}
+        title={acting ? t("unblockModal.title", { name: acting.name }) : ""}
+        confirmLabel={t("unblockModal.confirm")}
+        confirmIcon={ShieldCheck}
+        loading={unblocking}
+        error={unblockFailed ? t("actionError") : undefined}
+      >
+        <p>{t("unblockModal.body")}</p>
+      </ConfirmModal>
+      <Toast toast={toast} onDismiss={dismissToast} />
     </>
   )
 }
