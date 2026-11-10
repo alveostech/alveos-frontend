@@ -1,4 +1,5 @@
 import client from "@/sdk/client"
+import { notifyIssuesChanged } from "@/app/_lib/issues/issue-events"
 import type { AssistantAction } from "./ask-assistant-stream"
 
 /** Confirms or dismisses an action Alvy proposed; the action as it now stands, or `null` when the API refused (e.g. already settled elsewhere). */
@@ -8,7 +9,14 @@ export const settleAssistantAction = async(organizationId: number, actionId: num
     const { status, data } = how === "confirm"
       ? await client.assistant.confirmAssistantAction(body)
       : await client.assistant.dismissAssistantAction(body)
-    return status === 200 ? data : null
+    if (status !== 200) {
+      return null
+    }
+    // a confirmed action may have created or changed issues: the listings on the page load again
+    if (how === "confirm") {
+      notifyIssuesChanged()
+    }
+    return data
   } catch {
     return null
   }
