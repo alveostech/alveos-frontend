@@ -968,13 +968,29 @@
         "open": "Apri reparto",
         "rename": "Rinomina",
         "publicPage": "Impostazioni della pagina pubblica",
-        "delete": "Elimina reparto"
+        "delete": "Elimina per sempre",
+        "archive": "Archivia reparto",
+        "restore": "Ripristina reparto"
       },
       "deleteModal": {
-        "title": "Eliminare {name}?",
-        "body": "{count, plural, =0 {Non ha membri. L'operazione non si può annullare.} one {Il suo # membro perde l'accesso. L'operazione non si può annullare.} other {I suoi # membri perdono l'accesso. L'operazione non si può annullare.}}",
-        "confirm": "Elimina",
+        "title": "Eliminare {name} per sempre?",
+        "body": "Si perdono {tickets, plural, =0 {tutti i suoi dati} one {# ticket e tutti i suoi dati} other {# ticket e tutti i suoi dati}}: messaggi, allegati, stati, tipi, campi e la sua knowledge base. {members, plural, =0 {} one {Il suo # membro perde l'accesso.} other {I suoi # membri perdono l'accesso.}} Non si può annullare.",
+        "typeName": "Scrivi \"{name}\" per confermare",
+        "refused": "Non si può eliminare: {reason}",
+        "confirm": "Elimina per sempre",
         "error": "Impossibile eliminare il reparto. Riprova."
+      },
+      "view": {
+        "label": "Reparti da mostrare",
+        "active": "Attivi",
+        "archived": "Archiviati"
+      },
+      "emptyArchived": "Nessun reparto archiviato.",
+      "archiveModal": {
+        "title": "Archiviare {name}?",
+        "body": "Sparisce dalle liste e dalla scelta del reparto nei nuovi ticket. I suoi ticket restano consultabili ma in sola lettura. Puoi ripristinarlo quando vuoi, o eliminarlo dagli archiviati.",
+        "confirm": "Archivia",
+        "error": "Impossibile archiviare il reparto. Riprova."
       }
     },
     "projects": {
@@ -1094,9 +1110,12 @@
       },
       "danger": {
         "title": "Zona pericolosa",
-        "delete": "Elimina reparto",
-        "deleteDescription": "Rimuove il reparto e tutte le appartenenze. L'operazione non si può annullare.",
-        "deleteAction": "Elimina"
+        "archive": "Archivia reparto",
+        "archiveDescription": "Lo toglie dalle liste e rende i suoi ticket di sola lettura. Puoi ripristinarlo quando vuoi.",
+        "archiveAction": "Archivia",
+        "restore": "Reparto archiviato",
+        "restoreDescription": "I suoi ticket sono in sola lettura. Ripristinalo per riaprirlo, oppure eliminalo da Organizzazione → Reparti → Archiviati.",
+        "restoreAction": "Ripristina"
       },
       "statuses": {
         "title": "Stati",
@@ -1396,7 +1415,8 @@
         "title": "Accesso",
         "body": "I membri e gli admin dell'organizzazione vedono ogni ticket di {department}. Gli altri dipartimenti vedono solo ciò che condividi."
       }
-    }
+    },
+    "archivedBanner": "Questo reparto è archiviato: i suoi ticket sono in sola lettura finché un admin dell'organizzazione non lo ripristina."
   },
   "assistantPanel": {
     "title": "Assistente",

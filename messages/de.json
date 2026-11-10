@@ -968,13 +968,29 @@
         "open": "Abteilung öffnen",
         "rename": "Umbenennen",
         "publicPage": "Einstellungen der öffentlichen Seite",
-        "delete": "Abteilung löschen"
+        "delete": "Endgültig löschen",
+        "archive": "Abteilung archivieren",
+        "restore": "Abteilung wiederherstellen"
       },
       "deleteModal": {
-        "title": "{name} löschen?",
-        "body": "{count, plural, =0 {Sie hat keine Mitglieder. Das kann nicht rückgängig gemacht werden.} one {Ihr # Mitglied verliert den Zugriff darauf. Das kann nicht rückgängig gemacht werden.} other {Ihre # Mitglieder verlieren den Zugriff darauf. Das kann nicht rückgängig gemacht werden.}}",
-        "confirm": "Löschen",
-        "error": "Die Abteilung konnte nicht gelöscht werden. Versuch es noch einmal."
+        "title": "{name} endgültig löschen?",
+        "body": "Alles darin geht verloren: {tickets, plural, =0 {ihre Daten} one {# Ticket und alle Daten} other {# Tickets und alle Daten}}, mit Nachrichten, Anhängen, Status, Typen, Feldern und ihrer Wissensdatenbank. {members, plural, =0 {} one {Ihr # Mitglied verliert den Zugriff.} other {Ihre # Mitglieder verlieren den Zugriff.}} Das kann nicht rückgängig gemacht werden.",
+        "typeName": "Gib „{name}“ zur Bestätigung ein",
+        "refused": "Kann nicht gelöscht werden: {reason}",
+        "confirm": "Endgültig löschen",
+        "error": "Die Abteilung konnte nicht gelöscht werden. Versuch es erneut."
+      },
+      "view": {
+        "label": "Angezeigte Abteilungen",
+        "active": "Aktiv",
+        "archived": "Archiviert"
+      },
+      "emptyArchived": "Keine archivierten Abteilungen.",
+      "archiveModal": {
+        "title": "{name} archivieren?",
+        "body": "Sie verschwindet aus den Listen und aus der Abteilungsauswahl neuer Tickets. Ihre Tickets bleiben lesbar, aber schreibgeschützt. Du kannst sie jederzeit wiederherstellen oder bei den archivierten löschen.",
+        "confirm": "Archivieren",
+        "error": "Die Abteilung konnte nicht archiviert werden. Versuch es erneut."
       }
     },
     "projects": {
@@ -1094,9 +1110,12 @@
       },
       "danger": {
         "title": "Gefahrenbereich",
-        "delete": "Abteilung löschen",
-        "deleteDescription": "Entfernt die Abteilung und alle Mitgliedschaften darin. Das kann nicht rückgängig gemacht werden.",
-        "deleteAction": "Löschen"
+        "archive": "Abteilung archivieren",
+        "archiveDescription": "Nimmt sie aus den Listen und macht ihre Tickets schreibgeschützt. Du kannst sie jederzeit wiederherstellen.",
+        "archiveAction": "Archivieren",
+        "restore": "Archivierte Abteilung",
+        "restoreDescription": "Ihre Tickets sind schreibgeschützt. Stell sie wieder her, um sie zu öffnen, oder lösch sie unter Organisation → Abteilungen → Archiviert.",
+        "restoreAction": "Wiederherstellen"
       },
       "statuses": {
         "title": "Status",
@@ -1396,7 +1415,8 @@
         "title": "Zugriff",
         "body": "Mitglieder und Org-Admins sehen jedes Ticket von {department}. Andere Abteilungen sehen nur, was du teilst."
       }
-    }
+    },
+    "archivedBanner": "Diese Abteilung ist archiviert: Ihre Tickets sind schreibgeschützt, bis ein Organisations-Admin sie wiederherstellt."
   },
   "assistantPanel": {
     "title": "Assistent",

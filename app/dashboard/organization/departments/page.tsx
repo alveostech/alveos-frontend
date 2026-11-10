@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import { ExternalLink, Globe, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
+import { Archive, ArchiveRestore, ExternalLink, Globe, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import { useSession } from "@/app/_providers/session-provider"
@@ -17,6 +17,8 @@ import { Menu } from "@/app/_components/menu/Menu"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { DepartmentModal } from "@/app/_components/department-modal/DepartmentModal"
 import { DepartmentCreateModal } from "@/app/_components/department-create-modal/DepartmentCreateModal"
+import { DepartmentDeleteModal } from "@/app/_components/department-delete-modal/DepartmentDeleteModal"
+import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import type { DepartmentSummarySchema } from "@/sdk/api"
 import { useOrganizationSummary } from "../_summary/summary-context"
 
@@ -42,8 +44,12 @@ const OrganizationDepartmentsPage = () => {
   const [createModalOpen, setCreateModalOpen] = useState(false)
   const [deletedDepartment, setDeletedDepartment] = useState<DepartmentSummarySchema | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
-  const [deleting, setDeleting] = useState(false)
-  const [deleteError, setDeleteError] = useState(false)
+  const [archivedDepartment, setArchivedDepartment] = useState<DepartmentSummarySchema | null>(null)
+  const [archiveOpen, setArchiveOpen] = useState(false)
+  const [archiving, setArchiving] = useState(false)
+  const [archiveError, setArchiveError] = useState(false)
+  // the active departments, or the archived ones: restored or deleted from there
+  const [view, setView] = useState<"active" | "archived">("active")
   // Toolbar search — UI only for now, not applied to the listing (see the toolbar below).
   const [search, setSearch] = useState("")
 
@@ -63,6 +69,7 @@ const OrganizationDepartmentsPage = () => {
           page,
           // cards have no column headers to sort by: always by name
           sorter: "name",
+          archived: view === "archived",
         })
       })
       .then(({ status, data }) => {
@@ -85,7 +92,7 @@ const OrganizationDepartmentsPage = () => {
     return () => {
       cancelled = true
     }
-  }, [activeOrganizationId, page, reloadKey])
+  }, [activeOrganizationId, page, reloadKey, view])
 
   // After a change: reload the list and the layout's summary counts.
   const reload = () => {
@@ -100,30 +107,44 @@ const OrganizationDepartmentsPage = () => {
 
   const openDelete = (department: DepartmentSummarySchema) => {
     setDeletedDepartment(department)
-    setDeleteError(false)
     setDeleteOpen(true)
   }
 
-  const confirmDelete = () => {
-    if (!deletedDepartment || activeOrganizationId === null) {
+  const openArchive = (department: DepartmentSummarySchema) => {
+    setArchivedDepartment(department)
+    setArchiveError(false)
+    setArchiveOpen(true)
+  }
+
+  const confirmArchive = () => {
+    if (!archivedDepartment || activeOrganizationId === null) {
       return
     }
-    setDeleting(true)
-    setDeleteError(false)
-    void client.departments.deleteDepartment({
-      handler: { targetOrganizationId: activeOrganizationId },
-      departmentId: deletedDepartment.id,
-    })
+    setArchiving(true)
+    setArchiveError(false)
+    void client.departments.archiveDepartment({ handler: { targetOrganizationId: activeOrganizationId }, departmentId: archivedDepartment.id })
       .then(({ status }) => {
         if (status !== 200) {
-          setDeleteError(true)
+          setArchiveError(true)
           return
         }
-        setDeleteOpen(false)
+        setArchiveOpen(false)
         reload()
       })
-      .catch(() => setDeleteError(true))
-      .finally(() => setDeleting(false))
+      .catch(() => setArchiveError(true))
+      .finally(() => setArchiving(false))
+  }
+
+  const restore = (department: DepartmentSummarySchema) => {
+    if (activeOrganizationId === null) {
+      return
+    }
+    void client.departments.restoreDepartment({ handler: { targetOrganizationId: activeOrganizationId }, departmentId: department.id })
+      .then(({ status }) => {
+        if (status === 200) {
+          reload()
+        }
+      })
   }
 
   const actionsMenu = (department: DepartmentSummarySchema) => (
@@ -137,12 +158,19 @@ const OrganizationDepartmentsPage = () => {
         icon: MoreHorizontal,
         "aria-label": t("actions.label", { name: department.name }),
       }}
-      items={[
-        { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(departmentHref(department.id)) },
-        { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openRenameModal(department) },
-        { id: "public-page", label: t("actions.publicPage"), icon: Globe, onSelect: () => router.push(`${departmentHref(department.id)}/settings/public-page`) },
-        { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(department) },
-      ]}
+      items={department.archivedAt
+        // archived: read-only until restored, or deleted for good
+        ? [
+          { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(departmentHref(department.id)) },
+          { id: "restore", label: t("actions.restore"), icon: ArchiveRestore, onSelect: () => restore(department) },
+          { id: "delete", label: t("actions.delete"), icon: Trash2, danger: true, onSelect: () => openDelete(department) },
+        ]
+        : [
+          { id: "open", label: t("actions.open"), icon: ExternalLink, onSelect: () => router.push(departmentHref(department.id)) },
+          { id: "rename", label: t("actions.rename"), icon: Pencil, onSelect: () => openRenameModal(department) },
+          { id: "public-page", label: t("actions.publicPage"), icon: Globe, onSelect: () => router.push(`${departmentHref(department.id)}/settings/public-page`) },
+          { id: "archive", label: t("actions.archive"), icon: Archive, danger: true, onSelect: () => openArchive(department) },
+        ]}
     />
   )
 
@@ -160,6 +188,16 @@ const OrganizationDepartmentsPage = () => {
       <div className="mb-4 flex flex-wrap items-center gap-3">
         {/* UI only: search isn't applied yet — it needs a shared filter pattern
             in Table + CrudMixin first (see the KB's table guide) */}
+        <SegmentedControl<"active" | "archived">
+          label={t("view.label")}
+          size="sm"
+          items={[{ value: "active", label: t("view.active") }, { value: "archived", label: t("view.archived") }]}
+          value={view}
+          onChange={(next) => {
+            setView(next)
+            setQueryState({ page: 1 })
+          }}
+        />
         <SearchBar
           id="organization-departments-search"
           size="sm"
@@ -174,7 +212,7 @@ const OrganizationDepartmentsPage = () => {
         </Button>
       </div>
       {departments.length === 0 ? (
-        <p className="text-sm text-zinc-500">{t("empty")}</p>
+        <p className="text-sm text-zinc-500">{view === "archived" ? t("emptyArchived") : t("empty")}</p>
       ) : (
         <div
           className={`grid gap-4 transition-opacity duration-150 sm:grid-cols-2 xl:grid-cols-3 ${
@@ -247,18 +285,30 @@ const OrganizationDepartmentsPage = () => {
         </>
       )}
       <ConfirmModal
-        open={deleteOpen}
-        onClose={() => setDeleteOpen(false)}
-        onConfirm={confirmDelete}
-        title={t("deleteModal.title", { name: deletedDepartment?.name ?? "" })}
-        confirmLabel={t("deleteModal.confirm")}
-        confirmIcon={Trash2}
-        variant="danger"
-        loading={deleting}
-        error={deleteError ? t("deleteModal.error") : undefined}
+        open={archiveOpen}
+        onClose={() => setArchiveOpen(false)}
+        onConfirm={confirmArchive}
+        title={t("archiveModal.title", { name: archivedDepartment?.name ?? "" })}
+        confirmLabel={t("archiveModal.confirm")}
+        confirmIcon={Archive}
+        loading={archiving}
+        error={archiveError ? t("archiveModal.error") : undefined}
       >
-        <p>{t("deleteModal.body", { count: deletedDepartment?.memberCount ?? 0 })}</p>
+        <p>{t("archiveModal.body")}</p>
       </ConfirmModal>
+      {activeOrganizationId !== null && (
+        <DepartmentDeleteModal
+          key={deletedDepartment?.id ?? 0}
+          open={deleteOpen}
+          onClose={() => setDeleteOpen(false)}
+          organizationId={activeOrganizationId}
+          department={deletedDepartment}
+          onDeleted={() => {
+            setDeleteOpen(false)
+            reload()
+          }}
+        />
+      )}
     </>
   )
 }

@@ -968,13 +968,29 @@
         "open": "Open department",
         "rename": "Rename",
         "publicPage": "Public page settings",
-        "delete": "Delete department"
+        "delete": "Delete for good",
+        "archive": "Archive department",
+        "restore": "Restore department"
       },
       "deleteModal": {
-        "title": "Delete {name}?",
-        "body": "{count, plural, =0 {It has no members. This can't be undone.} one {Its # member loses access to it. This can't be undone.} other {Its # members lose access to it. This can't be undone.}}",
-        "confirm": "Delete",
+        "title": "Delete {name} for good?",
+        "body": "Everything in it is lost: {tickets, plural, =0 {its data} one {# ticket and all its data} other {# tickets and all its data}}, with messages, attachments, statuses, types, fields and its knowledge base. {members, plural, =0 {} one {Its # member loses access.} other {Its # members lose access.}} This can't be undone.",
+        "typeName": "Type \"{name}\" to confirm",
+        "refused": "It can't be deleted: {reason}",
+        "confirm": "Delete for good",
         "error": "Couldn't delete the department. Try again."
+      },
+      "view": {
+        "label": "Departments to show",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "emptyArchived": "No archived departments.",
+      "archiveModal": {
+        "title": "Archive {name}?",
+        "body": "It leaves the listings and the department choice of new tickets. Its tickets stay readable, but read-only. You can restore it any time, or delete it from the archived ones.",
+        "confirm": "Archive",
+        "error": "Couldn't archive the department. Try again."
       }
     },
     "projects": {
@@ -1094,9 +1110,12 @@
       },
       "danger": {
         "title": "Danger zone",
-        "delete": "Delete department",
-        "deleteDescription": "Removes the department and every membership in it. This can't be undone.",
-        "deleteAction": "Delete"
+        "archive": "Archive department",
+        "archiveDescription": "Takes it out of the listings and makes its tickets read-only. You can restore it any time.",
+        "archiveAction": "Archive",
+        "restore": "Archived department",
+        "restoreDescription": "Its tickets are read-only. Restore it to open it again, or delete it from Organization → Departments → Archived.",
+        "restoreAction": "Restore"
       },
       "statuses": {
         "title": "Statuses",
@@ -1396,7 +1415,8 @@
         "title": "Access",
         "body": "Members and org admins see every {department} ticket. Other departments only see what you share."
       }
-    }
+    },
+    "archivedBanner": "This department is archived: its tickets are read-only until an organization admin restores it."
   },
   "assistantPanel": {
     "title": "Assistant",

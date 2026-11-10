@@ -2,8 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { Check, Save, Trash2 } from "lucide-react"
+import { Archive, ArchiveRestore, Check, Save } from "lucide-react"
 import { useTranslations } from "next-intl"
 import client from "@/sdk/client"
 import type { DepartmentUserPublicSchema } from "@/sdk/api"
@@ -39,13 +38,13 @@ type SaveError = "nameTaken" | "prefixTaken" | "nameOrPrefixTaken" | "saveError"
 /**
  * The department's own settings — open to its admins and to org admins: name,
  * description, logo, closing rule and issue settings, then the issue setup at a glance.
- * Deleting the department is an organization-level decision: only org admins see that part.
+ * Archiving and restoring the department is an organization-level decision: only org admins see that part.
+ * An archived one is deleted from the organization's archived departments.
  */
 const DepartmentSettingsPage = () => {
   const t = useTranslations("department.settings")
-  const tDelete = useTranslations("organization.departments.deleteModal")
-  const router = useRouter()
-  const { department, membership, memberCount, updateDepartment } = useDepartment()
+  const tArchive = useTranslations("organization.departments.archiveModal")
+  const { department, membership, updateDepartment } = useDepartment()
   const isOrganizationAdmin = membership.role === "ADMIN"
   const base = `/dashboard/departments/${department.id}`
   const { logo: savedLogo, saveLogo } = useDepartmentLogo(department.id)
@@ -67,9 +66,9 @@ const DepartmentSettingsPage = () => {
   // null while loading, or if loading failed: then only the link to Members shows.
   const [admins, setAdmins] = useState<DepartmentUserPublicSchema[] | null>(null)
 
-  const [deleteOpen, setDeleteOpen] = useState(false)
-  const [deleting, setDeleting] = useState(false)
-  const [deleteError, setDeleteError] = useState(false)
+  const [archiveOpen, setArchiveOpen] = useState(false)
+  const [archiving, setArchiving] = useState(false)
+  const [archiveError, setArchiveError] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -182,28 +181,27 @@ const DepartmentSettingsPage = () => {
     }
   }
 
-  const openDelete = () => {
-    setDeleteError(false)
-    setDeleteOpen(true)
+  const openArchive = () => {
+    setArchiveError(false)
+    setArchiveOpen(true)
   }
 
-  const confirmDelete = () => {
-    setDeleting(true)
-    setDeleteError(false)
-    void client.departments.deleteDepartment({
-      handler: { targetOrganizationId: department.organizationId },
-      departmentId: department.id,
-    })
-      .then(({ status }) => {
+  // archives it, or restores it once archived
+  const setArchived = (archive: boolean) => {
+    setArchiving(true)
+    setArchiveError(false)
+    const body = { handler: { targetOrganizationId: department.organizationId }, departmentId: department.id }
+    void (archive ? client.departments.archiveDepartment(body) : client.departments.restoreDepartment(body))
+      .then(({ status, data }) => {
         if (status !== 200) {
-          setDeleteError(true)
+          setArchiveError(true)
           return
         }
-        // the department is gone: back to the organization's list
-        router.push("/dashboard/organization/departments")
+        updateDepartment(data)
+        setArchiveOpen(false)
       })
-      .catch(() => setDeleteError(true))
-      .finally(() => setDeleting(false))
+      .catch(() => setArchiveError(true))
+      .finally(() => setArchiving(false))
   }
 
   return (
@@ -383,28 +381,35 @@ const DepartmentSettingsPage = () => {
           <h2 className="text-base font-semibold text-red-700 dark:text-red-400">{t("danger.title")}</h2>
           <div className="flex items-center justify-between gap-4 rounded-lg border border-red-200 p-4 dark:border-red-900/60">
             <div className="flex flex-col gap-0.5">
-              <span className="text-sm font-medium text-black dark:text-zinc-50">{t("danger.delete")}</span>
-              <span className="text-sm text-zinc-600 dark:text-zinc-400">{t("danger.deleteDescription")}</span>
+              <span className="text-sm font-medium text-black dark:text-zinc-50">{department.archivedAt ? t("danger.restore") : t("danger.archive")}</span>
+              <span className="text-sm text-zinc-600 dark:text-zinc-400">
+                {department.archivedAt ? t("danger.restoreDescription") : t("danger.archiveDescription")}
+              </span>
             </div>
-            <Button variant="danger" size="sm" icon={Trash2} onClick={openDelete}>
-              {t("danger.deleteAction")}
-            </Button>
+            {department.archivedAt ? (
+              <Button variant="secondary" size="sm" icon={ArchiveRestore} loading={archiving} onClick={() => setArchived(false)}>
+                {t("danger.restoreAction")}
+              </Button>
+            ) : (
+              <Button variant="danger" size="sm" icon={Archive} onClick={openArchive}>
+                {t("danger.archiveAction")}
+              </Button>
+            )}
           </div>
         </section>
       )}
 
       <ConfirmModal
-        open={deleteOpen}
-        onClose={() => setDeleteOpen(false)}
-        onConfirm={confirmDelete}
-        title={tDelete("title", { name: department.name })}
-        confirmLabel={tDelete("confirm")}
-        confirmIcon={Trash2}
-        variant="danger"
-        loading={deleting}
-        error={deleteError ? tDelete("error") : undefined}
+        open={archiveOpen}
+        onClose={() => setArchiveOpen(false)}
+        onConfirm={() => setArchived(true)}
+        title={tArchive("title", { name: department.name })}
+        confirmLabel={tArchive("confirm")}
+        confirmIcon={Archive}
+        loading={archiving}
+        error={archiveError ? tArchive("error") : undefined}
       >
-        <p>{tDelete("body", { count: memberCount ?? 0 })}</p>
+        <p>{tArchive("body")}</p>
       </ConfirmModal>
     </div>
   )

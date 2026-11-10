@@ -968,13 +968,29 @@
         "open": "Deschide departamentul",
         "rename": "Redenumește",
         "publicPage": "Setările paginii publice",
-        "delete": "Șterge departamentul"
+        "delete": "Șterge definitiv",
+        "archive": "Arhivează departamentul",
+        "restore": "Restaurează departamentul"
       },
       "deleteModal": {
-        "title": "Ștergi {name}?",
-        "body": "{count, plural, =0 {Nu are membri. Acțiunea nu poate fi anulată.} one {Membrul său pierde accesul. Acțiunea nu poate fi anulată.} few {Cei # membri ai săi pierd accesul. Acțiunea nu poate fi anulată.} other {Cei # de membri ai săi pierd accesul. Acțiunea nu poate fi anulată.}}",
-        "confirm": "Șterge",
+        "title": "Ștergi definitiv {name}?",
+        "body": "Se pierde tot: {tickets, plural, =0 {datele lui} one {# tichet și toate datele} other {# tichete și toate datele}}, cu mesaje, atașamente, stări, tipuri, câmpuri și baza lui de cunoștințe. {members, plural, =0 {} one {Membrul lui pierde accesul.} other {Cei # membri pierd accesul.}} Nu se poate anula.",
+        "typeName": "Scrie „{name}” pentru a confirma",
+        "refused": "Nu poate fi șters: {reason}",
+        "confirm": "Șterge definitiv",
         "error": "Departamentul nu a putut fi șters. Încearcă din nou."
+      },
+      "view": {
+        "label": "Departamente afișate",
+        "active": "Active",
+        "archived": "Arhivate"
+      },
+      "emptyArchived": "Niciun departament arhivat.",
+      "archiveModal": {
+        "title": "Arhivezi {name}?",
+        "body": "Dispare din liste și din alegerea departamentului la tichetele noi. Tichetele lui rămân vizibile, dar doar în citire. Îl poți restaura oricând sau îl poți șterge din cele arhivate.",
+        "confirm": "Arhivează",
+        "error": "Departamentul nu a putut fi arhivat. Încearcă din nou."
       }
     },
     "projects": {
@@ -1094,9 +1110,12 @@
       },
       "danger": {
         "title": "Zonă periculoasă",
-        "delete": "Șterge departamentul",
-        "deleteDescription": "Elimină departamentul și toate apartenențele din el. Acțiunea nu poate fi anulată.",
-        "deleteAction": "Șterge"
+        "archive": "Arhivează departamentul",
+        "archiveDescription": "Îl scoate din liste și face tichetele lui doar în citire. Îl poți restaura oricând.",
+        "archiveAction": "Arhivează",
+        "restore": "Departament arhivat",
+        "restoreDescription": "Tichetele lui sunt doar în citire. Restaurează-l ca să-l redeschizi sau șterge-l din Organizație → Departamente → Arhivate.",
+        "restoreAction": "Restaurează"
       },
       "statuses": {
         "title": "Statusuri",
@@ -1396,7 +1415,8 @@
         "title": "Acces",
         "body": "Membrii și adminii organizației văd fiecare tichet din {department}. Celelalte departamente văd doar ce partajezi."
       }
-    }
+    },
+    "archivedBanner": "Acest departament este arhivat: tichetele lui sunt doar în citire până când un admin al organizației îl restaurează."
   },
   "assistantPanel": {
     "title": "Asistent",
