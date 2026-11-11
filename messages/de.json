@@ -3065,7 +3065,7 @@
     },
     "form": {
       "fillFromSource": "Aus einem Anruf, einer E-Mail oder einer Datei ausfüllen",
-      "fillFromSourceHint": "Die KI entwirft die Felder und die Checkliste, du prüfst sie. Die Datei bleibt nicht am Ticket.",
+      "fillFromSourceHint": "Die KI entwirft die Felder und die Checkliste, du prüfst sie. Die Datei wird die erste Quelle des Tickets.",
       "title": "Titel",
       "description": "Beschreibung",
       "requesterPlaceholder": "Für wen, z. B. der Name eines Kunden",
@@ -3084,13 +3084,13 @@
       "sourcePhases": {
         "uploading": "Wird hochgeladen…",
         "analyzing": "Die KI liest die Datei…",
-        "filled": "Felder und Checkliste aus der Datei ausgefüllt: Prüfe sie. Die Datei bleibt nicht am Ticket."
+        "filled": "Felder und Checkliste aus der Datei ausgefüllt: Prüfe sie. Sie wird die erste Quelle des Tickets."
       },
       "sourceFailures": {
         "upload": "Die Datei konnte nicht hochgeladen werden: Entferne sie und versuche es erneut.",
-        "unreadable": "Die KI kann diese Datei nicht lesen: Fülle die Felder selbst aus.",
+        "unreadable": "Die KI kann diese Datei nicht lesen: Fülle die Felder selbst aus. Sie wird trotzdem die erste Quelle des Tickets.",
         "unavailable": "Die KI antwortet gerade nicht.",
-        "failed": "Die KI konnte die Felder nicht ausfüllen: Fülle sie selbst aus."
+        "failed": "Die KI konnte die Felder nicht ausfüllen. Die Datei wird trotzdem die erste Quelle des Tickets."
       },
       "retrySource": "Erneut versuchen"
     }
