@@ -39,7 +39,7 @@ const FAILURES: Record<NonNullable<IssueSourceSchema["failure"]>, SourceFailure>
 
 /** An API source as the issue's list shows it. */
 export const toIssueSource = (source: IssueSourceSchema): IssueSource => {
-  const base = { id: source.id, title: source.fileName, kind: sourceKindOf(source.mimeType), uploadedBy: source.uploader?.name ?? "" }
+  const base = { id: source.id, title: source.fileName, kind: sourceKindOf(source.mimeType), uploadedBy: source.uploader?.name ?? "", attachmentId: source.attachmentId }
   switch (source.status) {
     case "PROCESSING":
       return { ...base, state: "processing" }
@@ -48,7 +48,7 @@ export const toIssueSource = (source: IssueSourceSchema): IssueSource => {
     case "TO_REVIEW":
       return { ...base, state: "toReview", proposedChanges: source.review?.changes.length ?? 0 }
     case "PROCESSED":
-      return { ...base, state: "processed", appliedChanges: source.appliedChanges?.length ?? 0 }
+      return { ...base, state: "processed", appliedChanges: source.appliedChanges?.length ?? 0, reviewed: source.review !== null }
   }
 }
 
@@ -214,8 +214,8 @@ export const retryIssueSource = ({ issueId, sourceId }: SourceAction) =>
 export const nameIssueSourceSpeakers = ({ issueId, sourceId }: SourceAction, speakers: { label: string, name: string | null }[]) =>
   sourceOrNull(client.issues.nameIssueSourceSpeakers({ handler: { targetIssueId: issueId }, issueId, sourceId, speakers }))
 
-/** A URL to play a source's recording, for a few minutes; `null` when the API doesn't give it. */
-export const fetchRecordingUrl = async(issueId: number, attachmentId: number) => {
+/** A URL to a source's file (e.g. to play its recording), for a few minutes; `null` when the API doesn't give it. */
+export const fetchSourceFileUrl = async(issueId: number, attachmentId: number) => {
   try {
     const { status, data } = await client.issues.getIssueAttachmentDownloadUrl({ handler: { targetIssueId: issueId }, attachmentId })
     return status === 200 ? data.url : null

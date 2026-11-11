@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { Drawer } from "@/app/_components/dialog/Drawer"
-import { fetchRecordingUrl } from "@/app/_lib/issues/issue-sources"
+import { fetchSourceFileUrl } from "@/app/_lib/issues/issue-sources"
 import { formatTimestamp } from "@/app/_lib/issues/timestamp"
 import type { ChangeDecision, IssueSource, SourceReview } from "@/app/_lib/issues/types"
 import { AppliedChangeItem, ProposedChangeItem } from "./ProposedChangeItem"
@@ -77,7 +77,7 @@ export const SourceReviewDrawer = ({
       return
     }
     let cancelled = false
-    void fetchRecordingUrl(issueId, attachmentId).then((fetched) => {
+    void fetchSourceFileUrl(issueId, attachmentId).then((fetched) => {
       if (!cancelled && fetched) {
         setRecordingUrl({ attachmentId, url: fetched })
       }

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { fetchSourceFileUrl } from "@/app/_lib/issues/issue-sources"
 import type { ChangeDecision, IssueDetail, IssueSource, SourceReview } from "@/app/_lib/issues/types"
 import type { useIssueSources } from "@/app/_lib/issues/use-issue-sources"
 
@@ -19,6 +20,17 @@ export const useSourceReviewDrawer = (issue: IssueDetail | null, sources: IssueS
   const close = () => setOpen(false)
 
   const openReview = (source: IssueSource) => {
+    // no review to show: the file a New issue was filled in from opens as it is
+    if (source.state === "processed" && !source.reviewed) {
+      if (issue) {
+        void fetchSourceFileUrl(issue.id, source.attachmentId).then((url) => {
+          if (url) {
+            window.location.assign(url)
+          }
+        })
+      }
+      return
+    }
     void sources.loadReview(source.id).then((review) => {
       if (review) {
         setTarget({ source, review })

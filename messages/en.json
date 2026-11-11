@@ -3434,6 +3434,8 @@
         "recording": "Recording"
       },
       "uploaded": "{kind} · uploaded by {name}",
+      "withIssue": "{kind} · uploaded by {name} with the ticket",
+      "download": "Download",
       "accepted": "{kind} · {count, plural, one {# change accepted} other {# changes accepted}}",
       "toReview": "To review · {count, plural, one {# change} other {# changes}}",
       "processed": "Processed",

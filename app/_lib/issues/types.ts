@@ -314,12 +314,17 @@ export type IssueSource = {
   kind: SourceKind
   /** Empty once their account is deleted. */
   uploadedBy: string
+  /** Its file, to open with `fetchSourceFileUrl`. */
+  attachmentId: number
 } & (
   | { state: "processing" }
   | { state: "failed", reason: SourceFailure }
   | { state: "toReview", proposedChanges: number }
-  /** How many changes its review applied; `SourceReview.applied` has them. */
-  | { state: "processed", appliedChanges: number }
+  /**
+   * How many changes its review applied; `SourceReview.applied` has them. Not `reviewed`: the file a New issue
+   * was filled in from, already read for the form, which only opens as a file.
+   */
+  | { state: "processed", appliedChanges: number, reviewed: boolean }
 )
 
 /** The source a change came from, and the moment in it (seconds), if it has a timeline (e.g. not an email). */
