@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { Drawer } from "@/app/_components/dialog/Drawer"
-import { fetchRecordingUrl } from "@/app/_lib/issues/issue-sources"
+import { fetchSourceFileUrl } from "@/app/_lib/issues/issue-sources"
 import { formatTimestamp } from "@/app/_lib/issues/timestamp"
 import type { ChangeDecision, IssueSource, SourceReview } from "@/app/_lib/issues/types"
 import { AppliedChangeItem, ProposedChangeItem } from "./ProposedChangeItem"
@@ -36,7 +36,8 @@ type SourceReviewDrawerProps = {
 /**
  * Reviews what processing a source proposes, item by item: accept, edit or
  * reject each change, then apply the accepted ones. A processed source opens
- * read-only, with its summary, transcript and the changes it applied.
+ * read-only, with its summary, transcript and the changes it applied; one processed
+ * without a review (the file a New issue was filled in from) only with its recording and transcript.
  */
 export const SourceReviewDrawer = ({
   open,
@@ -77,7 +78,7 @@ export const SourceReviewDrawer = ({
       return
     }
     let cancelled = false
-    void fetchRecordingUrl(issueId, attachmentId).then((fetched) => {
+    void fetchSourceFileUrl(issueId, attachmentId).then((fetched) => {
       if (!cancelled && fetched) {
         setRecordingUrl({ attachmentId, url: fetched })
       }
@@ -88,6 +89,8 @@ export const SourceReviewDrawer = ({
   }, [open, issueId, attachmentId])
 
   const readOnly = source?.state === "processed"
+  // the file a New issue was filled in from: only its recording and transcript, no changes
+  const unreviewed = source?.state === "processed" && !source.reviewed
   const acceptedCount = decisions.filter((decision) => decision.accepted).length
   const rejectedCount = decisions.length - acceptedCount
 
@@ -149,7 +152,8 @@ export const SourceReviewDrawer = ({
         )
       }
     >
-      {review && (
+      {review && unreviewed && transcript}
+      {review && !unreviewed && (
         <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <aside aria-label={t("sourceLabel")} className="rounded-lg bg-zinc-50 p-4 lg:self-start dark:bg-white/[.03]">
             {transcript}

@@ -3434,6 +3434,8 @@
         "recording": "Înregistrare"
       },
       "uploaded": "{kind} · încărcată de {name}",
+      "withIssue": "{kind} · încărcată de {name} odată cu tichetul",
+      "download": "Descarcă",
       "accepted": "{kind} · {count, plural, one {# modificare acceptată} few {# modificări acceptate} other {# de modificări acceptate}}",
       "toReview": "De revizuit · {count, plural, one {# modificare} few {# modificări} other {# de modificări}}",
       "processed": "Procesată",

@@ -3434,6 +3434,8 @@
         "recording": "Registrazione"
       },
       "uploaded": "{kind} · caricata da {name}",
+      "withIssue": "{kind} · caricata da {name} con il ticket",
+      "download": "Scarica",
       "accepted": "{kind} · {count, plural, one {# modifica accettata} other {# modifiche accettate}}",
       "toReview": "Da rivedere · {count, plural, one {# modifica} other {# modifiche}}",
       "processed": "Elaborata",

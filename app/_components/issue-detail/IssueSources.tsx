@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, type ReactNode } from "react"
-import { AudioLines, FileText, Image, RotateCcw, Upload, type LucideIcon } from "lucide-react"
+import { AudioLines, Download, FileText, Image, RotateCcw, Upload, type LucideIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { SOURCE_FILE_ACCEPT } from "@/app/_lib/issues/issue-sources"
@@ -65,6 +65,21 @@ const IssueSourceRow = ({ source, compact = false, onOpen, onRetry }: IssueSourc
       )
       break
     case "processed":
+      if (!source.reviewed) {
+        detail = t("withIssue", { kind, name: source.uploadedBy })
+        status = null
+        // a recording opens with its player and transcript
+        action = source.kind === "recording" ? (
+          <Button variant="secondary" size="sm" onClick={() => onOpen?.(source)}>
+            {t("open")}
+          </Button>
+        ) : (
+          <Button variant="secondary" size="sm" icon={Download} onClick={() => onOpen?.(source)}>
+            {t("download")}
+          </Button>
+        )
+        break
+      }
       detail = t("accepted", { kind, count: source.appliedChanges })
       status = (
         <span className={`${PILL_CLASSES} bg-green-50 text-green-800 dark:bg-green-500/15 dark:text-green-300`}>

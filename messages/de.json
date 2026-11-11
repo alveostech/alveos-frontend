@@ -3434,6 +3434,8 @@
         "recording": "Aufnahme"
       },
       "uploaded": "{kind} · hochgeladen von {name}",
+      "withIssue": "{kind} · hochgeladen von {name} mit dem Ticket",
+      "download": "Herunterladen",
       "accepted": "{kind} · {count, plural, one {# Änderung übernommen} other {# Änderungen übernommen}}",
       "toReview": "Zu prüfen · {count, plural, one {# Änderung} other {# Änderungen}}",
       "processed": "Verarbeitet",
