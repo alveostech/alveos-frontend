@@ -117,9 +117,12 @@ export const fetchIssueSources = async(issueId: number): Promise<IssueSourceSche
   }
 }
 
-/** A source's review as the drawer shows it, with what an edited change can pick from; `null` before it's reviewed. */
+/**
+ * A source's review as the drawer shows it, with what an edited change can pick from; `null` before it's reviewed.
+ * A source processed without a review (the file a New issue was filled in from) has an empty one: its file and transcript.
+ */
 export const loadSourceReview = async(issue: IssueDetail, source: IssueSourceSchema): Promise<SourceReview | null> => {
-  if (!source.review) {
+  if (!source.review && source.status !== "PROCESSED") {
     return null
   }
   let options: EditOptions = { people: [], statuses: [] }
@@ -136,11 +139,11 @@ export const loadSourceReview = async(issue: IssueDetail, source: IssueSourceSch
   return {
     format: fileFormat(source.fileName),
     durationSeconds: source.durationSeconds,
-    summary: source.review.summary,
-    highlights: source.review.highlights,
+    summary: source.review?.summary ?? "",
+    highlights: source.review?.highlights ?? [],
     transcript: transcript?.lines.map((line) => ({ at: line.at, speaker: line.speakerName, text: line.text })) ?? [],
     recording: transcript && { attachmentId: source.attachmentId, placeholder: transcript.provider === "MOCK", speakers: transcript.speakers },
-    changes: proposed(source.review.changes),
+    changes: proposed(source.review?.changes ?? []),
     applied: proposed(source.appliedChanges ?? []),
     draft: source.draft?.flatMap((decision) => {
       const change = toProposedChange(decision.change, issue, options)

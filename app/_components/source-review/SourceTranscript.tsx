@@ -65,10 +65,13 @@ export const SourceTranscript = ({ review, fileName, url, onNameSpeakers }: Sour
       {failed && <p role="alert" className="text-xs text-red-700 dark:text-red-400">{t("playbackFailed")}</p>}
       {review.recording?.placeholder && <Callout tone="warning">{t("placeholderTranscript")}</Callout>}
 
-      <section className="flex flex-col gap-1.5">
-        <h3 className={SECTION_TITLE_CLASSES}>{t("summary")}</h3>
-        <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{review.summary}</p>
-      </section>
+      {/* none for a source processed without a review */}
+      {review.summary && (
+        <section className="flex flex-col gap-1.5">
+          <h3 className={SECTION_TITLE_CLASSES}>{t("summary")}</h3>
+          <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{review.summary}</p>
+        </section>
+      )}
 
       {review.highlights.length > 0 && (
         <section className="flex flex-col gap-1.5">

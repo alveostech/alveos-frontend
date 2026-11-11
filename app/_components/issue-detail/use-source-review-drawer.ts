@@ -20,8 +20,8 @@ export const useSourceReviewDrawer = (issue: IssueDetail | null, sources: IssueS
   const close = () => setOpen(false)
 
   const openReview = (source: IssueSource) => {
-    // no review to show: the file a New issue was filled in from opens as it is
-    if (source.state === "processed" && !source.reviewed) {
+    // no review to show: the file a New issue was filled in from downloads as it is; a recording opens with its transcript
+    if (source.state === "processed" && !source.reviewed && source.kind !== "recording") {
       if (issue) {
         void fetchSourceFileUrl(issue.id, source.attachmentId).then((url) => {
           if (url) {

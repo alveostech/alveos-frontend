@@ -68,7 +68,12 @@ const IssueSourceRow = ({ source, compact = false, onOpen, onRetry }: IssueSourc
       if (!source.reviewed) {
         detail = t("withIssue", { kind, name: source.uploadedBy })
         status = null
-        action = (
+        // a recording opens with its player and transcript
+        action = source.kind === "recording" ? (
+          <Button variant="secondary" size="sm" onClick={() => onOpen?.(source)}>
+            {t("open")}
+          </Button>
+        ) : (
           <Button variant="secondary" size="sm" icon={Download} onClick={() => onOpen?.(source)}>
             {t("download")}
           </Button>
