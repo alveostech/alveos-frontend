@@ -26,7 +26,8 @@
     "pinActions": "Azioni per “{name}”",
     "removePin": "Rimuovi dai pin",
     "projects": "Progetti",
-    "allProjects": "Tutti i progetti"
+    "allProjects": "Tutti i progetti",
+    "comingSoon": "In arrivo"
   },
   "userMenu": {
     "profile": "Profilo",
@@ -3918,5 +3919,13 @@
     "reopen": "Riapri",
     "archive": "Archivia",
     "saveError": "Impossibile salvare. Riprova."
+  },
+  "errorScreen": {
+    "errorTitle": "Qualcosa è andato storto",
+    "errorDescription": "Non siamo riusciti a caricare questa pagina. Riprova; se continua a succedere, torna tra qualche minuto.",
+    "notFoundTitle": "Pagina non trovata",
+    "notFoundDescription": "Questa pagina non esiste, oppure non hai accesso.",
+    "retry": "Riprova",
+    "backToDashboard": "Torna alla dashboard"
   }
 }

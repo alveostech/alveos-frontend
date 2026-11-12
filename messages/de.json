@@ -26,7 +26,8 @@
     "pinActions": "Aktionen für „{name}“",
     "removePin": "Von den Pins entfernen",
     "projects": "Projekte",
-    "allProjects": "Alle Projekte"
+    "allProjects": "Alle Projekte",
+    "comingSoon": "Demnächst"
   },
   "userMenu": {
     "profile": "Profil",
@@ -3918,5 +3919,13 @@
     "reopen": "Wieder öffnen",
     "archive": "Archivieren",
     "saveError": "Speichern fehlgeschlagen. Versuch es erneut."
+  },
+  "errorScreen": {
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorDescription": "Diese Seite konnte nicht geladen werden. Versuch es erneut; wenn es weiter passiert, komm in ein paar Minuten wieder.",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundDescription": "Diese Seite gibt es nicht, oder du hast keinen Zugriff darauf.",
+    "retry": "Erneut versuchen",
+    "backToDashboard": "Zurück zum Dashboard"
   }
 }

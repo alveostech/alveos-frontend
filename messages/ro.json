@@ -26,7 +26,8 @@
     "pinActions": "Acțiuni pentru „{name}”",
     "removePin": "Elimină din fixate",
     "projects": "Proiecte",
-    "allProjects": "Toate proiectele"
+    "allProjects": "Toate proiectele",
+    "comingSoon": "În curând"
   },
   "userMenu": {
     "profile": "Profil",
@@ -3918,5 +3919,13 @@
     "reopen": "Redeschide",
     "archive": "Arhivează",
     "saveError": "Nu s-a putut salva. Încearcă din nou."
+  },
+  "errorScreen": {
+    "errorTitle": "Ceva nu a mers bine",
+    "errorDescription": "Pagina nu a putut fi încărcată. Încearcă din nou; dacă se repetă, revino peste câteva minute.",
+    "notFoundTitle": "Pagina nu a fost găsită",
+    "notFoundDescription": "Această pagină nu există sau nu ai acces la ea.",
+    "retry": "Încearcă din nou",
+    "backToDashboard": "Înapoi la dashboard"
   }
 }
