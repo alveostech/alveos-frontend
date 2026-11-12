@@ -84,7 +84,8 @@ export const Button = ({
       data-variant={variant}
       data-square={square || undefined}
       disabled={disabled || loading}
-      className={`relative inline-flex items-center justify-center ${pill ? "rounded-full" : "rounded-lg"} border font-medium transition-colors duration-150 ease-in-out disabled:cursor-not-allowed disabled:border-black/8 disabled:bg-black/5 disabled:text-zinc-400 dark:disabled:border-white/8 dark:disabled:bg-white/5 dark:disabled:text-zinc-600 ${
+      // Pressed, it gives a little (not when disabled or loading); from the keyboard, focus shows as an outline.
+      className={`relative inline-flex items-center justify-center ${pill ? "rounded-full" : "rounded-lg"} border font-medium transition-[color,background-color,border-color,scale] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black enabled:active:scale-[0.97] motion-reduce:transition-colors motion-reduce:enabled:active:scale-100 dark:focus-visible:outline-zinc-50 disabled:cursor-not-allowed disabled:border-black/8 disabled:bg-black/5 disabled:text-zinc-400 dark:disabled:border-white/8 dark:disabled:bg-white/5 dark:disabled:text-zinc-600 ${
         square ? SQUARE_SIZE_CLASSES[size] : SIZE_CLASSES[size]
       } ${VARIANT_CLASSES[variant]} ${loading ? "cursor-wait" : "cursor-pointer"} ${className ?? ""}`}
       {...props}

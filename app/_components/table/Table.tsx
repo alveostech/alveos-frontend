@@ -247,7 +247,7 @@ export const Table = <Row,>({
               type="button"
               disabled={pagination.page <= 1}
               onClick={() => onPageChange?.(pagination.page - 1)}
-              className="rounded px-2 py-1 hover:bg-black/5 disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-white/10"
+              className="cursor-pointer rounded px-2 py-1 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50"
             >
               {t("previous")}
             </button>
@@ -255,7 +255,7 @@ export const Table = <Row,>({
               type="button"
               disabled={pagination.page >= pagination.totalPages}
               onClick={() => onPageChange?.(pagination.page + 1)}
-              className="rounded px-2 py-1 hover:bg-black/5 disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-white/10"
+              className="cursor-pointer rounded px-2 py-1 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50"
             >
               {t("next")}
             </button>
