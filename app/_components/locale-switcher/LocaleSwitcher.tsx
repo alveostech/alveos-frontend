@@ -63,7 +63,7 @@ export const LocaleSwitcher = ({
     <div role="group" aria-label={t("label")}>
       <p
         aria-hidden="true"
-        className="px-3 pt-2 pb-1 text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+        className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
       >
         {t("label")}
       </p>

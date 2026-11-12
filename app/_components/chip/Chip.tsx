@@ -17,7 +17,7 @@ const CHIP_TONE_CLASSES: Record<ChipTone, string> = {
   accent:
     "border-blue-300 bg-blue-50 text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-blue-300",
   solid:
-    "border-transparent bg-blue-600 text-[10px] font-semibold tracking-wider uppercase text-white dark:bg-blue-500 dark:text-white",
+    "border-transparent bg-blue-600 text-[11px] font-semibold tracking-wider uppercase text-white dark:bg-blue-500 dark:text-white",
 }
 
 const META_TONE_CLASSES: Record<ChipTone, string> = {

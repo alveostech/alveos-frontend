@@ -80,7 +80,7 @@ export const ProjectCard = ({ project, href, action, compact = false }: ProjectC
             {/* Raised next to the name like an exponent, as on the department card. */}
             {project.myRole && (
               <span
-                className={`-ml-1 shrink-0 -translate-y-1.5 self-start rounded-full px-1.5 text-[10px] leading-4 font-medium whitespace-nowrap ${
+                className={`-ml-1 shrink-0 -translate-y-1.5 self-start rounded-full px-1.5 text-[11px] leading-4 font-medium whitespace-nowrap ${
                   project.myRole === "ADMIN"
                     ? "bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300"
                     : "bg-zinc-100 text-zinc-700 dark:bg-white/10 dark:text-zinc-300"

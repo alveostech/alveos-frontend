@@ -180,7 +180,7 @@ export const IssueFlowCard = ({ title, nameHeader, link, rows, tone = "green" }:
                     {format.number(row[view])}
                     {/* the row's share of the column, raised like an exponent */}
                     {total > 0 && (
-                      <sup className="ml-0.5 text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
+                      <sup className="ml-0.5 text-[11px] font-normal text-zinc-500 dark:text-zinc-400">
                         {format.number(row[view] / total, { style: "percent" })}
                       </sup>
                     )}
