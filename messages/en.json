@@ -2963,14 +2963,17 @@
     "searchPlaceholder": "Search projects",
     "empty": "You are not in any project yet.",
     "noResults": "No projects match your search or filters.",
-    "loadError": "Couldn’t load the projects. Try again."
+    "loadError": "Couldn’t load the projects. Try again.",
+    "emptyDescription": "A project gathers the tickets of a piece of work that spans departments. Once you're added to one, or you create one, it shows up here."
   },
   "departments": {
     "title": "Departments",
     "searchPlaceholder": "Search departments",
     "empty": "You're not in any department yet.",
     "noResults": "No departments match your search.",
-    "loadError": "Couldn't load the departments."
+    "loadError": "Couldn't load the departments.",
+    "emptyDescription": "Departments are where tickets are handled. Ask an admin of your organisation to add you to one.",
+    "emptyDescriptionAdmin": "Departments are where tickets are handled. Create the first one to start receiving them."
   },
   "projectCard": {
     "lead": "Lead: {department}",

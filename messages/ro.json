@@ -2963,14 +2963,17 @@
     "searchPlaceholder": "Caută proiecte",
     "empty": "Încă nu faci parte din niciun proiect.",
     "noResults": "Niciun proiect nu corespunde căutării sau filtrelor.",
-    "loadError": "Nu am putut încărca proiectele. Încearcă din nou."
+    "loadError": "Nu am putut încărca proiectele. Încearcă din nou.",
+    "emptyDescription": "Un proiect adună tichetele unei lucrări care implică mai multe departamente. Când ești adăugat la un proiect sau creezi unul, îl găsești aici."
   },
   "departments": {
     "title": "Departamente",
     "searchPlaceholder": "Caută departamente",
     "empty": "Încă nu faci parte din niciun departament.",
     "noResults": "Niciun departament nu corespunde căutării.",
-    "loadError": "Departamentele nu au putut fi încărcate."
+    "loadError": "Departamentele nu au putut fi încărcate.",
+    "emptyDescription": "Departamentele sunt locul în care se gestionează tichetele. Cere unui admin al organizației să te adauge într-un departament.",
+    "emptyDescriptionAdmin": "Departamentele sunt locul în care se gestionează tichetele. Creează-l pe primul ca să începi să le primești."
   },
   "projectCard": {
     "lead": "Coordonator: {department}",

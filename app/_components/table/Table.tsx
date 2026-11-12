@@ -34,6 +34,8 @@ type TableProps<Row> = {
   pagination?: TablePagination
   onPageChange?: (page: number) => void
   emptyMessage?: string
+  /** What to do about an empty table, under its message — e.g. the button that adds the first row. */
+  emptyAction?: React.ReactNode
   loading?: boolean
   /** Extra full-width row rendered under the row — e.g. an explanation with its own actions. */
   rowDetail?: (row: Row) => React.ReactNode
@@ -99,6 +101,7 @@ export const Table = <Row,>({
   pagination,
   onPageChange,
   emptyMessage,
+  emptyAction,
   loading = false,
   rowDetail,
   rowAppearance,
@@ -108,9 +111,8 @@ export const Table = <Row,>({
 }: TableProps<Row>) => {
   const t = useTranslations("table")
 
-  if (data.length === 0) {
-    return <p className="text-sm text-zinc-500">{emptyMessage ?? t("empty")}</p>
-  }
+  // Empty, the table keeps its frame and headers: the page doesn't change shape, and the columns say what will be here.
+  const empty = data.length === 0
 
   const showPagination = !!pagination && pagination.totalPages > 1
   // No overflow-hidden on the card (it would clip row menus), so a hovered last row
@@ -158,6 +160,16 @@ export const Table = <Row,>({
           </tr>
         </thead>
         <tbody>
+          {empty && (
+            <tr>
+              <td colSpan={columns.length} className="px-4 py-10 text-center">
+                <div className="flex flex-col items-center gap-3">
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400">{emptyMessage ?? t("empty")}</p>
+                  {emptyAction}
+                </div>
+              </td>
+            </tr>
+          )}
           {data.map((row, index) => {
             const key = rowKey(row)
             const group = rowGroup?.(row)

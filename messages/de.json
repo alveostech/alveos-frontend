@@ -2963,14 +2963,17 @@
     "searchPlaceholder": "Projekte suchen",
     "empty": "Du bist noch in keinem Projekt.",
     "noResults": "Kein Projekt passt zu deiner Suche oder deinen Filtern.",
-    "loadError": "Die Projekte konnten nicht geladen werden. Versuch es noch einmal."
+    "loadError": "Die Projekte konnten nicht geladen werden. Versuch es noch einmal.",
+    "emptyDescription": "Ein Projekt bündelt die Tickets einer Arbeit, die mehrere Abteilungen betrifft. Sobald du einem Projekt hinzugefügt wirst oder eines anlegst, erscheint es hier."
   },
   "departments": {
     "title": "Abteilungen",
     "searchPlaceholder": "Abteilungen suchen",
     "empty": "Du bist noch in keiner Abteilung.",
     "noResults": "Keine Abteilung passt zu deiner Suche.",
-    "loadError": "Die Abteilungen konnten nicht geladen werden."
+    "loadError": "Die Abteilungen konnten nicht geladen werden.",
+    "emptyDescription": "In Abteilungen werden Tickets bearbeitet. Bitte einen Admin deiner Organisation, dich einer Abteilung hinzuzufügen.",
+    "emptyDescriptionAdmin": "In Abteilungen werden Tickets bearbeitet. Leg die erste an, um Tickets zu empfangen."
   },
   "projectCard": {
     "lead": "Leitung: {department}",

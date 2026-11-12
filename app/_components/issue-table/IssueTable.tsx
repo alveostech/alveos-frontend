@@ -76,7 +76,12 @@ export const IssueTable = ({
   const allIds = visibleGroups.flatMap((group) => group.issues.map((issue) => issue.id))
 
   if (allIds.length === 0) {
-    return <p className="text-sm text-zinc-500">{emptyMessage ?? t("empty")}</p>
+    // Framed like the table it stands in for, so the page keeps its shape.
+    return (
+      <div data-panel="surface" className="rounded-xl border border-black/8 px-4 py-10 text-center dark:border-line dark:bg-surface">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{emptyMessage ?? t("empty")}</p>
+      </div>
+    )
   }
 
   const allSelected = !!selection && allIds.every((issueId) => selection.selectedIds.has(issueId))

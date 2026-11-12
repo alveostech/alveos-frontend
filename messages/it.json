@@ -2963,14 +2963,17 @@
     "searchPlaceholder": "Cerca progetti",
     "empty": "Non fai ancora parte di nessun progetto.",
     "noResults": "Nessun progetto corrisponde alla ricerca o ai filtri.",
-    "loadError": "Non è stato possibile caricare i progetti. Riprova."
+    "loadError": "Non è stato possibile caricare i progetti. Riprova.",
+    "emptyDescription": "Un progetto raccoglie i ticket di un lavoro che coinvolge più reparti. Quando ti aggiungono a un progetto, o ne crei uno, lo trovi qui."
   },
   "departments": {
     "title": "Reparti",
     "searchPlaceholder": "Cerca reparti",
     "empty": "Non fai ancora parte di nessun reparto.",
     "noResults": "Nessun reparto corrisponde alla ricerca.",
-    "loadError": "Impossibile caricare i reparti."
+    "loadError": "Impossibile caricare i reparti.",
+    "emptyDescription": "I reparti sono il posto in cui si gestiscono i ticket. Chiedi a un admin della tua organizzazione di aggiungerti a un reparto.",
+    "emptyDescriptionAdmin": "I reparti sono il posto in cui si gestiscono i ticket. Crea il primo per iniziare a riceverli."
   },
   "projectCard": {
     "lead": "Guida: {department}",
