@@ -3941,5 +3941,24 @@
   },
   "loadError": {
     "retry": "Încearcă din nou"
+  },
+  "shortcuts": {
+    "title": "Scurtături de tastatură",
+    "palettePlaceholder": "Caută o vizualizare sau o comandă…",
+    "kinds": {
+      "view": "Vizualizare",
+      "command": "Comandă"
+    },
+    "list": {
+      "palette": "Mergi la o vizualizare sau rulează o comandă",
+      "search": "Caută în pagină",
+      "newIssue": "Tichet nou",
+      "nextRow": "Rândul sau cardul următor",
+      "previousRow": "Rândul sau cardul anterior",
+      "open": "Deschide rândul sau cardul selectat",
+      "moveCard": "Mută cardul selectat în altă coloană",
+      "help": "Arată această listă",
+      "close": "Închide o fereastră sau un panou"
+    }
   }
 }

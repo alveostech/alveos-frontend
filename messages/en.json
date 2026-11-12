@@ -3941,5 +3941,24 @@
   },
   "loadError": {
     "retry": "Try again"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "palettePlaceholder": "Search a view or a command…",
+    "kinds": {
+      "view": "View",
+      "command": "Command"
+    },
+    "list": {
+      "palette": "Go to a view or run a command",
+      "search": "Search in the page",
+      "newIssue": "New ticket",
+      "nextRow": "Next row or card",
+      "previousRow": "Previous row or card",
+      "open": "Open the row or card in focus",
+      "moveCard": "Move the card in focus to another column",
+      "help": "Show this list",
+      "close": "Close a dialog or a panel"
+    }
   }
 }

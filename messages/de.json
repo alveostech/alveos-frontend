@@ -3941,5 +3941,24 @@
   },
   "loadError": {
     "retry": "Erneut versuchen"
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "palettePlaceholder": "Ansicht oder Befehl suchen…",
+    "kinds": {
+      "view": "Ansicht",
+      "command": "Befehl"
+    },
+    "list": {
+      "palette": "Zu einer Ansicht gehen oder einen Befehl ausführen",
+      "search": "Auf der Seite suchen",
+      "newIssue": "Neues Ticket",
+      "nextRow": "Nächste Zeile oder Karte",
+      "previousRow": "Vorherige Zeile oder Karte",
+      "open": "Ausgewählte Zeile oder Karte öffnen",
+      "moveCard": "Ausgewählte Karte in eine andere Spalte verschieben",
+      "help": "Diese Liste anzeigen",
+      "close": "Dialog oder Panel schließen"
+    }
   }
 }

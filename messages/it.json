@@ -3941,5 +3941,24 @@
   },
   "loadError": {
     "retry": "Riprova"
+  },
+  "shortcuts": {
+    "title": "Scorciatoie da tastiera",
+    "palettePlaceholder": "Cerca una vista o un comando…",
+    "kinds": {
+      "view": "Vista",
+      "command": "Comando"
+    },
+    "list": {
+      "palette": "Vai a una vista o esegui un comando",
+      "search": "Cerca nella pagina",
+      "newIssue": "Nuovo ticket",
+      "nextRow": "Riga o card successiva",
+      "previousRow": "Riga o card precedente",
+      "open": "Apri la riga o la card selezionata",
+      "moveCard": "Sposta la card selezionata in un'altra colonna",
+      "help": "Mostra questo elenco",
+      "close": "Chiudi una finestra o un pannello"
+    }
   }
 }

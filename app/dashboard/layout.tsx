@@ -7,6 +7,7 @@ import { SavedViewsProvider } from "@/app/_providers/saved-views-provider"
 import { SessionProvider } from "@/app/_providers/session-provider"
 import { ThemeRoot } from "@/app/_providers/theme-provider"
 import { getTheme } from "@/app/_lib/theme/server"
+import { DashboardShortcuts } from "./_shortcuts/DashboardShortcuts"
 import { Sidebar } from "./_sidebar/sidebar"
 
 const DashboardLayout = async ({ children }: LayoutProps<"/dashboard">) => {
@@ -24,6 +25,7 @@ const DashboardLayout = async ({ children }: LayoutProps<"/dashboard">) => {
                   <Sidebar />
                   {children}
                   <AlvyLauncher />
+                  <DashboardShortcuts />
                 </ToastProvider>
               </ThemeRoot>
             </AlvyFocusProvider>
