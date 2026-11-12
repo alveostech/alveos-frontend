@@ -3935,5 +3935,8 @@
     "notFoundDescription": "Questa pagina non esiste, oppure non hai accesso.",
     "retry": "Riprova",
     "backToDashboard": "Torna alla dashboard"
+  },
+  "loadError": {
+    "retry": "Riprova"
   }
 }

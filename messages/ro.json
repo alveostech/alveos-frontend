@@ -3935,5 +3935,8 @@
     "notFoundDescription": "Această pagină nu există sau nu ai acces la ea.",
     "retry": "Încearcă din nou",
     "backToDashboard": "Înapoi la dashboard"
+  },
+  "loadError": {
+    "retry": "Încearcă din nou"
   }
 }

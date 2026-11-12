@@ -9,6 +9,7 @@ import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
 import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_components/table/Table"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
 import { DepartmentDot } from "@/app/_components/department-chip/DepartmentChip"
@@ -324,7 +325,7 @@ const OrganizationUsersPage = () => {
   }
 
   if (error) {
-    return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+    return <LoadError message={t("loadError")} onRetry={reload} />
   }
 
   return (

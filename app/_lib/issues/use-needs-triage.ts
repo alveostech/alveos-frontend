@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import client from "@/sdk/client"
 import { useIssuesVersion } from "./issue-events"
 import type { TriageIssue } from "./types"
@@ -43,6 +43,7 @@ export const useNeedsTriage = () => {
   const [data, setData] = useState<NeedsTriageData | null>(null)
   const [error, setError] = useState(false)
   const issuesVersion = useIssuesVersion()
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -62,9 +63,9 @@ export const useNeedsTriage = () => {
     return () => {
       cancelled = true
     }
-  }, [issuesVersion])
+  }, [issuesVersion, reloadKey])
 
-  return { data, loading: data === null && !error, error }
+  return { data, loading: data === null && !error, error, reload: useCallback(() => setReloadKey((key) => key + 1), []) }
 }
 
 /** How many of a department's issues wait for triage; 0 while loading or after an error. */

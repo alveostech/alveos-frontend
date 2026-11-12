@@ -3935,5 +3935,8 @@
     "notFoundDescription": "Diese Seite gibt es nicht, oder du hast keinen Zugriff darauf.",
     "retry": "Erneut versuchen",
     "backToDashboard": "Zurück zum Dashboard"
+  },
+  "loadError": {
+    "retry": "Erneut versuchen"
   }
 }

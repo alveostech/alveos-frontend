@@ -19,6 +19,7 @@ import { Chip } from "@/app/_components/chip/Chip"
 import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOverlay"
 import { Input } from "@/app/_components/input/Input"
 import { Menu } from "@/app/_components/menu/Menu"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { useToast } from "@/app/_components/toast/Toast"
 import { TreeView, type TreeNode } from "@/app/_components/tree-view/TreeView"
@@ -672,9 +673,19 @@ export const KnowledgeExplorer = ({
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
-          {(loadError || downloadError) && (
+          {loadError ? (
+            // A failed search has nothing to load again but the search itself: typing does that.
+            <LoadError
+              className="mb-4"
+              message={t("loadError")}
+              onRetry={searchQuery ? undefined : () => {
+                reloadFolders()
+                itemsQuery.reload()
+              }}
+            />
+          ) : downloadError && (
             <p role="alert" className="mb-4 text-sm text-red-600 dark:text-red-400">
-              {loadError ? t("loadError") : t("downloadError")}
+              {t("downloadError")}
             </p>
           )}
           {firstLoad ? (

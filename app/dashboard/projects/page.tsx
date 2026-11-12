@@ -7,6 +7,7 @@ import { Button } from "@/app/_components/button/Button"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
 import { EmptyState } from "@/app/_components/empty-state/EmptyState"
 import { FilterChip } from "@/app/_components/filter-chip/FilterChip"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { ProjectCreateModal } from "@/app/_components/project-create-modal/ProjectCreateModal"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { ProjectCard } from "@/app/_components/project-card/ProjectCard"
@@ -102,7 +103,7 @@ const ProjectsPage = () => {
       </div>
 
       {error ? (
-        <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+        <LoadError message={t("loadError")} onRetry={reload} />
       ) : !projects ? null : projects.length === 0 ? (
         debouncedSearch.trim() || leadId !== null ? (
           <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("noResults")}</p>
