@@ -2926,7 +2926,10 @@
   },
   "issueBoard": {
     "emptyColumn": "Nessun ticket",
-    "hideColumn": "Nascondi {column}"
+    "hideColumn": "Nascondi {column}",
+    "moveCard": "Sposta in…",
+    "moveTitle": "In quale colonna lo sposti?",
+    "moveCurrent": "Colonna attuale"
   },
   "issueTable": {
     "columns": {

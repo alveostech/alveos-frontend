@@ -2926,7 +2926,10 @@
   },
   "issueBoard": {
     "emptyColumn": "No tickets",
-    "hideColumn": "Hide {column}"
+    "hideColumn": "Hide {column}",
+    "moveCard": "Move to…",
+    "moveTitle": "Move to which column?",
+    "moveCurrent": "Current column"
   },
   "issueTable": {
     "columns": {

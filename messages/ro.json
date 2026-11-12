@@ -2926,7 +2926,10 @@
   },
   "issueBoard": {
     "emptyColumn": "Niciun tichet",
-    "hideColumn": "Ascunde {column}"
+    "hideColumn": "Ascunde {column}",
+    "moveCard": "Mută în…",
+    "moveTitle": "În ce coloană îl muți?",
+    "moveCurrent": "Coloana actuală"
   },
   "issueTable": {
     "columns": {

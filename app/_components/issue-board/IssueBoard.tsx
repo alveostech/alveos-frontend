@@ -3,6 +3,8 @@
 import { useState, type DragEvent, type ReactNode } from "react"
 import { useFormatter, useTranslations } from "next-intl"
 import { CornerRemoveButton } from "@/app/_components/corner-remove-button/CornerRemoveButton"
+import { Modal } from "@/app/_components/dialog/Modal"
+import { isTypingTarget } from "@/app/_lib/shortcuts/is-typing"
 import { StatusKindBadge } from "@/app/_components/issue-fields/StatusKindBadge"
 import type { IssueStatusKind } from "@/app/_lib/issues/types"
 
@@ -66,6 +68,8 @@ export const IssueBoard = ({ label, columns, onDropIssue, onHideColumn }: IssueB
   const format = useFormatter()
   const [draggingId, setDraggingId] = useState<number | null>(null)
   const [drop, setDrop] = useState<{ columnId: string, index: number } | null>(null)
+  // The card being moved from the keyboard, and the column it's in: the way to move a card without dragging.
+  const [moving, setMoving] = useState<{ issueId: number, columnId: string } | null>(null)
 
   const endDrag = () => {
     setDraggingId(null)
@@ -155,11 +159,33 @@ export const IssueBoard = ({ label, columns, onDropIssue, onHideColumn }: IssueB
                       <li
                         key={card.id}
                         data-card-id={card.id}
+                        // M on a focused card asks where to move it.
+                        onKeyDown={
+                          onDropIssue
+                            ? (event) => {
+                                if (event.key.toLowerCase() !== "m" || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) {
+                                  return
+                                }
+                                event.preventDefault()
+                                setMoving({ issueId: card.id, columnId: column.id })
+                              }
+                            : undefined
+                        }
                         className={`relative transition-opacity ${dragged ? "opacity-40" : ""} ${
                           lineBefore ? LINE_BEFORE : ""
                         } ${lineAfter ? LINE_AFTER : ""}`}
                       >
                         {card.content}
+                        {onDropIssue && (
+                          // Shown only while it has the keyboard's focus: the same move, for whoever doesn't know the shortcut.
+                          <button
+                            type="button"
+                            onClick={() => setMoving({ issueId: card.id, columnId: column.id })}
+                            className="sr-only top-1.5 right-1.5 cursor-pointer rounded-md border border-black/15 bg-white px-2 py-1 text-xs font-medium text-black shadow-sm focus-visible:not-sr-only focus-visible:absolute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:border-white/20 dark:bg-zinc-900 dark:text-zinc-50 dark:focus-visible:outline-zinc-50"
+                          >
+                            {t("moveCard")} <kbd className="font-sans text-zinc-500">M</kbd>
+                          </button>
+                        )}
                       </li>
                     )
                   })}
@@ -170,6 +196,35 @@ export const IssueBoard = ({ label, columns, onDropIssue, onHideColumn }: IssueB
           )
         })}
       </div>
+      {onDropIssue && (
+        <Modal open={moving !== null} onClose={() => setMoving(null)} size="sm" title={t("moveTitle")}>
+          <ul className="flex flex-col gap-1">
+            {columns.map((column) => {
+              const current = column.id === moving?.columnId
+              return (
+                <li key={column.id}>
+                  <button
+                    type="button"
+                    disabled={current}
+                    onClick={() => {
+                      if (moving) {
+                        // To the top of the column, where a card just moved is easiest to find.
+                        onDropIssue(column.id, moving.issueId, 0)
+                      }
+                      setMoving(null)
+                    }}
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-black hover:bg-black/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black disabled:cursor-default disabled:text-zinc-500 disabled:hover:bg-transparent dark:text-zinc-50 dark:hover:bg-white/10 dark:focus-visible:outline-zinc-50 dark:disabled:text-zinc-500"
+                  >
+                    <span className="min-w-0 flex-1 truncate">{column.title}</span>
+                    {current && <span className="shrink-0 text-xs">{t("moveCurrent")}</span>}
+                    {column.kind && <StatusKindBadge kind={column.kind} />}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </Modal>
+      )}
     </div>
   )
 }
