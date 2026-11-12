@@ -1708,7 +1708,12 @@
   "dialog": {
     "close": "Schließen",
     "cancel": "Abbrechen",
-    "confirm": "Bestätigen"
+    "confirm": "Bestätigen",
+    "discard": {
+      "title": "Änderungen verwerfen?",
+      "description": "Was du eingegeben hast, ist nicht gespeichert. Wenn du jetzt schließt, geht es verloren.",
+      "confirm": "Verwerfen"
+    }
   },
   "manageUserDrawer": {
     "contact": {

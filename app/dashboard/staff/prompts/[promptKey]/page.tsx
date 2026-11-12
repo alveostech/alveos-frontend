@@ -9,6 +9,7 @@ import client from "@/sdk/client"
 import { NUMERIC_DATE_TIME } from "@/i18n/config"
 import { type AiPromptItem, type AiPromptKey, type AiPromptVersion, type AiPromptWarning, contentInUse } from "@/app/_lib/staff/ai-prompts"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useUnsavedChanges } from "@/app/_hooks/use-unsaved-changes"
 import { AiPromptPreviewPanel } from "@/app/_components/ai-prompt-preview-panel/AiPromptPreviewPanel"
 import { Button } from "@/app/_components/button/Button"
 import { Callout } from "@/app/_components/callout/Callout"
@@ -49,6 +50,9 @@ const StaffPromptPage = ({ params }: PageProps<"/dashboard/staff/prompts/[prompt
   const [actionError, setActionError] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
   const [comparing, setComparing] = useState<AiPromptVersion | null>(null)
+
+  // Edited and not saved: closing the tab asks first.
+  useUnsavedChanges(prompt !== null && content !== (saved?.content ?? contentInUse(prompt)))
 
   useEffect(() => {
     let cancelled = false

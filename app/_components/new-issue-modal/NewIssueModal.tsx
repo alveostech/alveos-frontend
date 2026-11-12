@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import type { FollowerCandidate } from "@/app/_components/followers-field/FollowersField"
 import { Modal } from "@/app/_components/dialog/Modal"
+import { useDiscardGuard } from "@/app/_components/dialog/use-discard-guard"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
 import { useToast } from "@/app/_components/toast/Toast"
@@ -77,6 +78,8 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
   const [lastCreated, setLastCreated] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [failed, setFailed] = useState(false)
+  // Something was typed or picked since the form opened (or since the last issue was created): closing asks first.
+  const [edited, setEdited] = useState(false)
 
   const [wasOpen, setWasOpen] = useState(open)
   if (open !== wasOpen) {
@@ -91,6 +94,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
       setCreateAnother(false)
       setLastCreated(null)
       setFailed(false)
+      setEdited(false)
     }
   }
 
@@ -119,8 +123,10 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
 
   const close = () => {
     sourceFile.drop()
+    setEdited(false)
     onClose()
   }
+  const { requestClose, discardModal } = useDiscardGuard(open && (edited || sourceFile.source !== null), close)
 
   const handleSubmit = async(event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -156,6 +162,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
         setDraft({ ...emptyDraft(null), projectId: draft.projectId })
         setShowErrors(false)
         setLastCreated(created)
+        setEdited(false)
         return
       }
       close()
@@ -169,7 +176,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
 
   const typeStepFooter = (
     <>
-      <Button variant="secondary" onClick={close}>
+      <Button variant="secondary" onClick={requestClose}>
         {tDialog("cancel")}
       </Button>
       <Button disabled={!type} onClick={() => setContinued(true)}>
@@ -203,7 +210,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
           onChange={(event) => setCreateAnother(event.target.checked)}
         />
       )}
-      <Button variant="secondary" onClick={close}>
+      <Button variant="secondary" onClick={requestClose}>
         {tDialog("cancel")}
       </Button>
       <Button type="submit" form={FORM_ID} icon={Plus} disabled={blocked || uploading} loading={submitting}>
@@ -216,7 +223,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
     <>
       <Modal
         open={open}
-        onClose={close}
+        onClose={requestClose}
         size="lg"
         title={
           onForm ? (
@@ -243,7 +250,10 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
             type={type}
             typeFields={typeFields}
             draft={draft}
-            onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
+            onChange={(patch) => {
+              setEdited(true)
+              setDraft((current) => ({ ...current, ...patch }))
+            }}
             options={{ people: members, labels, followers: followerCandidates }}
             department={department}
             missing={showErrors ? missing : []}
@@ -277,6 +287,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
           />
         )}
       </Modal>
+      {discardModal}
     </>
   )
 }

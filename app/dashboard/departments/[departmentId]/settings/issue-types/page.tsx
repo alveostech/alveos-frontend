@@ -18,6 +18,7 @@ import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
 import { useToast } from "@/app/_components/toast/Toast"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useUnsavedChanges } from "@/app/_hooks/use-unsaved-changes"
 import {
   useDepartmentIssueTypes,
   type CustomField,
@@ -58,6 +59,8 @@ const DepartmentIssueTypesPage = () => {
 
   const selected: IssueTypeConfig | undefined =
     issueTypes.find((issueType) => issueType.id === selectedId) ?? activeTypes[0] ?? issueTypes[0]
+  // Unsaved edits to a type: closing the tab asks first (switching type already does, below).
+  useUnsavedChanges(draft !== null && selected !== undefined && JSON.stringify(draft) !== JSON.stringify(selected))
   if (error) {
     return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
   }

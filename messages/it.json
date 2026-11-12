@@ -1708,7 +1708,12 @@
   "dialog": {
     "close": "Chiudi",
     "cancel": "Annulla",
-    "confirm": "Conferma"
+    "confirm": "Conferma",
+    "discard": {
+      "title": "Vuoi scartare le modifiche?",
+      "description": "Quello che hai scritto non è stato salvato. Se chiudi adesso, lo perdi.",
+      "confirm": "Scarta"
+    }
   },
   "manageUserDrawer": {
     "contact": {

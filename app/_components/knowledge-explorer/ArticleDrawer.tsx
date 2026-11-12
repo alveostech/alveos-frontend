@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { Chip } from "@/app/_components/chip/Chip"
 import { Drawer } from "@/app/_components/dialog/Drawer"
+import { useDiscardGuard } from "@/app/_components/dialog/use-discard-guard"
 import { Input } from "@/app/_components/input/Input"
 import { MarkdownEditor } from "@/app/_components/markdown-editor/MarkdownEditor"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
@@ -56,6 +57,9 @@ export const ArticleDrawer = ({
   const [showErrors, setShowErrors] = useState(false)
 
   const loading = item !== null && article === null && !loadError
+  // Typed since the drawer opened and not saved: closing asks first. Not while it's only shown, or still loading.
+  const dirty = open && !readOnly && !loading && !loadError && (title !== (article?.title ?? item?.title ?? "") || content !== (article?.content ?? ""))
+  const { requestClose, discardModal } = useDiscardGuard(dirty, onClose)
 
   // Reset the fields each time the drawer opens and once the article's
   // content arrives — the drawer stays mounted between openings.
@@ -117,92 +121,95 @@ export const ArticleDrawer = ({
   }
 
   return (
-    <Drawer
-      open={open}
-      onClose={onClose}
-      title={item ? t("articleDrawer.editTitle") : t("articleDrawer.newTitle")}
-      description={
-        item?.isDraft ? (
-          <span className="flex flex-wrap items-center gap-2">
-            <Chip tone="warning">{t("draft.chip")}</Chip>
-            {t("draft.hint")}
-          </span>
-        ) : (
-          <SpaceVisibility space={space} />
-        )
-      }
-      footer={
-        <>
-          {item && (
-            <Button
-              variant="danger"
-              icon={Trash2}
-              onClick={() => onDelete(item)}
-              disabled={saving}
-              className="mr-auto"
-            >
-              {t("actions.delete")}
-            </Button>
-          )}
-          <Button variant="secondary" onClick={onClose} disabled={saving}>
-            {t("cancel")}
-          </Button>
-          {isDraft ? (
-            <>
-              <Button variant="secondary" onClick={() => save(true)} loading={saving} disabled={body !== null}>
-                {t("draft.save")}
-              </Button>
-              <Button icon={Send} onClick={() => save(false)} loading={saving} disabled={body !== null}>
-                {t("draft.publish")}
-              </Button>
-            </>
+    <>
+      <Drawer
+        open={open}
+        onClose={requestClose}
+        title={item ? t("articleDrawer.editTitle") : t("articleDrawer.newTitle")}
+        description={
+          item?.isDraft ? (
+            <span className="flex flex-wrap items-center gap-2">
+              <Chip tone="warning">{t("draft.chip")}</Chip>
+              {t("draft.hint")}
+            </span>
           ) : (
-            <Button
-              type="submit"
-              form={FORM_ID}
-              icon={Check}
-              loading={saving}
-              disabled={body !== null}
-            >
-              {t("articleDrawer.save")}
+            <SpaceVisibility space={space} />
+          )
+        }
+        footer={
+          <>
+            {item && (
+              <Button
+                variant="danger"
+                icon={Trash2}
+                onClick={() => onDelete(item)}
+                disabled={saving}
+                className="mr-auto"
+              >
+                {t("actions.delete")}
+              </Button>
+            )}
+            <Button variant="secondary" onClick={requestClose} disabled={saving}>
+              {t("cancel")}
             </Button>
-          )}
-        </>
-      }
-    >
-      {body ?? <form
-        id={FORM_ID}
-        noValidate
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-5"
+            {isDraft ? (
+              <>
+                <Button variant="secondary" onClick={() => save(true)} loading={saving} disabled={body !== null}>
+                  {t("draft.save")}
+                </Button>
+                <Button icon={Send} onClick={() => save(false)} loading={saving} disabled={body !== null}>
+                  {t("draft.publish")}
+                </Button>
+              </>
+            ) : (
+              <Button
+                type="submit"
+                form={FORM_ID}
+                icon={Check}
+                loading={saving}
+                disabled={body !== null}
+              >
+                {t("articleDrawer.save")}
+              </Button>
+            )}
+          </>
+        }
       >
-        <Input
-          id="knowledge-article-title"
-          size="lg"
-          label={t("articleDrawer.titleLabel")}
-          placeholder={t("articleDrawer.titlePlaceholder")}
-          required
-          maxLength={255}
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          error={titleError}
-        />
-        <MarkdownEditor
-          id="knowledge-article-content"
-          label={t("articleDrawer.contentLabel")}
-          placeholder={t("articleDrawer.contentPlaceholder")}
-          required
-          value={content}
-          onChange={setContent}
-          error={contentError}
-          className="min-h-[50dvh]"
-        />
-        {saveError && (
-          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-            {t("articleDrawer.saveError")}
-          </p>
-        )}
-      </form>}
-    </Drawer>
+        {body ?? <form
+          id={FORM_ID}
+          noValidate
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-5"
+        >
+          <Input
+            id="knowledge-article-title"
+            size="lg"
+            label={t("articleDrawer.titleLabel")}
+            placeholder={t("articleDrawer.titlePlaceholder")}
+            required
+            maxLength={255}
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            error={titleError}
+          />
+          <MarkdownEditor
+            id="knowledge-article-content"
+            label={t("articleDrawer.contentLabel")}
+            placeholder={t("articleDrawer.contentPlaceholder")}
+            required
+            value={content}
+            onChange={setContent}
+            error={contentError}
+            className="min-h-[50dvh]"
+          />
+          {saveError && (
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+              {t("articleDrawer.saveError")}
+            </p>
+          )}
+        </form>}
+      </Drawer>
+      {discardModal}
+    </>
   )
 }

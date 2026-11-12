@@ -1708,7 +1708,12 @@
   "dialog": {
     "close": "Close",
     "cancel": "Cancel",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "discard": {
+      "title": "Discard your changes?",
+      "description": "What you've entered hasn't been saved. If you close now, it's lost.",
+      "confirm": "Discard"
+    }
   },
   "manageUserDrawer": {
     "contact": {

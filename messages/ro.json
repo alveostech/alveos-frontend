@@ -1708,7 +1708,12 @@
   "dialog": {
     "close": "Închide",
     "cancel": "Anulează",
-    "confirm": "Confirmă"
+    "confirm": "Confirmă",
+    "discard": {
+      "title": "Renunți la modificări?",
+      "description": "Ce ai scris nu a fost salvat. Dacă închizi acum, se pierde.",
+      "confirm": "Renunță"
+    }
   },
   "manageUserDrawer": {
     "contact": {
