@@ -8,7 +8,7 @@ import type { FollowerCandidate } from "@/app/_components/followers-field/Follow
 import { Modal } from "@/app/_components/dialog/Modal"
 import { Checkbox } from "@/app/_components/input/Checkbox"
 import { IssueTypeBadge } from "@/app/_components/issue-fields/IssueTypeBadge"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { notifyIssuesChanged } from "@/app/_lib/issues/issue-events"
 import { SourceFilePicker } from "./SourceFilePicker"
@@ -58,7 +58,7 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
   const t = useTranslations("newIssueModal")
   const tDialog = useTranslations("dialog")
   const { openIssue } = useIssueDrawerQueryState()
-  const { toast, show, dismiss } = useToast()
+  const { show } = useToast()
   const { projects } = useProjects("mine")
   // with only a project: its first department the user can create issues in, the lead one first
   const projectDepartmentId = projectId === null
@@ -277,7 +277,6 @@ export const NewIssueModal = ({ open, onClose, departments, followerCandidates, 
           />
         )}
       </Modal>
-      <Toast toast={toast} onDismiss={dismiss} />
     </>
   )
 }

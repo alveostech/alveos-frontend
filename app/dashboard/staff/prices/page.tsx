@@ -12,7 +12,7 @@ import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
 import { Button } from "@/app/_components/button/Button"
 import { AiModelPriceModal } from "@/app/_components/ai-model-price-modal/AiModelPriceModal"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 
 /**
  * What each AI model costs: every model priced or used, its current price and the calls still without a
@@ -30,7 +30,7 @@ const StaffPricesPage = () => {
   // Kept apart from the open flag, so the modal keeps its content through the exit animation.
   const [editing, setEditing] = useState<AiModelPriceItem | null>(null)
   const [modalOpen, setModalOpen] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   useEffect(() => {
     let cancelled = false
@@ -162,7 +162,6 @@ const StaffPricesPage = () => {
           showToast(pricedCalls > 0 ? t("savedAndPriced", { model: modelId, count: pricedCalls }) : t("saved", { model: modelId }))
         }}
       />
-      <Toast toast={toast} onDismiss={dismissToast} />
     </>
   )
 }

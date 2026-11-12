@@ -16,7 +16,7 @@ import {
 } from "@/app/_components/issue-type-color-picker/IssueTypeColorPicker"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import {
   useDepartmentIssueTypes,
@@ -42,7 +42,7 @@ const DepartmentIssueTypesPage = () => {
   const { department } = useDepartment()
   const { issueTypes, loading, error, fields, addIssueType, saveIssueType, setArchived } = useDepartmentIssueTypes(department.id)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const archivedTypes = issueTypes.filter((issueType) => issueType.archived)
@@ -466,7 +466,6 @@ const DepartmentIssueTypesPage = () => {
       >
         <p>{t("discardModal.body", { name: selected.name })}</p>
       </ConfirmModal>
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

@@ -11,7 +11,7 @@ import { IssueCard } from "@/app/_components/issue-card/IssueCard"
 import { ReopenIssueModal } from "@/app/_components/reopen-issue-modal/ReopenIssueModal"
 import { ScrollSentinel } from "@/app/_components/scroll-sentinel/ScrollSentinel"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { toApiFilters } from "@/app/_lib/issues/issue-api-filters"
@@ -37,7 +37,7 @@ export const DepartmentBoard = ({ hiddenStatusIds = [] }: { hiddenStatusIds?: nu
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const order = useBoardOrder()
   const { openIssue } = useIssueDrawerQueryState()
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
   const canReopen = useCanReopen()
   // a closed issue dropped out of Done, waiting for the reason it's reopened; kept apart from the open flag for the exit animation
   const [pendingReopen, setPendingReopen] = useState<{ issue: BoardIssue, statusId: number, index: number } | null>(null)
@@ -131,7 +131,6 @@ export const DepartmentBoard = ({ hiddenStatusIds = [] }: { hiddenStatusIds?: nu
           }}
         />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

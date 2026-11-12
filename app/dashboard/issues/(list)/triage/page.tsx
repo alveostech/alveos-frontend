@@ -7,7 +7,7 @@ import { GroupedList } from "@/app/_components/grouped-list/GroupedList"
 import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
 import { IssueFilterBar } from "@/app/_components/issue-filter-bar/IssueFilterBar"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { TriageIssueRow } from "@/app/_components/work-item-row/TriageIssueRow"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
@@ -25,7 +25,7 @@ const NeedsTriagePage = () => {
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
   const [{ department: departmentId }, setQueryState] = useTriageQueryState()
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
   // Issues completed here, now on their board.
   const [completedIds, setCompletedIds] = useState<ReadonlySet<number>>(new Set())
 
@@ -97,7 +97,6 @@ const NeedsTriagePage = () => {
       />
 
       <UrlIssueDrawer onIssueChange={handleIssueChange} />
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

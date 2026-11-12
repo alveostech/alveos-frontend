@@ -17,7 +17,7 @@ import { MemberStatus } from "@/app/_components/member-status/MemberStatus"
 import { Menu } from "@/app/_components/menu/Menu"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { InviteStaffModal } from "@/app/_components/invite-staff-modal/InviteStaffModal"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { Button } from "@/app/_components/button/Button"
 
 type ListStaffSorter = Parameters<typeof client.staff.listStaff>[0]["sorter"]
@@ -42,7 +42,7 @@ const StaffTeamPage = () => {
   const [inviteOpen, setInviteOpen] = useState(false)
   const [actionLoading, setActionLoading] = useState(false)
   const [actionError, setActionError] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   useEffect(() => {
     let cancelled = false
@@ -222,7 +222,6 @@ const StaffTeamPage = () => {
           showToast(status === "INVITED" ? t("inviteSent", { email }) : t("staffAdded", { email }))
         }}
       />
-      <Toast toast={toast} onDismiss={dismissToast} />
     </>
   )
 }

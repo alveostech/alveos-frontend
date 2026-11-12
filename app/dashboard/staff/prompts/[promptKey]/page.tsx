@@ -18,7 +18,7 @@ import { Textarea } from "@/app/_components/input/Textarea"
 import { PromptDiff } from "@/app/_components/prompt-diff/PromptDiff"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 
 /**
  * One system prompt in a scope (global, or `?organizationId=` that organization's own): edit it, save drafts with
@@ -32,7 +32,7 @@ const StaffPromptPage = ({ params }: PageProps<"/dashboard/staff/prompts/[prompt
   const tPrompts = useTranslations("aiPrompts")
   const tWarnings = useTranslations("aiPromptWarnings")
   const format = useFormatter()
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const [prompt, setPrompt] = useState<AiPromptItem | null>(null)
   const [history, setHistory] = useState<AiPromptVersion[]>([])
@@ -288,7 +288,6 @@ const StaffPromptPage = ({ params }: PageProps<"/dashboard/staff/prompts/[prompt
       >
         <p>{organizationId === undefined ? t("resetModal.bodyGlobal") : t("resetModal.bodyOrganization")}</p>
       </ConfirmModal>
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

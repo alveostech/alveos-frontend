@@ -20,7 +20,7 @@ import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOve
 import { Input } from "@/app/_components/input/Input"
 import { Menu } from "@/app/_components/menu/Menu"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { TreeView, type TreeNode } from "@/app/_components/tree-view/TreeView"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
@@ -124,7 +124,7 @@ export const KnowledgeExplorer = ({
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<"nameTaken" | "failed" | null>(null)
   const [downloadError, setDownloadError] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const requestedSpace = fromSpaceParam(query.space)
   const space =
@@ -721,7 +721,6 @@ export const KnowledgeExplorer = ({
       {writable && !searchQuery && (
         <FileDropOverlay label={t("drop.label", { space: space.name })} onDrop={(files) => void dropFiles(files)} />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
 
       <FolderModal
         open={dialogOpen && dialog.kind === "folder"}

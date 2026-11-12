@@ -14,7 +14,7 @@ import { BlockReasonModal } from "@/app/_components/block-reason-modal/BlockReas
 import { Chip } from "@/app/_components/chip/Chip"
 import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { Menu } from "@/app/_components/menu/Menu"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { Select } from "@/app/_components/input/Select"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
@@ -58,7 +58,7 @@ export const PlatformUsersTable = ({ organizationId }: PlatformUsersTableProps) 
   const [unblockOpen, setUnblockOpen] = useState(false)
   const [unblocking, setUnblocking] = useState(false)
   const [unblockFailed, setUnblockFailed] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const openAction = (user: PlatformUser) => {
     setActing(user)
@@ -309,7 +309,6 @@ export const PlatformUsersTable = ({ organizationId }: PlatformUsersTableProps) 
       >
         <p>{t("unblockModal.body")}</p>
       </ConfirmModal>
-      <Toast toast={toast} onDismiss={dismissToast} />
     </>
   )
 }

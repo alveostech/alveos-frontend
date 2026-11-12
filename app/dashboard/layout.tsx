@@ -1,5 +1,6 @@
 import { AlvyFocusProvider } from "@/app/_components/alvy-launcher/alvy-focus"
 import { AlvyLauncher } from "@/app/_components/alvy-launcher/AlvyLauncher"
+import { ToastProvider } from "@/app/_components/toast/Toast"
 import { AssistantProvider } from "@/app/_providers/assistant-provider"
 import { PinnedViewsProvider } from "@/app/_providers/pinned-views-provider"
 import { SavedViewsProvider } from "@/app/_providers/saved-views-provider"
@@ -18,9 +19,12 @@ const DashboardLayout = async ({ children }: LayoutProps<"/dashboard">) => {
           <AssistantProvider>
             <AlvyFocusProvider>
               <ThemeRoot initialTheme={theme} className="flex min-h-screen bg-page text-zinc-900 dark:text-zinc-50">
-                <Sidebar />
-                {children}
-                <AlvyLauncher />
+                {/* Inside the themed root, so the toasts follow the theme; above the pages, so they outlive them. */}
+                <ToastProvider>
+                  <Sidebar />
+                  {children}
+                  <AlvyLauncher />
+                </ToastProvider>
               </ThemeRoot>
             </AlvyFocusProvider>
           </AssistantProvider>

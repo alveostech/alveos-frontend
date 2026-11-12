@@ -9,7 +9,7 @@ import { MultiDepartmentList } from "@/app/_components/multi-department-issues/M
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import { ScrollSentinel } from "@/app/_components/scroll-sentinel/ScrollSentinel"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useAllIssuesQueryState } from "@/app/_hooks/use-all-issues-query-state"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
@@ -48,7 +48,7 @@ const AllIssues = () => {
   const { data, byKind, loading, error, loadMore, moveIssue } = useAllIssues([...apiFilters, ...statusFilters])
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
   const saveView = useSaveIssuesView()
   const boardLayout = useBoardLayout("all-issues", ISSUE_STATUS_KINDS)
 
@@ -142,7 +142,6 @@ const AllIssues = () => {
       ) : (
         <MultiDepartmentList id="all-issues-table" data={data} label={t("listLabel")} group="kind" onOpenIssue={openIssue} paging={paging()} />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
       <UrlIssueDrawer />
     </IssueWorkspace>
   )
