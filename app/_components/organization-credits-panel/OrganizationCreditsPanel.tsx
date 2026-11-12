@@ -11,7 +11,7 @@ import { Button } from "@/app/_components/button/Button"
 import { CreditPlanModal } from "@/app/_components/credit-plan-modal/CreditPlanModal"
 import { GrantCreditsModal } from "@/app/_components/grant-credits-modal/GrantCreditsModal"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 
 const CREDITS = { maximumFractionDigits: 2 } as const
 
@@ -25,7 +25,7 @@ export const OrganizationCreditsPanel = ({ organizationId }: { organizationId: n
   const [reloadKey, setReloadKey] = useState(0)
   const [planOpen, setPlanOpen] = useState(false)
   const [grantOpen, setGrantOpen] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   useEffect(() => {
     let cancelled = false
@@ -124,7 +124,6 @@ export const OrganizationCreditsPanel = ({ organizationId }: { organizationId: n
           showToast(t("granted"))
         }}
       />
-      <Toast toast={toast} onDismiss={dismissToast} />
     </ReportCard>
   )
 }

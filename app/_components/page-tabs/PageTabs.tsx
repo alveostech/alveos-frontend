@@ -92,7 +92,7 @@ export const PageTabs = ({ items, label, trailing, variant = "underline", classN
               {item.label}
               {/* Raised next to the label like an exponent, as on the department's tabs. */}
               {item.badge && (
-                <span className="-ml-1 -translate-y-1.5 self-start rounded-full bg-blue-50 px-1.5 text-[10px] leading-4 font-medium text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">
+                <span className="-ml-1 -translate-y-1.5 self-start rounded-full bg-blue-50 px-1.5 text-[11px] leading-4 font-medium text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">
                   {item.badge}
                 </span>
               )}

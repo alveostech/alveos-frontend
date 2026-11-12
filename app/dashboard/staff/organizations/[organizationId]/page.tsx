@@ -19,7 +19,7 @@ import { PlatformUsersTable } from "@/app/_components/platform-users-table/Platf
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { StatStrip } from "@/app/_components/stat-strip/StatStrip"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 
 type OrganizationSummary = Awaited<ReturnType<typeof client.organizations.getOrganizationSummary>>["data"]
 
@@ -38,7 +38,7 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
   const [unblockOpen, setUnblockOpen] = useState(false)
   const [unblocking, setUnblocking] = useState(false)
   const [unblockFailed, setUnblockFailed] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const block = async(reason: string) => {
     const { status } = await client.staff.staffBlockOrganization({ organizationId, reason })
@@ -218,7 +218,6 @@ const StaffOrganizationPage = ({ params }: PageProps<"/dashboard/staff/organizat
       >
         <p>{t("unblockModal.body")}</p>
       </ConfirmModal>
-      <Toast toast={toast} onDismiss={dismissToast} />
     </>
   )
 }

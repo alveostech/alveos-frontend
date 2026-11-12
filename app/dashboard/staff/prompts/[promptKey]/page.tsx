@@ -9,6 +9,7 @@ import client from "@/sdk/client"
 import { NUMERIC_DATE_TIME } from "@/i18n/config"
 import { type AiPromptItem, type AiPromptKey, type AiPromptVersion, type AiPromptWarning, contentInUse } from "@/app/_lib/staff/ai-prompts"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useUnsavedChanges } from "@/app/_hooks/use-unsaved-changes"
 import { AiPromptPreviewPanel } from "@/app/_components/ai-prompt-preview-panel/AiPromptPreviewPanel"
 import { Button } from "@/app/_components/button/Button"
 import { Callout } from "@/app/_components/callout/Callout"
@@ -18,7 +19,7 @@ import { Textarea } from "@/app/_components/input/Textarea"
 import { PromptDiff } from "@/app/_components/prompt-diff/PromptDiff"
 import { ReportCard } from "@/app/_components/report-card/ReportCard"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 
 /**
  * One system prompt in a scope (global, or `?organizationId=` that organization's own): edit it, save drafts with
@@ -32,7 +33,7 @@ const StaffPromptPage = ({ params }: PageProps<"/dashboard/staff/prompts/[prompt
   const tPrompts = useTranslations("aiPrompts")
   const tWarnings = useTranslations("aiPromptWarnings")
   const format = useFormatter()
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const [prompt, setPrompt] = useState<AiPromptItem | null>(null)
   const [history, setHistory] = useState<AiPromptVersion[]>([])
@@ -49,6 +50,9 @@ const StaffPromptPage = ({ params }: PageProps<"/dashboard/staff/prompts/[prompt
   const [actionError, setActionError] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
   const [comparing, setComparing] = useState<AiPromptVersion | null>(null)
+
+  // Edited and not saved: closing the tab asks first.
+  useUnsavedChanges(prompt !== null && content !== (saved?.content ?? contentInUse(prompt)))
 
   useEffect(() => {
     let cancelled = false
@@ -288,7 +292,6 @@ const StaffPromptPage = ({ params }: PageProps<"/dashboard/staff/prompts/[prompt
       >
         <p>{organizationId === undefined ? t("resetModal.bodyGlobal") : t("resetModal.bodyOrganization")}</p>
       </ConfirmModal>
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

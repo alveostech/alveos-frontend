@@ -7,7 +7,7 @@ import { MultiDepartmentBoard } from "@/app/_components/multi-department-issues/
 import { MultiDepartmentList } from "@/app/_components/multi-department-issues/MultiDepartmentList"
 import { SegmentedControl } from "@/app/_components/segmented-control/SegmentedControl"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
 import { useProjectIssuesQueryState } from "@/app/_hooks/use-project-issues-query-state"
@@ -25,7 +25,7 @@ const ProjectIssuesPage = () => {
   const { data, departmentOptions, loading, error, moveIssue } = useProjectIssues(project, toIssueChipApiFilters(chips))
   // The chips' options come with the project's departments: members from elsewhere can't list a department's own.
   const { filters } = useIssueChipFilters(chips, setQueryState, project.departments, { perDepartment: true, departmentOptions })
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
   const single = project.departments.length <= 1
@@ -85,7 +85,6 @@ const ProjectIssuesPage = () => {
           showProject={false}
         />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
       <UrlIssueDrawer />
     </IssueWorkspace>
   )

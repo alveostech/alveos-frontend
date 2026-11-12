@@ -15,7 +15,7 @@ import { rowColor } from "@/app/_components/issue-flow-card/IssueFlowCard"
 import { PersonChip } from "@/app/_components/person-chip/PersonChip"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useOrganizationSummary } from "../_summary/summary-context"
 import { AddOrgAdminModal } from "./AddOrgAdminModal"
 import { PermissionMatrix } from "./PermissionMatrix"
@@ -51,7 +51,7 @@ const OrganizationRolesPage = () => {
   const format = useFormatter()
   const { activeOrganizationId } = useSession()
   const { refreshSummary } = useOrganizationSummary()
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
   const [users, setUsers] = useState<User[]>([])
   const [departments, setDepartments] = useState<DepartmentSummarySchema[]>([])
   const [loading, setLoading] = useState(true)
@@ -249,7 +249,6 @@ const OrganizationRolesPage = () => {
           }}
         />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

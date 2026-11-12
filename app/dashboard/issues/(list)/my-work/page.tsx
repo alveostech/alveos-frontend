@@ -5,7 +5,7 @@ import { BoardLayoutButton } from "@/app/_components/board-layout-modal/BoardLay
 import { UrlIssueDrawer } from "@/app/_components/issue-detail/UrlIssueDrawer"
 import { IssueWorkspace } from "@/app/_components/issue-workspace/IssueWorkspace"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useMyWorkQueryState } from "@/app/_hooks/use-my-work-query-state"
 import { MOCK_SAVED_VIEW_AUDIENCE } from "@/app/_lib/issues/saved-views-mock"
 import { ISSUE_STATUS_KINDS } from "@/app/_lib/issues/types"
@@ -26,7 +26,7 @@ const MyWorkPage = () => {
   const activeView = useActiveSavedView()
   const saveView = useSaveIssuesView()
   const boardLayout = useBoardLayout("my-work", ISSUE_STATUS_KINDS)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   return (
     // Shares "+ Filter"'s filters between the bar and "Save view"; each saved view starts from its own.
@@ -68,7 +68,6 @@ const MyWorkPage = () => {
             showToast(tLayout("hidden", { column: column.title }))
           }}
         />
-        <Toast toast={toast} onDismiss={dismissToast} />
         <UrlIssueDrawer />
       </IssueWorkspace>
     </IssueFiltersProvider>

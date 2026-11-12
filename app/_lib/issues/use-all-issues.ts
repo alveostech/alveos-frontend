@@ -162,5 +162,6 @@ export const useAllIssues = (filters: OrganizationIssueFilter[]) => {
     error: kinds.some((entry) => entry.error && entry.page === 0),
     loadMore,
     moveIssue,
+    reload,
   }
 }

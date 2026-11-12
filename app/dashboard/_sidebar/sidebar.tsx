@@ -16,6 +16,7 @@ import { SidebarHoverLabel } from "./SidebarHoverLabel"
 import { SidebarIssuesFlyout, SidebarIssuesTree } from "./SidebarIssuesTree"
 import { SidebarCalendar } from "./SidebarCalendar"
 import { SidebarNotifications } from "./SidebarNotifications"
+import { SidebarOnboarding } from "./SidebarOnboarding"
 import { ALL_ISSUES_HREF, usePinnedSidebarItems } from "./use-pinned-sidebar-items"
 import { useSidebarCollapsed } from "./use-sidebar-collapsed"
 import { useSidebarIssuesOpen } from "./use-sidebar-issues-open"
@@ -271,6 +272,8 @@ export const Sidebar = () => {
             collapsed ? "items-center" : ""
           }`}
         >
+          {/* Only an admin can do the setup's steps. */}
+          {isOrganizationAdmin && <SidebarOnboarding organizationId={activeOrganizationId} collapsed={collapsed} />}
           <SidebarNotifications collapsed={collapsed} />
           <SidebarCalendar collapsed={collapsed} />
           <UserMenu

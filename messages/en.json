@@ -26,7 +26,8 @@
     "pinActions": "Actions for “{name}”",
     "removePin": "Remove from pins",
     "projects": "Projects",
-    "allProjects": "All projects"
+    "allProjects": "All projects",
+    "comingSoon": "Coming soon"
   },
   "userMenu": {
     "profile": "Profile",
@@ -1707,7 +1708,12 @@
   "dialog": {
     "close": "Close",
     "cancel": "Cancel",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "discard": {
+      "title": "Discard your changes?",
+      "description": "What you've entered hasn't been saved. If you close now, it's lost.",
+      "confirm": "Discard"
+    }
   },
   "manageUserDrawer": {
     "contact": {
@@ -2920,7 +2926,10 @@
   },
   "issueBoard": {
     "emptyColumn": "No tickets",
-    "hideColumn": "Hide {column}"
+    "hideColumn": "Hide {column}",
+    "moveCard": "Move to…",
+    "moveTitle": "Move to which column?",
+    "moveCurrent": "Current column"
   },
   "issueTable": {
     "columns": {
@@ -2962,14 +2971,17 @@
     "searchPlaceholder": "Search projects",
     "empty": "You are not in any project yet.",
     "noResults": "No projects match your search or filters.",
-    "loadError": "Couldn’t load the projects. Try again."
+    "loadError": "Couldn’t load the projects. Try again.",
+    "emptyDescription": "A project gathers the tickets of a piece of work that spans departments. Once you're added to one, or you create one, it shows up here."
   },
   "departments": {
     "title": "Departments",
     "searchPlaceholder": "Search departments",
     "empty": "You're not in any department yet.",
     "noResults": "No departments match your search.",
-    "loadError": "Couldn't load the departments."
+    "loadError": "Couldn't load the departments.",
+    "emptyDescription": "Departments are where tickets are handled. Ask an admin of your organisation to add you to one.",
+    "emptyDescriptionAdmin": "Departments are where tickets are handled. Create the first one to start receiving them."
   },
   "projectCard": {
     "lead": "Lead: {department}",
@@ -3918,5 +3930,61 @@
     "reopen": "Reopen",
     "archive": "Archive",
     "saveError": "Couldn't save. Try again."
+  },
+  "errorScreen": {
+    "errorTitle": "Something went wrong",
+    "errorDescription": "This page couldn't be loaded. Try again; if it keeps happening, come back in a few minutes.",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This page doesn't exist, or you don't have access to it.",
+    "retry": "Try again",
+    "backToDashboard": "Back to the dashboard"
+  },
+  "loadError": {
+    "retry": "Try again"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "palettePlaceholder": "Search a view or a command…",
+    "kinds": {
+      "view": "View",
+      "command": "Command"
+    },
+    "list": {
+      "palette": "Go to a view or run a command",
+      "search": "Search in the page",
+      "newIssue": "New ticket",
+      "nextRow": "Next row or card",
+      "previousRow": "Previous row or card",
+      "open": "Open the row or card in focus",
+      "moveCard": "Move the card in focus to another column",
+      "help": "Show this list",
+      "close": "Close a dialog or a panel"
+    }
+  },
+  "onboarding": {
+    "title": "Get set up",
+    "progress": "{done} of {total}",
+    "description": "Four steps to have your organisation up and running. Each one ticks itself off when it's done.",
+    "dismiss": "Hide this",
+    "stepDone": "Done",
+    "stepToDo": "To do",
+    "steps": {
+      "department": {
+        "title": "Create a department",
+        "hint": "Departments are where tickets are handled."
+      },
+      "people": {
+        "title": "Invite your colleagues",
+        "hint": "Add the people who will work on the tickets."
+      },
+      "knowledge": {
+        "title": "Add something to the knowledge base",
+        "hint": "A document or an article Alvy can answer from."
+      },
+      "issue": {
+        "title": "Create the first ticket",
+        "hint": "From Tickets, or by pressing C anywhere."
+      }
+    }
   }
 }

@@ -9,6 +9,7 @@ import { useSession } from "@/app/_providers/session-provider"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
 import { Table, TableColumn, TablePagination, TableSorter } from "@/app/_components/table/Table"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Chip } from "@/app/_components/chip/Chip"
 import { DepartmentDot } from "@/app/_components/department-chip/DepartmentChip"
@@ -20,7 +21,7 @@ import { ConfirmModal } from "@/app/_components/dialog/ConfirmModal"
 import { RemovePersonModal } from "@/app/_components/remove-person-modal/RemovePersonModal"
 import { ManageUserDrawer } from "@/app/_components/manage-user-drawer/ManageUserDrawer"
 import { AddUserModal } from "@/app/_components/add-user-modal/AddUserModal"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { Button } from "@/app/_components/button/Button"
 import { SearchBar } from "@/app/_components/search-bar/SearchBar"
 import { Select } from "@/app/_components/input/Select"
@@ -62,7 +63,7 @@ const OrganizationUsersPage = () => {
   const [managedUser, setManagedUser] = useState<OrganizationUserPublicSchema | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   // Toolbar state — UI only for now, not applied to the listing (see the toolbar below).
   const [search, setSearch] = useState("")
@@ -324,7 +325,7 @@ const OrganizationUsersPage = () => {
   }
 
   if (error) {
-    return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+    return <LoadError message={t("loadError")} onRetry={reload} />
   }
 
   return (
@@ -462,7 +463,6 @@ const OrganizationUsersPage = () => {
           }}
         />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
     </>
   )
 }

@@ -9,7 +9,7 @@ import { Input } from "@/app/_components/input/Input"
 import { Select } from "@/app/_components/input/Select"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { STATUS_KIND_COLOR_CLASSES } from "@/app/_components/issue-fields/StatusKindBadge"
 import {
   canChangeKind,
@@ -41,7 +41,7 @@ const DepartmentStatusesPage = () => {
   const { statuses, loading, error, addStatus, previewName, saveName, changeKind, previewMove, saveMove, deleteStatus } =
     useDepartmentStatuses(department.id)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const [draft, setDraft] = useState<{ name: string, kind: IssueStatusKind } | null>(null)
   const [draggingId, setDraggingId] = useState<number | null>(null)
@@ -315,7 +315,6 @@ const DepartmentStatusesPage = () => {
           }}
         />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

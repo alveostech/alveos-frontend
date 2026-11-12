@@ -26,7 +26,8 @@
     "pinActions": "Aktionen für „{name}“",
     "removePin": "Von den Pins entfernen",
     "projects": "Projekte",
-    "allProjects": "Alle Projekte"
+    "allProjects": "Alle Projekte",
+    "comingSoon": "Demnächst"
   },
   "userMenu": {
     "profile": "Profil",
@@ -1707,7 +1708,12 @@
   "dialog": {
     "close": "Schließen",
     "cancel": "Abbrechen",
-    "confirm": "Bestätigen"
+    "confirm": "Bestätigen",
+    "discard": {
+      "title": "Änderungen verwerfen?",
+      "description": "Was du eingegeben hast, ist nicht gespeichert. Wenn du jetzt schließt, geht es verloren.",
+      "confirm": "Verwerfen"
+    }
   },
   "manageUserDrawer": {
     "contact": {
@@ -2920,7 +2926,10 @@
   },
   "issueBoard": {
     "emptyColumn": "Keine Tickets",
-    "hideColumn": "{column} ausblenden"
+    "hideColumn": "{column} ausblenden",
+    "moveCard": "Verschieben nach…",
+    "moveTitle": "In welche Spalte verschieben?",
+    "moveCurrent": "Aktuelle Spalte"
   },
   "issueTable": {
     "columns": {
@@ -2962,14 +2971,17 @@
     "searchPlaceholder": "Projekte suchen",
     "empty": "Du bist noch in keinem Projekt.",
     "noResults": "Kein Projekt passt zu deiner Suche oder deinen Filtern.",
-    "loadError": "Die Projekte konnten nicht geladen werden. Versuch es noch einmal."
+    "loadError": "Die Projekte konnten nicht geladen werden. Versuch es noch einmal.",
+    "emptyDescription": "Ein Projekt bündelt die Tickets einer Arbeit, die mehrere Abteilungen betrifft. Sobald du einem Projekt hinzugefügt wirst oder eines anlegst, erscheint es hier."
   },
   "departments": {
     "title": "Abteilungen",
     "searchPlaceholder": "Abteilungen suchen",
     "empty": "Du bist noch in keiner Abteilung.",
     "noResults": "Keine Abteilung passt zu deiner Suche.",
-    "loadError": "Die Abteilungen konnten nicht geladen werden."
+    "loadError": "Die Abteilungen konnten nicht geladen werden.",
+    "emptyDescription": "In Abteilungen werden Tickets bearbeitet. Bitte einen Admin deiner Organisation, dich einer Abteilung hinzuzufügen.",
+    "emptyDescriptionAdmin": "In Abteilungen werden Tickets bearbeitet. Leg die erste an, um Tickets zu empfangen."
   },
   "projectCard": {
     "lead": "Leitung: {department}",
@@ -3918,5 +3930,61 @@
     "reopen": "Wieder öffnen",
     "archive": "Archivieren",
     "saveError": "Speichern fehlgeschlagen. Versuch es erneut."
+  },
+  "errorScreen": {
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorDescription": "Diese Seite konnte nicht geladen werden. Versuch es erneut; wenn es weiter passiert, komm in ein paar Minuten wieder.",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundDescription": "Diese Seite gibt es nicht, oder du hast keinen Zugriff darauf.",
+    "retry": "Erneut versuchen",
+    "backToDashboard": "Zurück zum Dashboard"
+  },
+  "loadError": {
+    "retry": "Erneut versuchen"
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "palettePlaceholder": "Ansicht oder Befehl suchen…",
+    "kinds": {
+      "view": "Ansicht",
+      "command": "Befehl"
+    },
+    "list": {
+      "palette": "Zu einer Ansicht gehen oder einen Befehl ausführen",
+      "search": "Auf der Seite suchen",
+      "newIssue": "Neues Ticket",
+      "nextRow": "Nächste Zeile oder Karte",
+      "previousRow": "Vorherige Zeile oder Karte",
+      "open": "Ausgewählte Zeile oder Karte öffnen",
+      "moveCard": "Ausgewählte Karte in eine andere Spalte verschieben",
+      "help": "Diese Liste anzeigen",
+      "close": "Dialog oder Panel schließen"
+    }
+  },
+  "onboarding": {
+    "title": "Einrichtung",
+    "progress": "{done} von {total}",
+    "description": "Vier Schritte, bis deine Organisation startklar ist. Jeder Schritt hakt sich selbst ab, sobald er erledigt ist.",
+    "dismiss": "Ausblenden",
+    "stepDone": "Erledigt",
+    "stepToDo": "Offen",
+    "steps": {
+      "department": {
+        "title": "Eine Abteilung anlegen",
+        "hint": "In Abteilungen werden Tickets bearbeitet."
+      },
+      "people": {
+        "title": "Kolleginnen und Kollegen einladen",
+        "hint": "Füge die Personen hinzu, die an den Tickets arbeiten."
+      },
+      "knowledge": {
+        "title": "Etwas in die Knowledge Base legen",
+        "hint": "Ein Dokument oder ein Artikel, aus dem Alvy antworten kann."
+      },
+      "issue": {
+        "title": "Das erste Ticket erstellen",
+        "hint": "Unter Tickets oder überall mit der Taste C."
+      }
+    }
   }
 }

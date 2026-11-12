@@ -83,7 +83,7 @@ const GALLERY_KNOWLEDGE = [
   { item: galleryItem(2, "DOCUMENT", "X200 spare parts list.pdf", 2), departmentName: "Operations" },
   { item: galleryItem(3, "WEBSITE", "Manufacturer manuals", null), departmentName: null },
 ]
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { CreationDraftChat } from "@/app/_components/creation-draft-chat/CreationDraftChat"
 import { OrganizationProposalEditor } from "@/app/_components/organization-proposal-editor/OrganizationProposalEditor"
 import type { OrganizationProposal } from "@/app/_lib/creation-drafts/creation-drafts"
@@ -253,7 +253,7 @@ export const UIKitGallery = () => {
   const [favorite, setFavorite] = useState(false)
   const [ticketBody, setTicketBody] = useState("")
   const [galleryFiles, setGalleryFiles] = useState<File[]>([])
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
   const closeModal = () => setModal((current) => ({ ...current, open: false }))
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }))
 
@@ -1052,7 +1052,6 @@ export const UIKitGallery = () => {
             Show a toast with an action
           </Button>
         </div>
-        <Toast toast={toast} onDismiss={dismissToast} />
       </Section>
 
       <Section title="Welcome banner">

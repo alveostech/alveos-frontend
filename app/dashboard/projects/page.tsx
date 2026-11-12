@@ -5,7 +5,9 @@ import { Folders, Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { EmptyState } from "@/app/_components/empty-state/EmptyState"
 import { FilterChip } from "@/app/_components/filter-chip/FilterChip"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { ProjectCreateModal } from "@/app/_components/project-create-modal/ProjectCreateModal"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
 import { ProjectCard } from "@/app/_components/project-card/ProjectCard"
@@ -101,9 +103,20 @@ const ProjectsPage = () => {
       </div>
 
       {error ? (
-        <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+        <LoadError message={t("loadError")} onRetry={reload} />
       ) : !projects ? null : projects.length === 0 ? (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{debouncedSearch.trim() || leadId !== null ? t("noResults") : t("empty")}</p>
+        debouncedSearch.trim() || leadId !== null ? (
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("noResults")}</p>
+        ) : (
+          // Nothing at all, not a search with no match: what projects are for, and the way to the first one.
+          <EmptyState icon={Folders} title={t("empty")} description={t("emptyDescription")}>
+            {leadable !== null && leadable.length > 0 && (
+              <Button variant="accent" icon={Plus} onClick={() => setNewProjectOpen(true)}>
+                {t("newProject")}
+              </Button>
+            )}
+          </EmptyState>
+        )
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => {

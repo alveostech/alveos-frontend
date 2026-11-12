@@ -7,6 +7,8 @@ import client from "@/sdk/client"
 import type { DepartmentSummarySchema } from "@/sdk/api"
 import { Button } from "@/app/_components/button/Button"
 import { DashboardPage } from "@/app/_components/dashboard-page/DashboardPage"
+import { EmptyState } from "@/app/_components/empty-state/EmptyState"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { DepartmentCard } from "@/app/_components/department-card/DepartmentCard"
 import { DepartmentCreateModal } from "@/app/_components/department-create-modal/DepartmentCreateModal"
 import { PinButton } from "@/app/_components/pin-button/PinButton"
@@ -119,14 +121,22 @@ const DepartmentsPage = () => {
       return showLoadingSkeleton ? <Skeleton count={4} /> : null
     }
     if (error) {
-      return <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("loadError")}</p>
+      return <LoadError message={t("loadError")} onRetry={() => setReloadKey((key) => key + 1)} />
+    }
+    if (departments.length === 0) {
+      // Nothing at all, not a search with no match: what departments are for, and the way to the first one.
+      return (
+        <EmptyState icon={Users} title={t("empty")} description={canCreateDepartments ? t("emptyDescriptionAdmin") : t("emptyDescription")}>
+          {canCreateDepartments && (
+            <Button variant="accent" icon={Plus} onClick={() => setCreateModalOpen(true)}>
+              {tOrganization("newDepartment")}
+            </Button>
+          )}
+        </EmptyState>
+      )
     }
     if (visible.length === 0) {
-      return (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          {departments.length === 0 ? t("empty") : t("noResults")}
-        </p>
-      )
+      return <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("noResults")}</p>
     }
     return (
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

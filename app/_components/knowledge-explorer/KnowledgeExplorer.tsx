@@ -19,8 +19,9 @@ import { Chip } from "@/app/_components/chip/Chip"
 import { FileDropOverlay } from "@/app/_components/file-drop-overlay/FileDropOverlay"
 import { Input } from "@/app/_components/input/Input"
 import { Menu } from "@/app/_components/menu/Menu"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { TreeView, type TreeNode } from "@/app/_components/tree-view/TreeView"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useTableQueryState } from "@/app/_hooks/use-table-query-state"
@@ -124,7 +125,7 @@ export const KnowledgeExplorer = ({
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState<"nameTaken" | "failed" | null>(null)
   const [downloadError, setDownloadError] = useState(false)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const requestedSpace = fromSpaceParam(query.space)
   const space =
@@ -672,9 +673,19 @@ export const KnowledgeExplorer = ({
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
-          {(loadError || downloadError) && (
+          {loadError ? (
+            // A failed search has nothing to load again but the search itself: typing does that.
+            <LoadError
+              className="mb-4"
+              message={t("loadError")}
+              onRetry={searchQuery ? undefined : () => {
+                reloadFolders()
+                itemsQuery.reload()
+              }}
+            />
+          ) : downloadError && (
             <p role="alert" className="mb-4 text-sm text-red-600 dark:text-red-400">
-              {loadError ? t("loadError") : t("downloadError")}
+              {t("downloadError")}
             </p>
           )}
           {firstLoad ? (
@@ -721,7 +732,6 @@ export const KnowledgeExplorer = ({
       {writable && !searchQuery && (
         <FileDropOverlay label={t("drop.label", { space: space.name })} onDrop={(files) => void dropFiles(files)} />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
 
       <FolderModal
         open={dialogOpen && dialog.kind === "folder"}

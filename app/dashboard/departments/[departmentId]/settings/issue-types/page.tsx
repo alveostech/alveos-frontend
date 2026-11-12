@@ -16,8 +16,9 @@ import {
 } from "@/app/_components/issue-type-color-picker/IssueTypeColorPicker"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
 import { Table, type TableColumn } from "@/app/_components/table/Table"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
+import { useUnsavedChanges } from "@/app/_hooks/use-unsaved-changes"
 import {
   useDepartmentIssueTypes,
   type CustomField,
@@ -42,7 +43,7 @@ const DepartmentIssueTypesPage = () => {
   const { department } = useDepartment()
   const { issueTypes, loading, error, fields, addIssueType, saveIssueType, setArchived } = useDepartmentIssueTypes(department.id)
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
 
   const activeTypes = issueTypes.filter((issueType) => !issueType.archived)
   const archivedTypes = issueTypes.filter((issueType) => issueType.archived)
@@ -58,6 +59,8 @@ const DepartmentIssueTypesPage = () => {
 
   const selected: IssueTypeConfig | undefined =
     issueTypes.find((issueType) => issueType.id === selectedId) ?? activeTypes[0] ?? issueTypes[0]
+  // Unsaved edits to a type: closing the tab asks first (switching type already does, below).
+  useUnsavedChanges(draft !== null && selected !== undefined && JSON.stringify(draft) !== JSON.stringify(selected))
   if (error) {
     return <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
   }
@@ -466,7 +469,6 @@ const DepartmentIssueTypesPage = () => {
       >
         <p>{t("discardModal.body", { name: selected.name })}</p>
       </ConfirmModal>
-      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   )
 }

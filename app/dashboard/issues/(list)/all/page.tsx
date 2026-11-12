@@ -8,8 +8,9 @@ import { MultiDepartmentBoard } from "@/app/_components/multi-department-issues/
 import { MultiDepartmentList } from "@/app/_components/multi-department-issues/MultiDepartmentList"
 import { SaveViewButton } from "@/app/_components/save-view-button/SaveViewButton"
 import { ScrollSentinel } from "@/app/_components/scroll-sentinel/ScrollSentinel"
+import { LoadError } from "@/app/_components/load-error/LoadError"
 import { Skeleton } from "@/app/_components/skeleton/Skeleton"
-import { Toast, useToast } from "@/app/_components/toast/Toast"
+import { useToast } from "@/app/_components/toast/Toast"
 import { useAllIssuesQueryState } from "@/app/_hooks/use-all-issues-query-state"
 import { useDelayedFlag } from "@/app/_hooks/use-delayed-flag"
 import { useIssueDrawerQueryState } from "@/app/_hooks/use-issue-drawer-query-state"
@@ -45,10 +46,10 @@ const AllIssues = () => {
       : status !== null ? [{ field: "status", operator: "IS_ANY_OF", values: [String(status)] }]
         : open ? [{ field: "statusKind", operator: "IS_NONE_OF", values: ["DONE"] }]
           : []
-  const { data, byKind, loading, error, loadMore, moveIssue } = useAllIssues([...apiFilters, ...statusFilters])
+  const { data, byKind, loading, error, loadMore, moveIssue, reload } = useAllIssues([...apiFilters, ...statusFilters])
   const showLoadingSkeleton = useDelayedFlag(loading, 1000)
   const { openIssue } = useIssueDrawerQueryState()
-  const { toast, show: showToast, dismiss: dismissToast } = useToast()
+  const { show: showToast } = useToast()
   const saveView = useSaveIssuesView()
   const boardLayout = useBoardLayout("all-issues", ISSUE_STATUS_KINDS)
 
@@ -122,7 +123,7 @@ const AllIssues = () => {
       }
     >
       {error ? (
-        <p className="text-sm text-red-600 dark:text-red-400">{t("loadError")}</p>
+        <LoadError message={t("loadError")} onRetry={reload} />
       ) : !data || loading ? (
         showLoadingSkeleton && <Skeleton count={6} />
       ) : layout === "board" ? (
@@ -142,7 +143,6 @@ const AllIssues = () => {
       ) : (
         <MultiDepartmentList id="all-issues-table" data={data} label={t("listLabel")} group="kind" onOpenIssue={openIssue} paging={paging()} />
       )}
-      <Toast toast={toast} onDismiss={dismissToast} />
       <UrlIssueDrawer />
     </IssueWorkspace>
   )

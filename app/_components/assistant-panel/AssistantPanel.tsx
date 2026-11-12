@@ -81,7 +81,7 @@ export const AssistantPanel = ({
             {members.map((initials) => (
               <span
                 key={initials}
-                className="grid size-5 place-items-center rounded-full bg-fg/10 dark:bg-white/10 text-[9px] font-bold text-zinc-400"
+                className="grid size-5 place-items-center rounded-full bg-fg/10 dark:bg-white/10 text-[11px] font-bold text-zinc-400"
               >
                 {initials}
               </span>
@@ -130,7 +130,7 @@ export const AssistantPanel = ({
         </div>
       ) : (
         <div className="border-t border-fg/[.08] dark:border-white/[.08]">
-          <p className="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
+          <p className="px-3 pt-3 pb-1.5 text-[11px] font-bold tracking-widest text-zinc-500 uppercase">
             {suggestionsLabel ?? t("suggestionsLabel")}
           </p>
           {suggestions.map((suggestion) => (
