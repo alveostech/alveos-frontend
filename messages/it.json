@@ -3960,5 +3960,31 @@
       "help": "Mostra questo elenco",
       "close": "Chiudi una finestra o un pannello"
     }
+  },
+  "onboarding": {
+    "title": "Configurazione",
+    "progress": "{done} di {total}",
+    "description": "Quattro passi per avere la tua organizzazione pronta a lavorare. Ogni passo si spunta da solo quando è fatto.",
+    "dismiss": "Nascondi",
+    "stepDone": "Fatto",
+    "stepToDo": "Da fare",
+    "steps": {
+      "department": {
+        "title": "Crea un reparto",
+        "hint": "I reparti sono il posto in cui si gestiscono i ticket."
+      },
+      "people": {
+        "title": "Invita i colleghi",
+        "hint": "Aggiungi le persone che lavoreranno sui ticket."
+      },
+      "knowledge": {
+        "title": "Aggiungi qualcosa alla knowledge base",
+        "hint": "Un documento o un articolo da cui Alvy può rispondere."
+      },
+      "issue": {
+        "title": "Crea il primo ticket",
+        "hint": "Da Ticket, oppure premendo C in qualsiasi pagina."
+      }
+    }
   }
 }

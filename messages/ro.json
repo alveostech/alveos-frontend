@@ -3960,5 +3960,31 @@
       "help": "Arată această listă",
       "close": "Închide o fereastră sau un panou"
     }
+  },
+  "onboarding": {
+    "title": "Configurare",
+    "progress": "{done} din {total}",
+    "description": "Patru pași ca organizația ta să fie gata de lucru. Fiecare pas se bifează singur când e făcut.",
+    "dismiss": "Ascunde",
+    "stepDone": "Făcut",
+    "stepToDo": "De făcut",
+    "steps": {
+      "department": {
+        "title": "Creează un departament",
+        "hint": "Departamentele sunt locul în care se gestionează tichetele."
+      },
+      "people": {
+        "title": "Invită colegii",
+        "hint": "Adaugă persoanele care vor lucra la tichete."
+      },
+      "knowledge": {
+        "title": "Adaugă ceva în knowledge base",
+        "hint": "Un document sau un articol din care Alvy poate răspunde."
+      },
+      "issue": {
+        "title": "Creează primul tichet",
+        "hint": "Din Tichete sau apăsând C pe orice pagină."
+      }
+    }
   }
 }

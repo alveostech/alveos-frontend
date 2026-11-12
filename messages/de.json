@@ -3960,5 +3960,31 @@
       "help": "Diese Liste anzeigen",
       "close": "Dialog oder Panel schließen"
     }
+  },
+  "onboarding": {
+    "title": "Einrichtung",
+    "progress": "{done} von {total}",
+    "description": "Vier Schritte, bis deine Organisation startklar ist. Jeder Schritt hakt sich selbst ab, sobald er erledigt ist.",
+    "dismiss": "Ausblenden",
+    "stepDone": "Erledigt",
+    "stepToDo": "Offen",
+    "steps": {
+      "department": {
+        "title": "Eine Abteilung anlegen",
+        "hint": "In Abteilungen werden Tickets bearbeitet."
+      },
+      "people": {
+        "title": "Kolleginnen und Kollegen einladen",
+        "hint": "Füge die Personen hinzu, die an den Tickets arbeiten."
+      },
+      "knowledge": {
+        "title": "Etwas in die Knowledge Base legen",
+        "hint": "Ein Dokument oder ein Artikel, aus dem Alvy antworten kann."
+      },
+      "issue": {
+        "title": "Das erste Ticket erstellen",
+        "hint": "Unter Tickets oder überall mit der Taste C."
+      }
+    }
   }
 }

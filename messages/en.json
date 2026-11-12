@@ -3960,5 +3960,31 @@
       "help": "Show this list",
       "close": "Close a dialog or a panel"
     }
+  },
+  "onboarding": {
+    "title": "Get set up",
+    "progress": "{done} of {total}",
+    "description": "Four steps to have your organisation up and running. Each one ticks itself off when it's done.",
+    "dismiss": "Hide this",
+    "stepDone": "Done",
+    "stepToDo": "To do",
+    "steps": {
+      "department": {
+        "title": "Create a department",
+        "hint": "Departments are where tickets are handled."
+      },
+      "people": {
+        "title": "Invite your colleagues",
+        "hint": "Add the people who will work on the tickets."
+      },
+      "knowledge": {
+        "title": "Add something to the knowledge base",
+        "hint": "A document or an article Alvy can answer from."
+      },
+      "issue": {
+        "title": "Create the first ticket",
+        "hint": "From Tickets, or by pressing C anywhere."
+      }
+    }
   }
 }
