@@ -70,6 +70,8 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   // a new conversation each opening: the chat is keyed by it, so it starts a new draft
   const [filesSession, setFilesSession] = useState(0)
   const [draftId, setDraftId] = useState<number | null>(null)
+  // whether the person has edited the form: from then on Alvy's draft follows it
+  const [edited, setEdited] = useState(false)
 
   // Reset the form on each opening (the modal stays mounted between openings).
   const [wasOpen, setWasOpen] = useState(open)
@@ -87,7 +89,14 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       setSaveFailed(false)
       setFilesSession((current) => current + 1)
       setDraftId(null)
+      setEdited(false)
     }
+  }
+
+  /** A setter of the form for the person's own edits: marks the form as theirs, for Alvy to start from. */
+  const byPerson = <T,>(set: (value: T) => void) => (value: T) => {
+    setEdited(true)
+    set(value)
   }
 
   // the draft belongs to a department the person is an admin of (any, for an organization admin)
@@ -133,16 +142,30 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
   const leadAdmins = leadDepartment?.admins ?? []
   const isLeadAdmin = (id: number) => leadAdmins.some((admin) => admin.id === id)
 
+  const editMembers = byPerson(setMembers)
+
   const addMembers = (ids: number[]) =>
-    setMembers((current) => [
+    editMembers((current) => [
       ...current,
       ...ids.filter((id) => !current.some((member) => member.id === id)).map((id) => ({ id, role: "MEMBER" as const })),
     ])
 
   const setRole = (id: number, role: ProjectRole) =>
-    setMembers((current) => current.map((member) => (member.id === id ? { ...member, role } : member)))
+    editMembers((current) => current.map((member) => (member.id === id ? { ...member, role } : member)))
 
-  const removeMember = (id: number) => setMembers((current) => current.filter((member) => member.id !== id))
+  const removeMember = (id: number) => editMembers((current) => current.filter((member) => member.id !== id))
+
+  // The form as a proposal, once the person has edited it: Alvy's draft follows it.
+  const formProposal: ProjectProposal | null = edited
+    ? {
+      name: name.trim() || null,
+      description: description.trim(),
+      leadDepartmentId: leadId === undefined ? null : Number(leadId),
+      startDate: start || null,
+      endDate: end || null,
+      members: members.map(({ id, role }) => ({ userId: id, role })),
+    }
+    : null
 
   const addDepartment = (id: number) =>
     setAddedDepartments((current) => (current.some((department) => department.id === id) ? current : [...current, { id, role: "MEMBER" }]))
@@ -242,7 +265,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
       <div className={withAlvy ? "grid h-full min-h-0 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:overflow-hidden" : ""}>
         {withAlvy && (
           <section aria-label={t("fromFiles.label")} className="min-h-[36rem] border-black/8 lg:min-h-0 lg:border-r dark:border-white/[.145]">
-            <ProjectFromFiles key={filesSession} departmentId={draftDepartmentId} onDraft={setDraftId} onProposal={applyProposal} />
+            <ProjectFromFiles key={filesSession} departmentId={draftDepartmentId} onDraft={setDraftId} onProposal={applyProposal} formProposal={formProposal} />
           </section>
         )}
         <form id={FORM_ID} noValidate onSubmit={(event) => void handleSubmit(event)} className={`flex min-h-0 flex-col gap-5 ${withAlvy ? "px-6 py-5 lg:overflow-y-auto" : ""}`}>
@@ -251,7 +274,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
             label={t("name")}
             required
             value={name}
-            onChange={(event) => setName(event.target.value)}
+            onChange={(event) => byPerson(setName)(event.target.value)}
             error={showErrors && nameError}
             autoComplete="off"
           />
@@ -260,7 +283,7 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
             id="project-create-description"
             label={t("descriptionOptional")}
             value={description}
-            onChange={(event) => setDescription(event.target.value)}
+            onChange={(event) => byPerson(setDescription)(event.target.value)}
             rows={3}
           />
 
@@ -271,16 +294,16 @@ export const ProjectCreateModal = ({ open, onClose, departments, people, current
               placeholder={t("leadPlaceholder")}
               options={departments.map(({ id, name: departmentName }) => ({ value: String(id), label: departmentName }))}
               value={leadId}
-              onChange={setLeadId}
+              onChange={byPerson(setLeadId)}
               error={showErrors && leadError}
             />
-            <DateInput id="project-create-start" label={t("start")} value={start} onChange={setStart} />
+            <DateInput id="project-create-start" label={t("start")} value={start} onChange={byPerson(setStart)} />
             <DateInput
               id="project-create-end"
               label={t("endOptional")}
               value={end}
               min={start}
-              onChange={setEnd}
+              onChange={byPerson(setEnd)}
               error={showErrors && endError}
             />
           </div>
