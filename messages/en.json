@@ -1733,7 +1733,7 @@
       "notMember": "<b>{names}</b> · not a member"
     },
     "organizationRole": "Organization role",
-    "selfRoleHint": "You can't change your own organization role.",
+    "selfRoleHint": "You can't change your own organization role, but you can change your department roles.",
     "departments": "Departments",
     "adminSeesAll": "Organization admins see every department anyway.",
     "noDepartments": "Not in any department yet.",

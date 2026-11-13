@@ -1733,7 +1733,7 @@
       "notMember": "<b>{names}</b> · nu este membru"
     },
     "organizationRole": "Rol în organizație",
-    "selfRoleHint": "Nu îți poți schimba propriul rol în organizație.",
+    "selfRoleHint": "Nu îți poți schimba propriul rol în organizație, dar rolurile din departamente da.",
     "departments": "Departamente",
     "adminSeesAll": "Adminii organizației văd oricum toate departamentele.",
     "noDepartments": "Încă în niciun departament.",
