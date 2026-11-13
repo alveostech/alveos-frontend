@@ -1505,6 +1505,7 @@
     "pause": "Pausa",
     "seek": "Posizione nella registrazione",
     "jumpTo": "Vai a {time}",
+    "jumpToTicket": "Vai a {time}, da dove nasce {ticket}",
     "copy": "Copia la trascrizione",
     "copied": "Copiata",
     "showTicket": "Mostra il ticket {key}",

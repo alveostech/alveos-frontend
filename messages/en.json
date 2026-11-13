@@ -1505,6 +1505,7 @@
     "pause": "Pause",
     "seek": "Position in the recording",
     "jumpTo": "Jump to {time}",
+    "jumpToTicket": "Jump to {time}, where {ticket} comes from",
     "copy": "Copy the transcript",
     "copied": "Copied",
     "showTicket": "Show ticket {key}",
