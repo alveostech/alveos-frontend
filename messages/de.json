@@ -1505,6 +1505,7 @@
     "pause": "Pause",
     "seek": "Position in der Aufnahme",
     "jumpTo": "Zu {time} springen",
+    "jumpToTicket": "Zu {time} springen, woher {ticket} stammt",
     "copy": "Transkript kopieren",
     "copied": "Kopiert",
     "showTicket": "Ticket {key} anzeigen",
@@ -1733,7 +1734,7 @@
       "notMember": "<b>{names}</b> · kein Mitglied"
     },
     "organizationRole": "Rolle in der Organisation",
-    "selfRoleHint": "Du kannst deine eigene Rolle in der Organisation nicht ändern.",
+    "selfRoleHint": "Du kannst deine eigene Rolle in der Organisation nicht ändern, deine Rollen in den Abteilungen schon.",
     "departments": "Abteilungen",
     "adminSeesAll": "Organisations-Admins sehen ohnehin alle Abteilungen.",
     "noDepartments": "Noch in keiner Abteilung.",

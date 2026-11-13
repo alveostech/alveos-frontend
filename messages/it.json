@@ -1505,6 +1505,7 @@
     "pause": "Pausa",
     "seek": "Posizione nella registrazione",
     "jumpTo": "Vai a {time}",
+    "jumpToTicket": "Vai a {time}, da dove nasce {ticket}",
     "copy": "Copia la trascrizione",
     "copied": "Copiata",
     "showTicket": "Mostra il ticket {key}",
@@ -1733,7 +1734,7 @@
       "notMember": "<b>{names}</b> · non è membro"
     },
     "organizationRole": "Ruolo nell'organizzazione",
-    "selfRoleHint": "Non puoi cambiare il tuo ruolo nell'organizzazione.",
+    "selfRoleHint": "Non puoi cambiare il tuo ruolo nell'organizzazione. I tuoi ruoli nei reparti sì.",
     "departments": "Reparti",
     "adminSeesAll": "Gli admin dell'organizzazione vedono comunque tutti i reparti.",
     "noDepartments": "Non ancora in nessun reparto.",

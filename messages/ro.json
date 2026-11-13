@@ -1505,6 +1505,7 @@
     "pause": "Pauză",
     "seek": "Poziția în înregistrare",
     "jumpTo": "Mergi la {time}",
+    "jumpToTicket": "Mergi la {time}, de unde vine {ticket}",
     "copy": "Copiază transcrierea",
     "copied": "Copiată",
     "showTicket": "Arată tichetul {key}",
@@ -1733,7 +1734,7 @@
       "notMember": "<b>{names}</b> · nu este membru"
     },
     "organizationRole": "Rol în organizație",
-    "selfRoleHint": "Nu îți poți schimba propriul rol în organizație.",
+    "selfRoleHint": "Nu îți poți schimba propriul rol în organizație, dar rolurile din departamente da.",
     "departments": "Departamente",
     "adminSeesAll": "Adminii organizației văd oricum toate departamentele.",
     "noDepartments": "Încă în niciun departament.",

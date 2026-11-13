@@ -59,7 +59,9 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
   const tDepartmentRoles = useTranslations("manageUserDrawer.departmentRoles")
   const tAdmins = useTranslations("departmentMembersManager")
   const format = useFormatter()
-  const { user: currentUser } = useSession()
+  const { user: currentUser, memberships, refresh: refreshSession } = useSession()
+  // An org admin's rights don't come from the department: they can change their own membership too.
+  const isOrganizationAdmin = memberships.some(({ organizationId, role }) => organizationId === department.organizationId && role === "ADMIN")
   const [{ page, sorter }, setQueryState] = useTableQueryState()
 
   // null while loading, or if loading failed: the last-admin guard then stays off.
@@ -193,13 +195,17 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
     }
   }, [department.id, reloadKey])
 
-  // After a change: reload the list, the admins, the candidates and the member count.
-  const reload = () => {
+  // After a change: reload the list, the admins, the candidates and the member count; after a change to
+  // the current user, the session too, which holds their department roles.
+  const reload = (member?: DepartmentUserPublicSchema) => {
     setReloadKey((key) => key + 1)
     onMembersChanged?.()
+    if (member?.id === currentUser?.id) {
+      refreshSession()
+    }
   }
 
-  const runAction = (request: () => Promise<{ status: number }>, onDone?: () => void) => {
+  const runAction = (request: () => Promise<{ status: number }>, member: DepartmentUserPublicSchema, onDone?: () => void) => {
     setActionLoading(true)
     setActionError(false)
     void request()
@@ -209,7 +215,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
           return
         }
         onDone?.()
-        reload()
+        reload(member)
       })
       .catch(() => setActionError(true))
       .finally(() => setActionLoading(false))
@@ -220,7 +226,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
       handler: { targetDepartmentId: department.id },
       userId: member.id,
       role,
-    }))
+    }), member)
 
   const openRemove = (member: DepartmentUserPublicSchema) => {
     setRemovedMember(member)
@@ -237,6 +243,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
         handler: { targetDepartmentId: department.id },
         userId: removedMember.id,
       }),
+      removedMember,
       () => setRemoveOpen(false),
     )
   }
@@ -290,11 +297,11 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
       key: "actions",
       header: "",
       accessor: (member) => {
-        // nobody changes their own department membership (the API refuses it too)
-        const isSelf = member.id === currentUser?.id
+        // nobody changes their own department membership, except an org admin (the API applies the same rule)
+        const lockedSelf = member.id === currentUser?.id && !isOrganizationAdmin
         // the department never loses its last admin
         const lastAdmin = member.role === "ADMIN" && admins !== null && admins.length <= 1
-        const locked = isSelf || lastAdmin
+        const locked = lockedSelf || lastAdmin
         return (
           <Menu
             id={`department-member-actions-${member.id}`}
@@ -309,7 +316,7 @@ export const DepartmentMembersManager = ({ department, onMembersChanged, showAdm
             items={[
               member.role === "ADMIN"
                 ? { id: "make-member", label: t("actions.makeMember"), icon: ShieldMinus, disabled: locked, onSelect: () => changeRole(member, "MEMBER") }
-                : { id: "make-admin", label: t("actions.makeAdmin"), icon: ShieldCheck, disabled: isSelf, onSelect: () => changeRole(member, "ADMIN") },
+                : { id: "make-admin", label: t("actions.makeAdmin"), icon: ShieldCheck, disabled: lockedSelf, onSelect: () => changeRole(member, "ADMIN") },
               { id: "remove", label: t("actions.remove"), icon: UserMinus, danger: true, disabled: locked, onSelect: () => openRemove(member) },
             ]}
           />

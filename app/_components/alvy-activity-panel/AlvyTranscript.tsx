@@ -36,7 +36,7 @@ const Highlighted = ({ text, part }: { text: string, part?: string }) => {
   return (
     <>
       {text.slice(0, start)}
-      <mark className="bg-transparent text-fg underline decoration-accent-fg/70 decoration-2 underline-offset-[5px]">{part}</mark>
+      <mark className="rounded bg-accent/20 px-1 py-px text-accent-fg box-decoration-clone">{part}</mark>
       {text.slice(start + part.length)}
     </>
   )
@@ -107,11 +107,15 @@ const TranscriptLine = ({ line, current, follow = false, onSeek, onShowTicket }:
 
 type Playback = ReturnType<typeof useMediaPlayback>
 
-/** Play, and where the recording is: a track with the moments tickets come from marked on it. */
-const Player = ({ playback, marks }: { playback: Playback, marks: number[] }) => {
+/** A moment a ticket comes from, on the track: where, and the ticket's key (or title, before it's created). */
+type TrackMark = { at: number, ticket: string }
+
+/** Play, and where the recording is: a track with the moments tickets come from marked on it, each a jump there. */
+const Player = ({ playback, marks }: { playback: Playback, marks: TrackMark[] }) => {
   const t = useTranslations("alvyActivity")
   const { time, duration, playing, failed, toggle, seek } = playback
-  const percent = (at: number) => `${duration > 0 ? Math.min(at / duration, 1) * 100 : 0}%`
+  const fraction = (at: number) => (duration > 0 ? Math.min(at / duration, 1) : 0)
+  const percent = (at: number) => `${fraction(at) * 100}%`
 
   return (
     <div className="flex items-center gap-3">
@@ -129,9 +133,6 @@ const Player = ({ playback, marks }: { playback: Playback, marks: number[] }) =>
       <div className="relative flex h-5 min-w-0 flex-1 items-center">
         <span aria-hidden className="h-1 w-full rounded-full bg-surface-3 dark:bg-[#3f3f46]" />
         <span aria-hidden style={{ width: percent(time) }} className="absolute left-0 h-1 rounded-full bg-accent" />
-        {marks.map((at) => (
-          <span key={at} aria-hidden style={{ left: percent(at) }} className="absolute h-3 w-0.5 -translate-x-1/2 rounded-full bg-accent" />
-        ))}
         <span aria-hidden style={{ left: percent(time) }} className="absolute size-3 -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_3px_rgb(0_0_0/0.35)]" />
         <input
           type="range"
@@ -145,8 +146,37 @@ const Player = ({ playback, marks }: { playback: Playback, marks: number[] }) =>
           onChange={(event) => seek(Number(event.target.value))}
           className="absolute inset-0 w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
         />
+        {/* Above the track's input, so they take the click; taller than the track and ringed in the card's
+            colour, so they still show over the part already played. Their label opens below: the card clips above. */}
+        {duration > 0 && !failed && marks.map(({ at, ticket }) => {
+          const where = fraction(at)
+          const align = where < 0.2 ? "left-0" : where > 0.8 ? "right-0" : "left-1/2 -translate-x-1/2"
+          return (
+            <button
+              key={`${at}-${ticket}`}
+              type="button"
+              aria-label={t("jumpToTicket", { time: formatTimestamp(at), ticket })}
+              onClick={() => seek(at)}
+              style={{ left: percent(at) }}
+              className={`group/mark absolute z-10 flex h-5 w-3 -translate-x-1/2 cursor-pointer items-center justify-center rounded-sm ${FOCUS_RING}`}
+            >
+              <span
+                aria-hidden
+                className="h-4 w-1 rounded-full bg-accent ring-2 ring-surface transition-[height,box-shadow] duration-150 group-hover/mark:h-[18px] group-hover/mark:shadow-[0_0_0_4px_rgb(245_211_59/0.35)] motion-reduce:transition-none dark:ring-[#161618]"
+              />
+              <span
+                aria-hidden
+                className={`pointer-events-none absolute top-full z-30 mt-1.5 ${align} max-w-48 truncate rounded-md border border-line bg-surface px-2 py-1 font-mono text-[11px] whitespace-nowrap text-fg opacity-0 shadow-lg transition-opacity duration-100 group-hover/mark:opacity-100 group-focus-visible/mark:opacity-100 dark:border-[#2a2a30] dark:bg-[#1a1a1e]`}
+              >
+                <span className="text-accent-fg">{ticket}</span> · {formatTimestamp(at)}
+              </span>
+            </button>
+          )
+        })}
       </div>
-      <span className="shrink-0 font-mono text-[11.5px] text-fg-muted tabular-nums">{formatTimestamp(time)}</span>
+      <span className="shrink-0 font-mono text-[11.5px] text-fg-subtle tabular-nums">
+        <span className="text-fg-muted">{formatTimestamp(time)}</span> / {formatTimestamp(duration)}
+      </span>
     </div>
   )
 }
@@ -190,7 +220,9 @@ export const AlvyRecordingCard = ({ file, transcript, tickets, defaultOpen = fal
   const compactStart = Math.max(0, currentIndex - COMPACT_LINES + 1)
   const compactLines = lines.slice(compactStart, Math.max(currentIndex + 1, COMPACT_LINES))
   const fromHere = tickets.filter((ticket) => ticket.evidence?.fileName === file.name)
-  const marks = fromHere.flatMap((ticket) => (ticket.evidence?.at === null || ticket.evidence?.at === undefined ? [] : [ticket.evidence.at]))
+  const marks = fromHere.flatMap(({ evidence, key, title }): TrackMark[] => (
+    evidence?.at === null || evidence?.at === undefined ? [] : [{ at: evidence.at, ticket: key ?? title }]
+  ))
 
   const toggle = () => setOpen((current) => !current)
 
