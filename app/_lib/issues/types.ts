@@ -350,6 +350,12 @@ export type OutgoingMessage = {
   attachments: MessageAttachment[]
 }
 
+/**
+ * Where an entry that wasn't made by hand in the app came from: the AI (`ai` from a source's review,
+ * `alvy` an action Alvy proposed, `mcp` an AI app connected to Alveos), or a customer's channel.
+ */
+export type IssueEntryOrigin = "ai" | "alvy" | "mcp" | "publicPage" | "email"
+
 /** One entry of an issue's conversation: a message, or a line of its activity log. */
 export type IssueConversationEntry = {
   id: number
@@ -357,6 +363,8 @@ export type IssueConversationEntry = {
   at: string
   /** Set when the entry comes from an accepted change of a source's review. */
   source?: SourceRef
+  /** Unset for an entry made by hand in the app. */
+  origin?: IssueEntryOrigin
 } & (
   /** `body` is Markdown. */
   | { kind: "message", author: string, fromCustomer: boolean, internal: boolean, body: string, attachments?: MessageAttachment[] }

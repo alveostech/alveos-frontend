@@ -3515,7 +3515,21 @@
       },
       "label": "Conversation",
       "fromSource": "<from>from <i>{source}</i></from>",
-      "fromSourceAt": "<from>from <i>{source}</i>, {time}</from>"
+      "fromSourceAt": "<from>from <i>{source}</i>, {time}</from>",
+      "origin": {
+        "ai": "AI",
+        "alvy": "AI · Alvy",
+        "mcp": "AI · MCP",
+        "publicPage": "Public page",
+        "email": "Email"
+      },
+      "originHint": {
+        "ai": "Written by AI from a source, then accepted by a person",
+        "alvy": "Proposed by Alvy, then confirmed by a person",
+        "mcp": "Made by an AI app connected to Alveos, on the person's behalf",
+        "publicPage": "Sent from the public page",
+        "email": "Sent by email"
+      }
     },
     "composer": {
       "modeLabel": "Message type",

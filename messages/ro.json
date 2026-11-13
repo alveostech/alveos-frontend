@@ -3515,7 +3515,21 @@
         "movedOutOfProject": "{actor} a scos acest tichet din {project}"
       },
       "fromSource": "<from>din <i>{source}</i></from>",
-      "fromSourceAt": "<from>din <i>{source}</i>, {time}</from>"
+      "fromSourceAt": "<from>din <i>{source}</i>, {time}</from>",
+      "origin": {
+        "ai": "AI",
+        "alvy": "AI · Alvy",
+        "mcp": "AI · MCP",
+        "publicPage": "Pagina publică",
+        "email": "Email"
+      },
+      "originHint": {
+        "ai": "Scris de AI pornind de la o sursă, apoi acceptat de o persoană",
+        "alvy": "Propus de Alvy, apoi confirmat de o persoană",
+        "mcp": "Făcut de o aplicație AI conectată la Alveos, în numele persoanei",
+        "publicPage": "Trimis de pe pagina publică",
+        "email": "Trimis prin email"
+      }
     },
     "composer": {
       "modeLabel": "Tipul mesajului",

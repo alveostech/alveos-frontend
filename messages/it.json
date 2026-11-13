@@ -3515,7 +3515,21 @@
         "movedOutOfProject": "{actor} ha spostato questo ticket fuori da {project}"
       },
       "fromSource": "<from>da <i>{source}</i></from>",
-      "fromSourceAt": "<from>da <i>{source}</i>, {time}</from>"
+      "fromSourceAt": "<from>da <i>{source}</i>, {time}</from>",
+      "origin": {
+        "ai": "AI",
+        "alvy": "AI · Alvy",
+        "mcp": "AI · MCP",
+        "publicPage": "Pagina pubblica",
+        "email": "Email"
+      },
+      "originHint": {
+        "ai": "Scritto dall'AI a partire da una fonte, poi accettato da una persona",
+        "alvy": "Proposto da Alvy, poi confermato da una persona",
+        "mcp": "Fatto da un'app AI collegata ad Alveos, per conto della persona",
+        "publicPage": "Inviato dalla pagina pubblica",
+        "email": "Inviato via email"
+      }
     },
     "composer": {
       "modeLabel": "Tipo di messaggio",

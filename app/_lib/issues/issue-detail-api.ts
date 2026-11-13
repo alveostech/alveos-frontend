@@ -1,5 +1,5 @@
 import type { IssueChecklistItemSchema, IssueDetailSchema, IssueFieldSchema, IssueMessageSchema } from "@/sdk/api"
-import type { ChecklistItemChange, IssueChecklistEntry, IssueConversationEntry, IssueDetail, IssueFieldValue, IssuePriority, IssueRequester } from "./types"
+import type { ChecklistItemChange, IssueChecklistEntry, IssueConversationEntry, IssueDetail, IssueEntryOrigin, IssueFieldValue, IssuePriority, IssueRequester } from "./types"
 import { toCustomFieldKind } from "./use-department-issue-types"
 import { toBoardIssue } from "./use-department-issues"
 
@@ -14,14 +14,25 @@ const CHANNELS: Record<IssueDetailSchema["channel"], IssueRequester["channel"]> 
 /** A message from the API as an entry of its issue's conversation. Keeps the message's id, which mentions point to. */
 type SourceFiles = IssueDetailSchema["sourceFiles"]
 
-/** The source a review wrote an entry from, by its file; nothing for an entry written by hand. */
-const sourceRefOf = (sourceId: number | null, sourceFiles: SourceFiles) => {
+const ORIGINS: Record<Exclude<IssueMessageSchema["origin"], "UI">, IssueEntryOrigin> = {
+  ALVY: "alvy",
+  MCP: "mcp",
+  PUBLIC_PAGE: "publicPage",
+  EMAIL: "email",
+}
+
+/**
+ * Where an entry came from: the source a review wrote it from, by its file, and the origin to show.
+ * Nothing for an entry made by hand; one written from a source counts as the AI's.
+ */
+const provenanceOf = ({ sourceId, origin }: Pick<IssueMessageSchema, "sourceId" | "origin">, sourceFiles: SourceFiles) => {
   const file = sourceId === null ? undefined : sourceFiles.find((candidate) => candidate.id === sourceId)
-  return file ? { source: { title: file.fileName, at: null } } : {}
+  const shown: IssueEntryOrigin | undefined = origin === "UI" ? (sourceId === null ? undefined : "ai") : ORIGINS[origin]
+  return { ...file && { source: { title: file.fileName, at: null } }, ...shown && { origin: shown } }
 }
 
 export const toMessageEntry = (message: IssueMessageSchema, issueId: number, sourceFiles: SourceFiles = []): IssueConversationEntry => ({
-  ...sourceRefOf(message.sourceId, sourceFiles),
+  ...provenanceOf(message, sourceFiles),
   id: message.id,
   at: String(message.creationTimestamp),
   kind: "message",
@@ -89,7 +100,7 @@ const toChecklistChanges = (changes: ChecklistChangesPayload, people: IssueDetai
 const toEntry = (event: IssueEvent, issue: IssueDetailSchema): IssueConversationEntry | null => {
   const { refs } = issue
   // events and messages are numbered apart: a log line's id is negative, so it never matches a message's
-  const base = { id: -event.id, at: String(event.creationTimestamp), actor: event.actor?.name ?? "", ...sourceRefOf(event.sourceId, issue.sourceFiles) }
+  const base = { id: -event.id, at: String(event.creationTimestamp), actor: event.actor?.name ?? "", ...provenanceOf(event, issue.sourceFiles) }
   const payload = event.payload as Record<string, unknown>
   switch (event.kind) {
     case "CREATED":

@@ -3515,7 +3515,21 @@
         "movedOutOfProject": "{actor} hat dieses Ticket aus {project} entfernt"
       },
       "fromSource": "<from>aus <i>{source}</i></from>",
-      "fromSourceAt": "<from>aus <i>{source}</i>, {time}</from>"
+      "fromSourceAt": "<from>aus <i>{source}</i>, {time}</from>",
+      "origin": {
+        "ai": "KI",
+        "alvy": "KI · Alvy",
+        "mcp": "KI · MCP",
+        "publicPage": "Öffentliche Seite",
+        "email": "E-Mail"
+      },
+      "originHint": {
+        "ai": "Von der KI aus einer Quelle geschrieben, dann von einer Person angenommen",
+        "alvy": "Von Alvy vorgeschlagen, dann von einer Person bestätigt",
+        "mcp": "Von einer mit Alveos verbundenen KI-App im Namen der Person gemacht",
+        "publicPage": "Über die öffentliche Seite gesendet",
+        "email": "Per E-Mail gesendet"
+      }
     },
     "composer": {
       "modeLabel": "Nachrichtentyp",

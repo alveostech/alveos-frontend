@@ -5,6 +5,7 @@ import { ArrowRightLeft, CalendarDays, CirclePlus, Flag, Folder, ListPlus, Messa
 import { useFormatter, useTranslations } from "next-intl"
 import { Avatar } from "@/app/_components/avatar/Avatar"
 import { FilterTabs } from "@/app/_components/filter-tabs/FilterTabs"
+import { IssueOriginBadge } from "@/app/_components/issue-origin-badge/IssueOriginBadge"
 import { MarkdownPreview } from "@/app/_components/markdown-editor/MarkdownPreview"
 import { MessageAttachments } from "@/app/_components/message-attachments/MessageAttachments"
 import { fromDateKey } from "@/app/_lib/issues/my-work"
@@ -97,6 +98,7 @@ const IssueMessage = ({ entry, now, highlighted = false }: IssueMessageProps) =>
             b: (chunks) => <b className="font-semibold text-black dark:text-zinc-50">{chunks}</b>,
           })}
           {entry.source && <FromSource source={entry.source} />}
+          {entry.origin && <> <IssueOriginBadge origin={entry.origin} /></>}
         </p>
         <MarkdownPreview className="text-zinc-700 dark:text-zinc-300">{entry.body}</MarkdownPreview>
         {entry.attachments && entry.attachments.length > 0 && (
@@ -204,6 +206,7 @@ const IssueLogLine = ({ entry, now }: { entry: LogEntry, now: number }) => {
       <span>
         {content} · {relative}
         {entry.source && <FromSource source={entry.source} />}
+        {entry.origin && <> <IssueOriginBadge origin={entry.origin} /></>}
       </span>
     </p>
   )
